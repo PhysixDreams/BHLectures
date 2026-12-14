@@ -6,6 +6,8 @@
 3. Signature (−,+,+,+) everywhere, including Newman–Penrose; comparison table with Chandrasekhar's signs.
 4. Author: Franck Philippe; Éric Gourgoulhon credited as author of Volume 1; same licence (CC BY-NC-SA 4.0); warning paragraph (title page + preface) stating the use of Claude Fable and that É. Gourgoulhon bears no responsibility; personal use for now.
 5. Repository: https://github.com/PhysixDreams/BHLectures (copy of the Volume 1 repository at commit `bd51ed0`, default branch `master`). Volume 2 lives in `volume2/`, on branch `volume2`; every session ends with a commit and a push on that branch.
+6. (14 Dec 2026, F. Philippe) Notations: keep them consistent with Volume 1 — hence ϰ, ϱ, △ and k (instead of κ, ρ, Δ, n of the NP literature) are definitive; any new symbol must first be checked against Vol. 1 usage.
+7. (14 Dec 2026, F. Philippe) Never merge `volume2` into `master`; commits stay authored with the GitHub `noreply` address.
 
 ## Done
 - **Session 0–1 (14 Dec 2026)**: analysis of Volume 1; bibliography pass; detailed plan; project skeleton: `preamble.tex` (adapted from Vol. 1), `bholes2.tex` (title page, parts, chapter list), `pre2.tex` (preface + warning), `ref2.tex`, `_template.tex`, cross-volume references via `xr-hyper` (tested), `CONVENTIONS.md`, `VERIFICATION.md`.
