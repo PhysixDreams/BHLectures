@@ -6,14 +6,24 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 \documentclass[12pt,a4paper]{book}
-\usepackage[utf8]{inputenc}
-%\usepackage[ttscale=.8]{libertine}
-% Same fonts as Volume 1 when available, Latin Modern otherwise
-\IfFileExists{libertine.sty}{\usepackage{libertine}}{\usepackage{lmodern}}
-\IfFileExists{zi4.sty}{\usepackage{zi4}}{}
-%\usepackage{libertinust1math} % math with Libertine font
-%\usepackage[libertine]{newtxmath} % a variant for math with Libertine in the text
-\usepackage[T1]{fontenc}
+\usepackage{iftex}
+% Fonts: same as Volume 1 (Linux Libertine for the text, Computer Modern for the math)
+%  - pdflatex: the "libertine" LaTeX package if installed, Latin Modern otherwise;
+%  - xelatex: the Linux Libertine TrueType files, if present in the subdirectory fonts/
+%    (LinLibertine_Rah.ttf, _RIah.ttf, _RBah.ttf, _RBIah.ttf, version 5.3.0), Latin Modern otherwise.
+\newif\iflibertinefont \libertinefontfalse
+\ifPDFTeX
+  \usepackage[utf8]{inputenc}
+  \IfFileExists{libertine.sty}{\usepackage{libertine}\libertinefonttrue}{\usepackage{lmodern}}
+  \IfFileExists{zi4.sty}{\usepackage{zi4}}{}
+  \usepackage[T1]{fontenc}
+\else
+  \usepackage[no-math]{fontspec}
+  \IfFileExists{fonts/LinLibertine_Rah.ttf}{%
+    \setmainfont{LinLibertine_R}[Path=fonts/, Extension=ah.ttf, UprightFont=*, ItalicFont=*I,
+                                 BoldFont=*B, BoldItalicFont=*BI, Ligatures=TeX]%
+    \libertinefonttrue}{}
+\fi
 \usepackage{amsmath}
 \usepackage{amssymb} % symboles AMS (-> \mathbb)
 \usepackage{amsthm}  % theorem-like environments
@@ -33,7 +43,7 @@
 \usepackage{ifthen}
 \usepackage{tikz}
 \usepackage{cases} % numbered cases equations
-\IfFileExists{libertine.sty}{\usepackage{microtype}}{}
+\iflibertinefont\usepackage{microtype}\fi
 
 \usepackage[theorems,breakable,skins]{tcolorbox}  % framed theorems
                                                   % skins --> option "enhanced" in \newtcbtheorem

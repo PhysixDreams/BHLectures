@@ -9,3 +9,6 @@ Notes2/*.ind
 Notes2/*.maf
 Notes2/*.mtc*
 __pycache__/
+# font files installed locally (see README)
+Notes2/fonts/
+Notes2/*.xdv
