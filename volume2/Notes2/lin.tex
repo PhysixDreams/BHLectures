@@ -19,7 +19,7 @@ being written in the Newman-Penrose formalism of Chap.~\ref{s:npf}. In Sec.~\ref
 and provides conserved quantities for the perturbations. The case of a flat background, which yields the elementary theory of gravitational waves, is treated in Sec.~\ref{s:lin:Minkowski}. Finally, Sec.~\ref{s:lin:second_order} deals with
 second-order perturbations and with the effective energy-momentum tensor of gravitational waves.
 
-In all the chapter, $(\M,\w{g})$ is a spacetime of dimension $n\geq 2$, called the \emph{background}; we set $n=4$ in Secs.~\ref{s:lin:Maxwell_NP} and \ref{s:lin:Minkowski}.
+In all the chapter, $(\M,\w{g})$ is a spacetime of dimension $n\geq 3$, called the \emph{background}; we set $n=4$ in Secs.~\ref{s:lin:Maxwell_NP} and \ref{s:lin:Minkowski}.
 All the computations have been checked by computer (Sec.~\ref{s:lin:computer}).
 
 \section{Perturbations and gauge freedom} \label{s:lin:framework}
@@ -118,7 +118,8 @@ The vector fields $\w{\xi}$ and $\w{\zeta}$ are called respectively the \defin{f
 \end{tlemma}
 
 \begin{proof}
-\emph{Step 1: flow of a vector field.} Let $\w{v}$ be a vector field on $\M$ and $\Phi^{\w{v}}_t$ its flow, i.e. the diffeomorphism that maps any point $p$ to the point of parameter $t$ on the field line of $\w{v}$ starting from $p$
+\emph{Step 1: flow of a vector field.} Let $\w{v}$ be a vector field on $\M$ and $\Phi^{\w{v}}_t$ its flow, which we assume to be defined on the whole of $\M$ for $|t|$ small enough (this is the case if $\w{v}$ has a compact support; otherwise, all what follows holds on any compact subset of $\M$,
+on which the flow is defined for $|t|$ small enough, which is sufficient since (\ref{e:lin:pullback_expansion}) is a pointwise identity), i.e. the diffeomorphism that maps any point $p$ to the point of parameter $t$ on the field line of $\w{v}$ starting from $p$
 (cf. \ISec{s:bas:Lie}); it obeys the group law $\Phi^{\w{v}}_{t+s} = \Phi^{\w{v}}_{s} \circ \Phi^{\w{v}}_{t}$. By the very definition of the Lie derivative [\IEq{e:bas:def_Lie_der_covar}],
 $\D ( \Phi^{\w{v}\, *}_t \w{T} ) / \D t = \Lie{v}\w{T}$ at $t=0$. At an arbitrary value of $t$, the group law gives $\Phi^{\w{v}\, *}_{t+s} \w{T} = \Phi^{\w{v}\, *}_{t} ( \Phi^{\w{v}\, *}_{s} \w{T} )$; differentiating with respect to $s$ at $s=0$, we get
 $\D ( \Phi^{\w{v}\, *}_t \w{T} ) / \D t = \Phi^{\w{v}\, *}_{t} ( \Lie{v}\w{T} )$. Applying this result to the tensor field $\Lie{v}\w{T}$ itself yields $\D^2 ( \Phi^{\w{v}\, *}_t \w{T} ) / \D t^2 = \Phi^{\w{v}\, *}_{t} ( \Lie{v}\Lie{v}\w{T} )$.
@@ -143,11 +144,11 @@ $\tilde\Phi_\eps$ is (\ref{e:lin:Phi_xi_zeta}).
 
 \emph{Step 3: general family.} Let $(\Phi_\eps)$ be an arbitrary family as in the statement. Let us define the vector field $\w{\xi}$ by $\w{\xi}|_p := \D \Phi_\eps(p) / \D\eps |_{\eps=0}$ (tangent vector at $\eps=0$ to the curve $\eps\mapsto\Phi_\eps(p)$, which starts from $p$);
 in coordinates, $\xi^\alpha = \partial \Phi_\eps^\alpha / \partial\eps |_{\eps=0}$. The family $\Phi_\eps' := (\Phi^{\w{\xi}}_{\eps})^{-1} \circ \Phi_\eps$ is then such that $\Phi_\eps'^\alpha(x) = x^\alpha + \bigO(\eps^2)$, by (\ref{e:lin:flow_coord}), and we define
-the vector field $\w{\zeta}$ by $\w{\zeta}|_p := \D \Phi'_{\sqrt{2 s}}(p) / \D s |_{s=0}$, which is the tangent vector at $p$ to the curve $s\mapsto \Phi'_{\sqrt{2 s}}(p)$; in coordinates,
-$\zeta^\alpha = \partial^2 \Phi'^\alpha_\eps / \partial\eps^2 |_{\eps=0}$. By construction, the coordinate expression of $\Phi_\eps = \Phi^{\w{\xi}}_{\eps} \circ \Phi'_\eps$ agrees with that of
+the vector field $\w{\zeta}$ by its components $\zeta^\alpha := \partial^2 \Phi'^\alpha_\eps / \partial\eps^2 |_{\eps=0}$. This defines a vector at each point, independently of the coordinates: since the first derivative of $\Phi'^\alpha_\eps$ with respect to $\eps$ vanishes at $\eps=0$,
+the second derivatives in two coordinate systems are related by the Jacobian matrix, as the components of a vector do. By construction, the coordinate expression of $\Phi_\eps = \Phi^{\w{\xi}}_{\eps} \circ \Phi'_\eps$ agrees with that of
 $\Phi^{\w{\xi}}_{\eps} \circ \Phi^{\w{\zeta}}_{\eps^2/2}$ up to terms $\bigO(\eps^3)$, and the latter agrees with that of $\tilde\Phi_\eps = \Phi^{\w{\zeta}}_{\eps^2/2} \circ \Phi^{\w{\xi}}_{\eps}$ up to terms $\bigO(\eps^3)$ as well, since exchanging
 the two flows only modifies terms of order $\eps\times\eps^2$. Now, the components of $\Phi_\eps^*\w{T}$ at a point are polynomials in the first derivatives $\partial\Phi_\eps^\alpha/\partial x^\beta$ (and in those of the inverse map, for contravariant indices), with coefficients given by the
-components of $\w{T}$ at the point $\Phi_\eps(x)$. Two families of diffeomorphisms whose coordinate expressions differ by $\bigO(\eps^3)$, uniformly with their derivatives, thus have pullbacks that differ by $\bigO(\eps^3)$. Hence
+components of $\w{T}$ at the point $\Phi_\eps(x)$. Two families of diffeomorphisms whose coordinate expressions differ by $\bigO(\eps^3)$, as well as their first derivatives with respect to the $x^\beta$'s (which is the case here, all the maps being smooth functions of $(\eps,x)$), thus have pullbacks that differ by $\bigO(\eps^3)$. Hence
 $\Phi_\eps^* \w{T} = \tilde\Phi_\eps^* \w{T} + \bigO(\eps^3)$ and the results of Step~2 hold for $\Phi_\eps$.
 \end{proof}
 
@@ -171,7 +172,7 @@ In particular, the metric perturbations transform as
     & \encadre{ h'_{\alpha\beta} = h_{\alpha\beta} + \nabla_\alpha \xi_\beta + \nabla_\beta \xi_\alpha } \label{e:lin:gauge_h} \\
     & \w{j}' = \w{j} + 2 \Lie{\xi} \w{h} + \Lie{\xi}\Lie{\xi} \w{g} + \Lie{\zeta} \w{g} . \label{e:lin:gauge_j}
 \end{align}
-Conversely, any vector field $\w{\xi}$ on $\M$ is the first-order generator of some gauge transformation.
+Conversely, any vector field $\w{\xi}$ on $\M$ with compact support is the first-order generator of some gauge transformation.
 \end{tprop}
 
 \begin{proof}
@@ -182,7 +183,7 @@ Applying the expansion (\ref{e:lin:pullback_expansion}) to each of the three ter
 \]
 hence (\ref{e:lin:gauge_first})-(\ref{e:lin:gauge_second}). Equations (\ref{e:lin:gauge_h})-(\ref{e:lin:gauge_j}) are the special case $\w{T}_\eps = \w{g}_\eps$, the Lie derivative of the background metric being given by the Killing expression
 $\Liec{\xi} g_{\alpha\beta} = \nabla_\alpha \xi_\beta + \nabla_\beta \xi_\alpha$ [\IEq{e:bas:Lie_g_Killing}].
-Finally, given a vector field $\w{\xi}$ and a gauge $\phi_\eps$, the gauge $\psi_\eps := \phi_\eps \circ \Phi^{\w{\xi}}_\eps$ is such that $\Phi_\eps = \Phi^{\w{\xi}}_\eps$, which has $\w{\xi}$ as first-order generator.
+Finally, given a vector field $\w{\xi}$ with compact support, whose flow $\Phi^{\w{\xi}}_\eps$ is then a family of diffeomorphisms of $\M$, and a gauge $\phi_\eps$, the gauge $\psi_\eps := \phi_\eps \circ \Phi^{\w{\xi}}_\eps$ is such that $\Phi_\eps = \Phi^{\w{\xi}}_\eps$, which has $\w{\xi}$ as first-order generator.
 \end{proof}
 
 Equation~(\ref{e:lin:gauge_h}) shows that a metric perturbation of the form $\w{h} = \Lie{\xi}\w{g}$ can be removed by a change of gauge: it corresponds to no physical perturbation at all, but to a mere change of the way the perturbed spacetime is mapped onto the background.
@@ -215,7 +216,8 @@ Conversely, if (\ref{e:lin:SW_condition}) holds for a tensor field $\w{T}$ of ty
 \end{tprop}
 
 \begin{proof}
-The equivalence between gauge-invariance and (\ref{e:lin:SW_condition}) follows from the transformation law (\ref{e:lin:gauge_first}) and from the fact that any vector field is the generator of a gauge transformation (Property~\ref{p:lin:gauge_transf}).
+By the transformation law (\ref{e:lin:gauge_first}) and the fact that any vector field with compact support is the generator of a gauge transformation (Property~\ref{p:lin:gauge_transf}), $\delta\w{T}$ is gauge-invariant iff $\Lie{\xi}\w{T} = 0$ for all the generators $\w{\xi}$ of gauge transformations,
+which include all the compactly supported vector fields. This is equivalent to (\ref{e:lin:SW_condition}): the value of $\Lie{\xi}\w{T}$ at a point $p$ depends only on $\w{\xi}$ in a neighbourhood of $p$ and any vector field coincides near $p$ with a compactly supported one (obtained by multiplying it by a cut-off function).
 Cases (i) and (ii) are obvious: $\Lie{\xi} 0 = 0$ and $\Lie{\xi} f = \w{\xi}(f) = 0$ for a constant scalar field $f$. For case (iii), the identity tensor is invariant by any diffeomorphism: $\Phi^*\w{\delta} = \w{\delta}$, so that $\Lie{\xi}\w{\delta} = 0$;
 the result then follows from the Leibniz rule obeyed by the Lie derivative and from the fact that the latter commutes with the permutations of indices.
 For the converse, let us write (\ref{e:lin:SW_condition}) in a coordinate system $(x^\alpha)$, using the expression of the Lie derivative in terms of partial derivatives [\IEq{e:bas:Lie_der_comp_nab} with $\nabla_\mu$ replaced by $\partial/\partial x^\mu$, which is legitimate since that formula holds for any torsion-free connection]:
@@ -226,8 +228,7 @@ For the converse, let us write (\ref{e:lin:SW_condition}) in a coordinate system
 \]
 Choosing for $\w{\xi}$ the coordinate vector fields $\wpar_\mu$, whose components are constant, only the first term remains and we get that all the partial derivatives of the components of $\w{T}$ vanish: these components are constant.
 Choosing then $\xi^\alpha = x^\alpha$, for which $\partial\xi^\alpha/\partial x^\sigma = \delta^\alpha_{\ \, \sigma}$, the first term vanishes, each term of the first sum gives $-\w{T}$ and each term of the second sum gives $+\w{T}$; hence
-$(\ell - k) \, \w{T} = 0$, i.e. $\w{T} = 0$ if $k\neq\ell$. (These choices of $\w{\xi}$ are local, but any locally defined vector field can be extended
-to a global one, coinciding with it near a given point, by multiplication by a cut-off function.)
+$(\ell - k) \, \w{T} = 0$, i.e. $\w{T} = 0$ if $k\neq\ell$. (These vector fields $\w{\xi}$ are defined only in the coordinate domain, but, as above, they coincide near any given point with globally defined vector fields with compact support.)
 \end{proof}
 
 \begin{remark}
@@ -501,7 +502,10 @@ The main virtue of the Lorenz gauge is to turn the linearized Einstein equation 
 propagation of the perturbations at the speed of light. The Lorenz gauge is the analogue of the gauge of the same name in electromagnetism, $\nabla_\mu A^\mu = 0$, in which the Maxwell equations reduce to a wave equation for the potential $\w{A}$.
 
 \begin{remark}
-Taking the divergence of (\ref{e:lin:Einstein_Lorenz}) and using the linearized Bianchi identity, one can show that if $\nabla^\mu \delta T_{\mu\alpha} = 0$, the vector field $\w{V}$ associated with a solution of (\ref{e:lin:Einstein_Lorenz}) obeys the homogeneous wave equation $\Box V_\alpha = 0$ (for a Ricci-flat background).
+Let $\w{h}$ be a solution of (\ref{e:lin:Einstein_Lorenz}) on a Ricci-flat background, without assuming $\w{V}=0$, and let us suppose that $\nabla^\mu \delta T_{\mu\alpha} = 0$. By (\ref{e:lin:delta_G_vacuum}),
+$\delta G_{\alpha\beta} = 8\pi \delta T_{\alpha\beta} + \frac{1}{2} ( \nabla_\alpha V_\beta + \nabla_\beta V_\alpha ) - \frac{1}{2} g_{\alpha\beta} \nabla_\mu V^\mu$. Taking the divergence and using the linearized Bianchi identity (\ref{e:lin:lin_Bianchi}), we get
+$0 = \frac{1}{2} ( \Box V_\beta + \nabla^\alpha \nabla_\beta V_\alpha - \nabla_\beta \nabla_\alpha V^\alpha ) = \frac{1}{2} ( \Box V_\beta + R_{\beta\sigma} V^\sigma ) = \frac{1}{2} \Box V_\beta$, where the Ricci identity has been used as in the proof of Property~\ref{p:lin:Lorenz_Einstein}:
+$\w{V}$ obeys the homogeneous wave equation $\Box V_\alpha = 0$.
 Thus, if $\w{V}$ and its time derivative vanish on an initial Cauchy surface, $\w{V}$ vanishes everywhere: the Lorenz gauge condition is preserved by the evolution, which makes the system consisting of (\ref{e:lin:Lorenz}) and (\ref{e:lin:Einstein_Lorenz}) consistent.
 \end{remark}
 
@@ -589,7 +593,7 @@ When $\w{\xi}$ is the axisymmetry Killing vector $\w{\eta}$, the vector field $T
 
 \subsection{Electromagnetic field in the Newman-Penrose formalism} \label{s:lin:Maxwell_NP}
 
-A test electromagnetic field on $(\M,\w{g})$ is a 2-form $\w{F}$ obeying the Maxwell equations $\dd\w{F} = 0$ and $\nabla_\mu F^{\alpha\mu} = \mu_0 \, j^\alpha$ [\IEq{e:fra:Maxwell_comp}], where $\w{j}$ is the electric current density.
+A test electromagnetic field on $(\M,\w{g})$ is a 2-form $\w{F}$ obeying the Maxwell equations $\dd\w{F} = 0$ and $\nabla_\mu F^{\alpha\mu} = \mu_0 \, j^\alpha$ [\IEq{e:fra:Maxwell_comp}], where $\w{j}$ is the electric current density (not to be confused with the second-order metric perturbation (\ref{e:lin:def_h_j}), which does not appear in this section).
 In this section, we assume $n=4$ and express these equations in terms of a null tetrad $(\wl,\w{k},\w{m},\bar{\w{m}})$, with the notations of Chap.~\ref{s:npf}.
 
 \begin{tdef}{Maxwell scalars}{lin:Maxwell_scalars}
@@ -598,7 +602,7 @@ The \defin{Maxwell scalars}\index{Maxwell scalars} of the electromagnetic field 
     \encadre{ \phi_0 := \w{F}(\wl,\w{m}) , \qquad \phi_1 := \frac{1}{2} \left[ \w{F}(\wl,\w{k}) + \w{F}(\bar{\w{m}},\w{m}) \right] , \qquad \phi_2 := \w{F}(\bar{\w{m}},\w{k}) } .
 \ee
 \end{tdef}
-Since $\w{F}$ is real and antisymmetric, $\w{F}(\wl,\w{k})$ is real and $\w{F}(\bar{\w{m}},\w{m})$ is purely imaginary; they are thus respectively the real and imaginary parts of $\phi_1$ (up to the factor 2).
+Since $\w{F}$ is real and antisymmetric, $\w{F}(\wl,\w{k})$ is real and $\w{F}(\bar{\w{m}},\w{m})$ is purely imaginary; hence $\w{F}(\wl,\w{k}) = 2\, \mathrm{Re}\, \phi_1$ and $\w{F}(\bar{\w{m}},\w{m}) = 2\mathrm{i}\, \mathrm{Im}\, \phi_1$.
 The six independent tetrad components $F_{ab} = \w{F}(\w{e}_a,\w{e}_b)$ of $\w{F}$ are recovered from the three complex Maxwell scalars by
 \be \label{e:lin:F_Maxwell_scalars}
     F_{02} = \phi_0, \quad F_{03} = \bar\phi_0 , \quad F_{01} = \phi_1 + \bar\phi_1, \quad F_{32} = \phi_1 - \bar\phi_1 , \quad F_{31} = \phi_2, \quad F_{21} = \bar\phi_2 .
@@ -629,7 +633,7 @@ Moreover, the tetrad components of the energy-momentum tensor of the electromagn
 \begin{proof}
 In terms of tetrad components, the covariant derivative of $\w{F}$ is $\nabla_c F_{ab} = \w{e}_c(F_{ab}) - \Gamma^d_{\ \, ac} F_{db} - \Gamma^d_{\ \, bc} F_{ad}$, with the connection coefficients given by Table~\ref{t:npf:spin_coef} and $F_{ab}$ by (\ref{e:lin:F_Maxwell_scalars}).
 The first Maxwell equation is equivalent to the four equations $\nabla_a F_{bc} + \nabla_b F_{ca} + \nabla_c F_{ab} = 0$ with $(a,b,c) \in \{ (0,1,2), (0,1,3), (0,2,3), (1,2,3) \}$ and the second one to the four equations
-$\eta^{cd} \nabla_d F_{ac} = \mu_0 \, j_a$, with $j_a = \w{j}\cdot\w{e}_a$. A direct computation (performed by computer algebra, cf. Sec.~\ref{s:lin:computer}) shows that
+$\eta^{cd} \nabla_d F_{ac} = \mu_0 \, j_a$, with $j_a = \w{j}\cdot\w{e}_a$. Expanding these eight equations by means of Table~\ref{t:npf:spin_coef} is straightforward but lengthy; this part of the proof is computer-assisted: the expansion has been performed by computer algebra, with the spin coefficients treated as formal symbols (script \texttt{lin\_maxwell\_np.py}, cf. Sec.~\ref{s:lin:computer}). It shows that
 Eq.~(\ref{e:lin:Maxwell_NP_1}) is $-1/2$ times the sum of the divergence equation for $a=0$ and of the cyclic equation for $(a,b,c) = (0,2,3)$, Eq.~(\ref{e:lin:Maxwell_NP_2}) is $-1/2$ times the sum of the divergence equation for $a=3$ and of the cyclic equation for $(0,1,3)$,
 Eq.~(\ref{e:lin:Maxwell_NP_3}) is $-1/2$ times the difference between the divergence equation for $a=2$ and the cyclic equation for $(0,1,2)$, and Eq.~(\ref{e:lin:Maxwell_NP_4}) is $-1/2$ times the difference between the divergence equation for $a=1$ and the cyclic equation for $(1,2,3)$.
 Conversely, the divergence equations for $a\in\{0,1\}$ are real, while the cyclic equations for $(0,2,3)$ and $(1,2,3)$ are purely imaginary (the complex conjugation exchanges the indices 2 and 3); hence the real and imaginary parts of (\ref{e:lin:Maxwell_NP_1}) and (\ref{e:lin:Maxwell_NP_4})
@@ -696,12 +700,32 @@ where we have used the fact that the exterior derivative, which does not involve
     \w{\omega} := \delta_1 \w{\theta}\lld\w{g},\w{h}_2\rld - \delta_2 \w{\theta}\lld\w{g},\w{h}_1\rld .
 \ee
 The $(n-1)$-form $\w{\omega}$ is nothing but the presymplectic current form of \VolI\ [\IEq{e:tha:def_omega_der_theta}]. Now, since $G_{\mu\nu} = 0$ on the background, $\delta_1 G^{\mu\nu} = g^{\mu\rho} g^{\nu\sigma} \delta G_{\rho\sigma}\lld\w{h}_1\rld$, so that
-the right-hand side of (\ref{e:lin:d_omega}) is $16\pi$ times the right-hand side of (\ref{e:lin:div_w}), multiplied by $\weps$. On the other side, the explicit computation of $\w{\omega}$ from $\w{\theta}$ leads to
+the right-hand side of (\ref{e:lin:d_omega}) is the right-hand side of (\ref{e:lin:div_w}) multiplied by $\weps$. There remains to show that
 \be \label{e:lin:omega_w}
     \w{\omega} = \w{w}\cdot\weps ,
 \ee
-with $\w{w}$ given by (\ref{e:lin:def_w})-(\ref{e:lin:def_P}): this is the result quoted in \VolI\ (Example following \IProp{p:tha:presymplectic_current}), up to the notation $P^{\alpha\beta\gamma\delta\mu\nu}$, which stands there for twice the quantity (\ref{e:lin:def_P}); the computation
-consists in differentiating $\sqrt{-g} \, H^\alpha\lld\w{g},\w{h}_2\rld$ along $\w{h}_1$ by means of (\ref{e:lin:delta_g_inv}) and (\ref{e:lin:delta_Gamma}) and antisymmetrizing; it has been checked by computer (Sec.~\ref{s:lin:computer}).
+with $\w{w}$ given by (\ref{e:lin:def_w})-(\ref{e:lin:def_P}). This is the result quoted without proof in \VolI\ (Example following \IProp{p:tha:presymplectic_current}), where $P^{\alpha\beta\gamma\delta\mu\nu}$ stands for twice the quantity (\ref{e:lin:def_P}). Let us establish it.
+In a coordinate system, $\weps = \sqrt{-g}\, \w{e}$, where the $n$-form $\w{e}$ does not depend on the metric (cf. \IEq{e:tha:E_Theta_GR} and the text above it), so that $16\pi\, \w{\theta}\lld\w{g},\w{h}_2\rld = \sqrt{-g}\, \w{H}_2 \cdot \w{e}$, with
+$H_2^\alpha := g^{\alpha\rho} g^{\mu\sigma} ( \nabla_\mu h_{2\, \rho\sigma} - \nabla_\rho h_{2\, \mu\sigma} )$. In the family $\w{g}(\lambda_1,\lambda_2)$, $\w{h}_2$ does not depend on $\lambda_1$; hence $\delta_1$ acts only on $\sqrt{-g}$, on the inverse metric and on the connection,
+according to $\delta_1 \sqrt{-g} = \frac{1}{2} h_1 \sqrt{-g}$, $\delta_1 g^{\alpha\rho} = - h_1^{\alpha\rho}$ (Property~\ref{p:lin:delta_inverse}) and
+$\delta_1 ( \nabla_\mu h_{2\, \rho\sigma} ) = - C^\lambda_{\ \, \mu\rho} h_{2\, \lambda\sigma} - C^\lambda_{\ \, \mu\sigma} h_{2\, \rho\lambda}$, where $C^\lambda_{\ \, \mu\nu}$ stands for the tensor (\ref{e:lin:delta_Gamma}) formed from $\w{h}_1$. We get
+\begin{align*}
+    \frac{1}{\sqrt{-g}} \, \delta_1 \left( \sqrt{-g}\, H_2^\alpha \right) = & \; \frac{1}{2} h_1 \left( \nabla_\mu h_2^{\alpha\mu} - \nabla^\alpha h_2 \right) - h_1^{\alpha\rho} \left( \nabla^\sigma h_{2\, \rho\sigma} - \nabla_\rho h_2 \right) \\
+    & - h_1^{\mu\sigma} \left( \nabla_\mu h_{2\ \, \sigma}^{\ \, \alpha} - \nabla^\alpha h_{2\, \mu\sigma} \right) \\
+    & + g^{\alpha\rho} g^{\mu\sigma} \left( - C^\lambda_{\ \, \mu\rho} h_{2\, \lambda\sigma} - C^\lambda_{\ \, \mu\sigma} h_{2\, \rho\lambda} + C^\lambda_{\ \, \rho\mu} h_{2\, \lambda\sigma} + C^\lambda_{\ \, \rho\sigma} h_{2\, \mu\lambda} \right) .
+\end{align*}
+In the last line, the first and third terms cancel each other. Moreover, by (\ref{e:lin:delta_Gamma}), $g^{\mu\sigma} C^\lambda_{\ \, \mu\sigma} = \nabla_\mu h_1^{\mu\lambda} - \frac{1}{2} \nabla^\lambda h_1$ and
+$g^{\alpha\rho} g^{\mu\sigma} C^\lambda_{\ \, \rho\sigma} h_{2\, \mu\lambda} = \frac{1}{2} ( \nabla^\alpha h_1^{\lambda\mu} + \nabla^\mu h_1^{\lambda\alpha} - \nabla^\lambda h_1^{\alpha\mu} ) h_{2\, \mu\lambda} = \frac{1}{2} h_2^{\lambda\mu} \nabla^\alpha h_{1\, \lambda\mu}$, by symmetry of $h_{2\, \mu\lambda}$.
+The last line is thus $- h_{2\ \, \lambda}^{\ \, \alpha} \nabla_\mu h_1^{\mu\lambda} + \frac{1}{2} h_2^{\alpha\lambda} \nabla_\lambda h_1 + \frac{1}{2} h_2^{\lambda\mu} \nabla^\alpha h_{1\, \lambda\mu}$.
+By the definition of $\w{\omega}$ in (\ref{e:lin:d_omega}), $16\pi\, \w{\omega} = \sqrt{-g}\, (16\pi \w{w}) \cdot \w{e}$ with $16\pi\, w^\alpha$ equal to the above expression minus the one obtained by exchanging $\w{h}_1$ and $\w{h}_2$. Collecting the terms of the type ``$\w{h}_2$ times a derivative of $\w{h}_1$'', which arise from the last line and from the first two lines after the exchange, we obtain
+\begin{align*}
+    & - h_{2\ \, \lambda}^{\ \, \alpha} \nabla_\mu h_1^{\mu\lambda} + \frac{1}{2} h_2^{\alpha\lambda} \nabla_\lambda h_1 + \frac{1}{2} h_2^{\lambda\mu} \nabla^\alpha h_{1\, \lambda\mu}
+     - \frac{1}{2} h_2 \left( \nabla_\mu h_1^{\alpha\mu} - \nabla^\alpha h_1 \right) \\
+    & \qquad + h_2^{\alpha\rho} \left( \nabla^\sigma h_{1\, \rho\sigma} - \nabla_\rho h_1 \right) + h_2^{\mu\sigma} \left( \nabla_\mu h_{1\ \, \sigma}^{\ \, \alpha} - \nabla^\alpha h_{1\, \mu\sigma} \right) \\
+    & \quad = h_2^{\mu\sigma} \nabla_\mu h_{1\ \, \sigma}^{\ \, \alpha} - \frac{1}{2} h_2^{\mu\nu} \nabla^\alpha h_{1\, \mu\nu} - \frac{1}{2} h_2^{\alpha\lambda} \nabla_\lambda h_1 - \frac{1}{2} h_2 \nabla_\mu h_1^{\alpha\mu} + \frac{1}{2} h_2 \nabla^\alpha h_1 ,
+\end{align*}
+the two terms involving the divergence of $\w{h}_1$ contracted with $h_2^{\alpha\rho}$ having cancelled. These five terms are exactly $P^{\alpha\beta\gamma\delta\mu\nu} h_{2\, \beta\gamma} \nabla_\delta h_{1\, \mu\nu}$, each of them corresponding to one term of (\ref{e:lin:def_P}), in the same order.
+The terms of the type ``$\w{h}_1$ times a derivative of $\w{h}_2$'' are the opposite of the same expression with $\w{h}_1$ and $\w{h}_2$ exchanged, which establishes (\ref{e:lin:omega_w}) [this identity has also been checked by computer (Sec.~\ref{s:lin:computer})].
 Finally, the identity $\dd(\w{w}\cdot\weps) = (\nabla_\mu w^\mu) \, \weps$ [\IEq{e:bas:dveps_divv}] turns (\ref{e:lin:d_omega}) into (\ref{e:lin:div_w}).
 \end{proof}
 
@@ -710,14 +734,14 @@ It is the gravitational counterpart of the elementary identity $\nabla_\mu ( \Ph
 
 \subsection{Symplectic product and canonical energy} \label{s:lin:canonical_energy}
 
-Let $\Sigma$ be a spacelike hypersurface of $\M$, with future-directed unit normal $\w{n}$ and induced volume element $\D V$, and let $\w{h}_1$ and $\w{h}_2$ be two vacuum perturbations such that the following integral converges:
+Let $\Sigma$ be a spacelike hypersurface of $\M$, with future-directed unit normal $\w{n}$, induced volume element $\D V$ and the orientation used in \IChap{s:tha} (future orientation), and let $\w{h}_1$ and $\w{h}_2$ be two vacuum perturbations such that the following integral converges:
 \be \label{e:lin:def_W}
     W_\Sigma\lld\w{h}_1,\w{h}_2\rld := - \int_\Sigma w^\mu n_\mu \, \D V  = \int_\Sigma \w{\omega} .
 \ee
 $W_\Sigma$ is called the \defin{symplectic product}\index{symplectic!product} of $\w{h}_1$ and $\w{h}_2$; it is bilinear and antisymmetric. By the conservation law (\ref{e:lin:w_conserved}) and the Gauss-Ostrogradsky theorem, $W_\Sigma$ takes the same value on two hypersurfaces
 $\Sigma$ and $\Sigma'$ that bound a domain $\mathscr{D}$, provided that there is no flux of $\w{w}$ through the rest of the boundary of $\mathscr{D}$ (e.g. if $\Sigma$ and $\Sigma'$ are two Cauchy surfaces and the perturbations have a spatially compact support).
-This is the linearized version of the presymplectic form on the covariant phase space of general relativity discussed in \ISec{s:tha:cps_gravity}. It is degenerate: if $\w{h}_2 = \Lie{\xi}\w{g}$ is a pure gauge perturbation generated by a vector field $\w{\xi}$ of compact support, then
-$W_\Sigma\lld\w{h}_1,\Lie{\xi}\w{g}\rld = 0$ for any vacuum perturbation $\w{h}_1$; indeed, by the fundamental identity of the covariant phase space formalism [\IEq{e:tha:fund_identity}], $\w{\omega}$ is then the exterior derivative of a $(n-2)$-form that vanishes outside the support of $\w{\xi}$, so that its integral over $\Sigma$ is zero by the Stokes theorem.
+This is the linearized version of the presymplectic form on the covariant phase space of general relativity discussed in \ISec{s:tha:cps_gravity}. It is degenerate: if $\w{h}_2 = \Lie{v}\w{g}$ is a pure gauge perturbation generated by a vector field $\w{v}$ of compact support, then
+$W_\Sigma\lld\w{h}_1,\Lie{v}\w{g}\rld = 0$ for any vacuum perturbation $\w{h}_1$; indeed, by the fundamental identity of the covariant phase space formalism [\IEq{e:tha:fund_identity}], $\w{\omega}$ is then the exterior derivative of a $(n-2)$-form that vanishes outside the support of $\w{v}$, so that its integral over $\Sigma$ is zero by the Stokes theorem.
 
 Suppose now that the background is stationary, with Killing vector $\w{\xi}$. If $\w{h}$ is a vacuum perturbation, so is $\Lie{\xi}\w{h}$. Indeed, the flow $\Phi_t$ of $\w{\xi}$ being made of isometries of $\w{g}$, and the linearized Ricci operator being constructed from $\w{g}$ only, one has
 $\delta\w{R}\lld\Phi_t^*\w{h}\rld = \Phi_t^* \, \delta\w{R}\lld\w{h}\rld$; differentiating with respect to $t$ at $t=0$ gives $\delta\w{R}\lld\Lie{\xi}\w{h}\rld = \Lie{\xi} \, \delta\w{R}\lld\w{h}\rld = 0$.
@@ -825,7 +849,9 @@ The trace of $\bar{\w{h}}'$ is then $\bar{h}' = \mathrm{Re}[ (- A'_{00} + A'_{11
 All the conditions (\ref{e:lin:TT_cond}) are fulfilled, the last one being the Lorenz gauge condition $\partial^\mu h'_{\mu i} = 0$ in which $h'_{0i} = 0$. The only non-vanishing components are $h'_{11} = - h'_{22}$ and $h'_{12} = h'_{21}$, as given by (\ref{e:lin:TT_components}).
 \end{proof}
 
-By linear superposition (Fourier transform with respect to $t-z$), the result extends to any plane wave propagating in the $z$ direction, i.e. to any solution of the form $\bar{h}_{\alpha\beta} = \bar{h}_{\alpha\beta}(t-z)$: in the TT gauge, it is entirely described by
+The result extends to any plane wave propagating in the $z$ direction, i.e. to any solution of the form $\bar{h}_{\alpha\beta} = A_{\alpha\beta}(u)$ with $u := t-z$, provided that it vanishes for $u\to-\infty$ (wave packet). Indeed, the Lorenz condition is then $\D ( A_{\alpha 0} + A_{\alpha 3} ) / \D u = 0$, which gives back (\ref{e:lin:A_Lorenz}),
+and the above proof can be repeated with $\xi_\alpha = c_\alpha(u)$, the quantities $\mathrm{i}\omega C_\alpha \mathrm{e}^{\mathrm{i} q_\mu x^\mu}$ being replaced by $- \D c_\alpha / \D u$ everywhere; the four conditions on the $C_\alpha$'s become four first-order ordinary differential equations for the functions $c_\alpha(u)$, which are solved by a mere integration.
+Hence, in the TT gauge, any such wave is entirely described by
 two arbitrary functions $h_+(t-z)$ and $h_\times(t-z)$. Hence the following fundamental result: \emph{a gravitational wave has two degrees of freedom per direction of propagation}, the two polarization states $+$ and $\times$, out of the ten components of $\w{h}$.
 The name \emph{transverse} stems from $h_{z\alpha} = 0$: the perturbation has components only in the plane orthogonal to the direction of propagation.
 
@@ -852,7 +878,7 @@ $v^\mu \nabla_\mu ( v^\nu \nabla_\nu z^\alpha ) = R^\alpha_{\ \, \rho\mu\nu} v^\
     \dderd{Z^i}{t} = \eps \, \delta R^i_{\ \, 00j} \, Z^j = - \eps \, \delta R_{0i0j} \, Z^j = \frac{\eps}{2} \, \ddot{h}_{ij} \, Z^j ,
 \ee
 where the last equality follows from (\ref{e:lin:Riemann_flat}) in the TT gauge, $\delta R_{0i0j} = - \frac{1}{2} \partial_t^2 h_{ij}$, and an overdot stands for the derivative of $h_+$ and $h_\times$ with respect to their argument.
-Equation~(\ref{e:lin:tidal}) shows that the gauge-invariant tensor $\delta\mathrm{\bf Riem}$ is the physical observable: a gravitational wave is a propagating tidal field. Integrating (\ref{e:lin:tidal}) twice for particles initially at relative rest, one gets
+Equation~(\ref{e:lin:tidal}) shows that the gauge-invariant tensor $\delta\mathrm{\bf Riem}$ is the physical observable: a gravitational wave is a propagating tidal field. Integrating (\ref{e:lin:tidal}) twice for particles at relative rest before the arrival of the wave (so that $h_{ij}$ and $\dot{h}_{ij}$ vanish initially), one gets
 $Z^i = Z^i_0 + \frac{\eps}{2} h_{ij} Z^j_0$ at first order, in agreement with (\ref{e:lin:proper_distance}).
 
 \begin{figure}
@@ -891,7 +917,7 @@ the $+$ polarization stretches the ring along the $x$-axis while squeezing it al
 
 \subsection{Weyl scalars of a plane wave} \label{s:lin:Psi4_wave}
 
-Let us introduce the null tetrad of Minkowski spacetime adapted to the direction of propagation (cf. Example~\ref{x:npf:tetrad_Mink}):
+Let us introduce the null tetrad of Minkowski spacetime adapted to the direction of propagation (a Cartesian analogue of the tetrad of Example~\ref{x:npf:tetrad_Mink}, with a symmetric normalization of $\wl$ and $\w{k}$):
 \be \label{e:lin:tetrad_wave}
     \wl = \frac{1}{\sqrt{2}} ( \wpar_t + \wpar_z ) , \qquad \w{k} = \frac{1}{\sqrt{2}} ( \wpar_t - \wpar_z ) , \qquad \w{m} = \frac{1}{\sqrt{2}} ( \wpar_x + \mathrm{i}\, \wpar_y ) .
 \ee
@@ -964,7 +990,7 @@ with $\delta\Gamma^\lambda_{\ \, \mu\nu}$ given in terms of $\w{h}$ by (\ref{e:l
 
 \begin{proof}
 The Ricci tensor is a smooth function of the metric and of its first and second derivatives, so that there exist a linear operator $\mathcal{D}_1$ and a symmetric bilinear operator $\mathcal{D}_2$, both depending on $\w{g}$, such that
-$\w{R}\lld\w{g} + \w{k}\rld = \w{R}\lld\w{g}\rld + \mathcal{D}_1 \lld \w{k} \rld + \frac{1}{2} \mathcal{D}_2 \lld \w{k},\w{k} \rld + \bigO(\w{k}^3)$ for any small symmetric tensor field $\w{k}$. With $\w{k} = \eps \, \w{h} + \frac{1}{2} \eps^2 \, \w{j} + \bigO(\eps^3)$, this gives
+$\w{R}\lld\w{g} + \w{\gamma}\rld = \w{R}\lld\w{g}\rld + \mathcal{D}_1 \lld \w{\gamma} \rld + \frac{1}{2} \mathcal{D}_2 \lld \w{\gamma},\w{\gamma} \rld + \bigO(\w{\gamma}^3)$ for any small symmetric tensor field $\w{\gamma}$. With $\w{\gamma} = \eps \, \w{h} + \frac{1}{2} \eps^2 \, \w{j} + \bigO(\eps^3)$, this gives
 \[
     \w{R}(\eps) = \w{R} + \eps \, \mathcal{D}_1 \lld \w{h} \rld + \frac{\eps^2}{2} \left( \mathcal{D}_1 \lld \w{j} \rld + \mathcal{D}_2 \lld \w{h},\w{h} \rld \right) + \bigO(\eps^3) .
 \]
@@ -985,8 +1011,17 @@ Equivalently, in terms of the linearized Einstein tensor, $\delta G_{\alpha\beta
 \be \label{e:lin:def_t_eff}
     t_{\alpha\beta} := - \frac{1}{8\pi} \left( R^{(2)}_{\alpha\beta} - \frac{1}{2} \, g^{\mu\nu} R^{(2)}_{\mu\nu} \, g_{\alpha\beta} \right) .
 \ee
-By the linearized Bianchi identity (Property~\ref{p:lin:lin_Bianchi}), $\nabla^\mu t_{\mu\alpha} = 0$ as soon as $\w{h}$ is a vacuum perturbation. One is thus tempted to interpret $\eps^2\, \w{t}$ as the energy-momentum tensor of the gravitational perturbation $\eps\w{h}$.
-However $\w{t}$ is not gauge-invariant: by (\ref{e:lin:gauge_j}) and (\ref{e:lin:delta_Ricci_pure_gauge}), a first-order gauge transformation modifies $\w{R}^{(2)}\lld\w{h}\rld$. This reflects a basic fact of general relativity, rooted in the equivalence principle: \emph{the energy of the gravitational field cannot be localized}.
+The tensor $\w{t}$ is divergence-free as soon as $\w{h}$ is a vacuum perturbation of a Ricci-flat background:
+\be \label{e:lin:div_t}
+    \nabla^\mu t_{\mu\alpha} = 0 .
+\ee
+To show it, consider the family $\w{g}(\eps) = \w{g} + \eps\w{h}$. Since $\w{R} = 0$ and $\delta\w{R}\lld\w{h}\rld = 0$, its Ricci tensor is $\w{R}(\eps) = \eps^2 \w{R}^{(2)} + \bigO(\eps^3)$, so that its Einstein tensor is
+$G_{\alpha\beta}(\eps) = \eps^2 ( R^{(2)}_{\alpha\beta} - \frac{1}{2} g^{\mu\nu} R^{(2)}_{\mu\nu} \, g_{\alpha\beta} ) + \bigO(\eps^3) = - 8\pi \eps^2 \, t_{\alpha\beta} + \bigO(\eps^3)$. As in the proof of Property~\ref{p:lin:lin_Bianchi}, the contracted Bianchi identity of $\w{g}(\eps)$ reads
+$g^{\mu\nu}(\eps) [ \nabla_\nu G_{\mu\alpha}(\eps) - Q^\sigma_{\ \, \nu\mu}(\eps) G_{\sigma\alpha}(\eps) - Q^\sigma_{\ \, \nu\alpha}(\eps) G_{\mu\sigma}(\eps) ] = 0$; since $\w{Q}(\eps) = \bigO(\eps)$ and $\w{G}(\eps) = \bigO(\eps^2)$, the coefficient of $\eps^2$ in this identity is
+$-8\pi \nabla^\mu t_{\mu\alpha}$, hence (\ref{e:lin:div_t}). One is thus tempted to interpret $\eps^2\, \w{t}$ as the energy-momentum tensor of the gravitational perturbation $\eps\w{h}$.
+However $\w{t}$ is not gauge-invariant. Indeed, under a gauge transformation, $\delta^2\w{R}$ is unchanged, by (\ref{e:lin:gauge_second}) with $\w{R} = 0$ and $\delta\w{R} = 0$, while $\w{j}$ transforms according to (\ref{e:lin:gauge_j}); given that $\delta\w{R}\lld\Lie{\zeta}\w{g}\rld = 0$
+[Eq.~(\ref{e:lin:delta_Ricci_pure_gauge})], the decomposition (\ref{e:lin:delta2_Ricci}) in the two gauges yields
+$\w{R}^{(2)}\lld\w{h} + \Lie{\xi}\w{g}\rld = \w{R}^{(2)}\lld\w{h}\rld - \delta\w{R}\lld\Lie{\xi}\w{h}\rld - \frac{1}{2} \delta\w{R}\lld\Lie{\xi}\Lie{\xi}\w{g}\rld$, and the last two terms do not vanish in general. This reflects a basic fact of general relativity, rooted in the equivalence principle: \emph{the energy of the gravitational field cannot be localized}.
 For waves of short wavelength however, a meaningful energy-momentum tensor emerges after an averaging process.
 
 \subsection{Short-wave approximation and averaging} \label{s:lin:Isaacson}
@@ -997,10 +1032,11 @@ the latter being such that the components of the Riemann tensor are at most of o
     \lambdabar \ll \mathcal{L} .
 \ee
 This is the \defin{short-wave approximation}\index{short-wave approximation}. One then introduces an averaging operation $\langle\cdot\rangle$ over spacetime regions of size $\ell$ such that $\lambdabar\ll\ell\ll\mathcal{L}$ (several wavelengths), tensors at different points being compared by parallel transport along geodesics;
-the precise definition, due to Brill and Hartle \cite{BrillH64} and Isaacson \cite{Isaac68b}, is not needed here. What matters are the following rules, which hold up to relative corrections of order $\lambdabar/\ell$ or $\ell/\mathcal{L}$ and that we shall admit:
+the precise definition, due to Brill and Hartle \cite{BrillH64} and Isaacson \cite{Isaac68b}, is not needed here. What matters are the following rules, which hold up to small relative corrections, of order $\lambdabar/\ell$ or $\ell/\mathcal{L}$, and that we shall admit:
 \begin{enumerate}
 \item[(R1)] the average of a total derivative of a tensor built from $\w{h}$ is negligible: $\langle \nabla_\mu S^{\cdots}_{\ \ \cdots} \rangle \simeq 0$; consequently, one may ``integrate by parts'' under the average: $\langle A \, \nabla_\mu B \rangle \simeq - \langle \nabla_\mu A \; B \rangle$;
-\item[(R2)] covariant derivatives of $\w{h}$ commute under the average, since their commutator involves the Riemann tensor, of order $\mathcal{L}^{-2}$, instead of two derivatives of $\w{h}$, of order $\lambdabar^{-2}$.
+\item[(R2)] covariant derivatives of $\w{h}$ commute under the average, since their commutator involves the Riemann tensor, of order $\mathcal{L}^{-2}$, instead of two derivatives of $\w{h}$, of order $\lambdabar^{-2}$;
+\item[(R3)] the averaging commutes with the covariant derivative: $\nabla_\mu \langle S^{\cdots}_{\ \ \cdots} \rangle \simeq \langle \nabla_\mu S^{\cdots}_{\ \ \cdots} \rangle$, the error being smaller by a factor of order $\ell/\mathcal{L}$ than $\langle \w{S} \rangle / \mathcal{L}$, the scale of variation of an averaged quantity being at least $\mathcal{L}$.
 \end{enumerate}
 Rule (R1) expresses that the average of a derivative reduces to a boundary term divided by the size of the averaging region: it is smaller by a factor $\lambdabar/\ell$ than the typical value of the derivative.
 For the same reason as in (R2), the Riemann term in the Lorenz-gauge field equation (\ref{e:lin:Einstein_Lorenz}) is negligible in the short-wave approximation, so that a vacuum perturbation obeys $\Box \bar{h}_{\alpha\beta} \simeq 0$.
@@ -1010,7 +1046,7 @@ Let $\w{h}$ be a vacuum perturbation of a Ricci-flat background, obeying the sho
 \be \label{e:lin:Lorenz_traceless}
     \nabla^\mu h_{\mu\alpha} = 0 \qand h = 0 .
 \ee
-Then, within the rules (R1) and (R2),
+Then, within the rules (R1)-(R3),
 \be \label{e:lin:average_R2}
     \langle R^{(2)}_{\alpha\beta} \rangle = - \frac{1}{4} \left\langle \nabla_\alpha h_{\mu\nu} \, \nabla_\beta h^{\mu\nu} \right\rangle \qand g^{\alpha\beta} \langle R^{(2)}_{\alpha\beta} \rangle = 0 ,
 \ee
@@ -1018,7 +1054,7 @@ so that the average of the tensor (\ref{e:lin:def_t_eff}) is
 \be \label{e:lin:T_GW}
     \encadre{ T^{\rm GW}_{\alpha\beta} := \langle t_{\alpha\beta} \rangle = \frac{1}{32\pi} \left\langle \nabla_\alpha h_{\mu\nu} \, \nabla_\beta h^{\mu\nu} \right\rangle } .
 \ee
-$\w{T}^{\rm GW}$ is called the \defin{Isaacson energy-momentum tensor}\index{Isaacson energy-momentum tensor}\index{energy-momentum tensor!of gravitational waves} of the gravitational wave $\w{h}$. It is traceless and divergence-free: $g^{\mu\nu} T^{\rm GW}_{\mu\nu} = 0$ and $\nabla^\mu T^{\rm GW}_{\mu\alpha} = 0$.
+$\w{T}^{\rm GW}$ is called the \defin{Isaacson energy-momentum tensor}\index{Isaacson energy-momentum tensor}\index{energy-momentum tensor!of gravitational waves} of the gravitational wave $\w{h}$. It is traceless and divergence-free at the order of the approximation: $g^{\mu\nu} T^{\rm GW}_{\mu\nu} \simeq 0$ and $\nabla^\mu T^{\rm GW}_{\mu\alpha} \simeq 0$.
 \end{tprop}
 
 \begin{proof}
@@ -1046,18 +1082,14 @@ Only the second term survives, which gives the first part of (\ref{e:lin:average
     - \frac{1}{4} \langle \nabla_\alpha h_{\mu\nu} \nabla^\alpha h^{\mu\nu} \rangle \simeq \frac{1}{4} \langle h_{\mu\nu} \Box h^{\mu\nu} \rangle \simeq 0 ,
 \]
 hence the second part of (\ref{e:lin:average_R2}), and (\ref{e:lin:T_GW}) follows from (\ref{e:lin:def_t_eff}). The vanishing of the trace of
-$\w{T}^{\rm GW}$ has just been established. Regarding the divergence,
-\[
-    \nabla^\alpha \langle \nabla_\alpha h_{\mu\nu} \nabla_\beta h^{\mu\nu} \rangle \simeq \langle \Box h_{\mu\nu} \, \nabla_\beta h^{\mu\nu} \rangle + \langle \nabla_\alpha h_{\mu\nu} \nabla^\alpha \nabla_\beta h^{\mu\nu} \rangle
-    \simeq 0 + \frac{1}{2} \langle \nabla_\beta ( \nabla_\alpha h_{\mu\nu} \nabla^\alpha h^{\mu\nu} ) \rangle \simeq 0 ,
-\]
-where we have used the fact that the averaging commutes with the covariant derivative at the considered order, then (R2) and finally (R1).
+$\w{T}^{\rm GW}$ has just been established. Regarding the divergence, we cannot rely on (R1), which would only show that $\nabla^\mu T^{\rm GW}_{\mu\alpha}$ is small with respect to $T^{\rm GW}/\lambdabar$, a property shared by any averaged quantity. We use instead the exact identity (\ref{e:lin:div_t}) and the rule (R3):
+$\nabla^\mu T^{\rm GW}_{\mu\alpha} = \nabla^\mu \langle t_{\mu\alpha} \rangle \simeq \langle \nabla^\mu t_{\mu\alpha} \rangle = 0$, which means that $\nabla^\mu T^{\rm GW}_{\mu\alpha}$ is negligible with respect to $T^{\rm GW}/\mathcal{L}$.
 \end{proof}
 
 \begin{remark}
-The gauge (\ref{e:lin:Lorenz_traceless}) is the curved-background generalization of the TT gauge of Sec.~\ref{s:lin:TT} (without the condition $h_{0\alpha} = 0$, which is not covariant). On a Ricci-flat background, it can be reached from the Lorenz gauge by a residual gauge transformation (\ref{e:lin:residual_gauge}):
-by (\ref{e:lin:gauge_h}), $h' = h + 2\nabla_\mu\xi^\mu$ and, for $\Box\xi_\alpha = 0$ and $R_{\alpha\beta}=0$, both $h$ and $\nabla_\mu\xi^\mu$ obey the homogeneous scalar wave equation, so that it suffices to choose the initial data of $\w{\xi}$ on a Cauchy surface in such a way that $h'$ and its time derivative vanish there
-(see \S~35.4 of Ref.~\cite{MisneTW73} for details).
+The gauge (\ref{e:lin:Lorenz_traceless}) is the curved-background generalization of the TT gauge of Sec.~\ref{s:lin:TT} (without the condition $h_{0\alpha} = 0$, which is not covariant). For a vacuum perturbation of a Ricci-flat background, it can be reached from the Lorenz gauge by a residual gauge transformation (\ref{e:lin:residual_gauge}). The idea is the following: by (\ref{e:lin:gauge_h}), $h' = h + 2\nabla_\mu\xi^\mu$ and, for $\Box\xi_\alpha = 0$ and $R_{\alpha\beta}=0$,
+both $h$ [trace of (\ref{e:lin:Einstein_Lorenz})] and $\nabla_\mu\xi^\mu$ obey the homogeneous scalar wave equation, so that $h'$ vanishes everywhere if $h'$ and its time derivative vanish on a Cauchy surface. That the initial data of $\w{\xi}$ can be chosen to this aim requires
+an argument that we shall not give here; we admit this result, referring to Isaacson's article \cite{Isaac68a}.
 \end{remark}
 
 Isaacson \cite{Isaac68b} has shown moreover that, within the short-wave approximation, the tensor $\w{T}^{\rm GW}$ is gauge-invariant, i.e. that $\langle t_{\alpha\beta} \rangle$ takes the same value in all gauges at leading order in $\lambdabar/\mathcal{L}$, the general expression,
@@ -1105,7 +1137,7 @@ and the averaged second-order Ricci tensor (\ref{e:lin:average_R2}) for plane wa
 
 \section{Going further}
 
-The geometrical formulation of perturbation theory in terms of one-parameter families of spacetimes and identification maps is due to Sachs and to Stewart and Walker \cite{StewaW74}; its extension to higher orders is discussed by Bruni et al. \cite{BruniMMS97}. Chapter~7 of Wald's textbook \cite{Wald84} offers a concise presentation
+The geometrical formulation of perturbation theory in terms of one-parameter families of spacetimes and identification maps is due to Stewart and Walker \cite{StewaW74}, building on earlier work by Sachs; its extension to higher orders is discussed by Bruni et al. \cite{BruniMMS97}. Chapter~7 of Wald's textbook \cite{Wald84} offers a concise presentation
 of the first-order theory. For linearized gravity on a flat background and gravitational waves, see Chaps.~18 and 35 of Misner, Thorne and Wheeler \cite{MisneTW73}, the review article by Flanagan and Hughes \cite{FlanaH05}, the monograph by Maggiore \cite{Maggi07}, whose first chapter
 contains a detailed derivation of the effective energy-momentum tensor, and the textbook by Poisson and Will \cite{PoissW14}. The symplectic structure of linearized gravity and the canonical energy are discussed in depth by Hollands and Wald \cite{HollaW13}, in connection with black hole stability; see also \IChap{s:tha}.
 Perturbation theory specialized to black hole backgrounds is the subject of the next chapters; a recent review covering both first- and second-order perturbations in view of the self-force problem is Ref.~\cite{PoundW21}.
@@ -1113,8 +1145,8 @@ Perturbation theory specialized to black hole backgrounds is the subject of the 
 \begin{hist}
 Linearized general relativity was developed by Albert Einstein\index[pers]{Einstein, A.} in 1916, a few months after the completion of the theory, with the weak-field expansion of the metric about the Minkowski one, the use of the trace-reversed perturbation and of the gauge condition (\ref{e:lin:Lorenz}),
 and the prediction of gravitational waves; his 1918 article corrected an error of the first one and contains the quadrupole formula. The gauge condition is named after Ludvig Lorenz\index[pers]{Lorenz, L.}, who introduced its electromagnetic analogue in 1867 (and not after Hendrik A. Lorentz, to whom it is often attributed);
-in the gravitational context, it is also associated with the names of Théophile De Donder\index[pers]{De Donder, T.}, Cornelius Lanczos and David Hilbert, who considered the equivalent harmonic coordinate condition.
-The physical reality of gravitational waves was debated for decades, the gauge freedom making it difficult to disentangle physical effects from coordinate ones. The issue was settled in the late 1950s, notably by Felix Pirani\index[pers]{Pirani, F.A.E.}, who pointed out in 1956-1957 that the Riemann tensor, via the geodesic deviation equation,
+in the gravitational context, it is also associated with the names of David Hilbert, who used it in linearized gravity in 1917, and of Théophile De Donder\index[pers]{De Donder, T.} and Cornelius Lanczos, who introduced in the early 1920s the harmonic coordinate condition, of which it is the linearization.
+The physical reality of gravitational waves was debated for decades, the gauge freedom making it difficult to disentangle physical effects from coordinate ones. The issue was settled in the late 1950s, notably by Felix Pirani\index[pers]{Pirani, F.A.E.}, who pointed out in 1957 that the Riemann tensor, via the geodesic deviation equation,
 provides a coordinate-independent description of the effect of a wave on test particles \cite{Piran57}, and by Hermann Bondi and his collaborators, whose work will be described in Chap.~\fwdref{s:bon}{10}.
 The operator (\ref{e:lin:def_Lichne}) was introduced by André Lichnerowicz\index[pers]{Lichnerowicz, A.} in 1961 \cite{Lichn61}. The energy carried by short-wavelength gravitational waves on a curved background was analyzed in 1964 by Dieter Brill\index[pers]{Brill, D.R.} and James Hartle\index[pers]{Hartle, J.B.} \cite{BrillH64},
 who introduced the averaging scheme, and in 1968 by Richard Isaacson\index[pers]{Isaacson, R.A.} \cite{Isaac68a,Isaac68b}, who obtained the effective energy-momentum tensor (\ref{e:lin:T_GW}) and proved its gauge invariance.

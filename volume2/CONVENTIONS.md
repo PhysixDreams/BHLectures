@@ -39,3 +39,13 @@
 
 ## Still to be fixed
 - Normalization and phase of spin-weighted spherical harmonics (Appendix A).
+
+## Perturbation theory (Chapter 2)
+- Expansion g(ε) = g + ε h + ½ ε² j; δT := dT/dε|₀, δ²T := d²T/dε²|₀; indices raised with the background metric; δ(g^{αβ}) = −h^{αβ}.
+- Gauge: h′ = h + £_ξ g = h + ∇ξ + ∇ξ (generator ξ of Φ_ε = φ_ε⁻¹∘ψ_ε); j′ = j + 2£_ξ h + £_ξ£_ξ g + £_ζ g.
+- Trace reversal h̄ = h − ½ h g (overbar on h is never complex conjugation); V_α := ∇^μ h̄_{μα}; Lorenz gauge V = 0.
+- Lichnerowicz operator Δ_L h_{αβ} = −□h_{αβ} − 2R_{αμβν}h^{μν} + R_α^μ h_{μβ} + R_β^μ h_{μα}; δR_{αβ} = ½Δ_L h_{αβ} + ∇_(α V_β).
+- R⁽²⁾[h] := coefficient of ε² in Ric[g + εh]; δ²Ric = δRic[j] + 2R⁽²⁾[h]; t_{αβ} := −(1/8π)(R⁽²⁾_{αβ} − ½ g_{αβ} g^{μν}R⁽²⁾_{μν}); T^GW = ⟨t⟩.
+- Maxwell scalars φ₀ = F(ℓ,m), φ₁ = ½[F(ℓ,k) + F(m̄,m)], φ₂ = F(m̄,k); scalar-field mass parameter μ_s; reduced wavelength ƛ.
+- Symplectic current w^α = (1/16π) P^{αβγδμν}(h₂_{βγ}∇_δ h₁_{μν} − h₁_{βγ}∇_δ h₂_{μν}), P = half of Vol. 1's P; W_Σ = −∫ w·n dV; canonical energy W_Σ[h, £_ξ h].
+- Plane wave along z in TT gauge: h_xx = −h_yy = h₊(t−z), h_xy = h×(t−z); tetrad ℓ = (∂t+∂z)/√2, k = (∂t−∂z)/√2, m = (∂x+i∂y)/√2; δΨ₄ = −(ḧ₊ − iḧ×).

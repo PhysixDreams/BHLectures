@@ -22,6 +22,11 @@
 | 2026-12-14 | 1 (npf) | Kerr in a class I+II rotated tetrad (all Ψₙ ≠ 0): 8 vacuum Bianchi identities as printed + 18 field equations | `sage/npf_concrete.py` part D | OK, residual 2e-40 |
 | 2026-12-14 | 1 (npf) | independent review of the whole chapter by a separate reviewer (no access to the drafting): 16 findings (1 false literature claim, 1 overstated corollary, 4 gaps, 10 minor), no error found in any formula or proof step | review report | all 16 addressed (see below) |
 | 2026-12-14 | 1 (npf) | bibliography: 15 new entries checked against Crossref (DOI, authors, title, journal, volume, page); 7 entries copied verbatim from Vol. 1 | Crossref API | OK; not checked online: original (non-DOI) citations of Petrov 1954 (Uch. Zapiski Kazan) and Goldberg–Sachs 1962 (Acta Phys. Polon.) — quoted from memory alongside their verified GRG republications |
+| 2026-12-14 | 2 (lin) | δΓ, d²Γ/dε², δRiem, δRic (two forms), δR, δG, δRic[£_ξ g] = £_ξ Ric, V′ = V + □ξ + Ric·ξ, R⁽²⁾ (compact form) on a generic non-vacuum metric; δG on Ricci-flat background, linearized Bianchi identity, ∇·w = (h₂·δG[h₁] − h₁·δG[h₂])/16π and w = δ₁θ(h₂) − δ₂θ(h₁) on Schwarzschild | `sage/lin_check.py` (mpmath, 40 digits) | OK, residuals < 1e-38 |
+| 2026-12-14 | 2 (lin) | NP Maxwell equations with sources (as −½ (div ± cyclic) combinations), tetrad components of F and T | `sage/lin_maxwell_np.py` (formal, spin coefficients as symbols) | OK |
+| 2026-12-14 | 2 (lin) | second-order gauge transformation, TT reduction, Ψ₀…Ψ₄ of a plane wave, rotation law, ⟨R⁽²⁾⟩ and T^GW for plane waves | `sage/lin_flat.py` (symbolic) | OK |
+| 2026-12-14 | 2 (lin) | independent review by a separate reviewer with its own code (Taylor-series curvature code, NP Maxwell on a generic tetrad, Isaacson general-gauge formula on plane waves): no wrong formula, sign or factor; 17 findings (1 wording error, 8 gaps, 8 minor) | review report | all addressed (see below) |
+| 2026-12-14 | 2 (lin) | bibliography: 9 new entries checked against Crossref; 4 copied verbatim from Vol. 1 | Crossref API | OK |
 
 ## Review findings on Chapter 1 and their resolution (14 Dec 2026)
 1. Killing tensor "general feature of type D vacuum spacetimes" — false as stated (Walker–Penrose give a *conformal* Killing tensor in general). **Fixed**: statement restricted to what Walker–Penrose prove.
@@ -31,6 +36,19 @@
 5. Two facts on tetrad changes used but not proved. **Fixed**: new Property "general change of null tetrad" with proof.
 6. Link with Vol. 1's "doubly degenerate principal null direction" not established. **Fixed**: new remark with proof of the equivalence with Ψ₀ = Ψ₁ = 0.
 7–16. Minor points (bookkeeping of where Ricci-flatness is used, sign of Im part in the cube root of −m/Ψ₂, axis excluded from the tetrad domain, notation clashes ω/σ_ab/m^θ, counting sentence, future-directedness and m ↔ m̄ in Goldberg–Sachs, class-I invariance wording, figure caption, Debever–Penrose terminology, description of the numerical tests). **All fixed.**
+
+## Review findings on Chapter 2 and their resolution (14 Dec 2026)
+1. Proof of the symplectic-current property: spurious factor "16π" in a sentence. **Fixed.**
+2. Identity ω = w·ε only "checked by computer" (and unproved in Vol. 1). **Fixed**: full hand derivation added (variation of √−g H^α, cancellation of the connection terms, identification of the five terms of P).
+3. ∇·T^GW ≃ 0 derived from rule (R1), which is too weak at the relevant accuracy. **Fixed**: now derived from the exact identity ∇·t = 0 and a new admitted rule (R3) (averaging commutes with ∇).
+4. ∇·t = 0 attributed to the linearized Bianchi identity (would require existence of a second-order solution). **Fixed**: proved from the Bianchi identity of g + εh at order ε²; gauge non-invariance of R⁽²⁾ made explicit.
+5. Flows of non-complete vector fields used as global diffeomorphisms. **Fixed**: generators with compact support; Stewart–Walker equivalence argued by locality of the Lie derivative.
+6. NP Maxwell equations delegated to computer algebra. **Flagged** explicitly as computer-assisted in the proof.
+7. Remark on the gauge ∇·h = 0, h = 0 on a curved background: hidden constraint on the initial data of ξ, wrong MTW section. **Fixed**: restricted to vacuum perturbations, result explicitly admitted (ref. Isaacson I).
+8. Integration of the tidal equation: missing initial condition. **Fixed.**
+9. □V = 0 asserted in a remark. **Fixed**: two-line proof added.
+10. n ≥ 2 → n ≥ 3. **Fixed.**
+11–17. Minor: symbol clashes (small tensor k → γ, pure-gauge generator vs Killing vector, current j vs δ²g noted), definition of ζ by second derivative, extension of the TT reduction to arbitrary profiles without Fourier transform, Im φ₁, orientation of Σ, Cartesian vs spherical Minkowski tetrad, history (Hilbert/De Donder/Lanczos, Sachs, Pirani date). **All fixed**; remaining tolerated clashes: ζ^i (coordinate separation) vs ζ (second-order generator), P^α vs P^{αβγδμν}, n^i/n vs dimension n, φ_ε/ψ_ε vs Maxwell scalars — all local and unambiguous in context.
 
 ## Discrepancies with the literature
 (none: the 18 field equations, 8 Bianchi identities and 4 commutators coincide with the standard forms of Newman–Penrose/Chandrasekhar once κ → ϰ, ρ → ϱ, Δ → △, n → k, Λ → R/24)
