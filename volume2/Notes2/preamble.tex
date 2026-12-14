@@ -259,5 +259,6 @@ fonttitle=\bfseries, fontupper=\small}
 \newcommand{\thorn}{\mbox{\rm\symbol{254}}}  % GHP operator thorn (T1 encoding)
 % forward reference to a chapter not yet written: \fwdref{label}{number}
 \makeatletter
+\providecommand{\lambdabar}{{\mkern0.75mu\mathchar '26\mkern -9.75mu\lambda}} % reduced wavelength
 \newcommand{\fwdref}[2]{\@ifundefined{r@#1}{#2}{\ref{#1}}}
 \makeatother
