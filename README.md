@@ -22,3 +22,7 @@ Content:
 - [gyoto](https://github.com/egourgoulhon/BHLectures/tree/master/gyoto): XML input files for Gyoto
 computations
 - [sage](https://github.com/egourgoulhon/BHLectures/tree/master/sage): SageMath notebooks
+
+---
+
+**Volume 2** (*Perturbations, interactions and quantum aspects*, by Franck Philippe, written with the assistance of the AI model Claude Fable) is developed in the [`volume2/`](volume2/) directory of this repository. It is a personal project: Éric Gourgoulhon, author of the lecture notes above (Volume 1), has taken no part in it and bears no responsibility for its content.

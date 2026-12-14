@@ -1,0 +1,1804 @@
+\chapter{Null tetrads, spin coefficients and algebraically special spacetimes}
+\label{s:npf}
+
+\minitoc
+
+\section{Introduction}
+
+In \VolI, null vectors have been ubiquitous: the event horizon of a black hole is a null
+hypersurface, ruled by null geodesics (\IChap{s:glo}); its geometry is described by means of a
+null normal $\wl$ and a transverse null vector $\w{k}$ (\IChap{s:def});
+the Kerr spacetime is pervaded by two congruences of principal null geodesics
+(\ISec{s:ker:principal_geod}).
+Null directions play an even more central role in the study of the \emph{perturbations} of black holes,
+which is the subject of Parts~I to III of this volume: gravitational waves propagate
+along null geodesics, and the equations governing the perturbations of the Kerr black hole, which
+look intractable when written in terms of metric components,
+become remarkably simple when projected onto a vector frame adapted to the
+principal null directions.
+
+The appropriate tool is the \emph{Newman-Penrose formalism}, which is a tetrad formalism
+based on a frame made of four null vectors: two real ones, $\wl$ and $\w{k}$, and two
+complex conjugate ones, $\w{m}$ and $\bar{\w{m}}$. In this formalism, the Levi-Civita connection is encoded
+in twelve complex scalar fields, the \emph{spin coefficients}, the Weyl tensor in five complex
+scalar fields, the \emph{Weyl scalars}, and the equations of general relativity become a system
+of first-order equations for these scalars.
+The purpose of this chapter is to set up this formalism, with all sign conventions adapted to those
+of \VolI\ [in particular the metric signature $(-,+,+,+)$], and to derive its first consequences:
+the Petrov classification of the Weyl tensor, the Goldberg-Sachs theorem and the special properties of
+vacuum spacetimes of Petrov type D, to which the Schwarzschild and Kerr black holes belong.
+
+The chapter is organized as follows. Null tetrads and their Lorentz transformations are introduced in
+Sec.~\ref{s:npf:tetrads}. The spin coefficients are defined in Sec.~\ref{s:npf:spin_coef}, where their
+geometrical meaning is related to the concepts of expansion, shear and non-affinity coefficient
+introduced in \IChap{s:def}. Sec.~\ref{s:npf:curvature} deals with the curvature and
+establishes the Newman-Penrose field equations. The behaviour of all these
+quantities under a change of tetrad is studied in Sec.~\ref{s:npf:GHP}, which leads to the
+Geroch-Held-Penrose formalism. The Petrov classification is presented in Sec.~\ref{s:npf:Petrov}
+and the Goldberg-Sachs theorem is proved in Sec.~\ref{s:npf:Goldberg_Sachs}. Finally,
+Sec.~\ref{s:npf:Kerr} applies the whole machinery to the Kerr spacetime.
+
+Throughout this chapter, $(\M,\w{g})$ is a spacetime of dimension 4.
+All the algebraic manipulations of this chapter, which are lengthy but
+straightforward, have been checked by computer algebra; the corresponding scripts are described in
+Sec.~\ref{s:npf:computer}.
+
+\section{Null tetrads} \label{s:npf:tetrads}
+
+\subsection{Definition and first properties} \label{s:npf:def_tetrad}
+
+At a point $p\in\M$, let us consider the complexified tangent space
+$T_p\M\otimes\mathbb{C}$, the elements of which are the complex combinations
+$\w{z} = \w{u} + \mathrm{i} \w{v}$ of two vectors $\w{u},\w{v} \in T_p\M$, called respectively the
+\emph{real part} and the \emph{imaginary part} of $\w{z}$.
+The \defin{complex conjugate}\index{complex!conjugate vector} of $\w{z}$ is $\bar{\w{z}} := \w{u} - \mathrm{i} \w{v}$ and $\w{z}$ is said to be \emph{real}
+iff $\bar{\w{z}} = \w{z}$, i.e. iff $\w{z} \in T_p\M$. The metric tensor $\w{g}$ is extended to $T_p\M\otimes\mathbb{C}$
+by complex bilinearity (not sesquilinearity):
+\be \label{e:npf:g_complex}
+    \w{g}(\w{u}+ \mathrm{i}\w{v}, \w{u}'+ \mathrm{i}\w{v}') :=
+    \w{g}(\w{u},\w{u}') - \w{g}(\w{v},\w{v}')
+    + \mathrm{i} \left[ \w{g}(\w{u},\w{v}') + \w{g}(\w{v},\w{u}') \right] .
+\ee
+As in \VolI, we shall often denote the scalar product by a dot: $\w{z}\cdot\w{z}' := \w{g}(\w{z},\w{z}')$.
+It follows from (\ref{e:npf:g_complex}) that
+\be \label{e:npf:conj_scal_prod}
+    \overline{\w{z}\cdot\w{z}'} = \bar{\w{z}}\cdot\bar{\w{z}}' .
+\ee
+All tensorial operations (tensor product, contraction, covariant derivative, Lie derivative) are
+extended to complex tensor fields by linearity.
+
+\begin{tdef}{null tetrad}{npf:null_tetrad}
+A \defin{null tetrad}\index{null!tetrad}\index{tetrad!null --} (or \defin{complex null tetrad}\index{complex!null tetrad}, or \defin{Newman-Penrose tetrad}\index{Newman-Penrose!tetrad})
+at a point $p\in\M$ is a basis $(\wl,\w{k},\w{m},\bar{\w{m}})$ of the complexified tangent space
+$T_p\M\otimes\mathbb{C}$ such that
+\begin{itemize}
+\item $\wl$ and $\w{k}$ are real and future-directed;
+\item $\bar{\w{m}}$ is the complex conjugate of $\w{m}$;
+\item the only non-vanishing scalar products among the four vectors are
+\be \label{e:npf:tetrad_scal_prod}
+    \encadre{ \wl\cdot\w{k} = -1 } \qand \encadre{ \w{m}\cdot\bar{\w{m}} = 1 } .
+\ee
+\end{itemize}
+A \defin{null tetrad field} on an open subset $\mathscr{U}\subset\M$ is a quadruplet of smooth
+(complex) vector fields $(\wl,\w{k},\w{m},\bar{\w{m}})$ that
+forms a null tetrad at each point of $\mathscr{U}$.
+\end{tdef}
+
+Explicitly, the last condition means that, in addition to (\ref{e:npf:tetrad_scal_prod}),
+\be \label{e:npf:tetrad_null}
+    \wl\cdot\wl = 0, \quad \w{k}\cdot\w{k} = 0, \quad \w{m}\cdot\w{m} = 0,
+    \quad \bar{\w{m}}\cdot\bar{\w{m}} = 0
+\ee
+and
+\be \label{e:npf:tetrad_ortho}
+    \wl\cdot\w{m} = 0, \quad \wl\cdot\bar{\w{m}} = 0,
+    \quad \w{k}\cdot\w{m} = 0, \quad \w{k}\cdot\bar{\w{m}} = 0 .
+\ee
+Equation (\ref{e:npf:tetrad_null}) shows that the four vectors of the tetrad are null, hence the name.
+Note that a non-zero vector cannot be at the same time real, null and orthogonal to two
+linearly independent null vectors $\wl$ and $\w{k}$: the real vectors orthogonal to both $\wl$ and $\w{k}$ form a
+2-plane on which $\w{g}$ is positive definite. This is why complex vectors are required to
+complete $(\wl,\w{k})$ into a basis made of null vectors only.
+
+\begin{notation}
+We follow \VolI\ in denoting by $\wl$ and $\w{k}$ two null vectors normalized by $\wl\cdot\w{k}=-1$
+[cf. \IEq{e:def:k_el_minus_one}].
+Most of the literature on the Newman-Penrose formalism denotes by $\w{n}$ the vector called $\w{k}$ here; in \VolI\ and in the present volume,
+$\w{n}$ stands for a unit normal to a hypersurface and $n$ for the spacetime dimension.
+\end{notation}
+
+\begin{tprop}{null tetrad from an orthonormal tetrad}{npf:tetrad_from_ortho}
+Let $(\w{e}_0,\w{e}_1,\w{e}_2,\w{e}_3)$ be an orthonormal basis of $T_p\M$, with $\w{e}_0$ timelike and
+future-directed. Then the vectors
+\be \label{e:npf:tetrad_from_ortho}
+  \begin{array}{ll}
+    \displaystyle \wl := \frac{1}{\sqrt{2}} \left( \w{e}_0 + \w{e}_1 \right) , \qquad &
+    \displaystyle \w{k} := \frac{1}{\sqrt{2}} \left( \w{e}_0 - \w{e}_1 \right) , \\[2ex]
+    \displaystyle \w{m} := \frac{1}{\sqrt{2}} \left( \w{e}_2 + \mathrm{i}\, \w{e}_3 \right) , \qquad &
+    \displaystyle \bar{\w{m}} := \frac{1}{\sqrt{2}} \left( \w{e}_2 - \mathrm{i}\, \w{e}_3 \right)
+  \end{array}
+\ee
+form a null tetrad. Conversely, any null tetrad $(\wl,\w{k},\w{m},\bar{\w{m}})$ defines an orthonormal basis
+by
+\be \label{e:npf:ortho_from_tetrad}
+  \begin{array}{ll}
+    \displaystyle \w{e}_0 = \frac{1}{\sqrt{2}} \left( \wl + \w{k} \right) , \qquad &
+    \displaystyle \w{e}_1 = \frac{1}{\sqrt{2}} \left( \wl - \w{k} \right) , \\[2ex]
+    \displaystyle \w{e}_2 = \frac{1}{\sqrt{2}} \left( \w{m} + \bar{\w{m}} \right) , \qquad &
+    \displaystyle \w{e}_3 = \frac{1}{\mathrm{i}\sqrt{2}} \left( \w{m} - \bar{\w{m}} \right) .
+  \end{array}
+\ee
+\end{tprop}
+
+\begin{proof}
+Using $\w{e}_0\cdot\w{e}_0 = -1$, $\w{e}_i\cdot\w{e}_i = 1$ for $i\in\{1,2,3\}$ and
+$\w{e}_\alpha\cdot\w{e}_\beta = 0$ for $\alpha\neq\beta$, we get
+$\wl\cdot\wl = \frac{1}{2}(-1 + 1) = 0$, $\w{k}\cdot\w{k} = \frac{1}{2}(-1 + 1) = 0$,
+$\wl\cdot\w{k} = \frac{1}{2}(-1 - 1) = -1$,
+$\w{m}\cdot\w{m} = \frac{1}{2}(1 + \mathrm{i}^2) = 0$,
+$\w{m}\cdot\bar{\w{m}} = \frac{1}{2}(1 - \mathrm{i}^2) = 1$, while $\wl$ and $\w{k}$, which belong to
+$\mathrm{Span}(\w{e}_0,\w{e}_1)$, are orthogonal to $\w{m}$ and $\bar{\w{m}}$, which belong to
+the complexification of $\mathrm{Span}(\w{e}_2,\w{e}_3)$. Moreover,
+$\wl$ and $\w{k}$ are future-directed, since $\w{e}_0\cdot\wl = \w{e}_0\cdot\w{k} = -1/\sqrt{2} < 0$
+(cf. \ISec{s:fra:time_orientation}).
+The converse is obtained by inverting the linear system (\ref{e:npf:tetrad_from_ortho}); the orthonormality of
+the vectors (\ref{e:npf:ortho_from_tetrad}) follows from (\ref{e:npf:tetrad_scal_prod})-(\ref{e:npf:tetrad_ortho}) by a
+computation similar to the above one.
+\end{proof}
+
+Since orthonormal bases exist at any point, so do null tetrads.
+Null tetrad fields exist on any open subset of $\M$ where an orthonormal frame field exists, for instance on the domain
+of any coordinate chart.
+
+\begin{tprop}{metric tensor in terms of a null tetrad}{npf:metric_tetrad}
+Let $(\wl,\w{k},\w{m},\bar{\w{m}})$ be a null tetrad and $(\uu{\el},\uu{k},\uu{m},\uu{\bar{m}})$ the
+1-forms associated to its vectors by metric duality.
+The basis of $T^*_p\M\otimes\mathbb{C}$ dual to $(\wl,\w{k},\w{m},\bar{\w{m}})$ is
+$(-\uu{k}, -\uu{\el}, \uu{\bar{m}}, \uu{m})$, so that any vector $\w{v}$ is expanded as
+\be \label{e:npf:expansion_vector}
+    \encadre{ \w{v} = - (\w{k}\cdot\w{v}) \, \wl - (\wl\cdot\w{v}) \, \w{k}
+        + (\bar{\w{m}}\cdot\w{v}) \, \w{m} + (\w{m}\cdot\w{v}) \, \bar{\w{m}} } .
+\ee
+Moreover, the metric tensor is expressed as
+\be \label{e:npf:metric_tetrad}
+    \encadre{ \w{g} = - \uu{\el}\otimes\uu{k} - \uu{k}\otimes\uu{\el}
+    + \uu{m}\otimes\uu{\bar{m}} + \uu{\bar{m}}\otimes\uu{m} } ,
+\ee
+i.e. in index notation
+\be \label{e:npf:metric_tetrad_index}
+    g_{\alpha\beta} = - \el_\alpha k_\beta - k_\alpha \el_\beta + m_\alpha \bar{m}_\beta
+    + \bar{m}_\alpha m_\beta .
+\ee
+\end{tprop}
+
+\begin{proof}
+By the very definition of metric duality, $\langle \uu{k}, \w{v} \rangle = \w{k}\cdot\w{v}$ for any vector $\w{v}$, and similarly for
+the three other 1-forms. The scalar products (\ref{e:npf:tetrad_scal_prod})-(\ref{e:npf:tetrad_ortho}) then yield
+$\langle -\uu{k}, \wl \rangle = 1$, $\langle -\uu{k}, \w{k} \rangle = 0$,
+$\langle -\uu{k}, \w{m} \rangle = 0$ and $\langle -\uu{k}, \bar{\w{m}} \rangle = 0$, which shows that
+$-\uu{k}$ is the first element of the dual basis. The same reasoning applies to $-\uu{\el}$, $\uu{\bar{m}}$ and
+$\uu{m}$. Equation (\ref{e:npf:expansion_vector}) is nothing but the expansion of $\w{v}$ on the tetrad, the components being obtained
+by applying the elements of the dual basis to $\w{v}$. Finally, to establish (\ref{e:npf:metric_tetrad}), it suffices to
+check that the bilinear forms in both sides take the same values on every pair of tetrad vectors. For instance, applying the right-hand side to $(\wl,\w{k})$ gives
+$- (\wl\cdot\wl)(\w{k}\cdot\w{k}) - (\w{k}\cdot\wl)(\wl\cdot\w{k}) + 0 + 0= -1 = \w{g}(\wl,\w{k})$ and
+applying it to $(\w{m},\bar{\w{m}})$ gives
+$0 + 0 + (\w{m}\cdot\w{m})(\bar{\w{m}}\cdot\bar{\w{m}}) + (\bar{\w{m}}\cdot\w{m}) (\w{m}\cdot\bar{\w{m}}) = 1 = \w{g}(\w{m},\bar{\w{m}})$;
+the eight other independent pairs are treated similarly.
+\end{proof}
+
+\begin{remark} \label{r:npf:q_projector}
+Comparing (\ref{e:npf:metric_tetrad}) with \IEq{e:def:q_g_k_l}, we see that
+\be \label{e:npf:q_m_mbar}
+    \w{q} = \uu{m}\otimes\uu{\bar{m}} + \uu{\bar{m}}\otimes\uu{m}
+\ee
+is the tensor field introduced in \ISec{s:def:spacelike_sections}:
+the endomorphism associated with $\w{q}$ by metric duality is the orthogonal projector onto the spacelike 2-plane orthogonal to both $\wl$ and $\w{k}$ and, whenever $\wl$ is normal to
+a null hypersurface $\Hor$ and $\w{k}$ is the transverse null normal to a cross-section $\Sp$ of $\Hor$,
+$\w{q}$ is the metric induced by $\w{g}$ on $\Sp$. In that case,
+the real and imaginary parts of $\w{m}$ are tangent to $\Sp$.
+A null tetrad can thus be considered as the \VolI\ pair $(\wl,\w{k})$ supplemented by a complex vector $\w{m}$ that encodes an orthonormal
+basis of the 2-plane orthogonal to $\wl$ and $\w{k}$.
+\end{remark}
+
+\begin{figure}
+\centerline{\begin{tikzpicture}[scale=1.25,>=latex]
+  % light cone
+  \draw[thick] (-2,2) -- (0,0) -- (2,2);
+  \draw[thick] (0,2) ellipse (2 and 0.45);
+  % vectors
+  \draw[->,very thick,Green4] (0,0) -- (1.5,1.5) node[right] {$\wl$};
+  \draw[->,very thick,red] (0,0) -- (-1.5,1.5) node[left] {$\w{k}$};
+  \draw[->,thick] (0,0) -- (0,1.7) node[above] {$\w{e}_0$};
+  \draw[->,thick] (0,0) -- (1.9,0) node[right] {$\w{e}_1$};
+  \draw[->,thick,blue] (0,0) -- (-0.9,-0.65) node[left] {$\w{e}_2 = \sqrt{2}\, \mathrm{Re}\, \w{m}$};
+  \draw[->,thick,blue] (0,0) -- (0.55,-0.95) node[right] {$\w{e}_3 = \sqrt{2}\, \mathrm{Im}\, \w{m}$};
+\end{tikzpicture}}
+\caption[]{\label{f:npf:null_tetrad} \footnotesize
+Null tetrad $(\wl,\w{k},\w{m},\bar{\w{m}})$ and associated orthonormal tetrad $(\w{e}_\alpha)$ [Eq.~(\ref{e:npf:ortho_from_tetrad})].
+The real null vectors $\wl$ and $\w{k}$ lie on the light cone, while the real and imaginary parts of $\w{m}$ span the
+spacelike plane orthogonal to $\wl$ and $\w{k}$ (one dimension being suppressed, the plane $\mathrm{Span}(\w{e}_2,\w{e}_3)$ is
+only suggested).}
+\end{figure}
+
+\begin{texample}{null tetrad in Minkowski spacetime}{npf:tetrad_Mink}
+Let $(t,r,\th,\ph)$ be spherical coordinates on Minkowski spacetime, the metric being
+$\w{g} = -\dd t^2 + \dd r^2 + r^2 (\dd\th^2 + \sin^2\th\, \dd\ph^2)$. A null tetrad field on the domain $r>0$, $0<\th<\pi$ is
+\be \label{e:npf:tetrad_Mink}
+    \wl = \wpar_t + \wpar_r, \qquad \w{k} = \frac{1}{2} \left( \wpar_t - \wpar_r \right) , \qquad
+    \w{m} = \frac{1}{\sqrt{2}\, r} \left( \wpar_\th + \frac{\mathrm{i}}{\sin\th} \, \wpar_\ph \right) .
+\ee
+Indeed, $\wl\cdot\wl = -1 + 1 = 0$, $\w{k}\cdot\w{k} = \frac{1}{4}(-1+1) = 0$, $\wl\cdot\w{k} = \frac{1}{2}(-1 -1) = -1$,
+$\w{m}\cdot\w{m} = \frac{1}{2r^2} (r^2 + \mathrm{i}^2 r^2) = 0$ and $\w{m}\cdot\bar{\w{m}} = \frac{1}{2r^2} (r^2 + r^2) = 1$.
+The vector $\wl$ is tangent to the outgoing radial null geodesics, which generate the future light cones of the points of the worldline $r=0$, while
+$\w{k}$ is tangent to the ingoing radial null geodesics.
+Note that this tetrad is not of the type (\ref{e:npf:tetrad_from_ortho}) with respect to the orthonormal frame
+$(\wpar_t,\wpar_r, r^{-1}\wpar_\th, (r\sin\th)^{-1} \wpar_\ph)$, since $\wl$ and $\w{k}$ are not normalized in the same way; it is deduced from such a tetrad by a
+rescaling of $\wl$ and $\w{k}$ that preserves $\wl\cdot\w{k}$ (a transformation of class III in the terminology of Sec.~\ref{s:npf:Lorentz}).
+\end{texample}
+
+\subsection{Tetrad components} \label{s:npf:tetrad_comp}
+
+It is convenient to label the vectors of a null tetrad by an index ranging from 0 to 3:
+\be \label{e:npf:def_e_a}
+    \w{e}_0 := \wl, \qquad \w{e}_1 := \w{k}, \qquad \w{e}_2 := \w{m}, \qquad \w{e}_3 := \bar{\w{m}} .
+\ee
+\begin{notation}
+In this chapter, Latin indices from the beginning of the alphabet ($a$, $b$, $c$, $d$, $f$, \ldots) range in $\{0,1,2,3\}$ and label the vectors of the
+null tetrad (\ref{e:npf:def_e_a}), as well as the components of tensors with respect to this tetrad, while Greek indices refer, as in \VolI, to
+components with respect to a coordinate frame, or are abstract indices.
+For instance $R_{abcd} = R_{\mu\nu\rho\sigma} e_a^\mu e_b^\nu e_c^\rho e_d^\sigma$.
+In spite of the notation (\ref{e:npf:def_e_a}), the vectors $(\w{e}_a)$ should not be confused with those of the orthonormal tetrad considered in Property~\ref{p:npf:tetrad_from_ortho}.
+\end{notation}
+The matrix of the metric tensor with respect to the null tetrad is constant; according to
+(\ref{e:npf:tetrad_scal_prod})-(\ref{e:npf:tetrad_ortho}), it is
+\be \label{e:npf:eta_ab}
+    \eta_{ab} := \w{g}(\w{e}_a,\w{e}_b)
+    = \left( \begin{array}{rrrr}
+    0 & -1 & 0 & 0 \\
+    -1 & 0 & 0 & 0 \\
+    0 & 0 & 0 & 1 \\
+    0 & 0 & 1 & 0
+    \end{array} \right) .
+\ee
+The inverse matrix, which gives the components $\eta^{ab}$ of the inverse metric, is identical: $\eta^{ab} = \eta_{ab}$.
+Tetrad indices are lowered by $\eta_{ab}$ and raised by $\eta^{ab}$; in view of (\ref{e:npf:eta_ab}), this amounts to the following rule:
+\be \label{e:npf:raising_lowering}
+    T^{0} = - T_{1}, \qquad T^{1} = - T_{0}, \qquad T^{2} = T_{3}, \qquad T^{3} = T_{2} .
+\ee
+Since $\w{e}_0$ and $\w{e}_1$ are real and $\overline{\w{e}_2} = \w{e}_3$, the tetrad components of a \emph{real} tensor field $\w{T}$ obey
+\be \label{e:npf:conj_components}
+    \overline{T_{ab\ldots}} = T_{\bar{a}\bar{b}\ldots}
+    \qquad\mbox{with}\qquad \bar{0} := 0, \quad \bar{1} := 1, \quad \bar{2} := 3, \quad \bar{3} := 2 .
+\ee
+In other words, \emph{complex conjugation amounts to the exchange of the tetrad indices 2 and 3.}
+
+\subsection{Changes of null tetrad} \label{s:npf:Lorentz}
+
+Two null tetrads at the same point are related by a Lorentz transformation, for the associated orthonormal tetrads
+(\ref{e:npf:ortho_from_tetrad}) are. Three types of elementary transformations are singled out:
+
+\begin{tprop}{elementary changes of null tetrad}{npf:classes}
+Let $(\wl,\w{k},\w{m},\bar{\w{m}})$ be a null tetrad. For any $a\in\mathbb{C}$, $b\in\mathbb{C}$, $A\in\R$ with $A>0$ and $\chi\in\R$, the following transformations yield
+a null tetrad $(\wl',\w{k}',\w{m}',\bar{\w{m}}')$:
+\begin{itemize}
+\item \defin{class I}\index{class!I, II, III (tetrad transformations)} (\defin{null rotation about $\wl$}\index{null!rotation}):
+\be \label{e:npf:class_I}
+    \wl' = \wl, \qquad \w{m}' = \w{m} + a\, \wl, \qquad
+    \w{k}' = \w{k} + \bar{a}\, \w{m} + a\, \bar{\w{m}} + a\bar{a}\, \wl ;
+\ee
+\item \defin{class II} (\defin{null rotation about $\w{k}$}):
+\be \label{e:npf:class_II}
+    \w{k}' = \w{k}, \qquad \w{m}' = \w{m} + b\, \w{k}, \qquad
+    \wl' = \wl + \bar{b}\, \w{m} + b\, \bar{\w{m}} + b\bar{b}\, \w{k} ;
+\ee
+\item \defin{class III} (\defin{boost}\index{boost} of parameter $A$ in the plane $(\wl,\w{k})$ and \defin{spin}\index{spin!(tetrad transformation)}, i.e. rotation, of angle $\chi$ in the plane orthogonal to $\wl$ and $\w{k}$):
+\be \label{e:npf:class_III}
+    \wl' = A\, \wl, \qquad \w{k}' = A^{-1}\, \w{k}, \qquad \w{m}' = \mathrm{e}^{\mathrm{i}\chi}\, \w{m} .
+\ee
+\end{itemize}
+In each case, $\bar{\w{m}}'$ is the complex conjugate of $\w{m}'$.
+\end{tprop}
+
+\begin{proof}
+For class I, $\wl'$ and $\w{k}'$ are real, since $\bar{a}\, \w{m} + a\, \bar{\w{m}}$ is twice the real part of $\bar{a}\w{m}$. Using
+(\ref{e:npf:tetrad_scal_prod})-(\ref{e:npf:tetrad_ortho}), we get successively
+$\wl'\cdot\wl' = 0$, $\wl'\cdot\w{m}' = \wl\cdot\w{m} + a\,  \wl\cdot\wl = 0$,
+$\w{m}'\cdot\w{m}' = \w{m}\cdot\w{m} + 2 a\, \wl\cdot\w{m} + a^2\,  \wl\cdot\wl = 0$,
+$\w{m}'\cdot\bar{\w{m}}' = \w{m}\cdot\bar{\w{m}} = 1$,
+$\wl'\cdot\w{k}' = \wl\cdot\w{k} = -1$,
+\[
+    \w{m}'\cdot\w{k}' = (\w{m} + a\, \wl) \cdot ( \w{k} + \bar{a}\, \w{m} + a\, \bar{\w{m}} + a\bar{a}\, \wl )
+    = a\, \w{m}\cdot\bar{\w{m}} + a \, \wl\cdot\w{k} = a - a = 0
+\]
+and
+\[
+    \w{k}'\cdot\w{k}' = 2 \bar{a} a \, \w{m}\cdot\bar{\w{m}} + 2 a\bar{a}\, \w{k}\cdot\wl = 2 a\bar{a} - 2 a\bar{a} = 0 .
+\]
+Moreover $\w{k}'$ is future-directed, being null and such that $\wl\cdot\w{k}' <0$ with $\wl$ future-directed.
+Class II is deduced from class I by exchanging the roles of $\wl$ and $\w{k}$, which preserves the relations (\ref{e:npf:tetrad_scal_prod})-(\ref{e:npf:tetrad_ortho}).
+For class III, the result is immediate: $\wl'\cdot\w{k}' = A A^{-1} \wl\cdot\w{k} = -1$ and
+$\w{m}'\cdot\bar{\w{m}}' = \mathrm{e}^{\mathrm{i}\chi} \mathrm{e}^{-\mathrm{i}\chi} \w{m}\cdot\bar{\w{m}} = 1$, $A>0$ ensuring that
+$\wl'$ and $\w{k}'$ are future-directed.
+\end{proof}
+
+The three classes involve $2+2+2 = 6$ real parameters, which is precisely the dimension of the Lorentz group. Actually, they generate all the changes of null tetrad:
+
+\begin{tprop}{general change of null tetrad}{npf:general_change}
+Let $(\wl,\w{k},\w{m},\bar{\w{m}})$ and $(\wl',\w{k}',\w{m}',\bar{\w{m}}')$ be two null tetrads at the same point.
+\begin{enumerate}
+\item If $\wl'$ is collinear to $\wl$, the second tetrad is deduced from the first one by a class~I transformation followed by a class~III one, possibly followed by the exchange $\w{m}\leftrightarrow\bar{\w{m}}$.
+\item In the general case, the second tetrad is deduced from the first one by a composition of transformations of classes~I, II and III, possibly followed by the exchange $\w{m}\leftrightarrow\bar{\w{m}}$.
+\end{enumerate}
+\end{tprop}
+
+\begin{proof}
+1. Let $A>0$ be such that $\wl' = A \wl$ ($A>0$ because both vectors are future-directed). Being orthogonal to $\wl'$, the vector $\w{m}'$ belongs to the complexification of the hyperplane $\wl^\perp$, which is spanned by $(\wl,\w{m},\bar{\w{m}})$:
+$\w{m}' = x \, \w{m} + y \, \bar{\w{m}} + c\, \wl$, with $(x,y,c)\in\mathbb{C}^3$. Then $\w{m}'\cdot\w{m}' = 2xy$ and $\w{m}'\cdot\bar{\w{m}}' = x\bar{x} + y\bar{y}$, so that the conditions $\w{m}'\cdot\w{m}' = 0$ and
+$\w{m}'\cdot\bar{\w{m}}' = 1$ are equivalent to either ($y=0$ and $|x| = 1$) or ($x=0$ and $|y|=1$). In the first case, $x = \mathrm{e}^{\mathrm{i}\chi}$ for some $\chi\in\R$ and, setting $a := \mathrm{e}^{-\mathrm{i}\chi} c$, we get
+$\w{m}' = \mathrm{e}^{\mathrm{i}\chi} (\w{m} + a\, \wl)$. Hence $\wl'$ and $\w{m}'$ coincide with the corresponding vectors of the tetrad obtained by the class~I transformation of parameter $a$ followed by the class~III transformation of parameters $(A,\chi)$.
+So do the vectors $\w{k}'$, since the second vector of a null tetrad is entirely determined by the three other ones: if $\w{k}'$ and $\w{k}''$ both complete $(\wl',\w{m}',\bar{\w{m}}')$ into a null tetrad, then $\w{k}'' - \w{k}'$ is orthogonal to $\wl'$, $\w{m}'$ and $\bar{\w{m}}'$, hence collinear to $\wl'$
+[by (\ref{e:npf:expansion_vector})]: $\w{k}'' = \w{k}' + \alpha \wl'$, and $0 = \w{k}''\cdot\w{k}'' = - 2\alpha$. The second case ($x=0$) reduces to the first one by exchanging $\w{m}'$ and $\bar{\w{m}}'$.
+
+2. If $\wl'$ is not collinear to $\w{k}$, Remark~\ref{r:npf:null_directions_class_II} below shows that $\wl'$ is collinear to the first vector $\wl + \bar{b}\, \w{m} + b\, \bar{\w{m}} + b\bar{b}\, \w{k}$ of the tetrad deduced from $(\wl,\w{k},\w{m},\bar{\w{m}})$ by the class~II transformation
+of parameter $b = - (\w{m}\cdot\wl') / (\w{k}\cdot\wl')$; part~1 then applies to that tetrad and $(\wl',\w{k}',\w{m}',\bar{\w{m}}')$. If $\wl'$ is collinear to $\w{k}$, we first perform a class~I transformation of parameter $a = 1$: the resulting second vector
+$\w{k} + \w{m} + \bar{\w{m}} + \wl$ is not collinear to $\w{k}$, hence not collinear to $\wl'$, and we are back to the previous case.
+\end{proof}
+
+\begin{remark}
+The exchange $\w{m}\leftrightarrow\bar{\w{m}}$ reverses the orientation of the plane $\mathrm{Span}(\w{e}_2,\w{e}_3)$ and thus that of $T_p\M$, whereas the transformations of classes~I, II and III can be continuously deformed to the identity and thus preserve the orientation.
+Accordingly, the changes of null tetrad preserving the orientation of spacetime are exactly the compositions of transformations of classes~I, II and III.
+\end{remark}
+
+\begin{remark} \label{r:npf:null_directions_class_II}
+In a class II transformation, the new vector $\wl'$ takes the form
+\be \label{e:npf:ell_b}
+    \wl'(b) = \wl + \bar{b}\, \w{m} + b\, \bar{\w{m}} + b\bar{b}\, \w{k} .
+\ee
+When $b$ ranges over $\mathbb{C}$, the direction of $\wl'(b)$ ranges over all the future null directions at $p$, except that of $\w{k}$, each direction being reached once.
+Indeed, let $\w{v}$ be a future-directed null vector not collinear to $\w{k}$. Then $\w{k}\cdot\w{v} < 0$ and, up to a rescaling of $\w{v}$ by a
+positive factor, we may assume $\w{k}\cdot\w{v} = -1$. Setting
+$b := \w{m}\cdot\w{v}$, the expansion (\ref{e:npf:expansion_vector}) gives
+$\w{v} = \wl - (\wl\cdot\w{v}) \w{k} + \bar{b}\, \w{m} + b\, \bar{\w{m}}$ and the null character of $\w{v}$ is equivalent to
+$0 = \w{v}\cdot\w{v} = 2 (\wl\cdot\w{v}) + 2 b\bar{b}$, i.e. to $\wl\cdot\w{v} = - b\bar{b}$, which leads to $\w{v} = \wl'(b)$.
+The direction of $\w{k}$ itself corresponds to the limit $|b|\to +\infty$. The complex number $b$ is thus a stereographic-like coordinate on the
+sphere of future null directions at $p$ (the so-called \emph{celestial sphere}\index{celestial sphere}).
+For a future-directed null vector $\w{v}$ with an arbitrary normalization, the above result reads: $\w{v}$ is collinear to $\wl'(b)$ with $b = - (\w{m}\cdot\w{v})/(\w{k}\cdot\w{v})$.
+\end{remark}
+
+\section{Spin coefficients} \label{s:npf:spin_coef}
+
+\subsection{Connection coefficients with respect to a null tetrad}
+
+Let $(\w{e}_a) = (\wl,\w{k},\w{m},\bar{\w{m}})$ be a null tetrad field on some open subset of $\M$ and $\wnab$ the Levi-Civita connection of $\w{g}$.
+As for any vector frame, the connection coefficients $\Gamma^a_{\ \, bc}$ of $\wnab$ with respect to $(\w{e}_a)$ are defined by
+(cf. \ISec{s:bas:affine_connect})
+\be \label{e:npf:def_Gamma}
+    \wnab_{\w{e}_c} \w{e}_b =: \Gamma^a_{\ \, bc} \, \w{e}_a .
+\ee
+Lowering the first index with $\eta_{ab}$ [Eq.~(\ref{e:npf:eta_ab})], we get
+\be \label{e:npf:Gamma_abc}
+    \Gamma_{abc} := \eta_{ad} \Gamma^d_{\ \, bc} = \w{g}( \w{e}_a, \wnab_{\w{e}_c} \w{e}_b ) .
+\ee
+\begin{tprop}{antisymmetry of the connection coefficients}{npf:Gamma_antisym}
+The connection coefficients with respect to a null tetrad obey
+\be \label{e:npf:Gamma_antisym}
+    \encadre{ \Gamma_{abc} = - \Gamma_{bac} } .
+\ee
+Consequently, the Levi-Civita connection is entirely described by $6\times 4 = 24$ real scalar fields.
+\end{tprop}
+\begin{proof}
+Since $\w{g}(\w{e}_a, \w{e}_b) = \eta_{ab}$ is constant and $\wnab\w{g} = 0$, we have
+$0 = \wnab_{\w{e}_c} \left[ \w{g}(\w{e}_a, \w{e}_b) \right]  = \w{g}(\wnab_{\w{e}_c}\w{e}_a, \w{e}_b) + \w{g}(\w{e}_a, \wnab_{\w{e}_c}\w{e}_b)
+= \Gamma_{bac} + \Gamma_{abc}$. For each value of $c$, there are thus 6 independent components $\Gamma_{abc}$, as many as pairs $(a,b)$ with $a<b$. Taking into account the reality property
+(\ref{e:npf:conj_components}), which holds for $\Gamma_{abc}$ by the same argument as for the components of a real tensor field, namely $\overline{\Gamma_{abc}} = \Gamma_{\bar{a}\bar{b}\bar{c}}$,
+the 24 complex numbers $(\Gamma_{abc})_{a<b}$ represent 24 real degrees of freedom:
+4 real quantities $\Gamma_{01c}$ and $\Gamma_{23 c}$ ($c\in\{0,1\}$; note that $\Gamma_{23c}$ is purely imaginary for these values of $c$, since
+$\overline{\Gamma_{23c}} = \Gamma_{32c} = -\Gamma_{23c}$),
+2 complex ones related by conjugation for $\Gamma_{01c}$ and for $\Gamma_{23c}$ with $c\in\{2,3\}$, and 8 complex ones, $\Gamma_{02c}$ and $\Gamma_{13c}$, the conjugates of which are
+$\Gamma_{03\bar{c}}$ and $\Gamma_{12\bar{c}}$.
+\end{proof}
+
+\subsection{Definition of the spin coefficients}
+
+The 24 real degrees of freedom of the connection coefficients are gathered into 12 complex scalar fields:
+
+\begin{tdef}{spin coefficients}{npf:spin_coef}
+The \defin{spin coefficients}\index{spin!coefficients} of the Levi-Civita connection $\wnab$ with respect to
+the null tetrad field $(\wl,\w{k},\w{m},\bar{\w{m}})$ are the twelve complex scalar fields
+$\spk$, $\sigma$, $\spr$, $\tau$, $\pi$, $\lambda$, $\mu$, $\nu$, $\varepsilon$, $\beta$, $\alpha$ and $\gamma$ defined by
+\begin{subequations}
+\label{e:npf:def_spin_coef}
+\begin{align}
+    & \spk := - \w{m}\cdot\wnab_{\wl}\, \wl , & & \tau := - \w{m}\cdot\wnab_{\w{k}}\, \wl , & &
+     \sigma := - \w{m}\cdot\wnab_{\w{m}}\, \wl ,  & & \spr := - \w{m}\cdot\wnab_{\bar{\w{m}}}\, \wl , \label{e:npf:def_kappa_etc} \\
+    & \pi :=  \bar{\w{m}}\cdot\wnab_{\wl}\, \w{k} , & & \nu :=  \bar{\w{m}}\cdot\wnab_{\w{k}}\, \w{k} , & &
+     \mu :=  \bar{\w{m}}\cdot\wnab_{\w{m}}\, \w{k} ,  & & \lambda := \bar{\w{m}}\cdot\wnab_{\bar{\w{m}}}\, \w{k} , \label{e:npf:def_pi_etc}
+\end{align}
+\begin{align}
+    & \varepsilon := - \frac{1}{2} \left( \w{k}\cdot\wnab_{\wl}\, \wl - \bar{\w{m}}\cdot\wnab_{\wl}\, \w{m} \right) , & &
+     \gamma := - \frac{1}{2} \left( \w{k}\cdot\wnab_{\w{k}}\, \wl - \bar{\w{m}}\cdot\wnab_{\w{k}}\, \w{m} \right) , \label{e:npf:def_eps_gam} \\
+    & \beta := - \frac{1}{2} \left( \w{k}\cdot\wnab_{\w{m}}\, \wl - \bar{\w{m}}\cdot\wnab_{\w{m}}\, \w{m} \right) , & &
+     \alpha := - \frac{1}{2} \left( \w{k}\cdot\wnab_{\bar{\w{m}}}\, \wl - \bar{\w{m}}\cdot\wnab_{\bar{\w{m}}}\, \w{m} \right) . \label{e:npf:def_bet_alp}
+\end{align}
+\end{subequations}
+\end{tdef}
+In index notation, the first definition reads $\spk = - m^\mu \el^\nu \nabla_\nu \el_\mu$, and similarly for the other ones.
+In terms of the connection coefficients (\ref{e:npf:Gamma_abc}), the definitions (\ref{e:npf:def_spin_coef}) are equivalent to
+Table~\ref{t:npf:spin_coef}.
+
+\begin{table}
+\begin{center}
+\begin{tabular}{c|cccc}
+  & $c=0$ & $c=1$ & $c=2$ & $c=3$ \\
+  & ($\wnab_{\wl}$) & ($\wnab_{\w{k}}$) & ($\wnab_{\w{m}}$) & ($\wnab_{\bar{\w{m}}}$) \\
+\hline
+$- \Gamma_{20c}$ & $\spk$ & $\tau$ & $\sigma$ & $\spr$ \\
+$\Gamma_{31c}$ & $\pi$ & $\nu$ & $\mu$ & $\lambda$ \\
+$-\frac{1}{2} (\Gamma_{10c} - \Gamma_{32c})$ & $\varepsilon$ & $\gamma$ & $\beta$ & $\alpha$ \\
+\hline
+$\Gamma_{10c}$ & $-(\varepsilon+\bar\varepsilon)$ & $-(\gamma+\bar\gamma)$ & $-(\beta + \bar\alpha)$ & $-(\alpha + \bar\beta)$ \\
+$\Gamma_{32c}$ & $\varepsilon-\bar\varepsilon$ & $\gamma-\bar\gamma$ & $\beta - \bar\alpha$ & $\alpha - \bar\beta$
+\end{tabular}
+\end{center}
+\caption{\label{t:npf:spin_coef} \footnotesize
+Spin coefficients in terms of the connection coefficients $\Gamma_{abc} = \w{g}( \w{e}_a, \wnab_{\w{e}_c} \w{e}_b )$ with respect to the null tetrad
+$(\w{e}_a) = (\wl,\w{k},\w{m},\bar{\w{m}})$. The first three lines are the definitions (\ref{e:npf:def_spin_coef}); the last two ones are their inversion
+[Eq.~(\ref{e:npf:Gamma_10_32})]. The remaining connection coefficients are given by $\Gamma_{30c} = \overline{\Gamma_{20\bar{c}}}$,
+$\Gamma_{21c} = \overline{\Gamma_{31\bar{c}}}$ and by the antisymmetry (\ref{e:npf:Gamma_antisym}).}
+\end{table}
+
+The last two lines of Table~\ref{t:npf:spin_coef} are obtained as follows. By the reality property $\overline{\Gamma_{abc}} = \Gamma_{\bar{a}\bar{b}\bar{c}}$
+and the antisymmetry (\ref{e:npf:Gamma_antisym}), the complex conjugate of the definition $\varepsilon =  -\frac{1}{2} (\Gamma_{100} - \Gamma_{320})$ is
+$\bar\varepsilon = -\frac{1}{2} (\Gamma_{100} - \Gamma_{230}) = -\frac{1}{2} (\Gamma_{100} + \Gamma_{320})$. Adding and subtracting, we get
+$\Gamma_{100} = - (\varepsilon+\bar\varepsilon)$ and $\Gamma_{320} = \varepsilon-\bar\varepsilon$. The same computation holds for $c=1$, with $\gamma$ in place of $\varepsilon$.
+For $c=2$, we have $\beta = -\frac{1}{2} (\Gamma_{102} - \Gamma_{322})$ and, since $\bar{3} = 2$,
+$\bar\alpha = -\frac{1}{2} (\overline{\Gamma_{103}} - \overline{\Gamma_{323}}) = -\frac{1}{2} (\Gamma_{102} - \Gamma_{232}) = -\frac{1}{2} (\Gamma_{102} + \Gamma_{322})$. Hence
+\be \label{e:npf:Gamma_10_32}
+    \Gamma_{102} = -(\beta + \bar\alpha) \qand \Gamma_{322} = \beta - \bar\alpha ,
+\ee
+the case $c=3$ being obtained by complex conjugation. We conclude that the 12 spin coefficients are equivalent to the 24 real
+degrees of freedom of the connection coefficients.
+
+\begin{notation}
+The spin coefficients are denoted by the standard letters of the literature \cite{NewmaP62,Chand83}, except for two of them, which would conflict with the notations of \VolI:
+\begin{itemize}
+\item we write $\spk$ instead of the standard $\kappa$, the latter symbol being reserved to the non-affinity coefficient of a null vector field and to the
+surface gravity of a Killing horizon (\ISec{s:def:null_geod_gen} and \IChap{s:neh});
+\item we write $\spr$ instead of the standard $\rho$, the latter symbol being used for the function such that
+$\rho^2 = r^2 + a^2\cos^2\th$ in Kerr spacetime [\IEq{e:ker:def_rho2}].
+\end{itemize}
+The spin coefficients $\alpha$, $\beta$, $\gamma$, $\lambda$, $\mu$, $\nu$, $\sigma$ and $\tau$ should not be confused with
+tensor indices, which always appear as subscripts or superscripts, nor $\pi$ with the number $3.14159\ldots$, which never appears with a bar and
+is always multiplied by a numerical factor.
+\end{notation}
+
+\begin{remark} \label{r:npf:sign_conventions}
+The Newman-Penrose formalism has been originally developed with the metric signature $(+,-,-,-)$ \cite{NewmaP62} and this convention is kept in many references,
+notably in Chandrasekhar's monograph \cite{Chand83}. With that signature, a null tetrad obeys $\wl\cdot\w{k} = 1$ and $\w{m}\cdot\bar{\w{m}} = -1$ and
+the spin coefficients are defined by Eqs.~(\ref{e:npf:def_spin_coef}) \emph{without} the overall minus sign in Eqs.~(\ref{e:npf:def_kappa_etc}), (\ref{e:npf:def_eps_gam}) and
+(\ref{e:npf:def_bet_alp}) and \emph{with} a minus sign in Eq.~(\ref{e:npf:def_pi_etc}).
+Since changing $\w{g}$ into $-\w{g}$ changes neither the Levi-Civita connection nor the vectors of the tetrad, but changes the sign of all scalar products, the spin coefficients defined by
+(\ref{e:npf:def_spin_coef}) take exactly the \emph{same values} as those of Refs.~\cite{NewmaP62,Chand83} for the same tetrad.
+The same holds for the Weyl scalars defined in Sec.~\ref{s:npf:Weyl_scalars}. This is the rationale for the sign choices made in this chapter: all the equations of the Newman-Penrose formalism
+relating spin coefficients, their derivatives along the tetrad and Weyl scalars are identical to those of the standard literature.
+\end{remark}
+
+\subsection{Covariant derivatives of the tetrad vectors}
+
+Following the standard usage, we introduce special symbols for the derivatives of scalar fields along the vectors of the tetrad:
+\be \label{e:npf:def_D_Delta_delta}
+    \encadre{ D := \wnab_{\wl}, \qquad \Dk := \wnab_{\w{k}}, \qquad \delta := \wnab_{\w{m}}, \qquad \bar\delta := \wnab_{\bar{\w{m}}} },
+\ee
+i.e. for any (possibly complex) scalar field $f$, $D f = \el^\mu \partial_\mu f = \wl(f)$, etc.
+Note that $D$ and $\Dk$ are real operators, while $\bar\delta$ is the complex conjugate of $\delta$:
+$\overline{\delta f} = \bar\delta \bar{f}$.
+We shall use the same symbols for the covariant derivatives of tensor fields along the tetrad vectors, e.g. $D\w{k} := \wnab_{\wl}\w{k}$.
+\begin{notation}
+The operator $\Dk$ is denoted by $\Delta$ in most of the literature; we avoid the latter notation since, in \VolI\ and here,
+$\Delta$ stands for the function $r^2 - 2mr + a^2$ of Kerr spacetime [\IEq{e:ker:def_Delta}].
+\end{notation}
+
+\begin{tprop}{derivatives of the tetrad vectors}{npf:deriv_tetrad}
+The covariant derivatives of the vectors of a null tetrad field along themselves are expressed in terms of the spin coefficients by
+\begin{subequations}
+\label{e:npf:deriv_tetrad}
+\begin{align}
+  D \wl & = (\varepsilon + \bar\varepsilon) \, \wl - \bar\spk \, \w{m} - \spk \, \bar{\w{m}} , &
+  \Dk \wl & = (\gamma + \bar\gamma) \, \wl - \bar\tau \, \w{m} - \tau \, \bar{\w{m}} , \label{e:npf:D_ell} \\
+  D \w{k} & = - (\varepsilon + \bar\varepsilon) \, \w{k} + \pi \, \w{m} + \bar\pi \, \bar{\w{m}} , &
+  \Dk \w{k} & = - (\gamma + \bar\gamma) \, \w{k} + \nu \, \w{m} + \bar\nu \, \bar{\w{m}} , \label{e:npf:D_k} \\
+  D \w{m} & = \bar\pi \, \wl - \spk \, \w{k} + (\varepsilon - \bar\varepsilon) \, \w{m} , &
+  \Dk \w{m} & = \bar\nu \, \wl - \tau \, \w{k} + (\gamma - \bar\gamma) \, \w{m} , \label{e:npf:D_m}  \\
+  \delta \wl & = (\bar\alpha + \beta) \, \wl - \bar\spr \, \w{m} - \sigma \, \bar{\w{m}} , &
+  \bar\delta \wl & = (\alpha + \bar\beta) \, \wl - \bar\sigma \, \w{m} - \spr \, \bar{\w{m}} , \label{e:npf:delta_ell} \\
+  \delta \w{k} & = - (\bar\alpha + \beta) \, \w{k} + \mu \, \w{m} + \bar\lambda \, \bar{\w{m}} , &
+  \bar\delta \w{k} & = - (\alpha + \bar\beta) \, \w{k} + \lambda \, \w{m} + \bar\mu \, \bar{\w{m}} , \label{e:npf:delta_k} \\
+  \delta \w{m} & = \bar\lambda \, \wl - \sigma \, \w{k} + (\beta - \bar\alpha) \, \w{m} , &
+  \bar\delta \w{m} & = \bar\mu \, \wl - \spr \, \w{k} + (\alpha - \bar\beta) \, \w{m} . \label{e:npf:delta_m}
+\end{align}
+\end{subequations}
+The derivatives of $\bar{\w{m}}$ are deduced from those of $\w{m}$ by complex conjugation, e.g.
+$D\bar{\w{m}} = \pi \, \wl - \bar\spk \, \w{k} + (\bar\varepsilon - \varepsilon) \, \bar{\w{m}}$ and
+$\delta\bar{\w{m}} = \overline{\bar\delta\w{m}} = \mu \, \wl - \bar\spr \, \w{k} + (\bar\alpha - \beta) \, \bar{\w{m}}$.
+\end{tprop}
+
+\begin{proof}
+Each formula is the expansion (\ref{e:npf:expansion_vector}) of the vector in the left-hand side, the scalar products
+with the tetrad vectors being read in Table~\ref{t:npf:spin_coef}. Let us give the details for $D\wl = \wnab_{\wl}\, \wl$. We have
+$\w{k}\cdot D\wl = \Gamma_{100} = -(\varepsilon+\bar\varepsilon)$, $\wl \cdot D\wl = \Gamma_{000} = 0$ [by the antisymmetry (\ref{e:npf:Gamma_antisym})],
+$\w{m}\cdot D\wl = \Gamma_{200} = - \spk$ and $\bar{\w{m}}\cdot D\wl = \Gamma_{300} = \overline{\Gamma_{200}} = - \bar\spk$.
+Equation~(\ref{e:npf:expansion_vector}) then yields
+\[
+    D\wl = - (\w{k}\cdot D\wl) \, \wl - (\wl\cdot D\wl) \, \w{k} + (\bar{\w{m}}\cdot D\wl) \, \w{m} + (\w{m}\cdot D\wl) \, \bar{\w{m}}
+    = (\varepsilon+\bar\varepsilon) \, \wl - \bar\spk \, \w{m} - \spk \, \bar{\w{m}} .
+\]
+Similarly, for $\delta\w{m} = \wnab_{\w{m}} \, \w{m}$, we have $\w{k}\cdot\delta\w{m} = \Gamma_{122} = \overline{\Gamma_{133}} = - \overline{\Gamma_{313}} = - \bar\lambda$,
+$\wl\cdot\delta\w{m} = \Gamma_{022} = - \Gamma_{202} = \sigma$, $\bar{\w{m}}\cdot \delta\w{m} = \Gamma_{322} = \beta - \bar\alpha$ and
+$\w{m}\cdot \delta\w{m} = \Gamma_{222} = 0$, so that
+$\delta\w{m} = \bar\lambda \, \wl - \sigma \, \w{k} + (\beta - \bar\alpha) \, \w{m}$.
+The ten other formulas are obtained in the same way.
+\end{proof}
+
+\subsection{Geometrical interpretation of the spin coefficients} \label{s:npf:interp_spin_coef}
+
+Some of the spin coefficients have a direct interpretation in terms of the geometrical quantities introduced in \IChap{s:def} for the null normals of
+a null hypersurface, most of which can be extended to more general null vector fields.
+
+\begin{tprop}{geodesic character, expansion, twist and shear of $\wl$}{npf:optical}
+Let $(\wl,\w{k},\w{m},\bar{\w{m}})$ be a null tetrad field, with spin coefficients (\ref{e:npf:def_spin_coef}).
+\begin{enumerate}
+\item The field lines of $\wl$ are geodesics iff
+\be \label{e:npf:kappa_zero_geod}
+    \encadre{\spk = 0} .
+\ee
+If this holds, $\wnab_{\wl}\, \wl = \kappa\, \wl$, where the \emph{non-affinity coefficient} $\kappa$ [\IEq{e:def:wl_geod_kappa}] is
+\be \label{e:npf:non_affinity}
+    \encadre{ \kappa = \varepsilon + \bar\varepsilon } .
+\ee
+In particular, $\wl$ is a geodesic vector field (i.e. the tangent vector associated with some affine parameter of the geodesics) iff $\spk = 0$ and $\mathrm{Re}\, \varepsilon = 0$.
+\item The divergence of $\wl$ is
+\be \label{e:npf:div_ell}
+    \wnab\cdot\wl = \varepsilon + \bar\varepsilon - \spr - \bar\spr .
+\ee
+Consequently, if $\spk=0$, the \emph{expansion} $\theta_{(\wl)} := \wnab\cdot\wl - \kappa$ [\IEq{e:def:theta_div_l}] is
+\be \label{e:npf:expansion_rho}
+    \encadre{ \theta_{(\wl)} = - 2\, \mathrm{Re}\, \spr } .
+\ee
+\item $\wl$ is hypersurface-orthogonal, i.e. $\wl$ is normal to a family of (necessarily null) hypersurfaces, iff
+\be \label{e:npf:hypersurf_ortho}
+    \spk = 0 \qand \mathrm{Im}\, \spr = 0 .
+\ee
+\item Let $\w{\Theta}$ be the bilinear form defined by
+\be \label{e:npf:def_Theta}
+    \Theta_{\alpha\beta}  := q^\mu_{\ \, \alpha} q^\nu_{\ \, \beta} \nabla_\mu \el_\nu ,
+\ee
+where $q^\mu_{\ \, \alpha} = \delta^\mu_{\ \, \alpha} + \el^\mu k_\alpha + k^\mu \el_\alpha$ is the orthogonal projector onto the 2-plane orthogonal to $\wl$ and $\w{k}$. Then
+\be \label{e:npf:Theta_shear}
+    \w{\Theta} = - \bar\spr \, \uu{m}\otimes\uu{\bar{m}} - \spr \, \uu{\bar{m}}\otimes\uu{m} - \sigma \, \uu{\bar{m}}\otimes\uu{\bar{m}}  - \bar\sigma \, \uu{m}\otimes\uu{m} .
+\ee
+If (\ref{e:npf:hypersurf_ortho}) holds, $\w{\Theta}$ is symmetric and, whenever $\wl$ is normal to a null hypersurface $\Hor$ and $\w{k}$ is the transverse null normal to a cross-section $\Sp$ of $\Hor$,
+$\w{\Theta}$ is the \emph{deformation rate tensor} of $\Sp$ along $\wl$ [\IEq{e:def:Theta_q_nabla_l}]. Its trace-free part, which is the \emph{shear tensor} $\w{\sigma}$ of \VolI\ [\IEq{e:def:def_shear}], is then
+\be \label{e:npf:shear_tensor}
+    \encadre{ \w{\sigma} = - \sigma \, \uu{\bar{m}}\otimes\uu{\bar{m}}  - \bar\sigma \, \uu{m}\otimes\uu{m} } ,
+    \qquad\mbox{so that}\qquad
+    \sigma_{\mu\nu} \sigma^{\mu\nu} = 2 \sigma \bar\sigma .
+\ee
+\end{enumerate}
+\end{tprop}
+
+\begin{proof}
+1. Equation~(\ref{e:npf:D_ell}) gives $\wnab_{\wl}\, \wl = (\varepsilon + \bar\varepsilon) \, \wl - \bar\spk \, \w{m} - \spk \, \bar{\w{m}}$. The field lines of
+$\wl$ are geodesics iff $\wnab_{\wl}\, \wl$ is collinear to $\wl$ (cf. \ISec{s:geo:gener_param}), i.e., since $(\wl,\w{m},\bar{\w{m}})$ are linearly independent, iff
+$\spk = 0$. The proportionality coefficient is then $\varepsilon + \bar\varepsilon$, and $\wl$ is a geodesic vector iff it vanishes.
+
+2. Using the expression (\ref{e:npf:metric_tetrad_index}) of the metric in the form $g^{\mu\nu} = - \el^\mu k^\nu - k^\mu \el^\nu + m^\mu \bar{m}^\nu + \bar{m}^\mu m^\nu$, we get
+\[
+    \wnab\cdot\wl = g^{\mu\nu} \nabla_\mu \el_\nu = - \w{k}\cdot\wnab_{\wl}\, \wl - \underbrace{\wl\cdot\wnab_{\w{k}}\, \wl}_{0}
+        + \bar{\w{m}}\cdot\wnab_{\w{m}}\, \wl + \w{m}\cdot\wnab_{\bar{\w{m}}}\, \wl
+        = (\varepsilon+\bar\varepsilon) - \bar\spr - \spr ,
+\]
+where we have used $\wl\cdot\wnab_{\w{k}}\, \wl = \frac{1}{2}\wnab_{\w{k}} (\wl\cdot\wl) = 0$ and read the other terms on Eqs.~(\ref{e:npf:D_ell}) and (\ref{e:npf:delta_ell}).
+Equation~(\ref{e:npf:expansion_rho}) follows then from (\ref{e:npf:non_affinity}).
+
+3. By the Frobenius theorem (cf. \ISec{s:def:Frobenius}), $\wl$ is hypersurface-orthogonal iff $\uu{\el} \wedge \dd\uu{\el} = 0$. Now, a 2-form $\w{F}$ obeys $\uu{\el} \wedge \w{F} = 0$ iff $\w{F}(\w{u},\w{v}) = 0$ for any pair of vectors $(\w{u},\w{v})$ orthogonal to $\wl$:
+to see it, apply the 3-form $\uu{\el} \wedge \w{F}$ to $(\w{k},\w{u},\w{v})$, and conversely note that a 2-form vanishing on the hyperplane $\wl^\perp = \mathrm{Ker}\, \uu{\el}$ is of the type
+$\uu{\el}\wedge\w{a}$ for some 1-form $\w{a}$. Since the hyperplane $\wl^\perp$ is spanned by $\wl$, $\w{m}$ and $\bar{\w{m}}$,
+we conclude that $\wl$ is hypersurface-orthogonal iff $\dd\uu{\el}(\wl,\w{m}) = 0$ and
+$\dd\uu{\el}(\w{m},\bar{\w{m}}) = 0$ [the vanishing of $\dd\uu{\el}(\wl,\bar{\w{m}})$ being the complex conjugate of the first condition].
+From the expression $(\dd\uu{\el})_{\mu\nu} = \nabla_\mu \el_\nu - \nabla_\nu \el_\mu$ of the exterior derivative, we get
+\begin{align*}
+  \dd\uu{\el}(\wl,\w{m}) & = \w{m}\cdot\wnab_{\wl}\, \wl - \wl\cdot\wnab_{\w{m}}\, \wl = - \spk - 0 = - \spk , \\
+  \dd\uu{\el}(\w{m},\bar{\w{m}}) & = \bar{\w{m}}\cdot\wnab_{\w{m}}\, \wl - \w{m}\cdot\wnab_{\bar{\w{m}}}\, \wl = - \bar\spr + \spr = 2\mathrm{i}\, \mathrm{Im}\, \spr ,
+\end{align*}
+hence the result.
+
+4. By construction, $\w{\Theta}(\wl,.) = \w{\Theta}(.,\wl) = 0$ and $\w{\Theta}(\w{k},.) = \w{\Theta}(.,\w{k}) = 0$, while $\w{\Theta}(\w{u},\w{v}) = \w{v}\cdot\wnab_{\w{u}}\, \wl$ for $\w{u}$ and $\w{v}$ in the plane orthogonal to $\wl$ and $\w{k}$,
+the complexification of which is spanned by $\w{m}$ and $\bar{\w{m}}$. The only non-vanishing tetrad components of $\w{\Theta}$ are thus
+$\w{\Theta}(\w{m},\w{m}) = \w{m}\cdot\wnab_{\w{m}}\, \wl = - \sigma$, $\w{\Theta}(\bar{\w{m}},\bar{\w{m}}) = - \bar\sigma$,
+$\w{\Theta}(\w{m},\bar{\w{m}}) = \bar{\w{m}}\cdot\wnab_{\w{m}}\, \wl = - \bar\spr$ and $\w{\Theta}(\bar{\w{m}},\w{m}) = - \spr$. Since $\langle \uu{\bar{m}}, \w{m}\rangle = 1$ and $\langle \uu{m}, \w{m}\rangle = 0$, this
+is equivalent to (\ref{e:npf:Theta_shear}). If $\spr$ is real, $\w{\Theta} = - \spr \, \w{q} - \sigma \, \uu{\bar{m}}\otimes\uu{\bar{m}}  - \bar\sigma \, \uu{m}\otimes\uu{m}$ by (\ref{e:npf:q_m_mbar}); it is symmetric and its trace with respect to $\w{g}$ is
+$-2\spr = \theta_{(\wl)}$, in agreement with (\ref{e:npf:expansion_rho}). The trace-free part
+$\w{\Theta} - \frac{1}{2} \theta_{(\wl)}\, \w{q}$ is then given by (\ref{e:npf:shear_tensor}) and
+$\sigma_{\mu\nu} \sigma^{\mu\nu} = 2 \sigma \bar\sigma (\bar{\w{m}}\cdot\w{m})^2 = 2 \sigma \bar\sigma$.
+\end{proof}
+
+According to Property~\ref{p:npf:optical}, for a null geodesic congruence, the real part of $\spr$ is (minus half) the expansion and $|\sigma|$ measures the shear. The imaginary part of $\spr$
+is called the \defin{twist}\index{twist} (or \emph{rotation}) of the congruence. A congruence of null geodesics, twisting or not, is said to be \defin{shear-free}\index{shear-free congruence} iff $\sigma = 0$; by (\ref{e:npf:spin_class_I}) and (\ref{e:npf:spin_class_III_a}) below, this property depends only on $\wl$, not on the choice of the other vectors of the tetrad. The three quantities $-\mathrm{Re}\, \spr$, $\mathrm{Im}\, \spr$ and $|\sigma|$ are known as the
+\defin{optical scalars}\index{optical scalars} of the congruence; their evolution along the geodesics will be discussed in
+Sec.~\ref{s:npf:Sachs}.
+
+\begin{remark}
+The symbol $\sigma$ is used for both the shear tensor of \VolI, which is denoted by the boldface symbol $\w{\sigma}$ or by its components $\sigma_{\mu\nu}$ (denoted by $\sigma_{ab}$ in \VolI), and the spin coefficient $\sigma$, which is a complex scalar field. Equation~(\ref{e:npf:shear_tensor}) shows that the latter is, up to a sign, the component of the former along $(\w{m},\w{m})$: $\sigma = - \w{\sigma}(\w{m},\w{m})$.
+\end{remark}
+
+\begin{remark} \label{r:npf:prime}
+The definition of a null tetrad is invariant under the simultaneous exchanges $\wl \leftrightarrow \w{k}$ and $\w{m} \leftrightarrow \bar{\w{m}}$. In view of the definitions
+(\ref{e:npf:def_spin_coef}), this operation, which we shall call the \defin{prime operation}\index{prime operation} and denote by a prime, acts on the spin coefficients as
+\be \label{e:npf:prime_spin_coef}
+    \spk' = - \nu, \quad \sigma' = - \lambda, \quad \spr' = - \mu, \quad \tau' = - \pi, \quad \varepsilon' = - \gamma, \quad \beta' = - \alpha ,
+\ee
+and conversely ($\nu' = - \spk$, etc.), while $D' = \Dk$ and $\delta' = \bar\delta$. For instance,
+$\spk' = - \bar{\w{m}}\cdot\wnab_{\w{k}}\, \w{k} = - \nu$ and
+$\varepsilon' = - \frac{1}{2} ( \wl\cdot\wnab_{\w{k}}\, \w{k} - \w{m}\cdot\wnab_{\w{k}}\, \bar{\w{m}}  )
+= \frac{1}{2} ( \w{k}\cdot\wnab_{\w{k}}\, \wl - \bar{\w{m}}\cdot\wnab_{\w{k}}\, \w{m}) = - \gamma$, where the second equality results from the antisymmetry (\ref{e:npf:Gamma_antisym}).
+Accordingly, all the statements of Property~\ref{p:npf:optical} have a counterpart for the vector field $\w{k}$: the field lines of $\w{k}$ are geodesics iff $\nu = 0$, the non-affinity coefficient being then $-(\gamma+\bar\gamma)$;
+the expansion of $\w{k}$ is $\theta_{(\w{k})} = 2\, \mathrm{Re}\, \mu$; $\w{k}$ is hypersurface-orthogonal iff $\nu = 0$ and $\mathrm{Im}\, \mu = 0$ and its shear is described by $\lambda$.
+\end{remark}
+
+\begin{texample}{spin coefficients in Minkowski spacetime}{npf:spin_coef_Mink}
+For the null tetrad (\ref{e:npf:tetrad_Mink}) of Minkowski spacetime, the non-vanishing spin coefficients are
+\be \label{e:npf:spin_coef_Mink}
+    \spr = - \frac{1}{r}, \qquad \mu = - \frac{1}{2r}, \qquad \beta = - \alpha = \frac{\cot\th}{2\sqrt{2}\, r} .
+\ee
+Let us check the values of $\spr$ and $\mu$ from the definitions (\ref{e:npf:def_kappa_etc}) and (\ref{e:npf:def_pi_etc}). The vector field $\wpar_t$ is parallel ($\wnab\wpar_t = 0$) and the unit radial vector field
+$\wpar_r$ obeys $\wnab_{\w{v}}\, \wpar_r = \w{v}/r$ for any vector $\w{v}$ tangent to the sphere $(t,r) = \mathrm{const}$.
+Hence $\wnab_{\bar{\w{m}}}\, \wl = \bar{\w{m}} / r$ and $\spr = - \w{m}\cdot\bar{\w{m}}/r = -1/r$. Similarly,
+$\wnab_{\w{m}}\, \w{k} = - \w{m} / (2r)$, so that $\mu = \bar{\w{m}}\cdot\wnab_{\w{m}}\, \w{k} = - 1/(2r)$.
+The values (\ref{e:npf:spin_coef_Mink}) are the limit $m\to 0$ of those obtained for Schwarzschild spacetime in Example~\ref{x:npf:Schwarzschild}.
+We have $\spk = 0$ and $\varepsilon=0$: the field lines of $\wl$ are null geodesics affinely parametrized by $r$, in agreement with Property~\ref{p:npf:optical}.
+Moreover, $\spr$ is real, as it should since $\wl$ is normal to the light cones $t-r = \mathrm{const}$, the expansion (\ref{e:npf:expansion_rho}) is
+$\theta_{(\wl)} = 2/r$, which is nothing but the value found in \VolI\ for the future light cone [\IEq{e:def:theta_light_cone}], and the shear vanishes: $\sigma = 0$.
+\end{texample}
+
+\subsection{Commutators of the tetrad vectors}
+
+\begin{tprop}{commutation relations}{npf:commutators}
+The directional derivatives (\ref{e:npf:def_D_Delta_delta}), acting on scalar fields, obey the commutation relations
+\begin{subequations}
+\label{e:npf:commutators}
+\begin{align}
+  \Dk D - D \Dk & = (\gamma + \bar\gamma) D + (\varepsilon + \bar\varepsilon) \Dk - (\bar\tau + \pi) \delta - (\tau + \bar\pi) \bar\delta , \label{e:npf:comm_Dk_D} \\
+  \delta D - D \delta & = (\bar\alpha + \beta - \bar\pi) D + \spk \Dk - (\bar\spr + \varepsilon - \bar\varepsilon) \delta - \sigma \bar\delta , \label{e:npf:comm_delta_D} \\
+  \delta \Dk - \Dk \delta & = - \bar\nu D + (\tau - \bar\alpha - \beta) \Dk + (\mu - \gamma + \bar\gamma) \delta + \bar\lambda \bar\delta , \label{e:npf:comm_delta_Dk} \\
+  \bar\delta \delta - \delta \bar\delta & = (\bar\mu - \mu) D + (\bar\spr - \spr) \Dk + (\alpha - \bar\beta) \delta + (\beta - \bar\alpha) \bar\delta . \label{e:npf:comm_deltab_delta}
+\end{align}
+\end{subequations}
+\end{tprop}
+
+\begin{proof}
+For two vector fields $\w{u}$ and $\w{v}$ and a scalar field $f$, $\w{u}(\w{v}(f)) - \w{v}(\w{u}(f)) = [\w{u},\w{v}](f)$ by the very definition of the commutator
+$[\w{u},\w{v}]$ and, the Levi-Civita connection being torsion-free, $[\w{u},\w{v}] = \wnab_{\w{u}} \w{v} - \wnab_{\w{v}} \w{u}$ (cf. \ISec{s:bas:Levi-Civita_connect}).
+Hence, by Eqs.~(\ref{e:npf:D_ell}) and (\ref{e:npf:D_k}),
+\[
+    [\w{k},\wl] = \Dk \wl - D \w{k} = (\gamma + \bar\gamma) \, \wl - \bar\tau \, \w{m} - \tau \, \bar{\w{m}} + (\varepsilon + \bar\varepsilon) \, \w{k} - \pi \, \w{m} - \bar\pi \, \bar{\w{m}} ,
+\]
+which is (\ref{e:npf:comm_Dk_D}). Similarly, by Eqs.~(\ref{e:npf:delta_ell}) and (\ref{e:npf:D_m}),
+\[
+    [\w{m},\wl] = \delta\wl - D\w{m} = (\bar\alpha + \beta) \, \wl - \bar\spr \, \w{m} - \sigma \, \bar{\w{m}} - \bar\pi \, \wl + \spk \, \w{k} - (\varepsilon - \bar\varepsilon) \, \w{m} ,
+\]
+which is (\ref{e:npf:comm_delta_D}); by Eqs.~(\ref{e:npf:delta_k}) and (\ref{e:npf:D_m}),
+\[
+    [\w{m},\w{k}] = \delta\w{k} - \Dk\w{m} = - (\bar\alpha + \beta) \, \w{k} + \mu \, \w{m} + \bar\lambda \, \bar{\w{m}} - \bar\nu \, \wl + \tau \, \w{k} - (\gamma - \bar\gamma) \, \w{m} ,
+\]
+which is (\ref{e:npf:comm_delta_Dk}), and by Eq.~(\ref{e:npf:delta_m}) and its complex conjugate,
+\[
+    [\bar{\w{m}},\w{m}] = \bar\delta \w{m} - \delta\bar{\w{m}} = \bar\mu \, \wl - \spr \, \w{k} + (\alpha - \bar\beta) \, \w{m} - \mu \, \wl + \bar\spr \, \w{k} - (\bar\alpha - \beta) \, \bar{\w{m}} ,
+\]
+which is (\ref{e:npf:comm_deltab_delta}).
+\end{proof}
+The two remaining commutators, $[\bar{\w{m}},\wl]$ and $[\bar{\w{m}},\w{k}]$, are the complex conjugates of (\ref{e:npf:comm_delta_D}) and (\ref{e:npf:comm_delta_Dk}).
+
+\section{Curvature and the Newman-Penrose equations} \label{s:npf:curvature}
+
+\subsection{Riemann tensor in terms of the connection coefficients}
+
+The spin coefficients being connection coefficients, their derivatives along the tetrad are related to the tetrad components of the Riemann tensor.
+The basic relation is valid for any frame:
+
+\begin{tprop}{tetrad components of the Riemann tensor}{npf:Riemann_tetrad}
+Let $(\w{e}_a)$ be a vector frame field and $(\w{e}^a)$ the dual coframe field. The components
+$R^a_{\ \, bcd} := \mathrm{\bf Riem}(\w{e}^a, \w{e}_b, \w{e}_c, \w{e}_d)$ of the Riemann tensor of an affine connection $\wnab$ without torsion are expressed
+in terms of the connection coefficients (\ref{e:npf:def_Gamma}) by
+\be \label{e:npf:Riemann_tetrad}
+    \encadre{ R^a_{\ \, bcd} = \w{e}_c ( \Gamma^a_{\ \, bd} ) -  \w{e}_d ( \Gamma^a_{\ \, bc} )
+    + \Gamma^a_{\ \, fc} \Gamma^f_{\ \, bd} - \Gamma^a_{\ \, fd} \Gamma^f_{\ \, bc}
+    - \left(  \Gamma^f_{\ \, dc} - \Gamma^f_{\ \, cd} \right) \Gamma^a_{\ \, bf} } ,
+\ee
+where $\w{e}_c ( \Gamma^a_{\ \, bd} )$ stands for the derivative of the scalar field $\Gamma^a_{\ \, bd}$ along the vector $\w{e}_c$.
+\end{tprop}
+
+\begin{proof}
+According to the definition of the Riemann tensor adopted in \VolI\ [\IEq{e:bas:def_Riemann}],
+\be \label{e:npf:Riemann_def_frame}
+    R^a_{\ \, bcd} = \left\langle \w{e}^a, \ \wnab_{\w{e}_c} \wnab_{\w{e}_d} \w{e}_b
+    - \wnab_{\w{e}_d} \wnab_{\w{e}_c} \w{e}_b - \wnab_{[\w{e}_c,\w{e}_d]} \w{e}_b \right\rangle .
+\ee
+By (\ref{e:npf:def_Gamma}) and the Leibniz rule,
+\[
+    \wnab_{\w{e}_c} \wnab_{\w{e}_d} \w{e}_b = \wnab_{\w{e}_c} \left( \Gamma^f_{\ \, bd} \, \w{e}_f \right)
+    = \w{e}_c ( \Gamma^f_{\ \, bd} ) \, \w{e}_f + \Gamma^f_{\ \, bd} \Gamma^g_{\ \, fc} \, \w{e}_g ,
+\]
+so that $\langle \w{e}^a , \wnab_{\w{e}_c} \wnab_{\w{e}_d} \w{e}_b \rangle = \w{e}_c ( \Gamma^a_{\ \, bd} ) + \Gamma^a_{\ \, fc} \Gamma^f_{\ \, bd}$.
+The second term of (\ref{e:npf:Riemann_def_frame}) is deduced from this result by exchanging $c$ and $d$. For the third one, we use the absence of torsion to write
+$[\w{e}_c,\w{e}_d] = \wnab_{\w{e}_c} \w{e}_d - \wnab_{\w{e}_d} \w{e}_c = ( \Gamma^f_{\ \, dc} - \Gamma^f_{\ \, cd} ) \w{e}_f$, so that
+$\langle \w{e}^a, \wnab_{[\w{e}_c,\w{e}_d]} \w{e}_b \rangle =  ( \Gamma^f_{\ \, dc} - \Gamma^f_{\ \, cd} ) \Gamma^a_{\ \, bf}$.
+\end{proof}
+
+\begin{remark}
+For a coordinate frame, $\w{e}_c = \wpar_c$, the last term in (\ref{e:npf:Riemann_tetrad}) vanishes (symmetry of the Christoffel symbols) and one recovers the classical expression of the
+Riemann tensor in terms of Christoffel symbols. In the language of differential forms, Eq.~(\ref{e:npf:Riemann_tetrad}) is equivalent to Cartan's second structure equation.
+\end{remark}
+
+For a null tetrad and the Levi-Civita connection, we shall use the fully covariant components $R_{abcd} = \eta_{af} R^f_{\ \, bcd}$, with $\eta_{ab}$ given by (\ref{e:npf:eta_ab}).
+
+\subsection{Weyl scalars} \label{s:npf:Weyl_scalars}
+
+In dimension 4, the Riemann tensor $\mathrm{\bf Riem}$ of $\w{g}$ has 20 independent components; it is decomposed into the Weyl tensor $\w{C}$ (10 components), the Ricci tensor $\w{R}$ and
+the Ricci scalar $R$ according to (cf. \ISec{s:bas:Weyl})
+\be \label{e:npf:Riemann_Weyl_Ricci}
+    R_{abcd} = C_{abcd} + \frac{1}{2} \left( \eta_{ac} R_{bd} - \eta_{ad} R_{bc} - \eta_{bc} R_{ad} + \eta_{bd} R_{ac} \right)
+    - \frac{R}{6} \left( \eta_{ac} \eta_{bd} - \eta_{ad} \eta_{bc} \right) ,
+\ee
+where we have written the decomposition directly in terms of tetrad components.
+The Weyl tensor has the same algebraic symmetries as the Riemann tensor,
+\be \label{e:npf:sym_Weyl}
+    C_{abcd} = - C_{bacd} = - C_{abdc} = C_{cdab}, \qquad C_{abcd} + C_{acdb} + C_{adbc} = 0 ,
+\ee
+and is in addition traceless:
+\be \label{e:npf:Weyl_traceless}
+    \eta^{ac} C_{abcd} = 0 .
+\ee
+
+\begin{tdef}{Weyl scalars}{npf:Weyl_scalars}
+The \defin{Weyl scalars}\index{Weyl!scalars} with respect to the null tetrad $(\wl,\w{k},\w{m},\bar{\w{m}})$ are the five complex scalar fields
+\begin{subequations}
+\label{e:npf:def_Weyl_scalars}
+\begin{align}
+    \Psi_0 & := \w{C}(\wl,\w{m},\wl,\w{m}) = C_{\mu\nu\rho\sigma} \el^\mu m^\nu \el^\rho m^\sigma , \\
+    \Psi_1 & := \w{C}(\wl,\w{k},\wl,\w{m}) = C_{\mu\nu\rho\sigma} \el^\mu k^\nu \el^\rho m^\sigma, \\
+    \Psi_2 & := \w{C}(\wl,\w{m},\bar{\w{m}},\w{k}) = C_{\mu\nu\rho\sigma} \el^\mu m^\nu \bar{m}^\rho k^\sigma, \\
+    \Psi_3 & := \w{C}(\wl,\w{k},\bar{\w{m}},\w{k}) = C_{\mu\nu\rho\sigma} \el^\mu k^\nu \bar{m}^\rho k^\sigma , \\
+    \Psi_4 & := \w{C}(\w{k},\bar{\w{m}},\w{k},\bar{\w{m}}) = C_{\mu\nu\rho\sigma} k^\mu \bar{m}^\nu k^\rho \bar{m}^\sigma ,
+\end{align}
+\end{subequations}
+where $\w{C}$ stands for the Weyl tensor in its fully covariant form.
+In terms of tetrad components: $\Psi_0 = C_{0202}$, $\Psi_1 = C_{0102}$, $\Psi_2 = C_{0231}$, $\Psi_3 = C_{0131}$ and $\Psi_4 = C_{1313}$.
+\end{tdef}
+
+\begin{tprop}{Weyl tensor in terms of the Weyl scalars}{npf:Weyl_components}
+The Weyl tensor is entirely determined by the five Weyl scalars: its tetrad components are, up to the symmetries (\ref{e:npf:sym_Weyl}),
+\begin{subequations}
+\label{e:npf:Weyl_components}
+\begin{align}
+   & C_{0202} = \Psi_0 , \quad C_{0102} = \Psi_1 , \quad C_{0223} = - \Psi_1, \quad C_{0213} = - \Psi_2 , \nonumber \\
+   & C_{0113} = - \Psi_3 , \quad C_{1323} = \Psi_3, \quad C_{1313} = \Psi_4 , \label{e:npf:Weyl_comp_1} \\
+   & C_{0101} = C_{2323} = \Psi_2 + \bar\Psi_2 , \qquad C_{0123} = \bar\Psi_2 - \Psi_2 , \label{e:npf:Weyl_comp_2}\\
+   & C_{0203} = C_{0212} = C_{0313} = C_{1213} = 0 , \label{e:npf:Weyl_comp_3}
+\end{align}
+\end{subequations}
+the remaining components being the complex conjugates of those listed in (\ref{e:npf:Weyl_comp_1}), obtained by the rule (\ref{e:npf:conj_components}):
+$C_{0303} = \bar\Psi_0$, $C_{0103} = \bar\Psi_1$, $C_{0323} = \bar\Psi_1$, $C_{0312} = - \bar\Psi_2$, $C_{0112} = - \bar\Psi_3$, $C_{1223} = - \bar\Psi_3$ and
+$C_{1212} = \bar\Psi_4$.
+\end{tprop}
+
+\begin{proof}
+Thanks to the antisymmetries in the first and in the second pair of indices and to the symmetry by exchange of the pairs, the independent components are the $C_{(ab)(cd)}$ with the pairs $(ab)$ and $(cd)$ taken in the list
+$(01)$, $(02)$, $(03)$, $(12)$, $(13)$, $(23)$ and $(ab)$ not after $(cd)$ in that list; there are 21 of them. Given the form (\ref{e:npf:eta_ab}) of $\eta^{ab}$, the traceless condition (\ref{e:npf:Weyl_traceless}) reads
+\be \label{e:npf:traceless_explicit}
+    - C_{0b1d} - C_{1b0d} + C_{2b3d} + C_{3b2d} = 0 .
+\ee
+For $(b,d) = (0,0)$, it reduces to $C_{2030} + C_{3020} = 2 C_{0203} = 0$; for $(b,d) = (2,2)$, to $- C_{0212} - C_{1202} = - 2 C_{0212} = 0$. The cases $(b,d) = (1,1)$ and $(b,d) = (3,3)$ are obtained
+from these two ones by the prime operation $0\leftrightarrow 1$, $2\leftrightarrow 3$ (Remark~\ref{r:npf:prime}), which leaves (\ref{e:npf:traceless_explicit}) invariant; they yield
+$C_{1213} = 0$ and $C_{0313} = 0$. This proves (\ref{e:npf:Weyl_comp_3}). For $(b,d) = (0,2)$, Eq.~(\ref{e:npf:traceless_explicit}) reduces to
+$- C_{1002} + C_{2032} = 0$, i.e. to $C_{0102} + C_{0223} = 0$, hence $C_{0223} = - \Psi_1$. By the prime operation, the case $(b,d) = (1,3)$ gives $C_{1013} + C_{1332} = 0$, i.e. $C_{1323} = - C_{0113} = C_{0131} = \Psi_3$.
+The cases $(b,d) = (0,3)$ and $(b,d) = (1,2)$ are the complex conjugates of the previous ones. For $(b,d) = (0,1)$, we get
+\[
+    - C_{1001} + C_{2031} + C_{3021} = 0 \iff C_{0101} = C_{0231} + C_{0321} = \Psi_2 + \bar\Psi_2 ,
+\]
+and for $(b,d) = (2,3)$,
+\[
+    - C_{0213} - C_{1203} + C_{3223} = 0 \iff C_{2323} = - C_{0213} - C_{0312} = \Psi_2 + \bar\Psi_2,
+\]
+where we have used $C_{0213} = - C_{0231} = - \Psi_2$ and its complex conjugate $C_{0312} = - \bar\Psi_2$. Since (\ref{e:npf:traceless_explicit}) is symmetric in $(b,d)$, we have exhausted the 10 independent traceless conditions.
+Finally the cyclic identity in (\ref{e:npf:sym_Weyl}) is non-trivial only when the four indices are different; it reads $C_{0123} + C_{0231} + C_{0312} = 0$, hence
+$C_{0123} = - \Psi_2 + \bar\Psi_2$. All the 21 components have been expressed in terms of $\Psi_0$, \ldots, $\Psi_4$ and their complex conjugates.
+\end{proof}
+
+The 10 independent real components of the Weyl tensor are thus encoded in the 5 complex Weyl scalars. Under the prime operation (Remark~\ref{r:npf:prime}), the Weyl scalars are exchanged according to
+\be \label{e:npf:prime_Weyl}
+    \Psi_0' = \Psi_4, \qquad \Psi_1' = \Psi_3 , \qquad \Psi_2' = \Psi_2 , \qquad \Psi_3' = \Psi_1 , \qquad \Psi_4' = \Psi_0 ,
+\ee
+as it is clear on the definitions (\ref{e:npf:def_Weyl_scalars}) for $\Psi_0$ and $\Psi_4$, and follows from
+$\Psi_1' = C_{1013} = C_{0131} = \Psi_3$ and $\Psi_2' = C_{1320} = - C_{0213} = \Psi_2$ for the other ones.
+
+\subsection{Ricci scalars}
+
+The 10 independent components of the Ricci tensor $\w{R}$ are similarly encoded into the \defin{Ricci scalars}\index{Ricci!scalars (Newman-Penrose)}, which are the following four real and three complex scalar fields:
+\begin{subequations}
+\label{e:npf:def_Ricci_scalars}
+\begin{align}
+    & \Phi_{00} := \frac{1}{2} \, \w{R}(\wl,\wl) , \qquad
+    \Phi_{11} := \frac{1}{4} \left[ \w{R}(\wl,\w{k}) + \w{R}(\w{m},\bar{\w{m}}) \right] , \qquad
+    \Phi_{22} := \frac{1}{2} \, \w{R}(\w{k},\w{k}) , \\
+    & \Phi_{01} := \frac{1}{2} \, \w{R}(\wl,\w{m}) , \qquad
+    \Phi_{02} := \frac{1}{2} \, \w{R}(\w{m},\w{m}) , \qquad
+    \Phi_{12} := \frac{1}{2} \, \w{R}(\w{k},\w{m}) ,
+\end{align}
+\end{subequations}
+along with $\Phi_{10} := \overline{\Phi_{01}}$, $\Phi_{20} := \overline{\Phi_{02}}$, $\Phi_{21} := \overline{\Phi_{12}}$ and the Ricci scalar $R$, which, according to
+(\ref{e:npf:metric_tetrad_index}), is
+\be \label{e:npf:Ricci_scalar}
+    R = g^{\mu\nu} R_{\mu\nu} = - 2 \w{R}(\wl,\w{k}) + 2 \w{R}(\w{m},\bar{\w{m}}) .
+\ee
+The Ricci scalars $\Phi_{ij}$ represent the traceless part of the Ricci tensor: they are unchanged if $\w{R}$ is replaced by $\w{R} - (R/4) \, \w{g}$, since
+$\w{g}(\wl,\wl) = \w{g}(\wl,\w{m}) = \w{g}(\w{m},\w{m}) = \w{g}(\w{k},\w{m}) = \w{g}(\w{k},\w{k}) = 0$ and $\w{g}(\wl,\w{k}) + \w{g}(\w{m},\bar{\w{m}}) = 0$.
+If the Einstein equation $\w{R} - \frac{1}{2} R \, \w{g} + \Lambda \, \w{g} = 8\pi \w{T}$ (cf. \ISec{s:fra:Einstein_eq}) holds, the same remark shows that $\Phi_{00} = 4\pi \, \w{T}(\wl,\wl)$, $\Phi_{01} = 4\pi \, \w{T}(\wl,\w{m})$, $\Phi_{11} = 2\pi [ \w{T}(\wl,\w{k}) + \w{T}(\w{m},\bar{\w{m}}) ]$, etc.,
+while $R = 4\Lambda - 8\pi T$, where $T$ is the trace of the energy-momentum tensor $\w{T}$.
+In particular,
+\be \label{e:npf:vacuum_Ricci}
+  \begin{array}{c}
+    \mbox{vacuum Einstein equation with $\Lambda = 0$} \\
+    \iff \quad \Phi_{00} = \Phi_{01} = \Phi_{02} = \Phi_{11} = \Phi_{12} = \Phi_{22} = 0 \mbox{ and } R=0 .
+  \end{array}
+\ee
+\begin{remark}
+In the literature, the Ricci scalar appears through the quantity $R/24$, generally denoted by $\Lambda$. We shall not use this notation, in order to avoid any confusion with the cosmological constant.
+The factors in (\ref{e:npf:def_Ricci_scalars}) are the standard ones; the signs are such that, as for the spin coefficients and the Weyl scalars (Remark~\ref{r:npf:sign_conventions}),
+the $\Phi_{ij}$'s take the same values as in Refs.~\cite{NewmaP62,Chand83}.
+\end{remark}
+
+\subsection{The Newman-Penrose field equations} \label{s:npf:NP_eqs}
+
+Inserting the expressions of the connection coefficients in terms of the spin coefficients (Table~\ref{t:npf:spin_coef}) into Eq.~(\ref{e:npf:Riemann_tetrad}) and
+expressing the Riemann tensor via Eqs.~(\ref{e:npf:Riemann_Weyl_Ricci}), (\ref{e:npf:Weyl_components}) and (\ref{e:npf:def_Ricci_scalars}) yields a set of relations between the derivatives of the spin coefficients along the tetrad,
+quadratic terms in the spin coefficients and the Weyl and Ricci scalars. Before giving the complete list, let us derive one of these relations in detail, working with the vector expressions (\ref{e:npf:deriv_tetrad}) rather than with
+the index expression (\ref{e:npf:Riemann_tetrad}).
+
+\begin{texample}{derivation of the equation for $D\sigma$}{npf:deriv_D_sigma}
+Let us evaluate the tetrad component $R_{2002} = \mathrm{\bf Riem}(\uu{m},\wl,\wl,\w{m})$ of the Riemann tensor. By the definition (\ref{e:npf:Riemann_def_frame}),
+\be \label{e:npf:R2002_start}
+    R_{2002} = \w{m} \cdot \left( \wnab_{\wl} \wnab_{\w{m}}\, \wl - \wnab_{\w{m}} \wnab_{\wl}\, \wl - \wnab_{[\wl,\w{m}]}\, \wl \right) .
+\ee
+\emph{First term.} By (\ref{e:npf:delta_ell}), $\wnab_{\w{m}}\, \wl = (\bar\alpha + \beta) \, \wl - \bar\spr \, \w{m} - \sigma \, \bar{\w{m}}$. Taking the derivative along $\wl$ and
+the scalar product with $\w{m}$, we get, thanks to $\w{m}\cdot\wl = 0$, $\w{m}\cdot\w{m} = 0$ and $\w{m}\cdot\bar{\w{m}} = 1$,
+\[
+    \w{m} \cdot \wnab_{\wl} \wnab_{\w{m}}\, \wl = (\bar\alpha + \beta) \, \w{m}\cdot D\wl - \bar\spr \, \w{m}\cdot D\w{m} - D\sigma - \sigma \, \w{m}\cdot D\bar{\w{m}} .
+\]
+Now, by (\ref{e:npf:D_ell}), $\w{m}\cdot D\wl = - \spk$; by (\ref{e:npf:D_m}), $\w{m}\cdot D\w{m} = 0$ and, by the complex conjugate of (\ref{e:npf:D_m}), $\w{m}\cdot D\bar{\w{m}} = \bar\varepsilon - \varepsilon$. Hence
+\[
+    \w{m} \cdot \wnab_{\wl} \wnab_{\w{m}}\, \wl = - \spk (\bar\alpha + \beta) - D\sigma - \sigma (\bar\varepsilon - \varepsilon) .
+\]
+\emph{Second term.} By (\ref{e:npf:D_ell}), $\wnab_{\wl}\, \wl = (\varepsilon + \bar\varepsilon) \, \wl - \bar\spk \, \w{m} - \spk \, \bar{\w{m}}$, so that
+\[
+    \w{m} \cdot \wnab_{\w{m}} \wnab_{\wl}\, \wl = (\varepsilon + \bar\varepsilon) \, \w{m}\cdot \delta \wl - \bar\spk \, \w{m}\cdot\delta\w{m} - \delta\spk - \spk \, \w{m}\cdot\delta\bar{\w{m}} .
+\]
+By (\ref{e:npf:delta_ell}), $\w{m}\cdot \delta \wl = - \sigma$; by (\ref{e:npf:delta_m}), $\w{m}\cdot\delta\w{m} = 0$ and, by the complex conjugate of $\bar\delta\w{m}$ in (\ref{e:npf:delta_m}),
+$\w{m}\cdot\delta\bar{\w{m}} = \bar\alpha - \beta$. Hence
+\[
+    \w{m} \cdot \wnab_{\w{m}} \wnab_{\wl}\, \wl = - \sigma (\varepsilon + \bar\varepsilon) - \delta\spk - \spk (\bar\alpha - \beta) .
+\]
+\emph{Third term.} By the commutation relation (\ref{e:npf:comm_delta_D}),
+$[\wl,\w{m}] = - (\bar\alpha + \beta - \bar\pi)\, \wl - \spk \, \w{k} + (\bar\spr + \varepsilon - \bar\varepsilon)\, \w{m} + \sigma \, \bar{\w{m}}$. Therefore, using
+$\w{m}\cdot D\wl = -\spk$, $\w{m}\cdot \Dk\wl = -\tau$, $\w{m}\cdot \delta\wl = -\sigma$ and $\w{m}\cdot \bar\delta\wl = -\spr$ [Eqs.~(\ref{e:npf:D_ell}) and (\ref{e:npf:delta_ell})],
+\[
+    \w{m} \cdot \wnab_{[\wl,\w{m}]}\, \wl = \spk (\bar\alpha + \beta - \bar\pi) + \spk \tau  - \sigma (\bar\spr + \varepsilon - \bar\varepsilon) - \sigma \spr .
+\]
+\emph{Collecting the three terms} in (\ref{e:npf:R2002_start}), we obtain
+\be \label{e:npf:R2002_spin}
+    R_{2002} = - D\sigma + \delta\spk + \sigma ( \spr + \bar\spr + 3 \varepsilon - \bar\varepsilon) - \spk ( \tau - \bar\pi + \bar\alpha + 3\beta ) .
+\ee
+On the other side, Eq.~(\ref{e:npf:Riemann_Weyl_Ricci}) with $(a,b,c,d) = (2,0,0,2)$ involves only $\eta_{20}$, $\eta_{22}$, $\eta_{00}$ and $\eta_{02}$, which all vanish [Eq.~(\ref{e:npf:eta_ab})]. Hence
+$R_{2002} = C_{2002} = - C_{0202} = - \Psi_0$. Comparing with (\ref{e:npf:R2002_spin}), we conclude that
+\be \label{e:npf:D_sigma_example}
+    D\sigma - \delta\spk = \sigma ( \spr + \bar\spr + 3 \varepsilon - \bar\varepsilon) - \spk ( \tau - \bar\pi + \bar\alpha + 3\beta ) + \Psi_0 .
+\ee
+\end{texample}
+
+\pagebreak[3]
+Proceeding in the same way for all the independent components of the Riemann tensor, one gets:
+
+\begin{tprop}{Newman-Penrose field equations}{npf:NP_eqs}
+The spin coefficients (\ref{e:npf:def_spin_coef}), the Weyl scalars (\ref{e:npf:def_Weyl_scalars}), the Ricci scalars (\ref{e:npf:def_Ricci_scalars}) and the Ricci scalar $R$
+with respect to any null tetrad field obey the following 18 complex equations, known as the \defin{Newman-Penrose field equations}\index{Newman-Penrose!field equations}:
+\begin{subequations}
+\label{e:npf:NP_eqs}
+\begin{align}
+  D \spr - \bar\delta \spk & = \spr^2 + \sigma\,\bar{\sigma} + \spr\,(\varepsilon + \bar{\varepsilon}) - \bar{\spk}\,\tau - \spk\,(3\alpha + \bar{\beta} - \pi) + \Phi_{00} \label{e:npf:NP_a} \\
+  D \sigma - \delta \spk & = \sigma\,(\spr + \bar{\spr} + 3\varepsilon - \bar{\varepsilon}) - \spk\,(\tau - \bar{\pi} + \bar{\alpha} + 3\beta) + \Psi_0 \label{e:npf:NP_b} \\
+  D \tau - \Dk \spk & = \spr\,(\tau + \bar{\pi}) + \sigma\,(\bar{\tau} + \pi) + \tau\,(\varepsilon - \bar{\varepsilon}) - \spk\,(3\gamma + \bar{\gamma}) + \Psi_1 + \Phi_{01} \label{e:npf:NP_c} \\
+  D \alpha - \bar\delta \varepsilon & = \alpha\,(\spr + \bar{\varepsilon} - 2\varepsilon) + \beta\,\bar{\sigma} - \bar{\beta}\,\varepsilon - \spk\,\lambda - \bar{\spk}\,\gamma + \pi\,(\varepsilon + \spr) + \Phi_{10} \label{e:npf:NP_d} \\
+  D \beta - \delta \varepsilon & = \sigma\,(\alpha + \pi) + \beta\,(\bar{\spr} - \bar{\varepsilon}) - \spk\,(\mu + \gamma) - \varepsilon\,(\bar{\alpha} - \bar{\pi}) + \Psi_1 \label{e:npf:NP_e} \\
+  D \gamma - \Dk \varepsilon & = \alpha\,(\tau + \bar{\pi}) + \beta\,(\bar{\tau} + \pi) - \gamma\,(\varepsilon + \bar{\varepsilon}) - \varepsilon\,(\gamma + \bar{\gamma}) \nonumber \\
+  & \quad + \tau\,\pi - \nu\,\spk + \Psi_2 + \Phi_{11} - \frac{R}{24} \label{e:npf:NP_f} \\
+  D \lambda - \bar\delta \pi & = \spr\,\lambda + \bar{\sigma}\,\mu + \pi\,(\pi + \alpha - \bar{\beta}) - \nu\,\bar{\spk} - \lambda\,(3\varepsilon - \bar{\varepsilon}) + \Phi_{20} \label{e:npf:NP_g} \\
+  D \mu - \delta \pi & = \bar{\spr}\,\mu + \sigma\,\lambda + \pi\,(\bar{\pi} - \bar{\alpha} + \beta) - \mu\,(\varepsilon + \bar{\varepsilon}) - \nu\,\spk + \Psi_2 + \frac{R}{12} \label{e:npf:NP_h} \\
+  D \nu - \Dk \pi & = \mu\,(\pi + \bar{\tau}) + \lambda\,(\bar{\pi} + \tau) + \pi\,(\gamma - \bar{\gamma}) - \nu\,(3\varepsilon + \bar{\varepsilon}) + \Psi_3 + \Phi_{21} \label{e:npf:NP_i} \\
+  \Dk \lambda - \bar\delta \nu & = -\lambda\,(\mu + \bar{\mu} + 3\gamma - \bar{\gamma}) + \nu\,(3\alpha + \bar{\beta} + \pi - \bar{\tau}) - \Psi_4 \label{e:npf:NP_j} \\
+  \delta \spr - \bar\delta \sigma & = \spr\,(\bar{\alpha} + \beta) - \sigma\,(3\alpha - \bar{\beta}) + \tau\,(\spr - \bar{\spr}) + \spk\,(\mu - \bar{\mu}) - \Psi_1 + \Phi_{01} \label{e:npf:NP_k} \\
+  \delta \alpha - \bar\delta \beta & = \mu\,\spr - \lambda\,\sigma + \alpha\,\bar{\alpha} + \beta\,\bar{\beta} - 2\alpha\,\beta + \gamma\,(\spr - \bar{\spr}) + \varepsilon\,(\mu - \bar{\mu}) \nonumber \\
+  & \quad - \Psi_2 + \Phi_{11} + \frac{R}{24} \label{e:npf:NP_l} \\
+  \delta \lambda - \bar\delta \mu & = \nu\,(\spr - \bar{\spr}) + \pi\,(\mu - \bar{\mu}) + \mu\,(\alpha + \bar{\beta}) + \lambda\,(\bar{\alpha} - 3\beta) - \Psi_3 + \Phi_{21} \label{e:npf:NP_m} \\
+  \delta \nu - \Dk \mu & = \mu^2 + \lambda\,\bar{\lambda} + \mu\,(\gamma + \bar{\gamma}) - \bar{\nu}\,\pi + \nu\,(\tau - 3\beta - \bar{\alpha}) + \Phi_{22} \label{e:npf:NP_n} \\
+  \delta \gamma - \Dk \beta & = \gamma\,(\tau - \bar{\alpha} - \beta) + \mu\,\tau - \sigma\,\nu - \varepsilon\,\bar{\nu} - \beta\,(\gamma - \bar{\gamma} - \mu) + \alpha\,\bar{\lambda} + \Phi_{12} \label{e:npf:NP_o} \\
+  \delta \tau - \Dk \sigma & = \mu\,\sigma + \bar{\lambda}\,\spr + \tau\,(\tau + \beta - \bar{\alpha}) - \sigma\,(3\gamma - \bar{\gamma}) - \spk\,\bar{\nu} + \Phi_{02} \label{e:npf:NP_p} \\
+  \Dk \spr - \bar\delta \tau & = -\spr\,\bar{\mu} - \sigma\,\lambda + \tau\,(\bar{\beta} - \alpha - \bar{\tau}) + \spr\,(\gamma + \bar{\gamma}) + \nu\,\spk - \Psi_2 - \frac{R}{12} \label{e:npf:NP_q} \\
+  \Dk \alpha - \bar\delta \gamma & = \nu\,(\spr + \varepsilon) - \lambda\,(\tau + \beta) + \alpha\,(\bar{\gamma} - \bar{\mu}) + \gamma\,(\bar{\beta} - \bar{\tau}) - \Psi_3 \label{e:npf:NP_r}
+\end{align}
+\end{subequations}
+\end{tprop}
+
+\begin{proof}
+Each equation is the identity (\ref{e:npf:Riemann_tetrad}) for a specific component, or combination of components, of the Riemann tensor, in which the left-hand side is expressed by means of
+(\ref{e:npf:Riemann_Weyl_Ricci}), (\ref{e:npf:Weyl_components}) and (\ref{e:npf:def_Ricci_scalars}), and the right-hand side by means of Table~\ref{t:npf:spin_coef}:
+\begin{itemize}
+\item the components $R_{20cd}$, which involve the derivatives of $\Gamma_{20c}$, i.e. of $(\spk,\tau,\sigma,\spr)$, yield, for $(c,d) = (0,3)$, $(0,2)$, $(0,1)$, $(2,3)$, $(1,2)$ and $(1,3)$ respectively,
+Eqs.~(\ref{e:npf:NP_a}), (\ref{e:npf:NP_b}), (\ref{e:npf:NP_c}), (\ref{e:npf:NP_k}), (\ref{e:npf:NP_p}) and (\ref{e:npf:NP_q});
+\item the components $R_{31cd}$, which involve the derivatives of $\Gamma_{31c}$, i.e. of $(\pi,\nu,\mu,\lambda)$, yield, for $(c,d) = (0,3)$, $(0,2)$, $(0,1)$, $(1,3)$, $(2,3)$ and $(1,2)$ respectively,
+Eqs.~(\ref{e:npf:NP_g}), (\ref{e:npf:NP_h}), (\ref{e:npf:NP_i}), (\ref{e:npf:NP_j}), (\ref{e:npf:NP_m}) and (\ref{e:npf:NP_n});
+\item the combinations $\frac{1}{2}(R_{10cd} - R_{32cd})$, which involve the derivatives of $(\varepsilon,\gamma,\beta,\alpha)$, yield, for $(c,d) = (0,3)$, $(0,2)$, $(0,1)$, $(2,3)$, $(1,2)$ and $(1,3)$ respectively,
+Eqs.~(\ref{e:npf:NP_d}), (\ref{e:npf:NP_e}), (\ref{e:npf:NP_f}), (\ref{e:npf:NP_l}), (\ref{e:npf:NP_o}) and (\ref{e:npf:NP_r}).
+\end{itemize}
+The computation for (\ref{e:npf:NP_b}) has been performed in Example~\ref{x:npf:deriv_D_sigma}. The seventeen other ones are entirely similar; they have been carried out by computer algebra (Sec.~\ref{s:npf:computer}).
+As an illustration of the treatment of the left-hand side when the Ricci tensor is involved, consider (\ref{e:npf:NP_a}), which arises from $R_{2003}$: Eq.~(\ref{e:npf:Riemann_Weyl_Ricci}) gives
+$R_{2003} = C_{2003} + \frac{1}{2} ( - \eta_{23} R_{00} ) = 0 - \frac{1}{2} R_{00} = - \Phi_{00}$, where we have used $C_{2003} = - C_{0203} = 0$ [Eq.~(\ref{e:npf:Weyl_comp_3})] and $R_{00} = \w{R}(\wl,\wl) = 2 \Phi_{00}$.
+\end{proof}
+
+The Newman-Penrose field equations are often called the \emph{Ricci identities}, for they express the Ricci identity [\IEq{e:bas:Ricci_ident}] applied to the vectors of the tetrad.
+They are $18$ complex, i.e. 36 real, equations, as many as the independent components $R_{abcd}$ with $a<b$ and $c<d$ of a tensor antisymmetric in each pair of indices: they exhaust the content of Eq.~(\ref{e:npf:Riemann_tetrad}).
+
+\begin{remark}
+The set (\ref{e:npf:NP_eqs}) is invariant under the prime operation of Remark~\ref{r:npf:prime}, supplemented by (\ref{e:npf:prime_Weyl}) and by $\Phi'_{00} = \Phi_{22}$, $\Phi'_{01} = \Phi_{21}$, $\Phi'_{02} = \Phi_{20}$, $\Phi'_{11} = \Phi_{11}$
+[which follow from the definitions (\ref{e:npf:def_Ricci_scalars})]. For instance, the prime of (\ref{e:npf:NP_b}) is
+$-\Dk\lambda + \bar\delta\nu = -\lambda(-\mu - \bar\mu - 3\gamma + \bar\gamma) + \nu (-\pi + \bar\tau - \bar\beta - 3\alpha) + \Psi_4$,
+which is (\ref{e:npf:NP_j}). This provides a useful check of the equations.
+\end{remark}
+
+\subsection{Bianchi identities} \label{s:npf:Bianchi}
+
+The Riemann tensor obeys the Bianchi identity $\nabla_{[\lambda} R_{\mu\nu]\rho\sigma} = 0$. In the Newman-Penrose formalism, the latter becomes a set of first-order equations for the Weyl and Ricci scalars.
+We shall need them mostly in vacuum:
+
+\begin{tprop}{Bianchi identities in vacuum}{npf:Bianchi}
+If the Ricci tensor vanishes, i.e. if $(\M,\w{g})$ obeys the vacuum Einstein equation with zero cosmological constant, the Weyl scalars with respect to any null tetrad field obey
+\begin{subequations}
+\label{e:npf:Bianchi}
+\begin{align}
+  D \Psi_1 - \bar\delta \Psi_0 & = -3\spk\,\Psi_2 + (2\varepsilon + 4\spr)\,\Psi_1 - (4\alpha - \pi)\,\Psi_0 \label{e:npf:Bianchi_1} \\
+  D \Psi_2 - \bar\delta \Psi_1 & = -2\spk\,\Psi_3 + 3\spr\,\Psi_2 - (2\alpha - 2\pi)\,\Psi_1 - \lambda\,\Psi_0 \label{e:npf:Bianchi_2} \\
+  D \Psi_3 - \bar\delta \Psi_2 & = -\spk\,\Psi_4 - (2\varepsilon - 2\spr)\,\Psi_3 + 3\pi\,\Psi_2 - 2\lambda\,\Psi_1 \label{e:npf:Bianchi_3} \\
+  D \Psi_4 - \bar\delta \Psi_3 & = -(4\varepsilon - \spr)\,\Psi_4 + (4\pi + 2\alpha)\,\Psi_3 - 3\lambda\,\Psi_2 \label{e:npf:Bianchi_4} \\
+  \Dk \Psi_0 - \delta \Psi_1 & = (4\gamma - \mu)\,\Psi_0 - (4\tau + 2\beta)\,\Psi_1 + 3\sigma\,\Psi_2 \label{e:npf:Bianchi_5} \\
+  \Dk \Psi_1 - \delta \Psi_2 & = \nu\,\Psi_0 + (2\gamma - 2\mu)\,\Psi_1 - 3\tau\,\Psi_2 + 2\sigma\,\Psi_3 \label{e:npf:Bianchi_6} \\
+  \Dk \Psi_2 - \delta \Psi_3 & = 2\nu\,\Psi_1 - 3\mu\,\Psi_2 + (2\beta - 2\tau)\,\Psi_3 + \sigma\,\Psi_4 \label{e:npf:Bianchi_7} \\
+  \Dk \Psi_3 - \delta \Psi_4 & = 3\nu\,\Psi_2 - (2\gamma + 4\mu)\,\Psi_3 + (4\beta - \tau)\,\Psi_4 \label{e:npf:Bianchi_8}
+\end{align}
+\end{subequations}
+\end{tprop}
+
+\begin{proof}
+In terms of tetrad components, the covariant derivative of the Riemann tensor is
+\be \label{e:npf:nabla_Riem_tetrad}
+    \nabla_f R_{abcd} = \w{e}_f ( R_{abcd} ) - \Gamma^g_{\ \, af} R_{gbcd} - \Gamma^g_{\ \, bf} R_{agcd}  - \Gamma^g_{\ \, cf} R_{abgd} - \Gamma^g_{\ \, df} R_{abcg} ,
+\ee
+which follows from the Leibniz rule applied to $R_{abcd} = \mathrm{\bf Riem}(\w{e}_a,\w{e}_b,\w{e}_c,\w{e}_d)$ (fully covariant form of the Riemann tensor) and from (\ref{e:npf:def_Gamma}).
+In vacuum, $R_{abcd} = C_{abcd}$ is given by (\ref{e:npf:Weyl_components}). Substituting into (\ref{e:npf:nabla_Riem_tetrad}), expressing the connection coefficients by means of Table~\ref{t:npf:spin_coef} and forming
+the cyclic sum $\nabla_f R_{abcd} + \nabla_a R_{bfcd} + \nabla_b R_{facd} = 0$ yields Eqs.~(\ref{e:npf:Bianchi_1})-(\ref{e:npf:Bianchi_8}) for the following values of
+$(f,a,b,c,d)$: $(0,2,3,0,2)$, $(0,1,3,0,2)$, $(0,2,3,1,3)$, $(0,1,3,1,3)$, $(0,1,2,0,2)$, $(1,2,3,0,2)$, $(0,1,2,1,3)$ and $(1,2,3,1,3)$ respectively.
+Let us perform the computation for the first one, i.e. $\nabla_0 R_{2302} + \nabla_2 R_{3002} + \nabla_3 R_{0202} = 0$. In vacuum, the components (\ref{e:npf:Weyl_components}) give
+$R_{2302} = C_{0223} = - \Psi_1$, $R_{3002} = - C_{0203} = 0$ and $R_{0202} = \Psi_0$. By (\ref{e:npf:nabla_Riem_tetrad}),
+\begin{align*}
+  \nabla_0 R_{2302} & = - D\Psi_1 - \Gamma^g_{\ \, 20} R_{g302} - \Gamma^g_{\ \, 30} R_{2g02}  - \Gamma^g_{\ \, 00} R_{23g2} - \Gamma^g_{\ \, 20} R_{230g} , \\
+  \nabla_2 R_{3002} & = \phantom{- D\Psi_1} - \Gamma^g_{\ \, 32} R_{g002} - \Gamma^g_{\ \, 02} R_{3g02}  - \Gamma^g_{\ \, 02} R_{30g2} - \Gamma^g_{\ \, 22} R_{300g} , \\
+  \nabla_3 R_{0202} & = \bar\delta\Psi_0 - \Gamma^g_{\ \, 03} R_{g202} - \Gamma^g_{\ \, 23} R_{0g02}  - \Gamma^g_{\ \, 03} R_{02g2} - \Gamma^g_{\ \, 23} R_{020g} .
+\end{align*}
+Each sum over $g$ contains only a few non-vanishing terms, since $C_{abcd}$ vanishes whenever two indices of a pair coincide and many connection coefficients $\Gamma^g_{\ \, bf}$ are zero by the antisymmetry (\ref{e:npf:Gamma_antisym}). Evaluating them with the help of
+(\ref{e:npf:Weyl_components}), of the raising rule (\ref{e:npf:raising_lowering}) and of Table~\ref{t:npf:spin_coef}, and adding the three lines, one gets
+$- D\Psi_1 + \bar\delta\Psi_0 - 3\spk \Psi_2 + (2\varepsilon + 4\spr) \Psi_1 - (4\alpha - \pi) \Psi_0 = 0$, which is (\ref{e:npf:Bianchi_1}).
+This computation, as well as that of the seven other identities, has been performed by computer algebra (Sec.~\ref{s:npf:computer}).
+\end{proof}
+
+\begin{remark}
+As the field equations (\ref{e:npf:NP_eqs}), the set (\ref{e:npf:Bianchi}) is invariant under the prime operation: via (\ref{e:npf:prime_spin_coef}) and (\ref{e:npf:prime_Weyl}), Eqs.~(\ref{e:npf:Bianchi_1}), (\ref{e:npf:Bianchi_2}), (\ref{e:npf:Bianchi_3}) and
+(\ref{e:npf:Bianchi_4}) are respectively exchanged with Eqs.~(\ref{e:npf:Bianchi_8}), (\ref{e:npf:Bianchi_7}), (\ref{e:npf:Bianchi_6}) and (\ref{e:npf:Bianchi_5}).
+\end{remark}
+
+\begin{remark}
+When the Ricci tensor does not vanish, the right-hand sides of (\ref{e:npf:Bianchi}) must be supplemented by terms involving the Ricci scalars $\Phi_{ij}$, the Ricci scalar $R$ and their derivatives along the tetrad;
+the complete expressions can be found in Refs.~\cite{Chand83,StephKMHH03} (they are also generated by the scripts mentioned in Sec.~\ref{s:npf:computer}). We shall give those that are required for the perturbations of black holes by matter
+sources in Chap.~\fwdref{s:teu}{6}.
+\end{remark}
+
+To summarize, the Newman-Penrose formalism trades the metric $\w{g}$ for a null tetrad and the Einstein equation, which is of second order in $\w{g}$, for three sets of first-order equations:
+(i) the commutation relations (\ref{e:npf:commutators}), which link the tetrad to the spin coefficients; (ii) the field equations (\ref{e:npf:NP_eqs}), which link the spin coefficients to the curvature and
+in which the Einstein equation is implemented by specifying the Ricci scalars [e.g. by (\ref{e:npf:vacuum_Ricci})] and (iii) the Bianchi identities (\ref{e:npf:Bianchi}), which govern the Weyl scalars.
+
+\section{Changes of tetrad and the Geroch-Held-Penrose formalism} \label{s:npf:GHP}
+
+\subsection{Transformation of the Weyl scalars}
+
+\begin{tprop}{transformation laws of the Weyl scalars}{npf:transf_Weyl}
+Under the elementary changes of null tetrad of Property~\ref{p:npf:classes}, the Weyl scalars are transformed as follows:
+\begin{itemize}
+\item class I (null rotation about $\wl$ of parameter $a\in\mathbb{C}$):
+\be \label{e:npf:Weyl_class_I}
+  \begin{array}{l}
+    \Psi_0' = \Psi_0, \qquad \Psi_1' = \Psi_1 + \bar{a} \Psi_0, \qquad \Psi_2' = \Psi_2 + 2 \bar{a} \Psi_1 + \bar{a}^2 \Psi_0, \\[1ex]
+    \Psi_3' = \Psi_3 + 3 \bar{a} \Psi_2 + 3 \bar{a}^2 \Psi_1 + \bar{a}^3 \Psi_0 , \\[1ex]
+    \Psi_4' = \Psi_4 + 4 \bar{a} \Psi_3 + 6 \bar{a}^2 \Psi_2 + 4 \bar{a}^3 \Psi_1 + \bar{a}^4 \Psi_0 ;
+  \end{array}
+\ee
+\item class II (null rotation about $\w{k}$ of parameter $b\in\mathbb{C}$):
+\be \label{e:npf:Weyl_class_II}
+  \begin{array}{l}
+    \Psi_0' = \Psi_0 + 4 b \Psi_1 + 6 b^2 \Psi_2 + 4 b^3 \Psi_3 + b^4 \Psi_4 , \\[1ex]
+    \Psi_1' = \Psi_1 + 3 b \Psi_2 + 3 b^2 \Psi_3 + b^3 \Psi_4 , \\[1ex]
+    \Psi_2' = \Psi_2 + 2 b \Psi_3 + b^2 \Psi_4, \qquad \Psi_3' = \Psi_3 + b \Psi_4, \qquad \Psi_4' = \Psi_4 ;
+  \end{array}
+\ee
+\item class III (boost of parameter $A$ and spin of angle $\chi$):
+\be \label{e:npf:Weyl_class_III}
+    \Psi_n' = A^{2-n} \, \mathrm{e}^{\mathrm{i}(2-n)\chi} \, \Psi_n , \qquad n\in\{0,1,2,3,4\} .
+\ee
+\end{itemize}
+\end{tprop}
+
+\begin{proof}
+The Weyl scalars being defined by (\ref{e:npf:def_Weyl_scalars}), their transformation laws are obtained by substituting the expressions of the new tetrad vectors and expanding by multilinearity.
+For class III, Eq.~(\ref{e:npf:class_III}) leads immediately to (\ref{e:npf:Weyl_class_III}): each $\wl$ contributes by a factor $A$, each $\w{k}$ by $A^{-1}$, each $\w{m}$ by $\mathrm{e}^{\mathrm{i}\chi}$ and
+each $\bar{\w{m}}$ by $\mathrm{e}^{-\mathrm{i}\chi}$; for instance $\Psi_1' = A\, A^{-1} A \, \mathrm{e}^{\mathrm{i}\chi} \Psi_1$ and $\Psi_4' = A^{-2} \mathrm{e}^{-2\mathrm{i}\chi} \Psi_4$.
+For class I, Eq.~(\ref{e:npf:class_I}) gives $\Psi_0' = \w{C}(\wl,\w{m} + a\wl,\wl,\w{m} + a\wl) = \Psi_0$, since $\w{C}(\wl,\wl,.,.) = 0$ and $\w{C}(.,.,\wl,\wl) = 0$, and
+\[
+  \begin{array}{ll}
+    \Psi_1' & = \w{C}(\wl,\w{k} + \bar{a} \w{m} + a \bar{\w{m}} + a\bar{a}\wl,\wl,\w{m} + a\wl) \\[1ex]
+     & = \w{C}(\wl,\w{k},\wl,\w{m}) + \bar{a} \, \w{C}(\wl,\w{m},\wl,\w{m}) + a\, \w{C}(\wl,\bar{\w{m}},\wl,\w{m})
+    = \Psi_1 + \bar{a} \Psi_0 ,
+  \end{array}
+\]
+since $\w{C}(\wl,\bar{\w{m}},\wl,\w{m}) = C_{0302} = C_{0203} = 0$ [Eq.~(\ref{e:npf:Weyl_comp_3})]. Similarly,
+\begin{align*}
+    \Psi_2' & = \w{C}(\wl,\w{m} + a\wl,\bar{\w{m}} + \bar{a}\wl,\w{k} + \bar{a} \w{m} + a \bar{\w{m}} + a\bar{a}\wl) \\
+     & = C_{0231} + \bar{a}\, C_{0232} + a \, C_{0233} + a\bar{a}\, C_{0230} + \bar{a} \, C_{0201} + \bar{a}^2\, C_{0202} + \bar{a} a \, C_{0203} \\
+     & = \Psi_2 + 2 \bar{a} \Psi_1 + \bar{a}^2 \Psi_0 ,
+\end{align*}
+where we have used $C_{0232} = - C_{0223} = \Psi_1$, $C_{0233}=0$, $C_{0230} = - C_{0203} = 0$ and $C_{0201} = C_{0102} = \Psi_1$. The expansions of $\Psi_3'$ and $\Psi_4'$, which contain more terms, are treated in the same way (cf. Sec.~\ref{s:npf:computer}).
+Finally, the class~II transformation of parameter $b$ is the image by the prime operation of the class~I transformation of parameter $a = \bar{b}$ [compare (\ref{e:npf:class_II}) with (\ref{e:npf:class_I})];
+Eq.~(\ref{e:npf:Weyl_class_II}) follows then from (\ref{e:npf:Weyl_class_I}) and (\ref{e:npf:prime_Weyl}).
+\end{proof}
+
+A noteworthy feature of (\ref{e:npf:Weyl_class_I}) is that if $\Psi_0 = \Psi_1 = \cdots = \Psi_{n-1} = 0$ for some $n\in\{1,2,3,4\}$, then $\Psi_n$ is invariant under null rotations about $\wl$.
+The combinatorial structure of (\ref{e:npf:Weyl_class_II}), with its binomial coefficients, will be the basis of the Petrov classification in Sec.~\ref{s:npf:Petrov}.
+
+\subsection{Transformation of the spin coefficients; spin and boost weights} \label{s:npf:weights}
+
+Since a tetrad field may be changed by a transformation that varies from point to point, the parameters $a$, $b$, $A$ and $\chi$ of Property~\ref{p:npf:classes} are from now on scalar fields on $\M$.
+The spin coefficients, which involve derivatives of the tetrad, then pick up terms containing the derivatives of these parameters. We shall need mostly the case of class~III:
+
+\begin{tprop}{spin coefficients under a boost and a spin}{npf:spin_coef_class_III}
+Under a class III transformation (\ref{e:npf:class_III}) with $A$ and $\chi$ arbitrary real scalar fields ($A>0$), the spin coefficients are transformed according to
+\begin{subequations}
+\label{e:npf:spin_class_III}
+\begin{align}
+  & \spk' = A^2 \mathrm{e}^{\mathrm{i}\chi} \spk, \quad \sigma' = A \mathrm{e}^{2\mathrm{i}\chi} \sigma , \quad \spr' = A \spr, \quad \tau' = \mathrm{e}^{\mathrm{i}\chi} \tau , \label{e:npf:spin_class_III_a} \\
+  & \nu' = A^{-2} \mathrm{e}^{-\mathrm{i}\chi} \nu, \quad \lambda' = A^{-1} \mathrm{e}^{-2\mathrm{i}\chi} \lambda , \quad \mu' = A^{-1} \mu, \quad \pi' = \mathrm{e}^{-\mathrm{i}\chi} \pi , \label{e:npf:spin_class_III_b} \\
+  & \varepsilon' = A \left( \varepsilon + \frac{1}{2} D \ln A + \frac{\mathrm{i}}{2} D\chi \right) , \qquad
+   \gamma' = A^{-1} \left( \gamma + \frac{1}{2} \Dk \ln A + \frac{\mathrm{i}}{2} \Dk\chi \right) , \label{e:npf:spin_class_III_c} \\
+  & \beta' = \mathrm{e}^{\mathrm{i}\chi} \left( \beta + \frac{1}{2} \delta \ln A + \frac{\mathrm{i}}{2} \delta\chi \right) , \qquad
+   \alpha' = \mathrm{e}^{-\mathrm{i}\chi} \left( \alpha + \frac{1}{2} \bar\delta \ln A + \frac{\mathrm{i}}{2} \bar\delta\chi \right) . \label{e:npf:spin_class_III_d}
+\end{align}
+\end{subequations}
+\end{tprop}
+
+\begin{proof}
+Let us start from the definition (\ref{e:npf:def_kappa_etc}) of $\spk$:
+\[
+  \spk' = - \w{m}'\cdot\wnab_{\wl'}\, \wl' = - A \mathrm{e}^{\mathrm{i}\chi}\,  \w{m}\cdot\wnab_{\wl}  (A \wl ) = - A \mathrm{e}^{\mathrm{i}\chi} \left( D A\, \w{m}\cdot\wl + A\, \w{m}\cdot\wnab_{\wl}\, \wl \right)
+    = A^2 \mathrm{e}^{\mathrm{i}\chi} \spk ,
+\]
+the term in $DA$ disappearing thanks to $\w{m}\cdot\wl = 0$. The same mechanism works for the seven other coefficients of (\ref{e:npf:spin_class_III_a})-(\ref{e:npf:spin_class_III_b}), each of them being of the form
+$\w{u}\cdot\wnab_{\w{w}}\, \w{v}$ with $\w{u}$, $\w{v}$ and $\w{w}$ in the tetrad and $\w{u}\cdot\w{v} = 0$: the transformation law is simply the product of the factors of the three vectors involved, e.g.
+$\sigma' = - \w{m}'\cdot\wnab_{\w{m}'}\, \wl'$ picks up the factor $\mathrm{e}^{\mathrm{i}\chi} \mathrm{e}^{\mathrm{i}\chi} A$ and $\pi' = \bar{\w{m}}'\cdot\wnab_{\wl'}\, \w{k}'$ the factor $\mathrm{e}^{-\mathrm{i}\chi} A A^{-1}$.
+For the last four coefficients, this is no longer true, since $\w{k}\cdot\wl = -1$ and $\bar{\w{m}}\cdot\w{m} = 1$:
+\begin{align*}
+    \w{k}'\cdot\wnab_{\wl'}\, \wl' & = A^{-1} A \, \w{k}\cdot \left( D A \, \wl + A \wnab_{\wl}\, \wl \right) = - DA + A\, \w{k}\cdot \wnab_{\wl}\, \wl , \\
+    \bar{\w{m}}'\cdot\wnab_{\wl'}\, \w{m}' & = \mathrm{e}^{-\mathrm{i}\chi} A  \, \bar{\w{m}}\cdot \left( \mathrm{i} D\chi \, \mathrm{e}^{\mathrm{i}\chi} \, \w{m} +  \mathrm{e}^{\mathrm{i}\chi} \wnab_{\wl}\, \w{m} \right)
+    = A \left( \mathrm{i} D\chi + \bar{\w{m}}\cdot  \wnab_{\wl}\, \w{m} \right) .
+\end{align*}
+The definition (\ref{e:npf:def_eps_gam}) of $\varepsilon$ yields then
+$\varepsilon' = - \frac{1}{2} ( - DA + A\, \w{k}\cdot \wnab_{\wl}\, \wl - \mathrm{i} A D\chi  - A\, \bar{\w{m}}\cdot  \wnab_{\wl}\, \w{m} ) = A \varepsilon + \frac{1}{2} DA + \frac{\mathrm{i}}{2} A D\chi$,
+which is the first formula in (\ref{e:npf:spin_class_III_c}). The computation for $\gamma$, $\beta$ and $\alpha$ is identical, with $\wnab_{\wl'} = A \wnab_{\wl}$ replaced by
+$\wnab_{\w{k}'} = A^{-1} \wnab_{\w{k}}$, $\wnab_{\w{m}'} = \mathrm{e}^{\mathrm{i}\chi}  \wnab_{\w{m}}$ and $\wnab_{\bar{\w{m}}'} = \mathrm{e}^{-\mathrm{i}\chi}  \wnab_{\bar{\w{m}}}$ respectively.
+\end{proof}
+
+We shall also use the following partial result about class~I, which is proved along the same lines, starting from (\ref{e:npf:class_I}) and (\ref{e:npf:def_spin_coef}) (cf. Sec.~\ref{s:npf:computer} for a check):
+under a null rotation about $\wl$ of parameter $a$ (an arbitrary complex scalar field),
+\be \label{e:npf:spin_class_I}
+    \spk' = \spk, \qquad \sigma' = \sigma + a \spk, \qquad \spr' = \spr + \bar{a} \spk , \qquad \varepsilon' = \varepsilon + \bar{a} \spk , \qquad
+    \tau' = \tau + a \spr + \bar{a} \sigma + a\bar{a} \spk .
+\ee
+For instance, $\sigma' = - (\w{m} + a\wl)\cdot \wnab_{\w{m} + a\wl}\, \wl = - \w{m}\cdot \wnab_{\w{m}}\, \wl - a \, \w{m}\cdot \wnab_{\wl}\, \wl = \sigma + a \spk$, where we have used $\wl\cdot\wnab_{\w{v}}\, \wl = 0$ for any vector $\w{v}$.
+Note that no derivative of $a$ appears in (\ref{e:npf:spin_class_I}) and that, if $\spk = 0$, then $\sigma$ and $\spr$ are invariant under class~I transformations: the geodesic character, the expansion, the twist and the shear of the congruence generated by
+$\wl$ (Property~\ref{p:npf:optical}) do not depend on the choice of $\w{k}$ and $\w{m}$, as they should.
+
+Equations (\ref{e:npf:Weyl_class_III}) and (\ref{e:npf:spin_class_III_a})-(\ref{e:npf:spin_class_III_b}) motivate the following definition:
+
+\begin{tdef}{spin and boost weights}{npf:weights}
+A scalar field $\eta$ defined from the null tetrad is said to be of \defin{type $\{p,q\}$}\index{type!$\{p,q\}$}, where $p$ and $q$ are two integers of the same parity, iff
+under any class III transformation (\ref{e:npf:class_III}) (with $A$ and $\chi$ depending on the point) it transforms as
+\be \label{e:npf:def_type_pq}
+    \eta' = A^{\frac{p+q}{2}} \, \mathrm{e}^{\mathrm{i} \frac{p-q}{2} \chi} \, \eta .
+\ee
+The numbers $\mathsf{b} := (p+q)/2$ and $s := (p-q)/2$ are called respectively the \defin{boost weight}\index{boost!weight} and the \defin{spin weight}\index{spin!weight} of $\eta$.
+\end{tdef}
+In terms of the complex scalar field $\lambda_{\rm c} := \sqrt{A}\, \mathrm{e}^{\mathrm{i}\chi/2}$, the law (\ref{e:npf:def_type_pq}) is $\eta' = \lambda_{\rm c}^p \, \bar\lambda_{\rm c}^q \, \eta$, which explains the terminology.
+If $\eta$ is of type $\{p,q\}$, then $\bar\eta$ is of type $\{q,p\}$; the product of a quantity of type $\{p,q\}$ by a quantity of type $\{p',q'\}$ is of type $\{p+p',q+q'\}$, and only quantities of the same type can be added.
+The types of the Weyl scalars and of eight of the spin coefficients are read on (\ref{e:npf:Weyl_class_III}) and (\ref{e:npf:spin_class_III_a})-(\ref{e:npf:spin_class_III_b}); they are given in Table~\ref{t:npf:weights}.
+On the contrary, the spin coefficients $\varepsilon$, $\gamma$, $\beta$ and $\alpha$ are not of any type $\{p,q\}$, because of the inhomogeneous terms in (\ref{e:npf:spin_class_III_c})-(\ref{e:npf:spin_class_III_d}).
+The same holds for the derivatives $D\eta$, $\Dk\eta$, $\delta\eta$ and $\bar\delta\eta$ of a quantity $\eta$ of type $\{p,q\}$, unless $p = q = 0$.
+
+\begin{table}
+\begin{center}
+\begin{tabular}{c|ccccc}
+ & $\Psi_0$ & $\Psi_1$ & $\Psi_2$ & $\Psi_3$ & $\Psi_4$ \\
+\hline
+boost weight $\mathsf{b}$ & $2$ & $1$ & $0$ & $-1$ & $-2$ \\
+spin weight $s$ & $2$ & $1$ & $0$ & $-1$ & $-2$ \\
+type $\{p,q\}$ & $\{4,0\}$ & $\{2,0\}$ & $\{0,0\}$ & $\{-2,0\}$ & $\{-4,0\}$
+\end{tabular}
+
+\bigskip
+{\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{c|cccc|cccc}
+ & $\spk$ & $\sigma$ & $\spr$ & $\tau$ & $\nu$ & $\lambda$ & $\mu$ & $\pi$ \\
+\hline
+boost weight $\mathsf{b}$ & $2$ & $1$ & $1$ & $0$ & $-2$ & $-1$ & $-1$ & $0$ \\
+spin weight $s$ & $1$ & $2$ & $0$ & $1$ & $-1$ & $-2$ & $0$ & $-1$ \\
+type $\{p,q\}$ & $\{3,1\}$ & $\{3,-1\}$ & $\{1,1\}$ & $\{1,-1\}$ & $\{-3,-1\}$ & $\{-3,1\}$ & $\{-1,-1\}$ & $\{-1,1\}$
+\end{tabular}}
+\end{center}
+\caption{\label{t:npf:weights} \footnotesize
+Boost weight, spin weight and type of the Weyl scalars and of the eight spin coefficients that transform homogeneously under class III transformations ($p = \mathsf{b} + s$, $q = \mathsf{b} - s$).}
+\end{table}
+
+\subsection{The Geroch-Held-Penrose derivative operators}
+
+The inhomogeneous terms in the transformation laws of $\varepsilon$, $\gamma$, $\beta$ and $\alpha$ are exactly what is needed to turn the directional derivatives into operators that respect the types:
+
+\begin{tprop}{GHP derivative operators}{npf:GHP}
+Let $\eta$ be a scalar field of type $\{p,q\}$. Then the scalar fields
+\begin{subequations}
+\label{e:npf:def_GHP}
+\begin{align}
+    \thorn\eta & := \left( D - p\, \varepsilon - q\, \bar\varepsilon \right) \eta , &
+    \thorn'\eta & := \left( \Dk - p\, \gamma - q\, \bar\gamma \right) \eta , \\
+    \eth\eta & := \left( \delta - p\, \beta - q\, \bar\alpha \right) \eta , &
+    \eth'\eta & := \left( \bar\delta - p\, \alpha - q\, \bar\beta \right) \eta
+\end{align}
+\end{subequations}
+are respectively of types $\{p+1,q+1\}$, $\{p-1,q-1\}$, $\{p+1,q-1\}$ and $\{p-1,q+1\}$. In other words, $\thorn$ (resp. $\thorn'$) raises (resp. lowers) the boost weight by one unit, leaving the spin weight unchanged, while
+$\eth$ (resp. $\eth'$) raises (resp. lowers) the spin weight by one unit, leaving the boost weight unchanged.
+\end{tprop}
+The operators $\thorn$ and $\eth$ are pronounced ``thorn'' and ``eth'' (or ``edth'').
+
+\begin{proof}
+Let $\mathsf{b} = (p+q)/2$ and $s = (p-q)/2$. Under a class III transformation, $\eta' = A^{\mathsf{b}} \mathrm{e}^{\mathrm{i} s\chi} \eta$ and $D' = A D$, so that
+\[
+    D'\eta' = A\, D  \left( A^{\mathsf{b}} \mathrm{e}^{\mathrm{i} s\chi} \eta \right) = A^{\mathsf{b} + 1} \mathrm{e}^{\mathrm{i} s\chi} \left[ D\eta + \left( \mathsf{b}\,  D\ln A + \mathrm{i} s\, D\chi \right) \eta \right] .
+\]
+On the other side, the transformation law (\ref{e:npf:spin_class_III_c}) of $\varepsilon$ and its complex conjugate yield
+\[
+    p \, \varepsilon' + q\, \bar\varepsilon' = A \left[ p \, \varepsilon + q\, \bar\varepsilon + \frac{p+q}{2} \, D\ln A + \mathrm{i}\, \frac{p-q}{2}\,  D\chi \right]
+    = A \left[ p \, \varepsilon + q\, \bar\varepsilon + \mathsf{b}\,  D\ln A + \mathrm{i} s \,  D\chi \right] .
+\]
+Subtracting, we get $( D' - p\, \varepsilon' - q\, \bar\varepsilon') \eta' = A^{\mathsf{b} + 1} \mathrm{e}^{\mathrm{i} s\chi} ( D - p\, \varepsilon - q\, \bar\varepsilon) \eta$, which shows that
+$\thorn\eta$ has boost weight $\mathsf{b}+1$ and spin weight $s$, i.e. is of type $\{p+1,q+1\}$. The proof for $\thorn'$ is identical, with $\Dk' = A^{-1} \Dk$ and the law (\ref{e:npf:spin_class_III_c}) for $\gamma$.
+For $\eth$, we have $\delta' = \mathrm{e}^{\mathrm{i} \chi} \delta$, hence
+$\delta'\eta' = A^{\mathsf{b}} \mathrm{e}^{\mathrm{i} (s+1)\chi} [ \delta\eta + ( \mathsf{b}\,  \delta\ln A + \mathrm{i} s\, \delta\chi ) \eta ]$, while (\ref{e:npf:spin_class_III_d}) gives
+$\beta' = \mathrm{e}^{\mathrm{i}\chi} ( \beta + \frac{1}{2} \delta \ln A + \frac{\mathrm{i}}{2} \delta\chi )$ and
+$\bar\alpha' = \mathrm{e}^{\mathrm{i}\chi} ( \bar\alpha + \frac{1}{2} \delta \ln A - \frac{\mathrm{i}}{2} \delta\chi )$, so that
+\[
+    p \, \beta' + q\, \bar\alpha' = \mathrm{e}^{\mathrm{i}\chi} \left[ p \, \beta + q\, \bar\alpha + \mathsf{b}\,  \delta\ln A + \mathrm{i} s \,  \delta\chi \right] .
+\]
+Hence $( \delta' - p\, \beta' - q\, \bar\alpha') \eta' = A^{\mathsf{b}} \mathrm{e}^{\mathrm{i} (s+1)\chi} ( \delta - p\, \beta - q\, \bar\alpha) \eta$: $\eth\eta$ has boost weight $\mathsf{b}$ and spin weight $s+1$.
+The result for $\eth'$ follows by complex conjugation: $\eth'\eta = \overline{\eth\bar\eta}$, with $\bar\eta$ of type $\{q,p\}$.
+\end{proof}
+
+The reformulation of the Newman-Penrose formalism in terms of quantities of well-defined type and of the operators (\ref{e:npf:def_GHP}) is known as the
+\defin{Geroch-Held-Penrose (GHP) formalism}\index{Geroch-Held-Penrose formalism}\index{GHP formalism} \cite{GerocHP73}. It is adapted to situations where two null directions are singled out, but not the scaling of $\wl$ and $\w{k}$ nor the phase of $\w{m}$,
+which is precisely the case of black hole spacetimes of Petrov type D (Sec.~\ref{s:npf:Kerr}). In this formalism, the equations of the previous sections become more compact. For instance, since $\Psi_2$ is of type $\{0,0\}$,
+$\Psi_1$ of type $\{2,0\}$ and $\Psi_0$ of type $\{4,0\}$, the Bianchi identity (\ref{e:npf:Bianchi_1}) can be rewritten as
+\be
+    \thorn \Psi_1 - \eth' \Psi_0 = - 3 \spk \Psi_2 + 4 \spr \Psi_1 + \pi \Psi_0 ,
+\ee
+where the terms involving $\varepsilon$ and $\alpha$ have been absorbed in $\thorn \Psi_1 = (D - 2\varepsilon) \Psi_1$ and $\eth' \Psi_0 = (\bar\delta - 4\alpha) \Psi_0$.
+We shall mostly stick to the Newman-Penrose form of the equations, but the notion of spin weight and the operator $\eth$ will play an important role in the following chapters, notably via the \emph{spin-weighted spherical harmonics}
+(Appendix~\fwdref{s:swh}{A}).
+
+\begin{texample}{the operator $\eth$ on the sphere}{npf:eth_sphere}
+For the null tetrad (\ref{e:npf:tetrad_Mink}) of Minkowski spacetime, $\beta = - \alpha =  \cot\th / (2\sqrt{2}\, r)$ is real [Eq.~(\ref{e:npf:spin_coef_Mink})], so that $\bar\alpha = - \beta$ and, for a quantity $\eta$ of spin weight $s = (p-q)/2$,
+\be \label{e:npf:eth_sphere}
+  \begin{array}{ll}
+    \eth\eta & \displaystyle = \left( \delta - (p - q) \beta \right) \eta = \frac{1}{\sqrt{2}\, r} \left( \der{\eta}{\th} + \frac{\mathrm{i}}{\sin\th} \der{\eta}{\ph} - s \cot\th \, \eta \right) \\[2ex]
+    & \displaystyle = \frac{(\sin\th)^s}{\sqrt{2}\, r}  \left( \der{}{\th} + \frac{\mathrm{i}}{\sin\th} \der{}{\ph} \right) \left[ (\sin\th)^{-s} \eta \right] .
+  \end{array}
+\ee
+Up to the factor $-1/(\sqrt{2} r)$, this is the operator ``edth'' on the unit sphere introduced by Newman and Penrose in 1966 \cite{NewmaP66} to define the spin-weighted spherical harmonics (cf. Appendix~\fwdref{s:swh}{A}).
+Note that only the spin weight of $\eta$ is involved. As we shall see in Example~\ref{x:npf:Schwarzschild}, formula (\ref{e:npf:eth_sphere}) holds as well in Schwarzschild spacetime.
+\end{texample}
+
+\section{Petrov classification} \label{s:npf:Petrov}
+
+\subsection{Principal null directions}
+
+The Weyl tensor selects privileged null directions at each point where it does not vanish.
+
+\begin{tdef}{principal null direction}{npf:PND}
+Let $p\in\M$ be a point where the Weyl tensor $\w{C}$ is not zero. A null vector $\wl\in T_p\M$, or more precisely the null direction $\mathrm{Span}(\wl)$, is called a
+\defin{principal null direction}\index{principal!null direction} of the Weyl tensor iff
+\be \label{e:npf:def_PND}
+    \forall (\w{u},\w{v}) \in \wl^\perp\times\wl^\perp,\quad \w{C}(\wl,\w{u},\wl,\w{v}) = 0 ,
+\ee
+where $\wl^\perp$ stands for the hyperplane of $T_p\M$ formed by the vectors orthogonal to $\wl$.
+\end{tdef}
+Condition (\ref{e:npf:def_PND}) is clearly invariant under a rescaling of $\wl$, so that it regards only the direction of $\wl$.
+
+\begin{tprop}{principal null directions and Weyl scalars}{npf:PND_Psi0}
+Let $(\wl,\w{k},\w{m},\bar{\w{m}})$ be a null tetrad at $p$. Then
+\begin{itemize}
+\item $\wl$ is a principal null direction iff $\Psi_0 = 0$;
+\item $\w{k}$ is a principal null direction iff $\Psi_4 = 0$;
+\item for $b\in\mathbb{C}$, the null vector $\wl'(b) = \wl + \bar{b}\, \w{m} + b\, \bar{\w{m}} + b\bar{b}\, \w{k}$ [Eq.~(\ref{e:npf:ell_b})] is a principal null direction iff $b$ is a root of the
+polynomial
+\be \label{e:npf:quartic}
+    \encadre{ P(b) := \Psi_0 + 4 \Psi_1 \, b + 6 \Psi_2 \, b^2 + 4 \Psi_3\, b^3 + \Psi_4 \, b^4 } .
+\ee
+\end{itemize}
+\end{tprop}
+
+\begin{proof}
+The hyperplane $\wl^\perp$ is spanned by $\wl$ and by the real and imaginary parts of $\w{m}$. By bilinearity, (\ref{e:npf:def_PND}) is thus equivalent to the vanishing of
+$\w{C}(\wl,\w{u},\wl,\w{v})$ for $\w{u}$ and $\w{v}$ in $\{\wl,\w{m},\bar{\w{m}}\}$. Now $\w{C}(\wl,\wl,.,.) = 0$ and $\w{C}(.,.,\wl,\wl) = 0$ by antisymmetry, $\w{C}(\wl,\w{m},\wl,\bar{\w{m}}) = C_{0203}$ is always zero by
+Eq.~(\ref{e:npf:Weyl_comp_3}), $\w{C}(\wl,\w{m},\wl,\w{m}) = \Psi_0$ and $\w{C}(\wl,\bar{\w{m}},\wl,\bar{\w{m}}) = \bar\Psi_0$. Hence the first assertion. The second one follows by the prime operation [Eq.~(\ref{e:npf:prime_Weyl})].
+Regarding the third one, $\wl'(b)$ is the first vector of the null tetrad deduced from $(\wl,\w{k},\w{m},\bar{\w{m}})$ by the class~II transformation of parameter $b$; by the first assertion, it is a principal null direction iff
+$\Psi_0' = 0$, and the transformation law (\ref{e:npf:Weyl_class_II}) gives $\Psi_0' = P(b)$.
+\end{proof}
+
+\begin{remark}
+The classical definition of a principal null direction is $\el_{[\alpha} C_{\beta]\mu\nu[\gamma} \el_{\delta]} \el^\mu \el^\nu = 0$.
+It is equivalent to (\ref{e:npf:def_PND}): the symmetric tensor $T_{\beta\gamma} := C_{\beta\mu\nu\gamma} \el^\mu \el^\nu$ obeys $\el_{[\alpha} T_{\beta][\gamma} \el_{\delta]} = 0$ iff
+it is of the form $T_{\beta\gamma} = \el_\beta w_\gamma + w_\beta \el_\gamma$ for some 1-form $\w{w}$, i.e. iff it vanishes on $\wl^\perp\times\wl^\perp$. Principal null directions are also called \emph{Debever-Penrose directions}\index{Debever-Penrose direction}.
+\end{remark}
+
+Since, according to Remark~\ref{r:npf:null_directions_class_II}, any null direction at $p$ is either that of $\w{k}$ or that of $\wl'(b)$ for a unique $b\in\mathbb{C}$, Property~\ref{p:npf:PND_Psi0} provides all
+the principal null directions. If all null directions were principal, $P$ would vanish identically, which would imply $\Psi_0 = \cdots = \Psi_4 = 0$ and thus $\w{C} = 0$ by Property~\ref{p:npf:Weyl_components}.
+We may therefore choose the tetrad such that $\w{k}$ is \emph{not} a principal null direction. Then $\Psi_4\neq 0$: $P$ is a polynomial of degree 4, which has exactly four roots in $\mathbb{C}$, counted with their multiplicities.
+Hence:
+
+\begin{tprop}{number of principal null directions}{npf:number_PND}
+At any point where the Weyl tensor does not vanish, there exist at least one and at most four principal null directions.
+\end{tprop}
+
+To count the principal null directions properly, we need the notion of multiplicity:
+
+\begin{tprop}{multiplicity of a principal null direction}{npf:multiplicity}
+Let $\wl$ be a principal null direction at $p$ and $j\in\{1,2,3,4\}$. The following two statements are equivalent:
+\begin{enumerate}
+\item[(i)] for some null tetrad $(\wl,\w{k},\w{m},\bar{\w{m}})$ having $\wl$ (or a positive multiple of it) as first vector, $\Psi_0 = \cdots = \Psi_{j-1} = 0$;
+\item[(ii)] for any null tetrad $(\wl_*,\w{k}_*,\w{m}_*,\bar{\w{m}}_*)$ such that $\w{k}_*$ is not collinear to $\wl$, $\wl$ is collinear to $\wl'_*(b_0)$ where $b_0$ is a root of multiplicity at least $j$ of the polynomial $P_*$ formed from the Weyl scalars of that tetrad via
+(\ref{e:npf:quartic}).
+\end{enumerate}
+The largest $j$ for which these statements hold is called the \defin{multiplicity}\index{multiplicity of a principal null direction} of the principal null direction $\wl$. A principal null direction of multiplicity at least 2 is said to be \defin{repeated}\index{repeated principal null direction}.
+\end{tprop}
+
+\begin{proof}
+Let $(\wl_*,\w{k}_*,\w{m}_*,\bar{\w{m}}_*)$ be a tetrad as in (ii), with Weyl scalars $\Psi_n^*$ and polynomial $P_*$, and $b_0$ be such that $\wl$ is collinear to $\wl'_*(b_0)$ (Remark~\ref{r:npf:null_directions_class_II}). Let us perform the class~II transformation of parameter $b_0$. According to (\ref{e:npf:Weyl_class_II}), the Weyl scalars of the new tetrad, the first vector of which is $\wl'_*(b_0)$, are
+\be \label{e:npf:Psi_derivatives_P}
+    \Psi_0' = P_*(b_0), \quad \Psi_1' = \frac{1}{4} \derd{P_*}{b}(b_0), \quad \Psi_2' = \frac{1}{12} \frac{\D^2 P_*}{\D b^2}(b_0), \quad \Psi_3' = \frac{1}{24} \frac{\D^3 P_*}{\D b^3}(b_0), \quad \Psi_4' = \Psi_4^* ,
+\ee
+as it is seen by differentiating (\ref{e:npf:quartic}): $\D P/\D b = 4 (\Psi_1 + 3 \Psi_2 b + 3 \Psi_3 b^2 + \Psi_4 b^3)$, $\D^2 P/\D b^2 = 12 (\Psi_2 + 2 \Psi_3 b + \Psi_4 b^2)$ and
+$\D^3 P/\D b^3 = 24 (\Psi_3 + \Psi_4 b)$. Since $b_0$ is a root of multiplicity at least $j$ of $P_*$ iff $P_*$ and its first $j-1$ derivatives vanish at $b_0$, we get: (ii) holds iff $\Psi_0' = \cdots = \Psi_{j-1}' = 0$ in the tetrad
+$(\wl'_*(b_0), \w{k}_*, \w{m}_* + b_0\w{k}_*, \bar{\w{m}}_* + \bar{b}_0\w{k}_*)$. It remains to show that the vanishing of the first $j$ Weyl scalars does not depend on the choice of the null tetrad, provided that its first vector is collinear to $\wl$.
+Now, by Property~\ref{p:npf:general_change}, two such tetrads are related by a combination of transformations of classes~I and III, possibly composed with the exchange $\w{m}\leftrightarrow\bar{\w{m}}$, which changes each Weyl scalar into its complex conjugate. By (\ref{e:npf:Weyl_class_III}), class~III multiplies each Weyl scalar by a
+non-vanishing factor and, by (\ref{e:npf:Weyl_class_I}), class~I changes $\Psi_n$ by a combination of $\Psi_0$, \ldots, $\Psi_{n-1}$ only. In both cases, the property $\Psi_0 = \cdots = \Psi_{j-1} = 0$ is preserved.
+\end{proof}
+
+\begin{remark} \label{r:npf:PND_Vol1}
+In \VolI, a null vector $\wl$ has been called a \emph{doubly degenerate principal null direction} of the Weyl tensor iff
+$C^\alpha_{\ \, \mu\nu[\beta} \el_{\gamma]} \el^\mu \el^\nu = 0$, along with the same relation for the dual of the Weyl tensor [\IEq{e:ker:def_PND}]. Let us show that the first condition is equivalent to $\wl$ being a repeated principal null direction in the sense of
+Property~\ref{p:npf:multiplicity}. In terms of the tensor $T_{\alpha\beta} := C_{\alpha\mu\nu\beta} \el^\mu \el^\nu$, which is symmetric and obeys $T_{\alpha\beta} \el^\beta = 0$, it reads $T_{\alpha[\beta} \el_{\gamma]} = 0$.
+Contracting with $k^\gamma$, where $\w{k}$ is the second vector of a null tetrad $(\wl,\w{k},\w{m},\bar{\w{m}})$, yields $T_{\alpha\beta} = - T_{\alpha\gamma} k^\gamma \el_\beta$, and the symmetry of $\w{T}$ implies then
+$T_{\alpha\beta} = c\, \el_\alpha \el_\beta$ for some scalar $c$; the converse is immediate. Since $\uu{\el}\otimes\uu{\el}$ has $\w{T}(\w{k},\w{k})$ as only non-vanishing tetrad component, the condition is equivalent to the vanishing of all the tetrad components of $\w{T}$ but $\w{T}(\w{k},\w{k})$. Now, by (\ref{e:npf:Weyl_components}),
+$\w{T}(\w{m},\w{m}) = C_{2002} = - \Psi_0$, $\w{T}(\w{k},\w{m}) = C_{1002} = - \Psi_1$, $\w{T}(\w{m},\bar{\w{m}}) = C_{2003} = 0$, the components along $(\bar{\w{m}},\bar{\w{m}})$ and $(\w{k},\bar{\w{m}})$ being the complex conjugates of the first two ones, and those involving $\wl$ being zero.
+The condition is therefore equivalent to $\Psi_0 = \Psi_1 = 0$, i.e. to $\wl$ being a repeated principal null direction. (The condition on the dual of the Weyl tensor is then automatically fulfilled, for the Weyl scalars of the dual are, up to a factor $\pm\mathrm{i}$, those of the Weyl tensor itself;
+we shall not need this fact.)
+\end{remark}
+
+\subsection{Petrov types}
+
+Choosing a tetrad such that $\w{k}$ is not a principal null direction, the principal null directions are in one-to-one correspondence with the distinct roots of the quartic polynomial $P$, the multiplicities being the same.
+The possible patterns of multiplicities, i.e. the partitions of the integer 4, lead to the following classification.
+
+\begin{tdef}{Petrov type}{npf:Petrov_type}
+The \defin{Petrov type}\index{Petrov!type}\index{Petrov!classification} of the Weyl tensor at a point $p\in\M$ is
+\begin{itemize}
+\item \textbf{type I}: four distinct principal null directions (each of multiplicity 1);
+\item \textbf{type II}: three distinct principal null directions, one of them being of multiplicity 2;
+\item \textbf{type D}: two distinct principal null directions, each of multiplicity 2;
+\item \textbf{type III}: two distinct principal null directions, of multiplicities 3 and 1;
+\item \textbf{type N}: a single principal null direction, of multiplicity 4;
+\item \textbf{type O}: the Weyl tensor vanishes at $p$.
+\end{itemize}
+The Weyl tensor is said to be \defin{algebraically general}\index{algebraically!general} at $p$ if it is of type I and \defin{algebraically special}\index{algebraically!special} otherwise, i.e. if it admits a repeated principal null direction or vanishes.
+A spacetime is said to be of a given Petrov type if its Weyl tensor is of that type at every point (of some open subset under consideration).
+\end{tdef}
+
+The types are often labelled by the multiplicities: $\{1111\}$ for type I, $\{211\}$ for type II, $\{22\}$ for type D, $\{31\}$ for type III and $\{4\}$ for type N.
+The possible degenerations of one type into another one, as some principal null directions coalesce, are depicted in Fig.~\ref{f:npf:Petrov}.
+
+\begin{figure}
+\centerline{\begin{tikzpicture}[>=latex,node distance=2.4cm, every node/.style={draw,rounded corners,minimum width=1.3cm,minimum height=0.8cm,fill=olive!8}]
+  \node (I) {I};
+  \node (II) [right of=I] {II};
+  \node (D) [right of=II] {D};
+  \node (III) [below of=II,node distance=1.8cm] {III};
+  \node (N) [right of=III] {N};
+  \node (O) [right of=N] {O};
+  \draw[->,thick] (I) -- (II);
+  \draw[->,thick] (II) -- (D);
+  \draw[->,thick] (II) -- (III);
+  \draw[->,thick] (III) -- (N);
+  \draw[->,thick] (D) -- (N);
+  \draw[->,thick] (N) -- (O);
+\end{tikzpicture}}
+\caption[]{\label{f:npf:Petrov} \footnotesize
+Petrov types and their possible degenerations: an arrow from a type to another one means that the latter is obtained from the former by the coalescence of some principal null directions or, for the last arrow, by the vanishing of the Weyl tensor.
+Type I is the algebraically general one; all the others are algebraically special.}
+\end{figure}
+
+By choosing the null tetrad along the principal null directions, the Weyl scalars can be brought to canonical forms:
+
+\begin{tprop}{canonical forms of the Weyl scalars}{npf:canonical}
+The Weyl tensor at $p$ is
+\begin{itemize}
+\item algebraically special iff there exists a null tetrad such that $\Psi_0 = \Psi_1 = 0$;
+\item of type II iff there exists a null tetrad such that $\Psi_0 = \Psi_1 = \Psi_3 = 0$, $\Psi_2\neq 0$ and $\Psi_4\neq 0$;
+\item of type D iff there exists a null tetrad such that $\Psi_0 = \Psi_1 = \Psi_3 = \Psi_4 = 0$ and $\Psi_2\neq 0$;
+\item of type III iff there exists a null tetrad such that $\Psi_0 = \Psi_1 = \Psi_2 = \Psi_4 = 0$ and $\Psi_3\neq 0$;
+\item of type N iff there exists a null tetrad such that $\Psi_0 = \Psi_1 = \Psi_2 = \Psi_3 = 0$ and $\Psi_4\neq 0$.
+\end{itemize}
+In each case, the vector $\wl$ of the tetrad is a repeated principal null direction; for type D, so is $\w{k}$ and for type III, $\w{k}$ is the non-repeated principal null direction.
+\end{tprop}
+
+\begin{proof}
+By Property~\ref{p:npf:multiplicity} with $j=2$, the existence of a repeated principal null direction is equivalent to the existence of a null tetrad with $\Psi_0 = \Psi_1 = 0$ (and not all the $\Psi_n$'s zero);
+type O trivially fulfils $\Psi_0 = \Psi_1 = 0$. This proves the first assertion.
+Let us then assume $\Psi_0 = \Psi_1 = 0$, so that the polynomial (\ref{e:npf:quartic}) is
+\be \label{e:npf:P_special}
+    P(b) = b^2 \, Q(b) \qquad\mbox{with}\qquad Q(b) :=  6 \Psi_2  + 4 \Psi_3\, b + \Psi_4 \, b^2 ,
+\ee
+the principal null directions distinct from $\wl$ being given by the roots of $Q$ and, if $\Psi_4 = 0$, by $\w{k}$.
+If $\Psi_2\neq 0$, the multiplicity of $\wl$ is exactly 2 and the type is II or D. In that case, let us perform a class~I transformation, which preserves $\Psi_0 = \Psi_1 = 0$ and $\Psi_2$; by (\ref{e:npf:Weyl_class_I}),
+$\Psi_3' = \Psi_3 + 3\bar{a} \Psi_2$, so that the choice $\bar{a} = - \Psi_3 / (3\Psi_2)$ leads to $\Psi_3' = 0$. In the new tetrad, $Q(b) = 6\Psi_2 + \Psi'_4 \, b^2$: if $\Psi_4'\neq 0$, $Q$ has two distinct roots, namely the two square roots of $-6\Psi_2/\Psi_4'$,
+and the type is II; if $\Psi_4' = 0$, the only principal null direction besides $\wl$ is $\w{k}'$ and the type is D.
+If $\Psi_2 = 0$ and $\Psi_3\neq 0$, the multiplicity of $\wl$ is 3 and the type is III; then the class~I transformation with $\bar{a} = - \Psi_4 / (4\Psi_3)$ yields
+$\Psi_4' = \Psi_4 + 4\bar{a} \Psi_3 = 0$ [Eq.~(\ref{e:npf:Weyl_class_I})], so that the fourth principal null direction is $\w{k}'$. Finally, if $\Psi_2 = \Psi_3 = 0$ and $\Psi_4\neq 0$, the multiplicity of $\wl$ is 4 and the type is N.
+The converse statements follow from reading the multiplicities on the canonical forms, via Property~\ref{p:npf:multiplicity} and Eq.~(\ref{e:npf:P_special}).
+\end{proof}
+
+\begin{remark}
+By (\ref{e:npf:Weyl_class_III}), the non-vanishing Weyl scalars of the canonical forms can be further normalized by a class~III transformation: one may set $\Psi_4 = 1$ for type N and $\Psi_3 = 1$ for type III, whereas
+$\Psi_2$, which has zero boost and spin weights, cannot be altered. Thus, at a given point, all the type N (resp. type III) Weyl tensors are equivalent up to a Lorentz transformation, while the type D ones form a family
+parametrized by one complex number, $\Psi_2$.
+\end{remark}
+
+\subsection{Invariants and algebraic speciality}
+
+\begin{tprop}{invariants $I$ and $J$}{npf:invariants}
+The complex scalars
+\be \label{e:npf:def_I_J}
+    \encadre{ I := \Psi_0 \Psi_4 - 4 \Psi_1 \Psi_3 + 3 \Psi_2^2 }
+    \qand
+    \encadre{ J := \left|
+    \begin{array}{ccc}
+    \Psi_4 & \Psi_3 & \Psi_2 \\
+    \Psi_3 & \Psi_2 & \Psi_1 \\
+    \Psi_2 & \Psi_1 & \Psi_0
+    \end{array} \right| }
+\ee
+are invariant under the transformations of classes~I, II and III; by Property~\ref{p:npf:general_change}, they are thus independent of the choice of the null tetrad, up to a complex conjugation if the orientation is reversed by the exchange $\w{m}\leftrightarrow\bar{\w{m}}$. Moreover,
+\begin{itemize}
+\item the Weyl tensor is algebraically special iff
+\be \label{e:npf:alg_special_I_J}
+    \encadre{ I^3 = 27 J^2 } ;
+\ee
+\item the Weyl tensor is of type III, N or O iff $I = J = 0$;
+\item the Kretschmann-like scalar formed from the Weyl tensor is
+\be \label{e:npf:Weyl_square}
+    C_{\mu\nu\rho\sigma} C^{\mu\nu\rho\sigma} = 16 \, \mathrm{Re}\, I .
+\ee
+\end{itemize}
+\end{tprop}
+
+\begin{proof}
+The invariance of $I$ and $J$ is established by substituting the transformation laws (\ref{e:npf:Weyl_class_I})-(\ref{e:npf:Weyl_class_III}) into (\ref{e:npf:def_I_J}). For class~III, it is immediate:
+each term of $I$ and each term in the expansion of the determinant $J$ is a product $\Psi_{n_1}\Psi_{n_2}$ with $n_1 + n_2 = 4$ or $\Psi_{n_1}\Psi_{n_2}\Psi_{n_3}$ with $n_1 + n_2 + n_3 = 6$, which has zero boost and spin weights.
+For class~I, the terms of $I'$ of first order in $\bar{a}$ are $\Psi_0 \, (4\bar{a}\Psi_3) - 4 \Psi_1 (3 \bar{a} \Psi_2) - 4 (\bar{a} \Psi_0) \Psi_3 + 6 \Psi_2 (2 \bar{a} \Psi_1) = 0$; the cancellation of the
+higher order terms of $I'$ and of all the terms of $J' - J$ is checked in the same way (cf. Sec.~\ref{s:npf:computer}). Class~II follows by the prime operation, which exchanges $\Psi_n$ and $\Psi_{4-n}$ and leaves the expressions (\ref{e:npf:def_I_J}) unchanged.
+
+Thanks to this invariance, we may evaluate $I$ and $J$ in a tetrad such that $\w{k}$ is not a principal null direction, i.e. such that $\Psi_4\neq 0$. The Weyl tensor is then algebraically special iff the quartic polynomial (\ref{e:npf:quartic}) has a multiple root, i.e.
+iff its discriminant vanishes. Now a direct computation (cf. Sec.~\ref{s:npf:computer}) shows that the discriminant of $P$ is
+\be \label{e:npf:discriminant}
+    \mathrm{Disc}(P) = 256 \left( I^3 - 27 J^2 \right) ,
+\ee
+hence (\ref{e:npf:alg_special_I_J}). (For type O, both sides of (\ref{e:npf:alg_special_I_J}) vanish.)
+
+Evaluating (\ref{e:npf:def_I_J}) on the canonical forms of Property~\ref{p:npf:canonical}, we get
+\be \label{e:npf:I_J_types}
+    \mbox{types II and D:}\quad I = 3 \Psi_2^2, \quad J = - \Psi_2^3; \qquad\quad \mbox{types III and N:}\quad I = 0, \quad J = 0.
+\ee
+Since $\Psi_2\neq 0$ for types II and D, and $I\neq 0$ or $J\neq 0$ for type I [otherwise (\ref{e:npf:alg_special_I_J}) would hold], this proves the second assertion.
+
+Finally, (\ref{e:npf:Weyl_square}) is obtained by expressing the contraction in terms of tetrad components, $C_{\mu\nu\rho\sigma} C^{\mu\nu\rho\sigma} = C_{abcd} C^{abcd}$, raising the indices according to
+(\ref{e:npf:raising_lowering}) and substituting (\ref{e:npf:Weyl_components}).
+For instance, the component $C_{0202} = \Psi_0$ is paired with $C^{0202} = C_{1313} = \Psi_4$ and appears with the multiplicity 4 due to the antisymmetries; together with the pair $(C_{1313},C^{1313})$, it contributes
+$8 \Psi_0\Psi_4$ to the sum, and the complex conjugate components contribute $8 \bar\Psi_0\bar\Psi_4$. Collecting all the terms in the same way yields
+$8 ( I + \bar{I} ) = 16 \, \mathrm{Re}\, I$ (cf. Sec.~\ref{s:npf:computer} for a check).
+\end{proof}
+
+\begin{remark}
+In a Ricci-flat spacetime, the Riemann tensor coincides with the Weyl tensor, so that (\ref{e:npf:Weyl_square}) gives the Kretschmann scalar\index{Kretschmann scalar} introduced in \ISec{s:sch:singularities}:
+$K := R_{\mu\nu\rho\sigma} R^{\mu\nu\rho\sigma} = 16 \, \mathrm{Re}\, I$. For types II and D, this reduces to $K = 48 \, \mathrm{Re} ( \Psi_2^2 )$ [Eq.~(\ref{e:npf:I_J_types})],
+while $K=0$ for types III and N.
+\end{remark}
+
+\section{The Goldberg-Sachs theorem} \label{s:npf:Goldberg_Sachs}
+
+\subsection{Optical scalars and the Sachs equations} \label{s:npf:Sachs}
+
+Let us consider a null tetrad field such that $\wl$ is tangent to a congruence of null geodesics, i.e. such that $\spk=0$ (Property~\ref{p:npf:optical}).
+The first two Newman-Penrose field equations, (\ref{e:npf:NP_a}) and (\ref{e:npf:NP_b}), then reduce to evolution equations along the geodesics for the two complex scalars describing the
+expansion, the twist and the shear of the congruence:
+
+\begin{tprop}{Sachs equations}{npf:Sachs}
+If $\spk = 0$, the spin coefficients $\spr$ and $\sigma$ obey the \defin{Sachs equations}\index{Sachs equations}:
+\begin{align}
+    D \spr & = \spr^2 + \sigma\bar\sigma + (\varepsilon + \bar\varepsilon) \spr + \Phi_{00} , \label{e:npf:Sachs_rho} \\
+    D \sigma & = ( \spr + \bar\spr + 3 \varepsilon - \bar\varepsilon ) \sigma + \Psi_0 . \label{e:npf:Sachs_sigma}
+\end{align}
+\end{tprop}
+
+These equations call for the following comments.
+
+\begin{itemize}
+\item \emph{Link with the null Raychaudhuri equation.} If $\wl$ is hypersurface-orthogonal, $\spr$ is real (Property~\ref{p:npf:optical}); then $\spr = - \theta_{(\wl)}/2$ [Eq.~(\ref{e:npf:expansion_rho})],
+$\varepsilon+\bar\varepsilon = \kappa$ [Eq.~(\ref{e:npf:non_affinity})], $\sigma\bar\sigma = \sigma_{\mu\nu}\sigma^{\mu\nu}/2$ [Eq.~(\ref{e:npf:shear_tensor})] and $\Phi_{00} = \w{R}(\wl,\wl) / 2$ [Eq.~(\ref{e:npf:def_Ricci_scalars})], so that
+(\ref{e:npf:Sachs_rho}) becomes, after multiplication by $-2$,
+\[
+    \wnab_{\wl}\,  \theta_{(\wl)} = \kappa\,  \theta_{(\wl)} - \frac{1}{2} \, \theta_{(\wl)}^2 - \sigma_{\mu\nu} \sigma^{\mu\nu} - \w{R}(\wl, \wl) ,
+\]
+which is the null Raychaudhuri equation for $n=4$ [\IEq{e:def:null_Raychaud_Ricci}]. Equation~(\ref{e:npf:Sachs_rho}) generalizes it to twisting congruences: writing $\spr = - \theta_{(\wl)}/2 + \mathrm{i}\varpi$, with $\varpi := \mathrm{Im}\, \spr$ the twist,
+we have $\spr^2 = \theta_{(\wl)}^2/4 - \varpi^2 - \mathrm{i} \varpi \theta_{(\wl)}$: the twist contributes to the evolution of the expansion with a sign opposite to that of the shear, thereby counteracting focusing.
+\item \emph{Evolution of the twist.} The imaginary part of (\ref{e:npf:Sachs_rho}) is $D\varpi = ( \kappa - \theta_{(\wl)}) \, \varpi$, since $\sigma\bar\sigma$ and $\Phi_{00}$ are real. This is a linear homogeneous equation for $\varpi$ along each geodesic:
+if the twist vanishes at one point of a geodesic, it vanishes all along it.
+\item \emph{Sources of expansion and shear.} The matter, through $\Phi_{00} = 4\pi\, \w{T}(\wl,\wl)$, acts directly on the expansion only, while the Weyl tensor, through $\Psi_0$, acts directly on the shear only, which in turn acts on the expansion by the term
+$\sigma\bar\sigma$. This is the Newman-Penrose formulation of the focusing of light rays by matter (\emph{Ricci focusing}) and by tidal gravitational fields (\emph{Weyl focusing}).
+\end{itemize}
+
+\subsection{Statement and proof of the theorem}
+
+Equation~(\ref{e:npf:Sachs_sigma}) shows that a geodesic null congruence can remain shear-free ($\sigma = 0$) only if $\Psi_0 = 0$, i.e. only if the congruence is everywhere tangent to a principal null direction of the Weyl tensor
+(Property~\ref{p:npf:PND_Psi0}). In vacuum, a much stronger result holds:
+
+\begin{tprop}{Goldberg-Sachs theorem}{npf:Goldberg_Sachs}
+Let $(\M,\w{g})$ be a 4-dimensional spacetime that is Ricci-flat, i.e. that obeys the vacuum Einstein equation with $\Lambda=0$, and $\mathscr{U}\subset\M$ an open subset where the Weyl tensor vanishes nowhere.
+A null vector field $\wl$ on $\mathscr{U}$ is a \emph{repeated} principal null direction of the Weyl tensor at each point of $\mathscr{U}$ iff $\wl$ is tangent to a congruence of null geodesics that is shear-free.
+In terms of a null tetrad field $(\wl,\w{k},\w{m},\bar{\w{m}})$:
+\be \label{e:npf:Goldberg_Sachs}
+    \encadre{ \Psi_0 = 0 \mbox{ and } \Psi_1 = 0 \iff \spk = 0  \mbox{ and } \sigma = 0 } .
+\ee
+In particular, in an open subset where the Weyl tensor vanishes nowhere and the Petrov type is constant, a Ricci-flat spacetime is algebraically special iff it admits, locally, a shear-free congruence of null geodesics.
+\end{tprop}
+
+\begin{proof}
+First of all, both sides of the equivalence (\ref{e:npf:Goldberg_Sachs}) depend only on $\wl$, and even only on the direction of $\wl$, not on the choice of the other vectors of the tetrad:
+this follows from Property~\ref{p:npf:multiplicity} for the left-hand side, and from Property~\ref{p:npf:general_change} and the transformation laws (\ref{e:npf:spin_class_I}) and (\ref{e:npf:spin_class_III_a}) for the right-hand side (the exchange $\w{m}\leftrightarrow\bar{\w{m}}$ changes $\spk$ and $\sigma$ into their complex conjugates).
+We can therefore use any tetrad field having $\wl$, or a rescaling of it, as first vector, $\wl$ being assumed future-directed (if it is not, replace it by $-\wl$, which changes neither the direction nor the field lines). The Ricci tensor being zero, we have at our disposal the field equations (\ref{e:npf:NP_eqs}) with $\Phi_{ij} = 0$ and $R=0$ and the
+Bianchi identities (\ref{e:npf:Bianchi}).
+
+\emph{Direct implication.} Let us assume $\Psi_0 = \Psi_1 = 0$ on $\mathscr{U}$. The Bianchi identities (\ref{e:npf:Bianchi_1}) and (\ref{e:npf:Bianchi_5}) reduce to
+\be \label{e:npf:GS_step1}
+    \spk \, \Psi_2 = 0 \qand \sigma \, \Psi_2 = 0 .
+\ee
+At points where $\Psi_2\neq 0$, we conclude that $\spk = \sigma = 0$. At a point where $\Psi_2 = 0$, we use instead the Bianchi identities (\ref{e:npf:Bianchi_2}) and (\ref{e:npf:Bianchi_6}).
+Some care is required, since they contain derivatives of $\Psi_2$: let $\mathscr{V}$ be the interior of the set of points of $\mathscr{U}$ where $\Psi_2 = 0$. On $\mathscr{V}$, $\Psi_0 = \Psi_1 = \Psi_2 = 0$ as well as their derivatives,
+so that (\ref{e:npf:Bianchi_2}) and (\ref{e:npf:Bianchi_6}) reduce to $\spk \, \Psi_3 = 0$ and $\sigma \, \Psi_3 = 0$. Similarly, on the interior $\mathscr{W}$ of the subset of $\mathscr{V}$ where $\Psi_3 = 0$,
+(\ref{e:npf:Bianchi_3}) and (\ref{e:npf:Bianchi_7}) reduce to $\spk \, \Psi_4 = 0$ and $\sigma \, \Psi_4 = 0$, with $\Psi_4\neq 0$ since the Weyl tensor does not vanish in $\mathscr{U}$.
+Hence $\spk = \sigma = 0$ on $\mathscr{W}$, on the part of $\mathscr{V}$ where $\Psi_3\neq 0$ and on the part of $\mathscr{U}$ where $\Psi_2\neq 0$. The union of these three sets is dense in $\mathscr{U}$
+(its complement is made of boundaries of open sets, which have empty interior); by continuity, $\spk = \sigma = 0$ on $\mathscr{U}$.
+
+\emph{Converse implication.} Let us assume $\spk = \sigma = 0$ on $\mathscr{U}$. The field equation (\ref{e:npf:NP_b}) reduces immediately to
+\be
+    \Psi_0 = 0 .
+\ee
+To show that $\Psi_1$ vanishes as well, it is convenient to use a tetrad such that $\varepsilon = 0$. Such a tetrad can always be reached, locally, by a class~III transformation: according to (\ref{e:npf:spin_class_III_c}),
+$\varepsilon' = 0$ iff $D\ln A = - 2 \mathrm{Re}\, \varepsilon$ and $D\chi = - 2\mathrm{Im}\, \varepsilon$, which are ordinary differential equations along the field lines of $\wl$ and always admit solutions in a neighbourhood of any point
+(take arbitrary values for $A$ and $\chi$ on a hypersurface transverse to $\wl$). By (\ref{e:npf:spin_class_III_a}) and (\ref{e:npf:Weyl_class_III}), the properties $\spk = 0$, $\sigma = 0$ and $\Psi_0 = 0$ still hold in the new tetrad,
+and $\Psi_1$ is multiplied by a non-vanishing factor. With $\spk = \sigma = \varepsilon = 0$ and $\Psi_0 = 0$, the Bianchi identities (\ref{e:npf:Bianchi_1}) and (\ref{e:npf:Bianchi_5}) become
+\be \label{e:npf:GS_D_delta_Psi1}
+    D \Psi_1 = 4 \spr \, \Psi_1 \qand \delta\Psi_1 = (4 \tau + 2\beta) \, \Psi_1 ,
+\ee
+while the field equations (\ref{e:npf:NP_c}), (\ref{e:npf:NP_e}) and (\ref{e:npf:NP_k}) become
+\be \label{e:npf:GS_field_eqs}
+    D \tau = \spr (\tau + \bar\pi) + \Psi_1, \qquad D\beta = \beta \bar\spr + \Psi_1 , \qquad \delta\spr = \spr (\bar\alpha + \beta) + \tau (\spr - \bar\spr) - \Psi_1 .
+\ee
+The idea is to write the integrability condition of the system (\ref{e:npf:GS_D_delta_Psi1}), by applying the commutation relation (\ref{e:npf:comm_delta_D}) to $\Psi_1$. With $\spk = \sigma = \varepsilon = 0$, the latter reads
+$(\delta D - D \delta) \Psi_1 = (\bar\alpha + \beta - \bar\pi) D\Psi_1 - \bar\spr \, \delta\Psi_1$. On the one hand, by (\ref{e:npf:GS_D_delta_Psi1}),
+\begin{align}
+    (\delta D - D \delta) \Psi_1 & = \delta ( 4 \spr \, \Psi_1 ) - D \left[ (4 \tau + 2\beta) \, \Psi_1 \right] \nonumber \\
+    & = 4\, \delta\spr \, \Psi_1 + 4 \spr (4 \tau + 2\beta) \, \Psi_1 - (4 D\tau + 2 D\beta) \, \Psi_1 - (4 \tau + 2\beta) \, 4 \spr \, \Psi_1 \nonumber \\
+    & = \left( 4\, \delta\spr - 4 D\tau - 2 D\beta \right) \Psi_1 \nonumber \\
+    & = \left[ 4 \spr (\bar\alpha + \beta - \bar\pi) - 4 \tau \bar\spr - 2 \beta \bar\spr - 10 \Psi_1 \right] \Psi_1 , \label{e:npf:GS_lhs}
+\end{align}
+where the last line results from (\ref{e:npf:GS_field_eqs}):
+$4\, \delta\spr - 4 D\tau - 2 D\beta = 4\spr (\bar\alpha + \beta) + 4\tau (\spr - \bar\spr) - 4\Psi_1 - 4\spr (\tau + \bar\pi) - 4\Psi_1 - 2 \beta \bar\spr - 2 \Psi_1$.
+On the other hand, by (\ref{e:npf:GS_D_delta_Psi1}) again,
+\be \label{e:npf:GS_rhs}
+    (\bar\alpha + \beta - \bar\pi) D\Psi_1 - \bar\spr \, \delta\Psi_1 = \left[ 4 \spr (\bar\alpha + \beta - \bar\pi) - 4 \tau \bar\spr - 2 \beta \bar\spr \right] \Psi_1 .
+\ee
+Equating (\ref{e:npf:GS_lhs}) and (\ref{e:npf:GS_rhs}), we are left with $- 10 \Psi_1^2 = 0$, i.e.
+\be
+    \Psi_1 = 0 .
+\ee
+This completes the proof.
+\end{proof}
+
+\begin{remark}
+The hypothesis of Ricci-flatness has been used through $\Phi_{01} = 0$ in the field equations (\ref{e:npf:NP_c}) and (\ref{e:npf:NP_k}) and, above all, through the vacuum form of the Bianchi identities.
+The theorem actually holds under weaker hypotheses, in particular for Einstein spaces, i.e. solutions of the vacuum Einstein equation with a cosmological constant, for which $\Phi_{ij} = 0$ and $R = 4\Lambda$ is constant
+(see e.g. Ref.~\cite{StephKMHH03}).
+On the contrary, it has no straightforward generalization to spacetime dimensions $n\geq 5$.
+\end{remark}
+
+\subsection{Vacuum spacetimes of type D} \label{s:npf:type_D}
+
+The Goldberg-Sachs theorem has an immediate, and far-reaching, consequence for type D spacetimes, since each of the two repeated principal null directions generates a shear-free congruence of null geodesics.
+
+\begin{tprop}{type D vacuum spacetimes}{npf:type_D}
+Let $(\M,\w{g})$ be a Ricci-flat spacetime of Petrov type D and $(\wl,\w{k},\w{m},\bar{\w{m}})$ a null tetrad field such that $\wl$ and $\w{k}$ are tangent to the two repeated principal null directions
+(Property~\ref{p:npf:canonical}). Then
+\be \label{e:npf:type_D_Psi}
+    \Psi_0 = \Psi_1 = \Psi_3 = \Psi_4 = 0 , \qquad \Psi_2 \neq 0 ,
+\ee
+\be \label{e:npf:type_D_spin}
+    \encadre{ \spk = \sigma = \nu = \lambda = 0 } ,
+\ee
+and the unique non-vanishing Weyl scalar obeys
+\be \label{e:npf:type_D_Bianchi}
+    \encadre{ D \Psi_2 = 3 \spr \, \Psi_2 , \qquad \Dk \Psi_2 = - 3 \mu \, \Psi_2 , \qquad \delta \Psi_2 = 3 \tau \, \Psi_2 , \qquad \bar\delta \Psi_2 = - 3 \pi \, \Psi_2 }.
+\ee
+\end{tprop}
+
+\begin{proof}
+Equation (\ref{e:npf:type_D_Psi}) is the canonical form of Property~\ref{p:npf:canonical}. The Goldberg-Sachs theorem applied to $\wl$ gives $\spk = \sigma = 0$. Applied to $\w{k}$, it gives $\spk' = \sigma' = 0$ in terms of the prime operation, i.e.
+$\nu = \lambda = 0$ by (\ref{e:npf:prime_spin_coef}). Finally, substituting (\ref{e:npf:type_D_Psi}) into the Bianchi identities (\ref{e:npf:Bianchi_2}), (\ref{e:npf:Bianchi_7}), (\ref{e:npf:Bianchi_6}) and (\ref{e:npf:Bianchi_3}) yields respectively the four relations
+(\ref{e:npf:type_D_Bianchi}).
+\end{proof}
+
+The simplifications (\ref{e:npf:type_D_Psi})-(\ref{e:npf:type_D_Bianchi}) are the key of the decoupling of the perturbation equations of the Kerr black hole, to be discussed in Chap.~\fwdref{s:teu}{6}.
+Note that (\ref{e:npf:type_D_Bianchi}) expresses the gradient of the complex scalar field $\Psi_2$ in terms of four spin coefficients:
+by (\ref{e:npf:expansion_vector}), $\wnab \Psi_2 = 3 \Psi_2 \, ( \mu \, \uu{\el} - \spr \, \uu{k} - \pi \, \uu{m} + \tau \, \uu{\bar{m}} )$.
+
+\section{Application to the Kerr spacetime} \label{s:npf:Kerr}
+
+\subsection{The Kinnersley tetrad}
+
+Let us consider the Kerr spacetime of mass parameter $m$ and spin parameter $a$, described in Boyer-Lindquist coordinates $(t,r,\th,\ph)$ [\IEq{e:ker:metric_BL}], and recall the notations
+$\rho^2 := r^2 + a^2\cos^2\th$ and $\Delta := r^2 - 2mr + a^2$.
+In \ISec{s:ker:principal_geod}, two congruences of null geodesics have been exhibited: the ingoing principal null geodesics, with tangent vector field $\w{k}$ [\IEq{e:ker:k_BL}], and the outgoing ones,
+with tangent vector field $\wl$ [\IEq{e:ker:ell_BL}]. To avoid any confusion with the vectors of the tetrad introduced below, we shall denote these two vector fields by $\w{k}_{\rm V1}$ and $\wl_{\rm V1}$ in the present section:
+\be
+    \w{k}_{\rm V1} = \frac{r^2 + a^2}{\Delta} \, \wpar_t - \wpar_r + \frac{a}{\Delta} \, \wpar_\ph , \qquad
+    \wl_{\rm V1} = \frac{1}{2} \wpar_t + \frac{\Delta}{2(r^2 + a^2)}\, \wpar_r + \frac{a}{2(r^2 + a^2)}\, \wpar_\ph .
+\ee
+They are not normalized as the first two vectors of a null tetrad, since $\w{k}_{\rm V1}\cdot\wl_{\rm V1} = - \rho^2 / (r^2 + a^2)$ [\IEq{e:ker:k_scal_ell}].
+
+\begin{tdef}{Kinnersley tetrad}{npf:Kinnersley}
+In the exterior region $\M_{\rm I}$ of Kerr spacetime (i.e. $r > r_+$, where $\Delta>0$; cf. \IChap{s:ker}), deprived of the rotation axis $\th\in\{0,\pi\}$, the \defin{Kinnersley tetrad}\index{Kinnersley tetrad}\index{tetrad!Kinnersley --} is the null tetrad field $(\wl,\w{k},\w{m},\bar{\w{m}})$ defined
+in terms of Boyer-Lindquist coordinates by
+\begin{subequations}
+\label{e:npf:Kinnersley}
+\begin{align}
+    \wl & := \frac{r^2 + a^2}{\Delta} \, \wpar_t + \wpar_r + \frac{a}{\Delta} \, \wpar_\ph  , \label{e:npf:Kinnersley_l} \\
+    \w{k} & := \frac{1}{2\rho^2} \left[ (r^2 + a^2) \, \wpar_t - \Delta \, \wpar_r + a \, \wpar_\ph \right] ,  \label{e:npf:Kinnersley_k} \\
+    \w{m} & := \frac{1}{\sqrt{2} \, (r + \mathrm{i} a \cos\th)} \left( \mathrm{i} a \sin\th \, \wpar_t + \wpar_\th + \frac{\mathrm{i}}{\sin\th} \, \wpar_\ph \right) . \label{e:npf:Kinnersley_m}
+\end{align}
+\end{subequations}
+\end{tdef}
+
+That (\ref{e:npf:Kinnersley}) is a null tetrad can be seen as follows. Comparing with the above expressions, we have
+\be \label{e:npf:Kinnersley_V1}
+    \wl = \frac{2(r^2+a^2)}{\Delta} \, \wl_{\rm V1} \qand \w{k} = \frac{\Delta}{2\rho^2} \, \w{k}_{\rm V1} .
+\ee
+Hence $\wl$ and $\w{k}$ are null and future-directed, as $\wl_{\rm V1}$ and $\w{k}_{\rm V1}$ are, and
+$\wl\cdot\w{k} = [(r^2+a^2)/\rho^2] \, \wl_{\rm V1} \cdot \w{k}_{\rm V1} = -1$.
+Besides, in terms of the Carter frame $(\w{\veps}_{(\alpha)})$ introduced in \ISec{s:ker:Carter_obs}, which is orthonormal, we have
+$\w{\veps}_{(\th)} + \mathrm{i} \, \w{\veps}_{(\ph)} = \rho^{-1} ( \mathrm{i} a \sin\th \, \wpar_t + \wpar_\th + \mathrm{i} (\sin\th)^{-1} \, \wpar_\ph )$, so that
+\be \label{e:npf:Kinnersley_m_Carter}
+    \w{m} = \frac{\rho}{r + \mathrm{i} a \cos\th} \; \frac{1}{\sqrt{2}} \left( \w{\veps}_{(\th)} + \mathrm{i} \, \w{\veps}_{(\ph)} \right) .
+\ee
+Since $| r + \mathrm{i} a \cos\th | = \rho$, the first factor is a pure phase and we get $\w{m}\cdot\w{m} = 0$ and $\w{m}\cdot\bar{\w{m}} = 1$ as in Property~\ref{p:npf:tetrad_from_ortho}. Finally,
+$\wl$ and $\w{k}$ belong to $\mathrm{Span}(\w{\veps}_{(0)}, \w{\veps}_{(r)})$ [\IEq{e:ker:k_l_Carter}] and are thus orthogonal to $\w{m}$ and $\bar{\w{m}}$.
+
+The Kinnersley tetrad is thus adapted to the principal null geodesics of \VolI: $\wl$ is tangent to the outgoing ones and $\w{k}$ to the ingoing ones.
+The scaling of $\wl$ is such that $\wl(r) = \el^r = 1$: we shall see below that $\wl$ is a geodesic vector field, the associated affine parameter of the outgoing principal null geodesics being $r$.
+
+\begin{remark} \label{r:npf:Kinnersley_singular}
+The Boyer-Lindquist coordinates being singular on the horizons ($\Delta = 0$), the regularity of the Kinnersley tetrad there cannot be read on (\ref{e:npf:Kinnersley}). It can however be inferred from
+(\ref{e:npf:Kinnersley_V1}), since both $\wl_{\rm V1}$ and $\w{k}_{\rm V1}$ are regular and non-vanishing on the future event horizon $\Hor$ (\ISec{s:ker:principal_geod}): as $\Delta\to 0$,
+$\wl$ diverges and $\w{k}$ tends to zero. The Kinnersley tetrad is therefore singular on $\Hor$. A null tetrad regular on $\Hor$ is obtained by the class~III transformation of parameter $A = \Delta / (2(r^2+a^2))$, which leads to
+$\wl' = \wl_{\rm V1}$ and $\w{k}' = [(r^2+a^2)/\rho^2] \, \w{k}_{\rm V1}$; it will be used in Chap.~\fwdref{s:teu}{6}.
+\end{remark}
+
+\subsection{Spin coefficients and Weyl scalars} \label{s:npf:Kerr_spin_coef}
+
+\begin{tprop}{Kerr spacetime in the Kinnersley tetrad}{npf:Kerr_NP}
+With respect to the Kinnersley tetrad (\ref{e:npf:Kinnersley}), the spin coefficients of Kerr spacetime are
+\begin{subequations}
+\label{e:npf:Kerr_spin_coef}
+\begin{align}
+    & \spk = \sigma = \lambda = \nu = \varepsilon = 0 , \\
+    & \encadre{ \spr = - \frac{1}{r - \mathrm{i} a\cos\th} } , \qquad
+    \mu = \frac{\Delta}{2} \, \spr^2 \bar\spr  , \qquad \gamma = \mu + \frac{r-m}{2}\, \spr \bar\spr , \\
+    & \tau = - \frac{\mathrm{i} a \sin\th}{\sqrt{2}} \, \spr \bar\spr , \qquad \pi = \frac{\mathrm{i} a \sin\th}{\sqrt{2}} \, \spr^2 , \qquad
+    \beta = - \frac{\cot\th}{2\sqrt{2}} \, \bar\spr , \qquad \alpha = \pi - \bar\beta ,
+\end{align}
+\end{subequations}
+and the Weyl scalars are
+\be \label{e:npf:Kerr_Weyl}
+    \Psi_0 = \Psi_1 = \Psi_3 = \Psi_4 = 0 , \qquad \encadre{ \Psi_2 = m \, \spr^3 = - \frac{m}{(r - \mathrm{i} a\cos\th)^3} } .
+\ee
+\end{tprop}
+
+\begin{proof}
+The spin coefficients are computed from their definitions (\ref{e:npf:def_spin_coef}), using the components (\ref{e:npf:Kinnersley}) of the tetrad vectors and the Christoffel symbols of the Kerr metric with respect to Boyer-Lindquist coordinates.
+Similarly, the Weyl scalars are computed from the definitions (\ref{e:npf:def_Weyl_scalars}), the Weyl tensor being equal to the Riemann tensor since the Kerr metric is Ricci-flat.
+These computations are lengthy but purely mechanical; they have been performed symbolically by computer algebra, each of the relations (\ref{e:npf:Kerr_spin_coef})-(\ref{e:npf:Kerr_Weyl}) being established as an identity between functions of $(r,\th,m,a)$
+(script \texttt{npf\_kerr\_symbolic.py}, Sec.~\ref{s:npf:computer}), in the same spirit as the SageMath notebooks of \VolI.
+\end{proof}
+
+Let us comment on these results in the light of the previous sections.
+
+\begin{itemize}
+\item \emph{Petrov type.} According to (\ref{e:npf:Kerr_Weyl}) and Property~\ref{p:npf:canonical}, \emph{the Kerr spacetime is of Petrov type D} (for $m\neq 0$), the two repeated principal null directions of the Weyl tensor being those of $\wl$ and $\w{k}$.
+This justifies a posteriori the name \emph{principal null geodesics} given in \VolI\ to the field lines of $\wl_{\rm V1}$ and $\w{k}_{\rm V1}$.
+\item \emph{Geodesic and shear-free character.} $\spk = \sigma = 0$ and $\nu = \lambda = 0$: both congruences are made of null geodesics and are shear-free (Property~\ref{p:npf:optical} and Remark~\ref{r:npf:prime}), in agreement with the Goldberg-Sachs theorem
+(Property~\ref{p:npf:type_D}). Moreover, $\varepsilon = 0$ implies that $\wl$ is a geodesic vector field [Eq.~(\ref{e:npf:non_affinity})], whereas the non-affinity coefficient of $\w{k}$ is $-(\gamma+\bar\gamma) \neq 0$.
+\item \emph{Expansion and twist.} Since $\spr = - (r + \mathrm{i} a \cos\th)/\rho^2$, the expansion (\ref{e:npf:expansion_rho}) and the twist of the outgoing congruence are
+\be
+    \theta_{(\wl)} = - 2\, \mathrm{Re}\, \spr = \frac{2r}{\rho^2} \qand \varpi = \mathrm{Im}\, \spr = - \frac{a\cos\th}{\rho^2} .
+\ee
+For $a\neq 0$, the twist is non-zero outside the equatorial plane: $\wl$ is not hypersurface-orthogonal (Property~\ref{p:npf:optical}). In other words, contrary to the Schwarzschild case, the principal null geodesics of the Kerr spacetime do not
+rule a family of null hypersurfaces (``light cones'').
+\item \emph{Curvature.} The whole curvature of Kerr spacetime is encoded in the single complex scalar field $\Psi_2$, which diverges only at the ring singularity $\rho^2=0$, i.e. $r=0$ and $\th=\pi/2$. The invariants (\ref{e:npf:def_I_J}) are
+$I = 3\Psi_2^2$ and $J = -\Psi_2^3$ [Eq.~(\ref{e:npf:I_J_types})] and the Kretschmann scalar is, by (\ref{e:npf:Weyl_square}),
+\be
+  \begin{array}{ll}
+    K & \displaystyle = 48 \, \mathrm{Re} ( \Psi_2^2 ) = 48\,  m^2 \, \mathrm{Re} \left[ \frac{(r + \mathrm{i} a\cos\th)^6}{\rho^{12}} \right] \\[2ex]
+    & \displaystyle = \frac{48 \, m^2}{\rho^{12}} \left( r^6 - 15 r^4 a^2\cos^2\th + 15 r^2 a^4 \cos^4\th - a^6\cos^6\th \right) ,
+  \end{array}
+\ee
+which is exactly the value given in \VolI\ [\IEq{e:ker:Kretschmann}].
+\item \emph{Consistency.} One can check on (\ref{e:npf:Kerr_spin_coef})-(\ref{e:npf:Kerr_Weyl}) the type D relations (\ref{e:npf:type_D_Bianchi}). For instance, since $\Psi_2$ depends only on $r$ and $\th$ and $D = \wl$ with $\el^r = 1$ and $\el^\th = 0$,
+$D \Psi_2 = \partial\Psi_2 / \partial r = 3 m (r - \mathrm{i} a\cos\th)^{-4} = 3\spr \Psi_2$. Similarly,
+$\delta\Psi_2 = [\sqrt{2} (r + \mathrm{i} a\cos\th)]^{-1} \, \partial\Psi_2 / \partial\th = 3 \mathrm{i} m a \sin\th \, (r - \mathrm{i} a\cos\th)^{-4} / [\sqrt{2} (r + \mathrm{i} a\cos\th)]$, which is equal to
+$3\tau\Psi_2$, given that $\spr\bar\spr = \rho^{-2} = [(r + \mathrm{i} a\cos\th)(r - \mathrm{i} a\cos\th)]^{-1}$.
+\end{itemize}
+
+\begin{texample}{Schwarzschild spacetime}{npf:Schwarzschild}
+Setting $a=0$ in (\ref{e:npf:Kinnersley}), we get a null tetrad on the exterior $r>2m$ of Schwarzschild spacetime (outside the axis $\th\in\{0,\pi\}$), in terms of the Schwarzschild-Droste coordinates $(t,r,\th,\ph)$:
+\be \label{e:npf:tetrad_Schw}
+    \wl = \left( 1 - \frac{2m}{r} \right)^{-1} \wpar_t + \wpar_r, \qquad
+    \w{k} = \frac{1}{2} \left[ \wpar_t - \left( 1 - \frac{2m}{r} \right) \wpar_r \right] , \qquad
+    \w{m} = \frac{1}{\sqrt{2}\, r} \left( \wpar_\th + \frac{\mathrm{i}}{\sin\th} \, \wpar_\ph \right) ,
+\ee
+which reduces to (\ref{e:npf:tetrad_Mink}) for $m=0$. Equations (\ref{e:npf:Kerr_spin_coef})-(\ref{e:npf:Kerr_Weyl}) yield
+\be \label{e:npf:Schw_NP}
+    \spr = - \frac{1}{r}, \qquad \mu = - \frac{1}{2r} \left( 1 - \frac{2m}{r} \right) , \qquad \gamma = \frac{m}{2r^2} , \qquad
+    \beta = - \alpha = \frac{\cot\th}{2\sqrt{2}\, r} , \qquad \Psi_2 = - \frac{m}{r^3} ,
+\ee
+all the other spin coefficients and Weyl scalars being zero. The Schwarzschild spacetime is thus of type D, with $K = 48 \, \mathrm{Re} ( \Psi_2^2 ) = 48 m^2 / r^6$, in agreement with \VolI\ (\ISec{s:sch:singularities}).
+Both principal null congruences are twist-free ($\spr$ and $\mu$ are real): these are the outgoing and ingoing radial null geodesics studied in \IChap{s:sch}, each family ruling a family of null hypersurfaces.
+Their expansions are $\theta_{(\wl)} = - 2\spr = 2/r$ and $\theta_{(\w{k})} = 2\mu = - (1 - 2m/r)/r$ (Remark~\ref{r:npf:prime}). On the 2-spheres $(t,r) = \mathrm{const}$, we have thus
+$\theta_{(\wl)} \theta_{(\w{k})} = - 2 (r-2m)/r^3$, which is negative for $r>2m$ and vanishes at the horizon: this is the characterization of untrapped and marginally trapped surfaces discussed in \ISec{s:neh:trapped_surfaces}.
+Finally, since $\beta$ and $\alpha$ take the same values as in Minkowski spacetime, the operator $\eth$ is given by the same formula (\ref{e:npf:eth_sphere}).
+\end{texample}
+
+\subsection{The Carter tetrad} \label{s:npf:Carter_tetrad}
+
+The Kinnersley tetrad treats the two principal null directions in an asymmetric way. A more symmetric choice is the null tetrad associated via Property~\ref{p:npf:tetrad_from_ortho} to the Carter frame $(\w{\veps}_{(\alpha)})$ of \ISec{s:ker:Carter_obs}:
+\be \label{e:npf:Carter_tetrad}
+    \wl_{\rm C} := \frac{1}{\sqrt{2}} \left( \w{\veps}_{(0)} + \w{\veps}_{(r)} \right) , \qquad
+    \w{k}_{\rm C} := \frac{1}{\sqrt{2}} \left( \w{\veps}_{(0)} - \w{\veps}_{(r)} \right) , \qquad
+    \w{m}_{\rm C} := \frac{1}{\sqrt{2}} \left( \w{\veps}_{(\th)} + \mathrm{i} \, \w{\veps}_{(\ph)} \right) .
+\ee
+We call it the \defin{Carter tetrad}\index{Carter!tetrad}\index{tetrad!Carter --}. By \IEq{e:ker:k_l_Carter} and Eqs.~(\ref{e:npf:Kinnersley_V1}) and (\ref{e:npf:Kinnersley_m_Carter}), it is deduced from the Kinnersley tetrad by the class~III transformation
+\be \label{e:npf:Carter_from_Kinnersley}
+    \wl_{\rm C} = A \, \wl, \quad \w{k}_{\rm C} = A^{-1} \, \w{k} , \quad \w{m}_{\rm C} = \mathrm{e}^{\mathrm{i}\chi} \, \w{m}
+    \qquad\mbox{with}\qquad A = \sqrt{\frac{\Delta}{2\rho^2}} , \quad \mathrm{e}^{\mathrm{i}\chi} = \frac{r + \mathrm{i} a\cos\th}{\rho} .
+\ee
+The Weyl scalars are unchanged, since the only non-vanishing one, $\Psi_2$, is of type $\{0,0\}$. The spin coefficients of the Carter tetrad follow from (\ref{e:npf:Kerr_spin_coef}) and the transformation laws
+(\ref{e:npf:spin_class_III}): we still have $\spk = \sigma = \lambda = \nu = 0$ and
+\be \label{e:npf:Carter_spin_coef}
+    \spr_{\rm C} = \mu_{\rm C} = - \frac{1}{\rho\, (r - \mathrm{i} a\cos\th)} \sqrt{\frac{\Delta}{2}} , \qquad
+    \tau_{\rm C} = - \pi_{\rm C} = - \frac{\mathrm{i} a \sin\th}{\sqrt{2} \, \rho\, (r - \mathrm{i} a\cos\th)} .
+\ee
+For instance, $\spr_{\rm C} = A\spr$ and $\mu_{\rm C} = A^{-1} \mu = A^{-1} (\Delta/2) \spr^2 \bar\spr = A^{-1} (\Delta/(2\rho^2)) \spr = A \spr$. The equalities $\spr_{\rm C} = \mu_{\rm C}$ and $\tau_{\rm C} = - \pi_{\rm C}$
+(one also has $\varepsilon_{\rm C} = \gamma_{\rm C}$ and $\beta_{\rm C} = - \alpha_{\rm C}$, cf. Sec.~\ref{s:npf:computer}) reflect the invariance of the Kerr metric under the transformation $(t,\ph) \mapsto (-t,-\ph)$, which exchanges the outgoing and ingoing principal null congruences.
+
+\subsection{Hidden symmetry} \label{s:npf:hidden_sym}
+
+The Walker-Penrose Killing tensor $\w{K}$ of Kerr spacetime, which gives birth to the Carter constant (\ISec{s:gek:Carter_const}), has a simple expression in terms of any null tetrad
+$(\wl,\w{k},\w{m},\bar{\w{m}})$ adapted to the principal null directions. Indeed, by (\ref{e:npf:Kinnersley_V1}), $\uu{\el}\otimes\uu{k} = [(r^2+a^2)/\rho^2] \, \uu{\el}_{\rm V1} \otimes \uu{k}_{\rm V1}$, so that the definition
+[\IEq{e:gek:def_K}] of $\w{K}$ becomes $\w{K} = \rho^2 ( \uu{\el}\otimes\uu{k} + \uu{k}\otimes\uu{\el} ) + r^2 \w{g}$, an expression which is invariant under class~III transformations.
+Substituting (\ref{e:npf:metric_tetrad}) for $\w{g}$ and using $\rho^2 - r^2 = a^2\cos^2\th$, we get
+\be \label{e:npf:Killing_tensor_tetrad}
+    \encadre{ \w{K} = a^2\cos^2\th \left( \uu{\el}\otimes\uu{k} + \uu{k}\otimes\uu{\el} \right) + r^2 \left( \uu{m}\otimes\uu{\bar{m}} + \uu{\bar{m}}\otimes\uu{m} \right) } .
+\ee
+Now, by (\ref{e:npf:Kerr_Weyl}), the functions $r$ and $-a\cos\th$ are nothing but the real and imaginary parts of a cubic root of $- m / \Psi_2$:
+\be \label{e:npf:r_acos_Psi2}
+    r - \mathrm{i} a \cos\th = \left( - \frac{m}{\Psi_2} \right) ^{1/3} .
+\ee
+The Killing tensor (\ref{e:npf:Killing_tensor_tetrad}) is thus entirely constructed from the principal null directions and the Weyl scalar $\Psi_2$: the ``hidden symmetry'' of the Kerr spacetime responsible for the integrability of the geodesic equation
+(\IChap{s:gek}) is rooted in its algebraically special character. More generally, Walker and Penrose \cite{WalkeP70} have shown that any vacuum spacetime of type~D admits a tensor constructed in this way from the repeated principal null directions and $\Psi_2$, which provides a quadratic first integral of the \emph{null} geodesics (conformal Killing tensor); in the Kerr case, it is a genuine Killing tensor, valid for all geodesics. We shall see in Chap.~\fwdref{s:teu}{6} that it is also responsible for the separability
+of the equations governing the perturbations of Kerr black holes.
+
+\section{Computer algebra checks} \label{s:npf:computer}
+
+The algebraic results of this chapter have been verified with the Python scripts listed below, which rely on the SymPy and mpmath libraries and are available with the sources of these notes.
+\begin{sloppypar}
+\begin{itemize}
+\item \texttt{npf\_abstract.py}: starting from Eq.~(\ref{e:npf:Riemann_tetrad}) and Table~\ref{t:npf:spin_coef}, with the spin coefficients and their derivatives along the tetrad treated as formal symbols (no metric is specified),
+this script derives the commutation relations (\ref{e:npf:commutators}), solves the algebraic constraints on the Weyl tensor to get (\ref{e:npf:Weyl_components}), derives the 18 field equations (\ref{e:npf:NP_eqs}) and the Bianchi identities
+(\ref{e:npf:Bianchi}) (including the terms involving the Ricci tensor), the transformation laws (\ref{e:npf:Weyl_class_I})-(\ref{e:npf:Weyl_class_III}), the invariance of $I$ and $J$ and the discriminant formula (\ref{e:npf:discriminant}).
+\item \texttt{npf\_extra.py}: derivative formulas (\ref{e:npf:deriv_tetrad}), prime operation (\ref{e:npf:prime_spin_coef}) and (\ref{e:npf:prime_Weyl}), algebraic steps of the proof of the Goldberg-Sachs theorem
+[Eqs.~(\ref{e:npf:GS_D_delta_Psi1})-(\ref{e:npf:GS_rhs})], reduction of the Sachs equation (\ref{e:npf:Sachs_rho}) to the null Raychaudhuri equation.
+\item \texttt{npf\_concrete.py}: numerical checks, with a 40-digit arithmetic, on explicit spacetimes. For a non-vacuum metric without any symmetry, equipped with a generic null tetrad field, the spin coefficients are computed
+from the definitions (\ref{e:npf:def_spin_coef}) and the Weyl and Ricci scalars from the Riemann tensor in coordinate components; all the equations (\ref{e:npf:commutators}) and (\ref{e:npf:NP_eqs}), as well as the complete Bianchi identities [of which (\ref{e:npf:Bianchi}) is the vacuum truncation], are then found to be satisfied (relative error below $10^{-35}$), as well as (\ref{e:npf:div_ell}), (\ref{e:npf:Weyl_square}) and the transformation laws (\ref{e:npf:spin_class_III}) and (\ref{e:npf:spin_class_I}).
+For the Kerr metric, the script checks numerically the values (\ref{e:npf:Kerr_spin_coef}), (\ref{e:npf:Kerr_Weyl}) and (\ref{e:npf:Carter_spin_coef}), the relations (\ref{e:npf:type_D_Bianchi}) and, in a tetrad rotated by generic class~I and II transformations, the vacuum Bianchi identities (\ref{e:npf:Bianchi}).
+\item \texttt{npf\_kerr\_symbolic.py}: symbolic proof, as identities between functions of $(r,\th,m,a)$, of the null character of the Kinnersley tetrad, of the values (\ref{e:npf:Kerr_spin_coef}) of the spin coefficients, of the Ricci-flatness of the Kerr metric, of the values (\ref{e:npf:Kerr_Weyl}) of the Weyl scalars, of the Killing equation $\nabla_{(\alpha} K_{\beta\gamma)} = 0$ for the tensor (\ref{e:npf:Killing_tensor_tetrad}) and of the properties (\ref{e:npf:Carter_spin_coef}) of the Carter tetrad.
+\item \texttt{npf\_texgen.py}: the \LaTeX\ source of Eqs.~(\ref{e:npf:NP_eqs}) and (\ref{e:npf:Bianchi}) has been generated by this script from the very expressions that are checked by \texttt{npf\_abstract.py}, in order to avoid any transcription error.
+\end{itemize}
+\end{sloppypar}
+
+\section{Going further}
+
+The Newman-Penrose formalism has been introduced here by means of vectors and tensors only. It is however most naturally formulated in terms of \emph{2-spinors}: a null tetrad is equivalent to a \emph{spin frame} (a pair of spinors),
+the Weyl tensor to a totally symmetric spinor $\Psi_{ABCD}$, the five components of which are the Weyl scalars, and the principal null directions to the factors of the decomposition of $\Psi_{ABCD}$ into a symmetrized product of four spinors, which makes the Petrov classification
+particularly transparent. The spinor approach is exposed in the monographs by Penrose and Rindler \cite{PenroR84,PenroR86} and by Stewart \cite{Stewa91}; see also the lecture notes \cite{AnderBB18}.
+Detailed accounts of the Newman-Penrose formalism in the tensor language can be found in Chandrasekhar's book \cite{Chand83} [with the signature $(+,-,-,-)$] and in the monograph by Stephani et al. \cite{StephKMHH03}, which also discusses the
+Petrov classification and the algebraically special solutions of the Einstein equation at great length (see also Ref.~\cite{GriffP09}). The Geroch-Held-Penrose formalism is presented in the original article \cite{GerocHP73} and in Ref.~\cite{PenroR84}; a modern summary oriented
+towards black hole perturbation theory, with the signature $(-,+,+,+)$, is given in Ref.~\cite{PoundW21}.
+
+All vacuum solutions of Petrov type D have been obtained by Kinnersley \cite{Kinne69}; besides the Kerr metric, they include the Taub-NUT metric and the C-metric, which describes uniformly accelerated black holes (cf. Chap.~\fwdref{s:ini}{12}).
+The relation between algebraic speciality and hidden symmetries (Killing tensors, Killing-Yano tensors), which has only been touched upon in Sec.~\ref{s:npf:hidden_sym}, is reviewed in Ref.~\cite{FroloKK17}.
+The Petrov classification has been extended to spacetimes of dimension $n > 4$ by Coley, Milson, Pravda and Pravdov\'a \cite{ColeyMPP04}, on the basis of the boost weights of the components of the Weyl tensor.
+
+\begin{hist}
+The algebraic classification of the Weyl tensor was obtained by Aleksei Z. Petrov\index[pers]{Petrov, A.Z.} in 1954 \cite{Petro54}, as a classification of the eigenvalue problem for the Weyl tensor considered as a linear operator acting on 2-forms.
+Its interpretation in terms of gravitational radiation was initiated by Felix Pirani\index[pers]{Pirani, F.A.E.} in 1957 \cite{Piran57} and its formulation in terms of principal null directions, as presented here, is due to Roger Penrose\index[pers]{Penrose, R.}, who used spinors
+\cite{Penro60}. The relation between the propagation of the optical scalars along a null congruence and the curvature (Sec.~\ref{s:npf:Sachs}) was established by Rainer K. Sachs\index[pers]{Sachs, R.K.} in 1961 \cite{Sachs61}.
+The formalism of spin coefficients was introduced in 1962 by Ezra T. Newman\index[pers]{Newman, E.T.} and Roger Penrose \cite{NewmaP62}, with the study of gravitational radiation as a motivation. The same year, Joshua N. Goldberg\index[pers]{Goldberg, J.N.} and Rainer K. Sachs
+published the theorem that bears their names \cite{GoldbS62}. Algebraically special metrics were then actively searched for, and it is in this context that Roy Kerr\index[pers]{Kerr, R.P.} discovered his solution in 1963 \cite{Kerr63}
+(cf. the historical notes of \IChap{s:ker}). The tetrad (\ref{e:npf:Kinnersley}) was introduced by William Kinnersley\index[pers]{Kinnersley, W.} in 1969, in his systematic integration of the Newman-Penrose equations for type D vacuum metrics \cite{Kinne69}.
+The formalism taking into account spin and boost weights was devised by Robert Geroch\index[pers]{Geroch, R.}, Alan Held\index[pers]{Held, A.} and Roger Penrose in 1973 \cite{GerocHP73}.
+That very same year, Saul Teukolsky\index[pers]{Teukolsky, S.A.} used the Newman-Penrose formalism to decouple and separate the equations governing the perturbations of the Kerr black hole \cite{Teuko73}, which will be the subject of Chap.~\fwdref{s:teu}{6}.
+\end{hist}

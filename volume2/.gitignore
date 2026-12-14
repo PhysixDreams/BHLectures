@@ -1,0 +1,11 @@
+# LaTeX build products (the .aux files of Volume 1 in Notes2/vol1-aux/ are kept on purpose)
+Notes2/*.aux
+Notes2/*.log
+Notes2/*.toc
+Notes2/*.out
+Notes2/*.idx
+Notes2/*.ilg
+Notes2/*.ind
+Notes2/*.maf
+Notes2/*.mtc*
+__pycache__/

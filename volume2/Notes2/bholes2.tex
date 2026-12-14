@@ -1,0 +1,105 @@
+%
+%  Lectures on black hole theory -- Volume 2
+%  Perturbations, interactions and quantum aspects
+%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\input{preamble}
+
+%\includeonly{pre2,npf,ref2}
+
+\begin{document}
+
+\begin{titlepage}
+\
+\vspace{3cm}
+\begin{center}
+{\Huge\textbf{Lectures on black hole theory}}\\[3ex]
+{\huge\textbf{Volume 2}}\\[2ex]
+{\LARGE Perturbations, interactions and quantum aspects}\\[8ex]
+{\Large Franck Philippe}\\[2ex]
+{\large written with the assistance of the AI model Claude Fable (Anthropic)}\\[8ex]
+\begin{minipage}{0.86\textwidth}
+\small
+\textbf{Warning.}
+This volume is a sequel to \emph{Lectures on black hole theory} (Volume~1) by
+\'Eric Gourgoulhon, \url{https://relativite.obspm.fr/blackholes}, whose notations,
+conventions and presentation it follows.
+\textbf{\'Eric Gourgoulhon has taken no part in the writing of the present volume,
+has not reviewed it and bears no responsibility whatsoever for its content.}
+The text has been drafted with the artificial-intelligence model Claude Fable
+and has not been peer-reviewed; despite systematic checks, it may contain errors.
+At this stage, it is intended for the personal use of its author only.
+\end{minipage}\\[8ex]
+{\Huge --- DRAFT ---}\\[2ex]
+{version of \today}\\[4ex]
+{\footnotesize Released under the Creative Commons Attribution-NonCommercial-ShareAlike 4.0
+International License,\\ as Volume~1, from which the \LaTeX\ preamble and the style are adapted.}
+\end{center}
+\end{titlepage}
+
+\dominitoc
+
+\newpage
+
+\include{pre2}  % Preface
+
+\setcounter{tocdepth}{1}  % 1 = only chapters and sections in TOC
+\tableofcontents
+
+\part{Tools for perturbation theory}
+
+\include{npf}  % 1. Null tetrads, spin coefficients and algebraically special spacetimes
+%\include{lin}  % 2. Linear perturbations of spacetimes: general theory
+
+\part{Perturbations of Schwarzschild black holes}
+
+%\include{psc}  % 3. Fields and gravitational perturbations on Schwarzschild spacetime
+%\include{qnm}  % 4. Quasinormal modes and late-time tails
+%\include{stb}  % 5. Stability of the Schwarzschild black hole
+
+\part{Perturbations of Kerr black holes}
+
+%\include{teu}  % 6. The Teukolsky equation
+%\include{sup}  % 7. Superradiance and stability of Kerr black holes
+%\include{rin}  % 8. Kerr quasinormal modes and black-hole spectroscopy
+%\include{rec}  % 9. Sourced perturbations, metric reconstruction and tidal response
+
+\part{Black holes in interaction}
+
+%\include{bon}  % 10. Gravitational radiation and null infinity
+%\include{gsf}  % 11. Motion of a small black hole: self-force and EMRIs
+%\include{ini}  % 12. Initial data and exact multi-black-hole configurations
+%\include{bin}  % 13. Binary black holes: inspiral
+%\include{mer}  % 14. Black-hole mergers
+
+\part{Quantum aspects}
+
+%\include{qft}  % 15. Quantum fields in curved spacetime and the Unruh effect
+%\include{haw}  % 16. Hawking radiation
+%\include{ent}  % 17. Black-hole entropy: from thermodynamics to statistical mechanics
+%\include{inf}  % 18. The information problem
+
+\part{Black holes in their astrophysical environment}
+
+%\include{ele}  % 19. Black-hole electrodynamics
+%\include{acc}  % 20. Accretion onto black holes
+
+\appendix
+
+\part{Appendices}
+
+%\include{swh}  % A. Spin-weighted spherical and spheroidal harmonics
+%\include{ode}  % B. Linear ODEs in the complex domain
+%\include{grf}  % C. Distributions and Green functions for wave equations
+%\include{alg}  % D. Hilbert-space and operator-algebra toolkit
+%\include{sam2} % E. SageMath and Python computations
+%\include{num}  % F. Numerical data
+
+\include{ref2}
+
+\cleardoublepage
+\phantomsection % to have correct hyperlink to index in TOC
+
+\printindex
+
+\end{document}

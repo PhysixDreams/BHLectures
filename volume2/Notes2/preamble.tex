@@ -1,0 +1,253 @@
+%
+%  Lectures on black hole theory -- Volume 2
+%  Preamble adapted from Volume 1 by Eric Gourgoulhon (CC BY-NC-SA 4.0),
+%  https://github.com/egourgoulhon/BHLectures , commit bd51ed0
+%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\documentclass[12pt,a4paper]{book}
+\usepackage[utf8]{inputenc}
+%\usepackage[ttscale=.8]{libertine}
+% Same fonts as Volume 1 when available, Latin Modern otherwise
+\IfFileExists{libertine.sty}{\usepackage{libertine}}{\usepackage{lmodern}}
+\IfFileExists{zi4.sty}{\usepackage{zi4}}{}
+%\usepackage{libertinust1math} % math with Libertine font
+%\usepackage[libertine]{newtxmath} % a variant for math with Libertine in the text
+\usepackage[T1]{fontenc}
+\usepackage{amsmath}
+\usepackage{amssymb} % symboles AMS (-> \mathbb)
+\usepackage{amsthm}  % theorem-like environments
+\usepackage[nottoc]{tocbibind} % bibliographie et index dans la table des matières
+                               % l'option 'nottoc' spécifiant de ne pas inclure la
+                               % TOC elle-même dans la TOC
+\usepackage{imakeidx} % generation de l'index
+\usepackage{fancyhdr}
+\usepackage{minitoc}
+\usepackage{graphicx}
+\usepackage[x11names]{xcolor}
+
+\usepackage{bm} % bold math
+\SetSymbolFont{largesymbols}{bold}{OMX}{txex}{b}{n}  % to have bold large parentheses
+
+\usepackage{mathrsfs} % -> \mathscr
+\usepackage{ifthen}
+\usepackage{tikz}
+\usepackage{cases} % numbered cases equations
+\IfFileExists{libertine.sty}{\usepackage{microtype}}{}
+
+\usepackage[theorems,breakable,skins]{tcolorbox}  % framed theorems
+                                                  % skins --> option "enhanced" in \newtcbtheorem
+
+\usepackage{xr-hyper} % cross-references to Volume 1
+\usepackage{hyperref}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+% Reglages:
+%
+\hypersetup{pdftitle={Lectures on black hole theory - Volume 2},
+  pdfsubject={black holes},
+  pdfauthor={Franck Philippe},
+  pdfkeywords={LaTeX},
+  colorlinks=true
+}
+\pagestyle{fancyplain}
+\addtolength{\headwidth}{\marginparsep}
+\addtolength{\headwidth}{\marginparwidth}
+\renewcommand{\chaptermark}[1]{\markboth{#1}{}}
+\renewcommand{\sectionmark}[1]{\markright{\thesection\ #1}}
+\lhead[\fancyplain{}{\bfseries\thepage}]{}
+\rhead[]{\fancyplain{}{\bfseries\thepage}}
+\chead[\fancyplain{}{\bfseries\leftmark}]{\fancyplain{}{\bfseries\rightmark}}
+\cfoot{}
+%
+\setcounter{minitocdepth}{1}
+\renewcommand{\labelitemi}{$\bullet$}
+\renewcommand{\arraystretch}{1.4}
+%
+% Hauteur du texte:
+\setlength{\topmargin}{-1.8cm}  % marge haut = 2.56cm + \topmargin
+\setlength{\headheight}{1cm}
+\setlength{\headsep}{0.5cm}
+\setlength{\textheight}{23cm} % hauteur corps texte = \textheight
+%\setlength{\footheight}{2cm}
+%
+% Largeur du texte:
+\setlength{\textwidth}{16cm}
+\setlength{\oddsidemargin}{0.cm}
+\setlength{\evensidemargin}{0.cm}
+\setlength{\marginparsep}{0.cm}
+%
+% Figures flottantes:
+% fraction maximale d'une page pouvant etre occupe par une figure:
+\renewcommand{\topfraction}{0.8}
+% fraction minimale d'une page reservee pour le texte:
+\renewcommand{\textfraction}{0.2}
+% fraction minimale d'occupation de la page par une figure pleine page:
+\renewcommand{\floatpagefraction}{0.7}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% New commands
+\newcommand{\M}{\mathscr{M}}
+\newcommand{\R}{\mathbb{R}}
+\renewcommand{\SS}{\mathbb{S}}
+\newcommand{\Hor}{\mathscr{H}}
+\newcommand{\Sp}{\mathscr{S}}
+\newcommand{\Obs}{\mathscr{O}}
+\newcommand{\Li}{\mathscr{L}}
+\newcommand{\scri}{\mathscr{I}}
+\newcommand{\ring}{\mathscr{R}}
+\newcommand{\E}{\mathscr{E}}
+\renewcommand{\th}{\theta}
+\newcommand{\ph}{\varphi}
+\newcommand{\tph}{{\tilde\varphi}}
+\newcommand{\ti}{{\tilde t}}
+\newcommand{\tlamb}{{\tilde\lambda}}
+\newcommand{\D}{\mathrm{d}}
+\newcommand{\Dd}{\mathrm{d}}
+\newcommand{\dd}{\mathbf{d}}
+\newcommand{\w}[1]{\bm{#1}}
+\newcommand{\wpar}{\w{\partial}}
+\newcommand{\wnab}{\w{\nabla}}
+\newcommand{\vw}[1]{\overrightarrow{\w{#1}}}
+\newcommand{\vp}[1]{\overrightarrow{#1}}
+\newcommand{\vvw}[1]{\stackrel{\twoheadrightarrow}{\w{#1}}}
+\newcommand{\uu}[1]{\underline{\w{#1}}}
+\newcommand{\eps}{\epsilon}
+\newcommand{\weps}{\w{\eps}}
+\newcommand{\wepsS}{{}^{\Sp}\!\!\weps}
+\newcommand{\epsS}{{}^{\Sp}\!\!\eps}
+\newcommand{\el}{\ell}
+\newcommand{\wl}{\w{\el}}
+\newcommand{\be}{\begin{equation}}
+\newcommand{\ee}{\end{equation}}
+\newcommand{\bea}{\begin{eqnarray}}
+\newcommand{\eea}{\end{eqnarray}}
+\newcommand{\encadre}[1]{\fbox{$\displaystyle #1$}}
+\newcommand{\der}[2]{\frac{\partial #1}{\partial #2}}
+\newcommand{\derd}[2]{\frac{\D #1}{\D #2}}
+\newcommand{\dderd}[2]{\frac{\D^2 #1}{\D {#2}^2}}
+\newcommand{\dert}[2]{{\partial #1}/{\partial #2}}
+\newcommand{\Liesymbol}{\mathcal{L}}
+\newcommand{\Lie}[1]{\w{\Liesymbol}_{\w{#1}}\,}
+\newcommand{\Liec}[1]{{\Liesymbol}_{\w{#1}}\,}
+\newcommand{\equalH}{\stackrel{\Hor}{=}}
+\newcommand{\equalS}{\stackrel{\Sp}{=}}
+\newcommand{\DS}{{}^\Sp\!\!\w{D}}
+\newcommand{\DSc}{{}^\Sp\!\!D}
+\newcommand{\veps}{\varepsilon}
+\newcommand{\qand}{\qquad\mbox{and}\qquad}
+\newcommand{\bigO}{\mathcal{O}}
+\newcommand{\FF}{\mathcal{F}}
+\newcommand{\lld}{\textbf{(}}
+\newcommand{\rld}{\textbf{)}}
+\newcommand{\Lld}{\bm{\big(}}
+\newcommand{\Rld}{\bm{\big)}}
+
+\renewcommand{\labelitemii}{$\circ$} % to avoid --
+
+\newcommand{\vcentertab}[1]{\begin{tabular}{l} {#1} \end{tabular}}
+
+\DeclareMathOperator{\arcosh}{arcosh}
+\DeclareMathOperator{\arsinh}{arsinh}
+\DeclareMathOperator{\artanh}{artanh}
+\DeclareMathOperator{\arcoth}{arcoth}
+\DeclareMathOperator{\arctantwo}{arctan2}
+
+% slash integral
+\def\Xint#1{\mathchoice
+{\XXint\displaystyle\textstyle{#1}}%
+{\XXint\textstyle\scriptstyle{#1}}%
+{\XXint\scriptstyle\scriptscriptstyle{#1}}%
+{\XXint\scriptscriptstyle\scriptscriptstyle{#1}}%
+\!\int}
+\def\XXint#1#2#3{{\setbox0=\hbox{$#1{#2#3}{\int}$}
+\vcenter{\hbox{$#2#3$}}\kern-.5\wd0}}
+\def\dashint{\Xint-}
+
+\newcommand{\defin}[1]{\textbf{\itshape #1}}
+
+\newcounter{remarkCounter}[section]
+\newenvironment{remark}%
+{\refstepcounter{remarkCounter}
+\par\medskip\noindent\small\textbf{Remark \theremarkCounter:}}%
+{\par\medskip}
+
+%\newcounter{exampleCounter}[chapter]
+%\newenvironment{example}[1][]%
+%{\refstepcounter{exampleCounter}
+%\par\medskip\noindent\small\textbf{Example \theexampleCounter\ifthenelse{\equal{#1}{}}{: }{ (#1):}}}%
+%{\par\medskip}
+
+%\newenvironment{hist}[1][]%
+%{\par\medskip\noindent\small\textbf{Historical note \ifthenelse{\equal{#1}{}}{: }{ (#1):}}}%
+%{\par\medskip}
+
+\newenvironment{notation}%
+{\par\smallskip\noindent\textbf{Notation:}}%
+{\par\smallskip}
+\tcolorboxenvironment{notation}{colback=olive!5!white}
+
+%\theoremstyle{definition} % upright text in theorems
+
+\newtcbtheorem[number within=chapter]{tprop}{Property}%
+{breakable, enhanced, colback=red!5!white, colframe=red!50!black, fonttitle=\bfseries}{p}
+
+\newtcbtheorem[number within=chapter, use counter from=tprop]{tlemma}{Lemma}%
+{breakable, enhanced, colback=red!5!white, colframe=red!50!black, fonttitle=\bfseries}{p}
+
+\newtcbtheorem[number within=chapter]{tdef}{Definition}%
+{breakable, enhanced, colback=olive!5!white, colframe=olive!80!black, fonttitle=\bfseries}{d}
+
+\newtcbtheorem[number within=chapter]{texample}{Example}%
+{breakable, enhanced, colback=green!5!white, colframe=green!40!black,%
+left=0.5ex, right=0.5ex, top=0.5ex, bottom=0.5ex, boxsep=0.5ex,%
+fonttitle=\bfseries, fontupper=\small}{x}
+
+\newtcolorbox{hist}[1][]{title=Historical note \ifthenelse{\equal{#1}{}}{ }{: #1},%
+breakable, enhanced, colback=PaleTurquoise3!5!white, colframe=PaleTurquoise3!50!black,%
+left=0.5ex, right=0.5ex, top=0.5ex, bottom=0.5ex, boxsep=0.5ex,%
+fonttitle=\bfseries, fontupper=\small}
+
+%\newtcbtheorem[number within=chapter]{thist}{Historical note}%
+%{breakable, enhanced, colback=PaleTurquoise3!5!white, colframe=PaleTurquoise3!50!black,%
+%left=0.5ex, right=0.5ex, top=0.5ex, bottom=0.5ex, boxsep=0.5ex,%
+%fonttitle=\bfseries, fontupper=\small}{h}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\makeindex[intoc=true]
+\makeindex[name=pers,title=Index of person names,intoc=true]
+
+%\includeonly{intro,cadre,ref}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Volume 2 additions
+%
+% Cross-references to Volume 1: labels of Volume 1 are available with the
+% prefix "I-"; the .aux files in vol1-aux/ come from a compilation of
+% Volume 1 at commit bd51ed0 (version of 13 December 2026).
+\externaldocument[I-]{vol1-aux/bholes}
+\newcommand{\Iref}[1]{\ref*{I-#1}}          % number only
+\newcommand{\Ieqref}[1]{(\ref*{I-#1})}      % equation number, with parentheses
+\newcommand{\VolI}{Vol.~1}
+\newcommand{\IChap}[1]{Chap.~\Iref{#1} of \VolI}
+\newcommand{\ISec}[1]{Sec.~\Iref{#1} of \VolI}
+\newcommand{\IEq}[1]{Eq.~\Ieqref{#1} of \VolI}
+\newcommand{\IProp}[1]{Property~\Iref{#1} of \VolI}
+\newcommand{\IDef}[1]{Definition~\Iref{#1} of \VolI}
+\newcommand{\IFig}[1]{Fig.~\Iref{#1} of \VolI}
+%
+% Status tags for results that are stated without a complete proof
+\newcommand{\stated}{\textsuperscript{\textsf{[stated]}}}
+%
+% Newman-Penrose formalism (Chap. 1)
+\newcommand{\spk}{\varkappa}      % spin coefficient "kappa" (kappa is kept for the surface gravity)
+\newcommand{\spr}{\varrho}        % spin coefficient "rho" (rho^2 = r^2 + a^2 cos^2(theta) in Kerr)
+\newcommand{\Dk}{\vartriangle}    % derivative along k ("Delta" of the NP literature)
+\newcommand{\thorn}{\mbox{\rm\symbol{254}}}  % GHP operator thorn (T1 encoding)
+% forward reference to a chapter not yet written: \fwdref{label}{number}
+\makeatletter
+\newcommand{\fwdref}[2]{\@ifundefined{r@#1}{#2}{\ref{#1}}}
+\makeatother

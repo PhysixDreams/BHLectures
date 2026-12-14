@@ -1,0 +1,41 @@
+# Conventions for Volume 2
+
+## Inherited from Volume 1 (do not change)
+- Signature (−,+,+,+); spacetime dimension *n*, set to 4 where stated; geometrized units G = c = 1 (ħ and k_B kept explicit in Part V).
+- Curvature (MTW): Riem(ω,w,u,v) = ⟨ω, ∇_u∇_v w − ∇_v∇_u w − ∇_[u,v] w⟩, components R^γ_{δαβ}; Ricci R_{αβ} = R^μ_{αμβ}; Einstein equation as in Vol. 1 Chap. 1.
+- Greek indices: spacetime (0…n−1); Latin a, b,…: cross-sections 𝒮 (2…n−1); Latin i, j,…: spatial.
+- Null normals: **ℓ** tangent to the horizon generators, **k** transverse, **k·ℓ = −1** (Vol. 1 Chap. 3); κ = non-affinity coefficient / surface gravity; θ_(ℓ), σ expansion and shear.
+- Schwarzschild: mass *m*, coordinates (t,r,θ,φ), ingoing Eddington–Finkelstein (t̃,r,θ,φ). Kerr: parameters (m,a), Boyer–Lindquist (t,r,θ,φ), Kerr coordinates (t̃,r,θ,φ̃), ρ² = r² + a²cos²θ, Δ = r² − 2mr + a², horizon radii r_±, Ω_H.
+- LaTeX: macros of `preamble.tex` (`\w{}`, `\wl`, `\Hor`, `\scri`, `\encadre`, `\defin`, …); environments `tprop`, `tlemma`, `tdef`, `texample`, `remark`, `hist`, `notation`.
+
+## New in Volume 2 (frozen after Chapter 1, 14 Dec 2026)
+
+### Null tetrad and Newman–Penrose formalism (Chap. 1, all machine-checked: `sage/npf_*.py`)
+- **Null tetrad** (ℓ, k, m, m̄): ℓ, k real future-directed null, **ℓ·k = −1, m·m̄ = +1**, all other products zero; g = −ℓ⊗k − k⊗ℓ + m⊗m̄ + m̄⊗m. The second real null vector is called **k** as in Vol. 1 (it is *n* in the NP literature; in these notes *n* = spacetime dimension / unit normal).
+- Tetrad indices a, b, c… ∈ {0,1,2,3}: e₀ = ℓ, e₁ = k, e₂ = m, e₃ = m̄; η₀₁ = η₁₀ = −1, η₂₃ = η₃₂ = +1; complex conjugation = exchange 2 ↔ 3.
+- Connection coefficients: ∇_{e_c} e_b = Γ^a_{bc} e_a (as Vol. 1), Γ_{abc} = g(e_a, ∇_{e_c} e_b) = −Γ_{bac}.
+- **Spin coefficients** (LaTeX `\spk` = ϰ for the standard κ, `\spr` = ϱ for the standard ρ; κ is kept for surface gravity, ρ² = r² + a²cos²θ):
+  ϰ = −m·∇_ℓ ℓ, τ = −m·∇_k ℓ, σ = −m·∇_m ℓ, ϱ = −m·∇_m̄ ℓ;
+  π = m̄·∇_ℓ k, ν = m̄·∇_k k, μ = m̄·∇_m k, λ = m̄·∇_m̄ k;
+  ε = −½(k·∇_ℓ ℓ − m̄·∇_ℓ m), γ, β, α: same with ∇_k, ∇_m, ∇_m̄.
+  These take the **same values** as in Newman–Penrose 1962 / Chandrasekhar 1983 [signature (+,−,−,−)] for the same tetrad, so all NP equations have their standard form.
+- Directional derivatives: D = ∇_ℓ, `\Dk` (△) = ∇_k (the "Δ" of the literature; Δ is kept for r² − 2mr + a²), δ = ∇_m, δ̄ = ∇_m̄.
+- **Weyl scalars**: Ψ₀ = C(ℓ,m,ℓ,m), Ψ₁ = C(ℓ,k,ℓ,m), Ψ₂ = C(ℓ,m,m̄,k), Ψ₃ = C(ℓ,k,m̄,k), Ψ₄ = C(k,m̄,k,m̄) (C = Weyl tensor, MTW sign). Kerr/Kinnersley: Ψ₂ = mϱ³ = −m/(r − ia cosθ)³; Schwarzschild: Ψ₂ = −m/r³.
+- **Ricci scalars**: Φ₀₀ = ½R(ℓ,ℓ), Φ₀₁ = ½R(ℓ,m), Φ₀₂ = ½R(m,m), Φ₁₁ = ¼[R(ℓ,k) + R(m,m̄)], Φ₁₂ = ½R(k,m), Φ₂₂ = ½R(k,k); the NP "Λ" is written R/24 (Λ = cosmological constant).
+- Geometric meaning: ℓ geodesic ⇔ ϰ = 0; non-affinity coefficient κ = ε + ε̄; expansion θ_(ℓ) = −2 Re ϱ; twist ω = Im ϱ; shear tensor σ = −σ m̄⊗m̄ − σ̄ m⊗m.
+- Tetrad transformations: class I (null rotation about ℓ, parameter a: m′ = m + aℓ), class II (about k, parameter b: m′ = m + bk), class III (ℓ′ = Aℓ, k′ = k/A, m′ = e^{iχ}m). Prime operation: ℓ ↔ k, m ↔ m̄ (ϰ′ = −ν, σ′ = −λ, ϱ′ = −μ, τ′ = −π, ε′ = −γ, β′ = −α, Ψ′ₙ = Ψ₄₋ₙ).
+- **GHP**: type {p,q}: η′ = A^{(p+q)/2} e^{i(p−q)χ/2} η; boost weight b = (p+q)/2, spin weight s = (p−q)/2; þ = D − pε − qε̄, þ′ = △ − pγ − qγ̄, ð = δ − pβ − qᾱ, ð′ = δ̄ − pα − qβ̄. Ψₙ is of type {4−2n, 0}.
+- Petrov quartic: P(b) = Ψ₀ + 4Ψ₁b + 6Ψ₂b² + 4Ψ₃b³ + Ψ₄b⁴; I = Ψ₀Ψ₄ − 4Ψ₁Ψ₃ + 3Ψ₂², J = det[[Ψ₄,Ψ₃,Ψ₂],[Ψ₃,Ψ₂,Ψ₁],[Ψ₂,Ψ₁,Ψ₀]]; C_{abcd}C^{abcd} = 16 Re I.
+- **Kinnersley tetrad** (Kerr, Boyer–Lindquist): ℓ = ((r²+a²)/Δ, 1, 0, a/Δ), k = (r²+a², −Δ, 0, a)/(2ρ²), m = (ia sinθ, 0, 1, i/sinθ)/(√2 (r + ia cosθ)); ℓ = [2(r²+a²)/Δ] ℓ_V1, k = [Δ/(2ρ²)] k_V1 in terms of the principal null vectors of Vol. 1 Sec. 10.4.
+
+### Other conventions (fixed, to be used from Chap. 2 on)
+- **Time dependence of modes**: e^{−iωt} e^{+imφ}; stable modes have Im ω < 0.
+- Fourier/Laplace transforms: f̂(ω) = ∫ f(t) e^{+iωt} dt.
+- Tortoise coordinate r_*: dr_*/dr = (r² + a²)/Δ (reduces to (1 − 2m/r)^{−1} for a = 0).
+- Spin weight s: a quantity η has spin weight s if η → e^{isψ} η under m → e^{iψ} m.
+- Perturbation expansion: g(ε) = g + ε h + ½ ε² j + O(ε³); h_{αβ} denotes the first-order metric perturbation, indices moved with the background metric.
+- Cross-volume references: `\IChap{}`, `\ISec{}`, `\IEq{}`, `\IProp{}`, `\IDef{}`, `\IFig{}`, `\Iref{}` (labels of Vol. 1 with prefix `I-`).
+- Results stated without complete proof carry the tag `\stated`.
+
+## Still to be fixed
+- Normalization and phase of spin-weighted spherical harmonics (Appendix A).

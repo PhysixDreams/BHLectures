@@ -1,0 +1,46 @@
+% Chapter template for Volume 2 (not included in the build).
+% File name = three-letter code XXX; all labels are prefixed accordingly:
+%   s:XXX:...  sections      e:XXX:...  equations     f:XXX:...  figures
+%   p:XXX:...  properties (automatic prefix "p:" from tprop: write {XXX:name})
+%   d:XXX:...  definitions   x:XXX:...  examples      r:XXX:...  remarks
+\chapter{Title of the chapter}
+\label{s:XXX}
+
+\minitoc
+
+\section{Introduction}
+
+What the chapter does, what it relies on in \VolI\ (e.g. \IChap{s:neh}) and in the
+previous chapters, and what is proved versus stated.
+
+\section{First section} \label{s:XXX:first}
+
+\subsection{First subsection}
+
+\begin{tdef}{name of the notion}{XXX:name}
+A \defin{new term}\index{new term} is ...
+\end{tdef}
+
+Step-by-step derivation, with every use of a previous result made explicit
+[Eq.~(\ref{e:XXX:something})], leading to:
+
+\begin{tprop}{short title}{XXX:name}
+Statement, with the key formula boxed:
+\be \label{e:XXX:something}
+    \encadre{ A = B } .
+\ee
+\end{tprop}
+
+\begin{remark} \label{r:XXX:name}
+Comment on hypotheses, on other conventions found in the literature, etc.
+\end{remark}
+
+\begin{texample}{title}{XXX:name}
+Worked example.
+\end{texample}
+
+\begin{hist}
+Historical note, with original references.
+\end{hist}
+
+\section{Going further}
