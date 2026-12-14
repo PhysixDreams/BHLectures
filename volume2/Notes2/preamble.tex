@@ -136,6 +136,7 @@
 \newcommand{\der}[2]{\frac{\partial #1}{\partial #2}}
 \newcommand{\derd}[2]{\frac{\D #1}{\D #2}}
 \newcommand{\dderd}[2]{\frac{\D^2 #1}{\D {#2}^2}}
+\newcommand{\dder}[2]{\frac{\partial^2 #1}{\partial {#2}^2}}
 \newcommand{\dert}[2]{{\partial #1}/{\partial #2}}
 \newcommand{\Liesymbol}{\mathcal{L}}
 \newcommand{\Lie}[1]{\w{\Liesymbol}_{\w{#1}}\,}
@@ -259,6 +260,7 @@ fonttitle=\bfseries, fontupper=\small}
 \newcommand{\thorn}{\mbox{\rm\symbol{254}}}  % GHP operator thorn (T1 encoding)
 % forward reference to a chapter not yet written: \fwdref{label}{number}
 \makeatletter
+\newcommand{\ethS}{\mathring{\eth}}   % operator eth on the unit sphere (Appendix A)
 \providecommand{\lambdabar}{{\mkern0.75mu\mathchar '26\mkern -9.75mu\lambda}} % reduced wavelength
 \newcommand{\fwdref}[2]{\@ifundefined{r@#1}{#2}{\ref{#1}}}
 \makeatother
