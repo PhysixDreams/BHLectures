@@ -27,6 +27,9 @@
 | 2026-12-14 | 2 (lin) | second-order gauge transformation, TT reduction, Ψ₀…Ψ₄ of a plane wave, rotation law, ⟨R⁽²⁾⟩ and T^GW for plane waves | `sage/lin_flat.py` (symbolic) | OK |
 | 2026-12-14 | 2 (lin) | independent review by a separate reviewer with its own code (Taylor-series curvature code, NP Maxwell on a generic tetrad, Isaacson general-gauge formula on plane waves): no wrong formula, sign or factor; 17 findings (1 wording error, 8 gaps, 8 minor) | review report | all addressed (see below) |
 | 2026-12-14 | 2 (lin) | bibliography: 9 new entries checked against Crossref; 4 copied verbatim from Vol. 1 | Crossref API | OK |
+| 2026-12-15 | A (swh) | dyad connection, two forms of ð̊, ð̊′, ð̊′ð̊ and ð̊ð̊′ formulas, commutator (generic η, generic s); covariant expressions (s = ±1, ±2); all ₛY_ℓm with ℓ ≤ 3 built from the definition: ladder relations, eigenvalue equation, conjugation, parity, orthonormality (quadrature), sum rule, Rodrigues-type formulas, closed-form sum, table; vector/tensor harmonics vs ₛY_ℓm, traces, divergences | `sage/swh_check.py` (SymPy + mpmath, 40 digits) | OK |
+| 2026-12-15 | A (swh) | independent review by a separate reviewer with its own code (incl. closed-form sum for all |s| ≤ ℓ ≤ 4, all 16 table entries): no wrong formula; 15 findings (4 gaps, 11 minor) | review report | all addressed (see below) |
+| 2026-12-15 | A (swh) | bibliography: 5 new entries checked against Crossref (+ arXiv number of Martel–Poisson via arXiv API) | Crossref / arXiv API | OK |
 
 ## Review findings on Chapter 1 and their resolution (14 Dec 2026)
 1. Killing tensor "general feature of type D vacuum spacetimes" — false as stated (Walker–Penrose give a *conformal* Killing tensor in general). **Fixed**: statement restricted to what Walker–Penrose prove.
@@ -50,5 +53,14 @@
 10. n ≥ 2 → n ≥ 3. **Fixed.**
 11–17. Minor: symbol clashes (small tensor k → γ, pure-gauge generator vs Killing vector, current j vs δ²g noted), definition of ζ by second derivative, extension of the TT reduction to arbitrary profiles without Fourier transform, Im φ₁, orientation of Σ, Cartesian vs spherical Minkowski tetrad, history (Hilbert/De Donder/Lanczos, Sachs, Pirani date). **All fixed**; remaining tolerated clashes: ζ^i (coordinate separation) vs ζ (second-order generator), P^α vs P^{αβγδμν}, n^i/n vs dimension n, φ_ε/ψ_ε vs Maxwell scalars — all local and unambiguous in context.
 
+## Review findings on Appendix A and their resolution (15 Dec 2026)
+1. Complex dyads defined only through the standard dyad (nothing defined at the poles, domain undefined). **Fixed**: intrinsic definition on an open set (m·m = 0, m·m̄ = 1, iε̊(m, m̄) = 1), relation m′ = e^{iχ}m off the poles, existence of dyads regular at a pole.
+2. Smoothness of products of smooth spin-weighted functions used but not established. **Fixed** (component of T_η ⊗ T_ζ).
+3. Completeness: sense of convergence not stated; admitted analytic point resting on an unproved growth claim. **Fixed**: uniform convergence stated and justified; the proof now goes through the scalar series G with η̃ = ð̊^s G, the only admitted input being the (recalled) convergence properties of ordinary spherical-harmonic expansions, including the converse statement, now listed explicitly.
+4–5. Closed-form sum: range of validity in s, `\stated` tag, and (−1)^m factor with respect to Eq. (3.1) of Goldberg et al. **Fixed.**
+6–9. Overstated/inaccurate statements (normalization "universally adopted", "restriction of ð", sign in the Leibniz comment, priority of Newman–Penrose). **Fixed.**
+10–15. Minor: hypotheses (real/complex fields, differentiability), vanishing of tensor harmonics for ℓ ≤ 1, notation (x vs Cartesian X, η′ → ζ, u → τ, bold Y/X for vectors and tensors, m), cross-reference to Vol. 1, wording of the computer-check section, CONVENTIONS/PLAN updates. **All fixed.**
+
 ## Discrepancies with the literature
-(none: the 18 field equations, 8 Bianchi identities and 4 commutators coincide with the standard forms of Newman–Penrose/Chandrasekhar once κ → ϰ, ρ → ϱ, Δ → △, n → k, Λ → R/24)
+- Goldberg et al. (1967), Eq. (3.1): our closed-form sum (A.x) has an extra factor (−1)^m (Condon–Shortley phase included in Y_ℓm here).
+- (Chapter 1: none — the 18 field equations, 8 Bianchi identities and 4 commutators coincide with the standard forms of Newman–Penrose/Chandrasekhar once κ → ϰ, ρ → ϱ, Δ → △, n → k, Λ → R/24)

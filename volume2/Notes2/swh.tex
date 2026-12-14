@@ -7,7 +7,7 @@
 
 The perturbations of a spherically symmetric black hole are naturally expanded onto functions on the sphere. For a scalar field, these are the ordinary spherical harmonics $Y_{\ell m}$. For the electromagnetic and gravitational fields, the quantities to be expanded
 are components of tensors along vectors tangent to the sphere and one needs either \emph{vector and tensor harmonics} or, when the components are taken along a complex null dyad $(\w{m},\bar{\w{m}})$ as in the Newman-Penrose formalism of Chap.~\ref{s:npf}, the
-\emph{spin-weighted spherical harmonics} ${}_{s}Y_{\ell m}$. The latter are obtained from the ordinary spherical harmonics by repeated application of a differential operator, denoted here by $\ethS$, which is the restriction to the unit sphere of the operator $\eth$ introduced in Sec.~\ref{s:npf:weights}.
+\emph{spin-weighted spherical harmonics} ${}_{s}Y_{\ell m}$. The latter are obtained from the ordinary spherical harmonics by repeated application of a differential operator, denoted here by $\ethS$, which coincides, up to the constant factor $-\sqrt{2}$, with the restriction to the unit sphere of the operator $\eth$ of the GHP formalism (Property~\ref{p:npf:GHP}).
 This appendix presents these functions in a self-contained way. Only the basic properties of the ordinary spherical harmonics, recalled in Sec.~\ref{s:swh:Ylm}, are assumed. The conventions fixed here are used in all the volume.
 The generalization required by the Kerr black hole, namely the spin-weighted \emph{spheroidal} harmonics, involves the separation constant of the Teukolsky equation and is deferred to Chap.~\fwdref{s:teu}{6}.
 
@@ -16,7 +16,7 @@ The generalization required by the Kerr black hole, namely the spin-weighted \em
 \subsection{The unit sphere and its complex dyad}
 
 Let $\SS^2$ be the unit sphere, endowed with its standard (round) metric $\mathring{\w{q}}$, the associated Levi-Civita connection $\mathring{\w{D}}$ and the Levi-Civita tensor (area 2-form) $\mathring{\w{\eps}}$. In terms of standard spherical coordinates $(\th,\ph)$,
-which cover $\SS^2$ except for the two poles $\th=0$ and $\th=\pi$ (and the half meridian $\ph = 0$; cf. \ISec{s:sch:SD_domain}),
+which cover $\SS^2$ except for the two poles $\th=0$ and $\th=\pi$ (cf. \ISec{s:sch:SD_domain}) and a half meridian,
 \be \label{e:swh:metric}
     \mathring{\w{q}} = \dd\th^2 + \sin^2\th\, \dd\ph^2 \qand \mathring{\w{\eps}} = \sin\th \, \dd\th\wedge\dd\ph .
 \ee
@@ -33,14 +33,26 @@ $\Gamma^\ph_{\ \, \th\ph} = \Gamma^\ph_{\ \, \ph\th} = \cot\th$, from which
 For instance, $(\mathring{\w{D}}_{\w{e}_\ph} \w{e}_\th)^a = (\sin\th)^{-1} \Gamma^a_{\ \, \ph\th}$, which is non-zero only for $a=\ph$, with the value $\cot\th / \sin\th$, i.e. $\cot\th$ times the component $e_\ph^{\ \, \ph}$.
 
 \begin{tdef}{complex dyad on the sphere}{swh:dyad}
-The \defin{standard complex dyad}\index{complex dyad} of $\SS^2$ is the pair $(\w{m},\bar{\w{m}})$ formed by the complex vector field
-\be \label{e:swh:def_m}
-    \encadre{ \w{m} := \frac{1}{\sqrt{2}} \left( \w{e}_\th + \mathrm{i}\, \w{e}_\ph \right) = \frac{1}{\sqrt{2}} \left( \wpar_\th + \frac{\mathrm{i}}{\sin\th} \, \wpar_\ph \right) }
+A \defin{complex dyad}\index{complex dyad} on an open subset $U\subset\SS^2$ is a pair $(\w{m}',\bar{\w{m}}')$ formed by a smooth complex vector field $\w{m}'$ on $U$ and its complex conjugate, such that
+\be \label{e:swh:def_dyad}
+    \w{m}'\cdot\w{m}' = 0, \qquad \w{m}'\cdot\bar{\w{m}}' = 1 \qand \mathrm{i} \, \mathring{\w{\eps}}(\w{m}',\bar{\w{m}}') = 1 ,
 \ee
-and its complex conjugate. More generally, a \defin{complex dyad} is a pair $(\w{m}',\bar{\w{m}}')$ with $\w{m}' = \mathrm{e}^{\mathrm{i}\chi} \w{m}$, where $\chi$ is a real-valued function.
+where the dot stands for the scalar product with respect to $\mathring{\w{q}}$, extended by bilinearity to complex vectors. The \defin{standard complex dyad} is the one defined on the sphere minus the two poles by
+\be \label{e:swh:def_m}
+    \encadre{ \w{m} := \frac{1}{\sqrt{2}} \left( \w{e}_\th + \mathrm{i}\, \w{e}_\ph \right) = \frac{1}{\sqrt{2}} \left( \wpar_\th + \frac{\mathrm{i}}{\sin\th} \, \wpar_\ph \right) } .
+\ee
 \end{tdef}
-The vector $\w{m}'$ is deduced from an orthonormal frame $(\w{e}_1',\w{e}_2')$ obtained from $(\w{e}_\th,\w{e}_\ph)$ by a rotation of angle $-\chi$, i.e. $\w{e}_1' + \mathrm{i}\w{e}_2' = \mathrm{e}^{\mathrm{i}\chi} (\w{e}_\th + \mathrm{i}\, \w{e}_\ph)$: complex dyads are in one-to-one correspondence with
-positively oriented orthonormal frames.
+Writing $\w{m}' = 2^{-1/2} ( \w{e}_1' + \mathrm{i}\, \w{e}_2' )$ with $\w{e}_1'$ and $\w{e}_2'$ real, the conditions (\ref{e:swh:def_dyad}) are equivalent to $(\w{e}_1',\w{e}_2')$ being an orthonormal frame, positively oriented [$\mathrm{i} \, \mathring{\w{\eps}}(\w{m}',\bar{\w{m}}') = \mathring{\w{\eps}}(\w{e}_1',\w{e}_2')$]:
+complex dyads are in one-to-one correspondence with positively oriented orthonormal frames. In particular, (\ref{e:swh:def_m}) does define a complex dyad. Since two such frames at the same point differ by a rotation, any complex dyad on $U$ is related to the standard one by
+\be \label{e:swh:change_dyad}
+    \w{m}' = \mathrm{e}^{\mathrm{i}\chi} \, \w{m} \qquad \mbox{on $U$ minus the poles},
+\ee
+where $\chi$ is a real-valued function defined modulo $2\pi$ [$(\w{e}_1',\w{e}_2')$ is deduced from $(\w{e}_\th,\w{e}_\ph)$ by a rotation of angle $-\chi$]. There exist complex dyads that are regular at a pole, e.g. the one associated with the frame obtained by orthonormalizing the coordinate frame of a chart covering the pole;
+for such a dyad, $\chi$ is not continuous on a punctured neighbourhood of the pole (it winds once around it), which reflects the singularity of the standard dyad there.
+\begin{notation}
+In this appendix, the letter $m$ also denotes the azimuthal number of the spherical harmonics. No confusion should arise, since the vectors of the dyad are always written in boldface ($\w{m}$, $\bar{\w{m}}$, $\uu{m}$) or with a tensor index ($m^a$, $\bar{m}_a$).
+The black hole mass, denoted by $m$ in the main text, does not appear in this appendix.
+\end{notation}
 
 \begin{tprop}{properties of the complex dyad}{swh:dyad}
 The standard complex dyad obeys
@@ -50,7 +62,7 @@ The standard complex dyad obeys
     & \mathring{\w{D}}_{\w{m}} \w{m} = \frac{\cot\th}{\sqrt{2}} \, \w{m}, \qquad \mathring{\w{D}}_{\bar{\w{m}}} \w{m} = - \frac{\cot\th}{\sqrt{2}} \, \w{m} , \nonumber \\
     & \mathring{\w{D}}_{\w{m}} \bar{\w{m}} = - \frac{\cot\th}{\sqrt{2}} \, \bar{\w{m}}, \qquad \mathring{\w{D}}_{\bar{\w{m}}} \bar{\w{m}} = \frac{\cot\th}{\sqrt{2}} \, \bar{\w{m}} , \label{e:swh:D_m}
 \end{align}
-where the dot stands for the scalar product with respect to $\mathring{\w{q}}$, extended by bilinearity to complex vectors. The relations (\ref{e:swh:m_scalar}) and (\ref{e:swh:m_mbar_q_eps}) hold for any complex dyad.
+The relations (\ref{e:swh:m_scalar}) and (\ref{e:swh:m_mbar_q_eps}) hold for any complex dyad.
 \end{tprop}
 
 \begin{proof}
@@ -60,7 +72,7 @@ $\mathring{\eps}^{ab}$, since both are antisymmetric and take the value 1 on the
 From (\ref{e:swh:D_dyad}), $\mathring{\w{D}}_{\w{e}_\th} \w{m} = 0$ and $\mathring{\w{D}}_{\w{e}_\ph} \w{m} = 2^{-1/2} \cot\th \, ( \w{e}_\ph - \mathrm{i}\, \w{e}_\th ) = - \mathrm{i} \cot\th\; \w{m}$, so that
 $\mathring{\w{D}}_{\w{m}} \w{m} = 2^{-1/2} ( \mathring{\w{D}}_{\w{e}_\th} \w{m} + \mathrm{i}\, \mathring{\w{D}}_{\w{e}_\ph} \w{m} ) = 2^{-1/2} \cot\th \; \w{m}$ and
 $\mathring{\w{D}}_{\bar{\w{m}}} \w{m} = 2^{-1/2} ( \mathring{\w{D}}_{\w{e}_\th} \w{m} - \mathrm{i}\, \mathring{\w{D}}_{\w{e}_\ph} \w{m} ) = - 2^{-1/2} \cot\th \; \w{m}$. The last two relations in (\ref{e:swh:D_m}) are the complex conjugates of the first two ones.
-Finally, (\ref{e:swh:m_scalar}) and (\ref{e:swh:m_mbar_q_eps}) are invariant under $\w{m} \mapsto \mathrm{e}^{\mathrm{i}\chi} \w{m}$.
+Finally, (\ref{e:swh:m_scalar}) and (\ref{e:swh:m_mbar_q_eps}) are invariant under $\w{m} \mapsto \mathrm{e}^{\mathrm{i}\chi} \w{m}$, hence hold for any complex dyad, by (\ref{e:swh:change_dyad}) and by continuity at the poles.
 \end{proof}
 
 Two consequences of (\ref{e:swh:m_scalar})-(\ref{e:swh:m_mbar_q_eps}) will be used repeatedly. First, any 1-form $\w{v}$ on $\SS^2$ is decomposed as
@@ -76,9 +88,9 @@ is \emph{smooth on the whole sphere}, although $\w{m}$ is not defined at the pol
 \subsection{Spin-weighted functions}
 
 \begin{tdef}{spin-weighted function}{swh:spin_weight}
-Let $s\in\mathbb{Z}$. A \defin{function of spin weight $s$}\index{spin weight}\index{spin-weighted!function} on $\SS^2$ is a rule $\eta$ that assigns to each complex dyad $(\w{m}',\bar{\w{m}}')$ a complex-valued function $\eta_{\w{m}'}$ on the domain of the dyad, in such a way that
+Let $s\in\mathbb{Z}$. A \defin{function of spin weight $s$}\index{spin weight}\index{spin-weighted!function} on $\SS^2$ is a rule $\eta$ that assigns to each complex dyad $(\w{m}',\bar{\w{m}}')$ a complex-valued function $\eta_{\w{m}'}$ on the domain $U$ of the dyad, in such a way that, $\w{m}$ being the standard complex dyad,
 \be \label{e:swh:spin_weight}
-    \encadre{ \w{m}' = \mathrm{e}^{\mathrm{i}\chi} \w{m} \quad \Longrightarrow \quad \eta_{\w{m}'} = \mathrm{e}^{\mathrm{i} s\chi} \, \eta_{\w{m}} } .
+    \encadre{ \w{m}' = \mathrm{e}^{\mathrm{i}\chi} \w{m} \quad \Longrightarrow \quad \eta_{\w{m}'} = \mathrm{e}^{\mathrm{i} s\chi} \, \eta_{\w{m}} } \qquad \mbox{on $U$ minus the poles}.
 \ee
 By a slight abuse of language, the function $\eta := \eta_{\w{m}}$ relative to the standard complex dyad (\ref{e:swh:def_m}), which is a function of $(\th,\ph)$, is itself called a function of spin weight $s$. The \defin{tensor field associated with} $\eta$ is the tensor field of type $(0,|s|)$
 \be \label{e:swh:assoc_tensor}
@@ -95,12 +107,12 @@ In view of (\ref{e:swh:m_scalar}), $\eta$ is recovered from its associated tenso
 \be \label{e:swh:eta_from_T}
     \eta = \w{T}_\eta(\w{m},\ldots,\w{m}) \quad (s\geq 0) \qquad\mbox{or}\qquad \eta = \w{T}_\eta(\bar{\w{m}},\ldots,\bar{\w{m}}) \quad (s < 0) .
 \ee
-The product of two functions of spin weights $s$ and $s'$ is a function of spin weight $s+s'$ and the complex conjugate of a function of spin weight $s$ is a function of spin weight $-s$, with $\w{T}_{\bar\eta} = \overline{\w{T}_\eta}$.
+The product of two functions of spin weights $s$ and $s'$ is a function of spin weight $s+s'$ and the complex conjugate of a function of spin weight $s$ is a function of spin weight $-s$, with $\w{T}_{\bar\eta} = \overline{\w{T}_\eta}$. In particular, the complex conjugate of a smooth function of spin weight $s$ is a smooth function of spin weight $-s$; that the product of two smooth spin-weighted functions is smooth will follow from Property~\ref{p:swh:components} below, $\eta\zeta$ being a component of the type (\ref{e:swh:component}) of the smooth tensor field $\w{T}_\eta\otimes\w{T}_\zeta$.
 
 \begin{remark}
 A function of spin weight $s\neq 0$ is not a scalar field on $\SS^2$, since it depends on the choice of a dyad. In particular, for a smooth $\eta$, the function $\eta_{\w{m}}(\th,\ph)$ has in general no limit at the poles, where the standard dyad is singular:
 the smoothness has to be expressed in terms of $\w{T}_\eta$, or of the function $\eta_{\w{m}'}$ relative to a dyad $\w{m}'$ that is regular at the considered pole. For instance, we shall see that $\eta = \sin\th$ is a smooth function of spin weight $1$, as well as of spin weight $-1$,
-but not of spin weight $0$ (as a scalar field, $\sin\th = \sqrt{x^2+y^2}$ is not differentiable at the poles, in terms of the Cartesian coordinates of $\R^3$).
+but not of spin weight $0$ (as a scalar field, $\sin\th = \sqrt{X^2+Y^2}$ is not differentiable at the poles, in terms of the Cartesian coordinates $(X,Y,Z)$ of $\R^3$).
 In more abstract terms, a function of spin weight $s$ is a section of a complex line bundle over $\SS^2$; we shall not need this viewpoint.
 \end{remark}
 
@@ -127,7 +139,7 @@ The case $s<0$ is deduced from the previous one by complex conjugation.
 
 \begin{texample}{vector fields and symmetric tensors}{swh:examples}
 If $\w{v}$ is a smooth real 1-form on $\SS^2$, then $\eta := \langle\w{v},\w{m}\rangle = 2^{-1/2} ( v_\th + \mathrm{i}\, v_\ph / \sin\th )$ is a smooth function of spin weight $1$ and $\bar\eta = \langle\w{v},\bar{\w{m}}\rangle$ a smooth function of spin weight $-1$;
-by (\ref{e:swh:decomp_form}), $\w{v}$ is entirely determined by $\eta$: $v_a = \eta \, \bar{m}_a + \bar\eta \, m_a$. For instance, the gradient of the function $-\cos\th$ (the opposite of the Cartesian coordinate $z$ of $\R^3$, which is smooth on $\SS^2$) is $\w{v} = \sin\th \, \dd\th$ and yields
+by (\ref{e:swh:decomp_form}), $\w{v}$ is entirely determined by $\eta$: $v_a = \eta \, \bar{m}_a + \bar\eta \, m_a$. For instance, the gradient of the function $-\cos\th$ (the opposite of the Cartesian coordinate $Z$ of $\R^3$, which is smooth on $\SS^2$) is $\w{v} = \sin\th \, \dd\th$ and yields
 $\eta = \bar\eta = \sin\th / \sqrt{2}$: this proves the claim about $\sin\th$ made in the above remark.
 Similarly, if $\w{t}$ is a smooth real symmetric tensor field of type $(0,2)$, $\w{t}(\w{m},\w{m})$ is of spin weight $2$, $\w{t}(\bar{\w{m}},\bar{\w{m}})$ of spin weight $-2$ and $\w{t}(\w{m},\bar{\w{m}}) = \frac{1}{2} \mathring{q}^{ab} t_{ab}$ [by (\ref{e:swh:m_mbar_q_eps})] of spin weight $0$:
 the latter is half the trace of $\w{t}$, while $\w{t}(\w{m},\w{m})$ encodes the two independent components of the traceless part of $\w{t}$.
@@ -154,7 +166,7 @@ considered as a unit sphere, and formula (\ref{e:npf:eth_sphere}) and its analog
 \be \label{e:swh:eth_GHP}
     \encadre{ \eth\eta = - \frac{1}{\sqrt{2}\, r} \, \ethS\eta  \qand \eth'\eta = - \frac{1}{\sqrt{2}\, r} \, \ethS'\eta } ,
 \ee
-for any scalar field $\eta$ of spin weight $s$ in the sense of Definition~\ref{d:npf:weights}. The minus sign and the factor $\sqrt{2}$ in (\ref{e:swh:def_eth})-(\ref{e:swh:def_ethp}) are those of the original definition of Newman and Penrose \cite{NewmaP66}, which is universally adopted for the spin-weighted spherical harmonics.
+for any scalar field $\eta$ of spin weight $s$ in the sense of Definition~\ref{d:npf:weights}. The overall minus sign in (\ref{e:swh:def_eth})-(\ref{e:swh:def_ethp}), and the absence there of the factor $1/\sqrt{2}$ present in (\ref{e:swh:eth_GHP}), are those of the original definition of Newman and Penrose \cite{NewmaP66}, which is followed by most of the literature on black hole perturbations (some authors, e.g. Penrose and Rindler \cite{PenroR84}, use other normalizations).
 \end{remark}
 
 \begin{tprop}{covariant expression of $\ethS$ and $\ethS'$}{swh:eth_cov}
@@ -196,7 +208,7 @@ The following elementary properties are immediate consequences of the definition
 \be \label{e:swh:Leibniz}
     \ethS(\eta\zeta) = (\ethS\eta) \, \zeta + \eta \, \ethS\zeta \qand \ethS'(\eta\zeta) = (\ethS'\eta) \, \zeta + \eta \, \ethS'\zeta ,
 \ee
-the terms in $\cot\th$ adding up to $\mp (s+s') \cot\th \, \eta\zeta$;
+the terms in $s \cot\th$ and $s' \cot\th$ adding up to the term in $(s+s') \cot\th$ appropriate to the spin weight $s+s'$ of $\eta\zeta$;
 \item \emph{complex conjugation}: since $\bar\eta$ is of spin weight $-s$,
 \be \label{e:swh:eth_conj}
     \overline{\ethS\eta} = \ethS' \bar\eta \qand \overline{\ethS'\eta} = \ethS \bar\eta .
@@ -206,7 +218,7 @@ the terms in $\cot\th$ adding up to $\mp (s+s') \cot\th \, \eta\zeta$;
 \subsection{Commutator and Laplacian}
 
 \begin{tprop}{commutator of $\ethS$ and $\ethS'$}{swh:commutator}
-For any function $\eta$ of spin weight $s$,
+For any twice differentiable function $\eta$ of spin weight $s$,
 \begin{align}
     \ethS' \ethS \eta & = \Delta_{\SS^2} \eta + \frac{2\mathrm{i} s \cos\th}{\sin^2\th} \der{\eta}{\ph} - s^2 \cot^2\th \; \eta + s\, \eta , \label{e:swh:ethp_eth} \\
     \ethS \ethS' \eta & = \Delta_{\SS^2} \eta + \frac{2\mathrm{i} s \cos\th}{\sin^2\th} \der{\eta}{\ph} - s^2 \cot^2\th \; \eta - s\, \eta , \label{e:swh:eth_ethp}
@@ -316,7 +328,8 @@ the second relation expressing the behaviour under the antipodal map of $\SS^2$ 
 \be \label{e:swh:Ylm_complete}
     f = \sum_{\ell=0}^{+\infty} \sum_{m=-\ell}^\ell f_{\ell m} \, Y_{\ell m}, \qquad f_{\ell m} = \int_{\SS^2} f \; \overline{Y_{\ell m}} \; \D\Omega ,
 \ee
-the series converging in the mean-square sense. If $f$ is smooth, the coefficients $f_{\ell m}$ decay faster than any power of $\ell$ as $\ell\to+\infty$ and the series, as well as all the series obtained from it by differentiating term by term any number of times, converge uniformly on $\SS^2$.
+the series converging in the mean-square sense. If $f$ is smooth, the coefficients $f_{\ell m}$ decay faster than any power of $\ell$ as $\ell\to+\infty$ and the series, as well as all the series obtained from it by differentiating term by term any number of times, converge uniformly on $\SS^2$. Conversely, if a family of coefficients $(g_{\ell m})$ decays faster than any power of $\ell$, the series $\sum_{\ell,m} g_{\ell m} Y_{\ell m}$ converges to a smooth function on $\SS^2$,
+which can be differentiated term by term any number of times.
 In particular, the eigenspace of $\Delta_{\SS^2}$ for the eigenvalue $-\ell(\ell+1)$ is exactly $\mathrm{Span}(Y_{\ell m},\ -\ell\leq m \leq \ell)$, of dimension $2\ell+1$, and $\Delta_{\SS^2}$ has no other eigenvalue.
 \end{itemize}
 The first harmonics are
@@ -353,7 +366,7 @@ where $\ethS^s$ stands for $s$ successive applications of the operator $\ethS$, 
 \end{tdef}
 The two lines of (\ref{e:swh:def_sYlm}) agree for $s=0$: ${}_{0}Y_{\ell m} = Y_{\ell m}$. By Property~\ref{p:swh:eth_cov}, ${}_{s}Y_{\ell m}$ is a \emph{smooth} function of spin weight $s$. Moreover, since the coefficients of $\ethS$ and $\ethS'$ do not depend on $\ph$, the second relation in (\ref{e:swh:Ylm_eigen}) is preserved:
 \be \label{e:swh:sYlm_phi}
-    \der{}{\ph} \, {}_{s}Y_{\ell m} = \mathrm{i} m \; {}_{s}Y_{\ell m}, \qquad\mbox{i.e.}\qquad {}_{s}Y_{\ell m}(\th,\ph) = {}_{s}Y_{\ell m}(\th,0) \, \mathrm{e}^{\mathrm{i} m \ph} .
+    \der{}{\ph} \, {}_{s}Y_{\ell m} = \mathrm{i} m \; {}_{s}Y_{\ell m}, \qquad\mbox{i.e.}\qquad {}_{s}Y_{\ell m}(\th,\ph) = S(\th) \, \mathrm{e}^{\mathrm{i} m \ph} \quad\mbox{for some function $S$ of $\th$ only} .
 \ee
 
 \begin{tprop}{ladder relations and eigenvalue equation}{swh:ladder}
@@ -375,7 +388,7 @@ Let us set $a_s := (\ell-s)(\ell+s+1)$ and $b_s := (\ell+s)(\ell-s+1)$ and note 
 \be \label{e:swh:a_b}
     b_s = a_s + 2s = a_{s-1} \qand a_s = b_{s+1} .
 \ee
-\emph{Step 1: a general lemma.} Let $\eta$ be a function of spin weight $s$ such that $\ethS'\ethS \eta = - a_s \eta$. Then, by the commutator (\ref{e:swh:commutator}) applied to $\ethS\eta$, of spin weight $s+1$,
+\emph{Step 1: a general lemma.} Let $\eta$ be a smooth function of spin weight $s$ such that $\ethS'\ethS \eta = - a_s \eta$. Then, by the commutator (\ref{e:swh:commutator}) applied to $\ethS\eta$, of spin weight $s+1$,
 \[
     \ethS'\ethS (\ethS\eta) = \ethS\ethS' (\ethS\eta) + 2(s+1) \, \ethS\eta = \ethS ( - a_s \eta ) + 2(s+1) \, \ethS\eta = - \left[ a_s - 2(s+1) \right] \ethS\eta = - a_{s+1} \, \ethS\eta ,
 \]
@@ -403,7 +416,7 @@ Similarly, $\int | \ethS' \, {}_{-\ell}Y_{\ell m} |^2 \, \D\Omega = b_{-\ell} \i
 \end{proof}
 
 According to (\ref{e:swh:eth_top}), applying $\ethS$ more than $\ell$ times to $Y_{\ell m}$ gives zero: this is the reason of the restriction $|s|\leq\ell$ in Definition~\ref{d:swh:sYlm}.
-The eigenvalue equation (\ref{e:swh:ethp_eth_sYlm}), made explicit by means of (\ref{e:swh:ethp_eth}) and (\ref{e:swh:sYlm_phi}), is a second-order ordinary differential equation for the function $S(\th) := {}_{s}Y_{\ell m}(\th,0)$:
+The eigenvalue equation (\ref{e:swh:ethp_eth_sYlm}), made explicit by means of (\ref{e:swh:ethp_eth}) and (\ref{e:swh:sYlm_phi}), is a second-order ordinary differential equation for the function $S(\th)$ such that ${}_{s}Y_{\ell m}(\th,\ph) = S(\th) \, \mathrm{e}^{\mathrm{i} m \ph}$:
 \be \label{e:swh:ODE_theta}
     \encadre{ \frac{1}{\sin\th} \derd{}{\th} \left( \sin\th \derd{S}{\th} \right) + \left[ - \frac{(m + s \cos\th)^2}{\sin^2\th} + s + (\ell-s)(\ell+s+1) \right] S = 0 } ,
 \ee
@@ -434,23 +447,33 @@ Any smooth function $\eta$ of spin weight $s$ on $\SS^2$ can be expanded as
 \be \label{e:swh:expansion}
     \encadre{ \eta = \sum_{\ell=|s|}^{+\infty} \sum_{m=-\ell}^\ell \eta_{\ell m} \; {}_{s}Y_{\ell m}, \qquad \eta_{\ell m} = \int_{\SS^2} \eta \; \overline{{}_{s}Y_{\ell m}} \; \D\Omega } ,
 \ee
-the coefficients $\eta_{\ell m}$ being unique.
+the series converging uniformly on the sphere minus the poles and the coefficients $\eta_{\ell m}$ being unique.
 \end{tprop}
 
 \begin{proof}
-The uniqueness and the expression of $\eta_{\ell m}$ follow from the orthonormality (\ref{e:swh:ortho}). For $s=0$, the result is (\ref{e:swh:Ylm_complete}). Let $s>0$. The function $f := \ethS'^{\, s} \eta$ is a smooth scalar field (Property~\ref{p:swh:eth_cov}) and thus admits the expansion (\ref{e:swh:Ylm_complete}). Its coefficients are obtained by $s$ successive
+The uniqueness and the expression of $\eta_{\ell m}$ follow from the orthonormality (\ref{e:swh:ortho}), by integrating term by term the uniformly convergent series multiplied by $\overline{{}_{s}Y_{\ell m}}$. For $s=0$, the result is (\ref{e:swh:Ylm_complete}). Let $s>0$. The function $f := \ethS'^{\, s} \eta$ is a smooth scalar field (Property~\ref{p:swh:eth_cov}) and thus admits the expansion (\ref{e:swh:Ylm_complete}). Its coefficients are obtained by $s$ successive
 integrations by parts (\ref{e:swh:int_parts_ethp}), which are licit since at each step the sum of the spin weights is $1$:
 \[
     f_{\ell m} = \int_{\SS^2} \left( \ethS'^{\, s} \eta \right) \overline{Y_{\ell m}} \; \D\Omega = (-1)^s \int_{\SS^2} \eta \; \ethS'^{\, s} \, \overline{Y_{\ell m}} \; \D\Omega = (-1)^s \int_{\SS^2} \eta \; \overline{ \ethS^{s} \, Y_{\ell m} } \; \D\Omega .
 \]
 By (\ref{e:swh:eth_top}) and (\ref{e:swh:def_sYlm}), $f_{\ell m} = 0$ for $\ell < s$ and $f_{\ell m} = (-1)^s [ (\ell+s)! / (\ell-s)! ]^{1/2} \, \eta_{\ell m}$ for $\ell\geq s$, with $\eta_{\ell m}$ defined by (\ref{e:swh:expansion}).
-Let then $\tilde\eta := \sum_{\ell\geq s} \sum_m \eta_{\ell m} \; {}_{s}Y_{\ell m}$. Applying $s$ times (\ref{e:swh:ethp_sYlm}), we have $\ethS'^{\, s} \, {}_{s}Y_{\ell m} = (-1)^s [ (\ell+s)! / (\ell-s)! ]^{1/2} \, Y_{\ell m}$, so that
-$\ethS'^{\, s} \tilde\eta = \sum_{\ell\geq s} \sum_m f_{\ell m} Y_{\ell m} = f = \ethS'^{\, s} \eta$. Hence $\ethS'^{\, s} (\eta - \tilde\eta) = 0$.
+In particular, the $\eta_{\ell m}$'s decay faster than any power of $\ell$, as the $f_{\ell m}$'s do. By the property recalled in Sec.~\ref{s:swh:Ylm}, the series
+\[
+    G := \sum_{\ell\geq s} \sum_{m=-\ell}^\ell \sqrt{\frac{(\ell-s)!}{(\ell+s)!}} \; \eta_{\ell m} \, Y_{\ell m}
+\]
+defines a smooth scalar field, which can be differentiated term by term. Let $\tilde\eta := \ethS^s G$; it is a smooth function of spin weight $s$ (Property~\ref{p:swh:eth_cov}) and, by the definition (\ref{e:swh:def_sYlm}),
+\[
+    \tilde\eta = \sum_{\ell\geq s} \sum_{m=-\ell}^\ell \eta_{\ell m} \; {}_{s}Y_{\ell m} .
+\]
+The convergence is uniform: by (\ref{e:swh:eth_cov}), $\ethS^s$ applied to a scalar field $g$ is a component of the type (\ref{e:swh:component}) of the tensor field $(-\sqrt{2})^s \, \mathring{\w{D}}\cdots\mathring{\w{D}} g$ ($s$ derivatives), so that its modulus is bounded by a constant times the pointwise norm of that tensor field, and the series of the
+$s$-th covariant derivatives converges uniformly. Applying $s$ times (\ref{e:swh:ethp_sYlm}), we have
+\[
+    \ethS'^{\, s} \, {}_{s}Y_{\ell m} = (-1)^s \sqrt{\frac{(\ell+s)!}{(\ell-s)!}} \; Y_{\ell m} ,
+\]
+so that, differentiating again term by term, $\ethS'^{\, s} \tilde\eta = \sum_{\ell\geq s} \sum_m f_{\ell m} Y_{\ell m} = f = \ethS'^{\, s} \eta$. Hence $\ethS'^{\, s} (\eta - \tilde\eta) = 0$.
 Now $\ethS'^{\, s-1} (\eta - \tilde\eta)$ is a smooth function of spin weight $1$ annihilated by $\ethS'$: it vanishes by Property~\ref{p:swh:kernels}. Repeating the argument with $\ethS'^{\, s-2} (\eta - \tilde\eta)$, of spin weight $2$, etc., we arrive at $\eta - \tilde\eta = 0$.
-The case $s<0$ follows by applying the result to $\bar\eta$, of spin weight $-s$, thanks to the conjugation property (\ref{e:swh:sYlm_conj}) below.
-
-In the above reasoning, we have admitted that the series defining $\tilde\eta$ converges to a smooth function of spin weight $s$ and that $\ethS'^{\, s}$ can be applied term by term. This follows from the rapid decay of the coefficients $f_{\ell m}$ of the smooth function $f$, recalled in Sec.~\ref{s:swh:Ylm},
-together with the fact that the derivatives of the ${}_{s}Y_{\ell m}$'s grow at most polynomially with $\ell$; we shall not detail this point of analysis.
+The case $s<0$ follows by applying the result to $\bar\eta$, of spin weight $-s$, thanks to the conjugation property (\ref{e:swh:sYlm_conj}) below (the proof of which relies only on the definition of the harmonics).
+The only analytic input of this proof is thus the convergence properties of the expansions onto the ordinary spherical harmonics recalled, without proof, in Sec.~\ref{s:swh:Ylm}.
 \end{proof}
 
 \begin{remark}
@@ -494,7 +517,7 @@ For any $s$, any $\ell\geq |s|$ and any point of $\SS^2$ distinct from the poles
 \end{tprop}
 
 \begin{proof}
-Let $\Sigma_s := \sum_m | {}_{s}Y_{\ell m} |^2$ for $|s|\leq\ell$; it is a function of spin weight $0$. By (\ref{e:swh:sYlm_conj}), $| {}_{-s}Y_{\ell, -m} | = | {}_{s}Y_{\ell m} |$, so that $\Sigma_{-s} = \Sigma_s$. Let $\eta$ be a function of spin weight $s$ such that $\ethS'\ethS \eta = - a_s \eta$, with $a_s$ real.
+Let $\Sigma_s := \sum_m | {}_{s}Y_{\ell m} |^2$ for $|s|\leq\ell$; it is a function of spin weight $0$. By (\ref{e:swh:sYlm_conj}), $| {}_{-s}Y_{\ell, -m} | = | {}_{s}Y_{\ell m} |$, so that $\Sigma_{-s} = \Sigma_s$. Let $\eta$ be a smooth function of spin weight $s$ such that $\ethS'\ethS \eta = - a_s \eta$, with $a_s = (\ell-s)(\ell+s+1)$ as in (\ref{e:swh:a_b}).
 By Property~\ref{p:swh:commutator}, the Leibniz rule (\ref{e:swh:Leibniz}) and the conjugation rule (\ref{e:swh:eth_conj}),
 \[
     \Delta_{\SS^2} |\eta|^2 = \ethS' \ethS ( \eta\bar\eta ) = \ethS' \left( \ethS \eta \; \bar\eta + \eta \; \overline{\ethS'\eta} \right)
@@ -541,12 +564,12 @@ hence (\ref{e:swh:Rodrigues_plus}). Similarly, the second form of (\ref{e:swh:de
 so that $\ethS'$ acts as $\D/\D x$ on $\tilde G_s := w_m^{-1} (1-x^2)^{s/2} F$, mapping it to $\tilde G_{s-1}$. After $s$ applications starting from the spin weight $0$, $\tilde G_{-s} = \D^s ( \Theta_{\ell m} / w_m ) / \D x^s$, which yields (\ref{e:swh:Rodrigues_minus}).
 \end{proof}
 
-Carrying out the derivatives in (\ref{e:swh:Rodrigues_plus}) leads to a finite sum, which we state without proof (it has been checked for $\ell\leq 3$, cf. Sec.~\ref{s:swh:computer}) \cite{GoldbMNRS67}:
+Carrying out the derivatives in (\ref{e:swh:Rodrigues_plus})-(\ref{e:swh:Rodrigues_minus}) leads to a finite sum, valid for $-\ell\leq s\leq\ell$, which we state without proof\stated\ (it has only been checked by computer for $\ell\leq 3$, cf. Sec.~\ref{s:swh:computer}):
 \begin{align}
     {}_{s}Y_{\ell m}(\th,\ph) = & \; (-1)^m \sqrt{ \frac{(\ell+m)! \, (\ell-m)! \, (2\ell+1)}{4\pi \, (\ell+s)! \, (\ell-s)!} } \; \sin^{2\ell} \frac{\th}{2} \;\; \mathrm{e}^{\mathrm{i} m\ph}  \nonumber \\
     & \times \sum_{r} \binom{\ell-s}{r} \binom{\ell+s}{r+s-m} (-1)^{\ell-r-s} \, \cot^{2r+s-m} \frac{\th}{2} , \label{e:swh:Goldberg}
 \end{align}
-where the sum is over the integers $r$ such that $\max(0,m-s)\leq r \leq \min(\ell-s,\ell+m)$.
+where the sum is over the integers $r$ such that $\max(0,m-s)\leq r \leq \min(\ell-s,\ell+m)$. This is Eq.~(3.1) of Goldberg et al. \cite{GoldbMNRS67} multiplied by $(-1)^m$, these authors not including the Condon-Shortley phase in $Y_{\ell m}$. Formula~(\ref{e:swh:Goldberg}) is not used in the proofs of these notes.
 The harmonics of lowest order for $|s|=1$ and $|s|=2$, which are those relevant for electromagnetic and gravitational perturbations, are given in Table~\ref{t:swh:low}. For instance, from (\ref{e:swh:def_sYlm}), (\ref{e:swh:def_eth}) and (\ref{e:swh:Ylm_low}),
 ${}_{1}Y_{10} = 2^{-1/2} \, \ethS Y_{10} = - 2^{-1/2} \, [3/(4\pi)]^{1/2} \, \partial \cos\th / \partial\th = [3/(8\pi)]^{1/2} \sin\th$.
 
@@ -591,7 +614,7 @@ For $\ell\geq 2$, the \defin{even-parity tensor harmonic}\index{tensor harmonics
     & \encadre{ X^{\ell m}_{ab} := - \frac{1}{2} \left( \mathring{\eps}_a^{\ \ c} \, \mathring{D}_b + \mathring{\eps}_b^{\ \ c} \, \mathring{D}_a \right) \mathring{D}_c Y_{\ell m} } . \label{e:swh:def_tensor_harm}
 \end{align}
 \end{tdef}
-These are the conventions of Martel and Poisson \cite{MarteP05}. The vector and tensor harmonics are smooth on $\SS^2$, as covariant derivatives of smooth scalar fields. Explicitly, since $\mathring{\eps}_\th^{\ \ \ph} = 1/\sin\th$ and $\mathring{\eps}_\ph^{\ \ \th} = - \sin\th$ by (\ref{e:swh:metric}),
+These are the conventions of Martel and Poisson \cite{MarteP05}; as in that reference, the same symbols $\w{Y}^{\ell m}$ and $\w{X}^{\ell m}$ are used for the vector and the tensor harmonics, the number of indices (or of arguments) distinguishing them. The vector and tensor harmonics are smooth on $\SS^2$, as covariant derivatives of smooth scalar fields. Explicitly, since $\mathring{\eps}_\th^{\ \ \ph} = 1/\sin\th$ and $\mathring{\eps}_\ph^{\ \ \th} = - \sin\th$ by (\ref{e:swh:metric}),
 \be
     Y^{\ell m}_a = \left( \der{Y_{\ell m}}{\th} , \; \der{Y_{\ell m}}{\ph} \right) \qand X^{\ell m}_a = \left( - \frac{1}{\sin\th} \der{Y_{\ell m}}{\ph} , \; \sin\th \der{Y_{\ell m}}{\th} \right) .
 \ee
@@ -622,9 +645,9 @@ From (\ref{e:swh:m_mbar_q_eps}), $\mathring{\eps}_{ab} m^a \bar{m}^b = \frac{1}{
     m^a \, \mathring{\eps}_a^{\ \ b} = - \mathrm{i}\, m^b \qand \bar{m}^a \, \mathring{\eps}_a^{\ \ b} = \mathrm{i}\, \bar{m}^b .
 \ee
 Hence $\langle \w{X}^{\ell m} , \w{m} \rangle = - m^a \mathring{\eps}_a^{\ \ b} \mathring{D}_b Y_{\ell m} = \mathrm{i}\, \langle \w{Y}^{\ell m} , \w{m} \rangle$ and $\langle \w{X}^{\ell m} , \bar{\w{m}} \rangle = - \mathrm{i}\, \langle \w{Y}^{\ell m} , \bar{\w{m}} \rangle$, which is (\ref{e:swh:X_a_spin}).
-Next, the function $\eta := \ethS Y_{\ell m}$ has spin weight $1$ and its associated tensor field is $\w{T}_\eta = \eta \, \uu{\bar m}$. By (\ref{e:swh:decomp_form}) and the above results, $\mathring{D}_a Y_{\ell m} = - 2^{-1/2} ( \ethS Y_{\ell m} \, \bar{m}_a + \ethS' Y_{\ell m} \, m_a ) = - 2^{-1/2} ( \w{T}_\eta + \overline{\w{T}_{\eta'}} )_a$, where
-$\eta' := \overline{\ethS' Y_{\ell m}} = \ethS \overline{Y_{\ell m}}$ has spin weight $1$ as well. Since $\overline{\w{T}_{\eta'}}(\w{m}) = \bar{\eta}' \, \w{m}\cdot\w{m} = 0$ and, by (\ref{e:swh:D_m}), $\mathring{\w{D}}_{\w{m}} \w{m} \propto \w{m}$, we have
-$( \mathring{\w{D}}_{\w{m}} \overline{\w{T}_{\eta'}} ) (\w{m}) = \w{m} ( \overline{\w{T}_{\eta'}}(\w{m}) ) - \overline{\w{T}_{\eta'}} ( \mathring{\w{D}}_{\w{m}} \w{m} ) = 0$. Therefore, by (\ref{e:swh:eth_cov}),
+Next, the function $\eta := \ethS Y_{\ell m}$ has spin weight $1$ and its associated tensor field is $\w{T}_\eta = \eta \, \uu{\bar m}$. By (\ref{e:swh:decomp_form}) and the above results, $\mathring{D}_a Y_{\ell m} = - 2^{-1/2} ( \ethS Y_{\ell m} \, \bar{m}_a + \ethS' Y_{\ell m} \, m_a ) = - 2^{-1/2} ( \w{T}_\eta + \w{T}_{\zeta} )_a$, where
+$\zeta := \ethS' Y_{\ell m}$ has spin weight $-1$, with $\w{T}_\zeta = \zeta\, \uu{m}$. Since $\w{T}_{\zeta}(\w{m}) = \zeta \, \w{m}\cdot\w{m} = 0$ and, by (\ref{e:swh:D_m}), $\mathring{\w{D}}_{\w{m}} \w{m} \propto \w{m}$, we have
+$( \mathring{\w{D}}_{\w{m}} \w{T}_{\zeta} ) (\w{m}) = \w{m} ( \w{T}_{\zeta}(\w{m}) ) - \w{T}_{\zeta} ( \mathring{\w{D}}_{\w{m}} \w{m} ) = 0$. Therefore, by (\ref{e:swh:eth_cov}),
 \[
     m^a m^b \mathring{D}_b \mathring{D}_a Y_{\ell m} = - \frac{1}{\sqrt{2}} \, ( \mathring{\w{D}}_{\w{m}} \w{T}_\eta ) (\w{m}) = \frac{1}{2} \, \ethS \eta = \frac{1}{2} \, \ethS^2 Y_{\ell m} = \frac{1}{2} \sqrt{\frac{(\ell+2)!}{(\ell-2)!}} \; {}_{2}Y_{\ell m} = \lambda_2 \; {}_{2}Y_{\ell m} .
 \]
@@ -634,7 +657,8 @@ $\w{X}^{\ell m} (\bar{\w{m}},\bar{\w{m}}) = - \mathrm{i} \lambda_2 \; {}_{-2}Y_{
 The expressions (\ref{e:swh:vector_spin}) and (\ref{e:swh:tensor_spin}) result from (\ref{e:swh:decomp_form}) and from its analogue for symmetric tensors: $t_{ab} = \w{t}(\w{m},\w{m}) \, \bar{m}_a \bar{m}_b + \w{t}(\bar{\w{m}},\bar{\w{m}}) \, m_a m_b + \w{t}(\w{m},\bar{\w{m}}) ( \bar{m}_a m_b + m_a \bar{m}_b )$.
 \end{proof}
 
-Note that (\ref{e:swh:Y_ab_spin})-(\ref{e:swh:X_ab_spin}) show that the definitions (\ref{e:swh:def_tensor_harm}) would give identically zero for $\ell = 0$ and $\ell=1$, the corresponding $\lambda_2$ being zero and the formulas $m^a m^b \mathring{D}_a \mathring{D}_b Y_{\ell m} = \frac{1}{2} \ethS^2 Y_{\ell m}$ and (\ref{e:swh:eth_top}) holding for any $\ell$.
+Note that the definitions (\ref{e:swh:def_tensor_harm}) would give identically zero for $\ell = 0$ and $\ell=1$: the above proof shows that $m^a m^b \mathring{D}_a \mathring{D}_b Y_{\ell m} = \frac{1}{2} \ethS^2 Y_{\ell m}$ and $\bar{m}^a \bar{m}^b \mathring{D}_a \mathring{D}_b Y_{\ell m} = \frac{1}{2} \ethS'^{\, 2} Y_{\ell m}$ for any $\ell$,
+and these quantities vanish for $\ell\leq 1$ by (\ref{e:swh:eth_top}), while the mixed components vanish by tracelessness.
 
 \begin{tprop}{orthogonality and completeness of vector and tensor harmonics}{swh:tensor_ortho}
 The vector and tensor harmonics obey
@@ -642,10 +666,10 @@ The vector and tensor harmonics obey
     & \int_{\SS^2} Y^{\ell m}_a \, \overline{Y^{\ell' m'}_b} \; \mathring{q}^{ab} \, \D\Omega = \int_{\SS^2} X^{\ell m}_a \, \overline{X^{\ell' m'}_b} \; \mathring{q}^{ab} \, \D\Omega = \ell(\ell+1) \, \delta_{\ell\ell'} \, \delta_{mm'} , \label{e:swh:vector_ortho} \\
     & \int_{\SS^2} Y^{\ell m}_a \, \overline{X^{\ell' m'}_b} \; \mathring{q}^{ab} \, \D\Omega = 0 , \label{e:swh:vector_ortho_YX} \\
     & \int_{\SS^2} Y^{\ell m}_{ab} \, \overline{Y^{\ell' m'}_{cd}} \; \mathring{q}^{ac} \mathring{q}^{bd} \, \D\Omega = \int_{\SS^2} X^{\ell m}_{ab} \, \overline{X^{\ell' m'}_{cd}} \; \mathring{q}^{ac} \mathring{q}^{bd} \, \D\Omega = 2\lambda_2^2 \, \delta_{\ell\ell'} \, \delta_{mm'} , \label{e:swh:tensor_ortho} \\
-    & \int_{\SS^2} Y^{\ell m}_{ab} \, \overline{X^{\ell' m'}_{cd}} \; \mathring{q}^{ac} \mathring{q}^{bd} \, \D\Omega = 0 . \label{e:swh:tensor_ortho_YX}
+    & \int_{\SS^2} Y^{\ell m}_{ab} \, \overline{X^{\ell' m'}_{cd}} \; \mathring{q}^{ac} \mathring{q}^{bd} \, \D\Omega = 0 , \label{e:swh:tensor_ortho_YX}
 \end{align}
 with $2\lambda_2^2 = \frac{1}{2} (\ell-1)\ell(\ell+1)(\ell+2)$.
-Moreover, any smooth 1-form $\w{v}$ on $\SS^2$ and any smooth symmetric tensor field $\w{t}$ of type $(0,2)$ on $\SS^2$ can be expanded in a unique way as
+Moreover, any smooth (real or complex) 1-form $\w{v}$ on $\SS^2$ and any smooth (real or complex) symmetric tensor field $\w{t}$ of type $(0,2)$ on $\SS^2$ can be expanded in a unique way as the following series, which converge uniformly:
 \begin{align}
     v_a & = \sum_{\ell=1}^{+\infty} \sum_{m=-\ell}^\ell \left( v^{\rm e}_{\ell m} \, Y^{\ell m}_a + v^{\rm o}_{\ell m} \, X^{\ell m}_a \right) , \label{e:swh:vector_expansion} \\
     t_{ab} & = \sum_{\ell=0}^{+\infty} \sum_{m=-\ell}^\ell t^{\rm tr}_{\ell m} \, Y_{\ell m} \, \mathring{q}_{ab} + \sum_{\ell=2}^{+\infty} \sum_{m=-\ell}^\ell \left( t^{\rm e}_{\ell m} \, Y^{\ell m}_{ab} + t^{\rm o}_{\ell m} \, X^{\ell m}_{ab} \right) . \label{e:swh:tensor_expansion}
@@ -660,7 +684,7 @@ For two complex 1-forms $\w{v}$ and $\w{w}$, the symmetric part of (\ref{e:swh:m
 \]
 With (\ref{e:swh:Y_a_spin})-(\ref{e:swh:X_a_spin}) and the orthonormality (\ref{e:swh:ortho}) for $s=\pm 1$, the two integrals in (\ref{e:swh:vector_ortho}) are
 $\lambda_1 \lambda_1' (1 + 1) \delta_{\ell\ell'} \delta_{mm'} = 2\lambda_1^2 \, \delta_{\ell\ell'} \delta_{mm'}$ and that in (\ref{e:swh:vector_ortho_YX}) is $\lambda_1 \lambda_1' [ (-1)(\mathrm{i}) + (1)(\mathrm{i}) ] \delta_{\ell\ell'} \delta_{mm'} = 0$, where $\overline{-\mathrm{i}} = \mathrm{i}$ has been used.
-Similarly, for two traceless symmetric tensors, $\mathring{q}^{ac} \mathring{q}^{bd} t_{ab} \bar{u}_{cd} = \w{t}(\w{m},\w{m}) \overline{\w{u}(\w{m},\w{m})} + \w{t}(\bar{\w{m}},\bar{\w{m}}) \overline{\w{u}(\bar{\w{m}},\bar{\w{m}})}$, the cross terms involving $\w{t}(\w{m},\bar{\w{m}}) = 0$;
+Similarly, for two traceless symmetric tensors $\w{t}$ and $\w{\tau}$, $\mathring{q}^{ac} \mathring{q}^{bd} t_{ab} \bar{\tau}_{cd} = \w{t}(\w{m},\w{m}) \overline{\w{\tau}(\w{m},\w{m})} + \w{t}(\bar{\w{m}},\bar{\w{m}}) \overline{\w{\tau}(\bar{\w{m}},\bar{\w{m}})}$, the cross terms involving $\w{t}(\w{m},\bar{\w{m}}) = 0$;
 (\ref{e:swh:Y_ab_spin})-(\ref{e:swh:X_ab_spin}) and (\ref{e:swh:ortho}) for $s=\pm 2$ then give $2\lambda_2^2 \, \delta_{\ell\ell'} \delta_{mm'}$ for (\ref{e:swh:tensor_ortho}) and $\lambda_2\lambda_2' [ (1)(-\mathrm{i}) + (1)(\mathrm{i}) ] \delta_{\ell\ell'} \delta_{mm'} = 0$ for (\ref{e:swh:tensor_ortho_YX}).
 
 Regarding the completeness, let $\w{v}$ be a smooth 1-form. By Property~\ref{p:swh:components}, $\langle \w{v},\w{m} \rangle$ and $\langle \w{v},\bar{\w{m}} \rangle$ are smooth functions of spin weights $1$ and $-1$; by Property~\ref{p:swh:complete}, they can be expanded onto the ${}_{1}Y_{\ell m}$'s and the
@@ -671,7 +695,7 @@ ${}_{-1}Y_{\ell m}$'s respectively, with $\ell\geq 1$. Inserting these expansion
 which are obtained by inverting (\ref{e:swh:vector_spin}), we get (\ref{e:swh:vector_expansion}). For a symmetric tensor $\w{t}$, the trace $\mathring{q}^{ab} t_{ab}$ is a smooth scalar field, which is expanded according to (\ref{e:swh:Ylm_complete}), and the traceless part
 $t_{ab} - \frac{1}{2} \mathring{q}^{cd} t_{cd} \, \mathring{q}_{ab}$ is treated as the 1-form above, by means of the expansions of $\w{t}(\w{m},\w{m})$ and $\w{t}(\bar{\w{m}},\bar{\w{m}})$ onto the harmonics of spin weight $\pm 2$ ($\ell\geq 2$) and of the inverse of (\ref{e:swh:tensor_spin}):
 ${}_{2}Y_{\ell m} \, \bar{m}_a \bar{m}_b = (2\lambda_2)^{-1} ( Y^{\ell m}_{ab} - \mathrm{i}\, X^{\ell m}_{ab} )$ and ${}_{-2}Y_{\ell m} \, m_a m_b = (2\lambda_2)^{-1} ( Y^{\ell m}_{ab} + \mathrm{i}\, X^{\ell m}_{ab} )$.
-The uniqueness of the coefficients follows from the orthogonality relations.
+The uniqueness of the coefficients follows from the orthogonality relations, together with the pointwise orthogonality of $\mathring{q}_{ab}$ to any traceless tensor.
 \end{proof}
 
 The absence of $\ell=0$ terms in (\ref{e:swh:vector_expansion}) and of $\ell = 0$ and $\ell=1$ terms in the traceless part of (\ref{e:swh:tensor_expansion}) is the counterpart of the restriction $\ell\geq |s|$ for spin-weighted harmonics.
@@ -679,7 +703,7 @@ Let us mention two other useful identities, which follow from (\ref{e:swh:Ylm_ei
 
 \section{Computer algebra checks} \label{s:swh:computer}
 
-The results of this appendix have been verified with the SymPy script \texttt{swh\_check.py}, available with the sources of these notes. The script checks:
+The results of this appendix have been checked, on the examples listed below, with the SymPy script \texttt{swh\_check.py}, available with the sources of these notes. The script checks:
 \begin{itemize}
 \item the relations (\ref{e:swh:D_m}) and (\ref{e:swh:eps_m}) for the complex dyad;
 \item on generic functions and for generic values of $s$: the equivalence of the two forms of (\ref{e:swh:def_eth})-(\ref{e:swh:def_ethp}), the formulas (\ref{e:swh:ethp_eth})-(\ref{e:swh:eth_ethp}) and the commutator (\ref{e:swh:commutator}); the covariant expressions (\ref{e:swh:eth_cov}) for $s\in\{\pm 1,\pm 2\}$;
@@ -696,7 +720,7 @@ Penrose and Rindler's monograph \cite{PenroR84}. The vector and tensor harmonics
 The spin-weighted \emph{spheroidal} harmonics, which replace the ${}_{s}Y_{\ell m}$'s for perturbations of the Kerr black hole, will be introduced in Chap.~\fwdref{s:teu}{6}.
 
 \begin{hist}
-The operator ``edth'' and the spin-weighted spherical harmonics were introduced in 1966 by Ezra T. Newman\index[pers]{Newman, E.T.} and Roger Penrose\index[pers]{Penrose, R.} \cite{NewmaP66}, for the study of the asymptotic symmetry group of asymptotically flat spacetimes (the Bondi-Metzner-Sachs group, cf. Chap.~\fwdref{s:bon}{10}).
+The operator ``edth'' and the spin-weighted spherical harmonics were introduced in general relativity in 1966 by Ezra T. Newman\index[pers]{Newman, E.T.} and Roger Penrose\index[pers]{Penrose, R.} \cite{NewmaP66}, for the study of the asymptotic symmetry group of asymptotically flat spacetimes (the Bondi-Metzner-Sachs group, cf. Chap.~\fwdref{s:bon}{10}); equivalent functions had appeared earlier, as generalized spherical functions in the representation theory of the rotation group, and reappeared later as the ``monopole harmonics'' of the theory of magnetic monopoles.
 Their properties, including the closed-form expression (\ref{e:swh:Goldberg}) and the relation with the representations of the rotation group, were worked out the following year by Joshua N. Goldberg\index[pers]{Goldberg, J.N.} and coworkers \cite{GoldbMNRS67}.
 Tensor harmonics on the sphere were used as early as 1957 by Tullio Regge\index[pers]{Regge, T.} and John A. Wheeler\index[pers]{Wheeler, J.A.} in their pioneering study of the perturbations of the Schwarzschild metric \cite{ReggeW57}, which will be the subject of Chap.~\fwdref{s:psc}{3}.
 \end{hist}

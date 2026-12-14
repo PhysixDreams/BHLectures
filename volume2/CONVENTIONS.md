@@ -37,8 +37,14 @@
 - Cross-volume references: `\IChap{}`, `\ISec{}`, `\IEq{}`, `\IProp{}`, `\IDef{}`, `\IFig{}`, `\Iref{}` (labels of Vol. 1 with prefix `I-`).
 - Results stated without complete proof carry the tag `\stated`.
 
+## Functions on the sphere (Appendix A)
+- Unit sphere: metric q̊, connection D̊, area form ε̊ (ε̊(e_θ, e_φ) = 1); complex dyad m = (e_θ + i e_φ)/√2; indices a, b on S².
+- ð̊ η = −(∂_θ + (i/sin θ)∂_φ − s cot θ) η (raises s), ð̊′ η = −(∂_θ − (i/sin θ)∂_φ + s cot θ) η (lowers s) — the ð, ð̄ of Newman–Penrose 1966; GHP operators for the Minkowski/Schwarzschild tetrads: ð = −ð̊/(√2 r), ð′ = −ð̊′/(√2 r); (ð̊′ð̊ − ð̊ð̊′)η = 2sη.
+- Y_ℓm with Condon–Shortley phase; ₛY_ℓm = √((ℓ−s)!/(ℓ+s)!) ð̊^s Y_ℓm (s ≥ 0), (−1)^s √((ℓ+s)!/(ℓ−s)!) ð̊′^{−s} Y_ℓm (s ≤ 0); ð̊ ₛY = √((ℓ−s)(ℓ+s+1)) ₛ₊₁Y, ð̊′ ₛY = −√((ℓ+s)(ℓ−s+1)) ₛ₋₁Y; conj(ₛY_ℓm) = (−1)^{m+s} ₋ₛY_ℓ,−m; ₋₂Y₂₂ = √(5/64π)(1 + cos θ)² e^{2iφ}.
+- Vector/tensor harmonics (Martel–Poisson): Y_a = D̊_a Y, X_a = −ε̊_a^b D̊_b Y, Y_ab = D̊_aD̊_bY + ½ℓ(ℓ+1) q̊_ab Y, X_ab = −½(ε̊_a^c D̊_b + ε̊_b^c D̊_a) D̊_c Y; norms ℓ(ℓ+1) and ½(ℓ−1)ℓ(ℓ+1)(ℓ+2).
+
 ## Still to be fixed
-- Normalization and phase of spin-weighted spherical harmonics (Appendix A).
+- Spin-weighted spheroidal harmonics: normalization and sign conventions (Chapter 6).
 
 ## Perturbation theory (Chapter 2)
 - Expansion g(ε) = g + ε h + ½ ε² j; δT := dT/dε|₀, δ²T := d²T/dε²|₀; indices raised with the background metric; δ(g^{αβ}) = −h^{αβ}.

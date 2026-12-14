@@ -280,7 +280,7 @@ Entre parenthèses : trigramme du fichier, taille cible en milliers de mots LaTe
 
 ### Appendices
 
-- **A — Spin-weighted spherical and spheroidal harmonics** (`swh`, 8k): definition via ð, explicit formulas, orthogonality, addition theorem, tensor harmonics, spheroidal eigenvalue problem.
+- **A — Spin-weighted spherical harmonics** (`swh`, 9k, **done**): definition via ð, explicit formulas, orthogonality, completeness, sum rule, vector and tensor harmonics. *(Revision 15 Dec 2026: the spheroidal eigenvalue problem is moved to Chapter 6, where the Teukolsky separation constant is defined; the general addition theorem (Wigner D-functions) is not treated — only the same-point sum rule is proved.)*
 - **B — Linear ODEs in the complex domain** (`ode`, 8k): Frobenius method, regular/irregular singular points, hypergeometric and (confluent) Heun equations, three-term recurrences and continued fractions (Pincherle), WKB and connection formulas.
 - **C — Distributions and Green functions for wave equations** (`grf`, 7k): retarded Green functions, Hadamard form, Laplace transform conventions.
 - **D — Hilbert-space and operator-algebra toolkit** (`alg`, 7k): Fock space, CCR, density matrices, entropy inequalities, modular theory in a nutshell, von Neumann algebra types.
