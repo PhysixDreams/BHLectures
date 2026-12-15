@@ -41,7 +41,15 @@
 - Unit sphere: metric q̊, connection D̊, area form ε̊ (ε̊(e_θ, e_φ) = 1); complex dyad m = (e_θ + i e_φ)/√2; indices a, b on S².
 - ð̊ η = −(∂_θ + (i/sin θ)∂_φ − s cot θ) η (raises s), ð̊′ η = −(∂_θ − (i/sin θ)∂_φ + s cot θ) η (lowers s) — the ð, ð̄ of Newman–Penrose 1966; GHP operators for the Minkowski/Schwarzschild tetrads: ð = −ð̊/(√2 r), ð′ = −ð̊′/(√2 r); (ð̊′ð̊ − ð̊ð̊′)η = 2sη.
 - Y_ℓm with Condon–Shortley phase; ₛY_ℓm = √((ℓ−s)!/(ℓ+s)!) ð̊^s Y_ℓm (s ≥ 0), (−1)^s √((ℓ+s)!/(ℓ−s)!) ð̊′^{−s} Y_ℓm (s ≤ 0); ð̊ ₛY = √((ℓ−s)(ℓ+s+1)) ₛ₊₁Y, ð̊′ ₛY = −√((ℓ+s)(ℓ−s+1)) ₛ₋₁Y; conj(ₛY_ℓm) = (−1)^{m+s} ₋ₛY_ℓ,−m; ₋₂Y₂₂ = √(5/64π)(1 + cos θ)² e^{2iφ}.
-- Vector/tensor harmonics (Martel–Poisson): Y_a = D̊_a Y, X_a = −ε̊_a^b D̊_b Y, Y_ab = D̊_aD̊_bY + ½ℓ(ℓ+1) q̊_ab Y, X_ab = −½(ε̊_a^c D̊_b + ε̊_b^c D̊_a) D̊_c Y; norms ℓ(ℓ+1) and ½(ℓ−1)ℓ(ℓ+1)(ℓ+2).
+- Vector/tensor harmonics (Martel–Poisson): Y_a = D̊_a Y, X_a = −ε̊_a^b D̊_b Y, Y_ab = D̊_aD̊_bY + ½ℓ(ℓ+1) q̊_ab Y, X_ab = −½(ε̊_a^c D̊_b + ε̊_b^c D̊_a) D̊_c Y; norms ℓ(ℓ+1) and ½(ℓ−1)ℓ(ℓ+1)(ℓ+2); dyad components involve N_1 = [ℓ(ℓ+1)/2]^{1/2}, N_2 = ½[(ℓ−1)ℓ(ℓ+1)(ℓ+2)]^{1/2}.
+
+## Schwarzschild perturbations (Chapter 3)
+- Azimuthal number: sans-serif m (`\mm`) everywhere in Vol. 2; m is the mass, **m** the dyad/tetrad vector.
+- f = 1 − 2m/r; indices a, b ∈ {t, r}, A, B ∈ {θ, φ}; r_a = ∂_a r; tortoise r_* = r + 2m ln(r/2m − 1); wave operator W_V ψ = −∂_t²ψ + ∂_{r*}²ψ − Vψ.
+- Potentials: V^(s)_ℓ = f[ℓ(ℓ+1)/r² + 2m(1−s²)/r³] (s = 0 scalar, 1 electromagnetic, 2 Regge–Wheeler); Zerilli V^Z_ℓ; λ_ℓ = (ℓ−1)(ℓ+2), Λ_ℓ = λ_ℓ + 6m/r.
+- Metric perturbation coefficients: even h_ab, j_a, K, G; odd h_a, h_2; Regge–Wheeler gauge j_a = G = h_2 = 0 with H_0 = h_tt/f, H_1 = h_tr, H_2 = f h_rr; gauge generators ξ_a, ξ (even), Ξ (odd); gauge-transformed quantities carry a hat.
+- Master functions (Martel–Poisson normalization): Ψ_odd = (2r/λ_ℓ)(∂_r h̃_t − ∂_t h̃_r − 2h̃_t/r) (Cunningham–Price–Moncrief), Ψ_even = (2r/ℓ(ℓ+1))[K̃ + (2/Λ_ℓ)(r^a r^b h̃_ab − r r^a ∂_a K̃)] (Zerilli–Moncrief); ψ_RW = f h_r/r = ½∂_tΨ_odd; electromagnetic ψ^o = β, ψ^e = r²(∂_r a_t − ∂_t a_r)/ℓ(ℓ+1).
+- δRic coefficients in RW gauge: even 𝒜_ab, ℬ_a, 𝒞, 𝒟; odd 𝒫_a, 𝒫.
 
 ## Still to be fixed
 - Spin-weighted spheroidal harmonics: normalization and sign conventions (Chapter 6).

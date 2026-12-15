@@ -30,6 +30,9 @@
 | 2026-12-15 | A (swh) | dyad connection, two forms of ð̊, ð̊′, ð̊′ð̊ and ð̊ð̊′ formulas, commutator (generic η, generic s); covariant expressions (s = ±1, ±2); all ₛY_ℓm with ℓ ≤ 3 built from the definition: ladder relations, eigenvalue equation, conjugation, parity, orthonormality (quadrature), sum rule, Rodrigues-type formulas, closed-form sum, table; vector/tensor harmonics vs ₛY_ℓm, traces, divergences | `sage/swh_check.py` (SymPy + mpmath, 40 digits) | OK |
 | 2026-12-15 | A (swh) | independent review by a separate reviewer with its own code (incl. closed-form sum for all |s| ≤ ℓ ≤ 4, all 16 table entries): no wrong formula; 15 findings (4 gaps, 11 minor) | review report | all addressed (see below) |
 | 2026-12-15 | A (swh) | bibliography: 5 new entries checked against Crossref (+ arXiv number of Martel–Poisson via arXiv API) | Crossref / arXiv API | OK |
+| 2026-12-15 | 3 (psc, part 1) | scalar master equation; Maxwell equations for the potential (both parities, generic ℓ, 𝗆 = 0); gauge laws via £_ξ g; δRic from scratch for RW-gauge perturbations (generic ℓ, 𝗆 = 0): structure, 𝒫_t, 𝒫_r, 𝒫, 𝒟, ℬ_t, ℬ_r, 𝒜_tr, 𝒜_tt, 𝒜_rr, 𝒞; RW equation, CPM identities, reconstruction, odd Bianchi relation; Zerilli identity, K and H₁ identities, reconstruction and converse (exact rational evaluation on jets); V^Z, V^RW = W² ± dW/dr_* + κ; explicit Y²² check of all components | `sage/psc_check.py` (SymPy) | OK |
+| 2026-12-16 | 3 (psc, part 1) | independent review by a separate reviewer with its own code (δRic from δΓ as a tensor, 𝗆 ≠ 0 cases (2,1), (2,2), (3,−2), (3,1), (4,3), (1,1); all identities; figure data): no wrong formula; 19 findings (2 minor errors, 8 gaps, 9 minor) | review report | all addressed (see below) |
+| 2026-12-15 | 3 (psc, part 1) | bibliography: 9 new entries checked against Crossref | Crossref API | OK |
 
 ## Review findings on Chapter 1 and their resolution (14 Dec 2026)
 1. Killing tensor "general feature of type D vacuum spacetimes" — false as stated (Walker–Penrose give a *conformal* Killing tensor in general). **Fixed**: statement restricted to what Walker–Penrose prove.
@@ -60,6 +63,19 @@
 4–5. Closed-form sum: range of validity in s, `\stated` tag, and (−1)^m factor with respect to Eq. (3.1) of Goldberg et al. **Fixed.**
 6–9. Overstated/inaccurate statements (normalization "universally adopted", "restriction of ð", sign in the Leibniz comment, priority of Newman–Penrose). **Fixed.**
 10–15. Minor: hypotheses (real/complex fields, differentiability), vanishing of tensor harmonics for ℓ ≤ 1, notation (x vs Cartesian X, η′ → ζ, u → τ, bold Y/X for vectors and tensors, m), cross-reference to Vol. 1, wording of the computer-check section, CONVENTIONS/PLAN updates. **All fixed.**
+
+## Review findings on Chapter 3 (part 1) and their resolution (16 Dec 2026)
+1. Complex version of the conservation law of W_V misstated. **Fixed** (right-hand side ∂_{r*} Re(conj(ψ̇) ∂_{r*}ψ)).
+2. Gauge laws for G and h₂ stated for all ℓ although these coefficients do not exist for ℓ = 1. **Fixed** (ranges of validity stated; hats instead of primes for gauge-transformed quantities).
+3. Term-by-term differentiation of harmonic series in (t, r) not justified. **Fixed**: paragraph in Sec. 3.2.3 (coefficients as integrals, differentiation under the integral sign).
+4. Mode-by-mode reduction not stated in the electromagnetic proof. **Fixed.**
+5. "F = dA excludes only the magnetic monopole" relied on de Rham cohomology without flag. **Fixed**: precise statement, tagged `\stated`.
+6. Ladder relation L_± Y quoted without flag; complex-linear extension implicit; non-uniqueness of the m = 0 writing. **Fixed** (tag `\stated`, explicit sentences).
+7. Lemma said to be applied to four operators but used only for δRic. **Fixed.**
+8. Uniqueness of the maximum of V^(2), root location for V^(0). **Fixed** (proofs added); V^Z maximum declared numerical.
+9. Bianchi dependence asserted, not shown. **Fixed** for the odd sector (explicit identity, verified in the script); for the even sector the text now says the explicit relations are not needed.
+10. Decoupling statement restricted to ℓ ≥ 2. **Fixed.**
+11–19. Minor: `\stated` tags, Vol. 1 section for the tortoise coordinate, sign conventions in the comment on radial fields, which energy is positive definite, reality conditions in the φ₁ remark, scope of the Y²² check (script extended to all components), notation clashes (operator 𝒪 vs coefficient 𝒟, θ-derivative, N₁/N₂ in Appendix A), introduction, historical note. **All fixed**, except the tolerated overlaps listed in PROGRESS.md.
 
 ## Discrepancies with the literature
 - Goldberg et al. (1967), Eq. (3.1): our closed-form sum (A.x) has an extra factor (−1)^m (Condon–Shortley phase included in Y_ℓm here).

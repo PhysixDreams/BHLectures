@@ -623,17 +623,17 @@ The names \emph{even} and \emph{odd} refer to the behaviour under the antipodal 
 the extra sign in the second relation arising from $A^* \mathring{\w{\eps}} = - \mathring{\w{\eps}}$. The even-parity harmonics are also called \emph{polar} or \emph{electric-type}, and the odd-parity ones \emph{axial} or \emph{magnetic-type}.
 
 \begin{tprop}{vector and tensor harmonics in terms of spin-weighted harmonics}{swh:tensor_spin}
-The components of the vector and tensor harmonics on the standard complex dyad are, with $\lambda_1 := [ \ell(\ell+1)/2 ]^{1/2}$ and $\lambda_2 := \frac{1}{2} [ (\ell-1)\ell(\ell+1)(\ell+2) ]^{1/2}$,
+The components of the vector and tensor harmonics on the standard complex dyad are, with $N_1 := [ \ell(\ell+1)/2 ]^{1/2}$ and $N_2 := \frac{1}{2} [ (\ell-1)\ell(\ell+1)(\ell+2) ]^{1/2}$,
 \begin{align}
-    & \langle \w{Y}^{\ell \mm} , \w{m} \rangle = - \lambda_1 \; {}_{1}Y_{\ell \mm} , & & \langle \w{Y}^{\ell \mm} , \bar{\w{m}} \rangle = \lambda_1 \; {}_{-1}Y_{\ell \mm} , \label{e:swh:Y_a_spin} \\
-    & \langle \w{X}^{\ell \mm} , \w{m} \rangle = - \mathrm{i} \lambda_1 \; {}_{1}Y_{\ell \mm} , & & \langle \w{X}^{\ell \mm} , \bar{\w{m}} \rangle = - \mathrm{i} \lambda_1 \; {}_{-1}Y_{\ell \mm} , \label{e:swh:X_a_spin} \\
-    & \w{Y}^{\ell \mm} (\w{m},\w{m}) = \lambda_2 \; {}_{2}Y_{\ell \mm} , & & \w{Y}^{\ell \mm} (\bar{\w{m}},\bar{\w{m}}) = \lambda_2 \; {}_{-2}Y_{\ell \mm} , \label{e:swh:Y_ab_spin} \\
-    & \w{X}^{\ell \mm} (\w{m},\w{m}) = \mathrm{i} \lambda_2 \; {}_{2}Y_{\ell \mm} , & & \w{X}^{\ell \mm} (\bar{\w{m}},\bar{\w{m}}) = - \mathrm{i} \lambda_2 \; {}_{-2}Y_{\ell \mm} , \label{e:swh:X_ab_spin}
+    & \langle \w{Y}^{\ell \mm} , \w{m} \rangle = - N_1 \; {}_{1}Y_{\ell \mm} , & & \langle \w{Y}^{\ell \mm} , \bar{\w{m}} \rangle = N_1 \; {}_{-1}Y_{\ell \mm} , \label{e:swh:Y_a_spin} \\
+    & \langle \w{X}^{\ell \mm} , \w{m} \rangle = - \mathrm{i} N_1 \; {}_{1}Y_{\ell \mm} , & & \langle \w{X}^{\ell \mm} , \bar{\w{m}} \rangle = - \mathrm{i} N_1 \; {}_{-1}Y_{\ell \mm} , \label{e:swh:X_a_spin} \\
+    & \w{Y}^{\ell \mm} (\w{m},\w{m}) = N_2 \; {}_{2}Y_{\ell \mm} , & & \w{Y}^{\ell \mm} (\bar{\w{m}},\bar{\w{m}}) = N_2 \; {}_{-2}Y_{\ell \mm} , \label{e:swh:Y_ab_spin} \\
+    & \w{X}^{\ell \mm} (\w{m},\w{m}) = \mathrm{i} N_2 \; {}_{2}Y_{\ell \mm} , & & \w{X}^{\ell \mm} (\bar{\w{m}},\bar{\w{m}}) = - \mathrm{i} N_2 \; {}_{-2}Y_{\ell \mm} , \label{e:swh:X_ab_spin}
 \end{align}
 and $\w{Y}^{\ell \mm} (\w{m},\bar{\w{m}}) = \w{X}^{\ell \mm} (\w{m},\bar{\w{m}}) = 0$ for the tensor harmonics. Equivalently,
 \begin{align}
-    & Y^{\ell \mm}_a = \lambda_1 \left( - {}_{1}Y_{\ell \mm} \, \bar{m}_a + {}_{-1}Y_{\ell \mm} \, m_a \right) , & & X^{\ell \mm}_a = - \mathrm{i} \lambda_1 \left( {}_{1}Y_{\ell \mm} \, \bar{m}_a + {}_{-1}Y_{\ell \mm} \, m_a \right) , \label{e:swh:vector_spin} \\
-    & Y^{\ell \mm}_{ab} = \lambda_2 \left( {}_{2}Y_{\ell \mm} \, \bar{m}_a \bar{m}_b + {}_{-2}Y_{\ell \mm} \, m_a m_b \right) , & & X^{\ell \mm}_{ab} = \mathrm{i} \lambda_2 \left( {}_{2}Y_{\ell \mm} \, \bar{m}_a \bar{m}_b - {}_{-2}Y_{\ell \mm} \, m_a m_b \right) . \label{e:swh:tensor_spin}
+    & Y^{\ell \mm}_a = N_1 \left( - {}_{1}Y_{\ell \mm} \, \bar{m}_a + {}_{-1}Y_{\ell \mm} \, m_a \right) , & & X^{\ell \mm}_a = - \mathrm{i} N_1 \left( {}_{1}Y_{\ell \mm} \, \bar{m}_a + {}_{-1}Y_{\ell \mm} \, m_a \right) , \label{e:swh:vector_spin} \\
+    & Y^{\ell \mm}_{ab} = N_2 \left( {}_{2}Y_{\ell \mm} \, \bar{m}_a \bar{m}_b + {}_{-2}Y_{\ell \mm} \, m_a m_b \right) , & & X^{\ell \mm}_{ab} = \mathrm{i} N_2 \left( {}_{2}Y_{\ell \mm} \, \bar{m}_a \bar{m}_b - {}_{-2}Y_{\ell \mm} \, m_a m_b \right) . \label{e:swh:tensor_spin}
 \end{align}
 \end{tprop}
 
@@ -649,11 +649,11 @@ Next, the function $\eta := \ethS Y_{\ell \mm}$ has spin weight $1$ and its asso
 $\zeta := \ethS' Y_{\ell \mm}$ has spin weight $-1$, with $\w{T}_\zeta = \zeta\, \uu{m}$. Since $\w{T}_{\zeta}(\w{m}) = \zeta \, \w{m}\cdot\w{m} = 0$ and, by (\ref{e:swh:D_m}), $\mathring{\w{D}}_{\w{m}} \w{m} \propto \w{m}$, we have
 $( \mathring{\w{D}}_{\w{m}} \w{T}_{\zeta} ) (\w{m}) = \w{m} ( \w{T}_{\zeta}(\w{m}) ) - \w{T}_{\zeta} ( \mathring{\w{D}}_{\w{m}} \w{m} ) = 0$. Therefore, by (\ref{e:swh:eth_cov}),
 \[
-    m^a m^b \mathring{D}_b \mathring{D}_a Y_{\ell \mm} = - \frac{1}{\sqrt{2}} \, ( \mathring{\w{D}}_{\w{m}} \w{T}_\eta ) (\w{m}) = \frac{1}{2} \, \ethS \eta = \frac{1}{2} \, \ethS^2 Y_{\ell \mm} = \frac{1}{2} \sqrt{\frac{(\ell+2)!}{(\ell-2)!}} \; {}_{2}Y_{\ell \mm} = \lambda_2 \; {}_{2}Y_{\ell \mm} .
+    m^a m^b \mathring{D}_b \mathring{D}_a Y_{\ell \mm} = - \frac{1}{\sqrt{2}} \, ( \mathring{\w{D}}_{\w{m}} \w{T}_\eta ) (\w{m}) = \frac{1}{2} \, \ethS \eta = \frac{1}{2} \, \ethS^2 Y_{\ell \mm} = \frac{1}{2} \sqrt{\frac{(\ell+2)!}{(\ell-2)!}} \; {}_{2}Y_{\ell \mm} = N_2 \; {}_{2}Y_{\ell \mm} .
 \]
 Since $\mathring{q}_{ab} m^a m^b = 0$, this is the first relation in (\ref{e:swh:Y_ab_spin}). The second one follows from the same computation with $\w{m}$ and $\bar{\w{m}}$ exchanged, $\ethS$ replaced by $\ethS'$, and $\ethS'^{\, 2} Y_{\ell \mm} = [ (\ell+2)!/(\ell-2)! ]^{1/2} \; {}_{-2}Y_{\ell \mm}$ [Eq.~(\ref{e:swh:def_sYlm})].
-For the odd-parity tensor harmonic, (\ref{e:swh:eps_m}) gives $\w{X}^{\ell \mm} (\w{m},\w{m}) = - m^a \mathring{\eps}_a^{\ \ c} \, m^b \mathring{D}_b \mathring{D}_c Y_{\ell \mm} = \mathrm{i}\, m^c m^b \mathring{D}_b \mathring{D}_c Y_{\ell \mm} = \mathrm{i} \lambda_2 \; {}_{2}Y_{\ell \mm}$ and
-$\w{X}^{\ell \mm} (\bar{\w{m}},\bar{\w{m}}) = - \mathrm{i} \lambda_2 \; {}_{-2}Y_{\ell \mm}$. Finally, for any symmetric tensor $\w{t}$, $\w{t}(\w{m},\bar{\w{m}}) = \frac{1}{2} \mathring{q}^{ab} t_{ab}$ by (\ref{e:swh:m_mbar_q_eps}), which vanishes for the traceless tensors $\w{Y}^{\ell \mm}$ and $\w{X}^{\ell \mm}$.
+For the odd-parity tensor harmonic, (\ref{e:swh:eps_m}) gives $\w{X}^{\ell \mm} (\w{m},\w{m}) = - m^a \mathring{\eps}_a^{\ \ c} \, m^b \mathring{D}_b \mathring{D}_c Y_{\ell \mm} = \mathrm{i}\, m^c m^b \mathring{D}_b \mathring{D}_c Y_{\ell \mm} = \mathrm{i} N_2 \; {}_{2}Y_{\ell \mm}$ and
+$\w{X}^{\ell \mm} (\bar{\w{m}},\bar{\w{m}}) = - \mathrm{i} N_2 \; {}_{-2}Y_{\ell \mm}$. Finally, for any symmetric tensor $\w{t}$, $\w{t}(\w{m},\bar{\w{m}}) = \frac{1}{2} \mathring{q}^{ab} t_{ab}$ by (\ref{e:swh:m_mbar_q_eps}), which vanishes for the traceless tensors $\w{Y}^{\ell \mm}$ and $\w{X}^{\ell \mm}$.
 The expressions (\ref{e:swh:vector_spin}) and (\ref{e:swh:tensor_spin}) result from (\ref{e:swh:decomp_form}) and from its analogue for symmetric tensors: $t_{ab} = \w{t}(\w{m},\w{m}) \, \bar{m}_a \bar{m}_b + \w{t}(\bar{\w{m}},\bar{\w{m}}) \, m_a m_b + \w{t}(\w{m},\bar{\w{m}}) ( \bar{m}_a m_b + m_a \bar{m}_b )$.
 \end{proof}
 
@@ -665,10 +665,10 @@ The vector and tensor harmonics obey
 \begin{align}
     & \int_{\SS^2} Y^{\ell \mm}_a \, \overline{Y^{\ell' \mm'}_b} \; \mathring{q}^{ab} \, \D\Omega = \int_{\SS^2} X^{\ell \mm}_a \, \overline{X^{\ell' \mm'}_b} \; \mathring{q}^{ab} \, \D\Omega = \ell(\ell+1) \, \delta_{\ell\ell'} \, \delta_{mm'} , \label{e:swh:vector_ortho} \\
     & \int_{\SS^2} Y^{\ell \mm}_a \, \overline{X^{\ell' \mm'}_b} \; \mathring{q}^{ab} \, \D\Omega = 0 , \label{e:swh:vector_ortho_YX} \\
-    & \int_{\SS^2} Y^{\ell \mm}_{ab} \, \overline{Y^{\ell' \mm'}_{cd}} \; \mathring{q}^{ac} \mathring{q}^{bd} \, \D\Omega = \int_{\SS^2} X^{\ell \mm}_{ab} \, \overline{X^{\ell' \mm'}_{cd}} \; \mathring{q}^{ac} \mathring{q}^{bd} \, \D\Omega = 2\lambda_2^2 \, \delta_{\ell\ell'} \, \delta_{mm'} , \label{e:swh:tensor_ortho} \\
+    & \int_{\SS^2} Y^{\ell \mm}_{ab} \, \overline{Y^{\ell' \mm'}_{cd}} \; \mathring{q}^{ac} \mathring{q}^{bd} \, \D\Omega = \int_{\SS^2} X^{\ell \mm}_{ab} \, \overline{X^{\ell' \mm'}_{cd}} \; \mathring{q}^{ac} \mathring{q}^{bd} \, \D\Omega = 2N_2^2 \, \delta_{\ell\ell'} \, \delta_{mm'} , \label{e:swh:tensor_ortho} \\
     & \int_{\SS^2} Y^{\ell \mm}_{ab} \, \overline{X^{\ell' \mm'}_{cd}} \; \mathring{q}^{ac} \mathring{q}^{bd} \, \D\Omega = 0 , \label{e:swh:tensor_ortho_YX}
 \end{align}
-with $2\lambda_2^2 = \frac{1}{2} (\ell-1)\ell(\ell+1)(\ell+2)$.
+with $2N_2^2 = \frac{1}{2} (\ell-1)\ell(\ell+1)(\ell+2)$.
 Moreover, any smooth (real or complex) 1-form $\w{v}$ on $\SS^2$ and any smooth (real or complex) symmetric tensor field $\w{t}$ of type $(0,2)$ on $\SS^2$ can be expanded in a unique way as the following series, which converge uniformly:
 \begin{align}
     v_a & = \sum_{\ell=1}^{+\infty} \sum_{\mm=-\ell}^\ell \left( v^{\rm e}_{\ell \mm} \, Y^{\ell \mm}_a + v^{\rm o}_{\ell \mm} \, X^{\ell \mm}_a \right) , \label{e:swh:vector_expansion} \\
@@ -683,18 +683,18 @@ For two complex 1-forms $\w{v}$ and $\w{w}$, the symmetric part of (\ref{e:swh:m
     = \langle \w{v},\w{m} \rangle \overline{\langle \w{w},\w{m} \rangle} + \langle \w{v},\bar{\w{m}} \rangle \overline{\langle \w{w},\bar{\w{m}} \rangle} .
 \]
 With (\ref{e:swh:Y_a_spin})-(\ref{e:swh:X_a_spin}) and the orthonormality (\ref{e:swh:ortho}) for $s=\pm 1$, the two integrals in (\ref{e:swh:vector_ortho}) are
-$\lambda_1 \lambda_1' (1 + 1) \delta_{\ell\ell'} \delta_{mm'} = 2\lambda_1^2 \, \delta_{\ell\ell'} \delta_{mm'}$ and that in (\ref{e:swh:vector_ortho_YX}) is $\lambda_1 \lambda_1' [ (-1)(\mathrm{i}) + (1)(\mathrm{i}) ] \delta_{\ell\ell'} \delta_{mm'} = 0$, where $\overline{-\mathrm{i}} = \mathrm{i}$ has been used.
+$N_1 N_1' (1 + 1) \delta_{\ell\ell'} \delta_{mm'} = 2N_1^2 \, \delta_{\ell\ell'} \delta_{mm'}$ and that in (\ref{e:swh:vector_ortho_YX}) is $N_1 N_1' [ (-1)(\mathrm{i}) + (1)(\mathrm{i}) ] \delta_{\ell\ell'} \delta_{mm'} = 0$, where $\overline{-\mathrm{i}} = \mathrm{i}$ has been used.
 Similarly, for two traceless symmetric tensors $\w{t}$ and $\w{\tau}$, $\mathring{q}^{ac} \mathring{q}^{bd} t_{ab} \bar{\tau}_{cd} = \w{t}(\w{m},\w{m}) \overline{\w{\tau}(\w{m},\w{m})} + \w{t}(\bar{\w{m}},\bar{\w{m}}) \overline{\w{\tau}(\bar{\w{m}},\bar{\w{m}})}$, the cross terms involving $\w{t}(\w{m},\bar{\w{m}}) = 0$;
-(\ref{e:swh:Y_ab_spin})-(\ref{e:swh:X_ab_spin}) and (\ref{e:swh:ortho}) for $s=\pm 2$ then give $2\lambda_2^2 \, \delta_{\ell\ell'} \delta_{mm'}$ for (\ref{e:swh:tensor_ortho}) and $\lambda_2\lambda_2' [ (1)(-\mathrm{i}) + (1)(\mathrm{i}) ] \delta_{\ell\ell'} \delta_{mm'} = 0$ for (\ref{e:swh:tensor_ortho_YX}).
+(\ref{e:swh:Y_ab_spin})-(\ref{e:swh:X_ab_spin}) and (\ref{e:swh:ortho}) for $s=\pm 2$ then give $2N_2^2 \, \delta_{\ell\ell'} \delta_{mm'}$ for (\ref{e:swh:tensor_ortho}) and $N_2N_2' [ (1)(-\mathrm{i}) + (1)(\mathrm{i}) ] \delta_{\ell\ell'} \delta_{mm'} = 0$ for (\ref{e:swh:tensor_ortho_YX}).
 
 Regarding the completeness, let $\w{v}$ be a smooth 1-form. By Property~\ref{p:swh:components}, $\langle \w{v},\w{m} \rangle$ and $\langle \w{v},\bar{\w{m}} \rangle$ are smooth functions of spin weights $1$ and $-1$; by Property~\ref{p:swh:complete}, they can be expanded onto the ${}_{1}Y_{\ell \mm}$'s and the
 ${}_{-1}Y_{\ell \mm}$'s respectively, with $\ell\geq 1$. Inserting these expansions into (\ref{e:swh:decomp_form}) and using the relations
 \[
-    {}_{1}Y_{\ell \mm} \, \bar{m}_a = - \frac{1}{2\lambda_1} \left( Y^{\ell \mm}_a - \mathrm{i}\, X^{\ell \mm}_a \right) \qand {}_{-1}Y_{\ell \mm} \, m_a = \frac{1}{2\lambda_1} \left( Y^{\ell \mm}_a + \mathrm{i}\, X^{\ell \mm}_a \right) ,
+    {}_{1}Y_{\ell \mm} \, \bar{m}_a = - \frac{1}{2N_1} \left( Y^{\ell \mm}_a - \mathrm{i}\, X^{\ell \mm}_a \right) \qand {}_{-1}Y_{\ell \mm} \, m_a = \frac{1}{2N_1} \left( Y^{\ell \mm}_a + \mathrm{i}\, X^{\ell \mm}_a \right) ,
 \]
 which are obtained by inverting (\ref{e:swh:vector_spin}), we get (\ref{e:swh:vector_expansion}). For a symmetric tensor $\w{t}$, the trace $\mathring{q}^{ab} t_{ab}$ is a smooth scalar field, which is expanded according to (\ref{e:swh:Ylm_complete}), and the traceless part
 $t_{ab} - \frac{1}{2} \mathring{q}^{cd} t_{cd} \, \mathring{q}_{ab}$ is treated as the 1-form above, by means of the expansions of $\w{t}(\w{m},\w{m})$ and $\w{t}(\bar{\w{m}},\bar{\w{m}})$ onto the harmonics of spin weight $\pm 2$ ($\ell\geq 2$) and of the inverse of (\ref{e:swh:tensor_spin}):
-${}_{2}Y_{\ell \mm} \, \bar{m}_a \bar{m}_b = (2\lambda_2)^{-1} ( Y^{\ell \mm}_{ab} - \mathrm{i}\, X^{\ell \mm}_{ab} )$ and ${}_{-2}Y_{\ell \mm} \, m_a m_b = (2\lambda_2)^{-1} ( Y^{\ell \mm}_{ab} + \mathrm{i}\, X^{\ell \mm}_{ab} )$.
+${}_{2}Y_{\ell \mm} \, \bar{m}_a \bar{m}_b = (2N_2)^{-1} ( Y^{\ell \mm}_{ab} - \mathrm{i}\, X^{\ell \mm}_{ab} )$ and ${}_{-2}Y_{\ell \mm} \, m_a m_b = (2N_2)^{-1} ( Y^{\ell \mm}_{ab} + \mathrm{i}\, X^{\ell \mm}_{ab} )$.
 The uniqueness of the coefficients follows from the orthogonality relations, together with the pointwise orthogonality of $\mathring{q}_{ab}$ to any traceless tensor.
 \end{proof}
 

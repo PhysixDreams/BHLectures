@@ -153,6 +153,8 @@ h0r, h1r, h0t, h1t = sp.diff(h0, r), sp.diff(h1, r), sp.diff(h0, t), sp.diff(h1,
 assert sp.simplify(Pt - (-(f / 2) * (sp.diff(h0, r, 2) - sp.diff(h1, t, r) - 2 * h1t / r) + (L * r - 4 * m) * h0 / (2 * r**3))) == 0
 assert sp.simplify(Pr - ((sp.diff(h1, t, 2) - sp.diff(h0, t, r) + 2 * h0t / r) / (2 * f) + lam * h1 / (2 * r**2))) == 0
 assert sp.simplify(P2 - (-(h0t / f - sp.diff(f * h1, r)))) == 0
+# linearized Bianchi identity (odd sector)
+assert sp.simplify(-sp.diff(Pt, t) / f + sp.diff(r**2 * f * Pr, r) / r**2 - lam / (2 * r**2) * P2) == 0
 VRW = f * (L / r**2 - 6 * m / r**3)
 def RW(u): return -sp.diff(u, t, 2) + dstar(dstar(u)) - VRW * u
 psiRW = f * h1 / r
@@ -318,11 +320,25 @@ R = dric(h)
 Pt6, Pr6 = Pt.subs(L, 6), Pr.subs(L, 6)
 for a in range(2):
     assert sp.simplify(R[0, 2 + a] - Pt6 * XA[a]) == 0 and sp.simplify(R[1, 2 + a] - Pr6 * XA[a]) == 0
+# X_AB = D_(A X_B) for Y_22, and the remaining components
+G2 = [[[0, 0], [0, -sp.sin(th) * sp.cos(th)]], [[0, sp.cot(th)], [sp.cot(th), 0]]]     # Christoffel symbols of the unit sphere
+ang = [th, ph]
+DX = [[sp.diff(XA[b], ang[a]) - sum(G2[c][a][b] * XA[c] for c in range(2)) for b in range(2)] for a in range(2)]
+XAB = [[(DX[a][b] + DX[b][a]) / 2 for b in range(2)] for a in range(2)]
+P26 = P2.subs(L, 6)
+for a in range(2):
+    for b in range(2):
+        assert sp.simplify(R[2 + a, 2 + b] - P26 * XAB[a][b]) == 0
+assert all(sp.simplify(R[a, b]) == 0 for a in range(2) for b in range(2))
 h = sp.zeros(4, 4); h[0, 0] = f * H * Y22; h[0, 1] = h[1, 0] = H1 * Y22; h[1, 1] = H * Y22 / f; h[2, 2] = r**2 * K * Y22; h[3, 3] = r**2 * sp.sin(th)**2 * K * Y22
 R = dric(h)
 assert sp.simplify(R[0, 0] - Att.subs(L, 6) * Y22) == 0 and sp.simplify(R[0, 1] - Atr.subs(L, 6) * Y22) == 0 and sp.simplify(R[1, 1] - Arr.subs(L, 6) * Y22) == 0
 for a in range(2):
     assert sp.simplify(R[0, 2 + a] - Bt.subs(L, 6) * dY[a]) == 0 and sp.simplify(R[1, 2 + a] - Br.subs(L, 6) * dY[a]) == 0
 assert sp.simplify(R[2, 2] + R[3, 3] / sp.sin(th)**2 - 2 * C.subs(L, 6) * Y22) == 0
+qS = [[1, 0], [0, sp.sin(th)**2]]
+for a in range(2):
+    for b in range(2):       # D = (H0 - H2)/2 = 0 here: dR_AB = C q_AB Y (no Y_AB part, no odd-parity part)
+        assert sp.simplify(R[2 + a, 2 + b] - C.subs(L, 6) * qS[a][b] * Y22) == 0
 print("   same radial operators for (l, m) = (2, 2): OK")
 print("ALL CHECKS PASSED  (%.0f s)" % (time.time() - T0))
