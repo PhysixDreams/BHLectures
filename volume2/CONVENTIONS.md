@@ -77,3 +77,12 @@
 - Hypergeometric equation z(1−z)u'' + [c − (a+b+1)z]u' − ab u = 0; F(a,b;c;z) = ₂F₁; exponents (0, 1−c), (0, c−a−b), (a, b) at 0, 1, ∞.
 - Three-term recurrence y_{n+1} + a_n y_n + b_n y_{n−1} = 0; continued fraction −b₁/(a₁ − b₂/(a₂ − …)) = f₁/f₀ for the minimal solution; Leaver form α_n y_{n+1} + β_n y_n + γ_n y_{n−1} = 0 with α₀y₁ + β₀y₀ = 0: β₀ − α₀γ₁/(β₁ − α₁γ₂/(β₂ − …)) = 0.
 - Liouville–Green: R'' + Q R = 0; error-control function Φ(x) = ∫_a^x |Q|^{−1/4} |(|Q|^{−1/4})''| dx'; turning point denoted x_t.
+
+## Chapter 4 (qnm) — quasinormal modes
+- x := r_*; wave equation −ψ_tt + ψ_xx − Vψ = 0 with V > 0; initial data ψ₀, ψ₁ supported in [−X, X]; energy E[ψ].
+- Laplace transform ψ̂(ω, x) = ∫₀^∞ e^{iωt} ψ dt (Im ω > 0); ψ̂'' + (ω² − V)ψ̂ = 𝒮_ω := iωψ₀ − ψ₁; inversion along Im ω = c > 0 with e^{−iωt}/(2π).
+- Wronskian 𝒲(ω) (`\mathscr{W}`) := Wr[R^in, R^up] = 2iω A^in; Green function G_ω(x, x') = R^in(x_<) R^up(x_>)/𝒲(ω); cut plane 𝒟 = ℂ ∖ {−iσ, σ ≥ 0}.
+- Quasinormal frequencies: zeros of 𝒲 in 𝒟; ω_{sℓn}, overtone number n ≥ 0 ordered by increasing damping, Re ω > 0 listed (the others by ω ↦ −ω̄).
+- Pöschl–Teller: V₀/cosh²(αx), ξ = (1 + e^{−2αx})^{−1}, ν = (V₀/α² − 1/4)^{1/2}; ω_n^± = ±(V₀ − α²/4)^{1/2} − iα(n + 1/2).
+- Leaver: ρ := −2imω, u := (r − 2m)/r, series index k; R^in = (2me)^ρ (r−2m)^ρ r^{−2ρ} e^{−ρ(r−2m)/(2m)} Σ a_k u^k; α_k = (k+1)(k+2ρ+1), β_k = −[2k² + (8ρ+2)k + 8ρ² + 4ρ + ℓ(ℓ+1) + 1 − s²], γ_k = (k+2ρ)² − s².
+- WKB: x₀ position of the maximum, V₀, V₀''; ω_n² ≃ V₀ − i(n + 1/2)(−2V₀'')^{1/2}; eikonal: L := ℓ + 1/2, h(r) := f/r², Ω_c = λ_c = 1/(3√3 m); angular momentum of a null geodesic denoted 𝓛 (`\mathscr{L}`), impact parameter b.

@@ -182,7 +182,8 @@ def qnm(ell, spin, guess, inv=0):
     return w2
 
 
-# published values of 2 m omega (Leaver 1985; Berti, Cardoso & Starinets 2009)
+# reference values of 2 m omega from the literature (Leaver 1985 for s = 2; review of Berti, Cardoso & Starinets 2009),
+# entered from memory by the author of this script: the agreement below is therefore a check of both
 PUBLISHED = {(2, 2, 0): 0.747343 - 0.177925j, (2, 2, 1): 0.693422 - 0.547830j, (2, 2, 2): 0.602107 - 0.956554j,
              (2, 2, 3): 0.503010 - 1.410296j, (2, 3, 0): 1.198887 - 0.185406j, (2, 3, 1): 1.165288 - 0.562596j,
              (2, 4, 0): 1.618357 - 0.188328j,
@@ -191,7 +192,7 @@ PUBLISHED = {(2, 2, 0): 0.747343 - 0.177925j, (2, 2, 1): 0.693422 - 0.547830j, (
 QNM = {}
 for (spin, ell, nov), val in PUBLISHED.items():
     w2 = qnm(ell, spin, val, nov)
-    assert abs(w2 - val) < 3e-6, (spin, ell, nov, w2)
+    assert abs(w2 - val) < 1e-6, (spin, ell, nov, w2)
     QNM[(spin, ell, nov)] = w2
 # the result does not depend on the truncation order nor on the treatment of the tail
 w2 = QNM[(2, 2, 0)]
@@ -201,7 +202,7 @@ SEEDS = {(0, 0, 1): 0.172234 - 0.696105j, (0, 0, 2): 0.151484 - 1.202157j, (0, 1
          (1, 1, 1): 0.429031 - 0.587335j, (1, 1, 2): 0.349547 - 1.050375j}
 for key, val in SEEDS.items():
     QNM[key] = qnm(key[1], key[0], val, key[2])
-    assert abs(QNM[key] - val) < 3e-6, (key, QNM[key])
+    assert abs(QNM[key] - val) < 1e-6, (key, QNM[key])
 for spin in (0, 1, 2):
     for nov in range(3):
         for ell in range(spin + 1, 5):
@@ -284,7 +285,54 @@ for key in ((2, 2, 0), (2, 2, 1), (2, 3, 0), (0, 0, 0), (1, 1, 0), (0, 2, 1)):
     wl = complex(QNM[key]) / (2 * M)
     wz = complex(mp.findroot(lambda w: wronskian(complex(w), ell, spin), (mp.mpc(wl * (1 + 0.004j)), mp.mpc(wl) + 0.002, mp.mpc(wl) - 0.002j), solver='muller', tol=1e-9, maxsteps=40))
     assert abs(wz - wl) < 2e-7, (key, wz, wl)
-print("   zeros of Wr[R^in, R^up] agree with the continued-fraction frequencies to 2e-7: OK")
+# (c) normalization of Leaver's series: R^in = (2 m e)^rho (r-2m)^rho r^(-2 rho) e^{-rho (r-2m)/2m} sum a_k u^k
+#     against the Jost-normalized Frobenius series, at r = 2.9 m
+def leaver_sum(omega, ell, spin, rv, K=4000):
+    rh = -2j * M * mp.mpc(omega)
+    A = lambda j: (j + 1) * (j + 2 * rh + 1)
+    B = lambda j: -(2 * j**2 + (8 * rh + 2) * j + 8 * rh**2 + 4 * rh + ell * (ell + 1) + 1 - spin**2)
+    Gm = lambda j: (j + 2 * rh)**2 - spin**2
+    a = [mp.mpc(1), -B(0) / A(0)]
+    for j in range(1, K):
+        a.append(-(B(j) * a[j] + Gm(j) * a[j - 1]) / A(j))
+    uu = (mp.mpf(rv) - 2 * M) / mp.mpf(rv)
+    pref = (2 * M * mp.e)**rh * (mp.mpf(rv) - 2 * M)**rh * mp.mpf(rv)**(-2 * rh) * mp.exp(-rh * (mp.mpf(rv) - 2 * M) / (2 * M))
+    return pref * sum(a[j] * uu**j for j in range(K)), a
+
+
+for omega in (0.4 + 0.1j, 0.37 - 0.09j, -0.3 - 0.2j, 0.2 - 0.4j):
+    for (ell, spin) in ((2, 2), (1, 0)):
+        Ri, _ = frob_in(omega, ell, spin, 2.9)
+        Ri_jost = mp.mpc(Ri) * (2 * M)**(2j * M * mp.mpc(omega)) * mp.exp(-2j * M * mp.mpc(omega))
+        RL, acoefs = leaver_sum(omega, ell, spin, 2.9, K=400)
+        assert abs(RL - Ri_jost) < 1e-10 * abs(RL), (omega, ell, spin, RL, Ri_jost)
+# (d) behaviour of the coefficients: dominant solution (generic omega, forward recursion) and minimal solution (at a
+#     quasinormal frequency, forward recursion in high precision), ratio a_{k+1}/a_k = 1 +- sqrt(2 rho/k) + (2 rho - 3/4)/k + O(k^-3/2)
+for (omega, sign) in ((0.4 + 0.1j, +1), (0.37 - 0.09j, -1), (0.2 - 0.4j, -1)):
+    rh = -2j * M * mp.mpc(omega)
+    sq = mp.sqrt(2 * rh)
+    sq = sq if sq.real > 0 else -sq
+    A = lambda j: (j + 1) * (j + 2 * rh + 1)
+    B = lambda j: -(2 * j**2 + (8 * rh + 2) * j + 8 * rh**2 + 4 * rh + 2 * 3 + 1 - 4)
+    Gm = lambda j: (j + 2 * rh)**2 - 4
+    ratios = {}
+    if sign > 0:                              # dominant: forward recursion from a_0 = 1
+        _, ac = leaver_sum(omega, 2, 2, 2.9, K=3002)
+        for kk in (750, 3000):
+            ratios[kk] = ac[kk + 1] / ac[kk]
+    else:                                     # minimal: backward recursion (Miller), q_k = a_k/a_{k-1}
+        q = mp.mpc(1)
+        for j in range(14000, 750, -1):
+            q = -Gm(j) / (B(j) + A(j) * q)
+            if j - 1 in (750, 3000):
+                ratios[j - 1] = q             # q_j = a_j/a_{j-1}
+    dev = []
+    for kk in (750, 3000):
+        pred = 1 + sign * sq / mp.sqrt(kk) + (2 * rh - mp.mpf(3) / 4) / kk
+        dev.append(abs(ratios[kk] - pred) * kk**1.5)
+    assert dev[0] < 5 and dev[1] < 5 and abs(dev[1] - dev[0]) < 0.3 * dev[0] + 0.05, dev
+print("   zeros of Wr[R^in, R^up] agree with the continued-fraction frequencies to 2e-7; normalization of Leaver's series;")
+print("   behaviour of the coefficients for a dominant and for the minimal solution: OK")
 
 # ----------------------------------------------------------------------------------------------
 print("5. inverted harmonic oscillator, Schutz-Will formula, eikonal limit")
@@ -322,6 +370,7 @@ def schutz_will(ell, spin, nov):
     hstep = 1e-3
     dstar = lambda F: (lambda rv: (1 - 2 / rv) * (F(rv + hstep) - F(rv - hstep)) / (2 * hstep))
     V2 = dstar(dstar(V))(r0)
+    assert V2 < 0                                   # non-degenerate maximum
     return np.sqrt(V(r0) - 1j * (nov + 0.5) * np.sqrt(-2 * V2) + 0j)
 
 
@@ -333,10 +382,20 @@ for key in ((2, 2, 0), (2, 3, 0), (2, 4, 0), (0, 0, 0), (0, 2, 0), (1, 1, 0), (2
     errs[key] = abs(wsw - wex) / abs(wex)
 assert errs[(2, 2, 0)] < 0.08 and errs[(2, 4, 0)] < errs[(2, 3, 0)] < errs[(2, 2, 0)]
 # eikonal limit: m omega -> [(l + 1/2) - i (n + 1/2)] / (3 sqrt 3)
-for ell in (20, 40):
-    w2 = qnm(ell, 2, 2 * ((ell + 0.5) - 0.5j) / (3 * np.sqrt(3)))
-    eik = ((ell + 0.5) - 0.5j) / (3 * np.sqrt(3))
-    assert abs(complex(w2) / 2 - eik) < 0.6 / ell
+for spin in (0, 2):
+    for nov in (0, 1, 2):
+        devs = []
+        for ell in (20, 40):
+            eik = ((ell + 0.5) - 1j * (nov + 0.5)) / (3 * np.sqrt(3))
+            w2 = qnm(ell, spin, 2 * eik, nov)
+            devs.append(abs(complex(w2) / 2 - eik) * (ell + 0.5))
+        assert devs[0] < 0.5 and abs(devs[1] - devs[0]) < 0.15 * devs[0] + 0.01, (spin, nov, devs)       # error = O(1/l)
+# numbers quoted in the text for the fundamental l = 2 gravitational mode
+w220 = complex(QNM[(2, 2, 0)]) / 2
+GMsun = 4.925491e-6        # G M_sun / c^3 in seconds
+assert abs(w220.real / (2 * np.pi * GMsun) - 12074) < 5 and abs(GMsun / abs(w220.imag) * 1e6 - 55.37) < 0.05
+assert abs(w220.real / (2 * abs(w220.imag)) - 2.10) < 0.005 and abs(np.exp(2 * np.pi * abs(w220.imag) / w220.real) - 4.46) < 0.01
+assert round(100 * errs[(2, 2, 0)]) == 7 and round(100 * errs[(2, 3, 0)]) == 3 and 100 * errs[(2, 4, 0)] < 2
 print("   Schutz-Will relative errors: l=2: %.1f%%, l=3: %.1f%%, l=4: %.1f%% (s = 2, n = 0); eikonal limit: OK"
       % (100 * errs[(2, 2, 0)], 100 * errs[(2, 3, 0)], 100 * errs[(2, 4, 0)]))
 

@@ -6,25 +6,30 @@
 \section{Introduction}
 
 We have seen in Chap.~\ref{s:psc} that the linear perturbations of the Schwarzschild black hole, as well as the test fields propagating on it, are governed by a wave equation in $1+1$ dimensions with a potential barrier located near the photon sphere.
-In this chapter, we study the solutions of this equation as functions of time. The picture that emerges, first observed in the numerical experiments of Vishveshwara \cite{Vishv70b} and Press \cite{Press71}, is remarkably universal. The signal received by a distant observer consists of three successive stages:
+In this chapter, we study the solutions of this equation as functions of time. The picture that emerges is remarkably universal. The signal received by a distant observer consists of three successive stages:
 \begin{itemize}
 \item a \emph{prompt response}, which depends on the details of the initial perturbation and propagates essentially as in flat spacetime;
 \item a \emph{ringdown}, made of exponentially damped sinusoids, the complex frequencies of which depend only on the black hole (and on the spin $s$ and the degree $\ell$ of the field): these are the \defin{quasinormal modes}\index{quasinormal mode};
 \item a \emph{late-time tail}, decaying as an inverse power of time, due to the scattering of the waves by the weak curvature far from the black hole.
 \end{itemize}
+The ringdown was discovered in the numerical experiments of Vishveshwara \cite{Vishv70b} and Press \cite{Press71}, and the tail by Price \cite{Price72}.
 The quasinormal modes are the vibration modes of the black hole. Contrary to the normal modes of a star or of a string, they are damped, even in the absence of any dissipation, because the waves leak through the two ``ends'' of the system: the horizon and infinity.
-They are the basis of \emph{black hole spectroscopy}\index{black hole spectroscopy}: since the Schwarzschild black hole is characterized by its mass $m$ only, the measure of a single quasinormal frequency in the gravitational-wave signal emitted after the merger of two black holes yields $m$, and any additional frequency provides a test of the theory
+They are the basis of \emph{black hole spectroscopy}\index{black hole spectroscopy}: since the Schwarzschild black hole is characterized by its mass $m$ only, the oscillation frequency of a single quasinormal mode in the gravitational-wave signal emitted after the merger of two black holes yields $m$; its damping time, and the frequencies of any additional mode, then provide tests of the theory
 (for the Kerr black hole, two parameters have to be determined, cf. Chap.~\fwdref{s:rin}{8}).
 
 The chapter is organized as follows. In Sec.~\ref{s:qnm:Laplace}, the initial value problem is solved by a Laplace transform with respect to time; the quasinormal frequencies appear as the poles of the analytic continuation of the Green function to the lower half-plane of complex frequencies, and the tail arises from a branch cut.
 The quasinormal modes are defined and their general properties are established in Sec.~\ref{s:qnm:def}, where an exactly solvable model is treated as well. Sections~\ref{s:qnm:Leaver} and \ref{s:qnm:WKB} are devoted to their computation: by Leaver's continued-fraction method, which is exact, and by the WKB approximation,
 which reveals the link between the quasinormal modes and the circular photon orbit.
 
+\begin{notation}
 Throughout the chapter, we denote the tortoise coordinate by
 \be
     x := r_* ,
 \ee
-as in Appendix~\ref{s:ode}, on which we rely heavily, and we consider the wave equation $\mathcal{W}_V\psi = 0$ [cf. (\ref{e:psc:wave_op})], i.e.
+as in Appendix~\ref{s:ode}, on which we rely heavily; accordingly, the null coordinates are written $t-x$ and $t+x$, the letter $u$ being used for another purpose in Sec.~\ref{s:qnm:Leaver}. The Wronskian of the two Jost solutions is denoted by the script letter $\mathscr{W}(\omega)$ [Eq.~(\ref{e:qnm:def_Wronskian})];
+it must not be confused with the wave operator $\mathcal{W}_V$ of Definition~\ref{d:psc:wave_op} nor with the function $\mathsf{W}_\ell$ of the Chandrasekhar transformation.
+\end{notation}
+We consider the wave equation $\mathcal{W}_V\psi = 0$ [cf. (\ref{e:psc:wave_op})], i.e.
 \be \label{e:qnm:wave_eq}
     - \dder{\psi}{t} + \dder{\psi}{x} - V \psi = 0 ,
 \ee
@@ -153,7 +158,9 @@ and tends to zero for $x\to-\infty$; hence $\eta_2 = 0$. Similarly, $\mathrm{Wr}
 
 Formula (\ref{e:qnm:psi_Green}) expresses the solution as a superposition of functions $\mathrm{e}^{-\mathrm{i}\omega t}$ with $\mathrm{Im}\, \omega = c > 0$, which grow exponentially in time. To extract the actual behaviour of $\psi$ for large $t$, the natural idea is to push the contour of integration downwards in the complex $\omega$-plane, where $\mathrm{e}^{-\mathrm{i}\omega t}$ decays.
 This requires to continue analytically the integrand, i.e. the functions $\omega\mapsto R^{\rm in}_\omega(x)$, $\omega\mapsto R^{\rm up}_\omega(x)$ and $\mathscr{W}$, below the real axis. For $R^{\rm in}_\omega$, this has been done in Appendix~\ref{s:ode}: thanks to the exponential decay of $V$ at the horizon,
-$R^{\rm in}_\omega(x)$ is holomorphic in the half-plane $\mathrm{Im}\, \omega > -1/(4m)$ (Property~\ref{p:ode:Jost_strip} and Sec.~\ref{s:ode:Jost_Schw}) and even, for the Regge-Wheeler potentials, in the whole complex plane minus the points $-\mathrm{i}N/(4m)$, $N\in\{1,2,\ldots\}$ (Example~\ref{x:ode:RW_horizon}).
+$R^{\rm in}_\omega(x)$ is holomorphic in the half-plane $\mathrm{Im}\, \omega > -1/(4m)$ (Property~\ref{p:ode:Jost_strip} and Sec.~\ref{s:ode:Jost_Schw}) and even in the whole complex plane minus the points $-\mathrm{i}N/(4m)$, $N\in\{1,2,\ldots\}$. This has been shown in Example~\ref{x:ode:RW_horizon} for the Regge-Wheeler potentials; the argument applies verbatim to the Zerilli potential:
+written in terms of $r$, the radial equation is $R'' + p R' + q R = 0$ with $p = f'/f$ and $q = (\omega^2 - V^{\rm Z}_\ell)/f^2$, where $V^{\rm Z}_\ell/f$ is, by (\ref{e:psc:V_Z}), a rational function of $r$ whose poles are $r=0$ and $r=-6m/\lambda_\ell$. Hence $r=2m$ is a regular singular point with the same values $p_0 = 1$ and $q_0 = 4m^2\omega^2$ as in Example~\ref{x:ode:RW_points},
+i.e. the same exponents $\pm 2\mathrm{i}m\omega$, and the other singular points lie at a distance at least $2m$ from it, so that Lemma~\ref{p:ode:Frobenius_param} and the reasoning of Example~\ref{x:ode:RW_horizon} can be repeated without change.
 The situation is different for $R^{\rm up}_\omega$, because the potential decays only as $x^{-2}$ at infinity:
 
 \begin{tprop}{analytic continuation of the ``up'' solution}{qnm:R_up_cont}
@@ -161,20 +168,22 @@ For the Regge-Wheeler and Zerilli potentials, the function $\omega\mapsto R^{\rm
 \be \label{e:qnm:domain}
     \mathscr{D} := \mathbb{C} \setminus \left\{ -\mathrm{i}\sigma, \ \sigma\geq 0 \right\} ,
 \ee
-i.e. to the complex plane cut along the negative imaginary axis, and $R^{\rm up}_\omega$ is a solution of $R'' + (\omega^2 - V) R = 0$ for any $\omega\in\mathscr{D}$. In general, the limits of $R^{\rm up}_\omega(x)$ on the two sides of the cut are different.
+i.e. to the complex plane cut along the negative imaginary axis. For any $\omega\in\mathscr{D}$, $R^{\rm up}_\omega$ is a solution of $R'' + (\omega^2 - V) R = 0$ and the limits (\ref{e:ode:Jost_up}) hold: $\mathrm{e}^{-\mathrm{i}\omega x} R^{\rm up}_\omega\to 1$ and $\mathrm{e}^{-\mathrm{i}\omega x} {R^{\rm up}_\omega}' \to \mathrm{i}\omega$ for $x\to+\infty$. In general, the limits of $R^{\rm up}_\omega(x)$ on the two sides of the cut are different.
 \end{tprop}
 We state this property without proof\stated; see Refs.~\cite{HartlW74,JenseC86,Leave86}. The idea is the following. For $\mathrm{Im}\, \omega>0$, $R^{\rm up}_\omega$ is the solution of the radial equation, written in terms of $r$ as in (\ref{e:ode:RW_r}), that is recessive for $r\to+\infty$, where it behaves as $\mathrm{e}^{\mathrm{i}\omega r} r^{2\mathrm{i}m\omega}$ [Eq.~(\ref{e:ode:RW_infinity})].
 Now, the coefficients of this equation are holomorphic functions of $r$ for $|r|>2m$ and the solution that is recessive along the real axis is also recessive, with the same asymptotic form, along the neighbouring directions of the complex $r$-plane.
 But $\mathrm{e}^{\mathrm{i}\omega r}$ decays along the half-line $r = r_0 + \mathrm{i} y$, $y\to+\infty$, iff $\mathrm{Re}\, \omega>0$, and along the half-line $r = r_0 - \mathrm{i} y$, $y\to+\infty$, iff $\mathrm{Re}\, \omega<0$.
 Defining $R^{\rm up}_\omega$ as the solution that is recessive along the first half-line (resp. the second one) provides the continuation to the quadrant $\mathrm{Re}\, \omega>0$, $\mathrm{Im}\, \omega\leq 0$ (resp. $\mathrm{Re}\, \omega<0$, $\mathrm{Im}\, \omega\leq 0$).
-The two continuations do not agree on the negative imaginary axis, because infinity is an irregular singular point: turning around it does not bring a solution back to itself. This construction is used in the numerical checks of Sec.~\ref{s:qnm:computer}.
+The two continuations do not agree on the negative imaginary axis: for $\omega = -\mathrm{i}\sigma$, $\sigma>0$, the solution is recessive along the directions of the left half-plane $\mathrm{Re}\, r<0$, which is reached from the upper half-plane in the first case and from the lower one in the second case, i.e. by passing on different sides of the singular points $r=0$ and $r=2m$,
+and the solutions of the radial equation are not single-valued around these points, nor around infinity [cf. the factor $r^{2\mathrm{i}m\omega}$ in (\ref{e:ode:RW_infinity}), which reflects the logarithm in $r_*$]. For $m=0$, on the contrary, $\mathrm{e}^{-\mathrm{i}\omega r} R^{\rm up}_\omega$ is a polynomial in $1/r$ (Example~\ref{x:ode:RW_infinity}) and there is no cut:
+the cut is a genuine effect of the black hole. This construction of the continuation is used in the numerical checks of Sec.~\ref{s:qnm:computer}.
 
-As a consequence of Property~\ref{p:qnm:R_up_cont}, the Wronskian $\mathscr{W}(\omega)$ and, for fixed $(x,x')$, the Green function $G_\omega(x,x')$ are defined on the cut plane $\mathscr{D}$; $\mathscr{W}$ is holomorphic there and $G_\omega(x,x')$ is meromorphic, its poles being the zeros of $\mathscr{W}$. Let us then deform the contour of integration in (\ref{e:qnm:psi_Green})
+As a consequence of Property~\ref{p:qnm:R_up_cont}, the Wronskian $\mathscr{W}(\omega)$ and, for fixed $(x,x')$, the Green function $G_\omega(x,x')$ are defined on the cut plane $\mathscr{D}$; $\mathscr{W}$ is holomorphic there and $G_\omega(x,x')$ is meromorphic, its poles being among the zeros of $\mathscr{W}$. Let us then deform the contour of integration in (\ref{e:qnm:psi_Green})
 into a large half-circle in the lower half-plane, which has to wrap around the cut (Fig.~\ref{f:qnm:contour}). By the residue theorem, $\psi$ splits into three contributions:
 \begin{enumerate}
-\item the sum of the residues at the poles of $G_\omega$ located inside the contour: a pole at $\omega=\omega_n$ contributes a term proportional to $\mathrm{e}^{-\mathrm{i}\omega_n t}$, which oscillates at the frequency $\mathrm{Re}\, \omega_n$ and is damped at the rate $|\mathrm{Im}\, \omega_n|$: this is the ringdown;
+\item the sum of the residues at the poles of $G_\omega$ located inside the contour: a pole at $\omega=\omega_n$, assumed to be simple, contributes a term proportional to $\mathrm{e}^{-\mathrm{i}\omega_n t}$, which oscillates at the frequency $\mathrm{Re}\, \omega_n$ and is damped at the rate $|\mathrm{Im}\, \omega_n|$: this is the ringdown;
 \item the integral along the two sides of the cut, which involves the discontinuity of $G_\omega$ across the negative imaginary axis; we shall see in Sec.~\fwdref{s:qnm:tails}{4.7} that it gives rise to the power-law tail;
-\item the integral along the large half-circle, which accounts for the prompt response.
+\item the integral along the large half-circle, which accounts for the prompt response\stated.
 \end{enumerate}
 This decomposition, due to Leaver \cite{Leave86}, is the conceptual framework of the whole chapter. It must be taken with some care: the convergence of the sum over the poles and the behaviour of the integral over the half-circle when its radius tends to infinity depend on $t$, $x$ and on the initial data;
 in particular, the quasinormal modes do not form a complete set in which arbitrary data could be expanded at $t=0$. We shall return to this point in Sec.~\fwdref{s:qnm:excitation}{4.8}.
@@ -192,7 +201,7 @@ in particular, the quasinormal modes do not form a complete set in which arbitra
 \end{tikzpicture}}
 \caption[]{\label{f:qnm:contour} \small
 Complex frequency plane: original contour of the inverse Laplace transform (\ref{e:qnm:psi_Green}) (solid line), deformed contour (dashed line), branch cut of the Green function along the negative imaginary axis and poles of the Green function (dots), located at the quasinormal frequencies $\omega_n$ and $-\overline{\omega_n}$
-(the positions correspond to the gravitational modes $\ell=2$ of Table~\ref{t:qnm:freq}).}
+(schematic drawing, the two axes having different scales; the positions correspond to the first five gravitational modes $\ell=2$, the first three of which are listed in Table~\ref{t:qnm:freq}).}
 \end{figure}
 
 \section{Quasinormal modes} \label{s:qnm:def}
@@ -205,7 +214,7 @@ where $R^{\rm in}_\omega$ and $R^{\rm up}_\omega$ are the analytic continuations
 \be \label{e:qnm:QNM}
     \psi(t,x) = \mathrm{e}^{-\mathrm{i}\omega t} R^{\rm in}_\omega(x) ,
 \ee
-in which $R^{\rm in}_\omega$ is proportional to $R^{\rm up}_\omega$.
+in which $R^{\rm in}_\omega$ is proportional to $R^{\rm up}_\omega$. More generally, for a potential $V$ such that the Jost solutions admit analytic continuations to some domain of the lower half-plane, the quasinormal frequencies of $V$ are the zeros of the continuation of $\mathscr{W}$.
 \end{tdef}
 Loosely speaking, a quasinormal mode is a mode solution that is \emph{purely ingoing at the horizon and purely outgoing at infinity}: no wave comes out of the (past) horizon and no wave comes from infinity. One must however keep in mind that, for $\mathrm{Im}\, \omega<0$, these boundary conditions cannot be imposed naively on the asymptotic behaviour of the solution for $x\to\pm\infty$
 (Remark~\ref{r:ode:non_unique}): at the horizon, they mean that the solution is smooth across the future event horizon (Example~\ref{x:ode:RW_horizon}); at infinity, they are defined by the analytic continuation of Property~\ref{p:qnm:R_up_cont}.
@@ -230,14 +239,14 @@ Since $\mathscr{D}$ is connected, the two functions coincide on $\mathscr{D}$.
 
 \emph{4.} Let $\mathrm{Im}\, \omega>0$, $R^{\rm in}_\omega$ and $R^{\rm up}_\omega$ be the Jost solutions for the potential $V^{(2)}_\ell$ and $\mathsf{C}_+ = \D/\D x + \mathsf{W}_\ell$ be the operator (\ref{e:psc:def_C}). By Property~\ref{p:psc:Chandra}, $\tilde{R} := \mathsf{C}_+ R^{\rm in}_\omega$ is a solution of the radial equation for the potential $V^{\rm Z}_\ell$.
 Since $\mathsf{W}_\ell\to\beta_\ell$, $\mathsf{W}_\ell'\to 0$ and $V^{(2)}_\ell\to 0$ for $x\to-\infty$, we have $\mathrm{e}^{\mathrm{i}\omega x} \tilde{R} = \mathrm{e}^{\mathrm{i}\omega x} ( {R^{\rm in}_\omega}' + \mathsf{W}_\ell R^{\rm in}_\omega ) \to \beta_\ell - \mathrm{i}\omega$ and, using ${R^{\rm in}_\omega}'' = ( V^{(2)}_\ell - \omega^2 ) R^{\rm in}_\omega$,
-$\mathrm{e}^{\mathrm{i}\omega x} \tilde{R}' = \mathrm{e}^{\mathrm{i}\omega x} [ ( V^{(2)}_\ell - \omega^2 + \mathsf{W}_\ell' ) R^{\rm in}_\omega + \mathsf{W}_\ell {R^{\rm in}_\omega}' ] \to - \omega^2 - \mathrm{i}\omega\beta_\ell = - \mathrm{i}\omega ( \beta_\ell - \mathrm{i}\omega )$. Since $\beta_\ell - \mathrm{i}\omega\neq 0$ ($\beta_\ell$ is real and $\mathrm{Im}\, \omega>0$),
-the uniqueness of the Jost solution implies $\mathsf{C}_+ R^{\rm in}_\omega = ( \beta_\ell - \mathrm{i}\omega ) R^{\rm in, Z}_\omega$, where the superscript Z refers to the Zerilli potential. In the same way, $\mathsf{C}_+ R^{\rm up}_\omega = ( \beta_\ell + \mathrm{i}\omega ) R^{\rm up, Z}_\omega$.
+$\mathrm{e}^{\mathrm{i}\omega x} \tilde{R}' = \mathrm{e}^{\mathrm{i}\omega x} [ ( V^{(2)}_\ell - \omega^2 + \mathsf{W}_\ell' ) R^{\rm in}_\omega + \mathsf{W}_\ell {R^{\rm in}_\omega}' ] \to - \omega^2 - \mathrm{i}\omega\beta_\ell = - \mathrm{i}\omega ( \beta_\ell - \mathrm{i}\omega )$. Since $\beta_\ell - \mathrm{i}\omega\neq 0$ ($\beta_\ell>0$ and $\mathrm{Im}\, \omega>0$),
+the uniqueness of the Jost solution implies $\mathsf{C}_+ R^{\rm in}_\omega = ( \beta_\ell - \mathrm{i}\omega ) R^{\rm in, Z}_\omega$, where the superscript Z refers to the Zerilli potential. In the same way, for $\omega\neq\mathrm{i}\beta_\ell$, $\mathsf{C}_+ R^{\rm up}_\omega = ( \beta_\ell + \mathrm{i}\omega ) R^{\rm up, Z}_\omega$ (if $\omega=\mathrm{i}\beta_\ell$, $\mathsf{C}_+ R^{\rm up}_\omega$ decays faster than $\mathrm{e}^{\mathrm{i}\omega x}$ and this relation is replaced by $0=0$ at leading order; this value is excluded below).
 Now, for any two solutions $R_1$ and $R_2$ of the Regge-Wheeler radial equation, a direct computation using $R_j'' = ( V^{(2)}_\ell - \omega^2 ) R_j$ and $V^{(2)}_\ell = \mathsf{W}_\ell^2 - \mathsf{W}_\ell' - \beta_\ell^2$ [Eq.~(\ref{e:psc:V_W})] gives
 \be \label{e:qnm:Wr_Chandra}
     \mathrm{Wr}[ \mathsf{C}_+ R_1, \mathsf{C}_+ R_2 ] = \left( \mathsf{W}_\ell^2 - \mathsf{W}_\ell' - V^{(2)}_\ell + \omega^2 \right) \mathrm{Wr}[ R_1, R_2 ] = \left( \beta_\ell^2 + \omega^2 \right) \mathrm{Wr}[ R_1, R_2 ] .
 \ee
 Applied to $R^{\rm in}_\omega$ and $R^{\rm up}_\omega$, this yields $( \beta_\ell - \mathrm{i}\omega ) ( \beta_\ell + \mathrm{i}\omega ) \, \mathscr{W}^{\rm Z}(\omega) = ( \beta_\ell^2 + \omega^2 ) \, \mathscr{W}(\omega)$, i.e. $\mathscr{W}^{\rm Z}(\omega) = \mathscr{W}(\omega)$ for $\mathrm{Im}\, \omega>0$, $\omega\neq\mathrm{i}\beta_\ell$.
-By analytic continuation, the equality holds on $\mathscr{D}$.
+Both sides being holomorphic on the connected set $\mathscr{D}$, the equality holds on $\mathscr{D}$.
 \end{proof}
 
 \begin{remark}
@@ -245,11 +254,11 @@ The frequency $\omega = -\mathrm{i}\beta_\ell$, at which the factor $\beta_\ell^
 Whether it should be counted as a quasinormal frequency is a subtle question, studied by Maassen van den Brink \cite{Maass00}.
 \end{remark}
 
-Property~\ref{p:qnm:properties} allows us to restrict the search for quasinormal frequencies to the quadrant $\mathrm{Re}\, \omega>0$, $\mathrm{Im}\, \omega<0$, and to the Regge-Wheeler potentials. In this quadrant, the quasinormal frequencies of given $(s,\ell)$ are labelled by an integer $n\in\mathbb{N}$, the \defin{overtone number}\index{overtone}, by decreasing imaginary part:
+Property~\ref{p:qnm:properties} allows us to restrict the search for quasinormal frequencies to the quadrant $\mathrm{Re}\, \omega>0$, $\mathrm{Im}\, \omega<0$, and to the Regge-Wheeler potentials. Numerical computations (Sec.~\ref{s:qnm:Leaver}) show that, in this quadrant, the quasinormal frequencies of given $(s,\ell)$ form an infinite sequence, with distinct imaginary parts\stated. They are labelled by an integer $n\in\mathbb{N}$, the \defin{overtone number}\index{overtone}, by decreasing imaginary part:
 \[
     0 > \mathrm{Im}\, \omega_{0} > \mathrm{Im}\, \omega_{1} > \mathrm{Im}\, \omega_{2} > \cdots
 \]
-The least damped mode, $n=0$, is called the \defin{fundamental mode}; when needed, we write $\omega_{s\ell n}$.
+The least damped mode, $n=0$, is called the \defin{fundamental mode}; when needed, we write $\omega_{s\ell n}$. (Many authors include the algebraically special frequency $-\mathrm{i}\beta_\ell$ in the list, which shifts the labels of the modes that are more damped than it by one unit, i.e. those with $n\geq 8$ for $\ell=2$.)
 
 \paragraph{Spatial behaviour of the quasinormal modes.} For $x\to-\infty$, a quasinormal mode (\ref{e:qnm:QNM}) behaves as $\mathrm{e}^{-\mathrm{i}\omega(t+x)}$ and, for $x\to+\infty$, as a constant times $\mathrm{e}^{-\mathrm{i}\omega(t-x)}$. Since $\mathrm{Im}\, \omega<0$, its modulus grows exponentially at both ends of any hypersurface $t=\mathrm{const}$:
 \be
@@ -268,15 +277,15 @@ Before turning to the Schwarzschild potentials, for which the quasinormal freque
     V_{\rm PT}(x) := \frac{V_0}{\cosh^2(\alpha x)} ,
 \ee
 where $V_0>0$ and $\alpha>0$ are two constants. It is integrable and positive, so that the results of Sec.~\ref{s:qnm:Laplace} apply. Since it decays exponentially at both ends, $|V_{\rm PT}(x)| \leq 4 V_0 \mathrm{e}^{-2\alpha|x|}$, both $R^{\rm in}_\omega$ and $R^{\rm up}_\omega$ are holomorphic in $\omega$ in the half-plane $\mathrm{Im}\, \omega > -\alpha$
-(Property~\ref{p:ode:Jost_strip}): there is no branch cut and no tail for this potential.
+(Property~\ref{p:ode:Jost_strip}); moreover, the potential being even, $R^{\rm up}_\omega(x) = R^{\rm in}_\omega(-x)$.
 
 \begin{tprop}{quasinormal modes of the P\"oschl-Teller potential}{qnm:PT}
-For the potential (\ref{e:qnm:V_PT}) with $V_0 > \alpha^2/4$, one has, with $\nu := \sqrt{V_0/\alpha^2 - 1/4}$ and $\xi := ( 1 + \mathrm{e}^{-2\alpha x} )^{-1}$,
+For the potential (\ref{e:qnm:V_PT}) with $V_0 > \alpha^2/4$, one has, for $\mathrm{Im}\, \omega>-\alpha$ and $\omega\neq 0$, with $\nu := \sqrt{V_0/\alpha^2 - 1/4}$ and $\xi := ( 1 + \mathrm{e}^{-2\alpha x} )^{-1}$,
 \begin{align}
     & R^{\rm in}_\omega(x) = \left[ \xi (1-\xi) \right]^{-\mathrm{i}\omega/(2\alpha)} F\left( \frac{1}{2} - \frac{\mathrm{i}\omega}{\alpha} + \mathrm{i}\nu , \, \frac{1}{2} - \frac{\mathrm{i}\omega}{\alpha} - \mathrm{i}\nu ; \, 1 - \frac{\mathrm{i}\omega}{\alpha} ; \, \xi \right) , \label{e:qnm:PT_R_in} \\
     & A^{\rm in}_\omega = \frac{ \Gamma\left( 1 - \frac{\mathrm{i}\omega}{\alpha} \right) \Gamma\left( - \frac{\mathrm{i}\omega}{\alpha} \right) }{ \Gamma\left( \frac{1}{2} - \frac{\mathrm{i}\omega}{\alpha} + \mathrm{i}\nu \right) \Gamma\left( \frac{1}{2} - \frac{\mathrm{i}\omega}{\alpha} - \mathrm{i}\nu \right) } , \label{e:qnm:PT_A_in}
 \end{align}
-where $F$ is the hypergeometric function (\ref{e:ode:def_F}), and the zeros of $A^{\rm in}_\omega$ are the quasinormal frequencies
+where $F$ is the hypergeometric function (\ref{e:ode:def_F}). The right-hand side of (\ref{e:qnm:PT_A_in}) is a meromorphic function of $\omega\in\mathbb{C}$, whose zeros are the quasinormal frequencies
 \be \label{e:qnm:PT_QNM}
     \encadre{ \omega_n^\pm = \pm \sqrt{ V_0 - \frac{\alpha^2}{4} } - \mathrm{i} \, \alpha \left( n + \frac{1}{2} \right) } , \qquad n\in\mathbb{N} .
 \ee
@@ -294,7 +303,7 @@ where $u$ obeys the hypergeometric equation of parameters
     a = \frac{1}{2} - \frac{\mathrm{i}\omega}{\alpha} + \mathrm{i}\nu , \qquad b = \frac{1}{2} - \frac{\mathrm{i}\omega}{\alpha} - \mathrm{i}\nu , \qquad c = 1 - \frac{\mathrm{i}\omega}{\alpha} .
 \]
 The function $R$ defined by the right-hand side of (\ref{e:qnm:PT_R_in}) is thus a solution of the radial equation. For $x\to-\infty$, $\xi \sim \mathrm{e}^{2\alpha x}\to 0$, hence $\mathrm{e}^{\mathrm{i}\omega x} R \to 1$, and $\mathrm{e}^{\mathrm{i}\omega x} R' \to -\mathrm{i}\omega$ as well, since $\D/\D x = 2\alpha\xi(1-\xi) \, \D/\D\xi$.
-For $\mathrm{Im}\, \omega\geq 0$ and $\omega\neq 0$, we conclude that $R = R^{\rm in}_\omega$, by the uniqueness of the Jost solution. For $x\to+\infty$, $1-\xi\sim\mathrm{e}^{-2\alpha x}\to 0$ and the behaviour of $R^{\rm in}_\omega$ is given by the connection formula (\ref{e:ode:connection_1}),
+For $\mathrm{Im}\, \omega\geq 0$ and $\omega\neq 0$, we conclude that $R = R^{\rm in}_\omega$, by the uniqueness of the Jost solution; this extends to $\mathrm{Im}\, \omega>-\alpha$ by analytic continuation, the right-hand side of (\ref{e:qnm:PT_R_in}) being holomorphic in $\omega$ as long as $c = 1-\mathrm{i}\omega/\alpha$ is not a non-positive integer. For $x\to+\infty$, $1-\xi\sim\mathrm{e}^{-2\alpha x}\to 0$ and the behaviour of $R^{\rm in}_\omega$ is given by the connection formula (\ref{e:ode:connection_1}),
 in which $c-a-b = \mathrm{i}\omega/\alpha$: for $\omega$ real and non-zero,
 \begin{align*}
     R^{\rm in}_\omega & \simeq (1-\xi)^{-\mathrm{i}\omega/(2\alpha)} \left[ \frac{\Gamma(c)\Gamma(c-a-b)}{\Gamma(c-a)\Gamma(c-b)} + \frac{\Gamma(c)\Gamma(a+b-c)}{\Gamma(a)\Gamma(b)} \, (1-\xi)^{\mathrm{i}\omega/\alpha} \right] \\
@@ -304,7 +313,8 @@ the same holding for the derivatives. The coefficient of $\mathrm{e}^{-\mathrm{i
 it is thus a meromorphic function, with poles at $\omega = -\mathrm{i}\alpha N$, $N\in\mathbb{N}$. Since $\omega A^{\rm in}_\omega = \mathscr{W}(\omega)/(2\mathrm{i})$ is holomorphic for $\mathrm{Im}\, \omega>-\alpha$, the equality (\ref{e:qnm:PT_A_in}) extends from the real axis to this half-plane by analytic continuation.
 Since the Gamma function has no zero, $A^{\rm in}_\omega$ vanishes iff $a$ or $b$ is a pole of $\Gamma$, i.e. iff $1/2 - \mathrm{i}\omega/\alpha \pm \mathrm{i}\nu = -n$ with $n\in\mathbb{N}$, which is equivalent to (\ref{e:qnm:PT_QNM}).
 \end{proof}
-For $n=0$, the frequencies (\ref{e:qnm:PT_QNM}) lie in the half-plane $\mathrm{Im}\, \omega>-\alpha$ where the Jost solutions have been defined; for $n\geq 1$, they are zeros of the meromorphic continuation of $A^{\rm in}_\omega$ provided by (\ref{e:qnm:PT_A_in}).
+For $n=0$, the frequencies (\ref{e:qnm:PT_QNM}) lie in the half-plane $\mathrm{Im}\, \omega>-\alpha$ where the Jost solutions have been defined; for $n\geq 1$, they are zeros of the meromorphic continuation of $A^{\rm in}_\omega$ provided by (\ref{e:qnm:PT_A_in}). Note that (\ref{e:qnm:PT_R_in}) and $R^{\rm up}_\omega(x) = R^{\rm in}_\omega(-x)$ continue the Jost solutions,
+hence the Green function, to meromorphic functions of $\omega$ in the whole complex plane: contrary to the Schwarzschild case, there is no branch cut.
 At a quasinormal frequency, $a=-n$ or $b=-n$ and the hypergeometric series in (\ref{e:qnm:PT_R_in}) reduces to a polynomial of degree $n$ in $\xi$: the mode function is $[ \xi(1-\xi) ]^{-\mathrm{i}\omega/(2\alpha)} = [ 2\cosh(\alpha x) ]^{\mathrm{i}\omega/\alpha}$ times a polynomial in $\xi$, which displays the exponential growth at both ends discussed above.
 The spectrum (\ref{e:qnm:PT_QNM}) is strikingly simple: the real part of the frequency is fixed by the height of the barrier (corrected by its width) and the damping rates are equally spaced multiples of the parameter $\alpha$ that measures the curvature of the potential at its maximum, since $V_{\rm PT}''(0) = -2\alpha^2 V_0$.
 We shall see that the Schwarzschild spectrum shares these features for the lowest overtones. Fitting the height and the curvature at the maximum of a Schwarzschild potential by those of a P\"oschl-Teller potential is actually a quick way to estimate the fundamental quasinormal frequencies \cite{FerraM84}.
@@ -314,7 +324,7 @@ We shall see that the Schwarzschild spectrum shares these features for the lowes
 \subsection{Series expansion of the ``in'' solution}
 
 We consider the radial equation with the Regge-Wheeler potential $V^{(s)}_\ell$, written in terms of $r$ as in (\ref{e:ode:RW_r}). We have seen in Example~\ref{x:ode:RW_points} that it has two regular singular points, $r=0$ and $r=2m$, and an irregular singular point at $r=\infty$.
-The Frobenius series (\ref{e:ode:R_in_Frobenius}) represents $R^{\rm in}_\omega$ only for $r<4m$. Leaver's idea \cite{Leave85} is to use instead a series in powers of the variable
+The Frobenius series (\ref{e:ode:R_in_Frobenius}) represents $R^{\rm in}_\omega$ only for $r<4m$. Leaver's idea \cite{Leave85}, inspired by a 1934 work of Jaff\'e on the hydrogen molecular ion, is to use instead a series in powers of the variable
 \be \label{e:qnm:def_u}
     u := \frac{r-2m}{r} = 1 - \frac{2m}{r} ,
 \ee
@@ -371,7 +381,7 @@ The recurrence relation (\ref{e:qnm:Leaver_rec}) is of the type (\ref{e:ode:ttrr
 
 \subsection{Behaviour of the coefficients and quasinormal frequencies}
 
-The expansion (\ref{e:qnm:Leaver_series}) holds for any frequency. What distinguishes a quasinormal frequency is the behaviour of the sum of the series for $u\to 1$, i.e. at infinity, which is governed by the behaviour of the coefficients $a_k$ for $k\to+\infty$.
+The expansion (\ref{e:qnm:Leaver_series}) holds for any frequency other than the exceptional values $-\mathrm{i}N/(4m)$. What distinguishes a quasinormal frequency is the behaviour of the sum of the series for $u\to 1$, i.e. at infinity, which is governed by the behaviour of the coefficients $a_k$ for $k\to+\infty$.
 Dividing (\ref{e:qnm:Leaver_rec}) by $k^2 a_k$, we get $( \alpha_k/k^2 ) \, a_{k+1}/a_k + \beta_k/k^2 + ( \gamma_k/k^2 ) \, a_{k-1}/a_k = 0$, where $\alpha_k/k^2\to 1$, $\beta_k/k^2\to -2$ and $\gamma_k/k^2\to 1$. The characteristic equation $t^2 - 2t + 1 = 0$ has the double root $t=1$:
 we are in the case where the theorem of Perron quoted in Sec.~\ref{s:ode:recurrence} does not apply. Let us then search for solutions such that
 \be \label{e:qnm:ratio_ansatz}
@@ -382,25 +392,26 @@ and the term of order $k^{-3/2}$ is $-c_1 ( 2c_1^2 - 4c_2 + 4\rho - 3 )/2$ (Sec.
 \be \label{e:qnm:ratio_asympt}
     \encadre{ \frac{a_{k+1}}{a_k} = 1 \pm \frac{\sqrt{2\rho}}{\sqrt{k}} + \frac{2\rho - 3/4}{k} + \cdots } \qquad\mbox{i.e.}\qquad a_k \propto k^{\rho - 3/4} \, \mathrm{e}^{\pm 2\sqrt{2\rho k}} \left[ 1 + \bigO\left( k^{-1/2} \right) \right] ,
 \ee
-the second form following from $\ln a_k = \sum_{j<k} \ln ( a_{j+1}/a_j )$ and $\sum_{j<k} j^{-1/2} = 2\sqrt{k} + \bigO(1)$. It can be shown\stated\ that the recurrence relation indeed has two independent solutions with these asymptotic behaviours \cite{Leave85,Gauts67}.
-Choosing the determination of the square root such that $\mathrm{Re}\, \sqrt{2\rho} > 0$ --- which is possible iff $\rho$ is not a negative real number, i.e. iff $\omega\in\mathscr{D}$ --- the solution with the lower sign, which decays as $\mathrm{e}^{-2\,\mathrm{Re}\sqrt{2\rho k}}$ up to a power of $k$, is the minimal solution in the sense of Definition~\ref{d:ode:minimal},
+the second form following from $\ln a_k = \sum_{j<k} \ln ( a_{j+1}/a_j )$, $\ln( 1 + c_1 j^{-1/2} + c_2 j^{-1} ) = c_1 j^{-1/2} + ( c_2 - c_1^2/2 ) j^{-1} + \bigO( j^{-3/2} )$, $c_2 - c_1^2/2 = \rho - 3/4$, $\sum_{j<k} j^{-1/2} = 2\sqrt{k} + \bigO(1)$ and $\sum_{j<k} j^{-1} = \ln k + \bigO(1)$.
+It can be shown\stated\ that the recurrence relation indeed has two independent solutions with these asymptotic behaviours \cite{Leave85}.
+Choosing the determination of the square root such that $\mathrm{Re}\, \sqrt{2\rho} > 0$ --- which is possible iff $\rho\not\in(-\infty,0]$, i.e. iff $\omega\in\mathscr{D}$ --- the solution with the lower sign, which decays as $\mathrm{e}^{-2\,\mathrm{Re}\sqrt{2\rho k}}$ up to a power of $k$, is the minimal solution in the sense of Definition~\ref{d:ode:minimal},
 the solutions with the upper sign being dominant. The link with the boundary condition at infinity is the following:
 \begin{itemize}
 \item if $(a_k)$ is the minimal solution, the series $\sum a_k$ converges absolutely, so that $y(u)$ has a finite limit for $u\to 1$ and (\ref{e:qnm:Leaver_series}) behaves at infinity as $r^{-\rho} \mathrm{e}^{-\rho r/(2m)} = r^{2\mathrm{i}m\omega} \mathrm{e}^{\mathrm{i}\omega r}$, which is the behaviour of $R^{\rm up}_\omega$;
 \item if $(a_k)$ is dominant, the growth of the coefficients as $\mathrm{e}^{2\sqrt{2\rho k}}$ reflects an essential singularity of $y$ at $u=1$: the terms of the series $\sum_k \mathrm{e}^{2\sqrt{2\rho k}} u^k$ are maximal for $\sqrt{k} \simeq \sqrt{2\rho}/(1-u)$, where they are of order $\exp[ 2\rho/(1-u) ] = \exp( \rho r/m ) = \mathrm{e}^{-2\mathrm{i}\omega r}$.
 Multiplied by the prefactor of (\ref{e:qnm:Leaver_series}), this gives a term in $\mathrm{e}^{-\mathrm{i}\omega r}$, i.e. a component along the solution that is ingoing at infinity.
 \end{itemize}
-This heuristic argument leads to the following criterion, which we state without proof\stated\ \cite{Leave85}; it is confirmed by the numerical checks of Sec.~\ref{s:qnm:computer}, where the zeros of the Wronskian $\mathscr{W}$ are computed independently of any series expansion.
+This heuristic argument leads to the following criterion, which we state without proof\stated\ \cite{Leave85}; it is confirmed by the numerical checks of Sec.~\ref{s:qnm:computer}, where the zeros of the Wronskian $\mathscr{W}$ are computed independently of Leaver's series.
 
 \begin{tprop}{Leaver's criterion}{qnm:Leaver}
-A frequency $\omega\in\mathscr{D}$ is a quasinormal frequency for the Regge-Wheeler potential $V^{(s)}_\ell$ iff the sequence $(a_k)$ defined by (\ref{e:qnm:Leaver_rec})-(\ref{e:qnm:Leaver_coef}) is a minimal solution of the three-term recurrence relation, i.e., by Pincherle's theorem [Eq.~(\ref{e:ode:Leaver_cf})], iff
+A frequency $\omega\in\mathscr{D}$ with $\mathrm{Im}\, \omega\leq 0$ [so that $\alpha_k\neq 0$ and $\gamma_k\neq 0$ for all $k$, as required in (\ref{e:ode:ttrr_Leaver})] is a quasinormal frequency for the Regge-Wheeler potential $V^{(s)}_\ell$ iff the sequence $(a_k)$ defined by (\ref{e:qnm:Leaver_rec})-(\ref{e:qnm:Leaver_coef}) is a minimal solution of the three-term recurrence relation, i.e., by Pincherle's theorem [Eq.~(\ref{e:ode:Leaver_cf})], iff
 \be \label{e:qnm:Leaver_cf}
     \encadre{ \beta_0 - \cfrac{\alpha_0\gamma_1}{\beta_1 - \cfrac{\alpha_1\gamma_2}{\beta_2 - \cfrac{\alpha_2\gamma_3}{\beta_3 - \cdots}}} = 0 } ,
 \ee
 where $\alpha_k$, $\beta_k$ and $\gamma_k$ are the functions of $\rho = -2\mathrm{i}m\omega$ given by (\ref{e:qnm:Leaver_coef}).
 \end{tprop}
 Equation~(\ref{e:qnm:Leaver_cf}) is a transcendental equation for $\omega$, which is solved numerically: the continued fraction is truncated at some large order $K$, the remainder being approximated by means of (\ref{e:qnm:ratio_asympt}) with the lower sign, it is evaluated from the bottom to the top
-and the roots are searched by a standard algorithm, such as the secant method, starting from an approximate value. By Pincherle's theorem, (\ref{e:qnm:Leaver_cf}) is equivalent to any of its \emph{inversions}, obtained by writing that $a_{n+1}/a_n$ computed from the first $n$ equations is equal to its expression as an infinite continued fraction:
+and the roots are searched by a standard algorithm, such as the secant method, starting from an approximate value. By Pincherle's theorem, (\ref{e:qnm:Leaver_cf}) is equivalent to any of its \emph{inversions} (provided that the denominators involved do not vanish, i.e. $a_k\neq 0$ for $k\leq n$), obtained by writing that $a_{n+1}/a_n$ computed from the first $n$ equations is equal to its expression as an infinite continued fraction:
 \be \label{e:qnm:Leaver_cf_inv}
     \beta_n - \cfrac{\alpha_{n-1}\gamma_n}{\beta_{n-1} - \cfrac{\alpha_{n-2}\gamma_{n-1}}{\beta_{n-2} - \cdots - \cfrac{\alpha_0\gamma_1}{\beta_0}}} = \cfrac{\alpha_n\gamma_{n+1}}{\beta_{n+1} - \cfrac{\alpha_{n+1}\gamma_{n+2}}{\beta_{n+2} - \cdots}} .
 \ee
@@ -439,26 +450,27 @@ These features are explained by the WKB analysis of the next section.
 
 \subsection{Quasinormal modes of a parabolic barrier}
 
-All the potentials considered in this chapter have a single maximum, located near $r=3m$ (Sec.~\ref{s:psc:potential}). Let $x_0$ be the value of $x=r_*$ at the maximum and
+Thanks to the isospectrality, we may restrict ourselves to the Regge-Wheeler potentials. They have a single maximum on $(2m,+\infty)$, located near $r=3m$ (Sec.~\ref{s:psc:potential}). Let $x_0$ be the value of $x=r_*$ at the maximum and
 \be
-    V_0 := V(x_0) > 0 \qand V_0'' := \left. \dderd{V}{x} \right| _{x=x_0} < 0 .
+    V_0 := V(x_0) > 0 \qand V_0'' := \left. \dderd{V}{x} \right| _{x=x_0} .
 \ee
+We assume that the maximum is non-degenerate: $V_0''<0$. This is the case for all the values of $(s,\ell)$ of Table~\ref{t:qnm:freq} (Sec.~\ref{s:qnm:computer}) and for $\ell$ large enough (Sec.~\ref{s:qnm:eikonal}).
 Near the maximum, $V(x) \simeq V_0 + \frac{1}{2} V_0'' (x-x_0)^2$. The radial equation with the potential replaced by this parabola can be solved exactly:
 
 \begin{tprop}{quasinormal modes of the inverted harmonic oscillator}{qnm:IHO}
-Let $\mathsf{a}>0$ and $E\in\mathbb{C}$. The equation
+Let $\mathsf{a}>0$ and $\varepsilon\in\mathbb{C}$. The equation
 \be \label{e:qnm:IHO}
-    \dderd{R}{x} + \left( E + \mathsf{a}^2 x^2 \right) R = 0
+    \dderd{R}{x} + \left( \varepsilon + \mathsf{a}^2 x^2 \right) R = 0
 \ee
 has a solution of the form $R = \mathrm{e}^{\mathrm{i}\mathsf{a}x^2/2} P(x)$, where $P$ is a polynomial of degree $n$, iff
 \be \label{e:qnm:IHO_E}
-    E = - \mathrm{i} \, \mathsf{a} \, (2n+1) .
+    \varepsilon = - \mathrm{i} \, \mathsf{a} \, (2n+1) .
 \ee
 \end{tprop}
 
 \begin{proof}
-For $R = \mathrm{e}^{\mathrm{i}\mathsf{a}x^2/2} P$, we have $R'' = \mathrm{e}^{\mathrm{i}\mathsf{a}x^2/2} [ P'' + 2\mathrm{i}\mathsf{a} x P' + ( \mathrm{i}\mathsf{a} - \mathsf{a}^2 x^2 ) P ]$, so that (\ref{e:qnm:IHO}) is equivalent to $P'' + 2\mathrm{i}\mathsf{a} x P' + ( \mathrm{i}\mathsf{a} + E ) P = 0$.
-For $P = \sum_{j=0}^n c_j x^j$ with $c_n\neq 0$, the coefficient of $x^j$ in the left-hand side is $(j+2)(j+1) c_{j+2} + [ \mathrm{i}\mathsf{a} (2j+1) + E ] c_j$ (with $c_{n+1} = c_{n+2} = 0$). The coefficient of $x^n$ vanishes iff $E = -\mathrm{i}\mathsf{a}(2n+1)$.
+For $R = \mathrm{e}^{\mathrm{i}\mathsf{a}x^2/2} P$, we have $R'' = \mathrm{e}^{\mathrm{i}\mathsf{a}x^2/2} [ P'' + 2\mathrm{i}\mathsf{a} x P' + ( \mathrm{i}\mathsf{a} - \mathsf{a}^2 x^2 ) P ]$, so that (\ref{e:qnm:IHO}) is equivalent to $P'' + 2\mathrm{i}\mathsf{a} x P' + ( \mathrm{i}\mathsf{a} + \varepsilon ) P = 0$.
+For $P = \sum_{j=0}^n c_j x^j$ with $c_n\neq 0$, the coefficient of $x^j$ in the left-hand side is $(j+2)(j+1) c_{j+2} + [ \mathrm{i}\mathsf{a} (2j+1) + \varepsilon ] c_j$ (with $c_{n+1} = c_{n+2} = 0$). The coefficient of $x^n$ vanishes iff $\varepsilon = -\mathrm{i}\mathsf{a}(2n+1)$.
 The other coefficients then vanish iff $(j+2)(j+1) c_{j+2} = 2\mathrm{i}\mathsf{a} (n-j) c_j$ for $0\leq j<n$, which determines $c_{n-2}, c_{n-4}, \ldots$ from $c_n$ and imposes $c_{n-1} = c_{n-3} = \cdots = 0$ (from $j=n-1$, since $c_{n+1}=0$, and then by descending induction).
 \end{proof}
 The solutions of Property~\ref{p:qnm:IHO} are the analogues, for a potential barrier, of the bound states of the harmonic oscillator, to which they are related by the substitution $\mathsf{a}\mapsto\mathrm{i}\mathsf{a}$. Their phase is $\mathsf{a}x^2/2$, so that the local wave number $\mathsf{a}x$ is positive for $x>0$ and negative for $x<0$:
@@ -467,29 +479,31 @@ One can show that the other solutions of (\ref{e:qnm:IHO}), which are expressed 
 
 \subsection{The Schutz-Will formula}
 
-Applying Property~\ref{p:qnm:IHO} with $E = \omega^2 - V_0$ and $\mathsf{a}^2 = -V_0''/2$ leads to the lowest-order WKB approximation of the quasinormal frequencies, obtained by Schutz and Will \cite{SchutW85}:
+Applying Property~\ref{p:qnm:IHO} with $\varepsilon = \omega^2 - V_0$ and $\mathsf{a}^2 = -V_0''/2$ leads to the lowest-order WKB approximation of the quasinormal frequencies, obtained by Schutz and Will \cite{SchutW85}:
 \be \label{e:qnm:Schutz_Will}
-    \encadre{ \omega_n^2 \simeq V_0 - \mathrm{i} \left( n + \frac{1}{2} \right) \sqrt{ - 2 V_0'' } } .
+    \encadre{ \omega_n^2 \simeq V_0 - \mathrm{i} \left( n + \frac{1}{2} \right) \sqrt{ - 2 V_0'' } } \qquad ( \mathrm{Re}\, \omega_n > 0 ) ,
 \ee
-The replacement of the potential by its osculating parabola is legitimate if the mode function is essentially determined by the region near the maximum where the parabolic approximation holds, the solution being continued on both sides by the Liouville-Green functions (\ref{e:ode:LG_functions}), which are purely outgoing waves.
-We shall not attempt to justify this rigorously\stated; the systematic WKB treatment, which matches the Liouville-Green solutions across the two turning points close to $x_0$ and yields corrections to (\ref{e:qnm:Schutz_Will}) involving higher derivatives of $V$ at the maximum, is due to Iyer and Will \cite{IyerW87}.
+the frequencies with $\mathrm{Re}\, \omega<0$ corresponding to the complex conjugate solutions $\mathrm{e}^{-\mathrm{i}\mathsf{a}x^2/2} \, \overline{P}$, with $\varepsilon = +\mathrm{i}\mathsf{a}(2n+1)$.
+The replacement of the potential by its osculating parabola is legitimate if the mode function is essentially determined by the region near the maximum where the parabolic approximation holds, the solution being continued on both sides by the Liouville-Green functions (\ref{e:ode:LG_functions}), used here formally for complex $Q = \omega^2 - V$, which are purely outgoing waves.
+We shall not attempt to justify this rigorously\stated: Schutz and Will obtained (\ref{e:qnm:Schutz_Will}) by matching the Liouville-Green solutions across the two turning points close to $x_0$; the extension of this WKB treatment to higher orders, which yields corrections involving higher derivatives of $V$ at the maximum, is due to Iyer and Will \cite{IyerW87}.
 The accuracy of (\ref{e:qnm:Schutz_Will}) can be judged from the last column of Table~\ref{t:qnm:freq}: for the fundamental gravitational modes, the relative error on $\omega$ is $7\%$ for $\ell=2$, $3\%$ for $\ell=3$ and less than $2\%$ for $\ell=4$; it worsens for the overtones and for small $\ell$.
 For the P\"oschl-Teller potential, for which $V_0''=-2\alpha^2 V_0$, (\ref{e:qnm:Schutz_Will}) gives $\omega_n^2 \simeq V_0 - \mathrm{i}(2n+1)\alpha\sqrt{V_0}$, to be compared with the square of the exact result (\ref{e:qnm:PT_QNM}): $\omega_n^2 = V_0 - \mathrm{i}(2n+1)\alpha\sqrt{V_0-\alpha^2/4} - \alpha^2 ( n^2 + n + 1/2 )$;
 the two expressions agree when $\sqrt{V_0}\gg (n+1)\alpha$.
 
 \subsection{Eikonal limit: quasinormal modes and the photon sphere} \label{s:qnm:eikonal}
 
-The WKB approximation becomes accurate in the limit $\ell\to+\infty$, called the \defin{eikonal limit}\index{eikonal limit}, in which it takes a remarkably simple form. Let $L := \ell + 1/2$. From (\ref{e:psc:V_s}), with $\ell(\ell+1) = L^2 - 1/4$,
+The WKB approximation is expected to become accurate in the limit $\ell\to+\infty$ at fixed $n$, called the \defin{eikonal limit}\index{eikonal limit}, in which it takes a remarkably simple form. Let $\tilde\ell := \ell + 1/2$. From (\ref{e:psc:V_s}), with $\ell(\ell+1) = \tilde\ell^2 - 1/4$,
 \be
-    V^{(s)}_\ell = L^2 \, h(r) + \bigO(1) , \qquad h(r) := \frac{f}{r^2} = \frac{1}{r^2} - \frac{2m}{r^3} ,
+    V^{(s)}_\ell = \tilde\ell^2 \, h(r) + \bigO(1) , \qquad h(r) := \frac{f}{r^2} = \frac{1}{r^2} - \frac{2m}{r^3} ,
 \ee
-the remainder being independent of $\ell$. The function $h$ is maximal at $r=3m$, where $h = 1/(27m^2)$ and $\D^2 h/\D x^2 = f^2 \, \D^2 h/\D r^2 = (1/9) \times ( 6/r^4 - 24m/r^5 ) = - 2/(729 m^4)$ [since $\D h/\D r = 0$ there, only the second derivative with respect to $r$ contributes].
-Hence $V_0 = L^2/(27m^2) + \bigO(1)$ and $\sqrt{-2V_0''} = 2L/(27m^2) + \bigO(L^{-1})$, and (\ref{e:qnm:Schutz_Will}) becomes $\omega_n^2 \simeq [ L^2 - \mathrm{i}(2n+1) L ]/(27m^2) + \bigO(1)$, i.e.
+the remainder being a function of $r$ independent of $\ell$, bounded as well as its derivatives with respect to $x$. The function $h$ is maximal at $r=3m$, where $h = 1/(27m^2)$ and $\D^2 h/\D x^2 = f^2 \, \D^2 h/\D r^2 = (1/9) \times ( 6/r^4 - 24m/r^5 ) = - 2/(729 m^4)$ [since $\D h/\D r = 0$ there, only the second derivative with respect to $r$ contributes].
+Since the derivative of $V^{(s)}_\ell$ vanishes at its maximum and $\D^2 h/\D x^2\neq 0$ at $r=3m$, the position of the maximum differs from $r=3m$ by $\bigO(\tilde\ell^{-2})$ only. Hence $V_0 = \tilde\ell^2/(27m^2) + \bigO(1)$, $V_0'' = -2\tilde\ell^2/(729m^4) + \bigO(1)$ and $\sqrt{-2V_0''} = 2\tilde\ell/(27m^2) + \bigO(\tilde\ell^{-1})$,
+so that (\ref{e:qnm:Schutz_Will}) becomes $\omega_n^2 \simeq [ \tilde\ell^2 - \mathrm{i}(2n+1) \tilde\ell ]/(27m^2) + \bigO(1)$, i.e., taking the square root,
 \be \label{e:qnm:eikonal}
-    \encadre{ \omega_{s\ell n} \simeq \frac{1}{3\sqrt{3}\, m} \left[ \ell + \frac{1}{2} - \mathrm{i} \left( n + \frac{1}{2} \right) \right] } \qquad (\ell\gg 1) .
+    \encadre{ \omega_{s\ell n} \simeq \frac{1}{3\sqrt{3}\, m} \left[ \ell + \frac{1}{2} - \mathrm{i} \left( n + \frac{1}{2} \right) \right] } \qquad (\ell\to+\infty \ \mbox{at fixed}\ n) .
 \ee
-With $1/(3\sqrt{3}\, m) = 0.19245/m$, this accounts for the trends observed on Table~\ref{t:qnm:freq}. Formula (\ref{e:qnm:eikonal}) has a transparent geometrical interpretation in terms of the null geodesics of Schwarzschild spacetime, studied in \IChap{s:gis}.
-Recall that a null geodesic in the equatorial plane, with conserved energy $E$ and angular momentum $\mathscr{L}$, obeys $\D t/\D\lambda = E/f$, $\D\ph/\D\lambda = \mathscr{L}/r^2$ and $(\D r/\D\lambda)^2 = E^2 - \mathscr{L}^2 f/r^2$ (\ISec{s:gis:null_eff_pot}), so that, in terms of the impact parameter $b := \mathscr{L}/E$,
+This formula has the same status as (\ref{e:qnm:Schutz_Will}), from which it is derived\stated; the comparison with the frequencies computed by Leaver's method shows that its error is of order $1/\ell$ (Sec.~\ref{s:qnm:computer}). With $1/(3\sqrt{3}\, m) = 0.19245/m$, it accounts for the trends observed on Table~\ref{t:qnm:freq}. Formula (\ref{e:qnm:eikonal}) has a transparent geometrical interpretation in terms of the null geodesics of Schwarzschild spacetime, studied in \IChap{s:gis}.
+Recall that, along a null geodesic in the equatorial plane, the components $-p_t$ and $p_\ph$ of the 4-momentum $\w{p}$ are conserved; denoting by $b$ their ratio $p_\ph/(-p_t)$, the \emph{impact parameter}, the relations $p^t = -p_t/f$, $p^\ph = p_\ph/r^2$ and $\w{p}\cdot\w{p}=0$, i.e. $-f (p^t)^2 + f^{-1} (p^r)^2 + r^2 (p^\ph)^2 = 0$, yield (cf. \ISec{s:gis:null_eff_pot})
 \be \label{e:qnm:null_geod}
     \derd{\ph}{t} = b \, h(r) \qand \left( \derd{r}{t} \right) ^2 = f^2 \left[ 1 - b^2 h(r) \right] .
 \ee
@@ -501,9 +515,9 @@ $( \D\,\delta r/\D t )^2 = \delta r^2/(27m^2)$ at leading order, whence $\delta 
 \end{itemize}
 Formula (\ref{e:qnm:eikonal}) can therefore be written
 \be \label{e:qnm:eikonal_geom}
-    \encadre{ \omega_{s\ell n} \simeq \left( \ell + \frac{1}{2} \right) \Omega_{\rm c} - \mathrm{i} \left( n + \frac{1}{2} \right) \lambda_{\rm c} } \qquad (\ell\gg 1) .
+    \encadre{ \omega_{s\ell n} \simeq \left( \ell + \frac{1}{2} \right) \Omega_{\rm c} - \mathrm{i} \left( n + \frac{1}{2} \right) \lambda_{\rm c} } \qquad (\ell\to+\infty \ \mbox{at fixed}\ n) .
 \ee
-In the eikonal limit, a quasinormal mode can be pictured as a wave packet orbiting the black hole on the photon sphere, with $\ell + 1/2$ wavelengths fitting along the circumference, and slowly leaking away, towards the horizon and towards infinity, at the rate fixed by the instability of the circular photon orbit \cite{Goebe72,FerraM84,CardoMBWZ09}.
+In the eikonal limit, a quasinormal mode can be pictured as a wave packet orbiting the black hole on the photon sphere, with an angular frequency $\tilde\ell \, \Omega_{\rm c}$ ($\tilde\ell = \ell+1/2$ playing the role of the angular momentum, as usual in semiclassical approximations), and slowly leaking away, towards the horizon and towards infinity, at the rate fixed by the instability of the circular photon orbit \cite{Goebe72,FerraM84,CardoMBWZ09}.
 For the Schwarzschild black hole, $\Omega_{\rm c}$ and $\lambda_{\rm c}$ happen to coincide; we shall see in Chap.~\fwdref{s:rin}{8} that the correspondence (\ref{e:qnm:eikonal_geom}) extends to the Kerr black hole, where the two quantities differ and a third one, the precession frequency of the spherical photon orbits, enters.
 
 %%% PART 2 (highly damped modes, tails, excitation, hyperboloidal slicings, pseudospectrum) to be inserted here
@@ -515,8 +529,9 @@ The computations of this chapter are checked, and the numerical results are prod
 \item checks the identity (\ref{e:qnm:Wr_Chandra});
 \item checks the reduction of the P\"oschl-Teller radial equation to the hypergeometric equation, the fact that the functions (\ref{e:qnm:PT_R_in}) at the frequencies (\ref{e:qnm:PT_QNM}) are solutions with the behaviour $\mathrm{e}^{\mp\mathrm{i}\omega x}$ for $x\to\mp\infty$, and formula (\ref{e:qnm:PT_A_in}) through the identity $|A^{\rm in}_\omega|^2 - |A^{\rm out}_\omega|^2 = 1$ for real $\omega$;
 \item derives the equation (\ref{e:qnm:Leaver_ODE}) from the Regge-Wheeler equation, checks the recurrence coefficients (\ref{e:qnm:Leaver_coef}) and the expansion leading to (\ref{e:qnm:ratio_asympt});
-\item solves (\ref{e:qnm:Leaver_cf_inv}) for the frequencies of Table~\ref{t:qnm:freq} and compares 18 of them with the values published in Refs.~\cite{Leave85,BertiCS09} (agreement to the six published decimals);
+\item solves (\ref{e:qnm:Leaver_cf_inv}) for the 36 frequencies of Table~\ref{t:qnm:freq} and compares 17 of them (as well as $\omega_{223}$) with reference values with six decimals taken from the literature \cite{Leave85,BertiCS09}: the agreement is within $10^{-6}$ on $2m\omega$;
+it also checks the normalization factor of (\ref{e:qnm:Leaver_series}) against the Frobenius series (\ref{e:ode:R_in_Frobenius}) and the behaviour (\ref{e:qnm:ratio_asympt}) of the coefficients, for a dominant and for a minimal solution;
 \item computes the zeros of the Wronskian $\mathscr{W}(\omega)$ by a method that is independent of Leaver's series: $R^{\rm in}_\omega$ is evaluated at $r=3m$ from the Frobenius series (\ref{e:ode:R_in_Frobenius}), while $R^{\rm up}_\omega$ is obtained by integrating the radial equation along the path $r = 3m + \mathrm{i}y$ of the complex $r$-plane,
-from $y=70m$, where the asymptotic expansion (\ref{e:ode:R_up_expansion}) is used, down to $y=0$, in accordance with the construction described after Property~\ref{p:qnm:R_up_cont}; the zeros agree with the roots of (\ref{e:qnm:Leaver_cf}) within $2\times 10^{-7}/m$ for the six modes tested, which supports both Property~\ref{p:qnm:R_up_cont} and Property~\ref{p:qnm:Leaver};
-\item checks Property~\ref{p:qnm:IHO} for $n\leq 3$, the values of $h$ and of its second derivative at $r=3m$, the expansion of $1-b_{\rm c}^2 h$, and evaluates (\ref{e:qnm:Schutz_Will}); it also checks (\ref{e:qnm:eikonal}) against Leaver's method for $\ell=20$ and $\ell=40$.
+from $y=70m$, where the asymptotic expansion (\ref{e:ode:R_up_expansion}) is used, down to $y=0$, in accordance with the construction described after Property~\ref{p:qnm:R_up_cont}; the zeros agree with the roots of (\ref{e:qnm:Leaver_cf}) within $2\times 10^{-7}/m$ for the six modes tested (Regge-Wheeler potentials, $\mathrm{Re}\, \omega>0$), which supports both Property~\ref{p:qnm:R_up_cont} and Property~\ref{p:qnm:Leaver};
+\item checks Property~\ref{p:qnm:IHO} for $n\leq 3$, the values of $h$ and of its second derivative at $r=3m$, the expansion of $1-b_{\rm c}^2 h$, and evaluates (\ref{e:qnm:Schutz_Will}), checking $V_0''<0$ for all the entries of Table~\ref{t:qnm:freq}; it also compares (\ref{e:qnm:eikonal}) with the frequencies given by Leaver's method for $\ell=20$ and $\ell=40$, $n\leq 2$, $s\in\{0,2\}$ (the difference decreases as $1/\ell$), and checks the numerical values quoted in Sec.~\ref{s:qnm:results}.
 \end{itemize}
