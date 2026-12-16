@@ -19,14 +19,14 @@ We consider the homogeneous linear second-order differential equation
 \be \label{e:ode:ODE}
     \dderd{w}{z} + p(z) \, \derd{w}{z} + q(z) \, w = 0 ,
 \ee
-where the unknown $w$ and the coefficients $p$ and $q$ are complex-valued functions of a variable $z$, which is either real or complex. We recall the following classical results, which are proved in textbooks on differential equations, e.g. Chaps.~1 and 3 of Ref.~\cite{CoddiL55}:
+where the unknown $w$ and the coefficients $p$ and $q$ are complex-valued functions of a variable $z$, which is either real or complex. We recall, without proof, the following classical results\stated, which are established in textbooks on differential equations, e.g. Chaps.~1 and 3 of Ref.~\cite{CoddiL55}:
 \begin{itemize}
-\item \emph{Real variable:} if $p$ and $q$ are continuous on an interval $I\subset\R$, then for any $z_0\in I$ and any $(w_0,w_1)\in\mathbb{C}^2$, there exists a unique function $w$ of class $C^2$ on $I$ that obeys (\ref{e:ode:ODE}), $w(z_0) = w_0$ and $w'(z_0) = w_1$.
-\item \emph{Complex variable:} if $p$ and $q$ are holomorphic on a simply connected open subset $D\subset\mathbb{C}$, then for any $z_0\in D$ and any $(w_0,w_1)\in\mathbb{C}^2$, there exists a unique holomorphic function $w$ on $D$ that obeys (\ref{e:ode:ODE}), $w(z_0) = w_0$ and $w'(z_0) = w_1$.
+\item \emph{Real variable:} if $p$ and $q$ are continuous on an interval $I\subset\R$, then for any $z_0\in I$ and any $(c_0,c_1)\in\mathbb{C}^2$, there exists a unique function $w$ of class $C^2$ on $I$ that obeys (\ref{e:ode:ODE}), $w(z_0) = c_0$ and $w'(z_0) = c_1$.
+\item \emph{Complex variable:} if $p$ and $q$ are holomorphic on a simply connected open subset $D\subset\mathbb{C}$, then for any $z_0\in D$ and any $(c_0,c_1)\in\mathbb{C}^2$, there exists a unique holomorphic function $w$ on $D$ that obeys (\ref{e:ode:ODE}), $w(z_0) = c_0$ and $w'(z_0) = c_1$.
 If $D$ is not simply connected, any solution defined near $z_0$ can be continued analytically along any path in $D$ starting from $z_0$, the result being a solution that depends only on the homotopy class of the path; the solutions are then in general multivalued functions on $D$.
-\item \emph{Dependence on a parameter:} if, in addition, $p$, $q$, $w_0$ and $w_1$ are holomorphic functions of a complex parameter $\lambda$, with $p$ and $q$ continuous in $(z,\lambda)$, then for each $z$, the value $w(z)$ of the solution is a holomorphic function of $\lambda$.
+\item \emph{Dependence on a parameter:} if, in either of the two preceding settings, $p$, $q$, $c_0$ and $c_1$ are in addition holomorphic functions of a complex parameter $\lambda$, with $p$ and $q$ continuous in $(z,\lambda)$, then for each $z$, the values $w(z)$ and $w'(z)$ of the solution and of its derivative are holomorphic functions of $\lambda$.
 \end{itemize}
-In both cases, the solutions of (\ref{e:ode:ODE}) form a complex vector space of dimension 2, since the map $w\mapsto (w(z_0),w'(z_0))$ is an isomorphism onto $\mathbb{C}^2$. The \defin{Wronskian}\index{Wronskian} of two solutions $w_1$ and $w_2$ is the function
+For a real variable as well as for a complex one, the solutions of (\ref{e:ode:ODE}) form a complex vector space of dimension 2, since the map $w\mapsto (w(z_0),w'(z_0))$ is an isomorphism onto $\mathbb{C}^2$. The \defin{Wronskian}\index{Wronskian} of two solutions $w_1$ and $w_2$ is the function
 \be \label{e:ode:def_Wr}
     \mathrm{Wr}[w_1,w_2] := w_1 \, \derd{w_2}{z} - w_2 \, \derd{w_1}{z} .
 \ee
@@ -71,7 +71,7 @@ Let us show by induction that $\phi_n$ is well defined, continuous on $(a,b)\tim
     | \phi_n(x,\lambda) | \leq H \, \frac{\varkappa(x)^n}{n!} .
 \ee
 This holds for $n=0$ by (\ref{e:ode:Volterra_bounds}). If it holds for $n$, then the integrand in the definition of $\phi_{n+1}$ is bounded in modulus by $k(x') H \varkappa(x')^n / n!$, which is integrable on $(a,b)$ and independent of $(x,\lambda)$; hence the integral converges and, by the dominated convergence theorem
-[applied to the integrand extended by zero for $x'>x$, which is a continuous function of $(x,\lambda)$ for each fixed $x'\neq x$], $\phi_{n+1}$ is continuous. Moreover
+[applied to the integrand extended by zero for $x'>x$: for each fixed $x'$, it is a function of $(x,\lambda)$ that is continuous at any point $(x_1,\lambda_1)$ with $x_1\neq x'$, so that, at a given point $(x_1,\lambda_1)$, the continuity holds for all $x'$ but one], $\phi_{n+1}$ is continuous. Moreover
 \[
     | \phi_{n+1}(x,\lambda) | \leq H \int_a^x \varkappa'(x') \, \frac{\varkappa(x')^n}{n!} \, \D x' = H \, \frac{\varkappa(x)^{n+1}}{(n+1)!} ,
 \]
@@ -108,7 +108,7 @@ Let $V:\R\to\mathbb{C}$ be a continuous function such that $\int_{-\infty}^0 |V(
 \ee
 \item the function $\phi(x) := \mathrm{e}^{\mathrm{i}\omega x} R^{\rm in}_\omega(x)$ is, for any $c\in\R$, the unique bounded continuous solution on $(-\infty,c)$ of the integral equation
 \be \label{e:ode:Jost_Volterra}
-    \phi(x) = 1 + \int_{-\infty}^x K_\omega(x-x') \, V(x') \, \phi(x') \, \D x' , \quad K_\omega(s) := \frac{\mathrm{e}^{2\mathrm{i}\omega s} - 1}{2\mathrm{i}\omega} = \int_0^s \mathrm{e}^{2\mathrm{i}\omega s'} \D s' ,
+    \phi(x) = 1 + \int_{-\infty}^x K_\omega(x-x') \, V(x') \, \phi(x') \, \D x' , \quad\mbox{with}\quad K_\omega(\tau) := \frac{\mathrm{e}^{2\mathrm{i}\omega\tau} - 1}{2\mathrm{i}\omega} ,
 \ee
 and it obeys, with $\nu(x) := \int_{-\infty}^x |V(x')| \, \D x'$,
 \be \label{e:ode:Jost_bound}
@@ -126,9 +126,9 @@ with the properties deduced from the above ones by the change $x\mapsto -x$.
 The functions $R^{\rm in}_\omega$ and $R^{\rm up}_\omega$ are called \defin{Jost solutions}\index{Jost solution} of (\ref{e:ode:Schrodinger}). For $\mathrm{Im}\, \omega > 0$, $R^{\rm in}_\omega$ decays exponentially for $x\to-\infty$ and $R^{\rm up}_\omega$ decays exponentially for $x\to+\infty$.
 
 \begin{proof}
-\emph{Step 1: the integral equation.} For $s\geq 0$ and $\mathrm{Im}\, \omega\geq 0$, $| \mathrm{e}^{2\mathrm{i}\omega s} | = \mathrm{e}^{-2 s\, \mathrm{Im}\, \omega} \leq 1$, hence
+\emph{Step 1: the integral equation.} For $\tau\geq 0$ and $\mathrm{Im}\, \omega\geq 0$, $| \mathrm{e}^{2\mathrm{i}\omega\tau} | = \mathrm{e}^{-2 \tau\, \mathrm{Im}\, \omega} \leq 1$, hence
 \be \label{e:ode:K_bound}
-    | K_\omega(s) | \leq \frac{1}{|\omega|} \qquad (s\geq 0, \ \mathrm{Im}\, \omega\geq 0, \ \omega\neq 0) .
+    | K_\omega(\tau) | \leq \frac{1}{|\omega|} \qquad (\tau\geq 0, \ \mathrm{Im}\, \omega\geq 0, \ \omega\neq 0) .
 \ee
 Lemma~\ref{p:ode:Volterra} thus applies to (\ref{e:ode:Jost_Volterra}) on any interval $(a,b) = (-\infty,c)$, with $\Lambda = \{\omega\}$, $h=1$, $H=1$ and $k(x') = |V(x')|/|\omega|$: there exists a unique bounded continuous solution $\phi$ on $(-\infty,c)$.
 By uniqueness, the solutions for different values of $c$ agree on their common domain, so that $\phi$ is defined on $\R$; (\ref{e:ode:Volterra_estimate}) gives the first inequality in (\ref{e:ode:Jost_bound}), which implies $|\phi(x')| \leq \exp( \nu(x)/|\omega| )$ for $x'\leq x$, since $\nu$ is non-decreasing.
@@ -147,8 +147,8 @@ The equation (\ref{e:ode:Schrodinger}) is equivalent to $\phi'' - 2\mathrm{i}\om
 \[
     \mathrm{e}^{-2\mathrm{i}\omega x} \phi'(x) - \mathrm{e}^{-2\mathrm{i}\omega x_0} \phi'(x_0) = \int_{x_0}^x \mathrm{e}^{-2\mathrm{i}\omega x'} \, V(x') \, \phi(x') \, \D x' .
 \]
-For $x_0 \leq 0$, $| \mathrm{e}^{-2\mathrm{i}\omega x_0} | = \mathrm{e}^{2 x_0 \mathrm{Im}\, \omega} \leq 1$; letting $x_0\to-\infty$, the second term of the left-hand side tends to zero and we obtain (\ref{e:ode:Jost_dphi}). Let then $\psi(x) := 1 + \int_{-\infty}^x K_\omega(x-x') V(x') \phi(x') \, \D x'$.
-As in Step~2, $\psi' = \int_{-\infty}^x \mathrm{e}^{2\mathrm{i}\omega(x-x')} V \phi \, \D x' = \phi'$, so that $\psi - \phi$ is constant. Since both $\psi$ and $\phi$ tend to $1$ for $x\to-\infty$ [for $\psi$, this follows from (\ref{e:ode:K_bound})], $\psi = \phi$: $\phi$ is a bounded solution of (\ref{e:ode:Jost_Volterra}) on any interval $(-\infty,c)$,
+For $x_0 \leq 0$, $| \mathrm{e}^{-2\mathrm{i}\omega x_0} | = \mathrm{e}^{2 x_0 \mathrm{Im}\, \omega} \leq 1$; letting $x_0\to-\infty$, the second term of the left-hand side tends to zero and we obtain (\ref{e:ode:Jost_dphi}). Let then $\chi(x) := 1 + \int_{-\infty}^x K_\omega(x-x') V(x') \phi(x') \, \D x'$.
+As in Step~2, $\chi' = \int_{-\infty}^x \mathrm{e}^{2\mathrm{i}\omega(x-x')} V \phi \, \D x' = \phi'$, so that $\chi - \phi$ is constant. Since both $\chi$ and $\phi$ tend to $1$ for $x\to-\infty$ [for $\chi$, this follows from (\ref{e:ode:K_bound})], $\chi = \phi$: $\phi$ is a bounded solution of (\ref{e:ode:Jost_Volterra}) on any interval $(-\infty,c)$,
 hence it coincides with the function constructed in Step~1. This proves points~1 and 2.
 
 \emph{Step 4: dependence on $\omega$.} For $\delta>0$, let $\Lambda_\delta := \{ \omega\in\mathbb{C}, \ \mathrm{Im}\, \omega\geq 0, \ |\omega| \geq \delta \}$. The kernel $K_\omega(x-x') V(x')$ is continuous in $(x,x',\omega)$, holomorphic in $\omega$ and bounded by $|V(x')|/\delta$ for $\omega\in\Lambda_\delta$.
@@ -164,7 +164,7 @@ iff $\tilde{R}(x) := R(-x)$ is a solution of the equation with the potential $\t
 
 \begin{remark}
 The integral equation (\ref{e:ode:Jost_Volterra}) is nothing but the result of the method of variation of constants applied to (\ref{e:ode:Schrodinger}) written as $R'' + \omega^2 R = V R$, the right-hand side being treated as a source:
-$R(x) = \mathrm{e}^{-\mathrm{i}\omega x} + \int_{-\infty}^x \omega^{-1} \sin[ \omega (x-x') ] \, V(x') R(x') \, \D x'$, with $\mathrm{e}^{\mathrm{i}\omega s} \sin (\omega s) / \omega = K_\omega(s)$. The successive terms $\phi_n$ of the series constructed in the proof of Lemma~\ref{p:ode:Volterra} constitute the \emph{Born series} of scattering theory.
+$R(x) = \mathrm{e}^{-\mathrm{i}\omega x} + \int_{-\infty}^x \omega^{-1} \sin[ \omega (x-x') ] \, V(x') R(x') \, \D x'$, with $\mathrm{e}^{\mathrm{i}\omega\tau} \sin (\omega\tau) / \omega = K_\omega(\tau)$. The successive terms $\phi_n$ of the series constructed in the proof of Lemma~\ref{p:ode:Volterra} constitute the \emph{Born series} of scattering theory.
 \end{remark}
 
 \subsection{Exponentially decaying potentials and analytic continuation in frequency} \label{s:ode:Jost_strip}
@@ -184,8 +184,8 @@ For any $\omega$ in this half-plane (including $\omega=0$), the function $R^{\rm
 \end{tprop}
 
 \begin{proof}
-Let $0<\mu<\kappa$, $\Lambda_\mu := \{ \omega\in\mathbb{C}, \ \mathrm{Im}\, \omega > -\mu \}$ and $c\in\R$. The function $K_\omega(s) = \int_0^s \mathrm{e}^{2\mathrm{i}\omega s'} \D s'$ is holomorphic in $\omega\in\mathbb{C}$ (with $K_0(s) = s$) and, for $s\geq 0$ and $\omega\in\Lambda_\mu$,
-$| K_\omega(s) | \leq \int_0^s \mathrm{e}^{-2 s' \mathrm{Im}\, \omega} \, \D s' \leq s \, \mathrm{e}^{2\mu s}$. Since $s\mapsto s \, \mathrm{e}^{2\mu s}$ is increasing, we get, for $x'\leq x < c$,
+Let $0<\mu<\kappa$, $\Lambda_\mu := \{ \omega\in\mathbb{C}, \ \mathrm{Im}\, \omega > -\mu \}$ and $c\in\R$. The function $K_\omega(\tau)$ defined in (\ref{e:ode:Jost_Volterra}) is equal to $\int_0^\tau \mathrm{e}^{2\mathrm{i}\omega\tau'} \D\tau'$; it is thus holomorphic in $\omega\in\mathbb{C}$ (with $K_0(\tau) = \tau$) and, for $\tau\geq 0$ and $\omega\in\Lambda_\mu$,
+$| K_\omega(\tau) | \leq \int_0^\tau \mathrm{e}^{-2 \tau' \mathrm{Im}\, \omega} \, \D\tau' \leq \tau \, \mathrm{e}^{2\mu\tau}$. Since $\tau\mapsto\tau \, \mathrm{e}^{2\mu\tau}$ is increasing, we get, for $x'\leq x < c$,
 \[
     | K_\omega(x-x') \, V(x') | \leq k_c(x') := (c - x') \, \mathrm{e}^{2\mu(c-x')} \, |V(x')| .
 \]
@@ -198,7 +198,7 @@ For $\mathrm{Im}\, \omega\geq 0$ and $\omega\neq 0$, $\phi$ coincides with the f
 
 \begin{remark} \label{r:ode:non_unique}
 For $\mathrm{Im}\, \omega < 0$, the conditions (\ref{e:ode:Jost_in}) no longer characterize $R^{\rm in}_\omega$. Indeed, for $-\kappa < \mathrm{Im}\, \omega < 0$, the function $R^{\rm in}_{-\omega}$ is a solution of (\ref{e:ode:Schrodinger}) as well (the equation depends only on $\omega^2$) and
-$\mathrm{e}^{\mathrm{i}\omega x} R^{\rm in}_{-\omega} \sim \mathrm{e}^{2\mathrm{i}\omega x}$ tends to zero for $x\to-\infty$, as well as $\mathrm{e}^{\mathrm{i}\omega x} {R^{\rm in}_{-\omega}}'$, since $| \mathrm{e}^{2\mathrm{i}\omega x} | = \mathrm{e}^{-2x\, \mathrm{Im}\, \omega}$. Hence any solution $R^{\rm in}_\omega + \alpha R^{\rm in}_{-\omega}$, with $\alpha\in\mathbb{C}$, obeys (\ref{e:ode:Jost_in}).
+$\mathrm{e}^{\mathrm{i}\omega x} R^{\rm in}_{-\omega} = \mathrm{e}^{2\mathrm{i}\omega x} \times ( \mathrm{e}^{-\mathrm{i}\omega x} R^{\rm in}_{-\omega} )$ tends to zero for $x\to-\infty$, as well as $\mathrm{e}^{\mathrm{i}\omega x} {R^{\rm in}_{-\omega}}'$, since $| \mathrm{e}^{2\mathrm{i}\omega x} | = \mathrm{e}^{-2x\, \mathrm{Im}\, \omega}$ and the factors in parentheses have finite limits, by (\ref{e:ode:Jost_in}) for $-\omega$. Hence any solution $R^{\rm in}_\omega + \eta R^{\rm in}_{-\omega}$, with $\eta\in\mathbb{C}$, obeys (\ref{e:ode:Jost_in}).
 In the lower half-plane, the ``ingoing'' solution is singled out by the analytic continuation with respect to $\omega$, not by its asymptotic behaviour for $x\to-\infty$. We shall see in Example~\ref{x:ode:RW_horizon} that, for the Schwarzschild black hole, it can also be characterized by a regularity property at the horizon.
 \end{remark}
 
@@ -244,6 +244,16 @@ Evaluating $\mathrm{Wr}[ R^{\rm in}_\omega, R^{\rm up}_\omega ]$ in the limit $x
 \emph{4.} The estimates follow from (\ref{e:ode:A_in_out}), $-1/(2\mathrm{i}\omega) = \mathrm{i}/(2\omega)$ and the above bounds on $\phi-1$ and $\phi$.
 \end{proof}
 
+The relation $\mathrm{Wr}[ R^{\rm in}_\omega, R^{\rm up}_\omega ] = 2\mathrm{i}\omega A^{\rm in}_\omega$ allows one to extend the definition of $A^{\rm in}_\omega$ to complex frequencies: for a continuous integrable potential $V$ and for $\mathrm{Im}\, \omega\geq 0$, $\omega\neq 0$, we set
+\be \label{e:ode:A_in_complex}
+    \encadre{ A^{\rm in}_\omega := \frac{ \mathrm{Wr}[ R^{\rm in}_\omega, R^{\rm up}_\omega ] }{ 2\mathrm{i}\omega } } .
+\ee
+By point~3 of Property~\ref{p:ode:Jost}, $\omega\mapsto A^{\rm in}_\omega$ is continuous on $\{ \mathrm{Im}\, \omega\geq 0, \ \omega\neq 0 \}$ and holomorphic on the upper half-plane. If $V$ is real, point~4 of the same property gives $\overline{ \mathrm{Wr}[ R^{\rm in}_\omega, R^{\rm up}_\omega ] } = \mathrm{Wr}[ R^{\rm in}_{-\bar\omega}, R^{\rm up}_{-\bar\omega} ]$, hence
+\be \label{e:ode:A_in_sym}
+    A^{\rm in}_{-\bar\omega} = \overline{ A^{\rm in}_\omega } .
+\ee
+For $\mathrm{Im}\, \omega>0$, $A^{\rm in}_\omega = 0$ iff $R^{\rm in}_\omega$ and $R^{\rm up}_\omega$ are proportional, i.e. iff (\ref{e:ode:Schrodinger}) has a non-zero solution that decays exponentially at both ends of the real line.
+
 \subsection{Application to the Schwarzschild black hole} \label{s:ode:Jost_Schw}
 
 Let us show that the above results apply to the potentials of Chap.~\ref{s:psc}, with $x = r_*$. From (\ref{e:psc:tortoise}), $r/(2m) - 1 = \exp[ (r_* - r)/(2m) ]$, so that $f = 1 - 2m/r$ obeys, for any $r>2m$,
@@ -285,7 +295,7 @@ A point $z_0\in\mathbb{C}$ is called
 \item a \defin{regular singular point}\index{regular singular point}\index{singular point!regular --} iff it is not an ordinary point and the functions $(z-z_0) \, p(z)$ and $(z-z_0)^2 q(z)$ are holomorphic in a neighbourhood of $z_0$ (i.e. $p$ has at most a simple pole and $q$ at most a double pole at $z_0$);
 \item an \defin{irregular singular point}\index{irregular singular point}\index{singular point!irregular --} iff it is an isolated singularity of $p$ or $q$ and is neither an ordinary point nor a regular singular point.
 \end{itemize}
-The \emph{point at infinity} is said to be an ordinary point, a regular singular point or an irregular singular point of (\ref{e:ode:ODE}) iff $\zeta=0$ is such a point for the equation obtained by the change of variable $\zeta = 1/z$. An equation of which all the singular points, including the point at infinity,
+The \emph{point at infinity} is said to be an ordinary point, a regular singular point or an irregular singular point of (\ref{e:ode:ODE}) iff $\zeta=0$ is such a point for the equation obtained by the change of variable $\zeta = 1/z$. An equation whose coefficients $p$ and $q$ are holomorphic on $\mathbb{C}$ minus a finite set of points and of which all the singular points, including the point at infinity,
 are regular is called a \defin{Fuchsian equation}\index{Fuchsian equation}.
 \end{tdef}
 Let us make explicit the condition at infinity. Setting $w(z) = W(\zeta)$ with $\zeta = 1/z$, we have $\D w/\D z = - \zeta^2 \, \D W/\D\zeta$ and $\D^2 w/\D z^2 = \zeta^4 \, \D^2 W/\D\zeta^2 + 2\zeta^3 \, \D W/\D\zeta$, so that (\ref{e:ode:ODE}) is equivalent to
@@ -357,7 +367,8 @@ Furthermore $w_1^2 = z^{2\alpha_1} g_2(z)$, where $g_2$ is holomorphic for $|z|<
     v'(z) = z^{-1-N} \, \frac{g_1(z)}{g_2(z)} = \sum_{n=0}^{\infty} c_n z^{n-1-N} \ \ (c_0 = 1), \quad\mbox{hence}\quad v(z) = c_N \ln z + \sum_{n\neq N} \frac{c_n}{n-N} \, z^{n-N} .
 \]
 Multiplying by $w_1 = z^{\alpha_2+N} \sum_n a_n z^n$ gives (\ref{e:ode:Frobenius_log}) with $C = c_N$ and a power series $\sum b_n z^n$ convergent for $|z|<\delta_1$, such that $b_0 = - 1/N$ if $N\geq 1$, while $C = c_0 = 1$ and $b_0 = 0$ if $N=0$.
-That the series $\sum b_n z^n$ actually converges for $|z|<\delta$ follows from the fact that $z^{-\alpha_2} ( w_2 - C w_1 \ln z )$ can be continued analytically along any path in the punctured disc $0<|z|<\delta$, as $w_1$ and $w_2$ can, and that the result is single-valued, since it is so near $z=0$.
+That the series $\sum b_n z^n$ actually converges for $|z|<\delta$ follows from the fact that $z^{-\alpha_2} ( w_2 - C w_1 \ln z )$ can be continued analytically along any path in the punctured disc $0<|z|<\delta$, as $w_1$ and $w_2$ can, and that the result is single-valued, since it is so near $z=0$ (any closed path in the punctured disc is homotopic to a closed path contained in $0<|z|<\delta_1$). One thus gets a holomorphic function on the punctured disc $0<|z|<\delta$, which coincides near $z=0$ with the sum of the power series $\sum b_n z^n$;
+its singularity at $z=0$ is therefore removable and its Taylor series at $0$, which is $\sum b_n z^n$, converges for $|z|<\delta$.
 \end{proof}
 
 \begin{remark}
@@ -365,10 +376,23 @@ An ordinary point is a special case of Property~\ref{p:ode:Frobenius}, with $p_0
 In the case of a genuine singular point with $\alpha_1 - \alpha_2 \in \{1,2,\ldots\}$, the constant $C$ in (\ref{e:ode:Frobenius_log}) may or may not vanish, depending on the equation.
 \end{remark}
 
-\begin{remark} \label{r:ode:Frobenius_param}
-If $p$ and $q$ depend holomorphically on a parameter $\lambda$, the singular point being fixed, then the exponents and the coefficients $a_n$ given by (\ref{e:ode:Frobenius_rec}) depend on $\lambda$ as well. In the above proof of convergence, the constants $M$ and $n_0$ can be chosen uniformly for $\lambda$ in any compact set on which
-$I(\alpha+n)\neq 0$ for all $n\geq 1$. The Frobenius solution of exponent $\alpha(\lambda)$, divided by $z^{\alpha(\lambda)}$, is then a holomorphic function of $\lambda$, as a locally uniform limit of holomorphic functions, in any open set where $\alpha(\lambda)$ is holomorphic and $I(\alpha+n)\neq 0$ for all $n\geq 1$.
-\end{remark}
+The following complement will be used to control the dependence of the solutions on the frequency.
+
+\begin{tlemma}{Frobenius solution depending on a parameter}{ode:Frobenius_param}
+Let $\Lambda$ be an open subset of $\mathbb{C}$ and let $p(z,\lambda)$ and $q(z,\lambda)$ be such that $z\, p(z,\lambda)$ and $z^2 q(z,\lambda)$ are continuous functions of $(z,\lambda)$ for $|z|<\delta$ and $\lambda\in\Lambda$, holomorphic with respect to $z$ and with respect to $\lambda$.
+Let $\lambda\mapsto\alpha(\lambda)$ be a holomorphic function on $\Lambda$ such that, for all $\lambda\in\Lambda$, $\alpha(\lambda)$ is a root of the indicial polynomial $I_\lambda$ of the equation and $I_\lambda(\alpha(\lambda)+n)\neq 0$ for all integers $n\geq 1$.
+Then the coefficients $a_n(\lambda)$ defined by $a_0=1$ and the recurrence relation (\ref{e:ode:Frobenius_rec}) with $\alpha=\alpha(\lambda)$ are holomorphic functions of $\lambda\in\Lambda$, the series $g(z,\lambda) := \sum_{n\geq 0} a_n(\lambda) z^n$ converges for $|z|<\delta$, $z^{\alpha(\lambda)} g(z,\lambda)$ is a solution of (\ref{e:ode:ODE}) and,
+for each $z$ with $|z|<\delta$, $g(z,\lambda)$ and $\partial g/\partial z \, (z,\lambda)$ are holomorphic functions of $\lambda\in\Lambda$.
+\end{tlemma}
+
+\begin{proof}
+Let $L$ be a compact subset of $\Lambda$ and $0<\delta''<\delta'<\delta$. By Cauchy's formula, $p_n(\lambda) = (2\pi\mathrm{i})^{-1} \oint_{|z|=\delta'} z\, p(z,\lambda) \, z^{-n-1} \D z$, and similarly for $q_n(\lambda)$ with $z^2 q$. Hence $p_n$ and $q_n$ are holomorphic functions of $\lambda$ and
+$|p_n(\lambda)|\leq M\delta'^{-n}$, $|q_n(\lambda)|\leq M\delta'^{-n}$ for $\lambda\in L$, where $M$ is the maximum of $|z\, p|$ and $|z^2 q|$ on the compact set $\{ |z|=\delta' \}\times L$. By induction on $n$, (\ref{e:ode:Frobenius_rec}) shows that $a_n$ is holomorphic on $\Lambda$, since $I_\lambda(\alpha(\lambda)+n)$ is holomorphic and does not vanish.
+For any root $\alpha$ of $I_\lambda$, $I_\lambda(\alpha+n) = n ( n + 2\alpha - 1 + p_0(\lambda) )$, so that $| I_\lambda(\alpha(\lambda)+n) | \geq n^2/2$ for all $\lambda\in L$ as soon as $n\geq 2 \max_L | 2\alpha - 1 + p_0 |$.
+The estimate of the proof of Property~\ref{p:ode:Frobenius} then holds with a rank $n_0$ independent of $\lambda\in L$: for $n\geq n_0$, $d_n(\lambda) := |a_n(\lambda)| \delta''^n \leq \max_{k<n} d_k(\lambda)$. Since the continuous functions $d_0,\ldots,d_{n_0-1}$ are bounded on $L$,
+there is a constant $C_L$ such that $|a_n(\lambda)| \leq C_L \delta''^{-n}$ for all $n$ and all $\lambda\in L$. Consequently, the series $\sum_n a_n(\lambda) z^n$ and $\sum_n n\, a_n(\lambda) z^{n-1}$ converge uniformly for $|z|\leq\delta'''$ and $\lambda\in L$, for any $\delta'''<\delta''$.
+Their sums, $g$ and $\partial g/\partial z$, are thus holomorphic in $\lambda$ in the interior of $L$, as uniform limits of holomorphic functions. Since $L$, $\delta''$ and $\delta'''$ are arbitrary, this proves the lemma, the fact that $z^{\alpha} g$ is a solution being established as in Property~\ref{p:ode:Frobenius}.
+\end{proof}
 
 By the change of variable $\zeta=1/z$, Property~\ref{p:ode:Frobenius} applies to a regular singular point at infinity: in view of (\ref{e:ode:ODE_infinity}), the exponents are the roots of
 \be \label{e:ode:indicial_infinity}
@@ -382,7 +406,7 @@ The equations of black hole perturbation theory with a non-zero frequency have a
 \be \label{e:ode:p_q_infinity}
     p(z) = \sum_{n=0}^{\infty} \frac{p_n}{z^n} \qand q(z) = \sum_{n=0}^{\infty} \frac{q_n}{z^n} \qquad (|z| > \delta) ,
 \ee
-with $p_0^2 \neq 4 q_0$ (which implies that $z \, p(z)$ or $z^2 q(z)$ is not holomorphic at infinity). One says that the singular point is of \emph{rank one}. The Frobenius method fails, but one can search for solutions in the form
+without $z\, p(z)$ and $z^2 q(z)$ being both holomorphic at infinity. One says that the singular point is of \emph{rank one}. We assume in addition that $p_0^2 \neq 4 q_0$. The Frobenius method fails, but one can search for solutions in the form
 \be \label{e:ode:formal_sol}
     w(z) = \mathrm{e}^{\lambda z} z^\mu \sum_{n=0}^{\infty} \frac{a_n}{z^n} , \qquad a_0 = 1 .
 \ee
@@ -423,11 +447,11 @@ The static Regge-Wheeler equation is thus a Fuchsian equation with three singula
 \end{texample}
 For $\omega\neq 0$, an equation with two regular singular points and one irregular singular point of rank one, such as (\ref{e:ode:RW_r}), belongs to the class of \defin{confluent Heun equations}\index{confluent Heun equation}\index{Heun equation!confluent --}, which can be brought to the standard form
 \be \label{e:ode:CHE}
-    z(z-1) \, \dderd{w}{z} + \left[ \gamma (z-1) + \delta z + \epsilon \, z(z-1) \right] \derd{w}{z} + ( \alpha z - \sigma ) \, w = 0
+    z(z-1) \, \dderd{w}{z} + \left[ \mathsf{c} \, (z-1) + \mathsf{d} \, z + \mathsf{e} \, z(z-1) \right] \derd{w}{z} + ( \mathsf{a} \, z - \mathsf{q} ) \, w = 0
 \ee
-by an affine change of the variable and a rescaling of the unknown by a factor of the type $z^{a} (z-1)^{b} \mathrm{e}^{c z}$. In (\ref{e:ode:CHE}), $\alpha$, $\gamma$, $\delta$, $\epsilon$ and $\sigma$ are constants; the points $z=0$ and $z=1$ are regular singular, with the exponents $(0,1-\gamma)$ and $(0,1-\delta)$ respectively,
-and infinity is an irregular singular point of rank one if $\epsilon\neq 0$. The Zerilli equation has an additional regular singular point, at $r = - 6m/\lambda_\ell$, while the radial and angular Teukolsky equations of Chap.~\fwdref{s:teu}{6} are again confluent Heun equations.
-Contrary to the hypergeometric equation of Sec.~\ref{s:ode:hypergeom}, the confluent Heun equation has no elementary formula, in terms of Gamma functions, connecting the local solutions at two different singular points. This is the reason why the scattering coefficients and the quasinormal frequencies of black holes have to be computed numerically
+by an affine change of the variable and a rescaling of the unknown by a factor of the type $z^{\sigma_0} (z-1)^{\sigma_1} \mathrm{e}^{\sigma_\infty z}$\stated\ \cite{Ronve95}. In (\ref{e:ode:CHE}), $\mathsf{a}$, $\mathsf{c}$, $\mathsf{d}$, $\mathsf{e}$ and $\mathsf{q}$ are constants; by (\ref{e:ode:indicial}), the points $z=0$ and $z=1$ are regular singular, with the exponents $(0,1-\mathsf{c})$ and $(0,1-\mathsf{d})$ respectively,
+and infinity is an irregular singular point of rank one if $\mathsf{e}\neq 0$. The Zerilli equation has an additional regular singular point, at $r = - 6m/\lambda_\ell$, while the radial and angular Teukolsky equations will be seen in Chap.~\fwdref{s:teu}{6} to be again confluent Heun equations.
+Contrary to the hypergeometric equation of Sec.~\ref{s:ode:hypergeom}, for which the local solutions at two different singular points are connected by formulas involving only Gamma functions (Property~\ref{p:ode:connection}), no such formula is known for the confluent Heun equation. This is the reason why the scattering coefficients and the quasinormal frequencies of black holes have to be computed numerically
 or by approximation methods.
 
 \begin{texample}{the ``in'' solution as a Frobenius solution at the horizon}{ode:RW_horizon}
@@ -446,14 +470,15 @@ while its derivative with respect to $r_*$, which is $f$ times its derivative wi
 \be \label{e:ode:R_in_Frobenius}
     \encadre{ R^{\rm in}_\omega = \mathrm{e}^{-\mathrm{i}\omega r_*} \, \mathrm{e}^{\mathrm{i}\omega (r-2m)} \sum_{n=0}^{\infty} a_n(\omega) \, (r-2m)^n } \qquad ( 2m < r < 4m ) .
 \ee
-By Remark~\ref{r:ode:Frobenius_param}, the right-hand side is a holomorphic function of $\omega$ in $\mathbb{C}\setminus\{ -\mathrm{i}N/(4m), \ N = 1, 2, \ldots \}$. It follows that
+By Lemma~\ref{p:ode:Frobenius_param}, applied with the parameter $\lambda=\omega$, the variable $r-2m$ and $\alpha(\omega) = -2\mathrm{i}m\omega$, for which $I(\alpha+n) = n(n-4\mathrm{i}m\omega)$, the right-hand side and its derivative with respect to $r$ are holomorphic functions of $\omega$ in $\mathbb{C}\setminus\{ -\mathrm{i}N/(4m), \ N = 1, 2, \ldots \}$. It follows that
 (i) formula (\ref{e:ode:R_in_Frobenius}) holds in the whole half-plane $\mathrm{Im}\, \omega > - 1/(4m)$ where $R^{\rm in}_\omega$ has been defined in Sec.~\ref{s:ode:Jost_Schw} (two holomorphic functions that coincide on the upper half-plane coincide on any connected open set containing it where both are defined) and
-(ii) the right-hand side of (\ref{e:ode:R_in_Frobenius}), continued to all $r>2m$ as a solution of the differential equation, provides the analytic continuation of $\omega\mapsto R^{\rm in}_\omega(r)$ to the whole complex plane minus the points $\omega = -\mathrm{i}N/(4m)$, $N\geq 1$.
+(ii) the right-hand side of (\ref{e:ode:R_in_Frobenius}), continued to all $r>2m$ as a solution of the differential equation, provides the analytic continuation of $\omega\mapsto R^{\rm in}_\omega(r)$ to the whole complex plane minus the points $\omega = -\mathrm{i}N/(4m)$, $N\geq 1$
+[by the result on the dependence on a parameter recalled in Sec.~\ref{s:ode:basics}, applied with initial data at some $r_0\in(2m,4m)$, which are holomorphic in $\omega$]. At these exceptional points, $R^{\rm in}_\omega$ is in general not defined (the coefficients $a_n(\omega)$, $n\geq N$, generically have a pole there).
 
 Formula (\ref{e:ode:R_in_Frobenius}) has a simple geometrical meaning: the corresponding mode solution is $\mathrm{e}^{-\mathrm{i}\omega t} R^{\rm in}_\omega = \mathrm{e}^{-\mathrm{i}\omega v} \times F(r)$, where $v=t+r_*$ and $F$ is a holomorphic function of $r$ in a neighbourhood of $r=2m$.
 Since $(v,r)$ are, up to the change $v = \ti + r$, the ingoing Eddington-Finkelstein coordinates, which are regular across the future event horizon $\Hor$ (\ISec{s:sch:EF_coord}), the ``in'' mode solutions are those that are smooth, and even analytic, on $\Hor$.
-On the contrary, the solution built on the other exponent, $+2\mathrm{i}m\omega$, is $\mathrm{e}^{-\mathrm{i}\omega v} (r-2m)^{4\mathrm{i}m\omega} \times ( \mbox{holomorphic function of}\ r )$, which is not smooth at $r=2m$, unless $4\mathrm{i}m\omega\in\mathbb{N}$.
-This characterization of $R^{\rm in}_\omega$ remains meaningful for $\mathrm{Im}\, \omega<0$, where the asymptotic conditions (\ref{e:ode:Jost_in}) fail to select a unique solution (Remark~\ref{r:ode:non_unique}).
+On the contrary, the solution built on the other exponent, $+2\mathrm{i}m\omega$, is $\mathrm{e}^{-\mathrm{i}\omega v} (r-2m)^{4\mathrm{i}m\omega} \times ( \mbox{holomorphic function of}\ r )$, which is not smooth (i.e. $C^\infty$) at $r=2m$, unless $4\mathrm{i}m\omega\in\{1,2,\ldots\}$; for $\omega=0$, the two exponents coincide and the second solution contains a logarithm.
+This characterization of $R^{\rm in}_\omega$ --- up to a constant factor, the only mode solution that is smooth on $\Hor$ --- remains meaningful for $\mathrm{Im}\, \omega<0$, $\omega\neq -\mathrm{i}N/(4m)$, where the asymptotic conditions (\ref{e:ode:Jost_in}) fail to select a unique solution (Remark~\ref{r:ode:non_unique}): for $\mathrm{Im}\, \omega<0$, both solutions are bounded for $r\to 2m$ at fixed $v$, but only one of them is smooth.
 \end{texample}
 
 \begin{texample}{expansion of the ``up'' solution at infinity}{ode:RW_infinity}
@@ -468,10 +493,11 @@ Substituting $g = \sum_{n\geq 0} a_n r^{-n}$ and collecting the terms in $r^{-n-
 \ee
 With $a_0=1$, this yields the formal solution
 \be \label{e:ode:R_up_expansion}
-    R^{\rm up}_\omega \sim \mathrm{e}^{\mathrm{i}\omega r_*} \left[ 1 + \frac{\mathrm{i} \, \ell(\ell+1)}{2\omega r} + \cdots \right] \qquad (r\to+\infty) .
+    \mathrm{e}^{\mathrm{i}\omega r_*} \sum_{n=0}^{\infty} \frac{a_n}{r^n} = \mathrm{e}^{\mathrm{i}\omega r_*} \left[ 1 + \frac{\mathrm{i} \, \ell(\ell+1)}{2\omega r} + \cdots \right] .
 \ee
-For $m=0$, the recurrence gives $a_{\ell+1} = 0$, so that the series terminates: $g$ is a polynomial of degree $\ell$ in $1/r$ and one recovers the elementary expression of the spherical Hankel functions. For $m\neq 0$, the generic solution of the recurrence (\ref{e:ode:RW_rec_infinity}) behaves as $a_{n+1}/a_n \simeq n/(2\mathrm{i}\omega)$ for $n\to+\infty$ (the term in $a_{n-1}$ being then negligible), in which case the series diverges for all $r$:
-in general, (\ref{e:ode:R_up_expansion}) is only an asymptotic expansion, in agreement with the discussion of Sec.~\ref{s:ode:irregular}.
+Property~\ref{p:ode:Jost} shows that the Jost solution $R^{\rm up}_\omega$ has the same leading-order behaviour, $\mathrm{e}^{\mathrm{i}\omega r_*}$, for $r\to+\infty$; that (\ref{e:ode:R_up_expansion}) is the asymptotic expansion of $R^{\rm up}_\omega$ at all orders in $1/r$ follows from the theorem quoted in Sec.~\ref{s:ode:irregular}\stated.
+For $m=0$, the recurrence gives $a_{\ell+1} = 0$, so that the series terminates: $g$ is a polynomial of degree $\ell$ in $1/r$ (one recognizes the elementary expression of the spherical Hankel functions). For $m\neq 0$, it can be shown\stated\ that the solutions of the recurrence (\ref{e:ode:RW_rec_infinity}) behave as $a_{n+1}/a_n \simeq n/(2\mathrm{i}\omega)$ for $n\to+\infty$ (the term in $a_{n-1}$ being then negligible), except for the multiples of one particular solution, for which $a_{n+1}/a_n\to 2m$.
+Unless the sequence fixed by $a_{-1}=0$ and $a_0=1$ happens to be of the latter type, the series diverges for all $r$ and (\ref{e:ode:R_up_expansion}) is only an asymptotic expansion, in agreement with the discussion of Sec.~\ref{s:ode:irregular}.
 \end{texample}
 
 \section{The hypergeometric equation} \label{s:ode:hypergeom}
@@ -480,7 +506,7 @@ in general, (\ref{e:ode:R_up_expansion}) is only an asymptotic expansion, in agr
 
 \begin{tprop}{Riemann's equation}{ode:Riemann}
 Assume that the coefficients $p$ and $q$ of (\ref{e:ode:ODE}) are holomorphic on $\mathbb{C}\setminus\{0,1\}$ and that each of the points $0$, $1$ and $\infty$ is a regular singular point or an ordinary point, with the respective exponents $(\alpha_1,\alpha_2)$, $(\beta_1,\beta_2)$ and $(\gamma_1,\gamma_2)$,
-i.e. the roots of the indicial polynomials (\ref{e:ode:indicial}) and (\ref{e:ode:indicial_infinity}). Then
+i.e. the roots of the indicial polynomials (\ref{e:ode:indicial}) and (\ref{e:ode:indicial_infinity}), labelled in an arbitrary order (the ordering convention of Property~\ref{p:ode:Frobenius} is not assumed here). Then
 \begin{enumerate}
 \item the exponents obey the \defin{Fuchs relation}\index{Fuchs relation}
 \be \label{e:ode:Fuchs}
@@ -493,7 +519,7 @@ and they determine the equation:
     \displaystyle q(z) = \frac{\alpha_1\alpha_2}{z^2} + \frac{\beta_1\beta_2}{(z-1)^2} + \frac{\gamma_1\gamma_2 - \alpha_1\alpha_2 - \beta_1\beta_2}{z(z-1)} ;
     \end{array}
 \ee
-\item a function $w$ is a solution of (\ref{e:ode:ODE}) iff $u := z^{-\alpha_1} (1-z)^{-\beta_1} w$ is a solution of
+\item on any simply connected open subset of $\mathbb{C}\setminus\{0,1\}$, on which determinations of the powers of $z$ and $1-z$ are fixed, a function $w$ is a solution of (\ref{e:ode:ODE}) iff $u := z^{-\alpha_1} (1-z)^{-\beta_1} w$ is a solution of
 \be \label{e:ode:hypergeom}
     \encadre{ z(1-z) \, \dderd{u}{z} + \left[ c - (a+b+1) z \right] \derd{u}{z} - a b \, u = 0 } ,
 \ee
@@ -523,7 +549,7 @@ This lengthy but straightforward computation has been checked by computer algebr
 \begin{texample}{static solutions of the Regge-Wheeler equation}{ode:RW_static}
 We have seen in Example~\ref{x:ode:RW_points} that, for $\omega=0$, the Regge-Wheeler equation (\ref{e:ode:RW_r}) has three singular points, all regular. In terms of $z := r/(2m)$, they are located at $z=0$, $1$ and $\infty$, with the exponents $(1+s,1-s)$, $(0,0)$ and $(-\ell-1,\ell)$ respectively,
 the sum of which is $1$, in agreement with (\ref{e:ode:Fuchs}). Property~\ref{p:ode:Riemann} with $\alpha_1 = 1+s$, $\beta_1 = 0$ and $\gamma_1 = -\ell-1$ shows that $R = z^{1+s} u$, where $u$ obeys the hypergeometric equation of parameters $a = s - \ell$, $b = s + \ell + 1$ and $c = 1 + 2s$.
-With the function $F$ defined below, a solution is thus, for $|r|<2m$,
+With the function $F$ defined below, which makes sense here since $c = 2s+1$ is not a non-positive integer for $s\geq 0$, a solution is thus, for $|r|<2m$,
 \be \label{e:ode:RW_static}
     R = \left( \frac{r}{2m} \right)^{s+1} F\left( s-\ell, \, s+\ell+1; \, 2s+1; \, \frac{r}{2m} \right) .
 \ee
@@ -539,10 +565,11 @@ Substituting $u = \sum_{n\geq 0} a_n z^n$ into (\ref{e:ode:hypergeom}), the coef
     \encadre{ F(a,b;c;z) := \sum_{n=0}^{\infty} \frac{(a)_n (b)_n}{(c)_n \, n!} \, z^n } \qquad (|z|<1) ,
 \ee
 also denoted by ${}_2F_1(a,b;c;z)$. In agreement with Property~\ref{p:ode:Frobenius}, the series converges for $|z|<1$ (the ratio of two consecutive coefficients tends to $1$), unless $a$ or $b$ is a non-positive integer, in which case it reduces to a polynomial.
-$F$ is symmetric in $(a,b)$, $F(a,b;c;0)=1$ and, for $c\not\in\{0,-1,-2,\ldots\}$, $F$ is the unique solution of (\ref{e:ode:hypergeom}) that is holomorphic near $z=0$ and takes the value $1$ at $z=0$: by Property~\ref{p:ode:Frobenius},
-any solution independent of $F$ behaves as $z^{1-c}$ (if $c\not\in\mathbb{Z}$ or $c\in\{2,3,\ldots\}$) or as $\ln z$ (if $c=1$) for $z\to 0$, which is not holomorphic at $0$.
-By the results of Sec.~\ref{s:ode:basics}, $F$ can be continued analytically, as a solution of (\ref{e:ode:hypergeom}), to the simply connected domain $\mathbb{C}\setminus[1,+\infty)$; this continuation is still denoted by $F$.
-Below, the powers $z^\alpha$ and $(1-z)^\beta$ are defined with the principal determination of the logarithm.
+$F$ is symmetric in $(a,b)$, $F(a,b;c;0)=1$ and, for $c\not\in\{0,-1,-2,\ldots\}$, $F$ is the unique solution of (\ref{e:ode:hypergeom}) that is holomorphic near $z=0$ and takes the value $1$ at $z=0$. Indeed, by Property~\ref{p:ode:Frobenius},
+the solutions are the combinations $\eta_1 F + \eta_2 w_2$, where $w_2$ is either $z^{1-c} \times ( 1 + \bigO(z) )$ with $1-c\not\in\mathbb{N}$ (if $c\not\in\mathbb{Z}$), or a function containing $\ln z$ or a negative integer power of $z$ (if $c\in\{1,2,\ldots\}$); such a combination is holomorphic at $z=0$ only if $\eta_2=0$.
+By the results of Sec.~\ref{s:ode:basics}, $F$ can be continued analytically, as a solution of (\ref{e:ode:hypergeom}), to the simply connected domain $\mathbb{C}\setminus( (-\infty,0]\cup[1,+\infty) )$, in which the equation has no singular point; since this continuation coincides with the sum of the series (\ref{e:ode:def_F}) in the unit disc cut along $(-1,0]$,
+which is connected, the two functions glue into a holomorphic function on $\mathbb{C}\setminus[1,+\infty)$, still denoted by $F$.
+Below, the powers $z^\alpha$ and $(1-z)^\beta$ are defined with the principal determination of the logarithm and $1/\Gamma$ is understood to vanish at the poles of $\Gamma$.
 
 \begin{tprop}{local solutions of the hypergeometric equation}{ode:hyp_local}
 \begin{enumerate}
@@ -569,8 +596,9 @@ Applying point~1 to it, with $1-c' = c-a-b$, $a-c'+1 = c-b$, $b-c'+1 = c-a$ and 
 \begin{enumerate}
 \item If $\mathrm{Re}\, c > \mathrm{Re}\, b > 0$, then, for $z\in\mathbb{C}\setminus[1,+\infty)$,
 \be \label{e:ode:Euler_integral}
-    F(a,b;c;z) = \frac{\Gamma(c)}{\Gamma(b)\Gamma(c-b)} \int_0^1 t^{b-1} (1-t)^{c-b-1} (1-zt)^{-a} \, \D t .
+    F(a,b;c;z) = \frac{\Gamma(c)}{\Gamma(b)\Gamma(c-b)} \int_0^1 t^{b-1} (1-t)^{c-b-1} (1-zt)^{-a} \, \D t ,
 \ee
+where $(1-zt)^{-a}$ is defined with the principal determination of the logarithm, which is legitimate since $1-zt\not\in(-\infty,0]$.
 \item If $\mathrm{Re}(c-a-b)>0$ and $c\not\in\{0,-1,-2,\ldots\}$, the series (\ref{e:ode:def_F}) converges absolutely for $z=1$ and
 \be \label{e:ode:Gauss}
     \encadre{ F(a,b;c;1) = \frac{\Gamma(c) \, \Gamma(c-a-b)}{\Gamma(c-a) \, \Gamma(c-b)} } .
@@ -581,7 +609,6 @@ Applying point~1 to it, with $1-c' = c-a-b$, $a-c'+1 = c-b$, $b-c'+1 = c-a$ and 
     F(a,b;c;z) & = (1-z)^{c-a-b} \, F(c-a, c-b; c; z) \qquad (|z|<1) . \label{e:ode:Euler_transf}
 \end{align}
 \end{enumerate}
-In these formulas, $1/\Gamma$ is understood to vanish at the poles of $\Gamma$.
 \end{tprop}
 
 \begin{proof}
@@ -591,23 +618,30 @@ We use Euler's Beta integral: $\int_0^1 t^{x-1} (1-t)^{y-1} \D t = \Gamma(x)\Gam
 \[
     \frac{\Gamma(c)}{\Gamma(b)\Gamma(c-b)} \sum_{n=0}^{\infty} \frac{(a)_n}{n!} \, \frac{\Gamma(b+n)\Gamma(c-b)}{\Gamma(c+n)} \, z^n = \sum_{n=0}^{\infty} \frac{(a)_n (b)_n}{(c)_n \, n!} \, z^n .
 \]
-Both sides of (\ref{e:ode:Euler_integral}) being holomorphic functions of $z$ in $\mathbb{C}\setminus[1,+\infty)$, the equality extends to this domain.
+Both sides of (\ref{e:ode:Euler_integral}) being holomorphic functions of $z$ in the connected domain $\mathbb{C}\setminus[1,+\infty)$ (for the right-hand side, by the argument used in the proof of Lemma~\ref{p:ode:Volterra}: the integrand is holomorphic in $z$ and locally uniformly dominated by an integrable function of $t$), the equality extends to this domain.
 
-\emph{2.} Since $\Gamma(n+x)/\Gamma(n+y) \sim n^{x-y}$ for $n\to+\infty$, the general term of the series (\ref{e:ode:def_F}) at $z=1$ is equivalent to $\Gamma(c) [ \Gamma(a)\Gamma(b) ]^{-1} n^{a+b-c-1}$, the modulus of which is the general term of a convergent series iff $\mathrm{Re}(c-a-b)>0$.
-By Abel's theorem on power series, $F(a,b;c;1) = \lim_{z\to 1^-} F(a,b;c;z)$. Assume first that $\mathrm{Re}\, c > \mathrm{Re}\, b > 0$. For $0<z<1$ and $0<t<1$, $| (1-zt)^{-a} | \leq \max( 1, (1-t)^{-\mathrm{Re}\, a} )$, so that the integrand of (\ref{e:ode:Euler_integral}) is dominated by an integrable function, thanks to $\mathrm{Re}(c-a-b)>0$.
+\emph{2.} We use the following classical consequence of Stirling's formula\stated: $n^{y-x} \, \Gamma(n+x)/\Gamma(n+y) \to 1$ for $n\to+\infty$, uniformly for $(x,y)$ in any compact subset of $\mathbb{C}^2$. For $n$ larger than $|a|$, $|b|$ and $|c|$, the general term of the series (\ref{e:ode:def_F}) at $z=1$ can be written
+\[
+    \frac{(a)_n (b)_n}{(c)_n \, n!} = \frac{\Gamma(c)}{\Gamma(a)\Gamma(b)} \, \frac{\Gamma(n+a)}{\Gamma(n+1)} \, \frac{\Gamma(n+b)}{\Gamma(n+c)} ,
+\]
+so that its modulus is bounded by $C \, n^{\mathrm{Re}(a+b-c)-1}$, with a constant $C$ that can be chosen uniformly when $(a,b,c)$ varies in a compact set on which $c\not\in\{0,-1,\ldots\}$. Hence, if $\mathrm{Re}(c-a-b)>0$, the series converges absolutely, and it does so locally uniformly with respect to each of the parameters;
+its sum is therefore a holomorphic function of each parameter, the other two being fixed. By Abel's theorem on power series, $F(a,b;c;1) = \lim_{z\to 1^-} F(a,b;c;z)$. Assume first that $\mathrm{Re}\, c > \mathrm{Re}\, b > 0$. For $0<z<1$ and $0<t<1$, $| (1-zt)^{-a} | = (1-zt)^{-\mathrm{Re}\, a} \leq \max( 1, (1-t)^{-\mathrm{Re}\, a} )$, so that the integrand of (\ref{e:ode:Euler_integral}) is dominated by an integrable function, thanks to $\mathrm{Re}(c-a-b)>0$.
 Letting $z\to 1$ in (\ref{e:ode:Euler_integral}) thus yields
 \[
     F(a,b;c;1) = \frac{\Gamma(c)}{\Gamma(b)\Gamma(c-b)} \int_0^1 t^{b-1} (1-t)^{c-a-b-1} \, \D t = \frac{\Gamma(c)}{\Gamma(b)\Gamma(c-b)} \, \frac{\Gamma(b)\Gamma(c-a-b)}{\Gamma(c-a)} ,
 \]
-which is (\ref{e:ode:Gauss}). To remove the restriction $\mathrm{Re}\, c > \mathrm{Re}\, b > 0$, we note that, $a$ being fixed, both sides of (\ref{e:ode:Gauss}) are holomorphic functions of $(b,c)$ in the connected open set defined by $\mathrm{Re}(c-a-b)>0$ and $c\not\in\{0,-1,\ldots\}$
-(for the left-hand side, the above equivalent of the general term holds locally uniformly, so that the series converges locally uniformly). Since they coincide on a non-empty open subset, they coincide everywhere.
+which is (\ref{e:ode:Gauss}). The restriction $\mathrm{Re}\, c > \mathrm{Re}\, b > 0$ is removed in two steps, by analytic continuation with respect to one parameter at a time. (i) Fix $a$ and $c$ such that $\mathrm{Re}\, c > \max( 0, \mathrm{Re}\, a )$. Both sides of (\ref{e:ode:Gauss}) are holomorphic functions of $b$ in the half-plane $\mathrm{Re}\, b < \mathrm{Re}(c-a)$
+and they coincide on the non-empty open subset $0 < \mathrm{Re}\, b < \min( \mathrm{Re}\, c, \mathrm{Re}(c-a) )$; hence they coincide on the whole half-plane. (ii) Fix now $a$ and $b$ arbitrarily. Both sides of (\ref{e:ode:Gauss}) are holomorphic functions of $c$ in the half-plane $\mathrm{Re}\, c > \mathrm{Re}(a+b)$ minus the points $0,-1,-2,\ldots$,
+which is a connected open set, and, by (i), they coincide for $\mathrm{Re}\, c > \max( 0, \mathrm{Re}\, a, \mathrm{Re}(a+b) )$; hence they coincide everywhere.
 
 \emph{3.} Assume $\mathrm{Re}\, c > \mathrm{Re}\, b > 0$ and perform the change of variable $t\mapsto 1-t$ in (\ref{e:ode:Euler_integral}). Since $1 - z(1-t) = (1-z) ( 1 - \zeta t )$ with $\zeta := z/(z-1)$, we get
 \[
     F(a,b;c;z) = \frac{(1-z)^{-a} \, \Gamma(c)}{\Gamma(b)\Gamma(c-b)} \int_0^1 t^{c-b-1} (1-t)^{b-1} (1-\zeta t)^{-a} \, \D t = (1-z)^{-a} F(a,c-b;c;\zeta) ,
 \]
-by (\ref{e:ode:Euler_integral}) again, with $b$ replaced by $c-b$. This holds first for $z$ real, $z<1/2$, where all the powers involve positive numbers, and then on the half-plane $\mathrm{Re}\, z<1/2$, which is mapped by $z\mapsto\zeta$ to the unit disc, by analytic continuation.
-The restriction on $(b,c)$ is removed as in point~2, both sides of (\ref{e:ode:Pfaff}) being holomorphic in $(b,c)$ for $c\not\in\{0,-1,\ldots\}$. Finally, applying (\ref{e:ode:Pfaff}) twice, the second time after exchanging the first two arguments of $F$, we get, since $\zeta/(\zeta-1) = z$ and $1-\zeta = (1-z)^{-1}$,
+by (\ref{e:ode:Euler_integral}) again, with $b$ replaced by $c-b$. This holds for $z$ real, $z<1/2$, where all the powers involve positive numbers; note that $|\zeta|<1$ iff $\mathrm{Re}\, z<1/2$. Let us fix $z\in(-1,1/2)$, so that both sides of (\ref{e:ode:Pfaff}) are given by the series (\ref{e:ode:def_F}), and remove the restriction on $b$ and $c$ as in point~2:
+for $\mathrm{Re}\, c>0$ fixed, both sides are entire functions of $b$, which coincide for $0<\mathrm{Re}\, b<\mathrm{Re}\, c$, hence for all $b$; then, for $b$ fixed, both sides are holomorphic functions of $c\in\mathbb{C}\setminus\{0,-1,\ldots\}$, which coincide for $\mathrm{Re}\, c > \max(0,\mathrm{Re}\, b)$, hence everywhere
+(the series (\ref{e:ode:def_F}) converges locally uniformly with respect to $b$, and with respect to $c$ away from the non-positive integers, when $|z|<1$ is fixed, the ratio of consecutive terms tending to $z$ locally uniformly).
+Finally, the parameters being fixed, both sides of (\ref{e:ode:Pfaff}) are holomorphic functions of $z$ in the half-plane $\mathrm{Re}\, z<1/2$, which is mapped by $z\mapsto\zeta$ to the unit disc; coinciding on $(-1,1/2)$, they coincide on this half-plane. As for (\ref{e:ode:Euler_transf}), applying (\ref{e:ode:Pfaff}) twice, the second time after exchanging the first two arguments of $F$, we get, since $\zeta/(\zeta-1) = z$ and $1-\zeta = (1-z)^{-1}$,
 \begin{align*}
     F(a,b;c;z) = (1-z)^{-a} F(c-b,a;c;\zeta) & = (1-z)^{-a} (1-\zeta)^{-(c-b)} F(c-b,c-a;c;z) \\
         & = (1-z)^{c-a-b} F(c-a,c-b;c;z) ,
@@ -621,7 +655,7 @@ Formulas (\ref{e:ode:Pfaff}) and (\ref{e:ode:Euler_transf}) are known as \emph{P
 The hypergeometric equation is the prototype of an equation for which the \emph{connection problem} --- expressing a solution defined by its behaviour at one singular point in terms of the solutions defined by their behaviour at another singular point --- can be solved in closed form.
 
 \begin{tprop}{connection formulas for the hypergeometric function}{ode:connection}
-Let $c\not\in\{0,-1,-2,\ldots\}$.
+Let $c\not\in\{0,-1,-2,\ldots\}$. With the convention that $1/\Gamma$ vanishes at the poles of $\Gamma$,
 \begin{enumerate}
 \item If $c-a-b\not\in\mathbb{Z}$, then for $0<z<1$,
 \begin{align}
@@ -636,18 +670,21 @@ Let $c\not\in\{0,-1,-2,\ldots\}$.
 \end{align}
 \end{enumerate}
 \end{tprop}
-Formula (\ref{e:ode:connection_inf}) displays the behaviour of $F(a,b;c;z)$ for $z\to-\infty$: a combination of $(-z)^{-a}$ and $(-z)^{-b}$, in agreement with the exponents (\ref{e:ode:hypergeom_exp}) at infinity. Both formulas extend by analytic continuation to complex values of $z$.
+Formula (\ref{e:ode:connection_inf}) displays the behaviour of $F(a,b;c;z)$ for $z\to-\infty$: a combination of $(-z)^{-a}$ and $(-z)^{-b}$, in agreement with the exponents (\ref{e:ode:hypergeom_exp}) at infinity. By analytic continuation, (\ref{e:ode:connection_1}) holds for $z\in\mathbb{C}\setminus( (-\infty,0]\cup[1,+\infty) )$ and (\ref{e:ode:connection_inf}) for $z\in\mathbb{C}\setminus[0,+\infty)$.
+The excluded cases $c-a-b\in\mathbb{Z}$ and $a-b\in\mathbb{Z}$ are those where the two exponents at $z=1$, respectively at $z=\infty$, differ by an integer, so that logarithms may occur (Property~\ref{p:ode:Frobenius}); the corresponding formulas can be obtained as limits of the above ones.
+Note that the static Regge-Wheeler solution (\ref{e:ode:RW_static}) is such a degenerate case ($c-a-b=0$ and $a-b=-(2\ell+1)$); it will be treated directly in Chap.~\fwdref{s:rec}{9}.
 
 \begin{proof}
-\emph{1.} Let $D\subset\mathbb{C}^3$ be the set of the parameters $(a,b,c)$ such that $c\not\in\{0,-1,\ldots\}$ and $c-a-b\not\in\mathbb{Z}$; it is a connected open set (the complement of a locally finite family of complex hyperplanes). For $(a,b,c)\in D$, let $F_1$ and $F_2$ be the two functions (\ref{e:ode:hyp_basis_1}).
-By Property~\ref{p:ode:hyp_local}, there exist constants $A$ and $B$ such that $F(a,b;c;z) = A F_1(z) + B F_2(z)$ for $0<z<1$. They are given by $A = \mathrm{Wr}[F,F_2]/\mathrm{Wr}[F_1,F_2]$ and $B = \mathrm{Wr}[F_1,F]/\mathrm{Wr}[F_1,F_2]$, the Wronskians being evaluated at $z=1/2$;
-since $F$, $F_1$, $F_2$ and their derivatives at $z=1/2$ are holomorphic functions of $(a,b,c)\in D$ (as sums of locally uniformly convergent series of holomorphic functions), so are $A$ and $B$.
+\emph{1.} Let us fix $a$ and $b$ and consider $c$ as a variable in the set $D_{a,b}$ obtained by removing from $\mathbb{C}$ the points of $\{0,-1,-2,\ldots\}$ and those of $a+b+\mathbb{Z}$; it is a connected open set (the plane minus a discrete closed set). For $c\in D_{a,b}$, let $F_1$ and $F_2$ be the two functions (\ref{e:ode:hyp_basis_1}).
+By Property~\ref{p:ode:hyp_local}, there exist constants $A$ and $B$ such that $F(a,b;c;z) = A F_1(z) + B F_2(z)$ for $0<z<1$. They are given by $A = \mathrm{Wr}[F,F_2]/\mathrm{Wr}[F_1,F_2]$ and $B = \mathrm{Wr}[F_1,F]/\mathrm{Wr}[F_1,F_2]$, the Wronskians being evaluated at $z=1/2$.
+Since the values at $z=1/2$ of $F$, $F_1$, $F_2$ and of their derivatives with respect to $z$ are holomorphic functions of $c\in D_{a,b}$ (as sums of series of holomorphic functions of $c$ that converge locally uniformly, the ratio of consecutive terms tending to $1/2$ locally uniformly), and since $\mathrm{Wr}[F_1,F_2]\neq 0$,
+$A$ and $B$ are holomorphic functions of $c\in D_{a,b}$.
 
-Assume $\mathrm{Re}(c-a-b)>0$. For $z\to 1^-$, $F_1(z)\to 1$, $F_2(z)\to 0$ and, by Abel's theorem and (\ref{e:ode:Gauss}), $F(a,b;c;z)\to\Gamma(c)\Gamma(c-a-b)/[\Gamma(c-a)\Gamma(c-b)]$. Hence $A$ is equal to the latter quantity on a non-empty open subset of $D$.
-Both being holomorphic on the connected set $D$, they are equal on $D$.
+Assume $\mathrm{Re}\, c>\mathrm{Re}(a+b)$. For $z\to 1^-$, $F_1(z)\to 1$, $F_2(z)\to 0$ and, by Abel's theorem and (\ref{e:ode:Gauss}), $F(a,b;c;z)\to\Gamma(c)\Gamma(c-a-b)/[\Gamma(c-a)\Gamma(c-b)]$. Hence $A$ is equal to the latter quantity on a non-empty open subset of $D_{a,b}$.
+Both being holomorphic functions of $c$ on the connected set $D_{a,b}$, they are equal on $D_{a,b}$.
 
-Assume now $\mathrm{Re}(c-a-b)<0$. By Euler's transformation (\ref{e:ode:Euler_transf}), $(1-z)^{a+b-c} F(a,b;c;z) = F(c-a,c-b;c;z)$, which tends to $\Gamma(c)\Gamma(a+b-c)/[\Gamma(a)\Gamma(b)]$ for $z\to 1^-$, by (\ref{e:ode:Gauss}) applied with the parameters $(c-a,c-b,c)$.
-On the other hand, $(1-z)^{a+b-c} [ A F_1(z) + B F_2(z) ] \to B$. Hence $B = \Gamma(c)\Gamma(a+b-c)/[\Gamma(a)\Gamma(b)]$ on a non-empty open subset of $D$, and therefore on $D$.
+Assume now $\mathrm{Re}\, c<\mathrm{Re}(a+b)$. By Euler's transformation (\ref{e:ode:Euler_transf}), $(1-z)^{a+b-c} F(a,b;c;z) = F(c-a,c-b;c;z)$, which tends to $\Gamma(c)\Gamma(a+b-c)/[\Gamma(a)\Gamma(b)]$ for $z\to 1^-$, by (\ref{e:ode:Gauss}) applied with the parameters $(c-a,c-b,c)$.
+On the other hand, $(1-z)^{a+b-c} [ A F_1(z) + B F_2(z) ] \to B$. Hence $B = \Gamma(c)\Gamma(a+b-c)/[\Gamma(a)\Gamma(b)]$ on a non-empty open subset of $D_{a,b}$, and therefore on $D_{a,b}$.
 
 \emph{2.} For $z<0$, $\zeta := z/(z-1)$ belongs to $(0,1)$ and $1-\zeta = 1/(1-z)$. Applying (\ref{e:ode:connection_1}) to $F(a,c-b;c;\zeta)$, for which the quantity ``$c-a-b$'' is $b-a$, we get
 \begin{align*}
@@ -668,7 +705,8 @@ Let $(a_n)_{n\geq 1}$ and $(b_n)_{n\geq 1}$ be two sequences of complex numbers,
 \be \label{e:ode:ttrr}
     y_{n+1} + a_n \, y_n + b_n \, y_{n-1} = 0 \qquad (n\geq 1)
 \ee
-for a sequence $(y_n)_{n\geq 0}$ of complex numbers. A solution is determined by $(y_0,y_1)$, so that the solutions form a complex vector space of dimension 2; moreover, since $b_n\neq 0$, a solution with two consecutive vanishing terms vanishes identically.
+for a sequence $(y_n)_{n\geq 0}$ of complex numbers. A solution is determined by $(y_0,y_1)$, so that the solutions form a complex vector space of dimension 2. Moreover, since $b_n\neq 0$, the relation can be solved for $y_{n-1}$: for any $N\geq 0$, the linear map $(y_0,y_1)\mapsto(y_N,y_{N+1})$ is a bijection of $\mathbb{C}^2$. In particular, a solution with two consecutive vanishing terms vanishes identically
+and any sequence $(y_n)_{n\geq N}$ that obeys (\ref{e:ode:ttrr}) for $n\geq N+1$ is the restriction of a unique solution.
 
 \begin{tdef}{minimal solution}{ode:minimal}
 A solution $(f_n)$ of (\ref{e:ode:ttrr}) that is not identically zero is called \defin{minimal}\index{minimal solution}\index{recurrence relation!minimal solution of a --} iff, for any solution $(g_n)$ that is not proportional to $(f_n)$, one has $g_n\neq 0$ for $n$ large enough and
@@ -677,9 +715,9 @@ A solution $(f_n)$ of (\ref{e:ode:ttrr}) that is not identically zero is called 
 \ee
 The solutions that are not minimal are then called \defin{dominant}\index{dominant solution}.
 \end{tdef}
-A minimal solution does not always exist; if it exists, it is unique up to a constant factor [if $(f_n)$ and $(\tilde f_n)$ were two non-proportional minimal solutions, $f_n/\tilde f_n$ and $\tilde f_n/f_n$ would both tend to zero]. A criterion of existence is provided by the following classical theorem of Poincar\'e and Perron\stated\ \cite{Gauts67}:
-\emph{if $a_n\to a$ and $b_n\to b$ for $n\to\infty$ and if the two roots $t_1$ and $t_2$ of the characteristic equation $t^2 + a t + b = 0$ have distinct moduli, $|t_1|<|t_2|$, then (\ref{e:ode:ttrr}) has two solutions $(y^{(1)}_n)$ and $(y^{(2)}_n)$ such that $y^{(j)}_{n+1}/y^{(j)}_n\to t_j$,
-and $(y^{(1)}_n)$ is minimal.} When the moduli of the roots are equal, as for the recurrence relations arising from black hole perturbations, a finer analysis of the asymptotic behaviour of the solutions is required; it will be performed in Chap.~\fwdref{s:qnm}{4}.
+A minimal solution does not always exist (for $a_n=0$ and $b_n=1$, all the solutions are periodic, of period 4, and none is minimal); if it exists, it is unique up to a constant factor [if $(f_n)$ and $(\tilde f_n)$ were two non-proportional minimal solutions, $f_n/\tilde f_n$ and $\tilde f_n/f_n$ would both tend to zero]. A criterion of existence is provided by the following classical theorem of Perron, which sharpens a result of Poincar\'e\stated\ \cite{Gauts67}:
+\emph{if $a_n\to a$ and $b_n\to b$ for $n\to\infty$ (with $b_n\neq 0$ for all $n$, as assumed above) and if the two roots $t_1$ and $t_2$ of the characteristic equation $t^2 + a t + b = 0$ have distinct moduli, $|t_1|<|t_2|$, then (\ref{e:ode:ttrr}) has two solutions $(y^{(1)}_n)$ and $(y^{(2)}_n)$ such that $y^{(j)}_{n+1}/y^{(j)}_n\to t_j$.}
+The solution $(y^{(1)}_n)$ is then minimal: $y^{(1)}_n/y^{(2)}_n\to 0$, because the ratio of two consecutive terms of this sequence tends to $t_1/t_2$, of modulus smaller than one, and any solution $g$ not proportional to $y^{(1)}$ is $c_1 y^{(1)} + c_2 y^{(2)}$ with $c_2\neq 0$, so that $g_n/y^{(2)}_n\to c_2$. When the moduli of the roots are equal, as for the recurrence relations arising from black hole perturbations, a finer analysis of the asymptotic behaviour of the solutions is required; it will be performed in Chap.~\fwdref{s:qnm}{4}.
 
 The practical importance of the distinction lies in the following fact: any error on the initial data $(y_0,y_1)$ of a minimal solution, such as a rounding error, introduces a component along a dominant solution, which eventually overwhelms the minimal one. A minimal solution cannot be computed by forward recursion; it is characterized instead by a continued fraction.
 
@@ -693,13 +731,13 @@ Iterating this relation suggests to express $\rho_1 = y_1/y_0$ as the \defin{con
 \be \label{e:ode:cf}
     \cfrac{-b_1}{a_1 - \cfrac{b_2}{a_2 - \cfrac{b_3}{a_3 - \cdots}}} .
 \ee
-To give a meaning to this expression, let $(P_n)$ and $(Q_n)$ be the solutions of (\ref{e:ode:ttrr}) with the initial data $(P_0,P_1) = (1,0)$ and $(Q_0,Q_1) = (0,1)$; they form a basis of the space of solutions. For $N\geq 1$, the solution $y^{(N)} := Q_{N+1} P - P_{N+1} Q$ is non-zero and obeys $y^{(N)}_{N+1} = 0$,
+To give a meaning to this expression, let $(P_n)$ and $(Q_n)$ be the solutions of (\ref{e:ode:ttrr}) with the initial data $(P_0,P_1) = (1,0)$ and $(Q_0,Q_1) = (0,1)$; they form a basis of the space of solutions. For $N\geq 1$, $P_{N+1}$ and $Q_{N+1}$ cannot vanish simultaneously: otherwise all the solutions would vanish at the rank $N+1$, in contradiction with the bijectivity of $(y_0,y_1)\mapsto(y_N,y_{N+1})$. Hence the solution $y^{(N)} := Q_{N+1} P - P_{N+1} Q$ is non-zero; it obeys $y^{(N)}_{N+1} = 0$,
 $y^{(N)}_0 = Q_{N+1}$ and $y^{(N)}_1 = - P_{N+1}$. When its terms of rank $n\leq N$ do not vanish, (\ref{e:ode:ratio_rec}) with $\rho_{N+1}=0$ shows that $y^{(N)}_1/y^{(N)}_0$ is the finite continued fraction obtained by truncating (\ref{e:ode:cf}) after the term in $b_N/a_N$.
 This leads to define the \defin{$N$-th approximant} of the continued fraction (\ref{e:ode:cf}) as
 \be \label{e:ode:approximant}
     C_N := - \frac{P_{N+1}}{Q_{N+1}} \in \mathbb{C}\cup\{\infty\} ,
 \ee
-which is well defined since $P_{N+1}$ and $Q_{N+1}$ cannot vanish simultaneously [otherwise $y^{(N)}$ would be zero]. The continued fraction is said to \emph{converge} iff $C_N$ is finite for $N$ large enough and has a finite limit for $N\to\infty$, which is called its \emph{value}.
+which is well defined since $P_{N+1}$ and $Q_{N+1}$ do not vanish simultaneously. The continued fraction is said to \emph{converge} iff $C_N$ is finite for $N$ large enough and has a finite limit for $N\to\infty$, which is called its \emph{value}.
 
 \begin{tprop}{Pincherle's theorem}{ode:Pincherle}
 The continued fraction (\ref{e:ode:cf}) converges iff the recurrence relation (\ref{e:ode:ttrr}) has a minimal solution $(f_n)$ with $f_0\neq 0$. In this case, its value is $f_1/f_0$:
@@ -712,13 +750,13 @@ More generally, for any $n\geq 1$ such that $f_{n-1}\neq 0$, $f_n/f_{n-1}$ is th
 \begin{proof}
 Assume that $(f_n)$ is a minimal solution with $f_0\neq 0$. We have $f = f_0 P + f_1 Q$ and $Q$ is not proportional to $f$, since $Q_0 = 0 \neq f_0$. By definition of a minimal solution, $Q_n\neq 0$ for $n$ large enough and $f_n/Q_n = f_0 P_n/Q_n + f_1 \to 0$. Hence $C_N = - P_{N+1}/Q_{N+1}$ is finite for $N$ large enough and tends to $f_1/f_0$.
 
-Conversely, assume that the continued fraction converges to $C\in\mathbb{C}$ and let $f := P + C\, Q$, so that $f_0 = 1$ and $f_1 = C$. For $n$ large enough, $Q_n\neq 0$ and $f_n/Q_n = P_n/Q_n + C = C - C_{n-1} \to 0$. Let $g$ be a solution that is not proportional to $f$. Since $(f,Q)$ is a basis, $g = \alpha f + \beta Q$ with $\beta\neq 0$,
-so that $g_n/Q_n\to\beta$; hence $g_n\neq 0$ for $n$ large enough and $f_n/g_n = (f_n/Q_n)/(g_n/Q_n) \to 0$: $f$ is a minimal solution, with $f_0\neq 0$ and $f_1/f_0 = C$.
+Conversely, assume that the continued fraction converges to $C\in\mathbb{C}$ and let $f := P + C\, Q$, so that $f_0 = 1$ and $f_1 = C$. For $n$ large enough, $Q_n\neq 0$ and $f_n/Q_n = P_n/Q_n + C = C - C_{n-1} \to 0$. Let $g$ be a solution that is not proportional to $f$. Since $(f,Q)$ is a basis, $g = c_1 f + c_2 Q$ with $c_2\neq 0$,
+so that $g_n/Q_n\to c_2$; hence $g_n\neq 0$ for $n$ large enough and $f_n/g_n = (f_n/Q_n)/(g_n/Q_n) \to 0$: $f$ is a minimal solution, with $f_0\neq 0$ and $f_1/f_0 = C$.
 
-The last statement follows by applying the result to the recurrence relation with shifted coefficients $a_{k+n-1}$, $b_{k+n-1}$, of which $(f_{k+n-1})_{k\geq 0}$ is a minimal solution.
+The last statement follows by applying the result to the recurrence relation with shifted coefficients $a_{k+n-1}$, $b_{k+n-1}$, of which $(f_{k+n-1})_{k\geq 0}$ is a minimal solution: indeed, as noted above, any solution of the shifted relation is of the form $(g_{k+n-1})_{k\geq 0}$, where $g$ is a solution of (\ref{e:ode:ttrr}), and it is proportional to $(f_{k+n-1})_{k\geq 0}$ iff $g$ is proportional to $f$.
 \end{proof}
 
-In applications, the recurrence relation often comes in the unnormalized form
+In applications, the recurrence relation often comes in the unnormalized form (we follow the notation of Leaver \cite{Leave85}; no confusion should arise with the exponents of Sec.~\ref{s:ode:singular})
 \be \label{e:ode:ttrr_Leaver}
     \alpha_n \, y_{n+1} + \beta_n \, y_n + \gamma_n \, y_{n-1} = 0 \quad (n\geq 1) , \qquad \alpha_0 \, y_1 + \beta_0 \, y_0 = 0 ,
 \ee
@@ -780,12 +818,12 @@ Consider the corresponding integral equation (\ref{e:ode:Jost_Volterra}) with lo
 \[
     \phi(\xi) = 1 - \int_{\xi_a}^{\xi} K_\omega(\xi-\xi') \, \psi(\xi') \, \phi(\xi') \, \D\xi' ,
 \]
-where, for $s\geq 0$, $|K_1(s)| \leq 1$ by (\ref{e:ode:K_bound}) and $0\leq K_{\mathrm{i}}(s) = ( 1 - \mathrm{e}^{-2s} )/2 \leq 1/2$.
+where, for $\tau\geq 0$, $|K_1(\tau)| \leq 1$ by (\ref{e:ode:K_bound}) and $0\leq K_{\mathrm{i}}(\tau) = ( 1 - \mathrm{e}^{-2\tau} )/2 \leq 1/2$.
 Since $\D\xi = |Q|^{1/2} \D x$, we have $\int_{\xi_a}^{\xi(x)} |\psi| \, \D\xi' = \Phi(x) < +\infty$. Lemma~\ref{p:ode:Volterra} thus applies on any interval $(\xi_a,\xi(c))$ with $c<b$, with $k = |\psi|$ if $Q>0$ and $k = |\psi|/2$ if $Q<0$: there is a bounded continuous solution $\phi$,
 which obeys $|\phi - 1| \leq \mathrm{e}^{\Phi} - 1$, respectively $|\phi - 1| \leq \mathrm{e}^{\Phi/2} - 1$. Step~2 of the proof of Property~\ref{p:ode:Jost} applies without change and shows that $W := \mathrm{e}^{-\mathrm{i}\omega\xi} \phi$ is a solution of (\ref{e:ode:Liouville_transf}).
 Setting $\varepsilon := \phi - 1$, this yields (\ref{e:ode:LG_osc}) for $\omega=1$ and (\ref{e:ode:LG_exp}) for $\omega=\mathrm{i}$, since $\mathrm{e}^{-\mathrm{i}\omega\xi} = \mathrm{e}^{\xi}$ in the latter case. Finally $\Phi(x)\to 0$ for $x\to a$.
 \end{proof}
-The approximation is thus accurate where the error-control function is small, i.e. where $Q$ varies slowly on the scale of the local wavelength $|Q|^{-1/2}$. For instance, for $Q = \omega^2 - V(x)$ with $V$ smooth and $\omega\to+\infty$, the integrand of (\ref{e:ode:control}) is $|V''|/(4\omega^3) + \bigO(\omega^{-5})$:
+The approximation is thus accurate where the error-control function is small, i.e. where $Q$ varies slowly on the scale of the local wavelength $|Q|^{-1/2}$. For instance, for $Q = \omega^2 - V(x)$ and $\omega\to+\infty$, with $V$ of class $C^2$, $V$, $V'$ bounded and $V''$ bounded and integrable, the integrand of (\ref{e:ode:control}) is $|V''|/(4\omega^3) + \bigO(\omega^{-5})$, as an expansion of $(\omega^2-V)^{-1/4}$ in powers of $V/\omega^2$ shows:
 the error of the Liouville-Green approximation is of order $\omega^{-3}$, whereas replacing the solution by a plane wave leads to an error of order $\omega^{-1}$ [Eq.~(\ref{e:ode:Jost_bound})]. By the change $x\mapsto -x$, one obtains solutions normalized at the right end $b$ of the interval, the integral in (\ref{e:ode:control}) being then taken from $x$ to $b$;
 in the case $Q<0$, this provides the solution in $|Q|^{-1/4} \exp( - \int |Q|^{1/2} \D x )$, which decays to the right.
 
@@ -804,13 +842,15 @@ We shall use the Liouville-Green approximation in Chap.~\fwdref{s:qnm}{4}, where
 
 The formulas of this appendix have been checked with a Python script, \texttt{ode\_check.py}, which relies on SymPy, mpmath and SciPy and is available with the sources of these notes. The script
 \begin{itemize}
-\item solves numerically the integral equation (\ref{e:ode:Jost_Volterra}) for the Regge-Wheeler potential and compares the result with the Frobenius series (\ref{e:ode:R_in_Frobenius}), for real frequencies and for complex frequencies in the half-plane $\mathrm{Im}\, \omega > -1/(4m)$, including $\mathrm{Im}\, \omega<0$; it also checks the bound (\ref{e:ode:Jost_bound});
-\item checks the change of variable (\ref{e:ode:ODE_infinity}), the exponents of the Regge-Wheeler equation given in Example~\ref{x:ode:RW_points}, the coefficient (\ref{e:ode:RW_a1}) and the fact that the Frobenius series built from (\ref{e:ode:Frobenius_rec}) solves the differential equation;
+\item solves numerically the integral equation (\ref{e:ode:Jost_Volterra}) for the Regge-Wheeler potential (with $m=1$) and compares the result with the Frobenius series (\ref{e:ode:R_in_Frobenius}), for real frequencies and for complex frequencies with $-0.2\leq \mathrm{Im}\, \omega\leq 0.2$ (agreement within $2\times 10^{-5}$, the accuracy of the quadrature);
+it also checks the two bounds (\ref{e:ode:Jost_bound}) for $\mathrm{Im}\, \omega\geq 0$;
+\item checks the change of variable (\ref{e:ode:ODE_infinity}), the exponents of the Regge-Wheeler equation given in Example~\ref{x:ode:RW_points}, the coefficient (\ref{e:ode:RW_a1}) and, to 18 digits, the fact that the Frobenius series built from (\ref{e:ode:Frobenius_rec}) solves the differential equation (\ref{e:ode:RW_r}), including at frequencies with $\mathrm{Im}\, \omega < -1/(4m)$;
 \item checks the relations (\ref{e:ode:char_irregular}), the equation (\ref{e:ode:RW_g}) and the recurrence relation (\ref{e:ode:RW_rec_infinity});
-\item computes the coefficients $A^{\rm in}_\omega$ and $A^{\rm out}_\omega$ by integrating the Regge-Wheeler equation from the horizon to large $r$ and checks $|A^{\rm in}_\omega|^2 - |A^{\rm out}_\omega|^2 = 1$, the integral formulas (\ref{e:ode:A_in_out}) and the high-frequency behaviour (\ref{e:ode:A_in_Schw});
-\item checks Property~\ref{p:ode:Riemann} symbolically, the solution (\ref{e:ode:RW_static}), and, numerically for generic complex parameters, the formulas (\ref{e:ode:hyp_basis_0}), (\ref{e:ode:Euler_integral})--(\ref{e:ode:Euler_transf}), (\ref{e:ode:connection_1}) and (\ref{e:ode:connection_inf});
-\item checks Pincherle's theorem and the form (\ref{e:ode:Leaver_cf}) on Example~\ref{x:ode:cf_const} and on the recurrence relation of the Bessel functions;
-\item checks the Liouville transformation (\ref{e:ode:Liouville_transf}) and the error bounds of Property~\ref{p:ode:LG} on two examples.
+\item computes the coefficients $A^{\rm in}_\omega$ and $A^{\rm out}_\omega$ by integrating the Regge-Wheeler equation from the horizon to large $r$ and checks $|A^{\rm in}_\omega|^2 - |A^{\rm out}_\omega|^2 = 1$, the integral formulas (\ref{e:ode:A_in_out}), the inequalities (\ref{e:ode:A_high_freq})-(\ref{e:ode:A_out_bound})
+and the high-frequency behaviour (\ref{e:ode:A_in_Schw}) for various $(\ell,s)$;
+\item checks Property~\ref{p:ode:Riemann} symbolically, the solution (\ref{e:ode:RW_static}), and, numerically for several sets of random complex parameters, the formulas (\ref{e:ode:hyp_basis_0}), (\ref{e:ode:hyp_basis_1}), (\ref{e:ode:Euler_integral})--(\ref{e:ode:Euler_transf}), (\ref{e:ode:connection_1}) and (\ref{e:ode:connection_inf});
+\item checks Pincherle's theorem and the form (\ref{e:ode:Leaver_cf}) on Example~\ref{x:ode:cf_const} (including the closed forms given there) and on the recurrence relation of the Bessel functions;
+\item checks the Liouville transformation (\ref{e:ode:Liouville_transf}), the error bounds of Property~\ref{p:ode:LG} on two examples, the expansion of the integrand of (\ref{e:ode:control}) for large $\omega$ and the connection formula (\ref{e:ode:connection_WKB}) on the Airy function.
 \end{itemize}
 
 \section{Going further}
@@ -818,13 +858,12 @@ The formulas of this appendix have been checked with a Python script, \texttt{od
 The theory of linear differential equations in the complex domain is presented in the classical treatises of Coddington and Levinson \cite{CoddiL55} and Olver \cite{Olver74}; the latter is the standard reference for asymptotic expansions near irregular singular points and for the Liouville-Green approximation with error bounds,
 including the rigorous treatment of turning points. The properties of the hypergeometric function and of many other special functions are collected in the \emph{NIST Digital Library of Mathematical Functions} \cite{DLMF}; see also Ref.~\cite{Ronve95} for the Heun equations.
 The Jost solutions and their analytic properties are a basic tool of scattering theory on the real line; a classical reference is the article by Deift and Trubowitz \cite{DeiftT79}. The numerical aspects of three-term recurrence relations, including Pincherle's theorem and the theorems of Poincar\'e and Perron, are reviewed by Gautschi \cite{Gauts67}.
-Finally, we mention that connection formulas for the confluent Heun equation, not in terms of Gamma functions but of special functions arising in two-dimensional conformal field theory and supersymmetric gauge theory, have been obtained recently \cite{BonelILT23}
-and applied to the computation of black hole quasinormal modes \cite{AminoGH22}.
+Finally, we mention that the quasinormal frequencies of black holes have been related to exact quantization conditions of supersymmetric gauge theory \cite{AminoGH22} and that connection formulas for Heun-type equations, in terms of special functions arising in two-dimensional conformal field theory, have been obtained in Ref.~\cite{BonelILT23}.
 
 \begin{hist}
 The method of solving a linear differential equation by a power series multiplied by a power of the variable near what is now called a regular singular point was developed by Lazarus Fuchs\index[pers]{Fuchs, L.} in 1866 and by Georg Frobenius\index[pers]{Frobenius, G.} in 1873.
-The hypergeometric series was studied by Carl Friedrich Gauss\index[pers]{Gauss, C.F.} in 1812, and Bernhard Riemann\index[pers]{Riemann, B.} showed in 1857 that the hypergeometric equation is characterized by its three singular points and their exponents. The equation with four regular singular points was introduced by Karl Heun\index[pers]{Heun, K.} in 1889.
-The approximation (\ref{e:ode:LG_functions}) appeared in 1837 in works of Joseph Liouville\index[pers]{Liouville, J.} and of George Green\index[pers]{Green, G.}; it was rediscovered in 1926, in the context of quantum mechanics, by Gregor Wentzel, Hendrik Kramers and L\'eon Brillouin, whose initials form the acronym WKB.
+The hypergeometric series was studied by Carl Friedrich Gauss\index[pers]{Gauss, C.F.} in a memoir presented in 1812, and Bernhard Riemann\index[pers]{Riemann, B.} showed in 1857 that the hypergeometric equation is characterized by its three singular points and their exponents. The equation with four regular singular points was introduced by Karl Heun\index[pers]{Heun, K.} in 1889.
+The approximation (\ref{e:ode:LG_functions}) appeared in 1837 in works of Joseph Liouville\index[pers]{Liouville, J.} and of George Green\index[pers]{Green, G.}; it was rediscovered in 1926, in the context of quantum mechanics, by Gregor Wentzel, Hendrik Kramers and L\'eon Brillouin, whose initials form the acronym WKB, shortly after a related work of Harold Jeffreys (1924), hence the alternative name JWKB.
 The solutions of the Schr\"odinger equation defined by their asymptotic behaviour are named after Res Jost\index[pers]{Jost, R.}, who introduced them in scattering theory in 1947. The theorem relating minimal solutions of three-term recurrence relations to continued fractions was published by Salvatore Pincherle\index[pers]{Pincherle, S.} in 1894;
 it was brought to black hole physics in 1985 by Edward Leaver\index[pers]{Leaver, E.W.} \cite{Leave85}, who used it to compute the quasinormal frequencies of the Schwarzschild and Kerr black holes.
 \end{hist}

@@ -36,6 +36,9 @@
 | 2026-12-16 | 3 (psc, part 2) | Chandrasekhar transformation (potential identities, intertwining, 𝖢_∓𝖢_±, algebraically special solutions and vanishing of δΨ₄/δΨ₀ on them); ℓ = 0 equations and mass-shift solution; ℓ = 1 odd equations, solution, comparison with linearized Kerr; ℓ = 1 even equations (incl. 𝒜_rr), resolution steps, pure-gauge identification; δR_{αβμν} (indices down) from scratch: δΨ₄, δΨ₀ for both parities | `sage/psc_check.py` Secs. 8–10 | OK |
 | 2026-12-16 | 3 (psc, part 2) | independent review with own code (δRiem from δΓ; harmonics (2,0), (2,1), (2,2), (3,−2); ℓ ≤ 1 contributions to δΨ₄, δΨ₀; comparison of waveform and flux with Martel–Poisson Eqs. (6.14)–(6.15)): no wrong formula; 16 findings (8 gaps, 8 minor) | review report | all addressed (see below) |
 | 2026-12-16 | 3 (psc, part 2) | bibliography: 3 new entries checked against Crossref | Crossref API | OK |
+| 2026-12-16 | B (ode) | Jost solutions: Volterra equation solved by quadrature vs Frobenius series at the horizon (Regge–Wheeler, real ω and −0.2 ≤ Im ω ≤ 0.2), bounds on φ − 1 and φ′; change ζ = 1/z; exponents of the RW equation at r = 0, 2m, ∞; coefficient a₁; Frobenius series solves the ODE (18 digits, also for Im ω < −1/(4m)); irregular point: λ, μ, equation for g and recurrence for R^up; A^in, A^out: flux identity, integral formulas, inequalities, high-frequency expansion (several (ℓ, s)); Riemann equation and reduction to the hypergeometric one (symbolic); static RW solutions; hypergeometric bases, Euler integral, Gauss, Pfaff, Euler, both connection formulas (8 random complex parameter sets, 30 digits); Pincherle (constant coefficients incl. closed forms, Bessel), Leaver-type form; Liouville transformation, LG error bounds (2 examples), control integrand expansion, WKB connection formula on the Airy function | `sage/ode_check.py` (40 s) | OK |
+| 2026-12-16 | B (ode) | independent review with own code (sympy/mpmath: all displayed formulas; Volterra vs Frobenius down to Im ω = −0.245; 25 random hypergeometric parameter sets; Airy check of the WKB formula): no wrong displayed formula; 30 findings (3 false statements in the prose, 15 gaps/missing hypotheses, 12 minor) | review report | all addressed (see below) |
+| 2026-12-16 | B (ode) | bibliography: 6 new articles checked against Crossref (Gautschi 1967, Leaver 1985, Deift–Trubowitz 1979, Bonelli et al. 2023, Aminov–Grassi–Hatsuda 2022; + DLMF URL); 4 books (Coddington–Levinson, Olver, Bender–Orszag, Ronveaux) cited from memory | Crossref API | OK |
 
 ## Review findings on Chapter 1 and their resolution (14 Dec 2026)
 1. Killing tensor "general feature of type D vacuum spacetimes" — false as stated (Walker–Penrose give a *conformal* Killing tensor in general). **Fixed**: statement restricted to what Walker–Penrose prove.
@@ -88,6 +91,28 @@
 7. R^up coefficients: wrong argument. **Fixed** (Wronskian of R^in and R^up; independence proved).
 8. Role of gauge invariance in the comparison with TT-gauge plane waves. **Fixed** (explicit, admitted existence of an asymptotically TT gauge tagged `\stated`).
 9–16. Minor: `\stated` tags, meaning of ∼ for two-term asymptotics, reality conditions, notation (p, q, k₁, k₂; Wr for the Wronskian; m̊ for the unit-sphere dyad; notation box for 𝖶_ℓ, 𝖢_±, β_ℓ, R, 𝔇_±), definition of V in the scattering section, introduction, Bardeen–Press chronology, pointer from Chap. 2. **All fixed.**
+
+## Review findings on Appendix B and their resolution (16 Dec 2026)
+False statements (prose):
+1. "not smooth unless 4imω ∈ ℕ" included ω = 0. **Fixed** ({1, 2, …}; logarithmic case at ω = 0 mentioned; exceptional points ω = −iN/(4m) excluded from the characterization of R^in; smoothness = C^∞).
+2. "any solution independent of F behaves as z^{1−c}" false for Re c < 1. **Fixed** (argument on η₁F + η₂w₂).
+3. Going further: relation between Aminov–Grassi–Hatsuda and Bonelli et al. inverted. **Fixed** (neutral statement of each result).
+
+Gaps:
+4. Circular justification that P_{N+1}, Q_{N+1} do not vanish together. **Fixed** (bijectivity of (y₀, y₁) ↦ (y_N, y_{N+1}) since b_n ≠ 0).
+5–6. Γ(n+x)/Γ(n+y) ~ n^{x−y} unproved; "locally uniformly" unproved; "iff" wrong for polynomial cases. **Fixed** (Stirling consequence tagged `\stated`, explicit bound C n^{Re(a+b−c)−1}, "if").
+7–8. Analytic continuation in several complex variables. **Fixed**: one parameter at a time in Gauss' theorem, Pfaff's transformation (first for z ∈ (−1, 1/2), then in z) and the connection formula (variable c in ℂ minus a discrete set).
+9. Continuation of F to ℂ∖[1, ∞) through the singular point 0. **Fixed** (continuation on ℂ∖((−∞,0]∪[1,∞)) glued with the unit disc).
+10. Connection formulas: degenerate cases, 1/Γ convention, domains. **Fixed** (remark; static RW case flagged as degenerate and deferred to Chap. 9).
+11–12. Parameter dependence of the Frobenius solution was only a remark. **Fixed**: Lemma B.x (`p:ode:Frobenius_param`) with proof; explicit use in the RW example.
+13. Removable-singularity step. **Fixed.**
+14. Status of the expansion of R^up and of the divergence claim. **Fixed** (formal series; asymptotic character and behaviour of the recurrence tagged `\stated`).
+15–16. Missing `\stated` tags (basic ODE theorems, confluent Heun reduction, Teukolsky), non-existence claim softened, example of a recurrence without minimal solution, hypotheses for the ω⁻³ estimate. **Fixed.**
+17–18. Shifted recurrence; Perron's theorem and minimality of y⁽¹⁾. **Fixed.**
+
+Minor (19–30): labelling of exponents in Riemann's equation; notation clashes (initial data (c₀, c₁); kernel argument τ; χ; η; sans-serif Heun parameters; note on Leaver's α_n, β_n, γ_n); dominated-convergence wording; branch of (1 − zt)^{−a}; domains for multivalued functions; definition of rank one and of Fuchsian equations; computer-check section rewritten to match exactly what `ode_check.py` does, and the script extended (second Jost bound, Im ω = −0.2, exact ODE residual, inequalities on A^in/A^out, 8 random parameter sets, closed forms, Airy check, control-integrand expansion); historical note (Jeffreys, Gauss 1812 memoir); use of "∼". Added on the reviewer's suggestion: definition A^in_ω := Wr[R^in, R^up]/(2iω) for Im ω ≥ 0, its holomorphy and the symmetry A^in_{−ω̄} = conj(A^in_ω). **All fixed.**
+
+Numerical lesson (script): computing f = 1 − 2m/r near the horizon from r(r_*) loses all accuracy for r_* ≲ −60m; with the growing kernel for Im ω < 0 this produced a spurious 6·10⁻⁴ discrepancy at Im ω = −0.2. f is now computed as W/(1+W) (Lambert W).
 
 ## Discrepancies with the literature
 - Goldberg et al. (1967), Eq. (3.1): our closed-form sum (A.x) has an extra factor (−1)^m (Condon–Shortley phase included in Y_ℓm here).

@@ -51,7 +51,9 @@ def jost_volterra(omega, ell, s, x_end, x_min=-90.0, n=9001):
     """phi = e^{i omega x} R^in at x_end from phi(x) = 1 + int K_omega(x - x') V(x') phi(x') dx' (trapezoidal rule)."""
     x = np.linspace(x_min, x_end, n)
     h = x[1] - x[0]
-    V = V_RW(r_of_x(x), ell, s)
+    Wl = np.real(lambertw(np.exp(x / (2 * M) - 1)))       # r = 2M (1 + W), f = W/(1 + W): no cancellation near the horizon
+    rv = 2 * M * (1 + Wl)
+    V = Wl / (1 + Wl) * (ell * (ell + 1) / rv**2 + 2 * M * (1 - s**2) / rv**3)
     phi = np.ones(n, dtype=complex)
     for i in range(1, n):
         ker = (np.exp(2j * omega * (x[i] - x[:i])) - 1) / (2j * omega) * V[:i]
@@ -107,11 +109,21 @@ for (omega, ell, s) in ((0.5, 2, 2), (0.3 + 0.2j, 2, 2), (0.4 - 0.15j, 2, 2), (0
     x, V, phi = jost_volterra(omega, ell, s, tortoise(r1))
     phi_frob = R_in(omega, ell, s, r1)[2]          # e^{i omega x} R^in from the Frobenius series
     err = abs(phi[-1] - phi_frob)
-    assert err < 2e-4, (omega, err)
-    if np.imag(omega) >= 0:                        # bound (i) of the Jost property
-        bound = np.exp(np.cumsum(np.abs(V)) * (x[1] - x[0]) / abs(omega)) - 1
-        assert np.all(np.abs(phi - 1) <= bound + 1e-9)
+    assert err < 2e-5, (omega, err)
+    if np.imag(omega) >= 0:                        # the two bounds (e:ode:Jost_bound)
+        hh = x[1] - x[0]
+        nu = np.cumsum(np.abs(V)) * hh
+        assert np.all(np.abs(phi - 1) <= np.exp(nu / abs(omega)) - 1 + 1e-9)
+        for i in (len(x) // 2, 3 * len(x) // 4, len(x) - 1):
+            dphi = hh * np.sum(np.exp(2j * omega * (x[i] - x[:i + 1])) * V[:i + 1] * phi[:i + 1])     # (e:ode:Jost_dphi)
+            assert abs(dphi) <= nu[i] * np.exp(nu[i] / abs(omega)) + 1e-9
     print("   omega = %s, l = %d, s = %d: Volterra vs Frobenius at r = 2.5 m: |diff| = %.1e" % (omega, ell, s, err))
+# closer to the boundary Im(omega) = -1/(4m) of the half-plane (longer integration range needed)
+omega = 0.3 - 0.2j
+x, V, phi = jost_volterra(omega, 2, 2, tortoise(2.5), x_min=-230.0, n=23001)
+err = abs(phi[-1] - R_in(omega, 2, 2, 2.5)[2])
+assert err < 2e-5, err
+print("   omega = %s, l = 2, s = 2: |diff| = %.1e" % (omega, err))
 # bounds on the potentials: f <= e^{-1} e^{x/2m}
 rr = np.linspace(2.0001, 60, 4000)
 assert np.all(1 - 2 * M / rr <= np.exp(-1) * np.exp(tortoise(rr) / (2 * M)) * (1 + 1e-12))
@@ -145,15 +157,20 @@ assert sp.simplify(ind(p0, q0) - (al - 1 - s) * (al - 1 + s)) == 0
 assert sp.limit(r * p_r, r, sp.oo) == 0 and sp.limit(q_r, r, sp.oo) == w_**2
 p0i, q0i = 2 - sp.limit(r * p_r, r, sp.oo), sp.limit(r**2 * q_r.subs(w_, 0), r, sp.oo)
 assert sp.simplify(ind(p0i, q0i) - (al - l) * (al + l + 1)) == 0
-# the Frobenius series at the horizon solves the equation (residual of the ODE at r = 2.7)
-for omega in (0.5, 0.3 + 0.2j, 0.4 - 0.15j):
-    h = 1e-4
-    R0, dR0, _ = R_in(omega, 2, 2, 2.7)
-    Rp, dRp, _ = R_in(omega, 2, 2, 2.7 + h)
-    Rm, dRm, _ = R_in(omega, 2, 2, 2.7 - h)
-    ff = 1 - 2 * M / 2.7
-    res = (dRp - dRm) / (2 * h) + (2 * M / 2.7**2 / ff) * dR0 + (omega**2 - V_RW(2.7, 2, 2)) / ff**2 * R0
-    assert abs(res) < 1e-6 * abs(R0) * 100, abs(res)
+# the Frobenius series at the horizon solves the equation: residual of (e:ode:RW_r) at r = 2.7, 30 digits
+for omega in (0.5, 0.3 + 0.2j, 0.4 - 0.15j, -0.7j, 0.2 - 0.6j):
+    for (ell_, s_) in ((2, 2), (3, 1), (1, 0)):
+        an = horizon_series(omega, ell_, s_, 80)
+        w = mp.mpc(omega)
+        al_ = -2j * M * w
+        t = mp.mpf('0.7')
+        rv = t + 2 * M
+        W0 = sum(an[n] * t**(n + al_) for n in range(81))
+        W1 = sum((n + al_) * an[n] * t**(n + al_ - 1) for n in range(81))
+        W2 = sum((n + al_) * (n + al_ - 1) * an[n] * t**(n + al_ - 2) for n in range(81))
+        pr = 2 * M / (rv * t)
+        qr = w**2 * rv**2 / t**2 - ell_ * (ell_ + 1) / (rv * t) - 2 * M * (1 - s_**2) / (rv**2 * t)
+        assert abs(W2 + pr * W1 + qr * W0) < mp.mpf(10)**(-18) * abs(W0)
 print("   change zeta = 1/z; exponents +-2 i m omega (r = 2m), 1 +- s (r = 0), l and -(l+1) (infinity, omega = 0); Frobenius series: OK")
 
 # ----------------------------------------------------------------------------------------------
@@ -234,6 +251,15 @@ for omega in (4.0, 8.0, 16.0):
 intV = (2 * 2 * 3 + 1 - 2**2) / (4 * M)           # int V dr_* = [2 l(l+1) + 1 - s^2]/(4m)
 assert abs(quad(lambda rv: V_RW(rv, 2, 2) / (1 - 2 * M / rv), 2 * M, np.inf)[0] - intV) < 1e-9
 assert abs(vals[2] - intV / 2) < 1e-3 and abs(vals[1] - intV / 2) < 2e-3
+# sign and factor i of (e:ode:A_in_Schw) for s = 0, 1, 2; inequalities (e:ode:A_high_freq), (e:ode:A_out_bound)
+for (ll, ss) in ((2, 2), (1, 1), (2, 1), (0, 0), (3, 0)):
+    iV = (2 * ll * (ll + 1) + 1 - ss**2) / (4 * M)          # = ||V||_1 since V >= 0 for these (l, s)
+    assert V_RW(np.linspace(2.0001, 80, 2000), ll, ss).min() >= 0
+    for omega in (2.0, 6.0, 16.0):
+        A_in, A_out = scatter(omega, ll, ss, rmax=200.0)
+        assert abs(A_in - 1 - 1j * iV / (2 * omega)) <= iV / (2 * omega) * (np.exp(iV / omega) - 1)
+        assert abs(A_out) <= iV / (2 * omega) * np.exp(iV / omega)
+    assert abs(omega * (A_in - 1) - 1j * iV / 2) < 0.05 * iV
 # exact formulas A_in = 1 - (1/2i omega) int V phi, A_out = (1/2i omega) int e^{-2 i omega x} V phi
 omega = 0.5
 X = 300.0
@@ -272,34 +298,42 @@ aa, bb, cc = A1 + B1 + G1, (A1 + B1 + G2).subs(fuchs), 1 + A1 - A2
 wexpr = z**A1 * (1 - z)**B1 * uf(z)
 lhs = sp.simplify(riem(wexpr, {}).subs(fuchs) * z * (1 - z) / (z**A1 * (1 - z)**B1))
 assert sp.simplify(sp.expand(lhs - hyper(uf(z), aa, bb, cc))) == 0
-# numerical identities (generic complex parameters)
-A, B, C = mp.mpc('0.3', '0.2'), mp.mpc('-0.45', '0.1'), mp.mpc('0.65', '-0.3')
+# numerical identities (generic complex parameters, several random sets)
 F = mp.hyp2f1
 G = mp.gamma
-close = lambda u, v: abs(u - v) < mp.mpf(10)**(-18) * (1 + abs(u))
-for zz in (mp.mpf('0.3'), mp.mpf('0.7'), mp.mpc('0.2', '0.4')):
-    # second solution at 0, Euler and Pfaff transformations
-    w2 = lambda t: t**(1 - C) * F(A - C + 1, B - C + 1, 2 - C, t)
-    assert close(zz * (1 - zz) * mp.diff(w2, zz, 2) + (C - (A + B + 1) * zz) * mp.diff(w2, zz) - A * B * w2(zz), 0) or \
-        abs(zz * (1 - zz) * mp.diff(w2, zz, 2) + (C - (A + B + 1) * zz) * mp.diff(w2, zz) - A * B * w2(zz)) < mp.mpf(10)**(-12)
-    assert close(F(A, B, C, zz), (1 - zz)**(C - A - B) * F(C - A, C - B, C, zz))
-    assert close(F(A, B, C, zz), (1 - zz)**(-A) * F(A, C - B, C, zz / (zz - 1)))
-    # connection formula 0 <-> 1
-    rhs = G(C) * G(C - A - B) / (G(C - A) * G(C - B)) * F(A, B, A + B - C + 1, 1 - zz) \
-        + (1 - zz)**(C - A - B) * G(C) * G(A + B - C) / (G(A) * G(B)) * F(C - A, C - B, C - A - B + 1, 1 - zz)
-    assert close(F(A, B, C, zz), rhs)
-for zz in (mp.mpf('-0.4'), mp.mpf('-3'), mp.mpf('-50')):
-    rhs = G(C) * G(B - A) / (G(B) * G(C - A)) * (1 - zz)**(-A) * F(A, C - B, A - B + 1, 1 / (1 - zz)) \
-        + G(C) * G(A - B) / (G(A) * G(C - B)) * (1 - zz)**(-B) * F(B, C - A, B - A + 1, 1 / (1 - zz))
-    assert close(F(A, B, C, zz), rhs)
-# Euler integral (Re c > Re b > 0) and Gauss theorem (Re(c - a - b) > 0)
-A, B, C = mp.mpc('0.3', '0.2'), mp.mpc('0.45', '0.1'), mp.mpc('1.65', '-0.3')
-zz = mp.mpf('0.6')
-eul = G(C) / (G(B) * G(C - B)) * mp.quad(lambda t: t**(B - 1) * (1 - t)**(C - B - 1) * (1 - zz * t)**(-A), [0, 1])
-assert abs(eul - F(A, B, C, zz)) < mp.mpf(10)**(-15)
-assert close(F(A, B, C, 1), G(C) * G(C - A - B) / (G(C - A) * G(C - B)))
-A, B, C = mp.mpc('0.3', '0.2'), mp.mpc('-0.45', '0.1'), mp.mpc('0.65', '-0.3')
-assert close(F(A, B, C, 1), G(C) * G(C - A - B) / (G(C - A) * G(C - B)))
+close = lambda u, v, d=18: abs(u - v) < mp.mpf(10)**(-d) * (1 + abs(u))
+rng = np.random.default_rng(12345)
+rc = lambda: mp.mpc(*[float(v) for v in rng.uniform(-1.3, 1.3, 2)])
+hres = lambda wf, aa, bb, cc, zz: zz * (1 - zz) * mp.diff(wf, zz, 2) + (cc - (aa + bb + 1) * zz) * mp.diff(wf, zz) - aa * bb * wf(zz)
+for trial in range(8):
+    A, B, C = rc(), rc(), rc()
+    for zz in (mp.mpf('0.3'), mp.mpf('0.7'), mp.mpc('0.2', '0.4')):
+        # bases (e:ode:hyp_basis_0) and (e:ode:hyp_basis_1): residuals of the hypergeometric equation
+        for wf in (lambda t: t**(1 - C) * F(A - C + 1, B - C + 1, 2 - C, t),
+                   lambda t: F(A, B, A + B - C + 1, 1 - t),
+                   lambda t: (1 - t)**(C - A - B) * F(C - A, C - B, C - A - B + 1, 1 - t)):
+            assert abs(hres(wf, A, B, C, zz)) < mp.mpf(10)**(-14) * (1 + abs(wf(zz)))
+        assert close(F(A, B, C, zz), (1 - zz)**(C - A - B) * F(C - A, C - B, C, zz))            # Euler transformation
+        assert close(F(A, B, C, zz), (1 - zz)**(-A) * F(A, C - B, C, zz / (zz - 1)))            # Pfaff transformation
+        rhs = G(C) * G(C - A - B) / (G(C - A) * G(C - B)) * F(A, B, A + B - C + 1, 1 - zz) \
+            + (1 - zz)**(C - A - B) * G(C) * G(A + B - C) / (G(A) * G(B)) * F(C - A, C - B, C - A - B + 1, 1 - zz)
+        assert close(F(A, B, C, zz), rhs)                                                       # (e:ode:connection_1)
+    for zz in (mp.mpf('-3'), mp.mpc('0.2', '2.0'), mp.mpc('-1.5', '-4')):                       # Pfaff for |z| >= 1, Re z < 1/2
+        assert close(F(A, B, C, zz), (1 - zz)**(-A) * F(A, C - B, C, zz / (zz - 1)), 15)
+    for zz in (mp.mpf('-0.4'), mp.mpf('-3'), mp.mpf('-50')):
+        rhs = G(C) * G(B - A) / (G(B) * G(C - A)) * (1 - zz)**(-A) * F(A, C - B, A - B + 1, 1 / (1 - zz)) \
+            + G(C) * G(A - B) / (G(A) * G(C - B)) * (1 - zz)**(-B) * F(B, C - A, B - A + 1, 1 / (1 - zz))
+        assert close(F(A, B, C, zz), rhs, 15)                                                   # (e:ode:connection_inf)
+    # Euler integral (Re c > Re b > 0), also outside the unit disc, and Gauss theorem (Re(c - a - b) > 0)
+    B2 = mp.mpc(abs(B.real) + 0.8, B.imag / 3)
+    C2 = B2 + mp.mpc(abs(C.real) + 0.8, C.imag / 3)
+    for zz in (mp.mpf('0.6'), mp.mpc('-2', '1'), mp.mpc('0.3', '-1.7')):
+        eul = G(C2) / (G(B2) * G(C2 - B2)) * mp.quad(lambda t: t**(B2 - 1) * (1 - t)**(C2 - B2 - 1) * (1 - zz * t)**(-A), [0, 0.5, 1])
+        assert abs(eul - F(A, B2, C2, zz)) < mp.mpf(10)**(-9) * (1 + abs(eul)), abs(eul - F(A, B2, C2, zz))
+    C3 = C + mp.mpc(max(0, float((A + B - C).real)) + 0.4, 0)
+    assert close(F(A, B, C3, 1), G(C3) * G(C3 - A - B) / (G(C3 - A) * G(C3 - B)), 12)
+# polynomial case, 1/Gamma(a) = 0: only the first term of (e:ode:connection_1) survives
+assert close(F(-2, mp.mpf('0.7'), mp.mpf('0.4'), mp.mpf('0.3')), G(mp.mpf('0.4')) * G(mp.mpf('1.7')) / (G(mp.mpf('2.4')) * G(mp.mpf('-0.3'))) * F(-2, mp.mpf('0.7'), mp.mpf('-0.7'), mp.mpf('0.7')))
 # static Regge-Wheeler solutions R = z^{s+1} F(s-l, s+l+1; 2s+1; z), z = r/2m (polynomials)
 for (ll, ss) in ((2, 2), (3, 2), (4, 2), (1, 1), (3, 1), (0, 0), (1, 0), (3, 0)):
     Rst = (r / (2 * m))**(ss + 1) * sp.hyper([ss - ll, ss + ll + 1], [2 * ss + 1], r / (2 * m))
@@ -332,6 +366,10 @@ for n in range(1, 12):
     q_.append(mp.mpf(5) / 2 * q_[n] - q_[n - 1])
 for N in range(1, 11):
     assert abs(cfrac(lambda n: mp.mpf(-5) / 2, lambda n: mp.mpf(1), N) + p_[N + 1] / q_[N + 1]) < mp.mpf(10)**(-20)
+for n in range(0, 12):
+    assert abs(p_[n] - (4 * mp.mpf(2)**(-n) - mp.mpf(2)**n) / 3) < mp.mpf(10)**(-20) and abs(q_[n] - 2 * (mp.mpf(2)**n - mp.mpf(2)**(-n)) / 3) < mp.mpf(10)**(-20)
+for N in range(1, 11):
+    assert abs(-p_[N + 1] / q_[N + 1] - (1 - mp.mpf(4)**(-N)) / (2 * (1 - mp.mpf(4)**(-N - 1)))) < mp.mpf(10)**(-20)
 # Bessel functions: J_{n+1} - (2n/x) J_n + J_{n-1} = 0, J_n minimal
 xb = mp.mpf('1.7')
 assert abs(cfrac(lambda n: -2 * n / xb, lambda n: mp.mpf(1), 60) - mp.besselj(1, xb) / mp.besselj(0, xb)) < mp.mpf(10)**(-25)
@@ -396,5 +434,17 @@ for (eps, Phi) in lg_test(lambda t: 9 - 1 / sp.cosh(t)**2, +1, [-1.0, 0.0, 1.0, 
     assert 1e-6 < eps <= np.exp(Phi) - 1, (eps, Phi)
 for (eps, Phi) in lg_test(lambda t: -(1 + t**2), -1, [-2.0, 0.0, 2.0], -35.0, -np.inf):
     assert 1e-6 < eps <= np.exp(Phi / 2) - 1 + 2e-4, (eps, Phi)     # 2e-4: the integration starts at x = -35, where Phi/2 = 1.5e-4
-print("   Liouville transformation; error bounds exp(Phi) - 1 (Q > 0) and exp(Phi/2) - 1 (Q < 0) on examples: OK")
+# connection formula (e:ode:connection_WKB) for Q = x: exact solution 2 sqrt(pi) Ai(-x)
+exact = lambda t: 2 * mp.sqrt(mp.pi) * mp.airyai(-t)
+tl, tr = mp.mpf(-9), mp.mpf(40)
+assert abs(exact(tl) / (abs(tl)**(-0.25) * mp.exp(-mp.mpf(2) / 3 * abs(tl)**1.5)) - 1) < 5e-3
+assert abs(exact(tr) - 2 * tr**(-0.25) * mp.cos(mp.mpf(2) / 3 * tr**1.5 - mp.pi / 4)) < 5e-3 * tr**(-0.25)
+# integrand of the error-control function for Q = omega^2 - V: |V''|/(4 omega^3) + O(omega^-5)
+Vf = sp.Function('V')(x_)
+eps_ = sp.symbols('epsilon', positive=True)          # epsilon = 1/omega
+ctrl = (1 / eps_**2 - Vf)**sp.Rational(-1, 4) * sp.diff((1 / eps_**2 - Vf)**sp.Rational(-1, 4), x_, 2)
+ser = sp.series(sp.simplify(ctrl), eps_, 0, 5).removeO()
+assert sp.simplify(ser - eps_**3 * sp.diff(Vf, x_, 2) / 4) == 0
+print("   Liouville transformation; error bounds exp(Phi) - 1 (Q > 0) and exp(Phi/2) - 1 (Q < 0) on examples;")
+print("   connection formula at a turning point (Airy function); expansion of the control integrand: OK")
 print("ALL CHECKS PASSED  (%d s)" % (time.time() - T0))

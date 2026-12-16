@@ -66,3 +66,14 @@
 - Maxwell scalars φ₀ = F(ℓ,m), φ₁ = ½[F(ℓ,k) + F(m̄,m)], φ₂ = F(m̄,k); scalar-field mass parameter μ_s; reduced wavelength ƛ.
 - Symplectic current w^α = (1/16π) P^{αβγδμν}(h₂_{βγ}∇_δ h₁_{μν} − h₁_{βγ}∇_δ h₂_{μν}), P = half of Vol. 1's P; W_Σ = −∫ w·n dV; canonical energy W_Σ[h, £_ξ h].
 - Plane wave along z in TT gauge: h_xx = −h_yy = h₊(t−z), h_xy = h×(t−z); tetrad ℓ = (∂t+∂z)/√2, k = (∂t−∂z)/√2, m = (∂x+i∂y)/√2; δΨ₄ = −(ḧ₊ − iḧ×).
+
+## Appendix B (ode) — linear ODEs
+- General equation w'' + p w' + q w = 0; Wronskian Wr[w₁, w₂] = w₁ w₂' − w₂ w₁'.
+- Schrödinger form R'' + (ω² − V) R = 0, x = r_*; Jost solutions: R^in_ω ~ e^{−iωx} (x → −∞), R^up_ω ~ e^{+iωx} (x → +∞), defined for Im ω ≥ 0, ω ≠ 0 (time dependence e^{−iωt}); φ = e^{iωx} R^in; kernel K_ω(s) = (e^{2iωs} − 1)/(2iω); ν(x) = ∫_{−∞}^x |V|; ‖V‖₁.
+- A^in = 1 − (1/2iω) ∫ Vφ dx, A^out = (1/2iω) ∫ e^{−2iωx} Vφ dx; Wr[R^in, R^up] = 2iω A^in.
+- Schwarzschild: |V| ≤ C e^{r_*/2m}; κ = 1/(4m); R^in holomorphic for Im ω > −κ; R^in = e^{−iωr_*} e^{iω(r−2m)} Σ a_n(ω)(r−2m)^n (2m < r < 4m), poles possible only at ω = −iN/(4m).
+- Regular singular point at z₀ = 0: p = Σ p_n z^{n−1}, q = Σ q_n z^{n−2}; indicial polynomial I(α) = α(α−1) + p₀α + q₀; exponents α₁, α₂ with Re α₁ ≥ Re α₂. At infinity: w ~ z^{−α}, I_∞(α) = α(α−1) + (2 − p₀^∞)α + q₀^∞. Irregular point of rank one at infinity: w ~ e^{λz} z^μ Σ a_n z^{−n}.
+- Regge–Wheeler equation in r: exponents ±2imω at r = 2m, 1 ± s at r = 0; at infinity λ = ±iω, μ = ±2imω; R^up = e^{iωr_*} Σ a_n r^{−n}, 2iω(n+1) a_{n+1} = [n(n+1) − ℓ(ℓ+1)] a_n − 2m(n² − s²) a_{n−1}.
+- Hypergeometric equation z(1−z)u'' + [c − (a+b+1)z]u' − ab u = 0; F(a,b;c;z) = ₂F₁; exponents (0, 1−c), (0, c−a−b), (a, b) at 0, 1, ∞.
+- Three-term recurrence y_{n+1} + a_n y_n + b_n y_{n−1} = 0; continued fraction −b₁/(a₁ − b₂/(a₂ − …)) = f₁/f₀ for the minimal solution; Leaver form α_n y_{n+1} + β_n y_n + γ_n y_{n−1} = 0 with α₀y₁ + β₀y₀ = 0: β₀ − α₀γ₁/(β₁ − α₁γ₂/(β₂ − …)) = 0.
+- Liouville–Green: R'' + Q R = 0; error-control function Φ(x) = ∫_a^x |Q|^{−1/4} |(|Q|^{−1/4})''| dx'; turning point denoted x_t.
