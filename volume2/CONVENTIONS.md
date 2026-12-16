@@ -50,6 +50,9 @@
 - Metric perturbation coefficients: even h_ab, j_a, K, G; odd h_a, h_2; Regge–Wheeler gauge j_a = G = h_2 = 0 with H_0 = h_tt/f, H_1 = h_tr, H_2 = f h_rr; gauge generators ξ_a, ξ (even), Ξ (odd); gauge-transformed quantities carry a hat.
 - Master functions (Martel–Poisson normalization): Ψ_odd = (2r/λ_ℓ)(∂_r h̃_t − ∂_t h̃_r − 2h̃_t/r) (Cunningham–Price–Moncrief), Ψ_even = (2r/ℓ(ℓ+1))[K̃ + (2/Λ_ℓ)(r^a r^b h̃_ab − r r^a ∂_a K̃)] (Zerilli–Moncrief); ψ_RW = f h_r/r = ½∂_tΨ_odd; electromagnetic ψ^o = β, ψ^e = r²(∂_r a_t − ∂_t a_r)/ℓ(ℓ+1).
 - δRic coefficients in RW gauge: even 𝒜_ab, ℬ_a, 𝒞, 𝒟; odd 𝒫_a, 𝒫.
+- Chandrasekhar transformation: 𝖶_ℓ = β_ℓ + 6mf/(r(λ_ℓ r + 6m)), β_ℓ = λ_ℓ(λ_ℓ+2)/(12m); V^(2) = 𝖶² − d𝖶/dr_* − β², V^Z = 𝖶² + d𝖶/dr_* − β²; 𝖢_± = ±∂_{r*} + 𝖶_ℓ (𝖢_+: RW → Zerilli).
+- Modes: ψ = e^{−iωt} R(r); R^in ∼ e^{−iωr_*} at the horizon, ∼ A^in e^{−iωr_*} + A^out e^{iωr_*} at infinity; R^up ∼ e^{iωr_*} at infinity; ℛ = |A^out/A^in|², 𝒯 = 1/|A^in|²; Wronskian Wr[R₁, R₂] = R₁ R₂′ − R₂ R₁′ (derivatives in r_*).
+- Weyl scalars (tetrad (1.x) of Schwarzschild): 𝔇_± = ∂_t ± ∂_{r*}; δΨ₄ = −(1/8r) Σ N₂ {[𝔇_−² − (2f𝖡_ℓ/r)𝔇_−]Ψ_even − i[𝔇_−² − (2(r−3m)/r²)𝔇_−]Ψ_odd} ₋₂Y; at infinity h₊ − ih× = (1/2r) Σ √((ℓ+2)!/(ℓ−2)!) (Ψ_even − iΨ_odd) ₋₂Y, dE/dt = (1/64π) Σ (ℓ+2)!/(ℓ−2)! ⟨|Ψ̇_even|² + |Ψ̇_odd|²⟩.
 
 ## Still to be fixed
 - Spin-weighted spheroidal harmonics: normalization and sign conventions (Chapter 6).

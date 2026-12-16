@@ -33,6 +33,9 @@
 | 2026-12-15 | 3 (psc, part 1) | scalar master equation; Maxwell equations for the potential (both parities, generic ℓ, 𝗆 = 0); gauge laws via £_ξ g; δRic from scratch for RW-gauge perturbations (generic ℓ, 𝗆 = 0): structure, 𝒫_t, 𝒫_r, 𝒫, 𝒟, ℬ_t, ℬ_r, 𝒜_tr, 𝒜_tt, 𝒜_rr, 𝒞; RW equation, CPM identities, reconstruction, odd Bianchi relation; Zerilli identity, K and H₁ identities, reconstruction and converse (exact rational evaluation on jets); V^Z, V^RW = W² ± dW/dr_* + κ; explicit Y²² check of all components | `sage/psc_check.py` (SymPy) | OK |
 | 2026-12-16 | 3 (psc, part 1) | independent review by a separate reviewer with its own code (δRic from δΓ as a tensor, 𝗆 ≠ 0 cases (2,1), (2,2), (3,−2), (3,1), (4,3), (1,1); all identities; figure data): no wrong formula; 19 findings (2 minor errors, 8 gaps, 9 minor) | review report | all addressed (see below) |
 | 2026-12-15 | 3 (psc, part 1) | bibliography: 9 new entries checked against Crossref | Crossref API | OK |
+| 2026-12-16 | 3 (psc, part 2) | Chandrasekhar transformation (potential identities, intertwining, 𝖢_∓𝖢_±, algebraically special solutions and vanishing of δΨ₄/δΨ₀ on them); ℓ = 0 equations and mass-shift solution; ℓ = 1 odd equations, solution, comparison with linearized Kerr; ℓ = 1 even equations (incl. 𝒜_rr), resolution steps, pure-gauge identification; δR_{αβμν} (indices down) from scratch: δΨ₄, δΨ₀ for both parities | `sage/psc_check.py` Secs. 8–10 | OK |
+| 2026-12-16 | 3 (psc, part 2) | independent review with own code (δRiem from δΓ; harmonics (2,0), (2,1), (2,2), (3,−2); ℓ ≤ 1 contributions to δΨ₄, δΨ₀; comparison of waveform and flux with Martel–Poisson Eqs. (6.14)–(6.15)): no wrong formula; 16 findings (8 gaps, 8 minor) | review report | all addressed (see below) |
+| 2026-12-16 | 3 (psc, part 2) | bibliography: 3 new entries checked against Crossref | Crossref API | OK |
 
 ## Review findings on Chapter 1 and their resolution (14 Dec 2026)
 1. Killing tensor "general feature of type D vacuum spacetimes" — false as stated (Walker–Penrose give a *conformal* Killing tensor in general). **Fixed**: statement restricted to what Walker–Penrose prove.
@@ -76,6 +79,15 @@
 9. Bianchi dependence asserted, not shown. **Fixed** for the odd sector (explicit identity, verified in the script); for the even sector the text now says the explicit relations are not needed.
 10. Decoupling statement restricted to ℓ ≥ 2. **Fixed.**
 11–19. Minor: `\stated` tags, Vol. 1 section for the tortoise coordinate, sign conventions in the comment on radial fields, which energy is positive definite, reality conditions in the φ₁ remark, scope of the Y²² check (script extended to all components), notation clashes (operator 𝒪 vs coefficient 𝒟, θ-derivative, N₁/N₂ in Appendix A), introduction, historical note. **All fixed**, except the tolerated overlaps listed in PROGRESS.md.
+
+## Review findings on Chapter 3 (part 2) and their resolution (16 Dec 2026)
+1. ℓ ≤ 1 contributions to δΨ₄, δΨ₀ not shown to vanish. **Fixed** (argument added to the proof).
+2–3. Even dipole: 𝒜_rr used but not displayed; premature "general solution" claim. **Fixed** (expression added and checked in the script; logic reworded).
+4. Odd dipole for 𝗆 = ±1 asserted. **Fixed** (rotation-covariant form h_tA = −(2/r) ε̊_A^B D̊_B(δJ·n)).
+5–6. Remark on algebraically special solutions inaccurate/incomplete. **Fixed**: closed forms (λ_ℓ + 6m/r) e^{−β_ℓ v}, (λ_ℓ + 6m/r) e^{β_ℓ u}, proof that they solve the RW equation, δΨ₄ = 0 / δΨ₀ = 0 on them (checked in the script), correct statement of their behaviour; "counterpart" claim restricted.
+7. R^up coefficients: wrong argument. **Fixed** (Wronskian of R^in and R^up; independence proved).
+8. Role of gauge invariance in the comparison with TT-gauge plane waves. **Fixed** (explicit, admitted existence of an asymptotically TT gauge tagged `\stated`).
+9–16. Minor: `\stated` tags, meaning of ∼ for two-term asymptotics, reality conditions, notation (p, q, k₁, k₂; Wr for the Wronskian; m̊ for the unit-sphere dyad; notation box for 𝖶_ℓ, 𝖢_±, β_ℓ, R, 𝔇_±), definition of V in the scattering section, introduction, Bardeen–Press chronology, pointer from Chap. 2. **All fixed.**
 
 ## Discrepancies with the literature
 - Goldberg et al. (1967), Eq. (3.1): our closed-form sum (A.x) has an extra factor (−1)^m (Condon–Shortley phase included in Y_ℓm here).
