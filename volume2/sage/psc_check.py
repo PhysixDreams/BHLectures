@@ -341,4 +341,122 @@ for a in range(2):
     for b in range(2):       # D = (H0 - H2)/2 = 0 here: dR_AB = C q_AB Y (no Y_AB part, no odd-parity part)
         assert sp.simplify(R[2 + a, 2 + b] - C.subs(L, 6) * qS[a][b] * Y22) == 0
 print("   same radial operators for (l, m) = (2, 2): OK")
+# ----------------------------------------------------------------------------------------------
+print("8. Chandrasekhar transformation")
+Wc = lam * (lam + 2) / (12 * m) + 6 * m * f / (r * (lam * r + 6 * m))
+bet = lam * (lam + 2) / (12 * m)
+assert sp.simplify(VZ - (Wc**2 + f * sp.diff(Wc, r) - bet**2)) == 0
+assert sp.simplify(VRW - (Wc**2 - f * sp.diff(Wc, r) - bet**2)) == 0
+u = sp.Function('u')(t, r)
+Aop = lambda v: dstar(v) + Wc * v          # A = d/dr* + W
+Adag = lambda v: -dstar(v) + Wc * v        # A^dagger = -d/dr* + W
+assert jets_zero(ZE(Aop(u)) - Aop(RW(u)), [u])       # W_{V^Z} A = A W_{V^RW}
+assert jets_zero(RW(Adag(u)) - Adag(ZE(u)), [u])     # W_{V^RW} A^dagger = A^dagger W_{V^Z}
+assert jets_zero(Adag(Aop(u)) - (-dstar(dstar(u)) + (VRW + bet**2) * u), [u])
+assert jets_zero(Aop(Adag(u)) - (-dstar(dstar(u)) + (VZ + bet**2) * u), [u])
+print("   V_Z = W^2 + dW/dr* - beta^2, V_RW = W^2 - dW/dr* - beta^2; intertwining relations: OK")
+
+# ----------------------------------------------------------------------------------------------
+print("9. low multipoles")
+# l = 0, gauge K = H1 = 0
+Yc = sp.Symbol('Yc')
+h = sp.zeros(4, 4); h[0, 0] = f * H0 * Yc; h[1, 1] = H2 * Yc / f
+R = dric(h)
+E = {k: sp.simplify(R[k] / Yc) for k in ((0, 0), (0, 1), (1, 1), (2, 2))}
+assert sp.simplify(E[(0, 1)] - sp.diff(H2, t) / r) == 0
+assert sp.simplify(E[(2, 2)] - (r * f * (sp.diff(H0, r) + sp.diff(H2, r)) + 2 * H2) / 2) == 0
+assert sp.simplify(R[3, 3] - sp.sin(th)**2 * R[2, 2]) == 0 and all(sp.simplify(R[a, b]) == 0 for (a, b) in ((0, 2), (0, 3), (1, 2), (1, 3), (2, 3)))
+st = {sp.Derivative(H2, (t, 2)): 0}      # H2 independent of t by the (t,r) equation
+assert sp.simplify(E[(1, 1)].subs(st) - (r**2 * f * sp.diff(H0, r, 2) + 3 * m * sp.diff(H0, r) + (2 * r - 3 * m) * sp.diff(H2, r)) / (2 * r**2 * f)) == 0
+assert sp.simplify(E[(0, 0)].subs(st) + f * (r**2 * f * sp.diff(H0, r, 2) + (2 * r - m) * sp.diff(H0, r) + m * sp.diff(H2, r)) / (2 * r**2)) == 0
+dm = sp.Symbol('delta_m'); aa = sp.Function('a')(t)
+sol0 = {H0: 2 * dm / (r * f) + aa, H2: 2 * dm / (r * f)}
+assert all(sp.simplify(E[k].subs(sol0).doit()) == 0 for k in E)
+# the mass shift: d/dm of the Schwarzschild metric
+assert sp.simplify(sp.diff(-f, m) - f * (2 / (r * f)) ) == 0 and sp.simplify(sp.diff(1 / f, m) - (2 / (r * f)) / f) == 0
+# l = 1, odd: h_r = 0, h_t = c(t) r^2 + 2 J sqrt(4 pi/3)/r
+J = sp.Symbol('J'); cc = sp.Function('c')(t)
+P1t, P1r = Pt.subs(L, 2), Pr.subs(L, 2)
+assert sp.simplify(P1r.subs(h1, 0).doit() - (-sp.diff(r**-2 * sp.diff(h0, t), r) * r**2 / (2 * f))) == 0
+assert sp.simplify(P1t.subs(h1, 0).doit() - (-f / 2 * (sp.diff(h0, r, 2) - 2 * h0 / r**2))) == 0
+s1 = {h1: 0, h0: cc * r**2 + 2 * J * sp.sqrt(4 * sp.pi / 3) / r}
+assert sp.simplify(P1t.subs(s1).doit()) == 0 and sp.simplify(P1r.subs(s1).doit()) == 0
+# comparison with the Kerr metric linearized in a (J = a m): g_{t phi} = -(2 a m / r) sin^2(theta)
+Y10 = sp.sqrt(3 / (4 * sp.pi)) * sp.cos(th)
+assert sp.simplify(2 * J * sp.sqrt(4 * sp.pi / 3) / r * sp.sin(th) * sp.diff(Y10, th) + 2 * J * sp.sin(th)**2 / r) == 0
+aK = sp.Symbol('a'); rho2 = r**2 + aK**2 * sp.cos(th)**2
+gtph_kerr = -2 * aK * m * r * sp.sin(th)**2 / rho2
+assert sp.simplify(sp.diff(gtph_kerr, aK).subs(aK, 0) + 2 * m * sp.sin(th)**2 / r) == 0
+# l = 1, even, gauge K = j_a = 0 (Y = cos theta up to normalization)
+Y1 = sp.cos(th)
+h = sp.zeros(4, 4); h[0, 0] = f * H0 * Y1; h[0, 1] = h[1, 0] = H1 * Y1; h[1, 1] = H2 * Y1 / f
+R = dric(h)
+E1 = {'tr': sp.simplify(R[0, 1] / Y1), 'tA': sp.simplify(R[0, 2] / sp.diff(Y1, th)), 'rA': sp.simplify(R[1, 2] / sp.diff(Y1, th)),
+      'C': sp.simplify(R[2, 2] / Y1), 'tt': sp.simplify(R[0, 0] / Y1), 'rr': sp.simplify(R[1, 1] / Y1)}
+assert sp.simplify(R[3, 3] - sp.sin(th)**2 * R[2, 2]) == 0
+assert sp.simplify(E1['tr'] - (r * sp.diff(H2, t) + H1) / r**2) == 0
+assert sp.simplify(E1['tA'] - (sp.diff(f * H1, r) - sp.diff(H2, t)) / 2) == 0
+assert sp.simplify(E1['rA'] - (r**2 * f * sp.diff(H0, r) - (r - 3 * m) * H0 + (r - m) * H2 - r**2 * sp.diff(H1, t)) / (2 * r**2 * f)) == 0
+assert sp.simplify(E1['C'] - (r * f * (sp.diff(H0, r) + sp.diff(H2, r)) - 2 * r * sp.diff(H1, t) - H0 + 3 * H2) / 2) == 0
+Gf = sp.Function('G')(r)
+H2s = (cc + Gf) / (r - 2 * m)**2; H1s = -r * sp.diff(H2s, t)
+H0s = r / (3 * m) * (3 * H2s - (r - m) * H2s / r + r * f * sp.diff(H2s, r) - r * sp.diff(H1s, t))
+ss = {H0: H0s, H1: H1s, H2: H2s}
+assert sp.simplify(E1['tr'].subs(ss).doit()) == 0 and sp.simplify(E1['tA'].subs(ss).doit()) == 0
+assert sp.simplify(E1['rA'].subs(ss).doit() - (r * sp.diff(Gf, r, 2) - sp.diff(Gf, r)) / (6 * m * (r - 2 * m))) == 0
+assert sp.simplify(E1['C'].subs(ss).doit() - (r * sp.diff(Gf, r, 2) - sp.diff(Gf, r)) / (6 * m)) == 0
+kk_ = sp.Symbol('k')
+assert sp.simplify(E1['rr'].subs(ss).doit().subs(Gf, kk_ * r**2 / 2).doit() - kk_ / (r - 2 * m)**2) == 0
+# with G = 0 the solution is the pure gauge generated by xi = C r/f, xi_a = -d_a xi + 2 xi r_a / r, C = -c/(6m)
+Cg = -cc / (6 * m); xi_s = Cg * r / f
+hg = lie_g([-sp.diff(xi_s, t) * Y1, (-sp.diff(xi_s, r) + 2 * xi_s / r) * Y1, xi_s * sp.diff(Y1, th), 0])
+s0 = {k: v.subs(Gf, 0).doit() for k, v in ss.items()}
+assert sp.simplify(hg[0, 0] - f * s0[H0] * Y1) == 0 and sp.simplify(hg[0, 1] - s0[H1] * Y1) == 0 and sp.simplify(hg[1, 1] - s0[H2] * Y1 / f) == 0
+assert all(sp.simplify(hg[a, b]) == 0 for (a, b) in ((0, 2), (1, 2), (2, 2), (3, 3), (0, 3), (1, 3), (2, 3)))
+print("   l = 0: mass shift 2 dm/(r f) (+ gauge); l = 1 odd: h_t = 2 J sqrt(4 pi/3)/r (+ gauge) = linearized Kerr; l = 1 even: pure gauge: OK")
+
+# ----------------------------------------------------------------------------------------------
+print("10. perturbed Weyl scalars")
+def driem_low(h):
+    """Coefficient of eps in R_{abcd}[g0 + eps h] (all indices down), as a function (a,b,c,d) -> expression."""
+    g = g0 + eps * h
+    gi = gi0 - eps * gi0 * h * gi0
+    G = christoffel(g, gi)
+    G = [[[sp.expand(x).coeff(eps, 0) + eps * sp.expand(x).coeff(eps, 1) for x in row] for row in mat] for mat in G]
+    def Rup(a, b, c, d):
+        e = sp.diff(G[a][b][d], X[c]) - sp.diff(G[a][b][c], X[d]) + sum(G[a][c][k] * G[k][b][d] - G[a][d][k] * G[k][b][c] for k in range(4))
+        e = sp.expand(e)
+        return e.coeff(eps, 0) + eps * e.coeff(eps, 1)
+    cache = {}
+    def Rlow(a, b, c, d):
+        if (a, b, c, d) not in cache:
+            cache[(a, b, c, d)] = sp.expand(sum(g[a, k] * Rup(k, b, c, d) for k in range(4))).coeff(eps, 1)
+        return cache[(a, b, c, d)]
+    return Rlow
+def contract(Rl, v1, v2, v3, v4):
+    return sum(v1[a] * v2[b] * v3[c] * v4[d] * Rl(a, b, c, d) for a in range(4) for b in range(4) for c in range(4) for d in range(4)
+               if v1[a] != 0 and v2[b] != 0 and v3[c] != 0 and v4[d] != 0)
+lv = [1 / f, 1, 0, 0]; kv = [sp.Rational(1, 2), -f / 2, 0, 0]                    # null tetrad (1.x) of Schwarzschild spacetime
+mv = [0, 0, 1 / (sp.sqrt(2) * r), sp.I / (sp.sqrt(2) * r * sp.sin(th))]
+mbv = [0, 0, 1 / (sp.sqrt(2) * r), -sp.I / (sp.sqrt(2) * r * sp.sin(th))]
+S2 = red((sp.diff(Y, th, 2) - sp.cot(th) * Yp) / 2)      # = m^A m^B D_A D_B Y = mbar^A mbar^B D_A D_B Y on the unit sphere for azimuthal number 0
+Dm = lambda v: sp.diff(v, t) - dstar(v)
+Dp = lambda v: sp.diff(v, t) + dstar(v)
+# even parity: algebraic expressions in terms of H, H1
+h = sp.zeros(4, 4); h[0, 0] = f * H * Y; h[0, 1] = h[1, 0] = H1 * Y; h[1, 1] = H * Y / f; h[2, 2] = r**2 * K * Y; h[3, 3] = r**2 * sp.sin(th)**2 * K * Y
+Rl = driem_low(h)
+P4e = sp.simplify(red(contract(Rl, kv, mbv, kv, mbv)) / S2); P0e = sp.simplify(red(contract(Rl, lv, mv, lv, mv)) / S2)
+assert sp.simplify(P4e + f * (H - H1) / (4 * r**2)) == 0 and sp.simplify(P0e + (H + H1) / (r**2 * f)) == 0
+cB = 2 * f * Brec / r
+assert jets_zero(elim((Hrec - H1rec) - r / (2 * f) * (Dm(Dm(Ps)) - cB * Dm(Ps))), [Ps])
+assert jets_zero(elim((Hrec + H1rec) - r / (2 * f) * (Dp(Dp(Ps)) + cB * Dp(Ps))), [Ps])
+# odd parity
+h = sp.zeros(4, 4); h[0, 3] = h[3, 0] = (f / 2 * sp.diff(r * Ps, r)) * Xph; h[1, 3] = h[3, 1] = (r / (2 * f) * sp.diff(Ps, t)) * Xph
+Rl = driem_low(h)
+P4o = sp.simplify(red(contract(Rl, kv, mbv, kv, mbv)) / S2); P0o = sp.simplify(red(contract(Rl, lv, mv, lv, mv)) / S2)
+cO = 2 * (r - 3 * m) / r**2
+assert sp.simplify(P4o - sp.I / (8 * r) * (Dm(Dm(Ps)) - cO * Dm(Ps))) == 0
+assert sp.simplify(P0o - sp.I / (2 * r * f**2) * (Dp(Dp(Ps)) + cO * Dp(Ps))) == 0
+print("   delta Psi_4 = -(N2/8r) {[D_-^2 - (2 f B_l/r) D_-] Psi_even - i [D_-^2 - (2(r-3m)/r^2) D_-] Psi_odd} (-2)Y,")
+print("   delta Psi_0 = -(N2/(2 r f^2)) {[D_+^2 + (2 f B_l/r) D_+] Psi_even - i [D_+^2 + (2(r-3m)/r^2) D_+] Psi_odd} (2)Y, D_+- = d_t +- d_r*: OK")
 print("ALL CHECKS PASSED  (%.0f s)" % (time.time() - T0))

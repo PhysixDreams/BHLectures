@@ -14,6 +14,9 @@ obeys a wave equation in $1+1$ dimensions with a potential,
 $r_*$ being the tortoise coordinate. The whole physics of the perturbations of a Schwarzschild black hole (scattering and absorption of waves, quasinormal ringing, late-time tails, stability) is encoded in this equation and in the potential $V$,
 which depends on the nature of the field and on the multipole order. This chapter establishes this result: for a scalar field (Sec.~\ref{s:psc:scalar}), for the electromagnetic field (Sec.~\ref{s:psc:EM}) and, after a discussion of the harmonic decomposition and of the gauge freedom of
 metric perturbations (Sec.~\ref{s:psc:metric}), for gravitational perturbations of odd parity (Sec.~\ref{s:psc:odd}), which lead to the Regge-Wheeler equation, and of even parity (Sec.~\ref{s:psc:even}), which lead to the Zerilli equation.
+The multipoles $\ell=0$ and $\ell=1$ of the metric perturbations, which are not covered by these equations, are shown in Sec.~\ref{s:psc:low} to be mere variations of the mass and of the angular momentum of the black hole.
+Section~\ref{s:psc:Chandra} establishes a remarkable relation between the Regge-Wheeler and Zerilli equations, the Chandrasekhar transformation, and introduces the scattering of waves by the black hole.
+Finally, Sec.~\ref{s:psc:Weyl} relates the master functions to the perturbations of the Weyl scalars, to the gravitational waveform at infinity and to the radiated energy.
 
 \section{The Schwarzschild background} \label{s:psc:background}
 
@@ -406,7 +409,7 @@ In the gauge (\ref{e:psc:RW_gauge}), $\varepsilon_a = 0$ and the last statement 
 \end{proof}
 
 The Regge-Wheeler gauge fixes the gauge freedom completely for $\ell\geq 2$, and algebraically (no differential equation has to be solved), in contrast with the Lorenz gauge of Sec.~\ref{s:lin:Lorenz}. For $\ell\geq 2$, there remain $7-3 = 4$ gauge-invariant functions in the even-parity sector and $3-1 = 2$ in the odd-parity one.
-The cases $\ell = 0$ and $\ell=1$, for which there are fewer coefficients and for which the gauge cannot be fixed in this way, require a separate treatment; they do not correspond to radiative degrees of freedom and will be considered later in this chapter.
+The cases $\ell = 0$ and $\ell=1$, for which there are fewer coefficients and for which the gauge cannot be fixed in this way, require a separate treatment; they do not correspond to radiative degrees of freedom and will be considered in Sec.~\ref{s:psc:low}.
 
 \subsection{Decoupling of the linearized Einstein equation}
 
@@ -424,7 +427,7 @@ For $\w{h}$ of the form (\ref{e:psc:h_RW_gauge}), with a given $(\ell,\mm)$, $\e
     & \delta R^{\rm odd}_{ab} = 0 , \qquad \delta R^{\rm odd}_{aB} = \mathcal{P}_a \, X^{\ell\mm}_B , \qquad \delta R^{\rm odd}_{AB} = \mathcal{P} \, X^{\ell\mm}_{AB} , \label{e:psc:dRic_odd}
 \end{align}
 where $\mathcal{A}_{tt}$, $\mathcal{A}_{tr}$, $\mathcal{A}_{rr}$, $\mathcal{B}_t$, $\mathcal{B}_r$, $\mathcal{C}$ and $\mathcal{D}$ are linear differential expressions in $(H_0,H_1,H_2,K)$, and $\mathcal{P}_t$, $\mathcal{P}_r$ and $\mathcal{P}$ linear differential expressions in $(h_t,h_r)$, with coefficients depending on $r$ and $\ell$ only.
-Consequently, the part of multipole order $\ell\geq 2$ of the linearized vacuum Einstein equation $\delta\w{R}\lld\w{h}\rld = 0$ decouples into independent systems for each parity and each $(\ell,\mm)$ (the parts $\ell=0$ and $\ell=1$ decouple likewise and will be treated separately):
+Consequently, the part of multipole order $\ell\geq 2$ of the linearized vacuum Einstein equation $\delta\w{R}\lld\w{h}\rld = 0$ decouples into independent systems for each parity and each $(\ell,\mm)$ (the parts $\ell=0$ and $\ell=1$ decouple likewise and are treated in Sec.~\ref{s:psc:low}):
 \be \label{e:psc:decoupled}
     \mathcal{A}_{ab} = 0, \quad \mathcal{B}_a = 0, \quad \mathcal{C} = 0, \quad \mathcal{D} = 0 \qquad\mbox{and}\qquad \mathcal{P}_a = 0, \quad \mathcal{P} = 0 .
 \ee
@@ -665,7 +668,349 @@ Thus a vacuum perturbation of even parity is entirely described, for each $(\ell
 in agreement with the two polarization states of gravitational waves found in Sec.~\ref{s:lin:TT}.
 
 The Zerilli potential (\ref{e:psc:V_Z}) is manifestly positive for $r>2m$ (its maximum, in Fig.~\ref{f:psc:potentials}, has been located numerically). Despite its more complicated expression, it is very close to the Regge-Wheeler potential (Fig.~\ref{f:psc:potentials}) and has the same asymptotic behaviours:
-$V^{\rm Z}_\ell \sim \ell(\ell+1)/r^2$ for $r\to+\infty$, since $\lambda_\ell + 2 = \ell(\ell+1)$, and $V^{\rm Z}_\ell \propto f$ near the horizon. We shall see in the sequel of this chapter that this resemblance has a deep origin: the Regge-Wheeler and Zerilli equations can be transformed into each other.
+$V^{\rm Z}_\ell \sim \ell(\ell+1)/r^2$ for $r\to+\infty$, since $\lambda_\ell + 2 = \ell(\ell+1)$, and $V^{\rm Z}_\ell \propto f$ near the horizon. We shall see in Sec.~\ref{s:psc:Chandra} that this resemblance has a deep origin: the Regge-Wheeler and Zerilli equations can be transformed into each other.
+
+\section{Low multipoles: mass and angular momentum} \label{s:psc:low}
+
+The results of Secs.~\ref{s:psc:odd} and \ref{s:psc:even} hold for $\ell\geq 2$. We now turn to the multipoles $\ell=0$ and $\ell=1$ of a vacuum metric perturbation. They are not radiative: as we are going to see, they describe merely a change of the mass and of the angular momentum of the black hole, up to a gauge transformation.
+
+\subsection{Monopole perturbations}
+
+For $\ell=0$, there is only the harmonic $Y^{00} = (4\pi)^{-1/2}$ and the perturbation, of even parity, is described by the four functions $H_0 := h_{tt}/f$, $H_1 := h_{tr}$, $H_2 := f h_{rr}$ and $K$ [Eq.~(\ref{e:psc:h_even}) with $j_a = 0$ and $G=0$].
+
+\begin{tprop}{monopole perturbations}{psc:monopole}
+Any vacuum perturbation of Schwarzschild spacetime with $\ell=0$ is, up to a gauge transformation, a variation of the mass parameter:
+\be \label{e:psc:monopole}
+    \encadre{ \w{h} = \delta m \; \der{\w{g}}{m} = \frac{2\, \delta m}{r} \left[ \dd t^2 + \left( 1 - \frac{2m}{r} \right) ^{-2} \dd r^2 \right] } ,
+\ee
+where $\delta m$ is a constant and $\partial\w{g}/\partial m$ stands for the derivative of the Schwarzschild metric (\ref{e:psc:metric}) with respect to $m$ at fixed coordinates $(t,r,\th,\ph)$.
+\end{tprop}
+
+\begin{proof}
+\emph{Step 1: gauge fixing.} The gauge generator is $\uu{\xi} = \xi_a(t,r) Y^{00} \dd x^a$ and, by Property~\ref{p:psc:gauge}, $\hat{K} = K + 2 r^{-1} f \xi_r$ and $\hat{h}_{tr} = h_{tr} + \partial_t\xi_r + \partial_r\xi_t - 2\, {}^{2}\Gamma^c_{\ \, tr} \xi_c = h_{tr} + \partial_t\xi_r + f \partial_r ( \xi_t / f )$, since
+$2\, {}^{2}\Gamma^t_{\ \, tr} = f'/f$ and ${}^{2}\Gamma^r_{\ \, tr} = 0$. Choosing $\xi_r := - r K/(2f)$ and then $\xi_t := - f \int f^{-1} ( h_{tr} + \partial_t\xi_r ) \, \D r$, we get $\hat{K} = 0$ and $\hat{H}_1 = 0$. We assume this gauge in what follows and drop the hats.
+There remains the freedom $\xi_r = 0$, $\xi_t = f\, b(t)$, with $b$ an arbitrary function, which preserves $K=0$ and $H_1 = 0$ and changes $h_{tt}$ into $h_{tt} + 2\partial_t\xi_t - 2\, {}^{2}\Gamma^r_{\ \, tt} \xi_r = h_{tt} + 2 f \dot{b}$, i.e.
+\be \label{e:psc:monopole_residual}
+    \hat{H}_0 = H_0 + 2 \dot{b}(t) .
+\ee
+
+\emph{Step 2: field equations.} For $\w{h} = [ f H_0 \, \dd t^2 + f^{-1} H_2 \, \dd r^2 ] Y^{00}$, the computation of $\delta\w{R}\lld\w{h}\rld$ by the method described in the proof of Property~\ref{p:psc:dRic_structure} (this step is computer-assisted) gives $\delta R_{ab} = \mathcal{A}_{ab} Y^{00}$, $\delta R_{aB} = 0$ and $\delta R_{AB} = \mathcal{C} \, \mathring{q}_{AB} Y^{00}$, with
+\be \label{e:psc:monopole_eqs}
+    \mathcal{A}_{tr} = \frac{1}{r} \, \dot{H}_2 , \qquad \mathcal{C} = \frac{1}{2} \left[ r f ( H_0' + H_2' ) + 2 H_2 \right]
+\ee
+and, when $\dot{H}_2 = 0$,
+\be \label{e:psc:monopole_eqs2}
+    \mathcal{A}_{rr} = \frac{ r^2 f H_0'' + 3 m H_0' + (2r - 3m) H_2' }{ 2 r^2 f } , \qquad \mathcal{A}_{tt} = - \frac{f}{2 r^2} \left[ r^2 f H_0'' + (2r - m) H_0' + m H_2' \right] .
+\ee
+
+\emph{Step 3: resolution.} The equation $\mathcal{A}_{tr} = 0$ gives $H_2 = H_2(r)$. The combination $2 r^2 f \mathcal{A}_{rr} + 2 r^2 f^{-1} \mathcal{A}_{tt} = 0$ then reads $- (2r - 4m) ( H_0' - H_2' ) = 0$, i.e. $H_0' = H_2'$. Substituting into $\mathcal{C} = 0$, we get $r f H_2' + H_2 = 0$, i.e. $( r f H_2 )' = 0$, because $(r f)' = (r-2m)' = 1$.
+Hence $H_2 = c / (r f)$ with $c$ a constant, and $H_0 = c/(rf) + a(t)$, where $a$ is an arbitrary function. One checks that $\mathcal{A}_{rr} = 0$ is then fulfilled: $r^2 f H_2'' + 2 r H_2' = 0$ for $H_2 = c/(r-2m)$.
+By (\ref{e:psc:monopole_residual}) with $2\dot{b} = - a$, the function $a(t)$ is removed by a residual gauge transformation. Setting $\delta m := c \, Y^{00}/2$, we are left with $h_{tt} = 2\delta m / r$ and $h_{rr} = 2\delta m / (r f^2)$, which is (\ref{e:psc:monopole}),
+since $\partial ( -f ) / \partial m = 2/r$ and $\partial ( 1/f ) / \partial m = 2/(r f^2)$.
+\end{proof}
+
+Property~\ref{p:psc:monopole} is the perturbative version of \emph{Birkhoff's theorem}\index{Birkhoff's theorem}, which states that any spherically symmetric solution of the vacuum Einstein equation is locally isometric to a part of Schwarzschild spacetime: a spherically symmetric vacuum perturbation is necessarily static and can only change the mass.
+In particular, there is no monopole gravitational radiation.
+
+\subsection{Dipole perturbations of odd parity}
+
+For $\ell=1$, the odd-parity perturbation is $\w{h} = 2 ( h_t \, \dd t + h_r \, \dd r ) X^{1\mm}_A \dd\theta^A$, without any $h_2$ term, and the gauge freedom (\ref{e:psc:gauge_odd}) reduces to $\hat{h}_a = h_a + \partial_a\Xi - 2 r^{-1} r_a \Xi$.
+
+\begin{tprop}{odd-parity dipole perturbations}{psc:dipole_odd}
+Any vacuum perturbation of Schwarzschild spacetime of odd parity with $\ell=1$ is, up to a gauge transformation,
+\be \label{e:psc:dipole_odd}
+    \encadre{ \w{h} = \frac{2}{r} \sum_{\mm=-1}^{1} c_\mm \, X^{1\mm}_A \, \dd t \, \dd\theta^A } ,
+\ee
+where the $c_\mm$'s are three constants. For $\mm = 0$, with $c_0 =: 2 \sqrt{4\pi/3} \; \delta J$,
+\be \label{e:psc:dipole_Kerr}
+    \encadre{ \w{h} = - \frac{4\, \delta J}{r} \, \sin^2\th \; \dd t\, \dd\ph = \delta J \left. \der{\w{g}_{\rm Kerr}}{J} \right| _{J=0} } ,
+\ee
+where $\w{g}_{\rm Kerr}$ is the Kerr metric of mass $m$ and angular momentum $J = a m$ in Boyer-Lindquist coordinates [\IEq{e:ker:metric_BL} and \IEq{e:ker:J_am}].
+\end{tprop}
+
+\begin{proof}
+\emph{Gauge fixing.} We have $\hat{h}_r = h_r + \Xi' - 2\Xi/r = h_r + r^2 ( \Xi/r^2 )'$, so that the choice $\Xi := - r^2 \int r^{-2} h_r \, \D r$ yields $\hat{h}_r = 0$. We assume $h_r = 0$ in what follows. The residual gauge freedom is $\Xi = r^2 b(t)$, which changes $h_t$ into $h_t + r^2 \dot{b}(t)$.
+
+\emph{Field equations.} The computation leading to Property~\ref{p:psc:odd_eqs} is valid for $\ell=1$ as well, the only difference being that $\delta R_{AB} = 0$ since $X^{1\mm}_{AB} = 0$: the vacuum equations are $\mathcal{P}_t = 0$ and $\mathcal{P}_r = 0$. For $\ell=1$ and $h_r = 0$, (\ref{e:psc:P_t})-(\ref{e:psc:P_r}) become
+\[
+    \mathcal{P}_r = - \frac{r^2}{2f} \, \der{}{r} \left( \frac{\dot{h}_t}{r^2} \right) \qand \mathcal{P}_t = - \frac{f}{2} \left( h_t'' - \frac{2}{r^2} \, h_t \right) ,
+\]
+where we have used $\dot{h}_t' - 2\dot{h}_t/r = r^2 ( \dot{h}_t/r^2 )'$ and $[ \ell(\ell+1) r - 4m ]/(2r^3) = f/r^2$ for $\ell=1$. The equation $\mathcal{P}_r = 0$ gives $\dot{h}_t = r^2 \dot{a}(t)$, i.e. $h_t = r^2 a(t) + \tilde{h}(r)$, and $\mathcal{P}_t = 0$ is then the Euler equation $r^2 \tilde{h}'' = 2\tilde{h}$,
+the general solution of which is $\tilde{h} = c_1 r^2 + c/r$, with $c_1$ and $c$ two constants. Hence $h_t = r^2 [ a(t) + c_1 ] + c/r$. The first term is removed by the residual gauge transformation with $\dot{b} = - a - c_1$. There remains $h_t = c/r$, with one constant $c = c_\mm$ for each $\mm$, which is (\ref{e:psc:dipole_odd}).
+
+\emph{Case $\mm=0$.} By (\ref{e:swh:Ylm_low}) and the expression of $X_A$ given after Definition~\ref{d:swh:tensor_harm}, $X^{10}_\th = 0$ and $X^{10}_\ph = \sin\th \, \partial_\th Y^{10} = - \sqrt{3/(4\pi)} \, \sin^2\th$. Hence $h_{t\ph} = (c_0/r) X^{10}_\ph = - 2\, \delta J \sin^2\th / r$.
+On the other side, the only component of the Kerr metric (\IEq{e:ker:metric_BL}) with a non-vanishing derivative with respect to $a$ at $a=0$ is $g_{t\ph} = - 2 a m r \sin^2\th / (r^2 + a^2\cos^2\th)$, the other ones depending on $a$ through $a^2$ only; this derivative is $- 2 m \sin^2\th / r$.
+With $\delta J = m\, \delta a$, we get $h_{t\ph} = \delta a \; \partial g_{t\ph}/\partial a$, hence (\ref{e:psc:dipole_Kerr}).
+\end{proof}
+
+Thus an odd-parity dipole perturbation endows the black hole with a small angular momentum: it is the Kerr metric at first order in $a$. The three constants $c_\mm$, subject to $c_{-1} = - \overline{c_1}$ and $c_0\in\R$ for a real perturbation, are equivalent to the three components of an angular momentum vector $\delta\vec{J}$,
+the harmonics $\mm=\pm 1$ corresponding to rotation axes orthogonal to the $z$-axis. The metric component $g_{t\ph}$ is responsible for the dragging of inertial frames (\ISec{s:gek:Lense-Thirring}).
+
+\subsection{Dipole perturbations of even parity}
+
+For $\ell=1$, the even-parity perturbation is described by $h_{ab}$, $j_a$ and $K$ (no $G$), and the gauge generator by $\xi_a$ and $\xi$; by Property~\ref{p:psc:gauge} with $\ell(\ell+1) = 2$,
+\be \label{e:psc:gauge_dipole}
+    \hat{\jmath}_a = j_a + \xi_a + \partial_a\xi - \frac{2}{r} \, r_a \, \xi , \qquad \hat{K} = K - \frac{2}{r^2} \, \xi + \frac{2f}{r} \, \xi_r .
+\ee
+
+\begin{tprop}{even-parity dipole perturbations}{psc:dipole_even}
+Any vacuum perturbation of Schwarzschild spacetime of even parity with $\ell=1$ is a pure gauge perturbation.
+\end{tprop}
+
+\begin{proof}
+\emph{Step 1: gauge fixing.} Let us choose $\xi_a := - j_a - \partial_a\xi + 2 r^{-1} r_a \xi$, which ensures $\hat{\jmath}_a = 0$ whatever $\xi$. Then (\ref{e:psc:gauge_dipole}) gives
+\[
+    \hat{K} = K - \frac{2f}{r} \, j_r - \frac{2f}{r} \left[ \xi' - \frac{2f - 1}{r f} \, \xi \right] ,
+\]
+which vanishes if $\xi$ is chosen as a solution of the linear first-order differential equation (in $r$) $\xi' - (2f-1) \xi / (rf) = r K/(2f) - j_r$. We assume $j_a = 0$ and $K=0$ in what follows and set $H_0 := h_{tt}/f$, $H_1 := h_{tr}$, $H_2 := f h_{rr}$. The residual gauge freedom is given by the solutions of the homogeneous equation:
+\be \label{e:psc:dipole_residual}
+    \xi = C(t) \, \frac{r}{f} , \qquad \xi_a = - \partial_a\xi + \frac{2}{r} \, r_a \, \xi ,
+\ee
+with $C$ an arbitrary function [indeed $(r/f)' = f^{-1} - r f'/f^2 = (2f-1)/f^2$, since $r f' = 1 - f$].
+
+\emph{Step 2: field equations.} For $\w{h} = [ f H_0 \, \dd t^2 + 2 H_1 \, \dd t\, \dd r + f^{-1} H_2 \, \dd r^2 ] Y^{1\mm}$, the computation of $\delta\w{R}\lld\w{h}\rld$ (computer-assisted, for $\mm=0$ and extended to $\mm=\pm 1$ by Lemma~\ref{p:psc:m_zero}) gives $\delta R_{ab} = \mathcal{A}_{ab} Y^{1\mm}$, $\delta R_{aB} = \mathcal{B}_a Y^{1\mm}_B$ and
+$\delta R_{AB} = \mathcal{C} \, \mathring{q}_{AB} Y^{1\mm}$, with
+\begin{align}
+    & \mathcal{A}_{tr} = \frac{1}{r^2} \left( r \dot{H}_2 + H_1 \right) , \qquad \mathcal{B}_t = \frac{1}{2} \left[ (f H_1)' - \dot{H}_2 \right] , \label{e:psc:dipole_eqs1} \\
+    & \mathcal{B}_r = \frac{1}{2 r^2 f} \left[ r^2 f H_0' - (r - 3m) H_0 + (r-m) H_2 - r^2 \dot{H}_1 \right] , \label{e:psc:dipole_eqs2} \\
+    & \mathcal{C} = \frac{1}{2} \left[ r f ( H_0' + H_2' ) - 2 r \dot{H}_1 - H_0 + 3 H_2 \right] . \label{e:psc:dipole_eqs3}
+\end{align}
+
+\emph{Step 3: resolution.} The equation $\mathcal{A}_{tr} = 0$ gives $H_1 = - r \dot{H}_2$. Then $\mathcal{B}_t = 0$ becomes $\partial_t [ ( (r-2m) H_2 )' + H_2 ] = 0$, since $r f = r - 2m$. Now $[ (r-2m)^2 H_2 ]' = (r-2m) [ ( (r-2m) H_2 )' + H_2 ]$; hence $\partial_t \partial_r [ (r-2m)^2 H_2 ] = 0$, the general solution of which is
+\be \label{e:psc:dipole_H2}
+    H_2 = \frac{ c(t) + g(r) }{ (r-2m)^2 } , \qquad\mbox{so that}\qquad H_1 = - \frac{ r \, \dot{c}(t) }{ (r-2m)^2 } ,
+\ee
+where $c$ and $g$ are arbitrary functions. Next, both $\mathcal{B}_r = 0$ and $\mathcal{C} = 0$ can be solved for $r f H_0'$: $r f H_0' = r^{-1} [ (r-3m) H_0 - (r-m) H_2 ] + r \dot{H}_1$ and $r f H_0' = H_0 - 3 H_2 - r f H_2' + 2 r \dot{H}_1$. Equating the two expressions yields an algebraic relation for $H_0$:
+\be \label{e:psc:dipole_H0}
+    H_0 = \frac{r}{3m} \left[ 3 H_2 - \frac{r-m}{r} \, H_2 + r f H_2' - r \dot{H}_1 \right] .
+\ee
+Substituting (\ref{e:psc:dipole_H2}) and (\ref{e:psc:dipole_H0}) back into (\ref{e:psc:dipole_eqs2}) and (\ref{e:psc:dipole_eqs3}), one finds (this substitution has been performed by computer algebra)
+\[
+    \mathcal{B}_r = \frac{ r g'' - g' }{ 6 m (r-2m) } \qand \mathcal{C} = \frac{ r g'' - g' }{ 6 m } .
+\]
+Hence $g' = k r$ for some constant $k$, i.e. $g = k r^2/2 + k'$; the constant $k'$ can be absorbed into $c(t)$. With the same substitutions and $g = k r^2/2$, the component $\mathcal{A}_{rr}$ of the linearized Ricci tensor is found to be $\mathcal{A}_{rr} = k / (r-2m)^2$, so that the vacuum equations impose $k=0$.
+The general solution is thus (\ref{e:psc:dipole_H2})-(\ref{e:psc:dipole_H0}) with $g=0$ and an arbitrary function $c(t)$.
+
+\emph{Step 4: the solution is pure gauge.} Let us consider the pure gauge perturbation $\Lie{\xi}\w{g}$ generated by (\ref{e:psc:dipole_residual}). By construction, it has $j_a = 0$ and $K=0$; moreover, $\xi_r = - \xi' + 2\xi/r = C [ - (2f-1)/f^2 + 2/f ] = C/f^2$ and $h_{rr} = 2\, {}^{2}\nabla_r \xi_r = 2\xi_r' - 2\, {}^{2}\Gamma^r_{\ \, rr} \xi_r = 2 \xi_r' + (f'/f) \xi_r = - 3 C f'/f^3$, so that
+\[
+    H_2 = f h_{rr} = - \frac{6 m \, C(t)}{r^2 f^2} = - \frac{6 m \, C(t)}{(r-2m)^2} .
+\]
+Being a vacuum perturbation in the gauge $j_a = 0$, $K=0$, it is of the form found in Step~3, with $c(t) = - 6m\, C(t)$. Conversely, any solution of Step~3 is the pure gauge perturbation generated by (\ref{e:psc:dipole_residual}) with $C := - c/(6m)$, since $H_1$ and $H_0$ are determined by $c$ through (\ref{e:psc:dipole_H2})-(\ref{e:psc:dipole_H0}).
+\end{proof}
+
+\begin{remark}
+The physical meaning of Property~\ref{p:psc:dipole_even} is that an even-parity dipole corresponds to a displacement of the black hole with respect to the origin of the coordinates: in Newtonian gravity, shifting a mass $m$ by $\delta\vec{x}$ generates the dipole potential $- m\, \delta\vec{x}\cdot\vec{n} / r^2$, which can be removed by a translation.
+In general relativity, such a translation is a gauge transformation. When matter sources are present, the $\ell=1$ even-parity perturbation is no longer pure gauge in the region occupied by the sources; it encodes the position of the centre of mass of the system.
+\end{remark}
+
+Gathering the results of this section, we conclude that \emph{the vacuum perturbations of Schwarzschild spacetime with $\ell\leq 1$ form, modulo gauge transformations, a family depending on four parameters: a change $\delta m$ of the mass and a change $\delta\vec{J}$ of the angular momentum.}
+These are exactly the perturbations that connect the Schwarzschild solution to the neighbouring members of the Kerr family, in agreement with the no-hair theorem (\ISec{s:sta:no-hair}), according to which the Kerr black holes are the only stationary vacuum black holes.
+All the dynamics, and in particular all the gravitational radiation, is contained in the multipoles $\ell\geq 2$, in accordance with the spin weight $\pm 2$ of the radiative field (Appendix~\ref{s:swh}).
+
+\section{Relation between the Regge-Wheeler and Zerilli equations} \label{s:psc:Chandra}
+
+\subsection{The Chandrasekhar transformation}
+
+The Regge-Wheeler potential (\ref{e:psc:RW_eq}) and the Zerilli potential (\ref{e:psc:V_Z}) look quite different. They are nevertheless intimately related. Let $\ell\geq 2$ and
+\be \label{e:psc:def_W}
+    \encadre{ \mathsf{W}_\ell(r) := \beta_\ell + \frac{6 m f}{r ( \lambda_\ell r + 6m )} } , \qquad\mbox{with}\qquad \encadre{ \beta_\ell := \frac{\lambda_\ell (\lambda_\ell + 2)}{12 m} = \frac{(\ell-1)\ell(\ell+1)(\ell+2)}{12 m} } .
+\ee
+
+\begin{tprop}{Chandrasekhar transformation}{psc:Chandra}
+\begin{enumerate}
+\item The Regge-Wheeler and Zerilli potentials are given by
+\be \label{e:psc:V_W}
+    \encadre{ V^{(2)}_\ell = \mathsf{W}_\ell^2 - \derd{\mathsf{W}_\ell}{r_*} - \beta_\ell^2 \qand V^{\rm Z}_\ell = \mathsf{W}_\ell^2 + \derd{\mathsf{W}_\ell}{r_*} - \beta_\ell^2 } .
+\ee
+\item Let $\mathsf{C}_\pm$ be the first-order differential operators
+\be \label{e:psc:def_C}
+    \mathsf{C}_\pm := \pm \der{}{r_*} + \mathsf{W}_\ell .
+\ee
+Then, with the notation (\ref{e:psc:wave_op}),
+\be \label{e:psc:C_C}
+    \mathsf{C}_- \mathsf{C}_+ = - \dder{}{r_*} + V^{(2)}_\ell + \beta_\ell^2 , \qquad \mathsf{C}_+ \mathsf{C}_- = - \dder{}{r_*} + V^{\rm Z}_\ell + \beta_\ell^2
+\ee
+and
+\be \label{e:psc:intertwining}
+    \encadre{ \mathcal{W}_{V^{\rm Z}_\ell} \, \mathsf{C}_+ = \mathsf{C}_+ \, \mathcal{W}_{V^{(2)}_\ell} \qand \mathcal{W}_{V^{(2)}_\ell} \, \mathsf{C}_- = \mathsf{C}_- \, \mathcal{W}_{V^{\rm Z}_\ell} } .
+\ee
+\item Consequently, if $\Psi$ is a solution of the Regge-Wheeler equation, then $\mathsf{C}_+\Psi = \partial\Psi/\partial r_* + \mathsf{W}_\ell \Psi$ is a solution of the Zerilli equation; if $\Phi$ is a solution of the Zerilli equation, then $\mathsf{C}_-\Phi = - \partial\Phi/\partial r_* + \mathsf{W}_\ell \Phi$ is a solution of the Regge-Wheeler equation.
+Moreover, on solutions,
+\be \label{e:psc:C_C_solutions}
+    \mathsf{C}_- \mathsf{C}_+ \Psi = \left( \beta_\ell^2 - \dder{}{t} \right) \Psi \qand \mathsf{C}_+ \mathsf{C}_- \Phi = \left( \beta_\ell^2 - \dder{}{t} \right) \Phi .
+\ee
+\end{enumerate}
+\end{tprop}
+
+\begin{proof}
+1. The relations (\ref{e:psc:V_W}) are equivalent to $\frac{1}{2} ( V^{\rm Z}_\ell + V^{(2)}_\ell ) = \mathsf{W}_\ell^2 - \beta_\ell^2$ and $\frac{1}{2} ( V^{\rm Z}_\ell - V^{(2)}_\ell ) = f \, \D\mathsf{W}_\ell / \D r$. Both are identities between rational functions of $r$, which are checked by reducing to the common denominator $r^4 ( \lambda_\ell r + 6m )^2$
+(this has been done by computer algebra, Sec.~\ref{s:psc:computer}). Note that $\mathsf{W}_\ell^2 - \beta_\ell^2 = ( \mathsf{W}_\ell - \beta_\ell ) ( \mathsf{W}_\ell + \beta_\ell )$ has the factor $f$, as the potentials do.
+
+2. For any function $\psi$, $\mathsf{C}_- \mathsf{C}_+ \psi = - \partial_{r_*} ( \partial_{r_*}\psi + \mathsf{W}_\ell \psi ) + \mathsf{W}_\ell ( \partial_{r_*}\psi + \mathsf{W}_\ell \psi ) = - \partial_{r_*}^2\psi + ( \mathsf{W}_\ell^2 - \partial_{r_*} \mathsf{W}_\ell ) \psi$, which is the first relation in (\ref{e:psc:C_C}) by virtue of (\ref{e:psc:V_W}).
+The second one is obtained by changing the sign of $\partial_{r_*}$. From (\ref{e:psc:wave_op}) and (\ref{e:psc:C_C}), $\mathcal{W}_{V^{(2)}_\ell} = - \partial_t^2 + \beta_\ell^2 - \mathsf{C}_- \mathsf{C}_+$ and $\mathcal{W}_{V^{\rm Z}_\ell} = - \partial_t^2 + \beta_\ell^2 - \mathsf{C}_+ \mathsf{C}_-$. Since $\mathsf{C}_\pm$ commute with $\partial_t$,
+\[
+    \mathcal{W}_{V^{\rm Z}_\ell} \, \mathsf{C}_+ = \left( - \partial_t^2 + \beta_\ell^2 \right) \mathsf{C}_+ - \mathsf{C}_+ \mathsf{C}_- \mathsf{C}_+ = \mathsf{C}_+ \left( - \partial_t^2 + \beta_\ell^2 - \mathsf{C}_- \mathsf{C}_+ \right) = \mathsf{C}_+ \, \mathcal{W}_{V^{(2)}_\ell} ,
+\]
+and similarly for the second relation in (\ref{e:psc:intertwining}).
+
+3. If $\mathcal{W}_{V^{(2)}_\ell} \Psi = 0$, (\ref{e:psc:intertwining}) gives $\mathcal{W}_{V^{\rm Z}_\ell} ( \mathsf{C}_+ \Psi ) = 0$, and likewise for $\Phi$. Finally, $\mathsf{C}_- \mathsf{C}_+ \Psi = ( - \partial_t^2 + \beta_\ell^2 ) \Psi - \mathcal{W}_{V^{(2)}_\ell} \Psi = ( \beta_\ell^2 - \partial_t^2 ) \Psi$.
+\end{proof}
+
+The operators $\mathsf{C}_+$ and $\mathsf{C}_-$ thus map the solutions of each master equation to solutions of the other one, and they are inverse of each other up to the operator $\beta_\ell^2 - \partial_t^2$, which reduces to the multiplication by $\beta_\ell^2 + \omega^2$ on a solution of time dependence $\mathrm{e}^{-\mathrm{i}\omega t}$.
+It must be stressed that this is a relation between the two \emph{equations}, not between the two parities of a given physical perturbation: $\Psi_{\rm odd}$ and $\Psi_{\rm even}$ remain independent degrees of freedom. But any property of the solutions of the Regge-Wheeler equation has a counterpart for the Zerilli equation.
+We shall see an instance of this below (equality of the reflection and transmission coefficients) and another one in Chap.~\fwdref{s:qnm}{4} (equality of the quasinormal frequencies). The deep reason for the existence of the transformation will appear in Chap.~\fwdref{s:teu}{6}: both master functions are related to the same
+gauge-invariant Weyl scalar $\delta\Psi_4$ (cf. Sec.~\ref{s:psc:Weyl} below).
+
+\begin{remark}
+The structure (\ref{e:psc:V_W})-(\ref{e:psc:C_C}) is known in quantum mechanics as \emph{supersymmetry}: $- \D^2/\D r_*^2 + V^{(2)}_\ell + \beta_\ell^2$ and $- \D^2/\D r_*^2 + V^{\rm Z}_\ell + \beta_\ell^2$ are ``partner Hamiltonians'', $\mathsf{W}_\ell$ being the ``superpotential''.
+\end{remark}
+
+\begin{remark} \label{r:psc:alg_special}
+The transformation $\mathsf{C}_+$ fails to be injective on the solutions of the Regge-Wheeler equation: by (\ref{e:psc:C_C_solutions}), its kernel consists of solutions with the time dependence $\mathrm{e}^{\pm\beta_\ell t}$, namely
+\[
+    \Psi = \mathrm{e}^{\pm\beta_\ell t} \exp \left( - \int \mathsf{W}_\ell \, \D r_* \right) .
+\]
+These solutions, which grow exponentially towards the horizon ($\mathsf{W}_\ell\to\beta_\ell > 0$ for $r_*\to-\infty$), are called \emph{algebraically special}; they do not obey the physical boundary conditions considered below.
+\end{remark}
+
+\subsection{Mode solutions and scattering} \label{s:psc:scattering}
+
+Since the potentials do not depend on $t$, the master equations admit solutions with a harmonic time dependence, called \defin{mode solutions}\index{mode solution}: $\psi(t,r) = \mathrm{e}^{-\mathrm{i}\omega t} R(r)$, with $\omega\in\mathbb{C}$. The equation $\mathcal{W}_V \psi = 0$ is then equivalent to
+\be \label{e:psc:radial_eq}
+    \encadre{ \dderd{R}{r_*} + \left( \omega^2 - V \right) R = 0 } ,
+\ee
+which has the form of a one-dimensional time-independent Schr\"odinger equation on the real line $-\infty < r_* < +\infty$, with ``energy'' $\omega^2$. In what follows, $V$ is any of the potentials $V^{(s)}_\ell$ [Eq.~(\ref{e:psc:V_s}), with $\mu_{\rm s} = 0$ for $s=0$] or $V^{\rm Z}_\ell$, and $\omega$ is real and positive.
+All these potentials are real, bounded and integrable with respect to $r_*$ over $\R$: they decay exponentially for $r_*\to-\infty$ and at least as $r_*^{-2}$ for $r_*\to+\infty$. For such potentials, a classical result of the theory of ordinary differential equations\stated, which will be established in Appendix~\fwdref{s:ode}{B},
+ensures that (\ref{e:psc:radial_eq}) admits a unique solution $R^{\rm in}_\omega$ and a unique solution $R^{\rm up}_\omega$ such that
+\be \label{e:psc:def_in_up}
+    R^{\rm in}_\omega \sim \mathrm{e}^{-\mathrm{i}\omega r_*} \quad \mbox{for}\ r_*\to-\infty \qand R^{\rm up}_\omega \sim \mathrm{e}^{\mathrm{i}\omega r_*} \quad \mbox{for}\ r_*\to+\infty ,
+\ee
+these asymptotic behaviours holding for the first derivatives as well, and that any solution of (\ref{e:psc:radial_eq}) behaves as a combination of $\mathrm{e}^{\mathrm{i}\omega r_*}$ and $\mathrm{e}^{-\mathrm{i}\omega r_*}$ at each end. In particular, there exist complex constants $A^{\rm in}_\omega$ and $A^{\rm out}_\omega$ such that
+\be \label{e:psc:R_in_infty}
+    R^{\rm in}_\omega \sim A^{\rm in}_\omega \, \mathrm{e}^{-\mathrm{i}\omega r_*} + A^{\rm out}_\omega \, \mathrm{e}^{\mathrm{i}\omega r_*} \quad \mbox{for}\ r_*\to+\infty .
+\ee
+The corresponding solution of the master equation, $\psi = \mathrm{e}^{-\mathrm{i}\omega t} R^{\rm in}_\omega$, behaves as $\mathrm{e}^{-\mathrm{i}\omega (t + r_*)} = \mathrm{e}^{-\mathrm{i}\omega v}$ near the horizon: it is \emph{purely ingoing} there, as required for a physical perturbation, since nothing can come out of the black hole.
+At infinity, it is the superposition of an incoming wave $A^{\rm in}_\omega \mathrm{e}^{-\mathrm{i}\omega v}$ and of an outgoing one $A^{\rm out}_\omega \mathrm{e}^{-\mathrm{i}\omega u}$. It describes the scattering of a monochromatic wave by the black hole.
+
+\begin{tprop}{reflection and transmission coefficients}{psc:R_T}
+For $\omega > 0$, the coefficients defined by (\ref{e:psc:R_in_infty}) obey
+\be \label{e:psc:A_in_out}
+    | A^{\rm in}_\omega |^2 - | A^{\rm out}_\omega |^2 = 1 .
+\ee
+Consequently $A^{\rm in}_\omega \neq 0$ and the \defin{reflection coefficient}\index{reflection coefficient} $\mathcal{R}_\ell(\omega)$ and \defin{transmission coefficient}\index{transmission coefficient} $\mathcal{T}_\ell(\omega)$, defined by
+\be \label{e:psc:def_R_T}
+    \encadre{ \mathcal{R}_\ell(\omega) := \left| \frac{A^{\rm out}_\omega}{A^{\rm in}_\omega} \right| ^2 \qand \mathcal{T}_\ell(\omega) := \frac{1}{| A^{\rm in}_\omega |^2} } ,
+\ee
+obey
+\be \label{e:psc:R_plus_T}
+    \encadre{ \mathcal{R}_\ell(\omega) + \mathcal{T}_\ell(\omega) = 1 } .
+\ee
+Moreover, the Regge-Wheeler and Zerilli equations have the same reflection and transmission coefficients.
+\end{tprop}
+
+\begin{proof}
+For two solutions $R_1$ and $R_2$ of (\ref{e:psc:radial_eq}), the \emph{Wronskian} $\mathscr{W}[R_1,R_2] := R_1 \, \D R_2/\D r_* - R_2 \, \D R_1/\D r_*$ is independent of $r_*$: its derivative is $R_1 \, \D^2 R_2/\D r_*^2 - R_2 \, \D^2 R_1/\D r_*^2 = - (\omega^2 - V) ( R_1 R_2 - R_2 R_1 ) = 0$.
+Since $\omega$ and $V$ are real, the complex conjugate $\overline{R^{\rm in}_\omega}$ is a solution of (\ref{e:psc:radial_eq}) as well. Let us evaluate $\mathscr{W}[ R^{\rm in}_\omega , \overline{R^{\rm in}_\omega} ]$ at both ends. For $r_*\to-\infty$, (\ref{e:psc:def_in_up}) gives
+$\mathrm{e}^{-\mathrm{i}\omega r_*} ( \mathrm{i}\omega \, \mathrm{e}^{\mathrm{i}\omega r_*} ) - \mathrm{e}^{\mathrm{i}\omega r_*} ( - \mathrm{i}\omega \, \mathrm{e}^{-\mathrm{i}\omega r_*} ) = 2\mathrm{i}\omega$. For $r_*\to+\infty$, writing $R := A^{\rm in}_\omega \mathrm{e}^{-\mathrm{i}\omega r_*} + A^{\rm out}_\omega \mathrm{e}^{\mathrm{i}\omega r_*}$, we have
+\begin{align*}
+    R \, \derd{\bar R}{r_*} & = \mathrm{i}\omega \left( | A^{\rm in}_\omega |^2 - | A^{\rm out}_\omega |^2 + A^{\rm out}_\omega \overline{A^{\rm in}_\omega} \, \mathrm{e}^{2\mathrm{i}\omega r_*} - A^{\rm in}_\omega \overline{A^{\rm out}_\omega} \, \mathrm{e}^{-2\mathrm{i}\omega r_*} \right) , \\
+    \bar R \, \derd{R}{r_*} & = \mathrm{i}\omega \left( - | A^{\rm in}_\omega |^2 + | A^{\rm out}_\omega |^2 + A^{\rm out}_\omega \overline{A^{\rm in}_\omega} \, \mathrm{e}^{2\mathrm{i}\omega r_*} - A^{\rm in}_\omega \overline{A^{\rm out}_\omega} \, \mathrm{e}^{-2\mathrm{i}\omega r_*} \right) ,
+\end{align*}
+the difference of which is $2\mathrm{i}\omega ( | A^{\rm in}_\omega |^2 - | A^{\rm out}_\omega |^2 )$. Equating the two values of the Wronskian yields (\ref{e:psc:A_in_out}), from which (\ref{e:psc:R_plus_T}) follows.
+
+Let now $R^{\rm in}_\omega$ be the ``in'' solution for the Regge-Wheeler potential. By Property~\ref{p:psc:Chandra}, $\tilde{R} := \mathsf{C}_+ R^{\rm in}_\omega = \D R^{\rm in}_\omega / \D r_* + \mathsf{W}_\ell R^{\rm in}_\omega$ is a solution of (\ref{e:psc:radial_eq}) for the Zerilli potential. From (\ref{e:psc:def_W}), $\mathsf{W}_\ell\to\beta_\ell$ at both ends ($f\to 0$ at the horizon and $f/r^2\to 0$ at infinity).
+Hence $\tilde{R} \sim ( \beta_\ell - \mathrm{i}\omega ) \, \mathrm{e}^{-\mathrm{i}\omega r_*}$ for $r_*\to-\infty$ and $\tilde{R} \sim ( \beta_\ell - \mathrm{i}\omega ) A^{\rm in}_\omega \mathrm{e}^{-\mathrm{i}\omega r_*} + ( \beta_\ell + \mathrm{i}\omega ) A^{\rm out}_\omega \mathrm{e}^{\mathrm{i}\omega r_*}$ for $r_*\to+\infty$.
+By uniqueness, $( \beta_\ell - \mathrm{i}\omega )^{-1} \tilde{R}$ is the ``in'' solution for the Zerilli potential, with the coefficients
+\be \label{e:psc:A_Z}
+    A^{\rm in, Z}_\omega = A^{\rm in}_\omega \qand A^{\rm out, Z}_\omega = \frac{ \beta_\ell + \mathrm{i}\omega }{ \beta_\ell - \mathrm{i}\omega } \, A^{\rm out}_\omega .
+\ee
+Since $| \beta_\ell + \mathrm{i}\omega | = | \beta_\ell - \mathrm{i}\omega |$, the moduli are the same, hence the same $\mathcal{R}_\ell$ and $\mathcal{T}_\ell$.
+\end{proof}
+
+The coefficients $\mathcal{R}_\ell$ and $\mathcal{T}_\ell$ are the fractions of the incident energy flux that are respectively reflected to infinity and transmitted to the black hole. Indeed, by the conservation law (\ref{e:psc:energy_cons}) in its complex version, the energy flux in the direction of increasing $r_*$ associated with a solution $\psi$ of the master equation is
+$- \mathrm{Re} ( \overline{\dot\psi} \, \partial_{r_*}\psi )$; for $\psi = A\, \mathrm{e}^{-\mathrm{i}\omega(t \mp r_*)}$, it is $\pm \omega^2 |A|^2$. Equation~(\ref{e:psc:R_plus_T}) thus expresses the conservation of energy. In the context of the Hawking radiation (Chap.~\fwdref{s:haw}{16}), $\mathcal{T}_\ell(\omega)$ is called the \emph{greybody factor}.
+Its qualitative behaviour is dictated by the height $V_{\rm max}$ of the potential barrier: waves with $\omega^2 \gg V_{\rm max}$ pass over the barrier and are almost entirely absorbed ($\mathcal{T}_\ell\to 1$ for $\omega\to+\infty$), while waves with $\omega^2 \ll V_{\rm max}$ are almost entirely reflected ($\mathcal{T}_\ell\to 0$ for $\omega\to 0$).
+Since $V_{\rm max}$ grows as $\ell^2/(27 m^2)$ for large $\ell$ [$V\simeq \ell^2 f/r^2$, the maximum of $f/r^2$ being $1/(27m^2)$ at $r=3m$], a wave of given frequency is absorbed only for $\ell \lesssim \sqrt{27}\, m \omega$, i.e. for an ``impact parameter'' $\ell/\omega$ smaller than the critical value $3\sqrt{3}\, m$ of null geodesics [\IEq{e:ges:b_crit}].
+We state these properties without proof here; quantitative results will be obtained in Chaps.~\fwdref{s:qnm}{4} and \fwdref{s:haw}{16}.
+
+\begin{remark}
+The second independent solution, $R^{\rm up}_\omega$, describes a wave coming out of the vicinity of the (past) horizon, partially transmitted to infinity and partially reflected back. The same Wronskian argument shows that the corresponding reflection and transmission coefficients are equal to $\mathcal{R}_\ell$ and $\mathcal{T}_\ell$.
+The mode solutions that are purely ingoing at the horizon \emph{and} purely outgoing at infinity ($A^{\rm in}_\omega = 0$) cannot exist for real $\omega$, by (\ref{e:psc:A_in_out}); they exist for a discrete set of complex frequencies, the quasinormal frequencies, which are the subject of Chap.~\fwdref{s:qnm}{4}.
+\end{remark}
+
+\section{Weyl scalars and gravitational radiation} \label{s:psc:Weyl}
+
+\subsection{Perturbations of the Weyl scalars}
+
+Let us consider the null tetrad (\ref{e:npf:tetrad_Schw}) of the Schwarzschild background, for which the only non-vanishing Weyl scalar is $\Psi_2 = - m/r^3$ (Example~\ref{x:npf:Schwarzschild}). According to the Stewart-Walker lemma, the perturbations $\delta\Psi_0$ and $\delta\Psi_4$ are gauge-invariant (Example~\ref{x:lin:gauge_inv}).
+They are also insensitive to the perturbation of the tetrad. Indeed, $\Psi_4(\eps) = \w{C}(\eps) ( \w{k}_\eps, \bar{\w{m}}_\eps, \w{k}_\eps, \bar{\w{m}}_\eps )$, so that
+\[
+    \delta\Psi_4 = \delta\w{C} ( \w{k}, \bar{\w{m}}, \w{k}, \bar{\w{m}} ) + 2 \, \w{C} ( \delta\w{k}, \bar{\w{m}}, \w{k}, \bar{\w{m}} ) + 2 \, \w{C} ( \w{k}, \delta\bar{\w{m}}, \w{k}, \bar{\w{m}} ) ,
+\]
+where the symmetry $C_{\alpha\beta\mu\nu} = C_{\mu\nu\alpha\beta}$ has been used. Expanding $\delta\w{k}$ and $\delta\bar{\w{m}}$ onto the background tetrad, the last two terms are combinations of $\w{C}(\w{e},\bar{\w{m}},\w{k},\bar{\w{m}})$ and $\w{C}(\w{k},\w{e},\w{k},\bar{\w{m}})$ with $\w{e}\in\{ \wl,\w{k},\w{m},\bar{\w{m}} \}$.
+By Property~\ref{p:npf:Weyl_components}, each of these tetrad components of the background Weyl tensor either vanishes identically or is proportional to $\Psi_3$, $\Psi_4$ or their complex conjugates, none of them being proportional to $\Psi_2$; they all vanish on the Schwarzschild background.
+Hence $\delta\Psi_4 = \delta\w{C} ( \w{k}, \bar{\w{m}}, \w{k}, \bar{\w{m}} )$ and, similarly, $\delta\Psi_0 = \delta\w{C} ( \wl, \w{m}, \wl, \w{m} )$. For a vacuum perturbation, $\delta C_{\alpha\beta\mu\nu} = \delta R_{\alpha\beta\mu\nu}$ (perturbation of the Riemann tensor with all indices down): the Weyl tensor differs from the Riemann tensor by terms that are linear in the Ricci tensor, and both $\w{R}$ and $\delta\w{R}$ vanish.
+
+\begin{tprop}{perturbed Weyl scalars in terms of the master functions}{psc:Weyl}
+For a vacuum perturbation of Schwarzschild spacetime with master functions $\Psi^{\ell\mm}_{\rm even}$ and $\Psi^{\ell\mm}_{\rm odd}$, the first-order perturbations of the Weyl scalars $\Psi_4$ and $\Psi_0$ relative to the tetrad (\ref{e:npf:tetrad_Schw}) are
+\begin{align}
+    \delta\Psi_4 = & \; - \frac{1}{8r} \sum_{\ell\geq 2} \sum_{\mm} N_2 \left[ \left( \mathfrak{D}_-^2 - \frac{2 f \mathsf{B}_\ell}{r} \, \mathfrak{D}_- \right) \Psi^{\ell\mm}_{\rm even} \right. \nonumber \\
+    & \qquad\qquad\qquad\quad \left. - \, \mathrm{i} \left( \mathfrak{D}_-^2 - \frac{2(r-3m)}{r^2} \, \mathfrak{D}_- \right) \Psi^{\ell\mm}_{\rm odd} \right] {}_{-2}Y_{\ell\mm} , \label{e:psc:dPsi4} \\
+    \delta\Psi_0 = & \; - \frac{1}{2 r f^2} \sum_{\ell\geq 2} \sum_{\mm} N_2 \left[ \left( \mathfrak{D}_+^2 + \frac{2 f \mathsf{B}_\ell}{r} \, \mathfrak{D}_+ \right) \Psi^{\ell\mm}_{\rm even} \right. \nonumber \\
+    & \qquad\qquad\qquad\quad \left. - \, \mathrm{i} \left( \mathfrak{D}_+^2 + \frac{2(r-3m)}{r^2} \, \mathfrak{D}_+ \right) \Psi^{\ell\mm}_{\rm odd} \right] {}_{2}Y_{\ell\mm} , \label{e:psc:dPsi0}
+\end{align}
+where $\mathfrak{D}_\pm := \partial/\partial t \pm \partial/\partial r_*$, $N_2 = \frac{1}{2} [ (\ell-1)\ell(\ell+1)(\ell+2) ]^{1/2}$, $\mathsf{B}_\ell$ is the function defined by (\ref{e:psc:def_A_B}) and ${}_{\pm 2}Y_{\ell\mm}$ are the spin-weighted spherical harmonics of Appendix~\ref{s:swh}.
+\end{tprop}
+
+\begin{proof}
+This proof is computer-assisted. Since $\delta\Psi_4$ and $\delta\Psi_0$ are gauge-invariant, we may use the Regge-Wheeler gauge. The quantities $\delta R_{\alpha\beta\mu\nu} k^\alpha k^\mu$ and $\delta R_{\alpha\beta\mu\nu} \ell^\alpha \ell^\mu$ define, on each sphere, symmetric tensors with respect to the indices $(\beta,\nu)$ restricted to $(A,B)$;
+they have been computed for the perturbations (\ref{e:psc:h_RW_gauge}) with $\mm=0$, by the same method as in the proof of Property~\ref{p:psc:dRic_structure}. For an even-parity perturbation with $H_0 = H_2 = H$, the result is
+\begin{align*}
+    \delta R_{\alpha A \mu B} \, k^\alpha k^\mu \, \bar{m}^A \bar{m}^B & = - \frac{f}{4 r^2} \, ( H - H_1 ) \; \bar{\mu}^A \bar{\mu}^B \mathring{D}_A \mathring{D}_B Y , \\
+    \delta R_{\alpha A \mu B} \, \ell^\alpha \ell^\mu \, m^A m^B & = - \frac{1}{r^2 f} \, ( H + H_1 ) \; \mu^A \mu^B \mathring{D}_A \mathring{D}_B Y ,
+\end{align*}
+where $\w{\mu} := r \w{m}$ is the complex dyad vector of the unit sphere, and where, by Property~\ref{p:swh:tensor_spin}, $\mu^A \mu^B \mathring{D}_A \mathring{D}_B Y^{\ell\mm} = N_2 \; {}_{2}Y_{\ell\mm}$ and $\bar\mu^A \bar\mu^B \mathring{D}_A \mathring{D}_B Y^{\ell\mm} = N_2 \; {}_{-2}Y_{\ell\mm}$.
+The extension from $\mm=0$ to any $\mm$ is provided by Lemma~\ref{p:psc:m_zero}, applied to the tensors $\delta R_{\alpha A \mu B} k^\alpha k^\mu$ and $\delta R_{\alpha A \mu B} \ell^\alpha \ell^\mu$, which are of the form $c(t,r) \, Y_{AB}$ plus a term in $\mathring{q}_{AB}$ that does not contribute.
+Substituting the reconstruction formulas (\ref{e:psc:even_recon_K})-(\ref{e:psc:even_recon_H}) and using the Zerilli equation to eliminate $\partial_t^2\Psi_{\rm even}$, one finds
+\[
+    H \mp H_1 = \frac{r}{2f} \left( \mathfrak{D}_\mp^2 \mp \frac{2 f \mathsf{B}_\ell}{r} \, \mathfrak{D}_\mp \right) \Psi_{\rm even} ,
+\]
+hence the even-parity terms of (\ref{e:psc:dPsi4})-(\ref{e:psc:dPsi0}). For an odd-parity perturbation, with $h_t$ and $h_r$ given by (\ref{e:psc:odd_recon}), the same computation gives directly the odd-parity terms: the two tensors considered above are then proportional to $X_{AB}$,
+with $\bar\mu^A \bar\mu^B X^{\ell\mm}_{AB} = - \mathrm{i} N_2 \; {}_{-2}Y_{\ell\mm}$ and $\mu^A \mu^B X^{\ell\mm}_{AB} = \mathrm{i} N_2 \; {}_{2}Y_{\ell\mm}$ (Property~\ref{p:swh:tensor_spin}).
+\end{proof}
+
+Formulas (\ref{e:psc:dPsi4})-(\ref{e:psc:dPsi0}) show that the two real master functions of each multipole are packed into a single complex gauge-invariant scalar, $\delta\Psi_4$ or $\delta\Psi_0$, of spin weight $\mp 2$: this is the gravitational analogue of (\ref{e:psc:phi1}).
+They also explain the absence of radiative multipoles with $\ell < 2$. We shall see in Chap.~\fwdref{s:teu}{6} that $\delta\Psi_0$ and $\delta\Psi_4$ obey decoupled wave equations, which constitute the basis of the perturbation theory of the Kerr black hole.
+
+\subsection{Gravitational waves at infinity and radiated energy}
+
+Far from the black hole, the potentials are negligible and an outgoing solution of the master equations takes the form $\Psi \simeq \Psi(u)$, $u = t - r_*$, up to terms of order $1/r$ (we admit this point; cf. the discussion of Sec.~\ref{s:psc:potential}). Then $\mathfrak{D}_- \Psi \simeq 2 \, \D\Psi/\D u$ and (\ref{e:psc:dPsi4}) reduces to
+\be \label{e:psc:dPsi4_infty}
+    \delta\Psi_4 \simeq - \frac{1}{2r} \sum_{\ell\geq 2} \sum_{\mm} N_2 \; \dderd{}{u} \left( \Psi^{\ell\mm}_{\rm even} - \mathrm{i}\, \Psi^{\ell\mm}_{\rm odd} \right) {}_{-2}Y_{\ell\mm}  \qquad (r\to+\infty,\ u\ \mbox{fixed}) .
+\ee
+In a small region around a point of direction $(\th,\ph)$ at large $r$, the spacetime is nearly flat and the perturbation is a plane gravitational wave propagating in the radial direction. Let us compare with the results of Sec.~\ref{s:lin:Psi4_wave}. The orthonormal frame $(\w{e}_\th,\w{e}_\ph,\wpar_r)$ plays the role of $(\wpar_x,\wpar_y,\wpar_z)$ and
+the vector $\w{m}$ of the tetrad (\ref{e:npf:tetrad_Schw}) that of the vector $\w{m}$ of (\ref{e:lin:tetrad_wave}), while, for $r\to+\infty$, $\w{k} \to \frac{1}{2} ( \wpar_t - \wpar_r )$ is $1/\sqrt{2}$ times the vector $\w{k}$ of (\ref{e:lin:tetrad_wave}). Since $\Psi_4$ is quadratic in $\w{k}$, Eq.~(\ref{e:lin:Psi4_wave}) becomes
+$\delta\Psi_4 = - \frac{1}{2} ( \ddot{h}_+ - \mathrm{i}\, \ddot{h}_\times )$, where $h_+$ and $h_\times$ are the two polarizations with respect to the axes $(\w{e}_\th,\w{e}_\ph)$. Comparing with (\ref{e:psc:dPsi4_infty}), we get, for a perturbation that vanishes at early times,
+\be \label{e:psc:h_plus_cross}
+    \encadre{ h_+ - \mathrm{i}\, h_\times = \frac{1}{2r} \sum_{\ell\geq 2} \sum_{\mm=-\ell}^\ell \sqrt{\frac{(\ell+2)!}{(\ell-2)!}} \left( \Psi^{\ell\mm}_{\rm even}(u) - \mathrm{i}\, \Psi^{\ell\mm}_{\rm odd}(u) \right) {}_{-2}Y_{\ell\mm}(\th,\ph) } ,
+\ee
+where $2 N_2 = [ (\ell+2)!/(\ell-2)! ]^{1/2}$ has been used. This fundamental formula gives the gravitational waveform at infinity in terms of the master functions.
+
+The power radiated to infinity follows from the Isaacson energy-momentum tensor of Sec.~\ref{s:lin:Isaacson}. By (\ref{e:lin:T_GW_plane}) with $\eps=1$, the energy flux in the radial direction is
+\[
+    \frac{1}{16\pi} \left\langle \dot{h}_+^2 + \dot{h}_\times^2 \right\rangle = \frac{1}{16\pi} \left\langle \left| \dot{h}_+ - \mathrm{i}\, \dot{h}_\times \right| ^2 \right\rangle .
+\]
+Integrating over a sphere of large radius $r$, of area element $r^2 \D\Omega$, and using the orthonormality (\ref{e:swh:ortho}) of the ${}_{-2}Y_{\ell\mm}$'s, we obtain
+\[
+    \derd{E}{t} = \frac{1}{64\pi} \sum_{\ell\geq 2} \sum_{\mm=-\ell}^\ell \frac{(\ell+2)!}{(\ell-2)!} \left\langle \left| \dot\Psi^{\ell\mm}_{\rm even} - \mathrm{i}\, \dot\Psi^{\ell\mm}_{\rm odd} \right| ^2 \right\rangle .
+\]
+Now $| a - \mathrm{i} b |^2 = |a|^2 + |b|^2 - 2\, \mathrm{Im} ( a \bar{b} )$ and, the perturbation being real, the coefficients $a_\mm := \dot\Psi^{\ell\mm}_{\rm even}$ and $b_\mm := \dot\Psi^{\ell\mm}_{\rm odd}$ obey $a_{-\mm} = (-1)^\mm \, \overline{a_\mm}$ and $b_{-\mm} = (-1)^\mm \, \overline{b_\mm}$, so that
+$a_{-\mm} \overline{b_{-\mm}} = \overline{ a_\mm \overline{b_\mm} }$: the terms $\mathrm{Im} ( a_\mm \overline{b_\mm} )$ cancel in the sum over $\mm$. Hence
+\be \label{e:psc:power}
+    \encadre{ \derd{E}{t} = \frac{1}{64\pi} \sum_{\ell\geq 2} \sum_{\mm=-\ell}^\ell \frac{(\ell+2)!}{(\ell-2)!} \left\langle \left| \dot\Psi^{\ell\mm}_{\rm even} \right| ^2 + \left| \dot\Psi^{\ell\mm}_{\rm odd} \right| ^2 \right\rangle } .
+\ee
+Each multipole and each parity contributes separately, and positively, to the radiated power. The derivation of (\ref{e:psc:h_plus_cross}) and (\ref{e:psc:power}) given here relies on the local identification of the perturbation with a plane wave and on the averaging procedure of Sec.~\ref{s:lin:Isaacson};
+a derivation free of these approximations will be given in Chap.~\fwdref{s:bon}{10}, in the framework of asymptotically flat spacetimes.
 
 \section{Computer algebra checks} \label{s:psc:computer}
 
@@ -676,8 +1021,17 @@ The script
 \item checks the gauge transformation laws (\ref{e:psc:gauge_even})-(\ref{e:psc:gauge_odd}) by computing $\Lie{\xi}\w{g}$;
 \item computes the linearized Ricci tensor of the perturbations (\ref{e:psc:h_RW_gauge}), checks the structure (\ref{e:psc:dRic_even})-(\ref{e:psc:dRic_odd}) and the expressions (\ref{e:psc:P_t})-(\ref{e:psc:P}) and (\ref{e:psc:D})-(\ref{e:psc:C});
 \item checks all the statements of Property~\ref{p:psc:odd_master} and the identities (\ref{e:psc:Z_id})-(\ref{e:psc:H1_id}), as well as point~3 of Property~\ref{p:psc:even_master};
-\item checks, for the non-axisymmetric harmonic $Y^{22}$, that the linearized Ricci tensor has the structure (\ref{e:psc:dRic_even})-(\ref{e:psc:dRic_odd}) with the same coefficients as for $\mm=0$, as asserted by Lemma~\ref{p:psc:m_zero}; it also checks the identity (\ref{e:psc:Bianchi_odd}).
+\item checks, for the non-axisymmetric harmonic $Y^{22}$, that the linearized Ricci tensor has the structure (\ref{e:psc:dRic_even})-(\ref{e:psc:dRic_odd}) with the same coefficients as for $\mm=0$, as asserted by Lemma~\ref{p:psc:m_zero}; it also checks the identity (\ref{e:psc:Bianchi_odd});
+\item checks the field equations and the solutions of Sec.~\ref{s:psc:low} for $\ell=0$ and $\ell=1$, including the fact that the solution of Property~\ref{p:psc:dipole_even} is the pure gauge perturbation generated by (\ref{e:psc:dipole_residual});
+\item checks the relations (\ref{e:psc:V_W})-(\ref{e:psc:intertwining}) of the Chandrasekhar transformation;
+\item computes the perturbation of the Riemann tensor with all indices down and checks the formulas (\ref{e:psc:dPsi4})-(\ref{e:psc:dPsi0}) for $\delta\Psi_4$ and $\delta\Psi_0$.
 \end{itemize}
+
+\section{Going further}
+
+The classical reference on the perturbations of the Schwarzschild black hole is Chap.~4 of Chandrasekhar's monograph \cite{Chand83}, where the equations are derived in a different gauge and where the relations between the Regge-Wheeler, Zerilli and Bardeen-Press equations are studied in great detail.
+The gauge-invariant and covariant formalism, including source terms, is presented by Martel and Poisson \cite{MarteP05} and in the review by Nagar and Rezzolla \cite{NagarR05}. The inclusion of a point-particle source, the perturbations in the Lorenz gauge and their use for the computation of the gravitational self-force
+are reviewed in Ref.~\cite{PoundW21}; we shall return to these topics in Chap.~\fwdref{s:gsf}{11}.
 
 \begin{hist}
 The study of the perturbations of the Schwarzschild solution was initiated in 1957 by Tullio Regge\index[pers]{Regge, T.} and John A. Wheeler\index[pers]{Wheeler, J.A.} \cite{ReggeW57}, who wanted to know whether the ``Schwarzschild singularity'' was stable. They introduced the decomposition in tensor harmonics, the gauge that bears their name
@@ -685,5 +1039,8 @@ and obtained the wave equation (\ref{e:psc:RW_eq}) for the odd-parity perturbati
 while Lester Edelstein and C.V. Vishveshwara\index[pers]{Vishveshwara, C.V.} \cite{EdelsV70} corrected some errors in the equations of the original article and Vishveshwara \cite{Vishv70} showed, by means of Kruskal coordinates, that perturbations that are regular at the horizon cannot grow exponentially in time.
 The gauge-invariant master functions (\ref{e:psc:def_Psi_even}) and (\ref{e:psc:def_Psi_odd}) are due to Vincent Moncrief\index[pers]{Moncrief, V.} \cite{Moncr74} and to Cunningham, Price and Moncrief \cite{CunniPM78}, respectively; we use them with the normalization of Martel and Poisson \cite{MarteP05}.
 The covariant and gauge-invariant formulation of the perturbations of spherically symmetric spacetimes was developed by Ulrich Gerlach and Uday Sengupta \cite{GerlaS79}; the form used in this chapter follows Martel and Poisson \cite{MarteP05}, where source terms are included; see also the review \cite{NagarR05}.
+The low multipoles $\ell=0$ and $\ell=1$ were analyzed by Zerilli \cite{Zeril70b}. The transformation between the Regge-Wheeler and Zerilli equations was discovered in 1975 by Subrahmanyan Chandrasekhar\index[pers]{Chandrasekhar, S.} \cite{Chand75};
+its consequence for the quasinormal modes was drawn the same year by Chandrasekhar and Steven Detweiler \cite{ChandD75}. The description of the perturbations of the Schwarzschild black hole by means of the Weyl scalars $\delta\Psi_0$ and $\delta\Psi_4$ was initiated in 1973 by James Bardeen\index[pers]{Bardeen, J.M.} and William Press\index[pers]{Press, W.H.} \cite{BardeP73},
+shortly before its extension to the Kerr black hole by Saul Teukolsky (Chap.~\fwdref{s:teu}{6}).
 The master equation for scalar perturbations was used by Richard Price\index[pers]{Price, R.H.} in his study of the late-time behaviour of perturbations \cite{Price72}, to which we shall return in Chap.~\fwdref{s:qnm}{4}.
 \end{hist}
