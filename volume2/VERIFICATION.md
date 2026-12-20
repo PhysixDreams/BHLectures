@@ -149,6 +149,16 @@ Minor (14–23): β_ℓ > 0 and the case ω = iβ_ℓ; ρ ∉ (−∞, 0]; sign 
 9–10. Hyperboloidal section: height function now required to satisfy H ± x → constants; properties of 𝓛 tagged `\stated`; analyticity assumption; exception at ω = −iN/(4m); attribution corrected (Warnick for AdS, Gajic–Warnick for the asymptotically flat setting, new reference). **Fixed.**
 11–18. Minor: wording on the spacing and on the convergence; large-distance form of Price's law; ℓ = 0 case of the long-range correction; universality of the tail tagged; computer-check section and script aligned (ratios and sign asserted for the 4 cases, B₀ compared with the reference value, mirror term mentioned); convention dependence of B_n (shift of x, Zerilli); wording about GW150914; Motl 2002–2003; norm in the pseudospectrum. **All fixed.**
 
+## Chapter 5 (part 1): script and review (20 Dec 2026)
+
+Script `sage/stb_check.py` (7 s, ALL CHECKS PASSED): multiplier identities (symbolic); weight w, polynomials p_0, p_1, p_2 and their minima, numerical positivity of w for ℓ ≤ 40; red-shift identity and its k-th order version (k ≤ 4); inequalities m²f/r² ≤ 1/27 and V ≥ 2f/r²; Lemma on static solutions checked on the explicit solutions (2,2), (0,1) (R_dec'' = V R_dec, Wronskian −1, bounds); time evolutions for (s,ℓ) = (2,2), (0,1): energy conservation (1e-4), ∫ψ² ≤ 𝒩² (ratio 0.86, 0.79), sup bound, Morawetz identity (bulk 1.2406 vs boundary 1.2410), |B| ≤ 3E/2, red-shift bound, local energy decay.
+
+Independent review (separate agent, own scripts): all displayed formulas of the proved part recomputed and found correct. 38 findings, all addressed:
+- Factual errors in stated parts, corrected: Kay–Wald credited with derivative bounds (they prove |Φ| bounded; derivatives → red-shift estimates); Morawetz 1968 cited for the obstacle problem (wording removed); nonlinear stability statement overstated (KS and DHRT prove convergence to Schwarzschild for restricted data; rewritten); AdS instability stated as a theorem (now "conjectured, numerical evidence"); strong cosmic censorship claim not supported by the reference (rewritten; Dafermos–Luk added; vacuum inextendibility flagged as conjectural); Vishveshwara's singular perturbations located at the bifurcation sphere.
+- Gaps closed: equation for the higher transverse derivatives displayed (and checked by the script); Taylor-formula argument for bounded S' in the mode-stability proof; constant 1/27; hypotheses of the static-solution lemma.
+- Minor: (1+t)^{1/2} attribution to the proof of the lemma of Chap. 4; ℓ-dependence wording; red-shift vector field sign/citation; one-way light signal; "loss of derivatives"; Zerilli decay not claimed; notation clashes (cutoff χ → η, half-width L → b, f', y → z, Λ_0 → Λ_init, ∂_v|_u); English.
+- Not changed: hyphens in compound names (Vol. 1 style); symbols g (multiplier) and 𝒩 kept, being local to their sections.
+
 ## Discrepancies with the literature
 - Goldberg et al. (1967), Eq. (3.1): our closed-form sum (A.x) has an extra factor (−1)^m (Condon–Shortley phase included in Y_ℓm here).
 - (Chapter 1: none — the 18 field equations, 8 Bianchi identities and 4 commutators coincide with the standard forms of Newman–Penrose/Chandrasekhar once κ → ϰ, ρ → ϱ, Δ → △, n → k, Λ → R/24)

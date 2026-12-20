@@ -89,3 +89,10 @@
 - Cut: R^{up±}_σ := limits of R^up_ω at ω = −iσ from Re ω > 0 (+) and Re ω < 0 (−); 𝒲_±(σ); G⁺_σ − G⁻_σ = 2i K(σ) R^in_{−iσ}(x) R^in_{−iσ}(x'), K(σ) := Wr[R^{up+}, R^{up−}]/(2i |𝒲_+|²) real; ψ_cut = (1/π) ∫₀^∞ e^{−σt} K(σ) R^in_{−iσ}(x) [∫ R^in_{−iσ}(σψ₀ − ψ₁) dx'] dσ; K ≃ k_{sℓ} σ^{2ℓ+2}, k_{sℓ} = (−1)^ℓ 4πm (2m)^{2ℓ+2}/([(2ℓ+1)!!]² c_{sℓ}²), R^in_0 ~ c_{sℓ} (r/2m)^{ℓ+1}.
 - Excitation: R^in_{ω_n} = A^out_n R^up_{ω_n}; B_n := A^out_n / (2ω_n dA^in/dω); ψ_QNM = −Σ_n B_n e^{−iω_n t} R^up_{ω_n}(x) ∫ R^up_{ω_n} 𝒮_{ω_n} dx'.
 - Hyperboloidal time τ := t − H(x), height function H with |H'| < 1, H ~ ∓x at x → ∓∞; operator 𝓛 (`\mathcal{L}`).
+
+## Chapter 5 (stb) — stability of Schwarzschild
+- x := r_*; subscripts ψ_t, ψ_x for partial derivatives; integrals without bounds over ℝ; real-valued data with support in [−X, X].
+- E[ψ] = ½∫(ψ_t² + ψ_x² + Vψ²)dx (e:stb:energy); static solutions R^in_0 (→ 1 at the horizon), R^dec_0, Wr[R^in_0, R^dec_0] = −1; χ := solution of χ'' − Vχ = ψ_1 (e:stb:def_chi); ζ := χ + ∫_0^t ψ dt'; 𝒩² := ∫ψ_0² − ∫χψ_1 (e:stb:L2_bound).
+- u := t − x, v := t + x; Λ := ∂ψ/∂r|_v = (ψ_x − ψ_t)/f (e:stb:def_Lambda); Λ_k := ∂^kψ/∂r^k|_v; Λ_init initial value.
+- Multipliers: g := 1 − 3m/r (e:stb:def_g), cutoff η; weight w := −gV'/2 − g'''/4 (e:stb:weight), prime = d/dx there; B(t) (e:stb:Morawetz_exact); L := ℓ(ℓ+1) inside proofs.
+- Appendix C (grf) no longer exists; appendices are A (swh), B (ode), then alg, sam2, num.
