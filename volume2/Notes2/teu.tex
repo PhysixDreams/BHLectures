@@ -523,6 +523,567 @@ The study of the two ordinary differential equations (\ref{e:teu:radial_angular}
 The separability in $r$ and $\th$ is not explained by the isometries of the Kerr metric, which account only for the dependence on $t$ and $\ph$. As for the separability of the Hamilton-Jacobi equation of the geodesics (\IChap{s:gek}), it is related to the existence of the Killing tensor of the Kerr metric (Sec.~\ref{s:npf:hidden_sym}); we shall return to this point at the end of the chapter.
 \end{remark}
 
+\section{Spin-weighted spheroidal harmonics} \label{s:teu:spheroidal}
+
+\subsection{The angular equation}
+
+Let us study the angular Teukolsky equation (\ref{e:teu:radial_angular}) for an integer $s$, an integer $\mm$ and a complex number $\omega$. In terms of
+\be \label{e:teu:def_x_c}
+    x := \cos\th \in [-1,1] \qand c := a\omega ,
+\ee
+and since $(\sin\th)^{-1} \D/\D\th = - \D/\D x$ and $\sin^2\th = 1-x^2$, it reads
+\be \label{e:teu:angular_x}
+    \encadre{ \derd{}{x} \left[ (1-x^2) \derd{S}{x} \right] + \left[ c^2x^2 - 2csx - \frac{( \mm + sx )^2}{1-x^2} + s + A \right] S = 0 } .
+\ee
+The frequency and the black hole spin enter only via the product $c = a\omega$. Equation~(\ref{e:teu:angular_x}) is a linear differential equation of the type studied in Sec.~\ref{s:ode:singular}, with $p(x) = - 2x/(1-x^2)$. Its singular points are $x=1$ (i.e. $\th=0$), $x=-1$ ($\th=\pi$) and $x=\infty$.
+The first two are regular singular points: at $x=1$, $(x-1) p(x) = 2x/(1+x) \to 1$ and $(x-1)^2 q(x) \to - (\mm+s)^2/4$, so that the indicial polynomial (\ref{e:ode:indicial}) is $\alpha(\alpha-1) + \alpha - (\mm+s)^2/4 = \alpha^2 - (\mm+s)^2/4$; similarly at $x=-1$, with $(\mm-s)^2/4$.
+For $c\neq 0$, the point at infinity is an irregular singular point. Let
+\be \label{e:teu:def_kpm}
+    k_\pm := \frac{| \mm \pm s |}{2} , \qquad \ell_{\rm min} := \max ( |\mm|, |s| ) = k_+ + k_- ,
+\ee
+the last equality being the identity $|\mm+s| + |\mm-s| = 2\max(|\mm|,|s|)$. The exponents are $\pm k_+$ at $x=1$ and $\pm k_-$ at $x=-1$.
+
+\begin{tlemma}{bounded solutions}{teu:bounded_sol}
+The solutions of (\ref{e:teu:angular_x}) that are bounded in the vicinity of $x=1$ (resp. $x=-1$) form a vector space of dimension one; they are the functions $(1-x)^{k_+} h(x)$ [resp. $(1+x)^{k_-} h(x)$], where $h$ is analytic at $x=1$ (resp. $x=-1$); if such a solution is not identically zero, then $h(1)\neq 0$ [resp. $h(-1)\neq 0$].
+\end{tlemma}
+\begin{proof}
+By the Frobenius theorem (Property~\ref{p:ode:Frobenius}) at $x=1$, with the exponents $\alpha_1 = k_+$ and $\alpha_2 = -k_+$, whose difference $2k_+$ is a non-negative integer, a basis of the solutions is formed by $w_1 = (1-x)^{k_+} h_1(x)$, with $h_1$ analytic and $h_1(1) = 1$, and
+$w_2 = (1-x)^{-k_+} h_2(x) + C \, w_1 \ln(1-x)$, with $h_2$ analytic and either $k_+>0$ and $h_2(1)\neq 0$, or $k_+ = 0$ and $C = 1$. In both cases, $w_2$ is unbounded for $x\to 1$, while $w_1$ is bounded. The proof at $x=-1$ is identical.
+\end{proof}
+
+\begin{tdef}{angular eigenvalues}{teu:eigenvalue}
+Given $s\in\mathbb{Z}$, $\mm\in\mathbb{Z}$ and $c\in\mathbb{C}$, a complex number $A$ is called an \defin{eigenvalue} of the angular equation iff (\ref{e:teu:angular_x}) has a non-zero solution that is bounded on $(-1,1)$. Such a solution is called an \defin{eigenfunction}.
+\end{tdef}
+By Lemma~\ref{p:teu:bounded_sol}, the eigenfunctions associated with a given eigenvalue are proportional to each other, and an eigenfunction is of the form
+\be \label{e:teu:eigenfunction_form}
+    S(x) = (1-x)^{k_+} (1+x)^{k_-} \, h(x) ,
+\ee
+where $h$ is analytic in a neighbourhood of $[-1,1]$ in the complex plane (the equation having no singular point in $(-1,1)$) and $h(\pm 1)\neq 0$. In particular, $S(\th) \mathrm{e}^{\mathrm{i}\mm\ph}$ behaves near the axis as the spin-weighted spherical harmonics do: it vanishes at $\th = 0$ unless $\mm = -s$ and at $\th=\pi$ unless $\mm = s$.
+The boundedness condition is the natural one: for a regular perturbation, the perturbed Weyl scalars are bounded near the rotation axis, the components of the tetrad vectors with respect to a regular frame being bounded there. Conversely, the eigenfunctions (\ref{e:teu:eigenfunction_form}) have the behaviour near the axis of the smooth functions of spin weight $s$ proportional to $\mathrm{e}^{\mathrm{i}\mm\ph}$.
+
+\subsection{Leaver's form of the angular equation}
+
+The following transformation, due to Leaver \cite{Leave85}, is the analogue for the angular equation of the one used in Sec.~\ref{s:qnm:Leaver} for the Regge-Wheeler equation.
+
+\begin{tprop}{Leaver's series for the angular equation}{teu:Leaver_angular}
+Let $u$ be the function defined by
+\be \label{e:teu:Leaver_ansatz}
+    S(x) =: \mathrm{e}^{cx} \, (1+x)^{k_-} (1-x)^{k_+} \, u(x) .
+\ee
+Then
+\begin{enumerate}
+\item $S$ obeys the angular equation (\ref{e:teu:angular_x}) iff $u$ obeys, in terms of the variable $z := 1+x$,
+\begin{align}
+    & z(2-z) \dderd{u}{z} + \left[ 2 ( 2k_- + 1 ) + \left( 4c - 2 ( \ell_{\rm min} + 1 ) \right) z - 2c z^2 \right] \derd{u}{z} \nonumber \\
+    & \quad + \left[ C_0 - 2c ( \ell_{\rm min} + s + 1 ) z \right] u = 0 , \label{e:teu:Leaver_ODE} \\
+    & C_0 := A + s(s+1) + c^2 - \ell_{\rm min} ( \ell_{\rm min} + 1 ) + 2c ( 2k_- + s + 1 ) ; \label{e:teu:Leaver_C0}
+\end{align}
+\item the solutions of (\ref{e:teu:angular_x}) bounded near $x=-1$ are the multiples of the one given by (\ref{e:teu:Leaver_ansatz}) with
+\be \label{e:teu:Leaver_series}
+    \begin{split}
+    & u = \sum_{n=0}^\infty a_n (1+x)^n , \qquad a_0 = 1 , \\
+    & \alpha_0 a_1 + \beta_0 a_0 = 0 , \qquad \alpha_n a_{n+1} + \beta_n a_n + \gamma_n a_{n-1} = 0 \quad (n\geq 1) ,
+    \end{split}
+\ee
+where the series converges at least for $|1+x| < 2$ and
+\be \label{e:teu:Leaver_coef}
+    \encadre{ \begin{array}{l}
+    \alpha_n = 2 (n+1) ( n + 2k_- + 1 ) , \\[1ex]
+    \beta_n = C_0 + 4cn - n ( n + 2\ell_{\rm min} + 1 ) , \\[1ex]
+    \gamma_n = - 2c ( n + \ell_{\rm min} + s ) ;
+    \end{array} }
+\ee
+\item for $c\neq 0$, $A$ is an eigenvalue iff $(a_n)$ is the minimal solution of the three-term recurrence relation in (\ref{e:teu:Leaver_series}), i.e. (Sec.~\ref{s:ode:recurrence}) iff the continued-fraction equation (\ref{e:ode:Leaver_cf}) holds with the coefficients (\ref{e:teu:Leaver_coef});
+\item for $c = 0$, $A$ is an eigenvalue iff $A = (\ell-s)(\ell+s+1)$ for some integer $\ell\geq\ell_{\rm min}$; the series then terminates at $n = \ell - \ell_{\rm min}$.
+\end{enumerate}
+\end{tprop}
+\begin{proof}
+\emph{1.} Let $P(x) := \mathrm{e}^{cx} (1+x)^{k_-} (1-x)^{k_+}$ and
+\[
+    g := \frac{P'}{P} = c + \frac{k_-}{1+x} - \frac{k_+}{1-x} , \qquad Q := c^2x^2 - 2csx - \frac{( \mm + sx )^2}{1-x^2} + s + A .
+\]
+Since $S' = P ( u' + g u )$ and $S'' = P [ u'' + 2g u' + ( g' + g^2 ) u ]$, the left-hand side of (\ref{e:teu:angular_x}), which is $(1-x^2) S'' - 2x S' + Q S$, is $P$ times
+\be \label{e:teu:Leaver_step}
+    (1-x^2) u'' + \left[ 2 (1-x^2) g - 2x \right] u' + \left[ (1-x^2) ( g' + g^2 ) - 2x g + Q \right] u .
+\ee
+With $1-x^2 = z(2-z)$, $1-x = 2-z$ and $x = z-1$, the coefficient of $u'$ is
+\[
+    2c (1-x^2) + 2k_- (1-x) - 2k_+ (1+x) - 2x = 2 ( 2k_- + 1 ) + \left[ 4c - 2 ( k_+ + k_- + 1 ) \right] z - 2c z^2 .
+\]
+Let us turn to the coefficient of $u$. We have
+\begin{align*}
+    (1-x^2) \, g' & = - k_- \frac{1-x}{1+x} - k_+ \frac{1+x}{1-x} , \\
+    (1-x^2) \, g^2 & = c^2 (1-x^2) + k_-^2 \, \frac{1-x}{1+x} + k_+^2 \, \frac{1+x}{1-x} + 2c k_- (1-x) - 2c k_+ (1+x) - 2 k_+ k_- , \\
+    - 2x g & = - 2cx - \frac{2k_- x}{1+x} + \frac{2k_+ x}{1-x} .
+\end{align*}
+Moreover, writing $\mm + sx = \frac{1}{2} (\mm+s)(1+x) + \frac{1}{2} (\mm-s)(1-x)$ and squaring,
+\[
+    \frac{( \mm + sx )^2}{1-x^2} = k_+^2 \, \frac{1+x}{1-x} + k_-^2 \, \frac{1-x}{1+x} + \frac{\mm^2 - s^2}{2} .
+\]
+In the sum $(1-x^2)(g'+g^2) - 2xg + Q$, the terms in $k_\pm^2$ cancel, and the remaining terms with denominators combine into $- k_- [ (1-x) + 2x ] / (1+x) = - k_-$ and $- k_+ [ (1+x) - 2x ] / (1-x) = - k_+$. There remains
+\[
+    c^2 + 2c ( k_- - k_+ ) - 2c ( k_+ + k_- + 1 + s ) \, x - \left[ 2 k_+ k_- + \frac{\mm^2-s^2}{2} \right] - ( k_+ + k_- ) + s + A .
+\]
+Now $k_+^2 + k_-^2 = (\mm^2+s^2)/2$, hence $2k_+k_- = \ell_{\rm min}^2 - (\mm^2+s^2)/2$ and the bracket is $\ell_{\rm min}^2 - s^2$. With $x = z-1$ and $k_- - k_+ + \ell_{\rm min} = 2k_-$, the coefficient of $u$ is thus
+\[
+    A + s(s+1) + c^2 - \ell_{\rm min} ( \ell_{\rm min} + 1 ) + 2c ( 2k_- + s + 1 ) - 2c ( \ell_{\rm min} + s + 1 ) \, z ,
+\]
+i.e. $C_0 - 2c ( \ell_{\rm min} + s + 1 ) z$, which establishes (\ref{e:teu:Leaver_ODE}).
+
+\emph{2.} The point $z=0$ is a regular singular point of (\ref{e:teu:Leaver_ODE}), with the indicial polynomial $\alpha(\alpha-1) + (2k_-+1)\alpha = \alpha ( \alpha + 2k_- )$. By Property~\ref{p:ode:Frobenius}, there is a solution $u = \sum_n a_n z^n$ with $a_0 = 1$, the series being convergent in the largest disc centred at $z=0$ without any other singular point, i.e. $|z|<2$;
+by Lemma~\ref{p:teu:bounded_sol}, the corresponding $S$, which is bounded near $x=-1$, spans the solutions with this property. Substituting the series into (\ref{e:teu:Leaver_ODE}), the coefficient of $z^n$ is
+\[
+    \begin{split}
+    & 2(n+1)n \, a_{n+1} - n(n-1) \, a_n + 2 ( 2k_- + 1 ) (n+1) \, a_{n+1} + \left[ 4c - 2 ( \ell_{\rm min} + 1 ) \right] n \, a_n \\
+    & \qquad - 2c (n-1) \, a_{n-1} + C_0 \, a_n - 2c ( \ell_{\rm min} + s + 1 ) \, a_{n-1} ,
+    \end{split}
+\]
+with $a_{-1} := 0$. The coefficient of $a_{n+1}$ is $\alpha_n$, that of $a_{n-1}$ is $\gamma_n$ and that of $a_n$ is $C_0 + 4cn - n(n-1) - 2 ( \ell_{\rm min} + 1 ) n = \beta_n$.
+
+\emph{3.} Let $c\neq 0$. Then $\alpha_n\neq 0$ for $n\geq 0$ and $\gamma_n\neq 0$ for $n\geq 1$, because $n + \ell_{\rm min} + s \geq n \geq 1$. The recurrence relation divided by $\alpha_n$ is of the form (\ref{e:ode:ttrr}), with coefficients $\beta_n/\alpha_n \to -1/2$ and $\gamma_n/\alpha_n \to 0$.
+The characteristic equation $t^2 - t/2 = 0$ has the roots $0$ and $1/2$, of distinct moduli. By the theorem of Poincar\'e and Perron recalled in Sec.~\ref{s:ode:recurrence} (in which one of the two roots may vanish, provided that $\gamma_n\neq 0$ for all $n\geq 1$), there is a minimal solution, for which the ratio of two consecutive terms tends to $0$, while this ratio tends to $1/2$ for all the other solutions.
+
+If $(a_n)$ is minimal, then $a_{n+1}/a_n\to 0$, the series $\sum_n a_n z^n$ converges for all $z\in\mathbb{C}$ and $u$ is analytic at $z=2$, i.e. $x=1$; the solution (\ref{e:teu:Leaver_ansatz}) is then bounded on $(-1,1)$ and $A$ is an eigenvalue.
+Conversely, if $A$ is an eigenvalue, the eigenfunction is bounded near $x=-1$, hence proportional to the solution of point~2, and of the form (\ref{e:teu:eigenfunction_form}): $u = \mathrm{e}^{-cx} h$ is analytic at $z=2$ as well as in the disc $|z|<2$.
+Being a solution of (\ref{e:teu:Leaver_ODE}), whose only singular points at finite distance are $z=0$ and $z=2$, $u$ is then an entire function (its analytic continuation along any path avoiding these two points is single-valued, since $u$ is analytic at both of them), and the radius of convergence of $\sum_n a_n z^n$ is infinite. This excludes $a_{n+1}/a_n\to 1/2$: $(a_n)$ is the minimal solution.
+
+\emph{4.} For $c=0$, $\gamma_n = 0$ and $\beta_n = A + s(s+1) - \ell_{\rm min}(\ell_{\rm min}+1) - n(n+2\ell_{\rm min}+1) = A + s(s+1) - (n+\ell_{\rm min})(n+\ell_{\rm min}+1)$: the recurrence reduces to $a_{n+1} = - ( \beta_n/\alpha_n ) \, a_n$. If $A = (\ell-s)(\ell+s+1) = \ell(\ell+1) - s(s+1)$ with $\ell\geq\ell_{\rm min}$ an integer, then $\beta_n = 0$ for $n = \ell - \ell_{\rm min}$:
+$u$ is a polynomial and $S$ is bounded. Otherwise, $\beta_n\neq 0$ for all $n$ and $a_{n+1}/a_n = - \beta_n/\alpha_n \to 1/2$; the radius of convergence of the series is $2$, so that $u$ is not an entire function and, by the argument of point~3, $A$ is not an eigenvalue.
+\end{proof}
+
+Point~4 recovers the results of Appendix~\ref{s:swh} by another route: for $c=0$, the eigenfunctions are the functions $S$ of (\ref{e:swh:sYlm_phi}), i.e. the $\th$-dependent parts of the spin-weighted spherical harmonics ${}_{s}Y_{\ell\mm}$ [cf. (\ref{e:swh:ODE_theta})], with $\ell\geq\max(|\mm|,|s|)$, and there are no other ones.
+For $c\neq 0$, the eigenvalues are not known in closed form; (\ref{e:ode:Leaver_cf}) is an efficient equation to compute them, for complex $c$ as well as for real $c$.
+
+\subsection{Real frequencies: the spheroidal harmonics}
+
+\begin{tprop}{eigenvalues and eigenfunctions for real $c$}{teu:spheroidal}
+Let $s\in\mathbb{Z}$, $\mm\in\mathbb{Z}$ and $c\in\mathbb{R}$.
+\begin{enumerate}
+\item The eigenvalues of the angular equation are real, and the eigenfunctions can be chosen real.
+\item Two real eigenfunctions $S_1$ and $S_2$ associated with two distinct eigenvalues are orthogonal:
+\be \label{e:teu:ortho}
+    \int_{-1}^1 S_1 S_2 \, \D x = \int_0^\pi S_1(\th) \, S_2(\th) \sin\th \, \D\th = 0 .
+\ee
+\item If $A$ is an eigenvalue for $(s,\mm,c)$, with the eigenfunction $S(x)$, then $A + 2s$ is an eigenvalue for $(-s,\mm,c)$ and for $(-s,-\mm,-c)$, with the eigenfunctions $S(-x)$ and $S(x)$ respectively, and $A$ is an eigenvalue for $(s,-\mm,-c)$, with the eigenfunction $S(-x)$.
+\item \emph{(virial identity)} A real eigenfunction $S$ associated with the eigenvalue $A$ obeys
+\be \label{e:teu:virial}
+    \int_{-1}^1 \left[ x \left( 2c^2x^2 - 3csx + s(s+1) + A - c^2 \right) + s ( \mm + c ) \right] S^2 \, \D x = 0 .
+\ee
+In particular, for $c=0$ and $\ell\geq 1$,
+if $S(\th) \, \mathrm{e}^{\mathrm{i}\mm\ph}$ is proportional to ${}_{s}Y_{\ell\mm}$,
+\be \label{e:teu:mean_x}
+    \encadre{ \int_0^\pi \cos\th \; S(\th)^2 \sin\th \, \D\th = - \frac{s \, \mm}{\ell(\ell+1)} \int_0^\pi S(\th)^2 \sin\th \, \D\th } .
+\ee
+\end{enumerate}
+\end{tprop}
+\begin{proof}
+Let us write (\ref{e:teu:angular_x}) as $( (1-x^2) S' )' + ( \tilde Q + A ) S = 0$, where $\tilde Q := c^2x^2 - 2csx - (\mm+sx)^2/(1-x^2) + s$ is real. We shall use repeatedly the following fact: if $S_1$ and $S_2$ are of the form (\ref{e:teu:eigenfunction_form}), then
+\be \label{e:teu:boundary_terms}
+    (1-x^2) \, S_1' \, S_2 \to 0 \quad \mbox{for} \ x\to\pm 1 .
+\ee
+Indeed, near $x=1$, either $k_+ = 0$ and $S_1' S_2$ is bounded, or $k_+>0$ and $(1-x) S_1' S_2 = O( (1-x)^{2k_+} )$; similarly near $x=-1$.
+
+\emph{1 and 2.} Let $S_1$ and $S_2$ be eigenfunctions for the eigenvalues $A_1$ and $A_2$. The function $\bar S_2$ is an eigenfunction for $\bar A_2$, the coefficients of the equation being real. Integrating by parts twice and using (\ref{e:teu:boundary_terms}),
+\[
+    \begin{split}
+    0 & = \int_{-1}^1 \left\{ \left[ ( (1-x^2) S_1' )' + ( \tilde Q + A_1 ) S_1 \right] \bar S_2 - S_1 \left[ ( (1-x^2) \bar S_2' )' + ( \tilde Q + \bar A_2 ) \bar S_2 \right] \right\} \D x \\
+    & = ( A_1 - \bar A_2 ) \int_{-1}^1 S_1 \bar S_2 \, \D x .
+    \end{split}
+\]
+For $S_2 = S_1$, this gives $A_1 = \bar A_1$. The real and imaginary parts of an eigenfunction are then solutions of the same real equation and are bounded; one of them at least is non-zero and is a real eigenfunction. For $A_1\neq A_2$ and real eigenfunctions, we get (\ref{e:teu:ortho}).
+
+\emph{3.} The left-hand side of (\ref{e:teu:angular_x}) is unchanged by each of the three operations $(x,s,A)\mapsto(-x,-s,A+2s)$, $(x,\mm,c)\mapsto(-x,-\mm,-c)$ and $(s,\mm,c,A)\mapsto(-s,-\mm,-c,A+2s)$: indeed, $c^2x^2$, $csx$ and $(\mm+sx)^2$ are invariant under each of them, as well as $s + A$ in the first and third cases.
+Boundedness is preserved.
+
+\emph{4.} Let us multiply (\ref{e:teu:angular_x}) by $(1-x^2) S'$ and integrate. The first term gives $\frac{1}{2} [ ( (1-x^2) S' )^2 ]_{-1}^1 = 0$, since $(1-x^2) S'\to 0$ at both ends by the argument that led to (\ref{e:teu:boundary_terms}). With $F(x) := (1-x^2) ( \tilde Q + A ) = (1-x^2) ( c^2x^2 - 2csx + s + A ) - ( \mm + sx )^2$, the second term is
+\[
+    \frac{1}{2} \int_{-1}^1 F \, ( S^2 )' \, \D x = \frac{1}{2} \left[ F S^2 \right]_{-1}^1 - \frac{1}{2} \int_{-1}^1 F' S^2 \, \D x = - \frac{1}{2} \int_{-1}^1 F' S^2 \, \D x ,
+\]
+because $F(\pm 1) = - ( \mm \pm s )^2 = - 4 k_\pm^2$, while $S(\pm 1) = 0$ if $k_\pm > 0$. Hence $\int F' S^2 \, \D x = 0$, with
+\[
+    \begin{split}
+    F' & = - 2x ( c^2x^2 - 2csx + s + A ) + (1-x^2) ( 2c^2 x - 2cs ) - 2s ( \mm + sx ) \\
+    & = - 2x \left( 2c^2x^2 - 3csx + s(s+1) + A - c^2 \right) - 2s ( \mm + c ) .
+    \end{split}
+\]
+This is (\ref{e:teu:virial}). For $c=0$ and $A = (\ell-s)(\ell+s+1)$, $s(s+1) + A = \ell(\ell+1)$ and (\ref{e:teu:virial}) reduces to $\ell(\ell+1) \int x S^2 \, \D x + s\mm \int S^2 \, \D x = 0$.
+\end{proof}
+
+The existence of eigenvalues for $c\neq 0$ is not a consequence of the above results. It follows from the general theory of self-adjoint operators: for real $c$, the angular operator is a singular Sturm-Liouville operator, which differs from that of the case $c=0$ by the multiplication by the bounded function $c^2x^2 - 2csx$,
+and the $\th$-dependent parts of the spin-weighted spherical harmonics of given $s$ and $\mm$ form a Hilbert basis of $L^2( (-1,1), \D x )$ (by Properties~\ref{p:swh:ortho} and \ref{p:swh:complete}, the smooth functions being dense in $L^2$).
+The perturbation theory of self-adjoint operators with compact resolvent yields the following results\stated\ (see Refs.~\cite{HartlW74,Stewa75,BreueRW77} and, for the general theory, Chap.~7 of Kato's treatise \cite{Kato66}):
+\emph{for given integers $s$ and $\mm$ and for each $c\in\mathbb{R}$, the eigenvalues of the angular equation form an increasing sequence $( {}_{s}A_{\ell\mm}(c) )_{\ell\geq\ell_{\rm min}}$ tending to $+\infty$;
+each ${}_{s}A_{\ell\mm}$ is a real analytic function of $c$, with ${}_{s}A_{\ell\mm}(0) = (\ell-s)(\ell+s+1)$; the associated real eigenfunctions, suitably normalized, depend analytically on $c$ and form a Hilbert basis of $L^2( (-1,1), \D x )$.}
+The eigenvalues being simple (cf. the comment that follows Definition~\ref{d:teu:eigenvalue}), two of them never coincide, so that the eigenvalues numbered in increasing order coincide with the analytic branches issued from the values at $c=0$.
+
+\begin{tdef}{spin-weighted spheroidal harmonics}{teu:spheroidal}
+For integers $s$, $\ell$, $\mm$ with $\ell\geq\max(|\mm|,|s|)$ and for $c\in\mathbb{R}$, we denote by ${}_{s}S_{\ell\mm}^{c}(\th)$ the real eigenfunction of the angular Teukolsky equation associated with the eigenvalue ${}_{s}A_{\ell\mm}(c)$, normalized by
+\be \label{e:teu:normalization_S}
+    \int_0^\pi \left[ {}_{s}S_{\ell\mm}^{c}(\th) \right] ^2 \sin\th \, \D\th = 1 ,
+\ee
+its sign being fixed by the continuity in $c$ and by ${}_{s}S_{\ell\mm}^{0}(\th) \, \mathrm{e}^{\mathrm{i}\mm\ph} = \sqrt{2\pi} \; {}_{s}Y_{\ell\mm}(\th,\ph)$.
+The functions ${}_{s}S_{\ell\mm}^{c}(\th) \, \mathrm{e}^{\mathrm{i}\mm\ph}$ are called the \defin{spin-weighted spheroidal harmonics}\index{spin-weighted!spheroidal harmonics}\index{spheroidal harmonics}. The separation constant of the radial equation is then
+\be \label{e:teu:lambda_A}
+    {}_{s}\lambda_{\ell\mm} = {}_{s}A_{\ell\mm}(a\omega) - 2a\mm\omega + a^2\omega^2 .
+\ee
+\end{tdef}
+(That the $\th$-dependent part of ${}_{s}Y_{\ell\mm}$ is real follows from the reality of the coefficients of the operators $\ethS$ and $\ethS'$ acting on functions proportional to $\mathrm{e}^{\mathrm{i}\mm\ph}$, and its normalization from Property~\ref{p:swh:ortho}.) For $s=0$, one recovers the classical (oblate) spheroidal wave functions; the general case was introduced by Teukolsky \cite{Teuko73}.
+By Property~\ref{p:teu:spheroidal}, for fixed $s$, $\mm$ and $c$, the functions ${}_{s}S_{\ell\mm}^{c}$ are orthonormal for the scalar product (\ref{e:teu:ortho}), and
+\be \label{e:teu:sym_A}
+    \encadre{ {}_{-s}A_{\ell\mm}(c) = {}_{s}A_{\ell\mm}(c) + 2s , \qquad {}_{s}A_{\ell,-\mm}(-c) = {}_{s}A_{\ell\mm}(c) } , \qquad\mbox{hence}\quad {}_{-s}\lambda_{\ell\mm} = {}_{s}\lambda_{\ell\mm} + 2s ,
+\ee
+the labelling by $\ell$ being preserved because each symmetry maps the increasing sequence of the eigenvalues to an increasing sequence. The quantity ${}_{s}A_{\ell\mm} + s(s+1)$, which is often used instead of ${}_{s}A_{\ell\mm}$, is thus invariant under $s\mapsto -s$.
+As for the eigenfunctions, Property~\ref{p:teu:spheroidal} (point 3) implies that ${}_{-s}S_{\ell\mm}^{c}(\th)$ and ${}_{s}S_{\ell,-\mm}^{-c}(\th)$ are both equal to $\pm \, {}_{s}S_{\ell\mm}^{c}(\pi-\th)$. The signs do not depend on $c$, by continuity; at $c=0$, they are given by (\ref{e:swh:sYlm_conj})-(\ref{e:swh:sYlm_parity}):
+\be \label{e:teu:sym_S}
+    {}_{-s}S_{\ell\mm}^{c}(\th) = (-1)^{\ell+\mm} \; {}_{s}S_{\ell\mm}^{c}(\pi-\th) , \qquad {}_{s}S_{\ell,-\mm}^{-c}(\th) = (-1)^{\ell+s} \; {}_{s}S_{\ell\mm}^{c}(\pi-\th) .
+\ee
+[The first relation is (\ref{e:swh:sYlm_parity}), in which the shift of $\ph$ by $\pi$ produces the factor $(-1)^\mm$; the second one follows from the first one, applied to $(-s,-\mm)$ instead of $(s,\mm)$, and from ${}_{-s}S_{\ell,-\mm}^{0} = (-1)^{\mm+s} \, {}_{s}S_{\ell\mm}^{0}$, which is (\ref{e:swh:sYlm_conj}).]
+
+\paragraph{Small values of $a\omega$.} Let $c$ and $c'$ be two distinct real numbers and let us write $S$, $A$ (resp. $S'$, $A'$) for ${}_{s}S_{\ell\mm}^{c}$, ${}_{s}A_{\ell\mm}(c)$ (resp. ${}_{s}S_{\ell\mm}^{c'}$, ${}_{s}A_{\ell\mm}(c')$).
+Multiplying the equation obeyed by $S$ by $S'$, the equation obeyed by $S'$ by $S$, subtracting and integrating, the terms with derivatives cancel after two integrations by parts, the boundary terms vanishing by (\ref{e:teu:boundary_terms}). There remains
+\[
+    ( A - A' ) \int_{-1}^1 S S' \, \D x + \int_{-1}^1 \left[ ( c^2 - c'^2 ) x^2 - 2s ( c - c' ) x \right] S S' \, \D x = 0 .
+\]
+Dividing by $c - c'$ and letting $c'\to c$, we get, since $S'\to S$ in $L^2$ (continuity of the normalized eigenfunctions) and $\int S^2 \, \D x = 1$,
+\be \label{e:teu:dA_dc}
+    \derd{}{c} \, {}_{s}A_{\ell\mm} = \int_{-1}^1 \left( 2sx - 2cx^2 \right) \left[ {}_{s}S_{\ell\mm}^{c} \right] ^2 \D x .
+\ee
+At $c=0$, (\ref{e:teu:mean_x}) gives the value of the right-hand side, namely $- 2s^2\mm/(\ell(\ell+1))$. Therefore, for $\ell\geq 1$,
+\be \label{e:teu:A_small_c}
+    \encadre{ {}_{s}A_{\ell\mm}(a\omega) = (\ell-s)(\ell+s+1) - \frac{2 s^2 \mm}{\ell(\ell+1)} \, a\omega + O( a^2\omega^2 ) } .
+\ee
+For $s=0$, the correction is of second order. Expansions to higher orders in $a\omega$, as well as asymptotic expansions for large $|a\omega|$, can be found in Refs.~\cite{PressT73,BertiCC06}. Since $|2sx - 2cx^2| \leq 2|s| + 2|c|$ on $[-1,1]$, (\ref{e:teu:dA_dc}) also yields the bound $| {}_{s}A_{\ell\mm}(c) - (\ell-s)(\ell+s+1) | \leq 2|s| \, |c| + c^2$, valid for all real $c$.
+
+\paragraph{Numerical values.} Table~\ref{t:teu:eigen} gives some eigenvalues, computed by two independent methods which agree to better than $10^{-10}$ (Sec.~\ref{s:teu:computer}): the solution of the continued-fraction equation (\ref{e:ode:Leaver_cf}) with the coefficients (\ref{e:teu:Leaver_coef}),
+and the diagonalization of the matrix of the angular operator on the basis of the eigenfunctions for $c=0$. Figure~\ref{f:teu:eigen} shows the dependence on $c$ for $s=-2$ and $\ell=2$.
+
+\begin{table}
+\centerline{
+\begin{tabular}{cccccccc}
+\hline
+$s$ & $\ell$ & $\mm$ & $c=0$ & $c=0.25$ & $c=0.5$ & $c=1$ & $c=2$ \\
+\hline
+\input{gen/teu_eigen_table.tex}
+\end{tabular}}
+\caption[]{\label{t:teu:eigen} \footnotesize
+Eigenvalues ${}_{s}A_{\ell\mm}(c)$ of the angular Teukolsky equation (\ref{e:teu:angular_x}), with $c = a\omega$.}
+\end{table}
+
+\begin{figure}
+\centerline{
+\begin{tikzpicture}[xscale=1.6, yscale=1]
+\draw[->] (-3.2,0) -- (3.5,0) node[right] {$c = a\omega$};
+\draw[->] (0,-3.2) -- (0,2.2) node[above] {${}_{-2}A_{2\mm}$};
+\foreach \x in {-3,-2,-1,1,2,3} \draw (\x,0) -- (\x,-0.06) node[below] {\footnotesize $\x$};
+\foreach \y/\l in {-3/-12,-2/-8,-1/-4,1/4,2/8} \draw (0,\y) -- (-0.04,\y) node[left] {\footnotesize $\l$};
+\input{gen/teu_eigen_curves.tex}
+\node[right] at (3,1.69) {\footnotesize $\mm=-2$};
+\node[right] at (3,0.78) {\footnotesize $\mm=-1$};
+\node[right] at (3.12,-0.52) {\footnotesize $\mm=0$};
+\node[right] at (3,-1.65) {\footnotesize $\mm=1$};
+\node[right] at (3,-2.94) {\footnotesize $\mm=2$};
+\end{tikzpicture}}
+\caption[]{\label{f:teu:eigen} \footnotesize
+Eigenvalues ${}_{s}A_{\ell\mm}(c)$ for $s=-2$ and $\ell=2$, as functions of $c = a\omega$. All the curves start from $(\ell-s)(\ell+s+1) = 4$ at $c=0$, with the slope $-2s^2\mm/(\ell(\ell+1)) = -4\mm/3$ [Eq.~(\ref{e:teu:A_small_c})]; the symmetry $\mm\mapsto -\mm$, $c\mapsto -c$ is that of (\ref{e:teu:sym_A}).}
+\end{figure}
+
+\begin{remark}
+For complex $c$, which is the relevant case for the quasinormal modes (Chap.~\fwdref{s:rin}{9}), Definition~\ref{d:teu:eigenvalue}, Lemma~\ref{p:teu:bounded_sol} and Property~\ref{p:teu:Leaver_angular} hold without change, as well as point~3 of Property~\ref{p:teu:spheroidal},
+but the eigenvalues are no longer real: the proof of point~1 only gives that the eigenvalues for $\bar{c}$ are the complex conjugates of those for $c$. Two eigenfunctions associated with distinct eigenvalues obey (\ref{e:teu:ortho}), without any complex conjugation (same proof).
+The eigenvalues are obtained by analytic continuation in $c$ of the functions ${}_{s}A_{\ell\mm}$, a procedure that may encounter branch points\stated.
+\end{remark}
+
+\section{The radial equation} \label{s:teu:radial}
+
+We now turn to the radial Teukolsky equation (\ref{e:teu:radial_angular}), i.e.
+\be \label{e:teu:radial}
+    \Delta^{-s} \derd{}{r} \left( \Delta^{s+1} \derd{R}{r} \right) + \left[ \frac{K^2 - 2\mathrm{i}s(r-m) K}{\Delta} + 4\mathrm{i}s\omega r - \lambda \right] R = 0 , \qquad K = (r^2+a^2) \, \omega - a\mm ,
+\ee
+in the black hole exterior $r>r_+$. Throughout this section, we assume $0\leq a<m$, so that $\Delta = (r-r_+)(r-r_-)$ with $r_- < r_+$ (the extremal case $a=m$ requires a separate treatment).
+We recall from \VolI\ the expressions of the angular velocity and of the surface gravity of the event horizon [\IEq{e:ker:def_OmegaH} and \IEq{e:ker:kappa_rp_m_a}]:
+\be \label{e:teu:OmegaH_kappa}
+    \Omega_{\Hor} = \frac{a}{r_+^2+a^2} = \frac{a}{2mr_+} , \qquad \kappa = \frac{r_+ - r_-}{2 ( r_+^2 + a^2 )} = \frac{r_+ - r_-}{4mr_+} ,
+\ee
+where we have used $r_+^2 + a^2 = 2mr_+$ and, to match the expression of $\kappa$ given in \VolI, $r_+ - r_- = (r_+^2-a^2)/r_+$ (since $r_+r_- = a^2$).
+
+\subsection{Regularity at the horizon and Hartle-Hawking tetrad} \label{s:teu:HH}
+
+Neither the Boyer-Lindquist coordinates nor the Kinnersley tetrad are regular on the future event horizon $\Hor$ (Remark~\ref{r:npf:Kinnersley_singular}). To formulate a regularity condition on $\Hor$, let us introduce the advanced Kerr coordinates $(v,r,\th,\tph)$ of \ISec{s:ker:Kerr_coord}, which are regular across $\Hor$.
+They are related to the Boyer-Lindquist ones by $\D v = \D t + [(r^2+a^2)/\Delta] \, \D r$ and $\D\tph = \D\ph + (a/\Delta) \, \D r$, i.e., according to \IEq{e:ker:Kerr_coord_int},
+\be \label{e:teu:Kerr_coord}
+    v = t + r_* , \qquad \tph = \ph + a \, r_\sharp ,
+\ee
+where the functions $r_*$ and $r_\sharp$ of $r$ are defined for $r>r_+$ by
+\be \label{e:teu:tortoise}
+    \encadre{ r_* := r + \frac{2mr_+}{r_+-r_-} \ln\left( \frac{r-r_+}{2m} \right) - \frac{2mr_-}{r_+-r_-} \ln\left( \frac{r-r_-}{2m} \right) } , \quad r_\sharp := \frac{1}{r_+-r_-} \ln\left( \frac{r-r_+}{r-r_-} \right) .
+\ee
+They obey
+\be \label{e:teu:dr_star}
+    \derd{r_*}{r} = \frac{r^2+a^2}{\Delta} , \qquad \derd{r_\sharp}{r} = \frac{1}{\Delta} .
+\ee
+The function $r_*$, called the \defin{tortoise coordinate}\index{tortoise coordinate!in Kerr spacetime}, increases from $-\infty$ (for $r\to r_+$) to $+\infty$ (for $r\to+\infty$); for $a=0$, it reduces to the tortoise coordinate of the Schwarzschild spacetime. Since $2mr_+/(r_+-r_-) = 1/(2\kappa)$ by (\ref{e:teu:OmegaH_kappa}),
+\be \label{e:teu:tortoise_asympt}
+    \begin{split}
+    & r_* = \frac{1}{2\kappa} \ln ( r - r_+ ) + \mbox{(function analytic at $r=r_+$)} , \\
+    & r_* = r + 2m \ln\left( \frac{r}{2m} \right) + O\left( \frac{1}{r} \right) \quad (r\to+\infty) .
+    \end{split}
+\ee
+
+\begin{tprop}{Hartle-Hawking tetrad}{teu:HH}
+\begin{enumerate}
+\item With respect to the coordinate frame of the advanced Kerr coordinates, the Kinnersley tetrad is
+\be \label{e:teu:Kinnersley_Kerr}
+    \begin{split}
+    & \wl = \frac{2(r^2+a^2)}{\Delta} \, \wpar_v + \wpar_r + \frac{2a}{\Delta} \, \wpar_{\tph} , \qquad \w{k} = - \frac{\Delta}{2\rho^2} \, \wpar_r , \\
+    & \w{m} = \frac{1}{\sqrt{2} \, ( r + \mathrm{i}a\cos\th )} \left( \mathrm{i}a\sin\th \, \wpar_v + \wpar_\th + \frac{\mathrm{i}}{\sin\th} \, \wpar_{\tph} \right) .
+    \end{split}
+\ee
+\item The null tetrad $( \wl^{\rm HH}, \w{k}^{\rm HH}, \w{m}, \bar{\w{m}} )$ deduced from the Kinnersley tetrad by the class~III transformation (\ref{e:npf:class_III}) with the boost parameter $\Delta/(2(r^2+a^2))$ and no spin, i.e.
+\be \label{e:teu:HH}
+    \encadre{ \begin{array}{l}
+    \displaystyle \wl^{\rm HH} := \frac{\Delta}{2(r^2+a^2)} \, \wl = \wpar_v + \frac{a}{r^2+a^2} \, \wpar_{\tph} + \frac{\Delta}{2(r^2+a^2)} \, \wpar_r , \\[2ex]
+    \displaystyle \w{k}^{\rm HH} := \frac{2(r^2+a^2)}{\Delta} \, \w{k} = - \frac{r^2+a^2}{\rho^2} \, \wpar_r
+    \end{array} } ,
+\ee
+is smooth on $\Hor$ ($\w{m}$ being singular on the rotation axis only, as for the Kinnersley tetrad). It is called the \defin{Hartle-Hawking tetrad}\index{Hartle-Hawking tetrad} \cite{HawkiH72,TeukoP74}. On $\Hor$, $\wl^{\rm HH} = \wpar_v + \Omega_{\Hor} \, \wpar_{\tph}$ is the Killing vector $\w{\chi}$ that generates the horizon.
+\item The perturbed Weyl scalars with respect to the Hartle-Hawking tetrad are related to those of the Kinnersley tetrad by
+\be \label{e:teu:Psi_HH}
+    \Psi_0^{{\rm HH}(1)} = \frac{\Delta^2}{4(r^2+a^2)^2} \, \Psi_0^{(1)} , \qquad \Psi_4^{{\rm HH}(1)} = \frac{4(r^2+a^2)^2}{\Delta^2} \, \Psi_4^{(1)} .
+\ee
+\end{enumerate}
+\end{tprop}
+\begin{proof}
+\emph{1.} By (\ref{e:teu:Kerr_coord}) and (\ref{e:teu:dr_star}), the coordinate vectors of the two systems are related by $\wpar_t = \wpar_v$, $\wpar_\ph = \wpar_{\tph}$, $\wpar_\th = \wpar_\th$ and
+\[
+    \left. \wpar_r \right| _{\rm BL} = \wpar_r + \frac{r^2+a^2}{\Delta} \, \wpar_v + \frac{a}{\Delta} \, \wpar_{\tph} .
+\]
+Substituting into (\ref{e:npf:Kinnersley}) gives the expression of $\wl$, that of $\w{m}$ and
+$\w{k} = (2\rho^2)^{-1} [ (r^2+a^2) \wpar_v - \Delta \, \wpar_r - (r^2+a^2) \wpar_v - a \, \wpar_{\tph} + a \, \wpar_{\tph} ] = - (\Delta/(2\rho^2)) \, \wpar_r$.
+
+\emph{2.} The expressions (\ref{e:teu:HH}) follow from (\ref{e:teu:Kinnersley_Kerr}); the components of $\wl^{\rm HH}$, $\w{k}^{\rm HH}$ and $\w{m}$ with respect to the advanced Kerr coordinates are smooth functions in the vicinity of $r=r_+$, for $\sin\th\neq 0$.
+At $r=r_+$, $\Delta=0$ and $a/(r_+^2+a^2) = \Omega_{\Hor}$. That $\wpar_v + \Omega_{\Hor} \wpar_{\tph} = \w{\xi} + \Omega_{\Hor} \w{\eta}$ is the null normal $\w{\chi}$ of $\Hor$ has been shown in \ISec{s:ker:Killing_hor}.
+
+\emph{3.} By Property~\ref{p:teu:invariance} (point 2), $\Psi_0^{(1)} = \w{C}^{(1)}(\wl,\w{m},\wl,\w{m})$ and $\Psi_4^{(1)} = \w{C}^{(1)}(\w{k},\bar{\w{m}},\w{k},\bar{\w{m}})$ for any background tetrad adapted to the principal null directions; they are thus multiplied by $B^2$ and $B^{-2}$ respectively when $\wl$ is multiplied by a function $B$ and $\w{k}$ by $B^{-1}$; here $B = \Delta/(2(r^2+a^2))$.
+\end{proof}
+
+Consider now a perturbation that is regular on the future event horizon, in the sense that the perturbation $\w{C}^{(1)}$ of the Weyl tensor is a smooth tensor field in a neighbourhood of $\Hor$ (which holds if, in some gauge, the components of the metric perturbation with respect to the advanced Kerr coordinates are smooth).
+Then its components $\Psi_0^{{\rm HH}(1)}$ and $\Psi_4^{{\rm HH}(1)}$ with respect to the Hartle-Hawking tetrad are smooth functions of $(v,r,\th,\tph)$ across $r=r_+$, away from the axis. By (\ref{e:teu:Psi_HH}), and since $\psi^{[-2]} = \spr^{-4} \Psi_4^{(1)}$ where $\spr^{-4} = (r-\mathrm{i}a\cos\th)^4$ is smooth, we conclude that
+\be \label{e:teu:regularity_H}
+    \encadre{ \mbox{$\Delta^{s} \, \psi^{[s]}$ is a smooth function of $(v,r,\th,\tph)$ in the vicinity of $\Hor$} } \qquad ( s = \pm 2 ) .
+\ee
+This is a necessary condition for the regularity of the perturbation on $\Hor$; we adopt it as the definition of a mode regular on the future horizon. It is condition~(iii) of Wald's definition of a well-behaved perturbation (Sec.~\ref{s:teu:invariance}) and the boundary condition of Teukolsky and Press \cite{TeukoP74}.
+For the scalar field ($s=0$), it merely expresses the smoothness of $\Phi$; for the electromagnetic field, the same argument applies to $\phi_0$ and $\phi_2$, which are multiplied by $B$ and $B^{-1}$ under the boost of parameter $B$. We thus use (\ref{e:teu:regularity_H}) for all $s$.
+
+\subsection{Behaviour of the solutions at the horizon}
+
+Let us apply the regularity condition (\ref{e:teu:regularity_H}) to a mode $\psi^{[s]} = \mathrm{e}^{-\mathrm{i}\omega t} \mathrm{e}^{\mathrm{i}\mm\ph} R(r) S(\th)$. By (\ref{e:teu:Kerr_coord}),
+\be \label{e:teu:mode_Kerr}
+    \mathrm{e}^{-\mathrm{i}\omega t} \mathrm{e}^{\mathrm{i}\mm\ph} = \mathrm{e}^{-\mathrm{i}\omega v} \mathrm{e}^{\mathrm{i}\mm\tph} \; \mathrm{e}^{\mathrm{i} ( \omega r_* - a\mm \, r_\sharp )} ,
+\ee
+and by (\ref{e:teu:tortoise}),
+\be \label{e:teu:phase_H}
+    \omega r_* - a\mm \, r_\sharp = q \ln( r - r_+ ) + \mbox{(function analytic at $r=r_+$)} , \qquad q := \frac{2mr_+\omega - a\mm}{r_+-r_-} .
+\ee
+The constant $q$ has a simple interpretation. Let
+\be \label{e:teu:def_k}
+    \encadre{ k := \omega - \mm \, \Omega_{\Hor} } \qquad\mbox{and}\qquad K_+ := K(r_+) = (r_+^2+a^2) \, \omega - a\mm .
+\ee
+By (\ref{e:teu:OmegaH_kappa}), $K_+ = 2mr_+\omega - a\mm = (r_+^2+a^2) \, k$ and
+\be \label{e:teu:q_k}
+    \encadre{ q = \frac{K_+}{r_+-r_-} = \frac{k}{2\kappa} } ,
+\ee
+so that, by (\ref{e:teu:tortoise_asympt}), $( r - r_+ )^{\mathrm{i}q}$ is equal to $\mathrm{e}^{\mathrm{i}k r_*}$ times a function analytic and non-vanishing at $r=r_+$.
+The quantity $k$ is the frequency of the mode with respect to the Killing vector $\w{\chi} = \w{\xi} + \Omega_{\Hor}\w{\eta}$: $\w{\chi}( \mathrm{e}^{-\mathrm{i}\omega t + \mathrm{i}\mm\ph} ) = - \mathrm{i} k \, \mathrm{e}^{-\mathrm{i}\omega t + \mathrm{i}\mm\ph}$, i.e. the frequency measured in a frame that rotates with the horizon.
+
+\begin{tprop}{solutions of the radial equation near the horizon}{teu:radial_H}
+Let $s\in\mathbb{Z}$, $\mm\in\mathbb{Z}$, $\omega\in\mathbb{C}$ and $\lambda\in\mathbb{C}$, and let $q$ be given by (\ref{e:teu:q_k}).
+\begin{enumerate}
+\item The point $r=r_+$ is a regular singular point of the radial equation (\ref{e:teu:radial}), with the exponents
+\be \label{e:teu:exponents_H}
+    \alpha = - s - \mathrm{i}q \qand \alpha = \mathrm{i}q .
+\ee
+\item If $s + 2\mathrm{i}q\not\in\mathbb{Z}$, (\ref{e:teu:radial}) has two linearly independent solutions of the form
+\be \label{e:teu:R_H}
+    R^{\Hor,{\rm in}} = ( r - r_+ )^{-s-\mathrm{i}q} \, h_1(r) , \qquad R^{\Hor,{\rm out}} = ( r - r_+ )^{\mathrm{i}q} \, h_2(r) ,
+\ee
+where $h_1$ and $h_2$ are analytic functions in the disc $|r-r_+| < r_+-r_-$, with $h_1(r_+) = h_2(r_+) = 1$. They behave as
+\be \label{e:teu:R_H_asympt}
+    R^{\Hor,{\rm in}} \sim {\rm const} \times \Delta^{-s} \, \mathrm{e}^{-\mathrm{i}k r_*} , \qquad R^{\Hor,{\rm out}} \sim {\rm const} \times \mathrm{e}^{\mathrm{i}k r_*} \qquad ( r\to r_+ ) .
+\ee
+\item If $s + 2\mathrm{i}q\not\in\mathbb{Z}$, the mode $\mathrm{e}^{-\mathrm{i}\omega t} \mathrm{e}^{\mathrm{i}\mm\ph} R(r) S(\th)$ fulfils the regularity condition (\ref{e:teu:regularity_H}) on the future event horizon iff $R$ is proportional to $R^{\Hor,{\rm in}}$.
+\end{enumerate}
+\end{tprop}
+\begin{proof}
+\emph{1.} Expanding the derivative, (\ref{e:teu:radial}) is $R'' + p R' + \tilde q R = 0$ with
+\[
+    p = \frac{(s+1) \, \Delta'}{\Delta} , \qquad \tilde q = \frac{K^2 - 2\mathrm{i}s(r-m) K}{\Delta^2} + \frac{4\mathrm{i}s\omega r - \lambda}{\Delta} .
+\]
+Since $\Delta = (r-r_+)(r-r_-)$, $\Delta'(r_+) = r_+-r_-$ and $r_+ - m = (r_+-r_-)/2$, we have $(r-r_+) p \to s+1$ and
+\[
+    (r-r_+)^2 \, \tilde q \to \frac{K_+^2 - \mathrm{i}s (r_+-r_-) K_+}{(r_+-r_-)^2} = q^2 - \mathrm{i}sq
+\]
+when $r\to r_+$. The indicial polynomial (\ref{e:ode:indicial}) is thus $\alpha(\alpha-1) + (s+1)\alpha + q^2 - \mathrm{i}sq = \alpha^2 + s\alpha + q^2 - \mathrm{i}sq = ( \alpha - \mathrm{i}q ) ( \alpha + s + \mathrm{i}q )$.
+
+\emph{2.} The difference of the exponents is $s + 2\mathrm{i}q$ up to a sign. If it is not an integer, Property~\ref{p:ode:Frobenius} provides the two solutions (\ref{e:teu:R_H}), the series converging in the largest disc centred at $r_+$ that does not contain the other singular point, $r_-$.
+The equivalents (\ref{e:teu:R_H_asympt}) follow from (\ref{e:teu:q_k}) and $\Delta\sim(r_+-r_-)(r-r_+)$.
+
+\emph{3.} By (\ref{e:teu:mode_Kerr}) and (\ref{e:teu:phase_H}), $\Delta^s \psi^{[s]} = \mathrm{e}^{-\mathrm{i}\omega v} \mathrm{e}^{\mathrm{i}\mm\tph} S(\th) \times g(r) \, ( r-r_+ )^{s+\mathrm{i}q} R(r)$, where $g$ is analytic and non-vanishing at $r=r_+$.
+For $R = b_1 R^{\Hor,{\rm in}} + b_2 R^{\Hor,{\rm out}}$, we have $( r-r_+ )^{s+\mathrm{i}q} R = b_1 h_1(r) + b_2 \, ( r-r_+ )^{s+2\mathrm{i}q} h_2(r)$. The first term is analytic at $r_+$. The function $(r-r_+)^{s+2\mathrm{i}q}$, defined for $r>r_+$, has no smooth extension to a neighbourhood of $r_+$ when $s+2\mathrm{i}q$ is not a non-negative integer:
+its derivative of order $n$ is a non-zero multiple of $(r-r_+)^{s+2\mathrm{i}q-n}$, which is unbounded for $r\to r_+$ as soon as $n > s - 2 \, \mathrm{Im}\, q$. Hence the condition is fulfilled iff $b_2 = 0$.
+\end{proof}
+
+For a real frequency, $q$ is real and the hypothesis $s+2\mathrm{i}q\not\in\mathbb{Z}$ means $q\neq 0$, i.e. $\omega\neq\mm\Omega_{\Hor}$. We shall see in Chap.~\fwdref{s:sup}{8} that the frequency $\omega = \mm\Omega_{\Hor}$ is the threshold of superradiance. In this excluded case, the two exponents differ by the integer $s$, logarithmic terms may appear, and the condition (\ref{e:teu:regularity_H}) alone does not always select a single solution (for $s>0$, both $(r-r_+)^{-s}$ and $(r-r_+)^{0}$ fulfil it at leading order); we shall not consider it here.
+The regular solution is called \emph{ingoing}, and the other one \emph{outgoing}, for the following reason: with the time dependence, $\mathrm{e}^{-\mathrm{i}\omega t} \mathrm{e}^{\mathrm{i}\mm\ph} R^{\Hor,{\rm in}} \propto \Delta^{-s} \mathrm{e}^{-\mathrm{i}\omega v} \mathrm{e}^{\mathrm{i}\mm\tph}$ near the horizon, by (\ref{e:teu:mode_Kerr}),
+i.e. the mode depends on the advanced time $v$ and is carried by the ingoing principal null geodesics, along which $v$, $\th$ and $\tph$ are constant (\ISec{s:ker:principal_geod}); for $\mm = 0$, $\mathrm{e}^{-\mathrm{i}\omega t} R^{\Hor,{\rm out}} \sim \mathrm{e}^{-\mathrm{i}\omega(t-r_*)}$ represents on the contrary a wave emerging from the past horizon.
+Note the factor $\Delta^{-s}$ in the ingoing solution: for $s=2$, $\Psi_0^{(1)}$ relative to the Kinnersley tetrad diverges as $\Delta^{-2}$ at the horizon, while for $s=-2$, $\Psi_4^{(1)}$ vanishes as $\Delta^2$; this is an effect of the singular character of the Kinnersley tetrad, which disappears in (\ref{e:teu:Psi_HH}).
+
+\subsection{Behaviour of the solutions at infinity}
+
+For $\omega\neq 0$, the point at infinity is an irregular singular point of rank one of the radial equation, of the type considered in Sec.~\ref{s:ode:irregular}. Indeed, with the notations of the proof of Property~\ref{p:teu:radial_H} and $K = \omega r^2 + O(1)$, $\Delta = r^2 ( 1 - 2m/r + O(r^{-2}) )$,
+\[
+    \begin{split}
+    & p = \frac{2(s+1)}{r} + O\left( \frac{1}{r^2} \right) , \\
+    & \tilde q = \omega^2 \left( 1 + \frac{4m}{r} \right) - \frac{2\mathrm{i}s\omega}{r} + \frac{4\mathrm{i}s\omega}{r} + O\left( \frac{1}{r^2} \right) = \omega^2 + \frac{4m\omega^2 + 2\mathrm{i}s\omega}{r} + O\left( \frac{1}{r^2} \right) ,
+    \end{split}
+\]
+so that, in the notations of (\ref{e:ode:p_q_infinity}), $p_0 = 0$, $p_1 = 2(s+1)$, $q_0 = \omega^2$ and $q_1 = 4m\omega^2 + 2\mathrm{i}s\omega$. The equations (\ref{e:ode:char_irregular}) for the formal solutions $\mathrm{e}^{\Lambda r} r^\mu ( 1 + O(1/r) )$ are
+(we write $\Lambda$ for the quantity denoted by $\lambda$ in Sec.~\ref{s:ode:irregular})
+\[
+    \Lambda^2 + \omega^2 = 0 , \qquad 2\Lambda\mu = - 2(s+1) \Lambda - 4m\omega^2 - 2\mathrm{i}s\omega ,
+\]
+whose solutions are $( \Lambda, \mu ) = ( \mathrm{i}\omega, \, -2s-1+2\mathrm{i}m\omega )$ and $( \Lambda, \mu ) = ( -\mathrm{i}\omega, \, -1-2\mathrm{i}m\omega )$. Since $\mathrm{e}^{\pm\mathrm{i}\omega r} r^{\pm 2\mathrm{i}m\omega} \sim {\rm const} \times \mathrm{e}^{\pm\mathrm{i}\omega r_*}$ by (\ref{e:teu:tortoise_asympt}), the general theorem quoted in Sec.~\ref{s:ode:irregular} yields:
+
+\begin{tprop}{solutions of the radial equation near infinity}{teu:radial_inf}
+For $\omega\in\mathbb{C}\setminus\{0\}$, the radial equation (\ref{e:teu:radial}) has two linearly independent solutions $R^{\infty,{\rm out}}$ and $R^{\infty,{\rm in}}$ such that\stated, for $r\to+\infty$,
+\be \label{e:teu:R_inf}
+    \encadre{ R^{\infty,{\rm out}} \sim \frac{\mathrm{e}^{\mathrm{i}\omega r_*}}{r^{2s+1}} , \qquad R^{\infty,{\rm in}} \sim \frac{\mathrm{e}^{-\mathrm{i}\omega r_*}}{r} } ,
+\ee
+each of them admitting moreover an asymptotic expansion to all orders, of the form (\ref{e:ode:formal_sol}): for all $N\in\mathbb{N}$, $R^{\infty,{\rm out}} = \mathrm{e}^{\mathrm{i}\omega r} r^{-2s-1+2\mathrm{i}m\omega} [ \sum_{n=0}^{N-1} a_n r^{-n} + O(r^{-N}) ]$, and similarly for $R^{\infty,{\rm in}}$.
+For real $\omega$, these two solutions are unique up to a constant factor.
+\end{tprop}
+The uniqueness for real $\omega$ deserves a comment. The moduli of the two solutions (\ref{e:teu:R_inf}) are then $r^{-2s-1}$ and $r^{-1}$: for $s\neq 0$, one of them is negligible with respect to the other one and the equivalent (\ref{e:teu:R_inf}) alone determines the dominant solution only up to the addition of a multiple of the subdominant one.
+But this addition would spoil the asymptotic expansion of the dominant solution at the relative order $r^{-2|s|}$, by a term proportional to the oscillating factor $\mathrm{e}^{\mp 2\mathrm{i}\omega r_*}$, which is not of the form $a_n r^{-n} + O(r^{-n-1})$. Hence the requirement of an expansion to all orders removes the ambiguity.
+For a real frequency, $\mathrm{e}^{-\mathrm{i}\omega t} R^{\infty,{\rm out}} \sim \mathrm{e}^{-\mathrm{i}\omega(t-r_*)}/r^{2s+1}$ is an outgoing wave and $\mathrm{e}^{-\mathrm{i}\omega t} R^{\infty,{\rm in}} \sim \mathrm{e}^{-\mathrm{i}\omega(t+r_*)}/r$ an ingoing one, whatever the sign of $\omega$.
+The powers of $r$ are in agreement with the \emph{peeling} behaviour of the Weyl tensor of radiative spacetimes (to be discussed in Chap.~\fwdref{s:bon}{11}): since $\spr\sim -1/r$ and $\Psi_4^{(1)} = \spr^4 \psi^{[-2]}$,
+\be \label{e:teu:peeling}
+    \begin{array}{lll}
+    \mbox{outgoing waves:} & \displaystyle \Psi_4^{(1)} \sim \frac{\mathrm{e}^{\mathrm{i}\omega r_*}}{r} , & \displaystyle \Psi_0^{(1)} \sim \frac{\mathrm{e}^{\mathrm{i}\omega r_*}}{r^5} ; \\[2ex]
+    \mbox{ingoing waves:} & \displaystyle \Psi_4^{(1)} \sim \frac{\mathrm{e}^{-\mathrm{i}\omega r_*}}{r^5} , & \displaystyle \Psi_0^{(1)} \sim \frac{\mathrm{e}^{-\mathrm{i}\omega r_*}}{r} .
+    \end{array}
+\ee
+The outgoing radiation is thus carried by the $1/r$ part of $\Psi_4^{(1)}$, in agreement with Sec.~\ref{s:lin:Minkowski}, and the incoming radiation by the $1/r$ part of $\Psi_0^{(1)}$.
+
+\subsection{The ``in'' and ``up'' solutions}
+
+Let $\omega$ be real, with $\omega\neq 0$ and $\omega\neq\mm\Omega_{\Hor}$. As for the Schwarzschild black hole (Sec.~\ref{s:ode:Jost_Schw}), two solutions of the radial equation play a distinguished role: the solution regular on the future horizon and the solution that is purely outgoing at infinity. Expanding each of them on the basis adapted to the other end, we define
+\be \label{e:teu:R_in}
+    \encadre{ R^{\rm in} := \left\{ \begin{array}{ll}
+        \Delta^{-s} \, \mathrm{e}^{-\mathrm{i}k r_*} \left( 1 + o(1) \right) & ( r\to r_+ ) \\[1ex]
+        \displaystyle B^{\rm inc} \, R^{\infty,{\rm in}} + B^{\rm ref} \, R^{\infty,{\rm out}} \sim B^{\rm inc} \, \frac{\mathrm{e}^{-\mathrm{i}\omega r_*}}{r} + B^{\rm ref} \, \frac{\mathrm{e}^{\mathrm{i}\omega r_*}}{r^{2s+1}} & ( r\to+\infty )
+        \end{array} \right. }
+\ee
+\be \label{e:teu:R_up}
+    \encadre{ R^{\rm up} := \left\{ \begin{array}{ll}
+        C^{\rm up} \, \mathrm{e}^{\mathrm{i}k r_*} \left( 1 + o(1) \right) + C^{\rm ref} \, \Delta^{-s} \, \mathrm{e}^{-\mathrm{i}k r_*} \left( 1 + o(1) \right) & ( r\to r_+ ) \\[1ex]
+        \displaystyle \frac{\mathrm{e}^{\mathrm{i}\omega r_*}}{r^{2s+1}} \left( 1 + o(1) \right) & ( r\to+\infty ) .
+        \end{array} \right. }
+\ee
+More precisely, $R^{\rm in}$ is the multiple of $R^{\Hor,{\rm in}}$ normalized as indicated, and $B^{\rm inc}$ and $B^{\rm ref}$ are its components on the basis $( R^{\infty,{\rm in}}, R^{\infty,{\rm out}} )$ of Property~\ref{p:teu:radial_inf}, these two solutions being normalized by (\ref{e:teu:R_inf});
+$R^{\rm up}$ is the solution $R^{\infty,{\rm out}}$ so normalized, and $C^{\rm up}$ and $C^{\rm ref}$ are its components on the multiples of $R^{\Hor,{\rm out}}$ and $R^{\Hor,{\rm in}}$ that are equivalent to $\mathrm{e}^{\mathrm{i}k r_*}$ and $\Delta^{-s} \mathrm{e}^{-\mathrm{i}k r_*}$.
+One should keep in mind that, when $s\neq 0$, one of the two terms in the second line of (\ref{e:teu:R_in}) is negligible with respect to the other one, and likewise in the first line of (\ref{e:teu:R_up}): the coefficient of the subdominant term cannot be read off the leading behaviour of the solution.
+In particular, for $s<0$, the second line of (\ref{e:teu:R_up}) alone does not characterize $R^{\rm up}$, which is defined through the full asymptotic expansion of Property~\ref{p:teu:radial_inf}.
+The solution $R^{\rm in}$ describes a wave coming from infinity, with the amplitude $B^{\rm inc}$, which is partially reflected by the black hole ($B^{\rm ref}$) and partially transmitted through the horizon; $R^{\rm up}$ describes a wave emerging from the past horizon ($C^{\rm up}$), partially reflected towards the future horizon ($C^{\rm ref}$) and partially transmitted to infinity.
+The relations between these amplitudes that express the conservation of energy, and the energy fluxes themselves, will be established in Sec.~\fwdref{s:teu:fluxes}{7.9}.
+
+For complex frequencies, $R^{\rm in}$ is defined in the same way as long as $s+2\mathrm{i}q\not\in\mathbb{Z}$; for $\mathrm{Im}\,\omega>0$, $R^{\rm up}$ is the solution that decays exponentially at infinity, unique up to a factor, and it is defined for $\mathrm{Im}\,\omega\leq 0$ by analytic continuation in $\omega$, as in Chap.~\ref{s:qnm}. A \defin{quasinormal mode}\index{quasinormal mode!of the Kerr black hole} of the Kerr black hole is a mode that is regular on the future horizon and purely outgoing at infinity; the \emph{quasinormal frequencies} are the values of $\omega$ for which $R^{\rm in}$ and $R^{\rm up}$ are proportional ($B^{\rm inc} = 0$), with the precise meaning discussed in Chap.~\ref{s:qnm};
+since the separation constant $\lambda$ is itself a function of $\omega$ through the angular equation, the radial and angular equations must then be solved simultaneously (Chap.~\fwdref{s:rin}{9}).
+
+\subsection{Symmetries and Wronskian}
+
+Let us denote by $\mathcal{R}_s[\omega,\mm,\lambda]$ the radial operator (\ref{e:teu:radial_op}).
+
+\begin{tprop}{symmetries of the radial equation}{teu:radial_sym}
+For any function $R(r)$ and any $s\in\mathbb{Z}$, $\mm\in\mathbb{Z}$, $\omega\in\mathbb{C}$ and $\lambda\in\mathbb{C}$,
+\begin{align}
+    \overline{ \mathcal{R}_s[\omega,\mm,\lambda] \, R } & = \mathcal{R}_s[-\bar\omega,-\mm,\bar\lambda] \, \bar{R} , \label{e:teu:radial_conj} \\
+    \mathcal{R}_{-s}[\omega,\mm,\lambda+2s] \left( \Delta^s R \right) & = \Delta^s \; \mathcal{R}_s[-\omega,-\mm,\lambda] \, R . \label{e:teu:radial_s_minus_s}
+\end{align}
+Consequently, for real $\omega$ and $\lambda$: if $R$ is a solution of the radial equation for $(s,\omega,\mm,\lambda)$, then $\bar{R}$ is a solution for $(s,-\omega,-\mm,\lambda)$ and $\Delta^s \bar{R}$ is a solution for $(-s,\omega,\mm,\lambda+2s)$.
+\end{tprop}
+\begin{proof}
+Under $(\omega,\mm)\mapsto(-\bar\omega,-\mm)$, $K\mapsto -\bar{K}$; hence $K^2 - 2\mathrm{i}s(r-m)K\mapsto \bar{K}^2 + 2\mathrm{i}s(r-m)\bar{K}$ and $4\mathrm{i}s\omega r\mapsto - 4\mathrm{i}s\bar\omega r$, which are the complex conjugates of the original quantities: this is (\ref{e:teu:radial_conj}).
+For (\ref{e:teu:radial_s_minus_s}), we compute
+\[
+    \begin{split}
+    \Delta^{s} \derd{}{r} \left[ \Delta^{1-s} \derd{}{r} \left( \Delta^s R \right) \right] & = \Delta^s \derd{}{r} \left[ \Delta R' + s\Delta' R \right] = \Delta^s \left[ \Delta R'' + (s+1) \Delta' R' + 2s R \right] \\
+    & = \Delta^s \left[ \Delta^{-s} \left( \Delta^{s+1} R' \right) ' + 2s R \right] ,
+    \end{split}
+\]
+using $\Delta'' = 2$. Hence, the terms $2sR$ and $-2sR$ cancelling,
+\[
+    \mathcal{R}_{-s}[\omega,\mm,\lambda+2s] \left( \Delta^s R \right) = \Delta^s \left\{ \Delta^{-s} \left( \Delta^{s+1} R' \right) ' + \left[ \frac{K^2 + 2\mathrm{i}s(r-m)K}{\Delta} - 4\mathrm{i}s\omega r - \lambda \right] R \right\} .
+\]
+The expression in braces is $\mathcal{R}_s[-\omega,-\mm,\lambda] R$, since $K\mapsto -K$ under $(\omega,\mm)\mapsto(-\omega,-\mm)$.
+\end{proof}
+These symmetries match those of the angular equation: by (\ref{e:teu:sym_A}) and (\ref{e:teu:lambda_A}), the separation constants obey ${}_{s}\lambda_{\ell,-\mm}(-\omega) = {}_{s}\lambda_{\ell\mm}(\omega)$ and ${}_{-s}\lambda_{\ell\mm} = {}_{s}\lambda_{\ell\mm} + 2s$.
+Thus, for real $\omega$, the complex conjugate of a radial function of the mode $(s,\ell,\mm,\omega)$ is a radial function of the mode $(s,\ell,-\mm,-\omega)$, and $\Delta^s$ times this complex conjugate is a radial function of the mode $(-s,\ell,\mm,\omega)$.
+For instance, by (\ref{e:teu:R_H_asympt}), $\Delta^s \, \overline{R^{\Hor,{\rm in}}}$ for the spin weight $s$ is proportional to $R^{\Hor,{\rm out}}$ for the spin weight $-s$.
+
+\begin{tprop}{Wronskian}{teu:Wronskian}
+If $R_1$ and $R_2$ are two solutions of the radial equation (\ref{e:teu:radial}), for the same $(s,\omega,\mm,\lambda)$, then
+\be \label{e:teu:Wronskian}
+    \encadre{ \Delta^{s+1} \left( R_1 \derd{R_2}{r} - R_2 \derd{R_1}{r} \right) = {\rm const} } ,
+\ee
+and the constant is zero iff $R_1$ and $R_2$ are linearly dependent.
+\end{tprop}
+\begin{proof}
+The derivative of the left-hand side is $R_1 ( \Delta^{s+1} R_2' )' - R_2 ( \Delta^{s+1} R_1' )'$, which, by (\ref{e:teu:radial}), is equal to $- \Delta^s \mathcal{B} \, ( R_1 R_2 - R_2 R_1 ) = 0$, where $\mathcal{B}$ stands for the bracket of (\ref{e:teu:radial}). The last statement is the standard property of the Wronskian (Sec.~\ref{s:ode:basics}).
+\end{proof}
+Evaluating the constant (\ref{e:teu:Wronskian}) for the pair $( R^{\rm in}, R^{\rm up} )$ at both ends relates the amplitudes of (\ref{e:teu:R_in}) and (\ref{e:teu:R_up}); combined with Property~\ref{p:teu:radial_sym}, which provides solutions of the equation for $s$ out of solutions of the equation for $-s$, it will give the energy conservation relations of Sec.~\fwdref{s:teu:fluxes}{7.9}.
+
+\subsection{Schr\"odinger-type form of the radial equation}
+
+\begin{tprop}{radial equation in terms of the tortoise coordinate}{teu:Schrodinger}
+Let
+\be \label{e:teu:def_Y}
+    Y := \Delta^{s/2} ( r^2+a^2 )^{1/2} \, R \qand G := \frac{s(r-m)}{r^2+a^2} + \frac{r\Delta}{(r^2+a^2)^2} .
+\ee
+Then $R$ obeys the radial equation (\ref{e:teu:radial}) iff
+\be \label{e:teu:Schrodinger}
+    \encadre{ \dderd{Y}{r_*} + V Y = 0 , \qquad V := \frac{K^2 - 2\mathrm{i}s(r-m)K + \Delta ( 4\mathrm{i}s\omega r - \lambda )}{(r^2+a^2)^2} - G^2 - \derd{G}{r_*} } .
+\ee
+Moreover,
+\be \label{e:teu:V_limits}
+    V \to ( k - \mathrm{i}s\kappa )^2 \quad ( r\to r_+ ) , \qquad V = \omega^2 + \frac{2\mathrm{i}s\omega}{r} + O\left( \frac{1}{r^2} \right) \quad ( r\to+\infty ) .
+\ee
+\end{tprop}
+\begin{proof}
+Let $\Upsilon := \Delta^{s/2} (r^2+a^2)^{1/2}$, so that $Y = \Upsilon R$. By (\ref{e:teu:dr_star}), $\D/\D r_* = [ \Delta/(r^2+a^2) ] \, \D/\D r$ and
+\[
+    \frac{1}{\Upsilon} \derd{\Upsilon}{r_*} = \frac{\Delta}{r^2+a^2} \left( \frac{s\Delta'}{2\Delta} + \frac{r}{r^2+a^2} \right) = G ,
+\]
+since $\Delta' = 2(r-m)$. Hence $\D Y/\D r_* = \Upsilon ( \D R/\D r_* + G R )$ and
+\[
+    \dderd{Y}{r_*} = \Upsilon \left[ \dderd{R}{r_*} + 2G \derd{R}{r_*} + \left( G^2 + \derd{G}{r_*} \right) R \right] .
+\]
+On the other hand, $\Delta^{s+1} R' = \Delta^s (r^2+a^2) \, \D R/\D r_*$, so that
+\[
+    \begin{split}
+    \Delta^{-s} \derd{}{r} \left( \Delta^{s+1} \derd{R}{r} \right) & = \frac{(r^2+a^2)^2}{\Delta} \left[ \dderd{R}{r_*} + \left( \frac{s\Delta'}{r^2+a^2} + \frac{2r\Delta}{(r^2+a^2)^2} \right) \derd{R}{r_*} \right] \\
+    & = \frac{(r^2+a^2)^2}{\Delta} \left[ \dderd{R}{r_*} + 2G \derd{R}{r_*} \right] .
+    \end{split}
+\]
+Therefore the left-hand side of (\ref{e:teu:radial}) is $(r^2+a^2)^2 / ( \Delta \Upsilon )$ times $\D^2 Y/\D r_*^2 + V Y$, with $V$ given by (\ref{e:teu:Schrodinger}).
+When $r\to r_+$, $\Delta\to 0$, $G\to s(r_+-m)/(r_+^2+a^2) = s\kappa$, $\D G/\D r_* = [ \Delta/(r^2+a^2) ] \, G' \to 0$ and $K\to K_+ = (r_+^2+a^2) k$, so that $V\to k^2 - 2\mathrm{i}s\kappa k - s^2\kappa^2$.
+When $r\to+\infty$, $G = (s+1)/r + O(r^{-2})$, hence $G^2 + \D G/\D r_* = O(r^{-2})$, while the first term of $V$ is $\omega^2 - 2\mathrm{i}s\omega/r + 4\mathrm{i}s\omega/r + O(r^{-2})$.
+\end{proof}
+
+Equation~(\ref{e:teu:Schrodinger}) generalizes the Regge-Wheeler equation of Chap.~\ref{s:psc}; for $s=0$ and $a=0$, it reduces to the equation of the massless scalar field, with $Y = rR$ and $V = \omega^2 - V^{(0)}_\ell$. The limits (\ref{e:teu:V_limits}) are consistent with Properties~\ref{p:teu:radial_H} and \ref{p:teu:radial_inf}:
+near the horizon, $Y\sim\mathrm{e}^{\pm\mathrm{i}(k-\mathrm{i}s\kappa) r_*} = \mathrm{e}^{\pm\mathrm{i}k r_*} \, \mathrm{e}^{\pm s\kappa r_*}$ and $\Delta^{s/2}\sim{\rm const}\times\mathrm{e}^{s\kappa r_*}$ by (\ref{e:teu:tortoise_asympt}), which gives back $R\sim\mathrm{e}^{\mathrm{i}k r_*}$ and $R\sim\Delta^{-s}\mathrm{e}^{-\mathrm{i}k r_*}$.
+However, for $s\neq 0$, the ``potential'' $\omega^2 - V$ has two unpleasant features, which are absent from the Regge-Wheeler and Zerilli equations: it is complex, and it is long-ranged, decaying only as $1/r$ at infinity. As a result, the two independent solutions have different power-law behaviours at both ends [Eqs.~(\ref{e:teu:R_H_asympt}) and (\ref{e:teu:R_inf})],
+which is a source of difficulties in the numerical integration (the subdominant solution is swamped by the dominant one) and prevents a direct application of the scattering theory of Sec.~\ref{s:ode:Jost}. We shall see in Sec.~\fwdref{s:teu:SN}{7.8} how to transform the radial equation into an equation with a real or short-range potential.
+For $a\neq 0$, there is another, more fundamental, difference with the Schwarzschild case, which is present even for $s=0$: at the horizon, $V$ tends to $k^2 = ( \omega - \mm\Omega_{\Hor} )^2$ and not to $\omega^2$.
+
 \section{Computer algebra checks} \label{s:teu:computer}
 
 The computations of this chapter are checked by the Python script \texttt{teu\_check.py} (SymPy), available with the sources of these notes. Identities between differential operators with coefficients independent of $t$ and $\ph$ are tested on functions of the form $\mathrm{e}^{-\mathrm{i}\omega t} \mathrm{e}^{\mathrm{i}\mm\ph} R(r) S(\th)$,
@@ -535,4 +1096,12 @@ With $\cos\th$ and $\sin\th$ replaced by two symbols $x$ and $y$, each expressio
 \item checks the separation formula (\ref{e:teu:separation}) for $s\in\{ 0,\pm 1,\pm 2 \}$, with a symbolic separation constant;
 \item checks that, for $a=0$, the radial parts of the perturbed Weyl scalars (\ref{e:psc:dPsi0}) and (\ref{e:psc:dPsi4}) of Chap.~\ref{s:psc}, for both parities, obey the radial equations deduced from (\ref{e:teu:def_T}) with $s=2$ and $s=-2$ (after multiplication by $r^4$ in the second case), the angular operator being replaced by its eigenvalue $(\ell-s)(\ell+s+1)$ on ${}_{s}Y_{\ell\mm}$;
 this check is performed for $(m,\ell)\in\{ (1,2), (3/2,3), (1,5) \}$, $r$ being symbolic.
+\end{itemize}
+
+The results of Secs.~\ref{s:teu:spheroidal} and \ref{s:teu:radial} are checked by a second script, \texttt{teu\_check2.py} (SymPy, NumPy, SciPy), which
+\begin{itemize}
+\item checks the form (\ref{e:teu:angular_x}) of the angular equation, its three symmetries, the exponents at $x=\pm 1$, the transformed equation (\ref{e:teu:Leaver_ODE}) (for the four possible signs of $\mm+s$ and $\mm-s$) and the recurrence relation (\ref{e:teu:Leaver_coef});
+\item checks, for some values of $(s,\ell,\mm)$, that the functions $(1-x)^{k_+} (1+x)^{k_-} P_n^{(2k_+,2k_-)}(x)$, where $P_n^{(\alpha,\beta)}$ is the Jacobi polynomial and $n = \ell-\ell_{\rm min}$, are solutions of (\ref{e:teu:angular_x}) for $c=0$ and $A = (\ell-s)(\ell+s+1)$, computes the eigenvalues by the two methods mentioned in Sec.~\ref{s:teu:spheroidal}, the second one using these functions as a basis, and checks their agreement (also for two complex values of $c$), the symmetries (\ref{e:teu:sym_A}), the virial identity (\ref{e:teu:virial}), the formulas (\ref{e:teu:mean_x}), (\ref{e:teu:dA_dc}) and the slope in (\ref{e:teu:A_small_c}); it generates Table~\ref{t:teu:eigen} and the curves of Fig.~\ref{f:teu:eigen};
+\item checks the components (\ref{e:teu:Kinnersley_Kerr}) of the Kinnersley tetrad in advanced Kerr coordinates, the relations (\ref{e:teu:dr_star}), the exponents (\ref{e:teu:exponents_H}) and the relation (\ref{e:teu:q_k}), the coefficients $p_1$, $q_0$, $q_1$ and the exponents at infinity, the identities (\ref{e:teu:radial_s_minus_s}) and (\ref{e:teu:Wronskian}), the Schr\"odinger-type form (\ref{e:teu:Schrodinger}) and the limits (\ref{e:teu:V_limits});
+\item integrates numerically the radial equation from the horizon, starting from the Frobenius solution $R^{\Hor,{\rm in}}$, for four sets of parameters with $s\in\{0,\pm 2\}$, and checks that the quantity (\ref{e:teu:Wronskian}) is constant and that, at large $r$, the solution is fitted by the dominant behaviour of (\ref{e:teu:R_inf}) with two fitted corrections in powers of $1/r$ (for $s=0$: by a combination of the two behaviours). This numerical test is not sensitive to the subdominant behaviour when $s\neq 0$.
 \end{itemize}
