@@ -6,7 +6,7 @@
 \section{Introduction}
 
 After separation of the time and angular variables, the perturbation equations of a black hole reduce to linear second-order ordinary differential equations in the radial variable: the equations of Regge-Wheeler and Zerilli for the Schwarzschild black hole (Chap.~\ref{s:psc}) and the radial and angular Teukolsky equations for the Kerr black hole
-(Chap.~\fwdref{s:teu}{6}). The properties of black holes that are derived from these equations --- scattering coefficients, quasinormal modes, late-time tails, superradiance, tidal response, greybody factors --- rest on a small number of classical results about such equations, which are gathered in this appendix:
+(Chap.~\fwdref{s:teu}{7}). The properties of black holes that are derived from these equations --- scattering coefficients, quasinormal modes, late-time tails, superradiance, tidal response, greybody factors --- rest on a small number of classical results about such equations, which are gathered in this appendix:
 the existence and the analyticity with respect to the frequency of the solutions with a prescribed behaviour at one end of the real line (Sec.~\ref{s:ode:Jost}),
 the local analysis near a singular point in the complex domain (Sec.~\ref{s:ode:singular}), the hypergeometric equation and its connection formulas (Sec.~\ref{s:ode:hypergeom}), the three-term recurrence relations and their link with continued fractions (Sec.~\ref{s:ode:recurrence})
 and the Liouville-Green, or WKB, approximation (Sec.~\ref{s:ode:LG}). As in the rest of this volume, the results are proved in full, with the exception of a few classical theorems, which are explicitly marked as stated without proof.
@@ -280,7 +280,7 @@ $\int_{-\infty}^{+\infty} V^{(s)}_\ell \, \D r_* = \int_{2m}^{+\infty} [ \ell(\e
     A^{\rm in}_\omega = 1 + \mathrm{i} \, \frac{ 2\ell(\ell+1) + 1 - s^2 }{ 8 m \omega } + \bigO\left( \frac{1}{\omega^2} \right) \qquad (\omega\to+\infty) .
 \ee
 \end{itemize}
-For the massive scalar field, the potential (\ref{e:psc:scalar_master}) tends to $\mu_{\rm s}^2 \neq 0$ at infinity: the above results still hold for $R^{\rm in}_\omega$, but not for $R^{\rm up}_\omega$; this case will be treated in Chap.~\fwdref{s:sup}{7}.
+For the massive scalar field, the potential (\ref{e:psc:scalar_master}) tends to $\mu_{\rm s}^2 \neq 0$ at infinity: the above results still hold for $R^{\rm in}_\omega$, but not for $R^{\rm up}_\omega$; this case will be treated in Chap.~\fwdref{s:sup}{8}.
 
 \section{Singular points in the complex domain} \label{s:ode:singular}
 
@@ -450,7 +450,7 @@ For $\omega\neq 0$, an equation with two regular singular points and one irregul
     z(z-1) \, \dderd{w}{z} + \left[ \mathsf{c} \, (z-1) + \mathsf{d} \, z + \mathsf{e} \, z(z-1) \right] \derd{w}{z} + ( \mathsf{a} \, z - \mathsf{q} ) \, w = 0
 \ee
 by an affine change of the variable and a rescaling of the unknown by a factor of the type $z^{\sigma_0} (z-1)^{\sigma_1} \mathrm{e}^{\sigma_\infty z}$\stated\ \cite{Ronve95}. In (\ref{e:ode:CHE}), $\mathsf{a}$, $\mathsf{c}$, $\mathsf{d}$, $\mathsf{e}$ and $\mathsf{q}$ are constants; by (\ref{e:ode:indicial}), the points $z=0$ and $z=1$ are regular singular, with the exponents $(0,1-\mathsf{c})$ and $(0,1-\mathsf{d})$ respectively,
-and infinity is an irregular singular point of rank one if $\mathsf{e}\neq 0$. The Zerilli equation has an additional regular singular point, at $r = - 6m/\lambda_\ell$, while the radial and angular Teukolsky equations will be seen in Chap.~\fwdref{s:teu}{6} to be again confluent Heun equations.
+and infinity is an irregular singular point of rank one if $\mathsf{e}\neq 0$. The Zerilli equation has an additional regular singular point, at $r = - 6m/\lambda_\ell$, while the radial and angular Teukolsky equations will be seen in Chap.~\fwdref{s:teu}{7} to be again confluent Heun equations.
 Contrary to the hypergeometric equation of Sec.~\ref{s:ode:hypergeom}, for which the local solutions at two different singular points are connected by formulas involving only Gamma functions (Property~\ref{p:ode:connection}), no such formula is known for the confluent Heun equation. This is the reason why the scattering coefficients and the quasinormal frequencies of black holes have to be computed numerically
 or by approximation methods.
 
@@ -554,7 +554,7 @@ With the function $F$ defined below, which makes sense here since $c = 2s+1$ is 
     R = \left( \frac{r}{2m} \right)^{s+1} F\left( s-\ell, \, s+\ell+1; \, 2s+1; \, \frac{r}{2m} \right) .
 \ee
 For integer values $0\leq s\leq\ell$, $a = -(\ell-s)$ is a non-positive integer and the hypergeometric series terminates: (\ref{e:ode:RW_static}) is $r^{s+1}$ times a polynomial of degree $\ell-s$ in $r$, which is a solution for all values of $r$. For instance, for $\ell=s=2$, $R = (r/2m)^3$.
-This solution is regular at the horizon and grows as $r^{\ell+1}$ at infinity. Static perturbations will be studied in Chap.~\fwdref{s:rec}{9}.
+This solution is regular at the horizon and grows as $r^{\ell+1}$ at infinity. Static perturbations will be studied in Chap.~\fwdref{s:rec}{10}.
 \end{texample}
 
 \subsection{The hypergeometric function}
@@ -672,7 +672,7 @@ Let $c\not\in\{0,-1,-2,\ldots\}$. With the convention that $1/\Gamma$ vanishes a
 \end{tprop}
 Formula (\ref{e:ode:connection_inf}) displays the behaviour of $F(a,b;c;z)$ for $z\to-\infty$: a combination of $(-z)^{-a}$ and $(-z)^{-b}$, in agreement with the exponents (\ref{e:ode:hypergeom_exp}) at infinity. By analytic continuation, (\ref{e:ode:connection_1}) holds for $z\in\mathbb{C}\setminus( (-\infty,0]\cup[1,+\infty) )$ and (\ref{e:ode:connection_inf}) for $z\in\mathbb{C}\setminus[0,+\infty)$.
 The excluded cases $c-a-b\in\mathbb{Z}$ and $a-b\in\mathbb{Z}$ are those where the two exponents at $z=1$, respectively at $z=\infty$, differ by an integer, so that logarithms may occur (Property~\ref{p:ode:Frobenius}); the corresponding formulas can be obtained as limits of the above ones.
-Note that the static Regge-Wheeler solution (\ref{e:ode:RW_static}) is such a degenerate case ($c-a-b=0$ and $a-b=-(2\ell+1)$); it will be treated directly in Chap.~\fwdref{s:rec}{9}.
+Note that the static Regge-Wheeler solution (\ref{e:ode:RW_static}) is such a degenerate case ($c-a-b=0$ and $a-b=-(2\ell+1)$); it will be treated directly in Chap.~\fwdref{s:rec}{10}.
 
 \begin{proof}
 \emph{1.} Let us fix $a$ and $b$ and consider $c$ as a variable in the set $D_{a,b}$ obtained by removing from $\mathbb{C}$ the points of $\{0,-1,-2,\ldots\}$ and those of $a+b+\mathbb{Z}$; it is a connected open set (the plane minus a discrete closed set). For $c\in D_{a,b}$, let $F_1$ and $F_2$ be the two functions (\ref{e:ode:hyp_basis_1}).

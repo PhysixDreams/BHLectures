@@ -15,7 +15,7 @@ In this chapter, we study the solutions of this equation as functions of time. T
 The ringdown was discovered in the numerical experiments of Vishveshwara \cite{Vishv70b} and Press \cite{Press71}, and the tail by Price \cite{Price72}.
 The quasinormal modes are the vibration modes of the black hole. Contrary to the normal modes of a star or of a string, they are damped, even in the absence of any dissipation, because the waves leak through the two ``ends'' of the system: the horizon and infinity.
 They are the basis of \emph{black hole spectroscopy}\index{black hole spectroscopy}: since the Schwarzschild black hole is characterized by its mass $m$ only, the oscillation frequency of a single quasinormal mode in the gravitational-wave signal emitted after the merger of two black holes yields $m$; its damping time, and the frequencies of any additional mode, then provide tests of the theory
-(for the Kerr black hole, two parameters have to be determined, cf. Chap.~\fwdref{s:rin}{8}).
+(for the Kerr black hole, two parameters have to be determined, cf. Chap.~\fwdref{s:rin}{9}).
 
 The chapter is organized as follows. In Sec.~\ref{s:qnm:Laplace}, the initial value problem is solved by a Laplace transform with respect to time; the quasinormal frequencies appear as the poles of the analytic continuation of the Green function to the lower half-plane of complex frequencies, and the tail arises from a branch cut.
 The quasinormal modes are defined and their general properties are established in Sec.~\ref{s:qnm:def}, where an exactly solvable model is treated as well. Sections~\ref{s:qnm:Leaver} and \ref{s:qnm:WKB} are devoted to their computation: by Leaver's continued-fraction method, which is exact, and by the WKB approximation,
@@ -519,7 +519,7 @@ Formula (\ref{e:qnm:eikonal}) can therefore be written
     \encadre{ \omega_{s\ell n} \simeq \left( \ell + \frac{1}{2} \right) \Omega_{\rm c} - \mathrm{i} \left( n + \frac{1}{2} \right) \lambda_{\rm c} } \qquad (\ell\to+\infty \ \mbox{at fixed}\ n) .
 \ee
 In the eikonal limit, a quasinormal mode can be pictured as a wave packet orbiting the black hole on the photon sphere, with an angular frequency $\tilde\ell \, \Omega_{\rm c}$ ($\tilde\ell = \ell+1/2$ playing the role of the angular momentum, as usual in semiclassical approximations), and slowly leaking away, towards the horizon and towards infinity, at the rate fixed by the instability of the circular photon orbit \cite{Goebe72,FerraM84,CardoMBWZ09}.
-For the Schwarzschild black hole, $\Omega_{\rm c}$ and $\lambda_{\rm c}$ happen to coincide; we shall see in Chap.~\fwdref{s:rin}{8} that the correspondence (\ref{e:qnm:eikonal_geom}) extends to the Kerr black hole, where the two quantities differ and a third one, the precession frequency of the spherical photon orbits, enters.
+For the Schwarzschild black hole, $\Omega_{\rm c}$ and $\lambda_{\rm c}$ happen to coincide; we shall see in Chap.~\fwdref{s:rin}{9} that the correspondence (\ref{e:qnm:eikonal_geom}) extends to the Kerr black hole, where the two quantities differ and a third one, the precession frequency of the spherical photon orbits, enters.
 
 \section{Overtones and highly damped modes} \label{s:qnm:damped}
 
@@ -550,7 +550,7 @@ The convergence is slow, the corrections being of order $n^{-1/2}$, and $\mathrm
 \begin{itemize}
 \item For the gravitational modes with $\ell=2$, Leaver's computation \cite{Leave85} gave, after the eight modes of Table~\ref{t:qnm:overtones}, a root of (\ref{e:qnm:Leaver_cf}) numerically indistinguishable from the algebraically special frequency $-\mathrm{i}\beta_2 = -2\mathrm{i}/m$, which lies on the cut;
 whether there is a genuine quasinormal mode there is a delicate question \cite{Maass00}. Beyond it, the real part increases again before decreasing towards the limit (\ref{e:qnm:asympt_damped}). This is the origin of the two labelling conventions mentioned above.
-\item In terms of the Hawking temperature $T_{\rm H} = \hbar\kappa/(2\pi k_{\rm B})$ of the black hole, to be introduced in Chap.~\fwdref{s:haw}{16}, the limit of the real part reads $\hbar \, \mathrm{Re}\, \omega = k_{\rm B} T_{\rm H} \ln 3$.
+\item In terms of the Hawking temperature $T_{\rm H} = \hbar\kappa/(2\pi k_{\rm B})$ of the black hole, to be introduced in Chap.~\fwdref{s:haw}{17}, the limit of the real part reads $\hbar \, \mathrm{Re}\, \omega = k_{\rm B} T_{\rm H} \ln 3$.
 This led Hod \cite{Hod98} to conjecture a relation between the highly damped quasinormal modes and the quantization of the area of the event horizon. This idea triggered much of the work on the asymptotic spectrum, but it has not been confirmed: for the Kerr black hole and for other fields, the asymptotic real part does not have this form.
 \end{itemize}
 The highly damped modes are invisible in the time evolution of a perturbation, since they decay much faster than the fundamental mode; their interest is mostly theoretical.
@@ -705,7 +705,7 @@ the terms of the series decrease with $n$ only for $t > x + x'$, i.e. after the 
 this reflects causality, the ``ringing'' being produced by the scattering of the perturbation off the barrier\stated\ \cite{Ander97}. Even later, the instant from which a given number of modes describes the signal --- the \emph{starting time of the ringdown} --- has no sharp definition.
 Second, the quasinormal modes do not form a complete set: the field also contains the tail and the prompt response, which are not superpositions of quasinormal modes. In the example of Fig.~\ref{f:qnm:signal}, the signal is dominated by the prompt response at early times and by the tail at late times.
 
-These limitations do not diminish the practical importance of the quasinormal modes: the gravitational-wave signals emitted after the merger of two black holes are indeed observed to end with a ringdown consistent with the fundamental mode of the final black hole \cite{LIGO16b}; this will be discussed in Chap.~\fwdref{s:mer}{14}.
+These limitations do not diminish the practical importance of the quasinormal modes: the gravitational-wave signals emitted after the merger of two black holes are indeed observed to end with a ringdown consistent with the fundamental mode of the final black hole \cite{LIGO16b}; this will be discussed in Chap.~\fwdref{s:mer}{15}.
 
 \section{Quasinormal modes on hyperboloidal slices} \label{s:qnm:hyperboloidal}
 
@@ -773,7 +773,7 @@ on a domain large enough for the boundaries to be causally disconnected from the
 
 Detailed reviews of black hole quasinormal modes are those of Kokkotas and Schmidt \cite{KokkoS99}, Nollert \cite{Nolle99}, Berti, Cardoso and Starinets \cite{BertiCS09} and Konoplya and Zhidenko \cite{KonopZ11};
 they cover many topics that we have left aside: other numerical methods (direct integration, phase-integral methods, higher-order WKB), black holes with charge or a cosmological constant, higher dimensions and the applications to gauge/gravity duality.
-The quasinormal modes of the Kerr black hole are the subject of Chap.~\fwdref{s:rin}{8} and the stability of the Schwarzschild black hole, of which Property~\ref{p:qnm:no_zeros} is a first element, is treated in Chap.~\ref{s:stb}.
+The quasinormal modes of the Kerr black hole are the subject of Chap.~\fwdref{s:rin}{9} and the stability of the Schwarzschild black hole, of which Property~\ref{p:qnm:no_zeros} is a first element, is treated in Chap.~\ref{s:stb}.
 
 \begin{hist}
 The damped oscillations of a perturbed black hole were discovered in 1970 by C.V. Vishveshwara\index[pers]{Vishveshwara, C.V.} \cite{Vishv70b}, who studied numerically the scattering of Gaussian wave packets by the Schwarzschild black hole with the Regge-Wheeler equation, and they were interpreted as free vibrations of the black hole by William Press\index[pers]{Press, W.H.} in 1971 \cite{Press71}.

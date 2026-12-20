@@ -61,7 +61,7 @@ Some comments are in order.
 \item The pullback is necessary to give a meaning to the derivatives in (\ref{e:lin:def_delta_T}): the tensors $\w{T}_\eps$ for different values of $\eps$ live on different manifolds and cannot be subtracted, while all the $\w{T}(\eps)$ are tensor fields on
 the same manifold $\M$. Since $\phi_\eps$ is a diffeomorphism, the pullback is well defined for any type of tensor field (not only for multilinear forms): contravariant indices are transported by the pushforward by $\phi_\eps^{-1}$.
 \item The physically relevant spacetime is $(\M_\eps,\w{g}_\eps)$ for some small value of $\eps$; perturbation theory consists in approximating it by the truncated expansion (\ref{e:lin:expansion_T}). The meaning of $\eps$ depends on the problem:
-it can be the mass ratio of a binary system (Chap.~\fwdref{s:gsf}{11}), the amplitude of an incoming wave, etc. One often sets $\eps=1$ at the end of the computation, considering that $\w{h}$ itself is small; the parameter $\eps$ is then merely a book-keeping device to count the orders.
+it can be the mass ratio of a binary system (Chap.~\fwdref{s:gsf}{12}), the amplitude of an incoming wave, etc. One often sets $\eps=1$ at the end of the computation, considering that $\w{h}$ itself is small; the parameter $\eps$ is then merely a book-keeping device to count the orders.
 \item For a \emph{geometric} quantity, i.e. a tensor field $\w{T}_\eps = \w{T}\lld\w{g}_\eps\rld$ constructed from the metric and its derivatives in a covariant way (Levi-Civita connection, Riemann, Ricci, Weyl and Einstein tensors), one has
 $\phi_\eps^*\, \w{T}\lld\w{g}_\eps\rld = \w{T}\lld\phi_\eps^*\w{g}_\eps\rld$ (cf. \ISec{s:tha:framework}), so that
 \be \label{e:lin:T_geometric}
@@ -244,7 +244,7 @@ In practice, the Stewart-Walker lemma is used through its case (i): \emph{the fi
 \item If the background is Minkowski spacetime, the perturbation of the Riemann tensor is gauge-invariant (Sec.~\ref{s:lin:Minkowski}).
 \item If the background is conformally flat, as for instance the Friedmann-Lemaître-Robertson-Walker spacetimes of cosmology, the perturbation of the Weyl tensor is gauge-invariant.
 \item If the background is a vacuum spacetime of Petrov type~D, such as the Kerr spacetime, the Weyl scalars $\Psi_0$, $\Psi_1$, $\Psi_3$ and $\Psi_4$ with respect to a null tetrad adapted to the principal null directions vanish (Property~\ref{p:npf:type_D}). Their perturbations are therefore gauge-invariant.
-Note however that the Weyl scalars depend not only on the metric but also on the choice of a null tetrad, the perturbation of which has to be considered as well; we shall see in Sec.~\ref{s:psc:Weyl} (for the Schwarzschild background) and in Chap.~\fwdref{s:teu}{6} that $\delta\Psi_0$ and $\delta\Psi_4$ are insensitive to this choice at first order, contrary to $\delta\Psi_1$ and $\delta\Psi_3$.
+Note however that the Weyl scalars depend not only on the metric but also on the choice of a null tetrad, the perturbation of which has to be considered as well; we shall see in Sec.~\ref{s:psc:Weyl} (for the Schwarzschild background) and in Chap.~\fwdref{s:teu}{7} that $\delta\Psi_0$ and $\delta\Psi_4$ are insensitive to this choice at first order, contrary to $\delta\Psi_1$ and $\delta\Psi_3$.
 \item On the contrary, the metric perturbation $\w{h}$ is never gauge-invariant, since $\Lie{\xi}\w{g} = 0$ only if $\w{\xi}$ is a Killing vector; neither is the perturbation of the Riemann tensor of a curved background, nor that of $\Psi_2$ on the Kerr background
 ($\Psi_2$ is a non-constant scalar field there).
 \end{itemize}
@@ -458,7 +458,7 @@ Let us differentiate with respect to $\eps$ at $\eps=0$. Since $\w{G}(0) = 0$ an
 \end{proof}
 
 Equation~(\ref{e:lin:div_delta_T}) is a strong constraint on the sources of perturbations: at first order, the perturbing matter must evolve as if it were not self-gravitating. For instance, a small body moving in a Ricci-flat background can be the source of a first-order metric
-perturbation only if its worldline is a geodesic of the background; to describe the deviation from geodesic motion caused by the emission of gravitational radiation, one has to go beyond a naive first-order treatment (Chap.~\fwdref{s:gsf}{11}).
+perturbation only if its worldline is a geodesic of the background; to describe the deviation from geodesic motion caused by the emission of gravitational radiation, one has to go beyond a naive first-order treatment (Chap.~\fwdref{s:gsf}{12}).
 
 \subsection{Lorenz gauge} \label{s:lin:Lorenz}
 
@@ -510,8 +510,8 @@ Thus, if $\w{V}$ and its time derivative vanish on an initial Cauchy surface, $\
 \end{remark}
 
 \begin{remark}
-The Lorenz gauge is not always the most convenient one. For the perturbations of the Schwarzschild and Kerr black holes, we shall use gauges adapted to the symmetries of the background: the Regge-Wheeler gauge (Chap.~\fwdref{s:psc}{3}) and the radiation gauges (Chap.~\fwdref{s:rec}{9}).
-The Lorenz gauge will be the natural one for the self-force problem (Chap.~\fwdref{s:gsf}{11}).
+The Lorenz gauge is not always the most convenient one. For the perturbations of the Schwarzschild and Kerr black holes, we shall use gauges adapted to the symmetries of the background: the Regge-Wheeler gauge (Chap.~\fwdref{s:psc}{3}) and the radiation gauges (Chap.~\fwdref{s:rec}{10}).
+The Lorenz gauge will be the natural one for the self-force problem (Chap.~\fwdref{s:gsf}{12}).
 \end{remark}
 
 \section{Test fields} \label{s:lin:test_fields}
@@ -525,7 +525,7 @@ the first-order perturbation $\delta\Psi$ of the field obeys the linearization a
 The field reacts back on the metric at second order only, via $\delta^2\w{T}$, which is quadratic in $\delta\Psi$.
 Since the field equations considered below are linear, we shall denote the test field by the same symbol as the field itself.
 
-Test fields are interesting for two reasons. First, they describe actual physical situations, such as the electromagnetic field around an astrophysical black hole (Chap.~\fwdref{s:ele}{19}). Second, they provide simplified models for the gravitational perturbations themselves:
+Test fields are interesting for two reasons. First, they describe actual physical situations, such as the electromagnetic field around an astrophysical black hole (Chap.~\fwdref{s:ele}{20}). Second, they provide simplified models for the gravitational perturbations themselves:
 as we shall see, the equations governing scalar, electromagnetic and gravitational perturbations of a black hole have a very similar structure, the main difference being the value of a parameter, the \emph{spin weight} $s$ ($s=0$, $\pm 1$ and $\pm 2$ respectively).
 
 \subsection{Scalar field} \label{s:lin:scalar}
@@ -567,7 +567,7 @@ the second and third terms cancel each other, since $\nabla_\mu\nabla_\alpha\Phi
 \end{proof}
 
 The current (\ref{e:lin:KG_current}) is the simplest example of a \emph{symplectic current}: it is bilinear and antisymmetric in the pair of solutions $(\Phi_1,\Phi_2)$ and conserved. Its flux through a Cauchy surface defines a symplectic form on the space of solutions,
-which is the starting point of the quantization of the field (Chap.~\fwdref{s:qft}{15}). The gravitational analogue is discussed in Sec.~\ref{s:lin:symplectic}.
+which is the starting point of the quantization of the field (Chap.~\fwdref{s:qft}{16}). The gravitational analogue is discussed in Sec.~\ref{s:lin:symplectic}.
 
 \subsection{Conserved currents associated with Killing vectors} \label{s:lin:Killing_currents}
 
@@ -589,7 +589,7 @@ The statement about the flux is the Gauss-Ostrogradsky theorem.
 When $\w{\xi}$ is the stationary Killing vector of a stationary spacetime, $\w{P}$ is interpreted as the \emph{energy current} of the field ``with respect to infinity'': for an observer of 4-velocity $\w{u}$, $- \w{T}(\w{u},.)$ is the energy-momentum density vector measured by that observer and, if $\w{u}$ is collinear to $\w{\xi}$,
 $- \w{P}\cdot\w{u} = \w{T}(\w{u},\w{\xi})$ is the measured energy density multiplied by the redshift factor $\sqrt{-\w{\xi}\cdot\w{\xi}}$.
 When $\w{\xi}$ is the axisymmetry Killing vector $\w{\eta}$, the vector field $T^{\alpha}_{\ \, \mu} \, \eta^\mu$ is interpreted as the \emph{angular-momentum current}. These currents are the field-theoretic counterparts of the conserved energy and angular momentum of a particle
-(\ISec{s:geo:sym}); they will be used to evaluate the exchanges of energy and angular momentum between a field and a black hole, notably in the study of superradiance (Chap.~\fwdref{s:sup}{7}).
+(\ISec{s:geo:sym}); they will be used to evaluate the exchanges of energy and angular momentum between a field and a black hole, notably in the study of superradiance (Chap.~\fwdref{s:sup}{8}).
 
 \subsection{Electromagnetic field in the Newman-Penrose formalism} \label{s:lin:Maxwell_NP}
 
@@ -651,7 +651,7 @@ $\phi_0' = \w{F}(\w{k},\bar{\w{m}}) = - \phi_2$, $\phi_1' = \frac{1}{2} [ \w{F}(
 
 The structure of the Maxwell equations (\ref{e:lin:Maxwell_NP}) is similar to that of the Bianchi identities (\ref{e:npf:Bianchi}): $\phi_0$, $\phi_1$, $\phi_2$ play for the electromagnetic field the role of $\Psi_0$, \ldots, $\Psi_4$ for the gravitational field.
 In particular, according to (\ref{e:lin:T_em_NP}), $|\phi_0|^2$ governs the flux of electromagnetic energy across a null hypersurface generated by $\wl$ and $|\phi_2|^2$ that across a null hypersurface generated by $\w{k}$.
-This analogy will be the guiding thread of the derivation of the Teukolsky equation in Chap.~\fwdref{s:teu}{6}.
+This analogy will be the guiding thread of the derivation of the Teukolsky equation in Chap.~\fwdref{s:teu}{7}.
 
 \section{Symplectic current of linearized gravity} \label{s:lin:symplectic}
 
@@ -752,7 +752,7 @@ One can then form the quantity
 which is quadratic in $\w{h}$ and independent of $\Sigma$ under the same conditions as above. It is called the \defin{canonical energy}\index{canonical!energy} of the perturbation $\w{h}$. The analogous construction for a scalar field is instructive: taking $\Phi_1 = \Phi$ and $\Phi_2 = \Lie{\xi}\Phi = \xi^\mu\nabla_\mu\Phi$ in the current (\ref{e:lin:KG_current}), one finds, after an integration by parts on $\Sigma$ and use of the Klein-Gordon equation,
 that $-\int_\Sigma J^\mu n_\mu \, \D V$ is twice the flux $-\int_\Sigma P^\mu n_\mu \, \D V$ of the energy current (\ref{e:lin:def_Killing_current}) through $\Sigma$ (this is easily checked in Minkowski spacetime with $\w{\xi} = \wpar_t$ and $\Sigma$ a hypersurface $t=\mathrm{const}$:
 $J^t = \dot\Phi^2 - \Phi\ddot\Phi$ and $\Phi\ddot\Phi = \Phi \Delta\Phi - \mu_{\rm s}^2\Phi^2$, whose integral is that of $-\partial_i\Phi\partial^i\Phi - \mu_{\rm s}^2\Phi^2$). The canonical energy thus plays for gravitational perturbations the role of a conserved energy, even though no local energy-momentum tensor can be attributed to them.
-It is a key tool in the study of the stability of black holes \cite{HollaW13}, to which we shall return in Chap.~\ref{s:stb}.
+It is a key tool in the study of the stability of black holes \cite{HollaW13}, to which we shall return in Chap.~\ref{s:cst}.
 
 \section{Gravitational waves on Minkowski spacetime} \label{s:lin:Minkowski}
 
@@ -958,7 +958,7 @@ Moreover, $\delta\Psi_1 = \delta\mathrm{\bf Riem}(\wl,\w{k},\wl,\w{m})$ and $\de
 Property~\ref{p:lin:Psi4_wave} has several important consequences.
 \begin{itemize}
 \item At first order, the Weyl tensor of a plane gravitational wave has $\Psi_4$ as its only non-vanishing Weyl scalar: according to Property~\ref{p:npf:canonical}, it is of Petrov type~N, with $\wl$, the null vector along the propagation direction, as fourfold principal null direction.
-\item The single complex scalar $\delta\Psi_4$ encodes the two polarizations of the wave. This is the reason why $\Psi_4$ is the central quantity for the study of outgoing gravitational radiation, both in black hole perturbation theory (Chap.~\fwdref{s:teu}{6}) and in numerical relativity (Chap.~\fwdref{s:mer}{14}).
+\item The single complex scalar $\delta\Psi_4$ encodes the two polarizations of the wave. This is the reason why $\Psi_4$ is the central quantity for the study of outgoing gravitational radiation, both in black hole perturbation theory (Chap.~\fwdref{s:teu}{7}) and in numerical relativity (Chap.~\fwdref{s:mer}{15}).
 \item Under a spin of angle $\chi$, $\w{m}' = \mathrm{e}^{\mathrm{i}\chi} \w{m}$ [class~III transformation (\ref{e:npf:class_III}) with $A=1$], $\delta\Psi_4' = \mathrm{e}^{-2\mathrm{i}\chi} \delta\Psi_4$: $\Psi_4$ has spin weight $-2$ (Definition~\ref{d:npf:weights}).
 Now, a rotation of the axes $(x,y)$ by an angle $\psi$ about the $z$-axis, $\wpar_{x'} = \cos\psi \, \wpar_x + \sin\psi \, \wpar_y$ and $\wpar_{y'} = -\sin\psi \, \wpar_x + \cos\psi \, \wpar_y$, corresponds to $\w{m}' = \mathrm{e}^{-\mathrm{i}\psi} \w{m}$. Hence the polarizations with respect to the rotated axes are given by
 \be \label{e:lin:rotation_polar}
@@ -1119,7 +1119,7 @@ for $a_+ = a_\times = 10^{-21}$ and a frequency $\omega/(2\pi) = 100\; {\rm Hz}$
 \end{texample}
 
 Formula~(\ref{e:lin:T_GW_plane}), applied to the asymptotic region of an isolated source, where the waves are locally plane, will allow us to compute the energy radiated by a perturbed black hole (Chap.~\fwdref{s:psc}{3}); a rigorous justification, which does not rely on any averaging,
-will be provided by the Bondi mass-loss formula in Chap.~\fwdref{s:bon}{10}.
+will be provided by the Bondi mass-loss formula in Chap.~\fwdref{s:bon}{11}.
 
 \section{Computer algebra checks} \label{s:lin:computer}
 
@@ -1147,7 +1147,7 @@ Linearized general relativity was developed by Albert Einstein\index[pers]{Einst
 and the prediction of gravitational waves; his 1918 article corrected an error of the first one and contains the quadrupole formula. The gauge condition is named after Ludvig Lorenz\index[pers]{Lorenz, L.}, who introduced its electromagnetic analogue in 1867 (and not after Hendrik A. Lorentz, to whom it is often attributed);
 in the gravitational context, it is also associated with the names of David Hilbert, who used it in linearized gravity in 1917, and of Théophile De Donder\index[pers]{De Donder, T.} and Cornelius Lanczos, who introduced in the early 1920s the harmonic coordinate condition, of which it is the linearization.
 The physical reality of gravitational waves was debated for decades, the gauge freedom making it difficult to disentangle physical effects from coordinate ones. The issue was settled in the late 1950s, notably by Felix Pirani\index[pers]{Pirani, F.A.E.}, who pointed out in 1957 that the Riemann tensor, via the geodesic deviation equation,
-provides a coordinate-independent description of the effect of a wave on test particles \cite{Piran57}, and by Hermann Bondi and his collaborators, whose work will be described in Chap.~\fwdref{s:bon}{10}.
+provides a coordinate-independent description of the effect of a wave on test particles \cite{Piran57}, and by Hermann Bondi and his collaborators, whose work will be described in Chap.~\fwdref{s:bon}{11}.
 The operator (\ref{e:lin:def_Lichne}) was introduced by André Lichnerowicz\index[pers]{Lichnerowicz, A.} in 1961 \cite{Lichn61}. The energy carried by short-wavelength gravitational waves on a curved background was analyzed in 1964 by Dieter Brill\index[pers]{Brill, D.R.} and James Hartle\index[pers]{Hartle, J.B.} \cite{BrillH64},
 who introduced the averaging scheme, and in 1968 by Richard Isaacson\index[pers]{Isaacson, R.A.} \cite{Isaac68a,Isaac68b}, who obtained the effective energy-momentum tensor (\ref{e:lin:T_GW}) and proved its gauge invariance.
 The characterization of gauge-invariant perturbations (Property~\ref{p:lin:Stewart_Walker}) was established in 1974 by John Stewart\index[pers]{Stewart, J.M.} and Martin Walker\index[pers]{Walker, M.} \cite{StewaW74}, precisely in the context of the perturbations of black holes in the Newman-Penrose formalism.

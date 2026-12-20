@@ -180,7 +180,7 @@ governing the null geodesics, in agreement with the fact that waves of short wav
 The qualitative behaviour of the solutions follows from the shape of $V^{(0)}_\ell$. Far from the peak, where the potential is negligible, the master equation reduces to the flat wave equation $-\ddot\psi + \partial_{r_*}^2\psi = 0$, the general solution of which is a superposition of an outgoing wave $F(t-r_*) = F(u)$
 and an ingoing wave $G(t+r_*) = G(v)$. A wave sent from infinity towards the black hole is partially reflected by the potential barrier and partially transmitted to the horizon, where it is absorbed.
 \begin{remark}
-For $\mu_{\rm s}\neq 0$, the potential no longer vanishes at infinity: $V^{(0)}_\ell\to\mu_{\rm s}^2$. Waves of frequency smaller than $\mu_{\rm s}$ cannot escape to infinity and the potential may possess a well between the barrier and infinity, which allows for quasi-bound states. We shall return to massive fields in Chap.~\fwdref{s:sup}{7}.
+For $\mu_{\rm s}\neq 0$, the potential no longer vanishes at infinity: $V^{(0)}_\ell\to\mu_{\rm s}^2$. Waves of frequency smaller than $\mu_{\rm s}$ cannot escape to infinity and the potential may possess a well between the barrier and infinity, which allows for quasi-bound states. We shall return to massive fields in Chap.~\fwdref{s:sup}{8}.
 \end{remark}
 
 \begin{figure}
@@ -863,7 +863,7 @@ and similarly for the second relation in (\ref{e:psc:intertwining}).
 
 The operators $\mathsf{C}_+$ and $\mathsf{C}_-$ thus map the solutions of each master equation to solutions of the other one, and they are inverse of each other up to the operator $\beta_\ell^2 - \partial_t^2$, which reduces to the multiplication by $\beta_\ell^2 + \omega^2$ on a solution of time dependence $\mathrm{e}^{-\mathrm{i}\omega t}$.
 It must be stressed that this is a relation between the two \emph{equations}, not between the two parities of a given physical perturbation: $\Psi_{\rm odd}$ and $\Psi_{\rm even}$ remain independent degrees of freedom. But, apart from the exceptional solutions of Remark~\ref{r:psc:alg_special} below, any property of the mode solutions of the Regge-Wheeler equation has a counterpart for the Zerilli equation.
-We shall see an instance of this below (equality of the reflection and transmission coefficients) and another one in Chap.~\fwdref{s:qnm}{4} (equality of the quasinormal frequencies). The deep reason for the existence of the transformation will appear in Chap.~\fwdref{s:teu}{6}: both master functions are related to the same
+We shall see an instance of this below (equality of the reflection and transmission coefficients) and another one in Chap.~\fwdref{s:qnm}{4} (equality of the quasinormal frequencies). The deep reason for the existence of the transformation will appear in Chap.~\fwdref{s:teu}{7}: both master functions are related to the same
 gauge-invariant Weyl scalar $\delta\Psi_4$ (cf. Sec.~\ref{s:psc:Weyl} below).
 
 \begin{remark}
@@ -937,10 +937,10 @@ Since $| \beta_\ell + \mathrm{i}\omega | = | \beta_\ell - \mathrm{i}\omega |$, t
 \end{proof}
 
 The coefficients $\mathcal{R}_\ell$ and $\mathcal{T}_\ell$ are the fractions of the incident energy flux that are respectively reflected to infinity and transmitted to the black hole. Indeed, by the conservation law (\ref{e:psc:energy_cons}) in its complex version, the energy flux in the direction of increasing $r_*$ associated with a solution $\psi$ of the master equation is
-$- \mathrm{Re} ( \overline{\dot\psi} \, \partial_{r_*}\psi )$; for $\psi = A\, \mathrm{e}^{-\mathrm{i}\omega(t \mp r_*)}$, it is $\pm \omega^2 |A|^2$. Equation~(\ref{e:psc:R_plus_T}) thus expresses the conservation of energy. In the context of the Hawking radiation (Chap.~\fwdref{s:haw}{16}), $\mathcal{T}_\ell(\omega)$ is called the \emph{greybody factor}.
+$- \mathrm{Re} ( \overline{\dot\psi} \, \partial_{r_*}\psi )$; for $\psi = A\, \mathrm{e}^{-\mathrm{i}\omega(t \mp r_*)}$, it is $\pm \omega^2 |A|^2$. Equation~(\ref{e:psc:R_plus_T}) thus expresses the conservation of energy. In the context of the Hawking radiation (Chap.~\fwdref{s:haw}{17}), $\mathcal{T}_\ell(\omega)$ is called the \emph{greybody factor}.
 Its qualitative behaviour is dictated by the height $V_{\rm max}$ of the potential barrier: waves with $\omega^2 \gg V_{\rm max}$ pass over the barrier and are almost entirely absorbed ($\mathcal{T}_\ell\to 1$ for $\omega\to+\infty$), while waves with $\omega^2 \ll V_{\rm max}$ are almost entirely reflected ($\mathcal{T}_\ell\to 0$ for $\omega\to 0$).
 Since $V_{\rm max}$ grows as $\ell^2/(27 m^2)$ for large $\ell$ [$V\simeq \ell^2 f/r^2$, the maximum of $f/r^2$ being $1/(27m^2)$ at $r=3m$], a wave of given frequency is absorbed only for $\ell \lesssim \sqrt{27}\, m \omega$, i.e. for an ``impact parameter'' $\ell/\omega$ smaller than the critical value $3\sqrt{3}\, m$ of null geodesics [\IEq{e:ges:b_crit}].
-The high-frequency limit $\mathcal{T}_\ell\to 1$ is proved in Sec.~\ref{s:ode:Jost_Schw} [Eq.~(\ref{e:ode:A_in_Schw})]; we state the other properties without proof here\stated; quantitative results will be obtained in Chaps.~\fwdref{s:qnm}{4} and \fwdref{s:haw}{16}.
+The high-frequency limit $\mathcal{T}_\ell\to 1$ is proved in Sec.~\ref{s:ode:Jost_Schw} [Eq.~(\ref{e:ode:A_in_Schw})]; we state the other properties without proof here\stated; quantitative results will be obtained in Chaps.~\fwdref{s:qnm}{4} and \fwdref{s:haw}{17}.
 
 \begin{remark}
 The second independent solution, $R^{\rm up}_\omega$, describes a wave coming out of the vicinity of the (past) horizon, partially transmitted to infinity and partially reflected back. Writing $R^{\rm up}_\omega \sim B^{\rm out}_\omega \mathrm{e}^{\mathrm{i}\omega r_*} + B^{\rm in}_\omega \mathrm{e}^{-\mathrm{i}\omega r_*}$ for $r_*\to-\infty$, the Wronskian $\mathrm{Wr}[ R^{\rm in}_\omega , R^{\rm up}_\omega ]$ takes the value $2\mathrm{i}\omega B^{\rm out}_\omega$ at $r_*\to-\infty$ and $2\mathrm{i}\omega A^{\rm in}_\omega$ at $r_*\to+\infty$;
@@ -999,7 +999,7 @@ so that these tensors are proportional to $\mathring{q}_{AB}$ and their componen
 Formulas (\ref{e:psc:dPsi4})-(\ref{e:psc:dPsi0}) show that the two master functions of each multipole are packed into a single complex gauge-invariant scalar, $\delta\Psi_4$ or $\delta\Psi_0$, of spin weight $\mp 2$: this is the gravitational analogue of (\ref{e:psc:phi1}).
 As in the electromagnetic case, the master functions of a real perturbation are complex for $\mm\neq 0$ and obey the reality conditions $\Psi^{\ell,-\mm}_{\rm even} = (-1)^\mm \, \overline{\Psi^{\ell\mm}_{\rm even}}$ and $\Psi^{\ell,-\mm}_{\rm odd} = (-1)^\mm \, \overline{\Psi^{\ell\mm}_{\rm odd}}$.
 Note that $\mathfrak{D}_+ = f \, \ell^\mu \partial_\mu$ and $\mathfrak{D}_- = 2 \, k^\mu\partial_\mu$ are, up to factors, the derivatives along the two principal null directions.
-They also explain the absence of radiative multipoles with $\ell < 2$. We shall see in Chap.~\fwdref{s:teu}{6} that $\delta\Psi_0$ and $\delta\Psi_4$ obey decoupled wave equations, which constitute the basis of the perturbation theory of the Kerr black hole.
+They also explain the absence of radiative multipoles with $\ell < 2$. We shall see in Chap.~\fwdref{s:teu}{7} that $\delta\Psi_0$ and $\delta\Psi_4$ obey decoupled wave equations, which constitute the basis of the perturbation theory of the Kerr black hole.
 
 \subsection{Gravitational waves at infinity and radiated energy}
 
@@ -1030,7 +1030,7 @@ $a_{-\mm} \overline{b_{-\mm}} = \overline{ a_\mm \overline{b_\mm} }$: the terms 
     \encadre{ \derd{E}{t} = \frac{1}{64\pi} \sum_{\ell\geq 2} \sum_{\mm=-\ell}^\ell \frac{(\ell+2)!}{(\ell-2)!} \left\langle \left| \dot\Psi^{\ell\mm}_{\rm even} \right| ^2 + \left| \dot\Psi^{\ell\mm}_{\rm odd} \right| ^2 \right\rangle } .
 \ee
 Each multipole and each parity contributes separately, and positively, to the radiated power. The derivation of (\ref{e:psc:h_plus_cross}) and (\ref{e:psc:power}) given here relies on the local identification of the perturbation with a plane wave in an asymptotically TT gauge and on the averaging procedure of Sec.~\ref{s:lin:Isaacson}, which have been admitted;
-a derivation free of these approximations will be given in Chap.~\fwdref{s:bon}{10}, in the framework of asymptotically flat spacetimes.
+a derivation free of these approximations will be given in Chap.~\fwdref{s:bon}{11}, in the framework of asymptotically flat spacetimes.
 
 \section{Computer algebra checks} \label{s:psc:computer}
 
@@ -1051,7 +1051,7 @@ The script
 
 The classical reference on the perturbations of the Schwarzschild black hole is Chap.~4 of Chandrasekhar's monograph \cite{Chand83}, where the equations are derived in a different gauge and where the relations between the Regge-Wheeler, Zerilli and Bardeen-Press equations are studied in great detail.
 The gauge-invariant and covariant formalism, including source terms, is presented by Martel and Poisson \cite{MarteP05} and in the review by Nagar and Rezzolla \cite{NagarR05}. The inclusion of a point-particle source, the perturbations in the Lorenz gauge and their use for the computation of the gravitational self-force
-are reviewed in Ref.~\cite{PoundW21}; we shall return to these topics in Chap.~\fwdref{s:gsf}{11}.
+are reviewed in Ref.~\cite{PoundW21}; we shall return to these topics in Chap.~\fwdref{s:gsf}{12}.
 
 \begin{hist}
 The study of the perturbations of the Schwarzschild solution was initiated in 1957 by Tullio Regge\index[pers]{Regge, T.} and John A. Wheeler\index[pers]{Wheeler, J.A.} \cite{ReggeW57}, who wanted to know whether the ``Schwarzschild singularity'' was stable. They introduced the decomposition in tensor harmonics, the gauge that bears their name
@@ -1061,6 +1061,6 @@ The gauge-invariant master functions (\ref{e:psc:def_Psi_even}) and (\ref{e:psc:
 The covariant and gauge-invariant formulation of the perturbations of spherically symmetric spacetimes was developed by Ulrich Gerlach and Uday Sengupta \cite{GerlaS79}; the form used in this chapter follows Martel and Poisson \cite{MarteP05}, where source terms are included; see also the review \cite{NagarR05}.
 The low multipoles $\ell=0$ and $\ell=1$ were analyzed by Zerilli \cite{Zeril70b}. The transformation between the Regge-Wheeler and Zerilli equations was discovered in 1975 by Subrahmanyan Chandrasekhar\index[pers]{Chandrasekhar, S.} \cite{Chand75};
 its consequence for the quasinormal modes was drawn the same year by Chandrasekhar and Steven Detweiler \cite{ChandD75}. The description of the perturbations of the Schwarzschild black hole by means of the Weyl scalars $\delta\Psi_0$ and $\delta\Psi_4$ was developed in 1972-1973 by James Bardeen\index[pers]{Bardeen, J.M.} and William Press\index[pers]{Press, W.H.} \cite{BardeP73},
-at the time of its extension to the Kerr black hole by Saul Teukolsky (Chap.~\fwdref{s:teu}{6}).
+at the time of its extension to the Kerr black hole by Saul Teukolsky (Chap.~\fwdref{s:teu}{7}).
 The master equation for scalar perturbations was used by Richard Price\index[pers]{Price, R.H.} in his study of the late-time behaviour of perturbations \cite{Price72}, to which we shall return in Chap.~\fwdref{s:qnm}{4}.
 \end{hist}

@@ -28,6 +28,9 @@ Titre de travail : **Lectures on black hole theory. Volume 2: Perturbations, int
 ## 2. Principes de rédaction du volume 2
 
 1. **Même gabarit** : 20 chapitres en 6 parties + 6 annexes, cible ≈ 310 000 mots LaTeX bruts, ≈ 200 figures.
+
+> **Mise à jour du 20 déc. 2026 (décision de l'auteur).** Un chapitre supplémentaire, **6 — Canonical energy and anti-de Sitter black holes** (`cst`), a été inséré à la fin de la partie II. Les chapitres 6 à 20 de ce plan deviennent donc les chapitres **7 à 21** du volume (les étiquettes `teu`, `sup`, … sont inchangées ; les numéros écrits dans les `\fwdref` des sources ont été décalés). L'annexe C (`grf`) a été supprimée. Le chapitre 5 (`stb`) a été porté à ≈ 21k mots (au lieu de 14k) à la demande de l'auteur.
+
 2. **Prérequis** : niveau *undergraduate* + volume 1. Tout le reste est construit dans le texte ou en annexe : tétrades nulles et NP/GHP, harmoniques à poids de spin, fonctions de Green et distributions, équations de Heun, formalisme 3+1, théorie de Bondi–Sachs, ondes gravitationnelles linéarisées, quantification d'un champ libre (à partir de l'oscillateur harmonique), entropie de von Neumann, MHD relativiste.
 3. **Renvois au volume 1** par étiquettes réelles (paquet `xr-hyper` sur le `.aux` du volume 1 figé au commit `bd51ed0`), p. ex. « Property 5.12 of Vol. 1 ». Les résultats du volume 1 sont utilisés sans redémonstration.
 4. **Politique de démonstration** (calquée sur le volume 1, qui énonce sans preuve les théorèmes d'unicité, de rigidité, etc.) :

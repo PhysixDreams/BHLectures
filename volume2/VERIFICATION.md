@@ -181,6 +181,12 @@ Script `sage/stb_check3.py` (3 s): fluxes of the energy and Morawetz currents th
 
 Independent review (own SymPy scripts): all identities, flux orientations and constants (4, 16, 20, 9p/20, 40/9, exponents 3/2, 1/2, 3/4, 1/8) confirmed; no error. 20 findings addressed: decay "at fixed r" restricted to r ≤ 20m with the remark on r₂; p → 2 claim made precise (Hölder interpolation) ; statements on 𝔼_T and on the ℓ-dependence of C reworded; Price's law marked as stated for generic compactly supported data; truncation wording; |a| ≤ Ce in the cutoff step; horizon bound in terms of v; Zerilli proof simplified to a single global argument for φ_x (removing the need for φ_tt); "Computer checks" paragraph and script docstring corrected; script now uses data non-vanishing at the bifurcation sphere. Not changed: reuse of the letters C, 𝒟/𝔇, N/𝒩 (explained locally).
 
+## Chapter 6 (cst): script and review (20 Dec 2026)
+
+Script `sage/cst_check.py` (43 s): symplectic current on Schwarzschild for RW-gauge perturbations with arbitrary angular functions (odd–odd formula, even–even and odd–even factorizations); even parity: r²w^t − [λ(λ+2)/64π](Ψ_b∂_tΨ_a − Ψ_a∂_tΨ_b)/f is an exact r-derivative (four Euler–Lagrange expressions vanish, symbolic m and λ); Schwarzschild–AdS: Ric = −(3/L²)g, κ, master equation, conformal mass, F/r², red-shift identity; numerical evolution for L = 10m, ℓ = 1…5 (Dirichlet at infinity): fractions of energy left in the well at t = 3000m: 3.7e-6, 0.48, 0.70, 0.86, 0.89.
+
+Independent review (own scripts; literature checked by web for Hollands–Wald, Holzegel–Smulevici, Gannot): e:cst:w_odd confirmed with a full six-index contraction; e:cst:even_exact confirmed by exact integration against compactly supported test functions for three (m, ℓ); factors 1/64π, 1/32π and the factor 2 with the radiated power confirmed; SAdS properties and table reproduced with an independent tortoise coordinate. 28 findings addressed (see PROGRESS, session 13). Not changed: minor symbol reuses (μ vs μ_s, 𝒬, 𝓔), judged harmless.
+
 ## Discrepancies with the literature
 - Goldberg et al. (1967), Eq. (3.1): our closed-form sum (A.x) has an extra factor (−1)^m (Condon–Shortley phase included in Y_ℓm here).
 - (Chapter 1: none — the 18 field equations, 8 Bianchi identities and 4 commutators coincide with the standard forms of Newman–Penrose/Chandrasekhar once κ → ϰ, ρ → ϱ, Δ → △, n → k, Λ → R/24)

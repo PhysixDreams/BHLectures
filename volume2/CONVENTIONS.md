@@ -100,3 +100,11 @@
 - Field: ‖A‖² := ∫∫|A|² dΩ dx, 𝓔[Φ] (e:stb:energy_field), Φ̃ := Φ − Δ_{S²}Φ, a_ℓ := 1 + ℓ(ℓ+1); harmonics written Y^{ℓ𝗆} as in Chap. 3.
 - Black string: ĝ = g + dz², ĥ = cos(kz)[A dt² + B dr² + K r² dΩ²], b := fB, coefficients 𝗉, 𝗊 (e:stb:GL_pq), K_reg, k_c, λ_c.
 - (stage 3, Sec. Decay rates) r₁ := 3m, r₂ := 20m, κ₁ := m/r₁²; Σ_τ = H_τ ∪ M_τ ∪ C_τ (e:stb:Sigma_tau), 𝒟(τ₁,τ₂), 𝒟'; 𝔼_T (e:stb:def_ET), N(τ) := ∫Λ² dr on H_τ, 𝔼 := 𝔼_T + N, S(τ), F_p(τ) (e:stb:def_Fp), 𝔇 := 𝔼(0) + F_{3/2}(0); C = generic constant depending on (m, s, ℓ); lengths in units of m in the estimates.
+
+## Chapter 6 (cst) — canonical energy, Schwarzschild–AdS
+- "compactly supported near Σ": vanishes on a spacetime neighbourhood of Σ∖𝒦, 𝒦 compact in Σ.
+- Real orthonormal basis of harmonics still written Y^{ℓ𝗆} (−ℓ ≤ 𝗆 ≤ ℓ); ∫X_A X^A dΩ = ℓ(ℓ+1).
+- 𝒬^{(i)} := ∂_r h_t − ∂_t h_r − 2h_t/r (= λ_ℓ Ψ_odd/2r); 𝔴_even, 𝔠₁, 𝔠₂, 𝔟 (fraktur): functions of (t,r) in the symplectic current.
+- W_Σ, 𝓔_Σ as in Chap. 2; 𝓔 = Σ (ℓ+2)!/[32π(ℓ−2)!] (E[Ψ_odd] + E[Ψ_even]).
+- Schwarzschild–AdS: F := 1 − 2m/r + r²/L² (L = AdS radius, only in Sec. s:cst:AdS), r₊, κ = (1 + 3r₊²/L²)/(2r₊), tortoise x := −∫_r^∞ dr'/F ∈ (−∞, 0), 𝗀(r), 𝖦₀(r), 𝗁(r) := F/r², b_c; conformally coupled scalar field μ² = −2/L²; Dirichlet condition ψ(t,0) = 0.
+- Chapter numbering: plan chapters 6–20 are now 7–21.
