@@ -19,7 +19,8 @@ They are the basis of \emph{black hole spectroscopy}\index{black hole spectrosco
 
 The chapter is organized as follows. In Sec.~\ref{s:qnm:Laplace}, the initial value problem is solved by a Laplace transform with respect to time; the quasinormal frequencies appear as the poles of the analytic continuation of the Green function to the lower half-plane of complex frequencies, and the tail arises from a branch cut.
 The quasinormal modes are defined and their general properties are established in Sec.~\ref{s:qnm:def}, where an exactly solvable model is treated as well. Sections~\ref{s:qnm:Leaver} and \ref{s:qnm:WKB} are devoted to their computation: by Leaver's continued-fraction method, which is exact, and by the WKB approximation,
-which reveals the link between the quasinormal modes and the circular photon orbit.
+which reveals the link between the quasinormal modes and the circular photon orbit. The highly damped modes are described in Sec.~\ref{s:qnm:damped}. The late-time tails are derived from the branch cut in Sec.~\ref{s:qnm:tails}, where the whole picture is illustrated by a numerical experiment,
+and the amplitude with which each quasinormal mode is excited by given initial data is obtained in Sec.~\ref{s:qnm:excitation}. Finally, Secs.~\ref{s:qnm:hyperboloidal} and \ref{s:qnm:pseudo} present two more recent developments: the formulation on hyperboloidal slices, in which the quasinormal modes become genuine eigenfunctions, and the spectral instability of the overtones.
 
 \begin{notation}
 Throughout the chapter, we denote the tortoise coordinate by
@@ -168,7 +169,7 @@ For the Regge-Wheeler and Zerilli potentials, the function $\omega\mapsto R^{\rm
 \be \label{e:qnm:domain}
     \mathscr{D} := \mathbb{C} \setminus \left\{ -\mathrm{i}\sigma, \ \sigma\geq 0 \right\} ,
 \ee
-i.e. to the complex plane cut along the negative imaginary axis. For any $\omega\in\mathscr{D}$, $R^{\rm up}_\omega$ is a solution of $R'' + (\omega^2 - V) R = 0$ and the limits (\ref{e:ode:Jost_up}) hold: $\mathrm{e}^{-\mathrm{i}\omega x} R^{\rm up}_\omega\to 1$ and $\mathrm{e}^{-\mathrm{i}\omega x} {R^{\rm up}_\omega}' \to \mathrm{i}\omega$ for $x\to+\infty$. In general, the limits of $R^{\rm up}_\omega(x)$ on the two sides of the cut are different.
+i.e. to the complex plane cut along the negative imaginary axis. For any $\omega\in\mathscr{D}$, $R^{\rm up}_\omega$ is a solution of $R'' + (\omega^2 - V) R = 0$ and the limits (\ref{e:ode:Jost_up}) hold: $\mathrm{e}^{-\mathrm{i}\omega x} R^{\rm up}_\omega\to 1$ and $\mathrm{e}^{-\mathrm{i}\omega x} {R^{\rm up}_\omega}' \to \mathrm{i}\omega$ for $x\to+\infty$. Moreover, at any point $-\mathrm{i}\sigma$ of the cut with $\sigma>0$, $R^{\rm up}_\omega(x)$ and ${R^{\rm up}_\omega}'(x)$ have finite limits when $\omega$ tends to $-\mathrm{i}\sigma$ from the right ($\mathrm{Re}\, \omega>0$) and from the left ($\mathrm{Re}\, \omega<0$); these limits are solutions of the radial equation and, in general, they are different.
 \end{tprop}
 We state this property without proof\stated; see Refs.~\cite{HartlW74,JenseC86,Leave86}. The idea is the following. For $\mathrm{Im}\, \omega>0$, $R^{\rm up}_\omega$ is the solution of the radial equation, written in terms of $r$ as in (\ref{e:ode:RW_r}), that is recessive for $r\to+\infty$, where it behaves as $\mathrm{e}^{\mathrm{i}\omega r} r^{2\mathrm{i}m\omega}$ [Eq.~(\ref{e:ode:RW_infinity})].
 Now, the coefficients of this equation are holomorphic functions of $r$ for $|r|>2m$ and the solution that is recessive along the real axis is also recessive, with the same asymptotic form, along the neighbouring directions of the complex $r$-plane.
@@ -182,11 +183,11 @@ As a consequence of Property~\ref{p:qnm:R_up_cont}, the Wronskian $\mathscr{W}(\
 into a large half-circle in the lower half-plane, which has to wrap around the cut (Fig.~\ref{f:qnm:contour}). By the residue theorem, $\psi$ splits into three contributions:
 \begin{enumerate}
 \item the sum of the residues at the poles of $G_\omega$ located inside the contour: a pole at $\omega=\omega_n$, assumed to be simple, contributes a term proportional to $\mathrm{e}^{-\mathrm{i}\omega_n t}$, which oscillates at the frequency $\mathrm{Re}\, \omega_n$ and is damped at the rate $|\mathrm{Im}\, \omega_n|$: this is the ringdown;
-\item the integral along the two sides of the cut, which involves the discontinuity of $G_\omega$ across the negative imaginary axis; we shall see in Sec.~\fwdref{s:qnm:tails}{4.7} that it gives rise to the power-law tail;
+\item the integral along the two sides of the cut, which involves the discontinuity of $G_\omega$ across the negative imaginary axis; we shall see in Sec.~\ref{s:qnm:tails} that it gives rise to the power-law tail;
 \item the integral along the large half-circle, which accounts for the prompt response\stated.
 \end{enumerate}
 This decomposition, due to Leaver \cite{Leave86}, is the conceptual framework of the whole chapter. It must be taken with some care: the convergence of the sum over the poles and the behaviour of the integral over the half-circle when its radius tends to infinity depend on $t$, $x$ and on the initial data;
-in particular, the quasinormal modes do not form a complete set in which arbitrary data could be expanded at $t=0$. We shall return to this point in Sec.~\fwdref{s:qnm:excitation}{4.8}.
+in particular, the quasinormal modes do not form a complete set in which arbitrary data could be expanded at $t=0$. We shall return to this point in Sec.~\ref{s:qnm:excitation}.
 
 \begin{figure}
 \centerline{\begin{tikzpicture}[scale=1.05]
@@ -267,7 +268,7 @@ The least damped mode, $n=0$, is called the \defin{fundamental mode}; when neede
 A quasinormal mode has therefore an infinite energy (\ref{e:qnm:energy}): it is not an eigenfunction of a self-adjoint operator in the Hilbert space of finite-energy states, whence the prefix \emph{quasi}.
 This growth has a simple origin: the value of the field at a large distance $x$ and at the time $t$ has been emitted from the vicinity of the potential barrier at the retarded time $t-x$, when the amplitude of the exponentially damped oscillation was larger by the factor $\mathrm{e}^{|\mathrm{Im}\, \omega| x}$.
 Along the outgoing null rays $u = t - x = \mathrm{const}$, as well as along the ingoing null rays $v = t+x = \mathrm{const}$ near the horizon, the mode is perfectly regular.
-This suggests to consider the quasinormal modes on hypersurfaces that extend from the future event horizon $\Hor$ to the future null infinity $\scri^+$, instead of the hypersurfaces $t=\mathrm{const}$, which join the bifurcation sphere to spatial infinity; this point of view will be developed in Sec.~\fwdref{s:qnm:hyperboloidal}{4.9}.
+This suggests to consider the quasinormal modes on hypersurfaces that extend from the future event horizon $\Hor$ to the future null infinity $\scri^+$, instead of the hypersurfaces $t=\mathrm{const}$, which join the bifurcation sphere to spatial infinity; this point of view will be developed in Sec.~\ref{s:qnm:hyperboloidal}.
 For the same reason, a quasinormal mode cannot be excited alone by initial data of compact support; what the contour deformation of Sec.~\ref{s:qnm:continuation} shows is that, in a region of spacetime that widens with time, the field resembles a superposition of quasinormal modes.
 
 \subsection{An exactly solvable model: the P\"oschl-Teller potential} \label{s:qnm:PT}
@@ -520,7 +521,223 @@ Formula (\ref{e:qnm:eikonal}) can therefore be written
 In the eikonal limit, a quasinormal mode can be pictured as a wave packet orbiting the black hole on the photon sphere, with an angular frequency $\tilde\ell \, \Omega_{\rm c}$ ($\tilde\ell = \ell+1/2$ playing the role of the angular momentum, as usual in semiclassical approximations), and slowly leaking away, towards the horizon and towards infinity, at the rate fixed by the instability of the circular photon orbit \cite{Goebe72,FerraM84,CardoMBWZ09}.
 For the Schwarzschild black hole, $\Omega_{\rm c}$ and $\lambda_{\rm c}$ happen to coincide; we shall see in Chap.~\fwdref{s:rin}{8} that the correspondence (\ref{e:qnm:eikonal_geom}) extends to the Kerr black hole, where the two quantities differ and a third one, the precession frequency of the spherical photon orbits, enters.
 
-%%% PART 2 (highly damped modes, tails, excitation, hyperboloidal slicings, pseudospectrum) to be inserted here
+\section{Overtones and highly damped modes} \label{s:qnm:damped}
+
+\begin{table}
+\centerline{\small\begin{tabular}{|c|c|c|}
+\hline
+$n$ & $m\,\omega_{22n}$ & $\mathrm{Im} ( \omega_{22,n-1} - \omega_{22n} ) / \kappa$ \\
+\hline
+\input{gen/qnm_overtones}\end{tabular}}
+\caption[]{\label{t:qnm:overtones} \small
+First eight quasinormal frequencies of the gravitational perturbations with $\ell=2$, computed by Leaver's method, and spacing of their imaginary parts in units of the surface gravity $\kappa = 1/(4m)$.}
+\end{table}
+
+Let us follow the sequence of overtones of given $(s,\ell)$ to larger values of $n$. Table~\ref{t:qnm:overtones} displays the first eight gravitational modes with $\ell=2$. While the real part of the frequency decreases, the spacing between the imaginary parts of two successive frequencies increases and approaches
+\be
+    \kappa = \frac{1}{4m} ,
+\ee
+the surface gravity of the black hole [Eq.~(\ref{e:ode:kappa_Schw})]. This is reminiscent of the P\"oschl-Teller spectrum (\ref{e:qnm:PT_QNM}), in which the spacing is the constant $\alpha$ governing the exponential decay $\mathrm{e}^{-2\alpha|x|}$ of the potential:
+for the Schwarzschild potentials, the decay at the horizon is $\mathrm{e}^{2\kappa x}$ [Eq.~(\ref{e:ode:V_Schw_bounds})]. The behaviour of the highly damped modes is described by the following remarkable result, which we state without proof\stated:
+\emph{for $s=0$ and $s=2$, and for any $\ell$, the quasinormal frequencies with $\mathrm{Re}\, \omega>0$ obey}
+\be \label{e:qnm:asympt_damped}
+    \encadre{ \omega_{s\ell n} = \kappa \left[ \frac{\ln 3}{2\pi} - \mathrm{i} \left( n + \frac{1}{2} \right) \right] + \bigO\left( n^{-1/2} \right) } \qquad (n\to+\infty) .
+\ee
+The limit $\mathrm{Re}\, \omega\to\kappa\ln 3/(2\pi) = 0.0437/m$ was found numerically by Nollert \cite{Nolle93}, who pushed Leaver's method to very large values of $n$, and (\ref{e:qnm:asympt_damped}) was derived analytically by Motl \cite{Motl03}, from the continued fraction (\ref{e:qnm:Leaver_cf}),
+and by Motl and Neitzke \cite{MotlN03}, from the monodromy of the solutions of the radial equation around the singular points $r=0$ and $r=2m$ in the complex $r$-plane; for $s=1$, the real part tends to zero instead.
+The convergence is slow: for $\ell=2$, $\mathrm{Re}\, \omega_{227} = 0.093/m$ is still twice as large as the limit. Two additional remarks are in order.
+\begin{itemize}
+\item Leaver found that the next gravitational mode with $\ell=2$ lies extremely close to the negative imaginary axis and to the algebraically special frequency $-\mathrm{i}\beta_2 = -2\mathrm{i}/m$; beyond it, the real part increases again before decreasing towards the limit (\ref{e:qnm:asympt_damped}).
+As already mentioned, the labelling of the overtones in this region depends on the status given to the algebraically special frequency.
+\item In terms of the Hawking temperature $T_{\rm H} = \hbar\kappa/(2\pi k_{\rm B})$ of the black hole, to be introduced in Chap.~\fwdref{s:haw}{16}, the limit of the real part reads $\hbar \, \mathrm{Re}\, \omega = k_{\rm B} T_{\rm H} \ln 3$.
+This led Hod \cite{Hod98} to conjecture a relation between the highly damped quasinormal modes and the quantization of the area of the event horizon. This idea triggered much of the work on the asymptotic spectrum, but it has not been confirmed: for the Kerr black hole and for other fields, the asymptotic real part does not have this form.
+\end{itemize}
+The highly damped modes are invisible in the time evolution of a perturbation, since they decay much faster than the fundamental mode; their interest is mostly theoretical.
+
+\section{Late-time tails} \label{s:qnm:tails}
+
+\subsection{Contribution of the branch cut}
+
+Let us turn to the second term of the decomposition of Sec.~\ref{s:qnm:continuation}: the integral along the two sides of the cut of the Green function. For $\sigma>0$, we denote by
+\be
+    R^{{\rm up}+}_\sigma := \lim_{\epsilon\to 0^+} R^{\rm up}_{-\mathrm{i}\sigma+\epsilon} \qand R^{{\rm up}-}_\sigma := \lim_{\epsilon\to 0^+} R^{\rm up}_{-\mathrm{i}\sigma-\epsilon}
+\ee
+the limits of $R^{\rm up}_\omega$ on the right side and on the left side of the cut (Property~\ref{p:qnm:R_up_cont}), by $\mathscr{W}_\pm(\sigma) := \mathrm{Wr}[ R^{\rm in}_{-\mathrm{i}\sigma}, R^{{\rm up}\pm}_\sigma ]$ the corresponding limits of the Wronskian and by $G^\pm_\sigma$ those of the Green function (\ref{e:qnm:def_Green}).
+
+\begin{tprop}{discontinuity of the Green function across the cut}{qnm:cut}
+Let $\sigma>0$ be such that $\sigma\not\in\{ N/(4m), \ N=1,2,\ldots \}$ and $\mathscr{W}_\pm(\sigma)\neq 0$. Then $R^{\rm in}_{-\mathrm{i}\sigma}$ is real-valued, $R^{{\rm up}-}_\sigma = \overline{R^{{\rm up}+}_\sigma}$, $\mathscr{W}_-(\sigma) = \overline{\mathscr{W}_+(\sigma)}$ and, for all $(x,x')\in\R^2$,
+\be \label{e:qnm:cut_disc}
+    \encadre{ G^+_\sigma(x,x') - G^-_\sigma(x,x') = 2\mathrm{i} \, K(\sigma) \, R^{\rm in}_{-\mathrm{i}\sigma}(x) \, R^{\rm in}_{-\mathrm{i}\sigma}(x') } ,
+\ee
+where the \emph{cut function} $K$ is defined by
+\be \label{e:qnm:def_K}
+    K(\sigma) := \frac{ \mathrm{Wr}[ R^{{\rm up}+}_\sigma, R^{{\rm up}-}_\sigma ] }{ 2\mathrm{i} \, | \mathscr{W}_+(\sigma) |^2 } \in \R .
+\ee
+\end{tprop}
+
+\begin{proof}
+By point~4 of Property~\ref{p:ode:Jost} and analytic continuation (as in the proof of point~2 of Property~\ref{p:qnm:properties}), $\overline{R^{\rm in}_\omega} = R^{\rm in}_{-\bar\omega}$ wherever $R^{\rm in}_\omega$ is defined and $\overline{R^{\rm up}_\omega} = R^{\rm up}_{-\bar\omega}$ for $\omega\in\mathscr{D}$.
+For $\omega = -\mathrm{i}\sigma$, $-\bar\omega = \omega$, so that $R^{\rm in}_{-\mathrm{i}\sigma}$ is real; for $\omega = -\mathrm{i}\sigma+\epsilon$, $-\bar\omega = -\mathrm{i}\sigma-\epsilon$, whence $R^{{\rm up}-}_\sigma = \overline{R^{{\rm up}+}_\sigma}$ in the limit $\epsilon\to 0$, and therefore $\mathscr{W}_- = \overline{\mathscr{W}_+}$.
+The three functions $R^{\rm in} := R^{\rm in}_{-\mathrm{i}\sigma}$, $R^+ := R^{{\rm up}+}_\sigma$ and $R^- := R^{{\rm up}-}_\sigma$ are solutions of the same equation $R'' - (\sigma^2 + V) R = 0$. Now, any three functions $a$, $b$, $c$ obey the identity
+\be \label{e:qnm:three_sol}
+    a \, \mathrm{Wr}[b,c] + b \, \mathrm{Wr}[c,a] + c \, \mathrm{Wr}[a,b] = 0 ,
+\ee
+which expresses the vanishing of the determinant of the $3\times 3$ matrix of rows $(a,b,c)$, $(a,b,c)$ and $(a',b',c')$, expanded along its first row. With $a = R^+$, $b = R^{\rm in}$ and $c = R^-$, it gives $R^+ \mathscr{W}_- - R^- \mathscr{W}_+ = R^{\rm in} \, \mathrm{Wr}[R^+,R^-]$, where the Wronskians are constants. Hence, for $x'\leq x$,
+\begin{align*}
+    G^+_\sigma(x,x') - G^-_\sigma(x,x') & = R^{\rm in}(x') \left[ \frac{R^+(x)}{\mathscr{W}_+} - \frac{R^-(x)}{\mathscr{W}_-} \right] = R^{\rm in}(x') \, \frac{ R^+(x) \mathscr{W}_- - R^-(x) \mathscr{W}_+ }{ \mathscr{W}_+ \mathscr{W}_- } \\
+    & = \frac{ \mathrm{Wr}[R^+,R^-] }{ |\mathscr{W}_+|^2 } \, R^{\rm in}(x) \, R^{\rm in}(x') ,
+\end{align*}
+and the same holds for $x'\geq x$ by symmetry. Finally, $\mathrm{Wr}[R^+,\overline{R^+}] = R^+ \overline{{R^+}'} - \overline{R^+} {R^+}'$ is purely imaginary, so that $K(\sigma)$ is real.
+\end{proof}
+Remarkably, the discontinuity factorizes into a function of the frequency, $K(\sigma)$, times the product of the values at $x$ and $x'$ of the \emph{real} solution $R^{\rm in}_{-\mathrm{i}\sigma}$, which is regular at the horizon. Let us insert (\ref{e:qnm:cut_disc}) into the contribution of the cut to (\ref{e:qnm:psi_Green}).
+On the deformed contour of Fig.~\ref{f:qnm:contour}, which is traversed clockwise, the right side of the cut is described upwards and the left side downwards; with $\omega = -\mathrm{i}\sigma$, $\D\omega = -\mathrm{i}\, \D\sigma$ and $\mathcal{S}_{-\mathrm{i}\sigma} = \sigma\psi_0 - \psi_1$,
+the integral over the two sides is $\mathrm{i} \int_0^{+\infty} \mathrm{e}^{-\sigma t} ( \hat\psi^+ - \hat\psi^- ) \, \D\sigma$, where $\hat\psi^\pm := \int G^\pm_\sigma \mathcal{S}_{-\mathrm{i}\sigma} \D x'$.
+Since the integral over the original contour is minus the sum of the integrals over the other parts of the closed contour (up to the residues), the contribution of the cut to $\psi$ is $-\mathrm{i}/(2\pi)$ times the previous expression, i.e.
+\be \label{e:qnm:tail_integral}
+    \encadre{ \psi_{\rm cut}(t,x) = \frac{1}{\pi} \int_0^{+\infty} \mathrm{e}^{-\sigma t} \, K(\sigma) \, R^{\rm in}_{-\mathrm{i}\sigma}(x) \left[ \int_{-\infty}^{+\infty} R^{\rm in}_{-\mathrm{i}\sigma}(x') \left( \sigma\psi_0(x') - \psi_1(x') \right) \D x' \right] \D\sigma } .
+\ee
+This is a superposition of \emph{non-oscillating} decaying exponentials $\mathrm{e}^{-\sigma t}$, with all possible decay rates $\sigma>0$. For large $t$, the integral is dominated by the small values of $\sigma$: the late-time behaviour of the field is governed by the behaviour of the cut function $K(\sigma)$ at low frequency.
+
+\subsection{Price's law}
+
+For $\sigma\to 0$, $R^{\rm in}_{-\mathrm{i}\sigma}(x)$ tends to the static solution $R^{\rm in}_0(x)$ (Property~\ref{p:ode:Jost_strip}), which is characterized by $R^{\rm in}_0\to 1$ for $x\to-\infty$. For the Regge-Wheeler potentials, we have obtained this solution in Example~\ref{x:ode:RW_static}: it is the polynomial
+\be \label{e:qnm:static_sol}
+    R^{\rm in}_0 = \frac{1}{N_{s\ell}} \left( \frac{r}{2m} \right)^{s+1} F\left( s-\ell, s+\ell+1; 2s+1; \frac{r}{2m} \right) , \quad N_{s\ell} := F( s-\ell, s+\ell+1; 2s+1; 1 ) ,
+\ee
+which behaves as a constant times $r^{\ell+1}$ for $r\to+\infty$ [for instance $R^{\rm in}_0 = (r/2m)^{\ell+1}$ for $\ell=s$, and $R^{\rm in}_0 = (r/2m)(3r/2m - 2)$ for $s=0$, $\ell=1$]. Indeed, the right-hand side of (\ref{e:qnm:static_sol}) is a solution of the static equation that tends to $1$ at the horizon,
+while its derivative with respect to $x$, which is $f$ times its derivative with respect to $r$, tends to zero. As for the cut function, its low-frequency behaviour is\stated\ \cite{Leave86,Ander97}
+\be \label{e:qnm:K_low}
+    \encadre{ K(\sigma) \simeq k_{s\ell} \, \sigma^{2\ell+2} \quad (\sigma\to 0) }, \qquad k_{s\ell} = \frac{ (-1)^\ell \, 4\pi m \, (2m)^{2\ell+2} }{ \left[ (2\ell+1)!! \right]^2 c_{s\ell}^2 } ,
+\ee
+where $c_{s\ell}$ is the coefficient of the leading term of the static solution: $R^{\rm in}_0 \sim c_{s\ell} \, (r/2m)^{\ell+1}$ for $r\to+\infty$. We do not prove (\ref{e:qnm:K_low}), which requires the low-frequency expansion of $R^{\rm up}_\omega$ in terms of confluent hypergeometric functions; we have however checked it numerically,
+by computing $K(\sigma)$ from its definition (\ref{e:qnm:def_K}) for small values of $\sigma$ (Sec.~\ref{s:qnm:computer}). Note that $K$ is proportional to $m$ at fixed $\sigma$ and $\ell$ in the limit of small $m\sigma$: the cut is an effect of the curvature of spacetime.
+Inserting (\ref{e:qnm:K_low}) into (\ref{e:qnm:tail_integral}) and using $\int_0^{+\infty} \mathrm{e}^{-\sigma t} \sigma^{p} \, \D\sigma = p!/t^{p+1}$, we obtain the leading behaviour of the field for $t\to+\infty$ at fixed $x$:
+\be \label{e:qnm:Price}
+    \encadre{ \psi(t,x) \simeq - \frac{(2\ell+2)! \; k_{s\ell}}{\pi} \; \frac{ R^{\rm in}_0(x) }{ t^{2\ell+3} } \int_{-\infty}^{+\infty} R^{\rm in}_0(x') \, \psi_1(x') \, \D x' } \qquad (t\to+\infty) .
+\ee
+If $\psi_1 = 0$, or more generally if the integral in (\ref{e:qnm:Price}) vanishes, the term in $\sigma\psi_0$ of (\ref{e:qnm:tail_integral}) takes over and the field decays as $t^{-(2\ell+4)}$, with the coefficient $(2\ell+3)! \, k_{s\ell} \, \pi^{-1} R^{\rm in}_0(x) \int R^{\rm in}_0 \psi_0 \, \D x'$.
+For points far from the black hole, $R^{\rm in}_0 \simeq c_{s\ell} (r/2m)^{\ell+1}$ and (\ref{e:qnm:Price}) becomes independent of $s$: $\psi \simeq (-1)^{\ell+1} \, 4m \, (2\ell+2)! \, [(2\ell+1)!!]^{-2} \, t^{-(2\ell+3)} \, r^{\ell+1} \int r'^{\ell+1} \psi_1 \, \D x'$.
+
+The decay law $t^{-(2\ell+3)}$ is known as \defin{Price's law}\index{Price's law}, after its discovery by Price \cite{Price72}. The above derivation, which follows Leaver \cite{Leave86} and Andersson \cite{Ander97}, is not a proof: it relies on (\ref{e:qnm:K_low}), on the decomposition of Sec.~\ref{s:qnm:continuation}
+and on the assumption that the quasinormal-mode sum and the prompt contribution decay faster. Price's law is nevertheless a theorem\stated: rigorous proofs, by different methods, have been given by Donninger, Schlag and Soffer \cite{DonniSS11}, Tataru \cite{Tatar13}, Angelopoulos, Aretakis and Gajic \cite{AngelAG18} and Hintz \cite{Hintz22}.
+The law (\ref{e:qnm:Price}) holds at fixed $r$; along the future event horizon, the field decays as $v^{-(2\ell+3)}$ and, along future null infinity, as $u^{-(\ell+2)}$, where $v=t+x$ and $u=t-x$ \cite{GundlPP94}.
+
+\paragraph{Physical interpretation.} The tail is the signature of the failure of Huygens' principle in Schwarzschild spacetime: a wave emitted by a source of finite duration is not followed by a sharp silence, because it is partially backscattered by the curvature of spacetime at all distances.
+For $m=0$, the Regge-Wheeler potential reduces to the centrifugal barrier $\ell(\ell+1)/r^2$, for which $\mathrm{e}^{-\mathrm{i}\omega r} R^{\rm up}_\omega$ is a polynomial in $1/r$ (Example~\ref{x:ode:RW_infinity}): there is no cut, hence no tail.
+For $m\neq 0$, the potential differs from the centrifugal barrier, expressed in terms of $x = r_*$, by a term that decays as $m \ln (x/m) / x^3$ at large distance; it is this slowly decaying correction, and not the vicinity of the black hole, that is responsible for the cut and for the tail \cite{Price72,ChingLSY95}.
+Consequently, the same tail follows the gravitational collapse of a star or the scattering of waves by any compact object of mass $m$: at late times, a distant observer cannot distinguish between them. In Price's original context --- the collapse of a slightly non-spherical star --- the law expresses how the multipole moments
+of the perturbation are radiated away, leaving a Schwarzschild black hole, in accordance with the no-hair theorem (\ISec{s:sta:no-hair}).
+
+\subsection{A numerical experiment} \label{s:qnm:experiment}
+
+\begin{figure}
+\centerline{\begin{tikzpicture}[qnmsig/.style={blue!70!black, thick}, qnmsigb/.style={green!45!black, thick}, qnmfit/.style={red, thick, dashed}, qnmtail/.style={orange!90!black, thick, dashed}]
+\begin{scope}
+  \draw[->] (0,-4.615) -- (6.6,-4.615) node[below] {$t/m$};
+  \draw[->] (0,-4.615) -- (0,0.7) node[above] {$\log_{10}|\psi|$};
+  \foreach \t in {0,100,200,300,400,500} { \draw (\t/95,-4.615) -- (\t/95,-4.715) node[below] {\footnotesize $\t$}; }
+  \foreach \y in {0,-2,-4,-6,-8,-10,-12} { \draw (0,\y/2.6) -- (-0.1,\y/2.6) node[left] {\footnotesize $\y$}; }
+  \input{gen/qnm_signal.tex}
+  \node at (3.6,0.3) {\footnotesize $s=2$, $\ell=2$};
+\end{scope}
+\begin{scope}[xshift=8.1cm]
+  \draw[->] (0,-5.385) -- (6.3,-5.385) node[below] {$t/m$};
+  \draw[->] (0,-5.385) -- (0,0.7) node[above] {$\log_{10}|\psi|$};
+  \foreach \t/\e in {10/0,30/0.4771,100/1,300/1.4771,1000/2} { \draw (2.7*\e,-5.385) -- (2.7*\e,-5.485) node[below] {\footnotesize $\t$}; }
+  \foreach \y in {0,-2,-4,-6,-8,-10,-12,-14} { \draw (0,\y/2.6) -- (-0.1,\y/2.6) node[left] {\footnotesize $\y$}; }
+  \input{gen/qnm_tails.tex}
+  \node[right] at (3.7,-1.1) {\footnotesize $s=0$, $\ell=0$};
+  \node[right] at (2.2,-3.6) {\footnotesize $s=0$, $\ell=1$};
+\end{scope}
+\end{tikzpicture}}
+\caption[]{\label{f:qnm:signal} \small
+Numerical solutions of the wave equation (\ref{e:qnm:wave_eq}) for the initial data $\psi_0=0$, $\psi_1 = \exp[ -(x-10m)^2/(4.5\, m^2) ]$, observed at $x=20m$. \emph{Left:} gravitational perturbation with $\ell=2$; the dashed lines are the envelope of the fundamental quasinormal mode predicted by (\ref{e:qnm:QNM_sum})
+and the tail (\ref{e:qnm:Price}). \emph{Right:} scalar field with $\ell=0$ and $\ell=1$, in logarithmic scales, showing the tails in $t^{-3}$ and $t^{-5}$.}
+\end{figure}
+
+The three stages of the response described in the Introduction are best seen on a numerical solution of the Cauchy problem. Figure~\ref{f:qnm:signal} shows the field at $x=20m$ generated by initial data concentrated around $x=10m$ (a Gaussian profile for $\psi_1$, the tails of which are negligible for our purpose, and $\psi_0=0$),
+obtained by a second-order finite-difference scheme (Sec.~\ref{s:qnm:computer}). For the gravitational perturbation with $\ell=2$ (left panel), one distinguishes
+\begin{itemize}
+\item the prompt response, which reaches the observer at $t\simeq 10m$ (direct propagation), followed by the part of the pulse that has been reflected by the potential barrier;
+\item the ringdown, for $50m \lesssim t\lesssim 220m$: fitting a damped sinusoid to the signal in the interval $70m<t<130m$ gives the frequency $m\omega = 0.37367 - 0.08895\, \mathrm{i}$, in agreement with (\ref{e:qnm:omega_220}),
+and the amplitude and the phase coincide with those predicted by the residue formula of Sec.~\ref{s:qnm:excitation} within $0.3\%$;
+\item the tail, which takes over when the ringdown has decayed by eight orders of magnitude: between $t=420m$ and $t=590m$, the local exponent $\D\ln|\psi|/\D\ln t$ is $-7.02$ and the amplitude agrees with (\ref{e:qnm:Price}) within $2\%$.
+\end{itemize}
+For the scalar field (right panel), the ringdown is shorter (the quality factor of the modes is lower) and the tail dominates earlier; the measured exponents between $t=700m$ and $t=1400m$ are $-3.02$ for $\ell=0$ and $-5.01$ for $\ell=1$, and the amplitudes agree with (\ref{e:qnm:Price}) within $1\%$ and $8\%$ respectively,
+the remaining differences being due to the corrections of relative order $(m/t)\ln(t/m)$ and $x^2/t^2$ to the leading behaviour.
+
+\section{Excitation of the quasinormal modes} \label{s:qnm:excitation}
+
+\subsection{Residues of the Green function}
+
+Let us now make explicit the first term of the decomposition of Sec.~\ref{s:qnm:continuation}. Let $\omega_n$ be a quasinormal frequency, assumed to be a simple zero of $\mathscr{W}$. Since $R^{\rm in}_{\omega_n}$ and $R^{\rm up}_{\omega_n}$ are proportional and non-zero, there is a constant $A^{\rm out}_n\neq 0$ such that
+\be \label{e:qnm:def_A_out_n}
+    R^{\rm in}_{\omega_n} = A^{\rm out}_n \, R^{\rm up}_{\omega_n} ,
+\ee
+the notation being consistent with (\ref{e:psc:R_in_infty}): at a quasinormal frequency, $A^{\rm in}$ vanishes and $R^{\rm in}$ is purely outgoing at infinity, with the amplitude $A^{\rm out}_n$. The Green function (\ref{e:qnm:def_Green}) then has a simple pole at $\omega_n$, with the residue
+$R^{\rm in}_{\omega_n}(x_<) R^{\rm up}_{\omega_n}(x_>)/\mathscr{W}'(\omega_n) = A^{\rm out}_n R^{\rm up}_{\omega_n}(x) R^{\rm up}_{\omega_n}(x') / \mathscr{W}'(\omega_n)$, where $\mathscr{W}' := \D\mathscr{W}/\D\omega$. By (\ref{e:qnm:def_Wronskian}), $\mathscr{W}'(\omega_n) = 2\mathrm{i}\omega_n \, \D A^{\rm in}_\omega/\D\omega \, (\omega_n)$.
+The deformed contour being traversed clockwise, the poles contribute $-2\pi\mathrm{i}$ times the residues of the integrand of (\ref{e:qnm:psi_Green}); with the prefactor $1/(2\pi)$, we obtain the \emph{quasinormal-mode contribution} to the field:
+\be \label{e:qnm:QNM_sum}
+    \encadre{ \psi_{\rm QNM}(t,x) = - \sum_n B_n \, \mathrm{e}^{-\mathrm{i}\omega_n t} \, R^{\rm up}_{\omega_n}(x) \int_{-\infty}^{+\infty} R^{\rm up}_{\omega_n}(x') \left[ \mathrm{i}\omega_n \psi_0(x') - \psi_1(x') \right] \D x' } ,
+\ee
+where the sum runs over all the quasinormal frequencies (those with $\mathrm{Re}\, \omega>0$ and their mirror images $-\bar\omega$) and
+\be \label{e:qnm:def_B_n}
+    \encadre{ B_n := \frac{ A^{\rm out}_n }{ 2\omega_n } \left( \left. \derd{A^{\rm in}_\omega}{\omega} \right| _{\omega=\omega_n} \right) ^{-1} }
+\ee
+is the \defin{excitation factor}\index{excitation factor} of the mode. For real initial data, the terms corresponding to $\omega_n$ and $-\overline{\omega_n}$ are complex conjugate of each other (by the symmetry $\overline{R^{\rm up}_\omega} = R^{\rm up}_{-\bar\omega}$), so that the sum is real.
+For an observer at large distance, $R^{\rm up}_{\omega_n}(x)\simeq\mathrm{e}^{\mathrm{i}\omega_n x}$ and (\ref{e:qnm:QNM_sum}) is a superposition of damped sinusoids of the retarded time $t-x$,
+the amplitude of each of them being the product of the excitation factor, which depends only on the black hole (and on $s$, $\ell$, $n$), by an overlap integral of the initial data with the mode function.
+The excitation factor of the fundamental gravitational mode with $\ell=2$, computed from (\ref{e:qnm:def_B_n}) with the Regge-Wheeler potential (Sec.~\ref{s:qnm:computer}), is
+\be \label{e:qnm:B_220}
+    B_{0} = 0.12690 + 0.02032\, \mathrm{i} \qquad (s=2, \ \ell=2, \ n=0) ,
+\ee
+in agreement with the value given by Leaver \cite{Leave86} and by Berti and Cardoso \cite{BertiC06}. As reported in Sec.~\ref{s:qnm:experiment}, the first term of (\ref{e:qnm:QNM_sum}) and its mirror image reproduce the ringdown of a numerical evolution with high accuracy.
+
+\subsection{Range of validity and incompleteness}
+
+Formula (\ref{e:qnm:QNM_sum}) must be used with care, for two reasons related to the spatial growth of the mode functions discussed in Sec.~\ref{s:qnm:def}.
+First, since $|R^{\rm up}_{\omega_n}(x)|\simeq\mathrm{e}^{|\mathrm{Im}\, \omega_n| x}$ at large $x$ and the overlap integral grows similarly with the position $x'$ of the initial data, the $n$-th term is of order $\exp[ -|\mathrm{Im}\, \omega_n| ( t - x - x' ) ]$ for data located at $x'\gg m$:
+the terms of the series decrease with $n$ only for $t > x + x'$, i.e. after the time needed for the initial perturbation to travel to the potential barrier and from there to the observer. Before that time, the sum over the overtones diverges and the field is not described by quasinormal modes at all;
+this reflects causality, the ``ringing'' being produced by the scattering of the perturbation off the barrier\stated\ \cite{Ander97}. Even later, the instant from which a given number of modes describes the signal --- the \emph{starting time of the ringdown} --- has no sharp definition.
+Second, the quasinormal modes do not form a complete set: the field also contains the tail and the prompt response, which are not superpositions of quasinormal modes. In the example of Fig.~\ref{f:qnm:signal}, the signal is dominated by the prompt response at early times and by the tail at late times.
+
+These limitations do not diminish the practical importance of the quasinormal modes: the gravitational-wave signals emitted after the merger of two black holes are indeed observed to end with a ringdown at the frequency of the fundamental mode of the final black hole \cite{LIGO16b}; this will be discussed in Chap.~\fwdref{s:mer}{14}.
+
+\section{Quasinormal modes on hyperboloidal slices} \label{s:qnm:hyperboloidal}
+
+We have seen that the quasinormal modes grow exponentially at both ends of the hypersurfaces $t=\mathrm{const}$, because these hypersurfaces reach the bifurcation sphere and spatial infinity $i^0$, instead of the future event horizon $\Hor$ and the future null infinity $\scri^+$, where the waves actually go.
+This defect is cured by using a time function whose level sets are spacelike hypersurfaces extending from $\Hor$ to $\scri^+$. Let
+\be \label{e:qnm:def_tau}
+    \tau := t - H(x) ,
+\ee
+where the \emph{height function} $H$ is a smooth function such that $|H'(x)|<1$ and
+\be \label{e:qnm:height}
+    H(x) = -x + \bigO(1) \quad (x\to-\infty) \qand H(x) = x + \bigO(1) \quad (x\to+\infty) .
+\ee
+Since the metric induced on the plane $(t,x)$ is conformal to $-\D t^2 + \D x^2$ (Sec.~\ref{s:psc:background}), the condition $|H'|<1$ ensures that the hypersurfaces $\tau=\mathrm{const}$ are spacelike; by (\ref{e:qnm:height}), they are asymptotic to the null hypersurfaces $v = t+x = \mathrm{const}$ near the horizon and $u = t-x = \mathrm{const}$ near infinity.
+Such hypersurfaces are called \defin{hyperboloidal slices}\index{hyperboloidal slice}, by analogy with the hyperboloids $t = \sqrt{a^2+r^2}$ of Minkowski spacetime, which reach $\scri^+$. Writing $\psi(t,x) = \Psi(\tau,x)$, we have $\partial_t\psi = \partial_\tau\Psi$ and $\partial_x\psi = \partial_x\Psi - H' \partial_\tau\Psi$, so that the wave equation (\ref{e:qnm:wave_eq}) becomes
+\be \label{e:qnm:wave_hyp}
+    - \left( 1 - H'^2 \right) \dder{\Psi}{\tau} - 2 H' \frac{\partial^2\Psi}{\partial\tau\partial x} - H'' \der{\Psi}{\tau} + \dder{\Psi}{x} - V \Psi = 0 .
+\ee
+A mode solution $\mathrm{e}^{-\mathrm{i}\omega t} R(x)$ reads $\mathrm{e}^{-\mathrm{i}\omega\tau} \tilde{R}(x)$ with $\tilde{R} := \mathrm{e}^{-\mathrm{i}\omega H} R$. For a quasinormal mode, $R \propto \mathrm{e}^{-\mathrm{i}\omega x}$ for $x\to-\infty$ and $R\propto\mathrm{e}^{\mathrm{i}\omega x}$ for $x\to+\infty$,
+so that, by (\ref{e:qnm:height}), $\tilde{R}$ has finite limits at both ends: \emph{on hyperboloidal slices, the quasinormal mode functions are bounded}, and the mode decays uniformly as $\mathrm{e}^{-|\mathrm{Im}\, \omega|\tau}$.
+The quasinormal frequencies then appear as genuine eigenvalues: writing (\ref{e:qnm:wave_hyp}) as a first-order system $\partial_\tau ( \Psi, \partial_\tau\Psi ) = \mathcal{L} \, ( \Psi, \partial_\tau\Psi )$, a quasinormal mode is an eigenvector of the operator $\mathcal{L}$, with the eigenvalue $-\mathrm{i}\omega$.
+After compactification of the radial coordinate, $\mathcal{L}$ is a differential operator on a bounded interval whose principal part degenerates at the two ends, so that no boundary condition is needed there: the outgoing character of the solutions is built in the geometry of the slices. This operator is not self-adjoint,
+the energy on a hyperboloidal slice decreasing in time because of the fluxes through $\Hor$ and $\scri^+$, which is consistent with complex eigenvalues.
+
+There is however a subtlety. For $\mathrm{Im}\, \omega<0$, the non-quasinormal solutions also lead to a bounded function $\tilde{R}$: for instance, at the horizon, the solution in $\mathrm{e}^{+\mathrm{i}\omega x}$ gives $\tilde{R}\propto\mathrm{e}^{2\mathrm{i}\omega x}$, which tends to zero for $x\to-\infty$.
+As in Example~\ref{x:ode:RW_horizon}, what distinguishes the quasinormal modes is not boundedness but \emph{regularity}: in terms of a coordinate that is regular across the horizon, such as $r$, the first solution is analytic at $r=2m$, while the second one behaves as $(r-2m)^{4\mathrm{i}m\omega}$, which is only finitely differentiable.
+The eigenvalue problem for $\mathcal{L}$ must therefore be posed in a space of sufficiently regular functions; at $\scri^+$, which corresponds to an irregular singular point of the radial equation, the appropriate regularity class is more delicate to identify.
+The precise formulation of this framework and its numerical implementation by spectral methods are due to Warnick \cite{Warni15}, Zengino\u{g}lu \cite{Zengi11} and Ansorg and Macedo \cite{AnsorM16}\stated.
+
+\section{Spectral instability} \label{s:qnm:pseudo}
+
+A last feature of quasinormal modes, which again originates in the non-self-adjoint character of the problem, deserves to be mentioned. The eigenvalues of a self-adjoint operator are stable: a perturbation of the operator of norm $\varepsilon$ displaces them by at most $\varepsilon$.
+Nothing of the kind holds for non-self-adjoint operators, and Nollert \cite{Nolle96} observed that the quasinormal spectrum of the Schwarzschild black hole is indeed drastically modified when the Regge-Wheeler potential is replaced by a piecewise constant approximation, however fine:
+the overtones migrate to entirely different locations in the complex plane. This phenomenon has been analyzed by Jaramillo, Macedo and Al Sheikh \cite{JaramMA21} in terms of the \emph{pseudospectrum}\index{pseudospectrum} of the operator $\mathcal{L}$ of Sec.~\ref{s:qnm:hyperboloidal}, i.e. the set of complex numbers that are eigenvalues of some perturbed operator $\mathcal{L}+\delta\mathcal{L}$ with $\|\delta\mathcal{L}\|<\varepsilon$:
+the overtones are unstable under perturbations of the potential of small scale, the more so the larger $n$ is, while the fundamental mode is stable under such perturbations but can be destabilized by a small modification of the potential located far from the black hole\stated.
+Remarkably, the time-domain signal is much more robust than the spectrum: in Nollert's experiment, the ringdown of the perturbed system is still dominated, during many cycles, by the fundamental frequency of the unperturbed black hole.
+These results are a warning against a too literal interpretation of the overtones and show that the relation between the spectrum and the observable signal is subtle; they are the subject of active research.
 
 \section{Computer checks} \label{s:qnm:computer}
 
@@ -535,3 +752,28 @@ it also checks the normalization factor of (\ref{e:qnm:Leaver_series}) against t
 from $y=70m$, where the asymptotic expansion (\ref{e:ode:R_up_expansion}) is used, down to $y=0$, in accordance with the construction described after Property~\ref{p:qnm:R_up_cont}; the zeros agree with the roots of (\ref{e:qnm:Leaver_cf}) within $2\times 10^{-7}/m$ for the six modes tested (Regge-Wheeler potentials, $\mathrm{Re}\, \omega>0$), which supports both Property~\ref{p:qnm:R_up_cont} and Property~\ref{p:qnm:Leaver};
 \item checks Property~\ref{p:qnm:IHO} for $n\leq 3$, the values of $h$ and of its second derivative at $r=3m$, the expansion of $1-b_{\rm c}^2 h$, and evaluates (\ref{e:qnm:Schutz_Will}), checking $V_0''<0$ for all the entries of Table~\ref{t:qnm:freq}; it also compares (\ref{e:qnm:eikonal}) with the frequencies given by Leaver's method for $\ell=20$ and $\ell=40$, $n\leq 2$, $s\in\{0,2\}$ (the difference decreases as $1/\ell$), and checks the numerical values quoted in Sec.~\ref{s:qnm:results}.
 \end{itemize}
+A second script, \texttt{qnm\_time.py}, is devoted to the second half of the chapter. It
+\begin{itemize}
+\item computes the frequencies of Table~\ref{t:qnm:overtones};
+\item evaluates the cut function $K(\sigma)$ from its definition (\ref{e:qnm:def_K}), the limit $R^{{\rm up}+}_\sigma$ being obtained by integrating the radial equation along a half-line of the complex $r$-plane pointing to the upper left, and checks (\ref{e:qnm:K_low}) for $(s,\ell) = (2,2)$, $(1,1)$, $(0,0)$ and $(0,1)$:
+the local exponent $\D\ln|K|/\D\ln\sigma$ at $m\sigma\simeq 0.014$ differs from $2\ell+2$ by less than $0.1$, the sign is $(-1)^\ell$ and the ratio $K(\sigma)/( k_{s\ell} \sigma^{2\ell+2} )$ at $m\sigma=0.01$ lies between $0.95$ and $1.08$, approaching $1$ as $\sigma$ decreases;
+\item solves the Cauchy problem for (\ref{e:qnm:wave_eq}) by a second-order scheme on a grid of equal steps $h$ in $t$ and $x$, namely $\psi^{k+1}_j = ( \psi^k_{j+1} + \psi^k_{j-1} ) ( 1 - h^2 V_j/2 ) - \psi^{k-1}_j$ (this is the scheme of Gundlach, Price and Pullin \cite{GundlPP94}), with $h = 0.05\, m$ to $0.2\, m$,
+on a domain large enough for the boundaries to be causally disconnected from the observer, and produces Fig.~\ref{f:qnm:signal};
+\item fits the ringdown frequency, computes $A^{\rm out}_0$, $\D A^{\rm in}_\omega/\D\omega$ and the excitation factor (\ref{e:qnm:B_220}) from the Wronskian $\mathscr{W}(\omega)$ evaluated as in the first script, and compares the term $n=0$ of (\ref{e:qnm:QNM_sum}) with the numerical evolution (maximal difference: $0.24\%$ of the envelope for $75m<t<125m$);
+\item measures the exponents and the amplitudes of the tails and compares them with (\ref{e:qnm:Price}), with the results quoted in Sec.~\ref{s:qnm:experiment}.
+\end{itemize}
+
+\section{Going further}
+
+Detailed reviews of black hole quasinormal modes are those of Kokkotas and Schmidt \cite{KokkoS99}, Nollert \cite{Nolle99}, Berti, Cardoso and Starinets \cite{BertiCS09} and Konoplya and Zhidenko \cite{KonopZ11};
+they cover many topics that we have left aside: other numerical methods (direct integration, phase-integral methods, higher-order WKB), black holes with charge or a cosmological constant, higher dimensions and the applications to gauge/gravity duality.
+The quasinormal modes of the Kerr black hole are the subject of Chap.~\fwdref{s:rin}{8} and the stability of the Schwarzschild black hole, of which Property~\ref{p:qnm:no_zeros} is a first element, is treated in Chap.~\fwdref{s:stb}{5}.
+
+\begin{hist}
+The damped oscillations of a perturbed black hole were discovered in 1970 by C.V. Vishveshwara\index[pers]{Vishveshwara, C.V.} \cite{Vishv70b}, who studied numerically the scattering of Gaussian wave packets by the Schwarzschild black hole with the Regge-Wheeler equation, and they were interpreted as free vibrations of the black hole by William Press\index[pers]{Press, W.H.} in 1971 \cite{Press71}.
+In 1972, Charles Goebel\index[pers]{Goebel, C.J.} related them to the circular photon orbit \cite{Goebe72} and Richard Price\index[pers]{Price, R.H.} discovered the power-law tails \cite{Price72}. The first accurate computation of quasinormal frequencies, as well as the proof of the isospectrality of the two parities,
+is due to Subrahmanyan Chandrasekhar\index[pers]{Chandrasekhar, S.} and Steven Detweiler\index[pers]{Detweiler, S.} in 1975 \cite{ChandD75}. The WKB approach was initiated by Bernard Schutz\index[pers]{Schutz, B.F.} and Clifford Will\index[pers]{Will, C.M.} in 1985 \cite{SchutW85},
+the same year as Edward Leaver\index[pers]{Leaver, E.W.} introduced the continued-fraction method \cite{Leave85}, which remains the reference for accuracy; one year later, Leaver gave the decomposition of the Green function into prompt, quasinormal-mode and branch-cut contributions \cite{Leave86}.
+The asymptotic behaviour of the highly damped modes was uncovered numerically by Hans-Peter Nollert\index[pers]{Nollert, H.-P.} in 1993 \cite{Nolle93} and established analytically by Lubo\v{s} Motl\index[pers]{Motl, L.} and Andrew Neitzke in 2003 \cite{Motl03,MotlN03}.
+The ringdown of a black hole was observed for the first time in 2015, in the gravitational-wave signal GW150914 produced by the merger of two black holes \cite{LIGO16b}.
+\end{hist}
