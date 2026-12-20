@@ -338,8 +338,8 @@ def close(x_, y_):
 # parameter sets: (m, a, m_az, omega, lambda for the spin weight -|s|)
 cases = [(1, '0.6', 2, '0.5', '3.2'), (1, '0.9', 2, '0.35', '2.1'), (1, '0.8', -1, '0.7', '5.5'), ('1.3', '0.5', 0, '0.4', '4.0'),
          (1, '0.95', 3, '0.6', '6.3'), (1, 0, 1, '0.45', '4.0'),
-         # true separation constants of the spheroidal harmonics for s = -2 (l, m_az) = (2,2), (3,2), (2,-2); the last one has omega < 0
-         (1, '0.7', 2, '0.3', repr(lbar_true(2, 2, 0.7, 0.3))), (1, '0.95', 2, '0.5', repr(lbar_true(3, 2, 0.95, 0.5))),
+         # true separation constants of the spheroidal harmonics for s = -2 (l, m_az) = (2,2), (3,2), (2,2), (2,-2); the last one has omega < 0
+         (1, '0.7', 2, '0.3', repr(lbar_true(2, 2, 0.7, 0.3))), (1, '0.95', 2, '0.5', repr(lbar_true(3, 2, 0.95, 0.5))), (1, '0.95', 2, '0.5', repr(lbar_true(2, 2, 0.95, 0.5))),
          (1, '0.7', -2, '-0.3', repr(lbar_true(2, -2, 0.7, -0.3)))]
 assert abs(lbar_true(2, 2, 0.9, 0.826141) + 0.833447) < 2e-6            # value quoted in Sec. 7.8
 assert abs(lbar_true(2, -2, 0.7, -0.3) - lbar_true(2, 2, 0.7, 0.3)) < 1e-10   # symmetry (m_az, omega) -> (-m_az, -omega)
