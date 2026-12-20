@@ -195,7 +195,7 @@ Review 1 (own exact SymPy code with generic f; Teukolsky 1973 read on a scan): 1
 
 Review 2 (new subsection and revised passages; own code, generic ψ, rational parametrization of θ): every displayed equality and intermediate line of Sec. 7.4.2 confirmed, no mathematical error; 14 findings (overclaims, wording, script robustness), all applied: "main intermediate formulas" + missing asserts added to the script; Chandrasekhar correspondence hedged (dictionary is convention dependent; from memory); non-existence of a conserved energy no longer asserted; ℓ ∈ {2,3,5} stated; Goldberg–Sachs wording; background equations in the list of hypotheses; pointwise smoothness; real zeroth-order term; λ = A at aω = 0; symbol y for sin θ; is_zero now asserts homogeneity in the exponential factor; dead code removed.
 
-Not verified against primary sources: exact wording of Wald (1973); Chandrasekhar's Chap. 8 conventions.
+Wald (1973) read in full on 20 Dec 2026 (PDF provided by the author): the statement in Sec. 7.3 now follows the paper (definition of well-behaved, Secs. 4–6 of the paper); Wald's Eq. (4.7), ω = ±i(ℓ+2)(ℓ+1)ℓ(ℓ−1)/12M, agrees with β_ℓ of Chap. 3. The earlier wording ("smooth incl. axis, regular at horizon and infinity"; NUT/C-metric "singular on the axis") was the reviewers' reading; the paper excludes NUT and C-metric through Carter's theorem. Not verified against primary sources: Chandrasekhar's Chap. 8 conventions; Carter's theorem and the Press–Teukolsky proof are quoted through Wald only.
 
 ## Discrepancies with the literature
 - Goldberg et al. (1967), Eq. (3.1): our closed-form sum (A.x) has an extra factor (−1)^m (Condon–Shortley phase included in Y_ℓm here).
