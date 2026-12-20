@@ -522,7 +522,7 @@ For $a\omega = 0$, $\lambda = A$. The symbol $\lambda$ denotes from now on the s
 The study of the two ordinary differential equations (\ref{e:teu:radial_angular}) --- existence and properties of the spheroidal harmonics, behaviour of the radial functions at the horizon and at infinity, boundary conditions, relations between the solutions for $s$ and $-s$ --- is the subject of the following sections.
 
 \begin{remark}
-The separability in $r$ and $\th$ is not explained by the isometries of the Kerr metric, which account only for the dependence on $t$ and $\ph$. As for the separability of the Hamilton-Jacobi equation of the geodesics (\IChap{s:gek}), it is related to the existence of the Killing tensor of the Kerr metric (Sec.~\ref{s:npf:hidden_sym}); we shall return to this point at the end of the chapter.
+The separability in $r$ and $\th$ is not explained by the isometries of the Kerr metric, which account only for the dependence on $t$ and $\ph$. As for the separability of the Hamilton-Jacobi equation of the geodesics (\IChap{s:gek}), it is related to the existence of the Killing tensor of the Kerr metric (Sec.~\ref{s:npf:hidden_sym}); we shall return to this point in Sec.~\ref{s:teu:Carter}.
 \end{remark}
 
 \section{Spin-weighted spheroidal harmonics} \label{s:teu:spheroidal}
@@ -2198,6 +2198,196 @@ As for the scalar field, $P_{\Hor}$ has the sign of $\omega k$: in the superradi
 The corresponding fluxes of angular momentum are obtained by multiplying the energy fluxes by $\mm/\omega$\stated. The area of the horizon increases at the rate $(8\pi/\kappa) (k/\omega) P_{\Hor} > 0$; this is not an independent check of the area theorem, since (\ref{e:teu:P_hole_grav}) has precisely been obtained from the rate of increase of the area.
 The amplification factors of the scalar, electromagnetic and gravitational perturbations will be computed in Chap.~\fwdref{s:sup}{8}.
 
+\section{Hidden symmetry: the Carter operator} \label{s:teu:Carter}
+
+We close this chapter by returning to the question raised in Sec.~\ref{s:teu:master}: why does the Teukolsky equation separate in $r$ and $\th$, while the Kerr spacetime has only two independent Killing vectors? We shall see that the separability can be reformulated as follows: the operator $\rho^{-2}\mathcal{T}_s$ commutes with a \emph{second-order} differential operator, which is not built from the Killing vectors, and the separation constant $\lambda$ is, up to a sign, an eigenvalue of this operator, in the same way as $\omega$ and $\mm$ are eigenvalues of $\mathrm{i}\partial_t$ and $-\mathrm{i}\partial_\ph$.
+For the scalar field, this operator is constructed from the Killing tensor of the Kerr metric (Sec.~\ref{s:npf:hidden_sym}), which provides the geometrical origin of the separability in that case.
+
+\subsection{Splitting of the Teukolsky operator}
+
+Let us write the Teukolsky operator (\ref{e:teu:def_T}) in terms of the first-order operators (\ref{e:teu:def_KQ}), $\mathcal{K} = (r^2+a^2) \partial_t + a \partial_\ph$ and $\mathcal{Q} = \mathrm{i} ( a\sin\th \, \partial_t + (\sin\th)^{-1} \partial_\ph )$.
+
+\begin{tlemma}{splitting of the Teukolsky operator}{teu:splitting}
+For any $s$, $\mathcal{T}_s = \mathcal{T}_s^{(r)} + \mathcal{T}_s^{(\th)}$, with
+\begin{align}
+    \mathcal{T}_s^{(r)} & := \frac{\mathcal{K}^2}{\Delta} - \frac{s\Delta'}{\Delta} \, \mathcal{K} + 4sr \der{}{t} - \Delta^{-s} \der{}{r} \left( \Delta^{s+1} \der{}{r} \right) , \label{e:teu:T_r} \\
+    \mathcal{T}_s^{(\th)} & := \mathcal{Q}^2 - 2s\cot\th \; \mathcal{Q} + 4\mathrm{i}sa\cos\th \, \der{}{t} - \frac{1}{\sin\th} \der{}{\th} \left( \sin\th \, \der{}{\th} \right) + s^2\cot^2\th - s . \label{e:teu:T_th}
+\end{align}
+The coefficients of $\mathcal{T}_s^{(r)}$ depend only on $r$ and those of $\mathcal{T}_s^{(\th)}$ only on $\th$; $\mathcal{T}_s^{(r)}$ involves no derivative with respect to $\th$, and $\mathcal{T}_s^{(\th)}$ no derivative with respect to $r$. Consequently,
+\be \label{e:teu:comm_Tr_Tth}
+    \left[ \mathcal{T}_s^{(r)} , \mathcal{T}_s^{(\th)} \right] = 0 ,
+\ee
+and both operators commute with $\partial_t$ and $\partial_\ph$. On the separated functions of Property~\ref{p:teu:separation},
+\be \label{e:teu:Tr_Tth_modes}
+    \begin{split}
+    \mathcal{T}_s^{(r)} \left[ \mathrm{e}^{-\mathrm{i}\omega t} \mathrm{e}^{\mathrm{i}\mm\ph} R \, S \right] & = - \mathrm{e}^{-\mathrm{i}\omega t} \mathrm{e}^{\mathrm{i}\mm\ph} \, S \left( \mathcal{R}_s R + \lambda R \right) , \\
+    \mathcal{T}_s^{(\th)} \left[ \mathrm{e}^{-\mathrm{i}\omega t} \mathrm{e}^{\mathrm{i}\mm\ph} R \, S \right] & = - \mathrm{e}^{-\mathrm{i}\omega t} \mathrm{e}^{\mathrm{i}\mm\ph} \, R \left( \mathcal{S}_s S - \lambda S \right) .
+    \end{split}
+\ee
+\end{tlemma}
+\begin{proof}
+By (\ref{e:teu:K2_Q2}), $\mathcal{K}^2/\Delta + \mathcal{Q}^2$ is the part of $\mathcal{T}_s$ that contains the second derivatives with respect to $t$ and $\ph$, i.e. the first line of (\ref{e:teu:def_T}). The terms in $\partial_r$ and $\partial_\th$ are those of (\ref{e:teu:def_T}), as well as the term of order zero. It remains to check the first-order terms in $\partial_t$ and $\partial_\ph$.
+Since $\Delta' = 2(r-m)$, we have $- s\Delta' \mathcal{K}/\Delta = - 2s [ (r-m)(r^2+a^2)/\Delta ] \, \partial_t - 2s [ a(r-m)/\Delta ] \, \partial_\ph$ and, by $(r-m)(r^2+a^2) = m (r^2-a^2) + r\Delta$ (an identity already used in the proof of Property~\ref{p:teu:separation}),
+\[
+    - \frac{s\Delta'}{\Delta} \, \mathcal{K} + 4sr \der{}{t} = - 2s \left[ \frac{m(r^2-a^2)}{\Delta} - r \right] \der{}{t} - \frac{2sa(r-m)}{\Delta} \der{}{\ph} .
+\]
+Likewise, $\cot\th \; \mathcal{Q} = \mathrm{i}a\cos\th \, \partial_t + \mathrm{i} ( \cos\th/\sin^2\th ) \, \partial_\ph$, so that
+\[
+    - 2s\cot\th \; \mathcal{Q} + 4\mathrm{i}sa\cos\th \, \der{}{t} = 2\mathrm{i}sa\cos\th \, \der{}{t} - \frac{2\mathrm{i}s\cos\th}{\sin^2\th} \der{}{\ph} .
+\]
+The sum of these two expressions is the set of first-order terms in $\partial_t$ and $\partial_\ph$ of (\ref{e:teu:def_T}).
+The statements about the coefficients are read off from (\ref{e:teu:T_r})-(\ref{e:teu:T_th}), given that the coefficients of $\mathcal{K}$ depend only on $r$ and those of $\mathcal{Q}$ only on $\th$. Thus $\mathcal{T}_s^{(r)}$ is a polynomial in $\partial_t$, $\partial_r$ and $\partial_\ph$ whose coefficients are functions of $r$, and $\mathcal{T}_s^{(\th)}$ a polynomial in $\partial_t$, $\partial_\th$ and $\partial_\ph$ whose coefficients are functions of $\th$:
+each of the derivatives and coefficients that enter the first operator commutes with each of those that enter the second one, whence (\ref{e:teu:comm_Tr_Tth}).
+
+On a function proportional to $\mathrm{e}^{-\mathrm{i}\omega t} \mathrm{e}^{\mathrm{i}\mm\ph}$, $\mathcal{K}$ and $\mathcal{Q}$ act as the multiplications by $-\mathrm{i}K$ and by the function $Q = a\omega\sin\th - \mm/\sin\th$ [Eq.~(\ref{e:teu:def_Q})]. Hence
+\[
+    \mathcal{T}_s^{(r)} \left[ \mathrm{e}^{-\mathrm{i}\omega t} \mathrm{e}^{\mathrm{i}\mm\ph} R S \right] = \mathrm{e}^{-\mathrm{i}\omega t} \mathrm{e}^{\mathrm{i}\mm\ph} S \left[ - \frac{K^2}{\Delta} + \frac{2\mathrm{i}s(r-m)K}{\Delta} - 4\mathrm{i}s\omega r - \Delta^{-s} \derd{}{r} \left( \Delta^{s+1} \derd{}{r} \right) \right] R ,
+\]
+which is $- S ( \mathcal{R}_s R + \lambda R )$ by (\ref{e:teu:radial_op}). The second relation (\ref{e:teu:Tr_Tth_modes}) follows from the first one and (\ref{e:teu:separation}).
+\end{proof}
+
+The splitting of $\mathcal{T}_s$ into a ``radial'' and an ``angular'' operator is not unique: one may add to $\mathcal{T}_s^{(r)}$, and subtract from $\mathcal{T}_s^{(\th)}$, any polynomial in $\partial_t$ and $\partial_\ph$ with constant coefficients.
+The choice (\ref{e:teu:T_r})-(\ref{e:teu:T_th}), in which the mixed derivative $\partial_t\partial_\ph$ is distributed among the two squares $\mathcal{K}^2/\Delta$ and $\mathcal{Q}^2$, is the one that leads to the Killing tensor, as we shall see. It differs from the one made in the proof of Property~\ref{p:teu:separation}, where the whole term $(4mar/\Delta) \, \partial_t\partial_\ph$ was assigned to the radial part, by the operator $2a \, \partial_t\partial_\ph$;
+this is why $\lambda$, and not $\lambda + 2a\mm\omega$, appears in (\ref{e:teu:Tr_Tth_modes}).
+
+\subsection{The Carter operator}
+
+\begin{tlemma}{commuting operators built from a separable operator}{teu:commuting}
+Let $\mathsf{A}$ and $\mathsf{B}$ be two linear operators acting on the smooth functions on some open set, and let $f_1$ and $f_2$ be two smooth functions on that set such that $f_1+f_2$ does not vanish. Assume that $\mathsf{A}$ and $\mathsf{B}$ commute, that $\mathsf{A}$ commutes with the multiplication by $f_2$ and $\mathsf{B}$ with the multiplication by $f_1$. Then the operators
+\be \label{e:teu:H_K_abstract}
+    \mathsf{H} := \frac{1}{f_1+f_2} \left( \mathsf{A} + \mathsf{B} \right) \qand \mathsf{M} := \frac{1}{f_1+f_2} \left( f_2 \, \mathsf{A} - f_1 \, \mathsf{B} \right)
+\ee
+commute: $[\mathsf{H},\mathsf{M}] = 0$. Moreover
+\be \label{e:teu:K_two_forms}
+    \mathsf{M} = \mathsf{A} - f_1 \, \mathsf{H} = f_2 \, \mathsf{H} - \mathsf{B} .
+\ee
+\end{tlemma}
+\begin{proof}
+From $(f_1+f_2) \mathsf{H} = \mathsf{A} + \mathsf{B}$, we get $(f_1+f_2) ( \mathsf{A} - f_1\mathsf{H} ) = (f_1+f_2) \mathsf{A} - f_1 ( \mathsf{A} + \mathsf{B} ) = f_2\mathsf{A} - f_1\mathsf{B}$ and $(f_1+f_2) ( f_2\mathsf{H} - \mathsf{B} ) = f_2 ( \mathsf{A} + \mathsf{B} ) - (f_1+f_2) \mathsf{B} = f_2\mathsf{A} - f_1\mathsf{B}$, whence (\ref{e:teu:K_two_forms}).
+Let us compute $(f_1+f_2) \, \mathsf{H} \mathsf{M} = ( \mathsf{A} + \mathsf{B} ) \mathsf{M}$ by using the second expression (\ref{e:teu:K_two_forms}) in the term $\mathsf{A}\mathsf{M}$ and the first one in the term $\mathsf{B}\mathsf{M}$:
+\[
+    (f_1+f_2) \, \mathsf{H} \mathsf{M} = \mathsf{A} \left( f_2 \, \mathsf{H} - \mathsf{B} \right) + \mathsf{B} \left( \mathsf{A} - f_1 \, \mathsf{H} \right) = f_2 \, \mathsf{A} \mathsf{H} - f_1 \, \mathsf{B} \mathsf{H} + \left( \mathsf{B}\mathsf{A} - \mathsf{A}\mathsf{B} \right) = \left( f_2 \, \mathsf{A} - f_1 \, \mathsf{B} \right) \mathsf{H} ,
+\]
+where we have used $\mathsf{A} f_2 = f_2 \mathsf{A}$, $\mathsf{B} f_1 = f_1 \mathsf{B}$ and $\mathsf{A}\mathsf{B} = \mathsf{B}\mathsf{A}$. The right-hand side is $(f_1+f_2) \, \mathsf{M} \mathsf{H}$. Hence $(f_1+f_2) [\mathsf{H},\mathsf{M}] = 0$ and, $f_1+f_2$ vanishing nowhere, $[\mathsf{H},\mathsf{M}] = 0$.
+\end{proof}
+
+We apply this lemma on the domain $r>r_+$, $0<\th<\pi$, with $\mathsf{A} = \mathcal{T}_s^{(r)}$, $\mathsf{B} = \mathcal{T}_s^{(\th)}$, $f_1 = r^2$ and $f_2 = a^2\cos^2\th$, so that $f_1 + f_2 = \rho^2$; the hypotheses are fulfilled by virtue of Lemma~\ref{p:teu:splitting}.
+
+\begin{tprop}{Carter operator}{teu:Carter}
+The \defin{Carter operator}\index{Carter!operator} of spin weight $s$ is the second-order differential operator
+\be \label{e:teu:def_Carter}
+    \encadre{ \mathfrak{K}_s := \frac{1}{\rho^2} \left( a^2\cos^2\th \; \mathcal{T}_s^{(r)} - r^2 \; \mathcal{T}_s^{(\th)} \right) = \mathcal{T}_s^{(r)} - \frac{r^2}{\rho^2} \, \mathcal{T}_s = \frac{a^2\cos^2\th}{\rho^2} \, \mathcal{T}_s - \mathcal{T}_s^{(\th)} } .
+\ee
+\begin{enumerate}
+\item It commutes with the operator $\rho^{-2} \mathcal{T}_s$, with $\partial_t$ and with $\partial_\ph$:
+\be \label{e:teu:Carter_commutes}
+    \encadre{ \left[ \rho^{-2} \, \mathcal{T}_s , \, \mathfrak{K}_s \right] = 0 } .
+\ee
+\item If $\psi$ is a solution of the Teukolsky equation $\mathcal{T}_s\psi = 0$, so is $\mathfrak{K}_s\psi$, and $\mathfrak{K}_s\psi = \mathcal{T}_s^{(r)}\psi = - \mathcal{T}_s^{(\th)}\psi$.
+\item For any functions $R(r)$ and $S(\th)$ and any constants $\omega$, $\mm$ and $\lambda$,
+\be \label{e:teu:Carter_modes}
+    \mathfrak{K}_s \left[ \mathrm{e}^{-\mathrm{i}\omega t} \mathrm{e}^{\mathrm{i}\mm\ph} R S \right] = \mathrm{e}^{-\mathrm{i}\omega t} \mathrm{e}^{\mathrm{i}\mm\ph} \left[ - \lambda \, R S + \frac{1}{\rho^2} \left( r^2 \, R \; \mathcal{S}_s S - a^2\cos^2\th \; S \; \mathcal{R}_s R \right) \right] .
+\ee
+In particular, the modes $\psi = \mathrm{e}^{-\mathrm{i}\omega t} \mathrm{e}^{\mathrm{i}\mm\ph} R(r) S(\th)$, where $R$ and $S$ are solutions of the radial and angular Teukolsky equations (\ref{e:teu:radial_angular}), obey
+\be \label{e:teu:Carter_eigen}
+    \encadre{ \mathfrak{K}_s \psi = - \lambda \, \psi } , \qquad \mathrm{i} \, \partial_t \psi = \omega \, \psi , \qquad - \mathrm{i} \, \partial_\ph \psi = \mm \, \psi , \qquad \mathcal{T}_s \psi = 0 .
+\ee
+\end{enumerate}
+\end{tprop}
+\begin{proof}
+The three expressions of $\mathfrak{K}_s$ are (\ref{e:teu:H_K_abstract})-(\ref{e:teu:K_two_forms}), with $\mathsf{H} = \rho^{-2} \mathcal{T}_s$ and $\mathsf{M} = \mathfrak{K}_s$. Point~1 is Lemma~\ref{p:teu:commuting}; the coefficients of $\mathfrak{K}_s$ being independent of $t$ and $\ph$, it commutes with $\partial_t$ and $\partial_\ph$.
+For point~2, if $\mathcal{T}_s\psi = 0$, then $\rho^{-2} \mathcal{T}_s ( \mathfrak{K}_s\psi ) = \mathfrak{K}_s ( \rho^{-2} \mathcal{T}_s \psi ) = 0$, and the last two expressions (\ref{e:teu:def_Carter}) give $\mathfrak{K}_s\psi = \mathcal{T}_s^{(r)}\psi = - \mathcal{T}_s^{(\th)}\psi$.
+Point~3 results from the substitution of (\ref{e:teu:Tr_Tth_modes}) into the first expression (\ref{e:teu:def_Carter}): the terms in $\lambda$ are $\rho^{-2} ( - a^2\cos^2\th - r^2 ) \lambda R S = - \lambda R S$.
+\end{proof}
+
+Property~\ref{p:teu:Carter} sheds light on the separation of variables. The four operators $\rho^{-2}\mathcal{T}_s$, $\mathfrak{K}_s$, $\partial_t$ and $\partial_\ph$ commute with one another, and the modes are their joint eigenfunctions, with the eigenvalues $0$, $-\lambda$, $-\mathrm{i}\omega$ and $\mathrm{i}\mm$.
+Conversely, consider a function of the product form, $\psi = \mathrm{e}^{-\mathrm{i}\omega t} \mathrm{e}^{\mathrm{i}\mm\ph} R(r) S(\th)$, where neither $R$ nor $S$ is identically zero. If it obeys $\mathcal{T}_s\psi = 0$ and $\mathfrak{K}_s\psi = -\lambda\psi$, then, by (\ref{e:teu:separation}) and (\ref{e:teu:Carter_modes}), it fulfils
+\[
+    S \, \mathcal{R}_s R + R \, \mathcal{S}_s S = 0 \qand r^2 R \, \mathcal{S}_s S - a^2\cos^2\th \, S \, \mathcal{R}_s R = 0 ,
+\]
+hence $\rho^2 R \, \mathcal{S}_s S = 0$ and $\rho^2 S \, \mathcal{R}_s R = 0$: $R$ and $S$ are solutions of the radial and angular equations with the separation constant $\lambda$ (the joint eigenfunctions that are not of the product form are linear combinations of such products, the radial and angular equations having each two independent solutions).
+The operator $\mathfrak{K}_s$ is a \defin{symmetry operator}\index{symmetry operator} of the Teukolsky equation: it maps solutions to solutions (point~2). The symmetry operators $\partial_t$ and $\partial_\ph$ are Lie derivatives along Killing vectors and reflect the isometries of the Kerr spacetime;
+$\mathfrak{K}_s$ is of second order and its action on the solutions does not reduce to that of a polynomial $\mathsf{P}(\partial_t,\partial_\ph)$ with constant coefficients: on the modes, the latter would have the eigenvalue
+$\mathsf{P}(-\mathrm{i}\omega,\mathrm{i}\mm)$, whereas, for given $\omega$ and $\mm$, the eigenvalue $-\lambda$ of $\mathfrak{K}_s$ takes infinitely many values (all complex values, if no boundary condition is imposed on $R$ and $S$).
+The Carter operator thus reflects a symmetry that does not come from the isometries, whence the name of \emph{hidden symmetry}\index{hidden symmetry}.
+For $a=0$, $\mathfrak{K}_s = - \mathcal{T}_s^{(\th)}$ is the operator on the sphere whose eigenfunctions are the spin-weighted spherical harmonics, with the eigenvalues $-\lambda = -(\ell-s)(\ell+s+1)$ (Appendix~\ref{s:swh}): for $s=0$, it is the Laplace-Beltrami operator of the unit sphere, i.e. the opposite of the square of the angular momentum operator. In the Schwarzschild case, the ``hidden'' symmetry is thus merely a manifestation of the spherical symmetry.
+Finally, the freedom in the splitting of $\mathcal{T}_s$ mentioned above changes $\mathfrak{K}_s$ by a polynomial in $\partial_t$ and $\partial_\ph$ with constant coefficients, by (\ref{e:teu:K_two_forms}); the terms of degree two of this polynomial are the counterpart of the symmetrized products of Killing vectors that can be added to a Killing tensor.
+
+\subsection{Scalar field: the Killing tensor}
+
+For $s=0$, the Carter operator has a simple geometrical expression in terms of the Walker-Penrose Killing tensor $\w{K}$ of the Kerr spacetime [\IEq{e:gek:def_K} and Eq.~(\ref{e:npf:Killing_tensor_tetrad})].
+
+\begin{tprop}{Carter operator of the scalar field}{teu:Carter_scalar}
+For any scalar field $\Phi$ on the domain of the Boyer-Lindquist coordinates,
+\be \label{e:teu:Carter_scalar}
+    \encadre{ \mathfrak{K}_0 \Phi = \nabla_\mu \left( K^{\mu\nu} \, \nabla_\nu \Phi \right) } ,
+\ee
+where $K^{\mu\nu} = g^{\mu\alpha} g^{\nu\beta} K_{\alpha\beta}$. Consequently, the operator $\Phi\mapsto\nabla_\mu ( K^{\mu\nu} \nabla_\nu \Phi )$ commutes with the d'Alembertian $\Box_{\w{g}}$.
+\end{tprop}
+\begin{proof}
+Let us denote by the same symbols $\mathcal{K}$ and $\tilde{\mathcal{Q}} := - \mathrm{i} \mathcal{Q}$ the first-order operators and the real vector fields
+\[
+    \mathcal{K} = (r^2+a^2) \, \wpar_t + a \, \wpar_\ph , \qquad \tilde{\mathcal{Q}} = a\sin\th \, \wpar_t + \frac{1}{\sin\th} \, \wpar_\ph .
+\]
+By (\ref{e:teu:tetrad_ops}) and $\zeta\bar\zeta = \rho^2$, the vectors of the Kinnersley tetrad are $\wl = \wpar_r + \Delta^{-1} \mathcal{K}$, $\w{k} = - (\Delta/(2\rho^2)) \, ( \wpar_r - \Delta^{-1} \mathcal{K} )$ and $\w{m} = ( \sqrt{2} \, \bar\zeta )^{-1} ( \wpar_\th + \mathrm{i} \tilde{\mathcal{Q}} )$. Hence
+\begin{align*}
+    \rho^2 \left( \wl\otimes\w{k} + \w{k}\otimes\wl \right) & = - \Delta \; \wpar_r\otimes\wpar_r + \frac{1}{\Delta} \, \mathcal{K}\otimes\mathcal{K} , \\
+    \rho^2 \left( \w{m}\otimes\bar{\w{m}} + \bar{\w{m}}\otimes\w{m} \right) & = \wpar_\th\otimes\wpar_\th + \tilde{\mathcal{Q}}\otimes\tilde{\mathcal{Q}} ,
+\end{align*}
+the cross terms cancelling by symmetrization. The inverse metric is $- ( \wl\otimes\w{k} + \w{k}\otimes\wl ) + \w{m}\otimes\bar{\w{m}} + \bar{\w{m}}\otimes\w{m}$ [Eq.~(\ref{e:npf:metric_tetrad})] and, raising the indices of (\ref{e:npf:Killing_tensor_tetrad}), the contravariant components of the Killing tensor are those of $a^2\cos^2\th \, ( \wl\otimes\w{k} + \w{k}\otimes\wl ) + r^2 ( \w{m}\otimes\bar{\w{m}} + \bar{\w{m}}\otimes\w{m} )$. Therefore
+\be \label{e:teu:K_contravariant}
+    \rho^2 \, K^{\mu\nu} \partial_\mu \otimes \partial_\nu = a^2\cos^2\th \left( - \Delta \; \wpar_r\otimes\wpar_r + \frac{1}{\Delta} \, \mathcal{K}\otimes\mathcal{K} \right) + r^2 \left( \wpar_\th\otimes\wpar_\th + \tilde{\mathcal{Q}}\otimes\tilde{\mathcal{Q}} \right) ,
+\ee
+while $\rho^2 g^{\mu\nu} \partial_\mu \otimes \partial_\nu$ is given by the same expression with $a^2\cos^2\th$ and $r^2$ replaced by $-1$ and $1$.
+For any vector field $\w{V}$, $\nabla_\mu V^\mu = (-g)^{-1/2} \partial_\mu ( (-g)^{1/2} V^\mu )$, with $(-g)^{1/2} = \rho^2\sin\th$ in the Boyer-Lindquist coordinates. Applying this to $V^\mu = K^{\mu\nu} \partial_\nu\Phi$, we get from (\ref{e:teu:K_contravariant})
+\[
+    \begin{split}
+    \rho^2\sin\th \; \nabla_\mu \left( K^{\mu\nu} \nabla_\nu \Phi \right) = & \; a^2\cos^2\th \, \sin\th \left[ - \der{}{r} \left( \Delta \der{\Phi}{r} \right) + \frac{1}{\Delta} \, \mathcal{K}^2 \Phi \right] \\
+    & + r^2 \left[ \der{}{\th} \left( \sin\th \der{\Phi}{\th} \right) + \sin\th \; \tilde{\mathcal{Q}}^2 \Phi \right] .
+    \end{split}
+\]
+Indeed, the components of the vector field $\mathcal{K}$ are functions of $r$ along $\wpar_t$ and $\wpar_\ph$ only, so that $\partial_\mu ( h \, \mathcal{K}^\mu ) = \mathcal{K}(h)$ for any function $h$, and the factor $a^2\cos^2\th\sin\th/\Delta$ can be taken out of the derivatives with respect to $t$ and $\ph$; likewise $\partial_\mu ( h \, \tilde{\mathcal{Q}}^\mu ) = \tilde{\mathcal{Q}}(h)$.
+By (\ref{e:teu:T_r})-(\ref{e:teu:T_th}) for $s=0$ and $\tilde{\mathcal{Q}}^2 = - \mathcal{Q}^2$, the first bracket is $\mathcal{T}_0^{(r)}\Phi$ and the second one is $- \sin\th \; \mathcal{T}_0^{(\th)}\Phi$. Dividing by $\rho^2\sin\th$, we obtain (\ref{e:teu:Carter_scalar}).
+The same computation with $g^{\mu\nu}$ gives back $\rho^2 \Box_{\w{g}} \Phi = - \mathcal{T}_0^{(r)}\Phi - \mathcal{T}_0^{(\th)}\Phi$, i.e. the third identity (\ref{e:teu:O_T}). The last statement is then (\ref{e:teu:Carter_commutes}) for $s=0$.
+\end{proof}
+
+That the operator $\nabla_\mu K^{\mu\nu} \nabla_\nu$ commutes with the d'Alembertian was discovered by Carter \cite{Carte77}, who showed more generally that, for a Killing tensor $\w{K}$ on any spacetime\stated,
+\be \label{e:teu:Carter_commutator}
+    \left[ \Box_{\w{g}} , \nabla_\mu K^{\mu\nu} \nabla_\nu \right] \Phi = \frac{4}{3} \, \nabla_\mu \left( K_\sigma^{\ \, [\mu} R^{\nu]\sigma} \right) \nabla_\nu \Phi ,
+\ee
+the right-hand side of which vanishes when the Ricci tensor is zero. The existence of a Killing tensor alone does not guarantee the commutation.
+Our proof, which relies on the explicit form of the Kerr metric, exhibits the commutation as a direct consequence of the separable structure $\rho^2 \Box_{\w{g}} = - ( \mathcal{T}_0^{(r)} + \mathcal{T}_0^{(\th)} )$ and identifies the separation constant with an eigenvalue of $\mathfrak{K}_0$,
+in the spirit of Carter's discovery of the fourth constant of motion through the separation of the Hamilton-Jacobi equation \cite{Carte68a}, extended by him to the Schr\"odinger (Klein-Gordon) equation \cite{Carte68b}.
+The relation with the geodesic motion is the following. For a particle of 4-momentum $\w{p}$, with the conserved energy $E = - p_t$ and angular momentum $L = p_\ph$, (\ref{e:teu:K_contravariant}) gives the conserved quantity $\mathscr{K} = K^{\mu\nu} p_\mu p_\nu$ of \ISec{s:gek:Carter_const} in the form
+\be \label{e:teu:Carter_constant}
+    \mathscr{K} = \frac{a^2\cos^2\th}{\rho^2} \left[ \frac{\left( (r^2+a^2) E - a L \right) ^2}{\Delta} - \Delta \, p_r^2 \right] + \frac{r^2}{\rho^2} \left[ p_\th^2 + \left( \frac{L}{\sin\th} - a E \sin\th \right) ^2 \right] ,
+\ee
+and $g^{\mu\nu} p_\mu p_\nu$ is the sum of the second bracket and of the opposite of the first one, divided by $\rho^2$; for a null geodesic, the two brackets are thus equal, and equal to $\mathscr{K}$.
+Under the formal substitution $p_\mu \to - \mathrm{i} \nabla_\mu$, with the ordering $\nabla_\mu K^{\mu\nu} \nabla_\nu$, the conserved quantities of the geodesic motion become the commuting operators considered above:
+\be \label{e:teu:correspondence}
+    \encadre{ \begin{array}{llll}
+    E = - p_t & \to \ \mathrm{i} \, \partial_t , & \qquad \mathscr{K} = K^{\mu\nu} p_\mu p_\nu & \to \ - \mathfrak{K}_0 , \\[1ex]
+    L = p_\ph & \to \ - \mathrm{i} \, \partial_\ph , & \qquad Q = \mathscr{K} - ( L - aE )^2 & \to \ - \mathfrak{K}_0 + ( \partial_\ph + a \, \partial_t )^2 ,
+    \end{array} }
+\ee
+where $Q$ is the Carter constant [\IEq{e:gek:def_Q}; it should not be confused with the function (\ref{e:teu:def_Q})]. By (\ref{e:teu:Carter_eigen}), the eigenvalues of these four operators on a mode of the scalar field are respectively
+\be \label{e:teu:correspondence_eigen}
+    \omega , \qquad \mm , \qquad \lambda , \qquad \lambda - ( \mm - a\omega )^2 = A - \mm^2 ,
+\ee
+where $A = \lambda + 2a\mm\omega - a^2\omega^2$ is the eigenvalue of the angular equation. The separation constant $\lambda$ of the radial equation is thus the wave counterpart of $\mathscr{K}$, and $A - \mm^2$ that of the Carter constant $Q$.
+For $a=0$, (\ref{e:teu:Carter_constant}) reduces to $\mathscr{K} = p_\th^2 + L^2/\sin^2\th$, which is the square $L_{\rm tot}^2$ of the total angular momentum, and $Q = L_{\rm tot}^2 - L^2$; correspondingly, $\lambda = \ell(\ell+1)$ and $A - \mm^2 = \ell(\ell+1) - \mm^2$.
+
+This correspondence is more than formal in the limit of short wavelengths. Consider a solution of the wave equation of the form $\Phi = \mathcal{A} \, \mathrm{e}^{\mathrm{i}\nu\Sigma}$, where $\nu$ is a large parameter and the amplitude $\mathcal{A}$ and the phase $\Sigma$ are real functions independent of $\nu$.
+At the leading order in $\nu$, $\Box_{\w{g}}\Phi \simeq - \nu^{2} g^{\mu\nu} p_\mu p_\nu \, \Phi$ and $\mathfrak{K}_0 \Phi \simeq - \nu^{2} K^{\mu\nu} p_\mu p_\nu \, \Phi$, where $p_\mu := \partial_\mu\Sigma$:
+the phase obeys the eikonal equation $g^{\mu\nu} p_\mu p_\nu = 0$, whose characteristics are null geodesics of tangent vector $p^\mu$, and an eigenfunction of $\mathfrak{K}_0$ of eigenvalue $-\lambda$ corresponds to a family of null geodesics that have all the same value $\lambda/\nu^2$ of $\mathscr{K}$.
+This heuristic argument, which we do not attempt to make precise, suggests that the modes with large $|\omega|$, $|\mm|$ and $\lambda$ are related to the null geodesics with $L/E = \mm/\omega$ and $\mathscr{K}/E^2 = \lambda/\omega^2$, up to corrections of relative order $1/\nu$ (note for instance that $\lambda = \ell(\ell+1)$ differs from $(\ell+1/2)^2$ at this order), the terms of $\mathcal{T}_s$ that depend on $s$ being of lower order.
+We shall come back to this relation in Chap.~\fwdref{s:rin}{9}, in connection with the quasinormal modes of large $\ell$ and the spherical photon orbits of the Kerr spacetime.
+
+\begin{remark}
+For $s\neq 0$, the Carter operator $\mathfrak{K}_s$ acts on the Teukolsky scalars $\psi^{[s]}$, i.e. on particular tetrad components of the field, and we have obtained it from the separable structure of $\mathcal{T}_s$, not from a geometrical construction.
+The construction of symmetry operators that act covariantly on the Maxwell field or on the metric perturbation is a more involved matter, in which the Killing-Yano tensor of the Kerr spacetime, a ``square root'' of the Killing tensor, plays a central role\stated\ (see the review \cite{FroloKK17}); we shall not need it.
+\end{remark}
+
 \section{Computer algebra checks} \label{s:teu:computer}
 
 The computations of this chapter are checked by the Python script \texttt{teu\_check.py} (SymPy), available with the sources of these notes. Identities between differential operators with coefficients independent of $t$ and $\ph$ are tested on functions of the form $\mathrm{e}^{-\mathrm{i}\omega t} \mathrm{e}^{\mathrm{i}\mm\ph} R(r) S(\th)$,
@@ -2251,3 +2441,6 @@ In this way, the coefficients of the subdominant solutions are obtained reliably
 \end{itemize}
 It also checks the formulas (\ref{e:lin:Psi4_wave}) and $\delta\Psi_0 = - ( \ddot{h}_+ + \mathrm{i}\ddot{h}_\times )$ for plane waves propagating in the directions $+\wpar_z$ and $-\wpar_z$, from the linearized Riemann tensor.
 The energy fluxes of the gravitational perturbations (\ref{e:teu:P_out_grav}) and (\ref{e:teu:P_hole_grav}) are not derived in this chapter and are therefore not checked, except for their mutual consistency expressed by (\ref{e:teu:balance_grav}); the numerical factors of (\ref{e:teu:power_inf}) are not checked by computer either.
+
+Finally, the results of Sec.~\ref{s:teu:Carter} are checked symbolically by the script \texttt{teu\_check6.py} (SymPy), for an arbitrary symbol $s$ and arbitrary functions: the splitting of Lemma~\ref{p:teu:splitting} and the commutation relation (\ref{e:teu:comm_Tr_Tth}); the three expressions (\ref{e:teu:def_Carter}) of the Carter operator and the commutation relation (\ref{e:teu:Carter_commutes}), by direct computation on an arbitrary function of $(t,r,\th,\ph)$;
+the relations (\ref{e:teu:Tr_Tth_modes}) and (\ref{e:teu:Carter_modes}); for $s=0$, the components (\ref{e:teu:K_contravariant}), their agreement with the tensor \IEq{e:gek:def_K}, built from the null vectors of \VolI, with raised indices, the identity (\ref{e:teu:Carter_scalar}), the expression (\ref{e:teu:Carter_constant}) and the vanishing of the Poisson bracket of $K^{\mu\nu}p_\mu p_\nu$ and $g^{\mu\nu}p_\mu p_\nu$, which is equivalent to the Killing equation $\nabla_{(\alpha} K_{\beta\gamma)} = 0$. Two deliberately wrong variants (a wrong relative sign in $\mathfrak{K}_s$, and $\lambda + 2a\mm\omega$ instead of $\lambda$ in (\ref{e:teu:Tr_Tth_modes})) are checked to be rejected. The formula (\ref{e:teu:Carter_commutator}) is not checked by this script.
