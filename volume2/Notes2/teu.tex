@@ -995,7 +995,7 @@ $R^{\rm up}$ is the solution $R^{\infty,{\rm out}}$ so normalized, and $C^{\rm u
 One should keep in mind that, when $s\neq 0$, one of the two terms in the second line of (\ref{e:teu:R_in}) is negligible with respect to the other one, and likewise in the first line of (\ref{e:teu:R_up}): the coefficient of the subdominant term cannot be read off the leading behaviour of the solution.
 In particular, for $s<0$, the second line of (\ref{e:teu:R_up}) alone does not characterize $R^{\rm up}$, which is defined through the full asymptotic expansion of Property~\ref{p:teu:radial_inf}.
 The solution $R^{\rm in}$ describes a wave coming from infinity, with the amplitude $B^{\rm inc}$, which is partially reflected by the black hole ($B^{\rm ref}$) and partially transmitted through the horizon; $R^{\rm up}$ describes a wave emerging from the past horizon ($C^{\rm up}$), partially reflected towards the future horizon ($C^{\rm ref}$) and partially transmitted to infinity.
-The relations between these amplitudes that express the conservation of energy, and the energy fluxes themselves, will be established in Sec.~\fwdref{s:teu:fluxes}{7.9}.
+The relations between these amplitudes that express the conservation of energy will be established in Sec.~\ref{s:teu:fluxes}, where the energy fluxes themselves are derived for the scalar field and discussed for the gravitational perturbations.
 
 For complex frequencies, $R^{\rm in}$ is defined in the same way as long as $s+2\mathrm{i}q\not\in\mathbb{Z}$; for $\mathrm{Im}\,\omega>0$, $R^{\rm up}$ is the solution that decays exponentially at infinity, unique up to a factor, and it is defined for $\mathrm{Im}\,\omega\leq 0$ by analytic continuation in $\omega$, as in Chap.~\ref{s:qnm}. A \defin{quasinormal mode}\index{quasinormal mode!of the Kerr black hole} of the Kerr black hole is a mode that is regular on the future horizon and purely outgoing at infinity; the \emph{quasinormal frequencies} are the values of $\omega$ for which $R^{\rm in}$ and $R^{\rm up}$ are proportional ($B^{\rm inc} = 0$), with the precise meaning discussed in Chap.~\ref{s:qnm};
 since the separation constant $\lambda$ is itself a function of $\omega$ through the angular equation, the radial and angular equations must then be solved simultaneously (Chap.~\fwdref{s:rin}{9}).
@@ -1041,7 +1041,7 @@ and the constant is zero iff $R_1$ and $R_2$ are linearly dependent.
 \begin{proof}
 The derivative of the left-hand side is $R_1 ( \Delta^{s+1} R_2' )' - R_2 ( \Delta^{s+1} R_1' )'$, which, by (\ref{e:teu:radial}), is equal to $- \Delta^s \mathcal{B} \, ( R_1 R_2 - R_2 R_1 ) = 0$, where $\mathcal{B}$ stands for the bracket of (\ref{e:teu:radial}). The last statement is the standard property of the Wronskian (Sec.~\ref{s:ode:basics}).
 \end{proof}
-Evaluating the constant (\ref{e:teu:Wronskian}) for the pair $( R^{\rm in}, R^{\rm up} )$ at both ends relates the amplitudes of (\ref{e:teu:R_in}) and (\ref{e:teu:R_up}); combined with Property~\ref{p:teu:radial_sym}, which provides solutions of the equation for $s$ out of solutions of the equation for $-s$, it will give the energy conservation relations of Sec.~\fwdref{s:teu:fluxes}{7.9}.
+Evaluating the constant (\ref{e:teu:Wronskian}) for the pair $( R^{\rm in}, R^{\rm up} )$ at both ends relates the amplitudes of (\ref{e:teu:R_in}) and (\ref{e:teu:R_up}); combined with Property~\ref{p:teu:radial_sym}, which provides solutions of the equation for $s$ out of solutions of the equation for $-s$, it will give the energy conservation relations of Sec.~\ref{s:teu:fluxes}.
 
 \subsection{Schr\"odinger-type form of the radial equation}
 
@@ -1374,7 +1374,7 @@ with an asymptotic expansion in powers of $1/r$ to all orders; being a solution 
 and applying $\Delta^2 ( \mathcal{D}_0^+ )^4$ gives the last relation (\ref{e:teu:TS_inf}).
 \end{proof}
 The Teukolsky-Starobinsky identities thus preserve the boundary conditions: they map the solution $R^{\rm in}$ (resp. $R^{\rm up}$) for $s=-2$ to a multiple of $\Delta^2 R^{\rm in}$ (resp. $\Delta^2 R^{\rm up}$) for $s=2$.
-The explicit factors of Property~\ref{p:teu:TS_basis} will be used in Sec.~\fwdref{s:teu:fluxes}{7.9} to relate the amplitudes (\ref{e:teu:R_in})-(\ref{e:teu:R_up}) of the two spin weights.
+The explicit factors of Property~\ref{p:teu:TS_basis} will be used in Sec.~\ref{s:teu:fluxes} to relate the amplitudes (\ref{e:teu:R_in})-(\ref{e:teu:R_up}) of the two spin weights.
 
 \subsection{The angular identities}
 
@@ -1721,7 +1721,7 @@ where
     X\left[ R_{-2}^{\Hor,{\rm in}} \right] = r^2 (r^2+a^2)^{1/2} \, (r-r_+)^{\mathrm{i}q} \, g_0^{-1} \, \dderd{}{r} \left[ (r-r_+)^{2-2\mathrm{i}q} \, \frac{g_0 h_1}{r^2} \right] ,
 \]
 and the second derivative is $(r-r_+)^{-2\mathrm{i}q}$ times an analytic function whose value at $r_+$ is $(2-2\mathrm{i}q)(1-2\mathrm{i}q) \, g_0(r_+)/r_+^2$. This gives (\ref{e:teu:SN_H}).
-Now, by (\ref{e:teu:R_in}) and (\ref{e:teu:q_k}), $R^{\rm in} = \mathcal{N} R_{-2}^{\Hor,{\rm in}}$, where the constant $\mathcal{N}$ is such that $\mathcal{N} \, (r-r_+)^{-\mathrm{i}q} \sim (r_+-r_-)^2 \, \mathrm{e}^{-\mathrm{i}k r_*}$ for $r\to r_+$ [because $\Delta^2\sim(r_+-r_-)^2 (r-r_+)^2$].
+Now, by (\ref{e:teu:R_in}) and (\ref{e:teu:q_k}), $R^{\rm in} = n_0 \, R_{-2}^{\Hor,{\rm in}}$, where the constant $n_0$ is such that $n_0 \, (r-r_+)^{-\mathrm{i}q} \sim (r_+-r_-)^2 \, \mathrm{e}^{-\mathrm{i}k r_*}$ for $r\to r_+$ [because $\Delta^2\sim(r_+-r_-)^2 (r-r_+)^2$].
 Hence $X^{\rm in} \sim d \, \mathrm{e}^{-\mathrm{i}k r_*}$ with $d$ given by the first expression (\ref{e:teu:SN_d}), since $r_+^2+a^2 = 2mr_+$. The second expression follows from $r_+-r_- = 4mr_+\kappa$ [Eq.~(\ref{e:teu:OmegaH_kappa})] and $q = k/(2\kappa)$: $(r_+-r_-)^2 (2-2\mathrm{i}q)(1-2\mathrm{i}q) = 2 \, (4mr_+)^2 ( \kappa - \mathrm{i}k/2 ) ( \kappa - \mathrm{i}k )$.
 
 \emph{Infinity, ingoing solution.} As in the proof of Property~\ref{p:teu:TS_basis}, $\mathcal{D}_0^+ ( \mathrm{e}^{-\mathrm{i}\omega r_*} f ) = \mathrm{e}^{-\mathrm{i}\omega r_*} [ f' - ( 2\mathrm{i}\omega + O(1/r) ) f ]$ and the asymptotic expansion of $R_{-2}^{\infty,{\rm in}} = \mathrm{e}^{-\mathrm{i}\omega r_*} r^{-1} ( 1 + O(1/r) )$ can be differentiated term by term any number of times (Property~\ref{p:teu:radial_inf} and the remark made in the proof of Property~\ref{p:teu:TS_basis}).
@@ -1774,6 +1774,430 @@ have been checked by computer algebra (Sec.~\ref{s:teu:computer}), $\lambda_\ell
 The Sasaki-Nakamura transformation is thus the generalization to the Kerr black hole of the passage from the Teukolsky function to the Regge-Wheeler function, i.e. of the inverse of the formula (\ref{e:psc:dPsi4}) of Chap.~\ref{s:psc}.
 Note that the constant $c_0 = 12m(\beta_\ell - \mathrm{i}\omega)$ vanishes precisely for the algebraically special frequency $\omega = -\mathrm{i}\beta_\ell$ (Remark~\ref{r:psc:alg_special}), for which the transformation degenerates, and that, for $a=0$ and real $\omega$, $|c_0|^2 = \mathfrak{C}$ [Eq.~(\ref{e:teu:C_Schw})]; this is no longer true for $a\neq 0$.
 
+\section{Conservation relations and energy fluxes} \label{s:teu:fluxes}
+
+For a real frequency, the amplitudes of the solutions $R^{\rm in}$ and $R^{\rm up}$ of Sec.~\ref{s:teu:radial} are not independent: they are constrained by relations that express, as we shall see, the conservation of energy.
+For the Regge-Wheeler and Zerilli equations, such a relation follows at once from the constancy of the Wronskian of a solution and of its complex conjugate [Eq.~(\ref{e:psc:A_in_out})]. This argument fails for the radial Teukolsky equation with $s\neq 0$, whose coefficients are complex: the complex conjugate of a solution is not a solution of the same equation.
+However, by Property~\ref{p:teu:radial_sym}, it is, up to the factor $\Delta^{s}$, a solution of the equation for the opposite spin weight. We first exploit this fact for any $s$ (Sec.~\ref{s:teu:sesqui}); the resulting relations involve the two spin weights $s$ and $-s$.
+For the scalar field, $s = -s$ and one obtains directly the conservation of the energy flux, which we compute from the energy-momentum tensor (Sec.~\ref{s:teu:flux_scalar}). For the gravitational perturbations, the Teukolsky-Starobinsky identities allow one to eliminate one of the two spin weights (Sec.~\ref{s:teu:cons_grav}),
+and the result is interpreted in terms of the energy carried by the gravitational waves at infinity and through the horizon (Sec.~\ref{s:teu:flux_grav}).
+
+Throughout this section, as in Sec.~\ref{s:teu:radial}, $0\leq a<m$; moreover $\omega$ is real, with $\omega\neq 0$ and $k = \omega - \mm\Omega_{\Hor}\neq 0$, and the separation constants are real. We denote by $\lambda_s$ the separation constant of the radial equation for the spin weight $s$ and we assume that
+\be \label{e:teu:lambda_pm}
+    \lambda_{-s} = \lambda_s + 2s ,
+\ee
+as is the case for the modes $(s,\ell,\mm,\omega)$ and $(-s,\ell,\mm,\omega)$ [Eq.~(\ref{e:teu:sym_A})]. An index $s$ is added to the solutions of Sec.~\ref{s:teu:radial} and to their amplitudes: $R_s^{\rm in}$, $R_s^{\rm up}$, $B_s^{\rm inc}$, $B_s^{\rm ref}$, $C_s^{\rm up}$ and $C_s^{\rm ref}$ are defined by (\ref{e:teu:R_in})-(\ref{e:teu:R_up}),
+and $R_s^{\infty,{\rm in}}$, $R_s^{\infty,{\rm out}}$ are the solutions of Property~\ref{p:teu:radial_inf}, normalized by (\ref{e:teu:R_inf}). At the horizon, we denote by $\hat{R}_s^{\Hor,{\rm in}}$ and $\hat{R}_s^{\Hor,{\rm out}}$ the multiples of the solutions (\ref{e:teu:R_H}) such that
+\be \label{e:teu:R_hat}
+    \hat{R}_s^{\Hor,{\rm in}} = \Delta^{-s} \, \mathrm{e}^{-\mathrm{i}k r_*} \left( 1 + o(1) \right) , \qquad \hat{R}_s^{\Hor,{\rm out}} = \mathrm{e}^{\mathrm{i}k r_*} \left( 1 + o(1) \right) \qquad ( r\to r_+ ) ,
+\ee
+so that
+\be \label{e:teu:in_up_hat}
+    R_s^{\rm in} = \hat{R}_s^{\Hor,{\rm in}} = B_s^{\rm inc} \, R_s^{\infty,{\rm in}} + B_s^{\rm ref} \, R_s^{\infty,{\rm out}} , \qquad R_s^{\rm up} = R_s^{\infty,{\rm out}} = C_s^{\rm up} \, \hat{R}_s^{\Hor,{\rm out}} + C_s^{\rm ref} \, \hat{R}_s^{\Hor,{\rm in}} .
+\ee
+Explicitly, by (\ref{e:teu:tortoise_asympt}) and (\ref{e:teu:q_k}), there exists a constant $e_0$, of modulus one since $k$ and $r_*$ are real, such that $\mathrm{e}^{-\mathrm{i}k r_*} = e_0 \, (r-r_+)^{-\mathrm{i}q} \, ( 1 + O(r-r_+) )$; then, with the functions $h_1$ and $h_2$ of (\ref{e:teu:R_H}),
+\be \label{e:teu:R_hat_Frobenius}
+    \hat{R}_s^{\Hor,{\rm in}} = (r_+-r_-)^{-s} \, e_0 \; (r-r_+)^{-s-\mathrm{i}q} \, h_1(r) , \qquad \hat{R}_s^{\Hor,{\rm out}} = \bar{e}_0 \; (r-r_+)^{\mathrm{i}q} \, h_2(r) .
+\ee
+Finally, for two solutions $R_1$ and $R_2$ of the radial equation for the same spin weight $s$, we denote by
+\be \label{e:teu:def_W}
+    W_s[R_1,R_2] := \Delta^{s+1} \left( R_1 \derd{R_2}{r} - R_2 \derd{R_1}{r} \right)
+\ee
+the constant of Property~\ref{p:teu:Wronskian}.
+
+\subsection{A conserved sesquilinear form} \label{s:teu:sesqui}
+
+\begin{tlemma}{Wronskian of the distinguished solutions}{teu:W_basis}
+For any $s\in\mathbb{Z}$,
+\be \label{e:teu:W_basis}
+    \encadre{ W_s\left[ R_s^{\infty,{\rm in}} , R_s^{\infty,{\rm out}} \right] = 2\mathrm{i}\omega , \qquad W_s\left[ \hat{R}_s^{\Hor,{\rm in}} , \hat{R}_s^{\Hor,{\rm out}} \right] = 4\mathrm{i} m r_+ \left( k - \mathrm{i}s\kappa \right) } .
+\ee
+\end{tlemma}
+\begin{proof}
+\emph{Infinity.} By Property~\ref{p:teu:radial_inf}, the asymptotic expansions of the two solutions can be differentiated term by term; since $\D r_*/\D r = 1 + O(1/r)$, this gives
+\[
+    \derd{}{r} R_s^{\infty,{\rm in}} = - \mathrm{i}\omega \, \frac{\mathrm{e}^{-\mathrm{i}\omega r_*}}{r} \left( 1 + O(1/r) \right) , \qquad \derd{}{r} R_s^{\infty,{\rm out}} = \mathrm{i}\omega \, \frac{\mathrm{e}^{\mathrm{i}\omega r_*}}{r^{2s+1}} \left( 1 + O(1/r) \right) .
+\]
+With $\Delta^{s+1} = r^{2s+2} ( 1 + O(1/r) )$, we get $W_s [ R_s^{\infty,{\rm in}} , R_s^{\infty,{\rm out}} ] = ( \mathrm{i}\omega + \mathrm{i}\omega ) ( 1 + O(1/r) )$; this quantity being independent of $r$, it is equal to its limit $2\mathrm{i}\omega$.
+
+\emph{Horizon.} Let $x := r - r_+$. For the solutions (\ref{e:teu:R_H}), $R^{\Hor,{\rm in}} = x^{-s-\mathrm{i}q} h_1$ and $R^{\Hor,{\rm out}} = x^{\mathrm{i}q} h_2$, we have
+\[
+    R^{\Hor,{\rm in}} \derd{}{r} R^{\Hor,{\rm out}} - R^{\Hor,{\rm out}} \derd{}{r} R^{\Hor,{\rm in}} = x^{-s-1} \left[ ( s + 2\mathrm{i}q ) \, h_1 h_2 + x \left( h_1 h_2' - h_2 h_1' \right) \right] ,
+\]
+and $\Delta^{s+1} = x^{s+1} ( x + r_+ - r_- )^{s+1}$. Taking the limit $x\to 0$, with $h_1(r_+) = h_2(r_+) = 1$, we get $W_s [ R^{\Hor,{\rm in}}, R^{\Hor,{\rm out}} ] = (r_+-r_-)^{s+1} ( s + 2\mathrm{i}q )$.
+By (\ref{e:teu:R_hat_Frobenius}), the Wronskian of the solutions (\ref{e:teu:R_hat}) is obtained by multiplying by $(r_+-r_-)^{-s} \, e_0 \bar{e}_0 = (r_+-r_-)^{-s}$. Now, by (\ref{e:teu:OmegaH_kappa}) and (\ref{e:teu:q_k}), $r_+ - r_- = 4mr_+\kappa$ and $q \, (r_+-r_-) = K_+ = 2mr_+ k$,
+hence $(r_+-r_-) ( s + 2\mathrm{i}q ) = 4mr_+ ( s\kappa + \mathrm{i}k ) = 4\mathrm{i}mr_+ ( k - \mathrm{i}s\kappa )$.
+\end{proof}
+Note that the complex number $k - \mathrm{i}s\kappa$, which appears here, is the one whose square is the limit of the function $V$ at the horizon [Eq.~(\ref{e:teu:V_limits})]. It does not vanish, since $k\neq 0$.
+
+\begin{tlemma}{complex conjugation of the distinguished solutions}{teu:conj_map}
+For any solution $R$ of the radial equation for the spin weight $-s$ (with the separation constant $\lambda_{-s}$), the function
+\be \label{e:teu:def_conj_map}
+    \mathscr{J}_s R := \Delta^{-s} \, \bar{R}
+\ee
+is a solution of the radial equation for the spin weight $s$ (with the separation constant $\lambda_s$). The antilinear map $\mathscr{J}_s$ exchanges the ingoing and outgoing solutions:
+\be \label{e:teu:conj_map}
+    \begin{array}{ll}
+    \mathscr{J}_s \, \hat{R}_{-s}^{\Hor,{\rm in}} = \hat{R}_{s}^{\Hor,{\rm out}} , & \qquad \mathscr{J}_s \, \hat{R}_{-s}^{\Hor,{\rm out}} = \hat{R}_{s}^{\Hor,{\rm in}} , \\[1ex]
+    \mathscr{J}_s \, R_{-s}^{\infty,{\rm in}} = R_{s}^{\infty,{\rm out}} , & \qquad \mathscr{J}_s \, R_{-s}^{\infty,{\rm out}} = R_{s}^{\infty,{\rm in}} .
+    \end{array}
+\ee
+\end{tlemma}
+\begin{proof}
+The first statement is the last assertion of Property~\ref{p:teu:radial_sym}, applied with $s$ replaced by $-s$: the separation constant of $\Delta^{-s}\bar{R}$ is $\lambda_{-s} - 2s = \lambda_s$, by (\ref{e:teu:lambda_pm}).
+
+\emph{Horizon.} Let us denote by $h_1^{(-s)}$ and $h_2^{(-s)}$ the functions $h_1$ and $h_2$ of (\ref{e:teu:R_H}) for the spin weight $-s$, and by $h_1^{(s)}$ and $h_2^{(s)}$ those for the spin weight $s$. By (\ref{e:teu:R_hat_Frobenius}) for the spin weight $-s$, and since $q$ is real, $\hat{R}_{-s}^{\Hor,{\rm in}} = (r_+-r_-)^{s} \, e_0 \, x^{s-\mathrm{i}q} h_1^{(-s)}$, with $x = r - r_+$, so that
+\[
+    \mathscr{J}_s \, \hat{R}_{-s}^{\Hor,{\rm in}} = \bar{e}_0 \; x^{\mathrm{i}q} \left[ \left( \frac{r_+-r_-}{r-r_-} \right) ^s \overline{h_1^{(-s)}(r)} \right] .
+\]
+The function $r\mapsto\overline{h_1^{(-s)}(r)}$, defined for real $r$, is the sum of the power series in $x$ whose coefficients are the complex conjugates of those of $h_1^{(-s)}$; hence the function in square brackets is analytic at $r_+$, where it takes the value $1$.
+On the other hand, being a solution of the equation for the spin weight $s$, $\mathscr{J}_s \hat{R}_{-s}^{\Hor,{\rm in}}$ is a linear combination $b_1 \, x^{-s-\mathrm{i}q} h_1^{(s)} + b_2 \, x^{\mathrm{i}q} h_2^{(s)}$ of the two solutions (\ref{e:teu:R_H}) for that spin weight.
+If $b_1$ were not zero, the function $x^{-s-2\mathrm{i}q}$ would be the quotient of two functions analytic at $x=0$, the denominator being non-zero there; this is impossible, since $q$ is real and non-zero [the function $x^{-2\mathrm{i}q} = \exp( -2\mathrm{i}q\ln x )$ has no limit when $x\to 0^+$, so that $x^{-s-2\mathrm{i}q}$ is not of the form $x^n \times$ (analytic function), $n\in\mathbb{Z}$].
+Hence $b_1 = 0$ and, comparing the values of the analytic factors at $r_+$, $b_2 = \bar{e}_0$: by (\ref{e:teu:R_hat_Frobenius}), $\mathscr{J}_s \hat{R}_{-s}^{\Hor,{\rm in}} = \hat{R}_{s}^{\Hor,{\rm out}}$.
+In the same way, $\mathscr{J}_s \hat{R}_{-s}^{\Hor,{\rm out}} = e_0 \, x^{-s-\mathrm{i}q} \, [ (r-r_-)^{-s} \, \overline{h_2^{(-s)}(r)} ]$, where the function in square brackets is analytic at $r_+$ and takes the value $(r_+-r_-)^{-s}$ there; the same argument shows that it is the solution $\hat{R}_{s}^{\Hor,{\rm in}}$.
+
+\emph{Infinity.} By Property~\ref{p:teu:radial_inf}, $R_{-s}^{\infty,{\rm in}}$ has an asymptotic expansion to all orders, of the form $\mathrm{e}^{-\mathrm{i}\omega r} r^{-1-2\mathrm{i}m\omega} \sum_n a_n r^{-n}$. Its complex conjugate has the expansion $\mathrm{e}^{\mathrm{i}\omega r} r^{-1+2\mathrm{i}m\omega} \sum_n \bar{a}_n r^{-n}$,
+and $\Delta^{-s} = r^{-2s} ( 1 - 2m/r + a^2/r^2 )^{-s}$ is $r^{-2s}$ times a function analytic in $1/r$ at infinity. Therefore $\mathscr{J}_s R_{-s}^{\infty,{\rm in}}$, which is a solution of the equation for the spin weight $s$, has an asymptotic expansion to all orders of the form $\mathrm{e}^{\mathrm{i}\omega r} r^{-2s-1+2\mathrm{i}m\omega} \sum_n a'_n r^{-n}$,
+and it is equivalent to $\Delta^{-s} \, \mathrm{e}^{\mathrm{i}\omega r_*}/r \sim \mathrm{e}^{\mathrm{i}\omega r_*}/r^{2s+1}$. By the uniqueness statement of Property~\ref{p:teu:radial_inf}, it is the solution $R_{s}^{\infty,{\rm out}}$.
+The same argument applies to $\mathscr{J}_s R_{-s}^{\infty,{\rm out}} \sim \Delta^{-s} \, \mathrm{e}^{-\mathrm{i}\omega r_*}/r^{-2s+1} \sim \mathrm{e}^{-\mathrm{i}\omega r_*}/r$.
+\end{proof}
+
+\begin{tprop}{conserved sesquilinear form}{teu:sesqui}
+Let $R$ be a solution of the radial equation for the spin weight $s$ and $\tilde{R}$ a solution of the radial equation for the spin weight $-s$, with the separation constants $\lambda_s$ and $\lambda_{-s} = \lambda_s + 2s$. Then
+\be \label{e:teu:sesqui}
+    \encadre{ \mathscr{W}_s[R,\tilde{R}] := \Delta \left( R \, \derd{\bar{\tilde{R}}}{r} - \bar{\tilde{R}} \, \derd{R}{r} \right) - s \, \Delta' \, R \, \bar{\tilde{R}} = {\rm const} } ,
+\ee
+where $\Delta' = 2(r-m)$. Moreover $\mathscr{W}_s[R,\tilde{R}] = W_s[R,\mathscr{J}_s\tilde{R}]$.
+\end{tprop}
+\begin{proof}
+We have $\D ( \Delta^{-s} \bar{\tilde{R}} ) / \D r = \Delta^{-s} ( \bar{\tilde{R}}' - s \Delta' \bar{\tilde{R}} / \Delta )$, hence
+\[
+    W_s[R,\mathscr{J}_s\tilde{R}] = \Delta^{s+1} \left[ R \, \Delta^{-s} \left( \bar{\tilde{R}}' - \frac{s\Delta'}{\Delta} \, \bar{\tilde{R}} \right) - \Delta^{-s} \, \bar{\tilde{R}} \, R' \right] = \Delta \left( R \, \bar{\tilde{R}}' - \bar{\tilde{R}} \, R' \right) - s \, \Delta' R \, \bar{\tilde{R}} .
+\]
+By Lemma~\ref{p:teu:conj_map}, $\mathscr{J}_s\tilde{R}$ is a solution of the same equation as $R$, and the result follows from Property~\ref{p:teu:Wronskian}.
+\end{proof}
+The form $\mathscr{W}_s$ is linear in $R$ and antilinear in $\tilde{R}$: it is a \emph{sesquilinear pairing} between the solutions of the radial equations for the spin weights $s$ and $-s$. For $s=0$, $\mathscr{W}_0[R,R] = - 2\mathrm{i} \, \Delta \, \mathrm{Im} ( \bar{R} R' )$ is the familiar conserved ``current'' of a Schr\"odinger-type equation with a real potential.
+Evaluating $\mathscr{W}_s$ and $W_s$ on the solutions ``in'' and ``up'' at both ends of the interval $(r_+,+\infty)$ yields all the relations between their amplitudes:
+
+\begin{tprop}{relations between the amplitudes of the ``in'' and ``up'' solutions}{teu:amplitudes}
+Let $\omega$ be real, with $\omega\neq 0$ and $k = \omega - \mm\Omega_{\Hor} \neq 0$, and let $\lambda_s$ and $\lambda_{-s} = \lambda_s + 2s$ be real. The amplitudes (\ref{e:teu:R_in})-(\ref{e:teu:R_up}) for the spin weights $s$ and $-s$ obey
+\begin{align}
+    & \omega \, B_s^{\rm inc} = 2mr_+ ( k - \mathrm{i}s\kappa ) \; C_s^{\rm up} , \label{e:teu:B_C_up} \\
+    & \omega \, B_s^{\rm ref} = - 2mr_+ ( k - \mathrm{i}s\kappa ) \; \overline{C_{-s}^{\rm ref}} , \label{e:teu:B_C_ref} \\
+    & \omega \left( B_s^{\rm inc} \, \overline{B_{-s}^{\rm inc}} - B_s^{\rm ref} \, \overline{B_{-s}^{\rm ref}} \right) = 2mr_+ ( k - \mathrm{i}s\kappa ) , \label{e:teu:cons_in} \\
+    & 2mr_+ ( k - \mathrm{i}s\kappa ) \left( C_s^{\rm up} \, \overline{C_{-s}^{\rm up}} - C_s^{\rm ref} \, \overline{C_{-s}^{\rm ref}} \right) = \omega . \label{e:teu:cons_up}
+\end{align}
+\end{tprop}
+\begin{proof}
+Each relation is obtained by evaluating a constant in two ways, by means of the expressions (\ref{e:teu:in_up_hat}), of Lemma~\ref{p:teu:conj_map} and of the bilinearity and antisymmetry of $W_s$; the values (\ref{e:teu:W_basis}) are denoted by $w_\infty := 2\mathrm{i}\omega$ and $w_{\Hor} := 4\mathrm{i}mr_+ ( k - \mathrm{i}s\kappa )$.
+
+\emph{Relation (\ref{e:teu:B_C_up}).} Consider $W_s [ R_s^{\rm in}, R_s^{\rm up} ]$. With the expressions adapted to infinity, it is equal to $W_s [ B_s^{\rm inc} R_s^{\infty,{\rm in}} + B_s^{\rm ref} R_s^{\infty,{\rm out}} , R_s^{\infty,{\rm out}} ] = B_s^{\rm inc} \, w_\infty$;
+with the expressions adapted to the horizon, to $W_s [ \hat{R}_s^{\Hor,{\rm in}} , C_s^{\rm up} \hat{R}_s^{\Hor,{\rm out}} + C_s^{\rm ref} \hat{R}_s^{\Hor,{\rm in}} ] = C_s^{\rm up} \, w_{\Hor}$. Hence $2\mathrm{i}\omega B_s^{\rm inc} = 4\mathrm{i}mr_+ ( k - \mathrm{i}s\kappa ) C_s^{\rm up}$.
+
+\emph{Relation (\ref{e:teu:cons_in}).} Consider $\mathscr{W}_s [ R_s^{\rm in}, R_{-s}^{\rm in} ] = W_s [ R_s^{\rm in}, \mathscr{J}_s R_{-s}^{\rm in} ]$. By (\ref{e:teu:conj_map}) and the antilinearity of $\mathscr{J}_s$,
+\[
+    \mathscr{J}_s R_{-s}^{\rm in} = \hat{R}_{s}^{\Hor,{\rm out}} = \overline{B_{-s}^{\rm inc}} \; R_{s}^{\infty,{\rm out}} + \overline{B_{-s}^{\rm ref}} \; R_{s}^{\infty,{\rm in}} .
+\]
+At the horizon, the constant is thus $W_s [ \hat{R}_s^{\Hor,{\rm in}} , \hat{R}_s^{\Hor,{\rm out}} ] = w_{\Hor}$; at infinity, it is
+\[
+    W_s\left[ B_s^{\rm inc} R_s^{\infty,{\rm in}} + B_s^{\rm ref} R_s^{\infty,{\rm out}} , \; \overline{B_{-s}^{\rm inc}} \, R_{s}^{\infty,{\rm out}} + \overline{B_{-s}^{\rm ref}} \, R_{s}^{\infty,{\rm in}} \right] = \left( B_s^{\rm inc} \, \overline{B_{-s}^{\rm inc}} - B_s^{\rm ref} \, \overline{B_{-s}^{\rm ref}} \right) w_\infty .
+\]
+
+\emph{Relation (\ref{e:teu:cons_up}).} Consider $\mathscr{W}_s [ R_s^{\rm up}, R_{-s}^{\rm up} ]$. By (\ref{e:teu:conj_map}), $\mathscr{J}_s R_{-s}^{\rm up} = R_s^{\infty,{\rm in}} = \overline{C_{-s}^{\rm up}} \, \hat{R}_s^{\Hor,{\rm in}} + \overline{C_{-s}^{\rm ref}} \, \hat{R}_s^{\Hor,{\rm out}}$.
+At infinity, the constant is $W_s [ R_s^{\infty,{\rm out}} , R_s^{\infty,{\rm in}} ] = - w_\infty$; at the horizon, it is
+\[
+    W_s\left[ C_s^{\rm up} \hat{R}_s^{\Hor,{\rm out}} + C_s^{\rm ref} \hat{R}_s^{\Hor,{\rm in}} , \; \overline{C_{-s}^{\rm up}} \, \hat{R}_s^{\Hor,{\rm in}} + \overline{C_{-s}^{\rm ref}} \, \hat{R}_s^{\Hor,{\rm out}} \right] = \left( C_s^{\rm ref} \, \overline{C_{-s}^{\rm ref}} - C_s^{\rm up} \, \overline{C_{-s}^{\rm up}} \right) w_{\Hor} .
+\]
+Hence $4\mathrm{i}mr_+ ( k - \mathrm{i}s\kappa ) ( C_s^{\rm up} \overline{C_{-s}^{\rm up}} - C_s^{\rm ref} \overline{C_{-s}^{\rm ref}} ) = 2\mathrm{i}\omega$.
+
+\emph{Relation (\ref{e:teu:B_C_ref}).} Consider finally $\mathscr{W}_s [ R_s^{\rm in}, R_{-s}^{\rm up} ] = W_s [ R_s^{\rm in}, R_s^{\infty,{\rm in}} ]$. At infinity, it is equal to $B_s^{\rm ref} \, W_s [ R_s^{\infty,{\rm out}}, R_s^{\infty,{\rm in}} ] = - B_s^{\rm ref} \, w_\infty$;
+at the horizon, to $W_s [ \hat{R}_s^{\Hor,{\rm in}} , \overline{C_{-s}^{\rm up}} \, \hat{R}_s^{\Hor,{\rm in}} + \overline{C_{-s}^{\rm ref}} \, \hat{R}_s^{\Hor,{\rm out}} ] = \overline{C_{-s}^{\rm ref}} \, w_{\Hor}$.
+\end{proof}
+
+Relations (\ref{e:teu:B_C_up}) and (\ref{e:teu:B_C_ref}) express the amplitudes of the ``up'' solutions in terms of those of the ``in'' solutions; substituting them into (\ref{e:teu:cons_up}), one recovers (\ref{e:teu:cons_in}), so that only three of the four relations are independent.
+In particular, (\ref{e:teu:B_C_up}) shows that $B_s^{\rm inc} = 0$ iff $C_s^{\rm up} = 0$, both conditions meaning that $R_s^{\rm in}$ and $R_s^{\rm up}$ are proportional.
+These relations hold for any integer $s$, hence for the electromagnetic perturbations ($s=\pm 1$) as well. For $s=0$, they involve a single equation:
+\be \label{e:teu:cons_scalar}
+    \encadre{ |B_0^{\rm inc}|^2 - |B_0^{\rm ref}|^2 = \frac{2mr_+ k}{\omega} , \qquad |C_0^{\rm up}|^2 - |C_0^{\rm ref}|^2 = \frac{\omega}{2mr_+ k} } \qquad (s=0) .
+\ee
+For $a=0$, $k=\omega$ and, the radial function being $R = Y/r$, where $Y$ obeys an equation of the form (\ref{e:ode:Schrodinger}) (Property~\ref{p:teu:Schrodinger}), the first relation is the conservation relation (\ref{e:psc:A_in_out}) of the Schwarzschild black hole:
+$Y = r R_0^{\rm in}$ behaves as $2m \, \mathrm{e}^{-\mathrm{i}\omega r_*}$ at the horizon and as $B_0^{\rm inc} \mathrm{e}^{-\mathrm{i}\omega r_*} + B_0^{\rm ref} \mathrm{e}^{\mathrm{i}\omega r_*}$ at infinity, and $2mr_+ k/\omega = (2m)^2$.
+For $a\neq 0$, a new feature appears: the right-hand sides of (\ref{e:teu:cons_scalar}) are negative when $\omega$ and $k$ have opposite signs, i.e. when
+\be \label{e:teu:superradiant}
+    \encadre{ \omega \left( \omega - \mm\Omega_{\Hor} \right) < 0 } ,
+\ee
+which means $0 < \omega < \mm\Omega_{\Hor}$ for $\omega>0$. Then $|B_0^{\rm ref}| > |B_0^{\rm inc}|$: the reflected wave has a larger amplitude than the incident one. This is the phenomenon of \defin{superradiance}\index{superradiance}, to which Chap.~\fwdref{s:sup}{8} is devoted; its interpretation in terms of energy is given below.
+
+\subsection{Energy and angular-momentum fluxes of the scalar field} \label{s:teu:flux_scalar}
+
+Let $\Phi$ be a real massless scalar field on the Kerr spacetime, solution of $\Box\Phi = 0$. Its energy-momentum tensor is given by (\ref{e:lin:T_scalar}) with $\mu_{\rm s} = 0$, and the Killing vectors $\w{\xi} = \wpar_t$ and $\w{\eta} = \wpar_\ph$ generate the two conserved currents of Sec.~\ref{s:lin:Killing_currents}:
+\be \label{e:teu:currents}
+    P^\alpha := - T^{\alpha}_{\ \, \mu} \, \xi^\mu \quad\mbox{(energy current)} , \qquad M^\alpha := T^{\alpha}_{\ \, \mu} \, \eta^\mu \quad\mbox{(angular-momentum current)} .
+\ee
+In the Boyer-Lindquist coordinates, the determinant of the metric is $g = - \rho^4 \sin^2\th$, so that the conservation law $\nabla_\mu P^\mu = 0$ reads $\partial_\mu ( \rho^2 \sin\th \, P^\mu ) = 0$. Integrating over the domain $t_1\leq t\leq t_2$, $r_1\leq r\leq r_2$, $0\leq\th\leq\pi$, $0\leq\ph\leq 2\pi$ (the terms in $\partial_\th$ and $\partial_\ph$ do not contribute, since $\rho^2\sin\th \, P^\th$ vanishes at $\th=0$ and $\th=\pi$ and $P^\ph$ is periodic in $\ph$), we get
+\be \label{e:teu:energy_balance}
+    E(t_2) - E(t_1) = - \int_{t_1}^{t_2} \left[ \mathcal{F}_E(t,r_2) - \mathcal{F}_E(t,r_1) \right] \D t ,
+\ee
+where
+\[
+    E(t) := \int_{r_1}^{r_2} \!\! \int_0^\pi \!\! \int_0^{2\pi} P^t \, \rho^2 \sin\th \, \D r \, \D\th \, \D\ph \qand \mathcal{F}_E(t,r) := \int_0^\pi \!\! \int_0^{2\pi} P^r \, \rho^2 \sin\th \, \D\th \, \D\ph
+\]
+are respectively the energy of the field contained between the spheres of radii $r_1$ and $r_2$ at the time $t$ and the \defin{energy flux} through the sphere of radius $r$, i.e. the energy that crosses this sphere towards increasing $r$ per unit of the coordinate $t$.
+The same holds for the angular momentum, with $\mathcal{F}_L(t,r)$ defined by replacing $P^r$ by $M^r$.
+Since the inverse metric has no component $g^{r\mu}$ with $\mu\neq r$ and $g^{rr} = \Delta/\rho^2$ [\IEq{e:ker:inv_met_BL}], and since $\delta^r_{\ \, t} = \delta^r_{\ \, \ph} = 0$, (\ref{e:lin:T_scalar}) gives
+\be \label{e:teu:Pr_Mr}
+    \rho^2 P^r = - \Delta \; \partial_r\Phi \; \partial_t\Phi , \qquad \rho^2 M^r = \Delta \; \partial_r\Phi \; \partial_\ph\Phi .
+\ee
+
+\paragraph{Flux through the horizon.} The Boyer-Lindquist coordinates are singular on $\Hor$, but the above considerations are easily transposed to the advanced Kerr coordinates $(v,r,\th,\tph)$, which are regular there.
+The change of coordinates (\ref{e:teu:Kerr_coord}) has a unit Jacobian determinant (its Jacobian matrix is triangular, with unit diagonal elements), so that the determinant of the metric is the same function, and the component $P^r = \langle \dd r, \w{P} \rangle$ is the same in both coordinate systems, the coordinate $r$ being common to them.
+Hence $\partial_\mu ( \rho^2 \sin\th \, P^\mu ) = 0$ in the advanced Kerr coordinates as well and, integrating over $v_1\leq v\leq v_2$, $r_+\leq r\leq r_1$, we get the analogue of (\ref{e:teu:energy_balance}), which involves the flux $\mathcal{F}_E$ through the sphere $r=r_1$ and the quantity
+\be \label{e:teu:flux_H}
+    - \int_0^\pi \!\! \int_0^{2\pi} \left. P^r \, \rho^2 \right| _{r=r_+} \sin\th \, \D\th \, \D\tph ,
+\ee
+which is the energy that crosses the event horizon, towards the black hole, per unit of $v$. If $\Phi$ is smooth in the vicinity of $\Hor$, this quantity is the limit for $r\to r_+$ of $- \mathcal{F}_E$ (expressed in terms of $v$).
+
+\begin{tprop}{energy and angular momentum fluxes of a scalar mode}{teu:flux_scalar}
+Let $\omega$ be real, with $\omega\neq 0$ and $k\neq 0$, let $S = {}_{0}S_{\ell\mm}^{a\omega}$ be the spheroidal harmonic normalized by (\ref{e:teu:normalization_S}), let $R$ be a solution of the radial equation for $s=0$ with the corresponding separation constant $\lambda = {}_{0}\lambda_{\ell\mm}$, and consider the real scalar field
+\be \label{e:teu:Phi_mode}
+    \Phi = \mathrm{Re} \left[ \mathrm{e}^{-\mathrm{i}\omega t} \, \mathrm{e}^{\mathrm{i}\mm\ph} \, R(r) \, S(\th) \right] .
+\ee
+\begin{enumerate}
+\item The averages over a period $2\pi/|\omega|$ of the fluxes of energy and angular momentum through the sphere of radius $r$ are independent of $r$ and are given by
+\be \label{e:teu:flux_scalar}
+    \encadre{ \langle \mathcal{F}_E \rangle = \pi \, \omega \, \Delta \; \mathrm{Im} \left( \bar{R} \, \derd{R}{r} \right) = \frac{\mathrm{i}\pi\omega}{2} \; \mathscr{W}_0[R,R] , \qquad \langle \mathcal{F}_L \rangle = \frac{\mm}{\omega} \, \langle \mathcal{F}_E \rangle } .
+\ee
+\item For $R = R_0^{\rm in}$, the field is smooth on the future event horizon and
+\be \label{e:teu:power_scalar}
+    \encadre{ \langle \mathcal{F}_E \rangle = \pi\omega^2 \left( |B_0^{\rm ref}|^2 - |B_0^{\rm inc}|^2 \right) = - 2\pi \, m r_+ \, \omega \, k } .
+\ee
+Accordingly, $P_{\rm inc} := \pi\omega^2 |B_0^{\rm inc}|^2$ is the power carried by the incident wave, $P_{\rm ref} := \pi\omega^2 |B_0^{\rm ref}|^2$ the power carried by the reflected wave and
+\be \label{e:teu:P_hole_scalar}
+    P_{\Hor} := 2\pi \, m r_+ \, \omega \left( \omega - \mm\Omega_{\Hor} \right) = P_{\rm inc} - P_{\rm ref}
+\ee
+is the energy that crosses the event horizon, towards the black hole, per unit of the advanced time $v$, on average. The angular momentum that crosses the horizon per unit of $v$ is $(\mm/\omega) P_{\Hor}$.
+\end{enumerate}
+\end{tprop}
+\begin{proof}
+\emph{1.} If $f = \mathrm{Re} ( \alpha \, \mathrm{e}^{-\mathrm{i}\omega t} )$ and $g = \mathrm{Re} ( \beta \, \mathrm{e}^{-\mathrm{i}\omega t} )$, where $\alpha$ and $\beta$ are complex numbers, then
+$fg = \frac{1}{4} ( \alpha\bar\beta + \bar\alpha\beta + \alpha\beta \, \mathrm{e}^{-2\mathrm{i}\omega t} + \bar\alpha\bar\beta \, \mathrm{e}^{2\mathrm{i}\omega t} )$, whose average over a period is $\langle fg \rangle = \frac{1}{2} \mathrm{Re} ( \alpha\bar\beta )$.
+Let $\psi := \mathrm{e}^{-\mathrm{i}\omega t} \mathrm{e}^{\mathrm{i}\mm\ph} R S$. We have $\partial_r\Phi = \mathrm{Re} ( \mathrm{e}^{-\mathrm{i}\omega t} \mathrm{e}^{\mathrm{i}\mm\ph} R' S )$, $\partial_t\Phi = \mathrm{Re} ( - \mathrm{i}\omega \psi )$ and $\partial_\ph\Phi = \mathrm{Re} ( \mathrm{i}\mm \psi )$, hence, $S$ being real,
+\begin{align*}
+    \langle \partial_r\Phi \, \partial_t\Phi \rangle & = \frac{S^2}{2} \, \mathrm{Re} \left( \mathrm{i}\omega \, R' \bar{R} \right) = - \frac{\omega}{2} \, S^2 \; \mathrm{Im} ( \bar{R} R' ) , \\
+    \langle \partial_r\Phi \, \partial_\ph\Phi \rangle & = \frac{S^2}{2} \, \mathrm{Re} \left( - \mathrm{i}\mm \, R' \bar{R} \right) = \frac{\mm}{2} \, S^2 \; \mathrm{Im} ( \bar{R} R' ) .
+\end{align*}
+Substituting into (\ref{e:teu:Pr_Mr}) and integrating over the sphere, with $\int_0^\pi S^2 \sin\th \, \D\th = 1$, we get $\langle \mathcal{F}_E \rangle = \pi\omega\Delta \, \mathrm{Im} ( \bar{R} R' )$ and $\langle \mathcal{F}_L \rangle = \pi\mm\Delta \, \mathrm{Im} ( \bar{R} R' )$.
+The second expression of $\langle \mathcal{F}_E \rangle$ follows from $\mathscr{W}_0[R,R] = \Delta ( R\bar{R}' - \bar{R} R' ) = - 2\mathrm{i} \Delta \, \mathrm{Im} ( \bar{R} R' )$, and the independence of $r$ from Property~\ref{p:teu:sesqui} (for $s=0$, $\lambda_{-s} = \lambda_s$ and $R$ can be paired with itself).
+
+\emph{2.} The smoothness on $\Hor$ is Property~\ref{p:teu:radial_H}: by (\ref{e:teu:mode_Kerr}), $\psi = \mathrm{e}^{-\mathrm{i}\omega v} \mathrm{e}^{\mathrm{i}\mm\tph} S(\th)$ times a function of $r$ analytic at $r_+$.
+By the proof of Property~\ref{p:teu:amplitudes}, $\mathscr{W}_0 [ R_0^{\rm in}, R_0^{\rm in} ] = w_{\Hor} = 4\mathrm{i}mr_+ k$ and $\mathscr{W}_0 [ R_0^{\rm in}, R_0^{\rm in} ] = 2\mathrm{i}\omega ( |B_0^{\rm inc}|^2 - |B_0^{\rm ref}|^2 )$, whence (\ref{e:teu:power_scalar}).
+Let us check the interpretation of the two terms at infinity: for a purely ingoing wave, $R = b \, R_0^{\infty,{\rm in}} \sim b \, \mathrm{e}^{-\mathrm{i}\omega r_*}/r$ with $b\in\mathbb{C}$, one has $\Delta \, \mathrm{Im} ( \bar{R} R' ) \to - \omega |b|^2$, hence $\langle \mathcal{F}_E \rangle = - \pi\omega^2 |b|^2$: the energy flows towards decreasing $r$, at the rate $\pi\omega^2 |b|^2$;
+for a purely outgoing wave, $R = b \, R_0^{\infty,{\rm out}}$, $\langle \mathcal{F}_E \rangle = + \pi\omega^2 |b|^2$. For $R = R_0^{\rm in}$, the cross terms between the incident and reflected waves do not contribute to the constant $\langle \mathcal{F}_E \rangle$, by (\ref{e:teu:power_scalar}).
+Finally, the average over $t$ at fixed $r$ coincides with the average over $v = t + r_*(r)$ at fixed $r$, and the energy that crosses the horizon per unit of $v$ is, by (\ref{e:teu:flux_H}) and the continuity at $r_+$, $- \langle \mathcal{F}_E \rangle = 2\pi mr_+\omega k$. The statement about the angular momentum follows from (\ref{e:teu:flux_scalar}).
+\end{proof}
+
+The identity (\ref{e:teu:cons_scalar}), multiplied by $\pi\omega^2$, is thus the \emph{conservation of energy}: the incident power is the sum of the reflected power and of the power that crosses the horizon. In what follows, we admit that the energy and the angular momentum that cross the horizon result in equal changes $\delta M$ and $\delta J$ of the mass and angular momentum of the black hole, as for the absorption of a particle [\IEq{e:evo:dM_E_dJ_L}]; the scalar field being a test field, this statement goes beyond the linear theory considered here. Three comments are in order.
+\begin{itemize}
+\item \emph{Sign of the absorbed energy.} $P_{\Hor}$ has the sign of $\omega k = \omega ( \omega - \mm\Omega_{\Hor} )$. For a non-rotating black hole, it is positive. For $a\neq 0$, it is negative in the superradiant regime (\ref{e:teu:superradiant}):
+the black hole then \emph{loses} energy (with the identification admitted above), which is carried away by the reflected wave, $P_{\rm ref} > P_{\rm inc}$. That a negative energy can flow into the black hole is possible because the Killing vector $\w{\xi}$ is spacelike in the ergoregion, which contains the horizon in its closure (\ISec{s:ker:ergoregion}): the ``energy density'' $\w{T}(\w{u},\w{\xi})$ of (\ref{e:teu:currents}) need not be positive there.
+This is the wave analogue of the Penrose process (\ISec{s:gek:Penrose_proc}).
+\item \emph{Energy and angular momentum.} The fluxes of angular momentum and energy are in the ratio $\mm/\omega$, as for a collection of quanta of energy $\hbar\omega$ and angular momentum $\hbar\mm$ about the rotation axis.
+With $\delta M = P_{\Hor} \, \delta v$ and $\delta J = (\mm/\omega) P_{\Hor} \, \delta v$, we get
+\be \label{e:teu:first_law_check}
+    \delta M - \Omega_{\Hor} \, \delta J = \frac{k}{\omega} \, P_{\Hor} \, \delta v = 2\pi \, m r_+ \, k^2 \, \delta v > 0 ,
+\ee
+whatever the sign of $\omega k$. By the first law \IEq{e:evo:mass_variation_Kerr}, $\delta A = (8\pi/\kappa) ( \delta M - \Omega_{\Hor} \delta J )$, the area of the horizon thus increases, even when the mass decreases, in agreement with the area theorem (\IProp{p:evo:area_thm}).
+Note that the same combination, $E - \Omega_{\Hor} L \geq 0$, governs the absorption of a particle by the black hole (\IProp{p:evo:area_law_Kerr}). We shall return to this point in Chap.~\fwdref{s:sup}{8}.
+\item \emph{Non-superradiant real frequencies are not quasinormal.} If $\omega k > 0$, (\ref{e:teu:cons_scalar}) implies $|B_0^{\rm inc}|^2 \geq 2mr_+ k/\omega > 0$: the solution regular on the future horizon is never purely outgoing at infinity. In the superradiant regime, this conclusion cannot be drawn from (\ref{e:teu:cons_scalar}) alone.
+That $B_0^{\rm inc}\neq 0$ nevertheless holds for all real frequencies $\omega\neq 0$, when $\lambda$ is the separation constant ${}_{0}\lambda_{\ell\mm}$, is a much deeper result\stated\ \cite{Whiti89,Shlap15}, which will be discussed in Chap.~\fwdref{s:sup}{8}.
+\end{itemize}
+
+\subsection{Conservation relations for the gravitational perturbations} \label{s:teu:cons_grav}
+
+For $s = \pm 2$, the relations of Property~\ref{p:teu:amplitudes} mix the amplitudes of the two spin weights. The Teukolsky-Starobinsky identities provide the missing link. We use the notations of Sec.~\ref{s:teu:TS}: $\lbar = \lambda_{-2} = \lambda_2 + 4$, and $\mathfrak{C}$ is the Starobinsky constant (\ref{e:teu:Starobinsky_C}).
+
+\begin{tprop}{relations between the amplitudes for $s=2$ and $s=-2$}{teu:TS_amplitudes}
+Let $\omega$ be real, with $\omega\neq 0$ and $k\neq 0$, and let $\lbar$ be real. Then
+\be \label{e:teu:TS_in_up}
+    \encadre{ ( \mathcal{D}_0^+ )^4 \, R_{-2}^{\rm in} = \mathcal{N} \, R_{2}^{\rm in} , \qquad ( \mathcal{D}_0^+ )^4 \, R_{-2}^{\rm up} = \frac{\mathfrak{C}}{16\omega^4} \, R_{2}^{\rm up} } ,
+\ee
+where
+\be \label{e:teu:def_N}
+    \encadre{ \mathcal{N} := (r_+-r_-)^4 \, \Gamma = 16 \, (2mr_+)^4 \; k \, ( k + 2\mathrm{i}\kappa ) ( k^2 + \kappa^2 ) } ,
+\ee
+and the amplitudes (\ref{e:teu:R_in})-(\ref{e:teu:R_up}) for the two spin weights are related by
+\be \label{e:teu:TS_B_C}
+    \begin{array}{ll}
+    \displaystyle \mathcal{N} \, B_2^{\rm inc} = 16\omega^4 \, B_{-2}^{\rm inc} , & \qquad \displaystyle \mathcal{N} \, B_2^{\rm ref} = \frac{\mathfrak{C}}{16\omega^4} \, B_{-2}^{\rm ref} , \\[2ex]
+    \displaystyle \bar{\mathcal{N}} \, C_2^{\rm up} = 16\omega^4 \, C_{-2}^{\rm up} , & \qquad \displaystyle \mathcal{N} \, C_{-2}^{\rm ref} = \frac{\mathfrak{C}}{16\omega^4} \, C_{2}^{\rm ref} .
+    \end{array}
+\ee
+\end{tprop}
+\begin{proof}
+By (\ref{e:teu:R_hat_Frobenius}), $R_{s}^{\rm in} = \hat{R}_s^{\Hor,{\rm in}} = (r_+-r_-)^{-s} e_0 \, R_s^{\Hor,{\rm in}}$, where $R_s^{\Hor,{\rm in}}$ is normalized as in Property~\ref{p:teu:TS_basis}. The first relation (\ref{e:teu:TS_H}), divided by $\Delta^2$, gives then
+\[
+    ( \mathcal{D}_0^+ )^4 R_{-2}^{\rm in} = (r_+-r_-)^{2} e_0 \, \Gamma \, R_2^{\Hor,{\rm in}} = (r_+-r_-)^{4} \, \Gamma \, R_2^{\rm in} .
+\]
+The second expression of $\mathcal{N}$ follows from (\ref{e:teu:def_Gamma}), $r_+-r_- = 4mr_+\kappa$ and $\mathrm{i}k ( 2\kappa - \mathrm{i}k ) = k ( k + 2\mathrm{i}\kappa )$.
+Since $R_{-2}^{\rm up} = R_{-2}^{\infty,{\rm out}}$ and $R_{2}^{\rm up} = R_{2}^{\infty,{\rm out}}$, the second relation (\ref{e:teu:TS_in_up}) is the last relation (\ref{e:teu:TS_inf}), divided by $\Delta^2$.
+Let us now apply the linear operator $( \mathcal{D}_0^+ )^4$ to $R_{-2}^{\rm in} = B_{-2}^{\rm inc} R_{-2}^{\infty,{\rm in}} + B_{-2}^{\rm ref} R_{-2}^{\infty,{\rm out}}$; by (\ref{e:teu:TS_inf}),
+\[
+    \mathcal{N} \left( B_{2}^{\rm inc} R_{2}^{\infty,{\rm in}} + B_{2}^{\rm ref} R_{2}^{\infty,{\rm out}} \right) = 16\omega^4 \, B_{-2}^{\rm inc} \, R_{2}^{\infty,{\rm in}} + \frac{\mathfrak{C}}{16\omega^4} \, B_{-2}^{\rm ref} \, R_{2}^{\infty,{\rm out}} ,
+\]
+whence the first two relations (\ref{e:teu:TS_B_C}), the solutions $R_{2}^{\infty,{\rm in}}$ and $R_{2}^{\infty,{\rm out}}$ being linearly independent. Likewise, by (\ref{e:teu:R_hat_Frobenius}), $\hat{R}_{s}^{\Hor,{\rm out}} = \bar{e}_0 R_s^{\Hor,{\rm out}}$ for both spin weights,
+so that the second relation (\ref{e:teu:TS_H}) reads $( \mathcal{D}_0^+ )^4 \hat{R}_{-2}^{\Hor,{\rm out}} = ( \mathfrak{C}/\bar{\mathcal{N}} ) \, \hat{R}_{2}^{\Hor,{\rm out}}$; applying $( \mathcal{D}_0^+ )^4$ to $R_{-2}^{\rm up} = C_{-2}^{\rm up} \hat{R}_{-2}^{\Hor,{\rm out}} + C_{-2}^{\rm ref} \hat{R}_{-2}^{\Hor,{\rm in}}$, we get
+\[
+    \frac{\mathfrak{C}}{16\omega^4} \left( C_{2}^{\rm up} \hat{R}_{2}^{\Hor,{\rm out}} + C_{2}^{\rm ref} \hat{R}_{2}^{\Hor,{\rm in}} \right) = \frac{\mathfrak{C}}{\bar{\mathcal{N}}} \, C_{-2}^{\rm up} \, \hat{R}_{2}^{\Hor,{\rm out}} + \mathcal{N} \, C_{-2}^{\rm ref} \, \hat{R}_{2}^{\Hor,{\rm in}} ,
+\]
+whence the fourth relation (\ref{e:teu:TS_B_C}) and, when $\mathfrak{C}\neq 0$, the third one. If $\mathfrak{C} = 0$, the relation between $C_2^{\rm up}$ and $C_{-2}^{\rm up}$ follows from (\ref{e:teu:B_C_up}), written for $s=2$ and $s=-2$, and from the first relation (\ref{e:teu:TS_B_C}), since $( k + 2\mathrm{i}\kappa ) \bar{\mathcal{N}} = ( k - 2\mathrm{i}\kappa ) \mathcal{N}$.
+\end{proof}
+
+\begin{tprop}{conservation relations for $s=\pm 2$}{teu:cons_grav}
+Let $\omega$ be real, with $\omega\neq 0$ and $k\neq 0$, and let $\lbar$ be real, with $\mathfrak{C}\neq 0$ (which holds if $\lbar$ is the separation constant of a spheroidal harmonic, for then $\mathfrak{C}>0$ by Property~\ref{p:teu:TS_angular}). The amplitudes of the solutions $R_{2}^{\rm in}$ and $R_{-2}^{\rm in}$ obey
+\begin{align}
+    & \frac{|B_2^{\rm inc}|^2}{16\omega^4} - \frac{16\omega^4}{\mathfrak{C}} \, |B_2^{\rm ref}|^2 = \frac{1}{16 \, (2mr_+)^3 \; \omega \, k \, ( k^2 + \kappa^2 )} , \label{e:teu:cons_p2} \\
+    & 16\omega^4 \, |B_{-2}^{\rm inc}|^2 - \frac{\mathfrak{C}}{16\omega^4} \, |B_{-2}^{\rm ref}|^2 = \frac{16 \, (2mr_+)^5 \; k \, ( k^2 + \kappa^2 ) ( k^2 + 4\kappa^2 )}{\omega} , \label{e:teu:cons_m2}
+\end{align}
+and those of the solution $R_{2}^{\rm up}$ obey
+\be \label{e:teu:cons_up2}
+    (2mr_+)^5 \; k \, ( k^2 + \kappa^2 ) ( k^2 + 4\kappa^2 ) \; |C_2^{\rm up}|^2 - \frac{\mathfrak{C}}{256 \, (2mr_+)^3 \; k \, ( k^2 + \kappa^2 )} \, |C_2^{\rm ref}|^2 = \omega^5 .
+\ee
+Consequently, the quantity
+\be \label{e:teu:reflectivity}
+    \encadre{ \mathsf{R} := \frac{256 \, \omega^8}{\mathfrak{C}} \left| \frac{B_2^{\rm ref}}{B_2^{\rm inc}} \right| ^2 = \frac{\mathfrak{C}}{256 \, \omega^8} \left| \frac{B_{-2}^{\rm ref}}{B_{-2}^{\rm inc}} \right| ^2 } ,
+\ee
+which is defined when $B_2^{\rm inc}\neq 0$, obeys
+\be \label{e:teu:one_minus_R}
+    \encadre{ 1 - \mathsf{R} = \frac{\omega^3}{(2mr_+)^3 \; k \, ( k^2 + \kappa^2 ) \; |B_2^{\rm inc}|^2} = \frac{(2mr_+)^5 \; k \, ( k^2 + \kappa^2 ) ( k^2 + 4\kappa^2 )}{\omega^5 \; |B_{-2}^{\rm inc}|^2} } .
+\ee
+\end{tprop}
+\begin{proof}
+By the complex conjugates of the first two relations (\ref{e:teu:TS_B_C}), $\mathfrak{C}$ being real, we have $\overline{B_{-2}^{\rm inc}} = \bar{\mathcal{N}} \, \overline{B_{2}^{\rm inc}} / (16\omega^4)$ and
+$\overline{B_{-2}^{\rm ref}} = 16\omega^4 \, \bar{\mathcal{N}} \, \overline{B_{2}^{\rm ref}} / \mathfrak{C}$. Substituting into (\ref{e:teu:cons_in}) for $s=2$, we get
+\[
+    \omega \, \bar{\mathcal{N}} \left( \frac{|B_2^{\rm inc}|^2}{16\omega^4} - \frac{16\omega^4}{\mathfrak{C}} \, |B_2^{\rm ref}|^2 \right) = 2mr_+ ( k - 2\mathrm{i}\kappa ) .
+\]
+By (\ref{e:teu:def_N}), $\bar{\mathcal{N}} = 16 (2mr_+)^4 k ( k - 2\mathrm{i}\kappa ) ( k^2 + \kappa^2 )$: the complex factor $k - 2\mathrm{i}\kappa$ cancels and (\ref{e:teu:cons_p2}) follows.
+Expressing in (\ref{e:teu:cons_p2}) the amplitudes for $s=2$ in terms of those for $s=-2$, by means of $|B_2^{\rm inc}|^2 = 256\omega^8 |B_{-2}^{\rm inc}|^2/|\mathcal{N}|^2$ and $|B_2^{\rm ref}|^2 = \mathfrak{C}^2 |B_{-2}^{\rm ref}|^2/(256\omega^8 |\mathcal{N}|^2)$, and multiplying by
+$|\mathcal{N}|^2 = 256 \, (2mr_+)^8 \, k^2 ( k^2 + 4\kappa^2 ) ( k^2 + \kappa^2 )^2$, we get (\ref{e:teu:cons_m2}).
+In the same way, the complex conjugates of the last two relations (\ref{e:teu:TS_B_C}) give $\overline{C_{-2}^{\rm up}} = \mathcal{N} \, \overline{C_2^{\rm up}}/(16\omega^4)$ and $\overline{C_{-2}^{\rm ref}} = \mathfrak{C} \, \overline{C_2^{\rm ref}} / ( 16\omega^4 \bar{\mathcal{N}} )$, and (\ref{e:teu:cons_up}) for $s=2$ becomes
+\[
+    \frac{2mr_+ ( k - 2\mathrm{i}\kappa )}{16\omega^4} \left( \mathcal{N} \, |C_2^{\rm up}|^2 - \frac{\mathfrak{C}}{\bar{\mathcal{N}}} \, |C_2^{\rm ref}|^2 \right) = \omega ,
+\]
+which is (\ref{e:teu:cons_up2}), since $( k - 2\mathrm{i}\kappa ) \mathcal{N} = 16 (2mr_+)^4 k ( k^2 + 4\kappa^2 ) ( k^2 + \kappa^2 )$ and $( k - 2\mathrm{i}\kappa ) / \bar{\mathcal{N}} = [ 16 (2mr_+)^4 k ( k^2 + \kappa^2 ) ]^{-1}$.
+The equality of the two expressions (\ref{e:teu:reflectivity}) follows from the first two relations (\ref{e:teu:TS_B_C}), and (\ref{e:teu:one_minus_R}) is obtained by dividing (\ref{e:teu:cons_p2}) by $|B_2^{\rm inc}|^2/(16\omega^4)$ and (\ref{e:teu:cons_m2}) by $16\omega^4 |B_{-2}^{\rm inc}|^2$.
+\end{proof}
+
+The right-hand sides of (\ref{e:teu:cons_p2}) and (\ref{e:teu:cons_m2}) have the sign of $\omega k$, and $\mathfrak{C}>0$. As in the scalar case, we conclude that, for the modes of the gravitational perturbations:
+\begin{itemize}
+\item if $\omega k>0$, then $B_2^{\rm inc}\neq 0$ and $B_{-2}^{\rm inc}\neq 0$, and $0\leq\mathsf{R}<1$;
+\item if $\omega k<0$, i.e. in the superradiant regime (\ref{e:teu:superradiant}), then $B_2^{\rm ref}\neq 0$ and $B_{-2}^{\rm ref}\neq 0$ and, provided that $B_2^{\rm inc}\neq 0$, $\mathsf{R}>1$.
+\end{itemize}
+The number $\mathsf{R}$ (not to be confused with a radial function), which depends on $\ell$, $\mm$, $m\omega$ and $a/m$, will be interpreted below as the fraction of the energy of an incident gravitational wave that is reflected by the black hole: it is the \defin{reflection coefficient}\index{reflection coefficient} of the mode,
+and $Z_{2\ell\mm} := \mathsf{R} - 1$ is its \defin{amplification factor}\index{amplification factor}, which is positive iff the mode is superradiant. For the scalar field, the reflection coefficient is simply $|B_0^{\rm ref}/B_0^{\rm inc}|^2 = P_{\rm ref}/P_{\rm inc}$, by Property~\ref{p:teu:flux_scalar}, and the amplification factor is $Z_{0\ell\mm} := |B_0^{\rm ref}/B_0^{\rm inc}|^2 - 1$.
+Note that $\mathsf{R}$ is not the squared modulus of the ratio of the reflected and incident amplitudes of either of the two radial functions: because of the different powers of $r$ in (\ref{e:teu:R_inf}), these amplitudes do not measure the same physical quantity, and the factors $256\omega^8/\mathfrak{C}$ and $\mathfrak{C}/(256\omega^8)$ are essential.
+
+\begin{remark}
+In terms of the Sasaki-Nakamura function $X^{\rm in}$ of Sec.~\ref{s:teu:SN}, whose amplitudes are given by (\ref{e:teu:SN_A_B}), $|B_{-2}^{\rm inc}|^2 = |A^{\rm inc}|^2/(16\omega^4)$, $|B_{-2}^{\rm ref}|^2 = 16\omega^4 |A^{\rm ref}|^2/|c_0|^2$ and, by (\ref{e:teu:SN_d}), $|d|^2 = 16 (2mr_+)^5 ( k^2 + \kappa^2 ) ( k^2 + 4\kappa^2 )$. Relations (\ref{e:teu:reflectivity}) and (\ref{e:teu:one_minus_R}) become
+\be \label{e:teu:R_SN}
+    \mathsf{R} = \frac{\mathfrak{C}}{|c_0|^2} \left| \frac{A^{\rm ref}}{A^{\rm inc}} \right| ^2 , \qquad 1 - \mathsf{R} = \frac{k}{\omega} \left| \frac{A^{\rm trans}}{A^{\rm inc}} \right| ^2 .
+\ee
+The second relation has the form familiar from one-dimensional scattering theory, for a wave of wave numbers $\omega$ at $r_*\to+\infty$ and $k$ at $r_*\to-\infty$. For $a=0$, $\mathfrak{C} = |c_0|^2$ (Sec.~\ref{s:teu:SN}) and $k=\omega$: one recovers $|A^{\rm inc}|^2 = |A^{\rm ref}|^2 + |A^{\rm trans}|^2$, which is the conservation relation of the Regge-Wheeler equation, obeyed by $X$ in this case (Property~\ref{p:teu:SN_Schw}).
+For $a\neq 0$, the factor $\mathfrak{C}/|c_0|^2$ differs from one.
+\end{remark}
+
+\begin{remark}
+For the electromagnetic perturbations, the relations of Property~\ref{p:teu:amplitudes} hold with $s=\pm 1$. To turn them into relations for a single spin weight, one needs the Teukolsky-Starobinsky identities for $s=\pm 1$, which involve the operators $\Delta ( \mathcal{D}_0^\pm )^2$\stated\ \cite{TeukoP74,Chand83}; we shall not need them here.
+\end{remark}
+
+\subsection{Energy fluxes of the gravitational perturbations} \label{s:teu:flux_grav}
+
+There is no local energy-momentum tensor for the gravitational perturbations, but the energy carried by gravitational waves is well defined in the wave zone, through the Isaacson tensor of Sec.~\ref{s:lin:Isaacson}.
+We proceed as in Sec.~\ref{s:psc:Weyl} for the Schwarzschild black hole, at the same level of rigour: far from the black hole, in a small region around a point of direction $(\th,\ph)$, the spacetime is nearly flat and a perturbation of non-zero frequency is a superposition of plane gravitational waves propagating in the directions $\pm\wpar_r$;
+we admit\stated\ that there exists a gauge that reduces locally to the TT gauge of Sec.~\ref{s:lin:TT}, and we use the invariance of $\Psi_0^{(1)}$ and $\Psi_4^{(1)}$ (Property~\ref{p:teu:invariance}) to equate their values to those computed in that gauge.
+
+\paragraph{Outgoing waves.} When $r\to+\infty$, the Kinnersley tetrad (\ref{e:npf:Kinnersley}) tends to $\wl\to\wpar_t+\wpar_r$, $\w{k}\to\frac{1}{2} ( \wpar_t - \wpar_r )$ and $\w{m}\to ( \w{e}_\th + \mathrm{i} \w{e}_\ph )/\sqrt{2}$, where $\w{e}_\th := r^{-1}\wpar_\th$ and $\w{e}_\ph := (r\sin\th)^{-1}\wpar_\ph$, exactly as the tetrad (\ref{e:npf:tetrad_Schw}) of the Schwarzschild spacetime.
+Hence the result of Sec.~\ref{s:psc:Weyl} holds: for a wave propagating in the direction $+\wpar_r$,
+\be \label{e:teu:Psi4_h}
+    \Psi_4^{(1)} = - \frac{1}{2} \left( \ddot{h}_+ - \mathrm{i} \, \ddot{h}_\times \right) ,
+\ee
+where $h_+$ and $h_\times$ are the two polarizations with respect to the axes $(\w{e}_\th,\w{e}_\ph)$, and the energy flux in the direction $+\wpar_r$ is $(16\pi)^{-1} \langle \dot{h}_+^2 + \dot{h}_\times^2 \rangle = (16\pi)^{-1} \langle | \dot{h}_+ - \mathrm{i}\dot{h}_\times |^2 \rangle$ [Eq.~(\ref{e:lin:T_GW_plane})].
+
+\paragraph{Ingoing waves.} The corresponding formula for a wave propagating in the direction $-\wpar_r$ involves $\Psi_0^{(1)}$. It is deduced from the results of Sec.~\ref{s:lin:Psi4_wave} by a symmetry argument.
+On Minkowski spacetime, with the notations of that section, the reflection $\mathcal{Z}: (t,x,y,z)\mapsto(t,x,y,-z)$ is an isometry, which maps the plane wave of components $h_{xx} = - h_{yy} = h_+(t-z)$, $h_{xy} = h_\times(t-z)$, propagating in the direction $+\wpar_z$, to the plane wave of components $h_+(t+z)$ and $h_\times(t+z)$ with respect to the same axes,
+propagating in the direction $-\wpar_z$; it exchanges the vectors $\wl$ and $\w{k}$ of the tetrad (\ref{e:lin:tetrad_wave}) and leaves $\w{m}$ invariant. The perturbation of the Riemann tensor of the second wave being the image by $\mathcal{Z}$ of that of the first one,
+its component along $(\wl,\w{m},\wl,\w{m})$ is the component of the latter along $(\w{k},\w{m},\w{k},\w{m})$, which is the complex conjugate of the component along $(\w{k},\bar{\w{m}},\w{k},\bar{\w{m}})$, the Riemann tensor being real.
+Hence, by (\ref{e:lin:Psi4_wave}), a plane wave propagating in the direction $-\wpar_z$ has $\delta\Psi_0 = - ( \ddot{h}_+ + \mathrm{i} \ddot{h}_\times )$ with respect to the tetrad (\ref{e:lin:tetrad_wave}), and its energy flux, in the direction $-\wpar_z$, is given by the same expression (\ref{e:lin:T_GW_plane}).
+Now, at large $r$, the vector $\wl$ of the Kinnersley tetrad is $\sqrt{2}$ times the vector $\wl$ of the tetrad (\ref{e:lin:tetrad_wave}) adapted to the radial direction, and $\Psi_0$ is quadratic in $\wl$. Therefore, for a wave propagating in the direction $-\wpar_r$,
+\be \label{e:teu:Psi0_h}
+    \Psi_0^{(1)} = - 2 \left( \ddot{h}_+ + \mathrm{i} \, \ddot{h}_\times \right) .
+\ee
+
+\begin{tprop}{power carried by the gravitational waves at infinity}{teu:power_inf}
+Within the above framework (which involves an admitted statement), consider a perturbation of the Kerr black hole whose perturbed Weyl scalars have, for $r\to+\infty$, a component of real frequency $\omega\neq 0$ and azimuthal number $\mm$ of the form
+\be \label{e:teu:Psi_inf}
+    \Psi_4^{(1)} \simeq \mathscr{A}^{\rm out} \; \frac{\mathrm{e}^{-\mathrm{i}\omega ( t - r_* )}}{r} \, \mathrm{e}^{\mathrm{i}\mm\ph} \, S_{-2}(\th) , \qquad \Psi_0^{(1)} \simeq \mathscr{A}^{\rm in} \; \frac{\mathrm{e}^{-\mathrm{i}\omega ( t + r_* )}}{r} \, \mathrm{e}^{\mathrm{i}\mm\ph} \, S_{2}(\th) ,
+\ee
+where $\mathscr{A}^{\rm out}$ and $\mathscr{A}^{\rm in}$ are complex constants and $S_{\pm 2}$ are the spheroidal harmonics ${}_{\pm 2}S_{\ell\mm}^{a\omega}$, normalized by (\ref{e:teu:normalization_S}). The time averages of the power radiated to infinity and of the power coming from infinity that are associated with this component are
+\be \label{e:teu:power_inf}
+    \encadre{ P_{\rm out} = \frac{|\mathscr{A}^{\rm out}|^2}{2\omega^2} , \qquad P_{\rm in} = \frac{|\mathscr{A}^{\rm in}|^2}{32\,\omega^2} } .
+\ee
+The contributions of the components with different values of $(\ell,\mm,\omega)$ add up.
+\end{tprop}
+\begin{proof}
+By (\ref{e:teu:Psi4_h}), the outgoing wave has $\dot{h}_+ - \mathrm{i}\dot{h}_\times = \sum_j ( 2/(\mathrm{i}\omega_j) ) \, \Psi_{4,j}^{(1)}$, the sum running over the components of the form (\ref{e:teu:Psi_inf}), which are proportional to $\mathrm{e}^{-\mathrm{i}\omega_j t}$ (a component independent of $t$ would not contribute to the flux). The time average of $| \dot{h}_+ - \mathrm{i}\dot{h}_\times |^2$ over a long interval is the sum of the contributions of the different frequencies, the cross terms being oscillating.
+For a given frequency, the integral over the sphere of radius $r$, of area element $r^2\sin\th \, \D\th \, \D\ph$, is the sum of the contributions of the different $\mm$, by the orthogonality of the functions $\mathrm{e}^{\mathrm{i}\mm\ph}$, and of the different $\ell$, by (\ref{e:teu:ortho}). The contribution of one component is
+\[
+    \frac{1}{16\pi} \; \frac{4 \, |\mathscr{A}^{\rm out}|^2}{\omega^2} \int_0^\pi \!\! \int_0^{2\pi} S_{-2}(\th)^2 \sin\th \, \D\th \, \D\ph = \frac{|\mathscr{A}^{\rm out}|^2}{2\omega^2} ,
+\]
+by (\ref{e:teu:normalization_S}). For the ingoing wave, (\ref{e:teu:Psi0_h}) gives $\dot{h}_+ + \mathrm{i}\dot{h}_\times = \sum_j ( 1/(2\mathrm{i}\omega_j) ) \, \Psi_{0,j}^{(1)}$ and the same computation yields $(16\pi)^{-1} \times |\mathscr{A}^{\rm in}|^2/(4\omega^2) \times 2\pi = |\mathscr{A}^{\rm in}|^2/(32\omega^2)$.
+\end{proof}
+
+By (\ref{e:teu:peeling}), the form (\ref{e:teu:Psi_inf}) is indeed that of the modes: since $\Psi_4^{(1)} = \spr^4 \psi^{[-2]}$ with $\spr^4\sim r^{-4}$, a mode $\psi^{[-2]} = \mathrm{e}^{-\mathrm{i}\omega t} \mathrm{e}^{\mathrm{i}\mm\ph} R_{-2} S_{-2}$ with $R_{-2} = \mathscr{A}^{\rm out} R_{-2}^{\infty,{\rm out}} + \cdots$ has $\Psi_4^{(1)}$ of the form (\ref{e:teu:Psi_inf}),
+and a mode $\psi^{[2]} = \Psi_0^{(1)} = \mathrm{e}^{-\mathrm{i}\omega t} \mathrm{e}^{\mathrm{i}\mm\ph} R_{2} S_{2}$ with $R_{2} = \mathscr{A}^{\rm in} R_{2}^{\infty,{\rm in}} + \cdots$ has $\Psi_0^{(1)}$ of that form.
+Note that a real metric perturbation generates in $\Psi_4^{(1)}$ and $\Psi_0^{(1)}$, which are complex, components of frequencies $\omega$ and $-\omega$ with independent amplitudes, corresponding to the two polarizations.
+
+\paragraph{Energy balance for a mode.} Consider now a perturbation regular on the future horizon, such that
+\be \label{e:teu:Psi0_in_mode}
+    \Psi_0^{(1)} = \mathrm{e}^{-\mathrm{i}\omega t} \, \mathrm{e}^{\mathrm{i}\mm\ph} \, R_2^{\rm in}(r) \, S_2(\th) .
+\ee
+It represents a gravitational wave coming from infinity and scattered by the black hole. By (\ref{e:teu:R_in}) and (\ref{e:teu:power_inf}), the incident power is
+\be \label{e:teu:P_in_grav}
+    P_{\rm in} = \frac{|B_2^{\rm inc}|^2}{32\,\omega^2} .
+\ee
+The conservation relation (\ref{e:teu:cons_p2}), multiplied by $\omega^2/2$, then reads
+\be \label{e:teu:balance_grav}
+    \encadre{ P_{\rm in} = \frac{8\omega^6}{\mathfrak{C}} \, |B_2^{\rm ref}|^2 + \frac{\omega}{32 \, (2mr_+)^3 \; k \, ( k^2 + \kappa^2 )} } ,
+\ee
+which strongly suggests that the two terms of the right-hand side are respectively the power $P_{\rm out}$ of the gravitational waves reflected to infinity and the power $P_{\Hor}$ absorbed by the black hole. This is indeed the case\stated:
+\begin{itemize}
+\item The outgoing radiation is described by $\Psi_4^{(1)}$, and not by $\Psi_0^{(1)}$, whose outgoing part decays as $r^{-5}$. For a given solution of the linearized Einstein equation, $\Psi_4^{(1)}$ is determined by $\Psi_0^{(1)}$, up to the non-radiative perturbations of Wald's theorem (Sec.~\ref{s:teu:invariance}),
+through relations that involve the Teukolsky-Starobinsky operators, $\Psi_0^{(1)}$ and its complex conjugate; they will be established in Chap.~\fwdref{s:rec}{10}.
+For a real metric perturbation whose $\Psi_0^{(1)}$ is the single mode (\ref{e:teu:Psi0_in_mode}), the outgoing part of $\Psi_4^{(1)}$ thus consists in general of two components of the form (\ref{e:teu:Psi_inf}), with $(\ell,\mm,\omega)$ and $(\ell,-\mm,-\omega)$,
+and it follows from these relations \cite{TeukoP74} (see also Ref.~\cite{BritoCP20}) that the sum of the squared moduli of their amplitudes is $16\,\omega^8 |B_2^{\rm ref}|^2/\mathfrak{C}$, so that, by (\ref{e:teu:power_inf}),
+\be \label{e:teu:P_out_grav}
+    P_{\rm out} = \frac{8\omega^6}{\mathfrak{C}} \, |B_2^{\rm ref}|^2 .
+\ee
+\item The energy absorbed by the black hole has been computed by Teukolsky and Press \cite{TeukoP74}, from the formula of Hawking and Hartle \cite{HawkiH72} that gives the rate of increase of the area of the horizon in terms of the shear of its null generators, the latter being determined by the Weyl scalar $\Psi_0^{{\rm HH}(1)}$ relative to the Hartle-Hawking tetrad of Sec.~\ref{s:teu:HH},
+together with the first law and $\delta J = (\mm/\omega) \, \delta M$, i.e. $\delta M - \Omega_{\Hor}\delta J = (k/\omega) \, \delta M$ [cf. (\ref{e:teu:first_law_check})]. Their result, transcribed with our normalizations, is
+\be \label{e:teu:P_hole_grav}
+    P_{\Hor} = \frac{\omega}{32 \, (2mr_+)^3 \; k \, ( k^2 + \kappa^2 )}
+\ee
+for the perturbation (\ref{e:teu:Psi0_in_mode}), whose radial function is normalized by $R_2^{\rm in}\sim\Delta^{-2}\mathrm{e}^{-\mathrm{i}k r_*}$ at the horizon.
+\end{itemize}
+With (\ref{e:teu:P_out_grav}) and (\ref{e:teu:P_hole_grav}), the identity (\ref{e:teu:balance_grav}), which we have proved, is the conservation of energy,
+\be \label{e:teu:energy_cons_grav}
+    P_{\rm in} = P_{\rm out} + P_{\Hor} ,
+\ee
+and the quantities (\ref{e:teu:reflectivity})-(\ref{e:teu:one_minus_R}) are
+\be \label{e:teu:R_energy}
+    \mathsf{R} = \frac{P_{\rm out}}{P_{\rm in}} , \qquad 1 - \mathsf{R} = \frac{P_{\Hor}}{P_{\rm in}} .
+\ee
+Conversely, the identity (\ref{e:teu:balance_grav}) shows that the three results (\ref{e:teu:P_in_grav}), (\ref{e:teu:P_out_grav}) and (\ref{e:teu:P_hole_grav}), which have quite different origins, are consistent with one another: any two of them imply the third one, if the conservation of energy is granted.
+As for the scalar field, $P_{\Hor}$ has the sign of $\omega k$: in the superradiant regime (\ref{e:teu:superradiant}), the black hole loses energy, and the gravitational wave is amplified.
+The corresponding fluxes of angular momentum are obtained by multiplying the energy fluxes by $\mm/\omega$\stated. The area of the horizon increases at the rate $(8\pi/\kappa) (k/\omega) P_{\Hor} > 0$; this is not an independent check of the area theorem, since (\ref{e:teu:P_hole_grav}) has precisely been obtained from the rate of increase of the area.
+The amplification factors of the scalar, electromagnetic and gravitational perturbations will be computed in Chap.~\fwdref{s:sup}{8}.
+
 \section{Computer algebra checks} \label{s:teu:computer}
 
 The computations of this chapter are checked by the Python script \texttt{teu\_check.py} (SymPy), available with the sources of these notes. Identities between differential operators with coefficients independent of $t$ and $\ph$ are tested on functions of the form $\mathrm{e}^{-\mathrm{i}\omega t} \mathrm{e}^{\mathrm{i}\mm\ph} R(r) S(\th)$,
@@ -1815,3 +2239,15 @@ The results of Sec.~\ref{s:teu:SN} are checked by a fourth script, \texttt{teu\_
 \item integrates numerically the radial equation for $s=-2$ from the horizon, for five sets of parameters, and checks that the function $X$ built from $R^{\rm in}$ obeys (\ref{e:teu:SN}), that $X^{\rm in}\sim d \, \mathrm{e}^{-\mathrm{i}k r_*}$ at the horizon and, by fitting the solutions at large $r$, that $A^{\rm ref} = - c_0 B^{\rm ref}/(4\omega^2)$.
 \end{itemize}
 The relation $A^{\rm inc} = - 4\omega^2 B^{\rm inc}$ is not tested by this script, $B^{\rm inc}$ being the coefficient of the subdominant term; it has been confirmed independently, to twenty digits, by a high-precision computation in which $B^{\rm inc}$ is obtained by means of the Wronskian (\ref{e:teu:Wronskian}) with the asymptotic series of $R^{\infty,{\rm out}}$.
+
+The results of Sec.~\ref{s:teu:fluxes} are checked by a fifth script, \texttt{teu\_check5.py} (SymPy, mpmath), which
+\begin{itemize}
+\item checks symbolically, for $s\in\{0,\pm 1,\pm 2,3\}$, that the derivative of the form (\ref{e:teu:sesqui}) vanishes by virtue of the two radial equations, the value (\ref{e:teu:W_basis}) of the Wronskian at the horizon (on the leading terms of the two solutions; the two values (\ref{e:teu:W_basis}) are checked numerically on the actual solutions), the two expressions (\ref{e:teu:def_N}) of $\mathcal{N}$ and the algebra that leads from (\ref{e:teu:cons_in}) to (\ref{e:teu:cons_p2})-(\ref{e:teu:cons_m2}),
+the components of the inverse metric and the determinant used in Sec.~\ref{s:teu:flux_scalar}, and the identity between the Starobinsky constant (\ref{e:teu:Starobinsky_C}) and the expression of $|C|^2$ given in Refs.~\cite{TeukoP74,BritoCP20};
+\item computes, with a precision of sixty digits, the amplitudes $B_s^{\rm inc}$, $B_s^{\rm ref}$, $C_s^{\rm up}$ and $C_s^{\rm ref}$ for $s\in\{0,\pm 1,\pm 2\}$ and nine sets of parameters $(a/m,\mm,m\omega,\lambda)$, four of them in the superradiant regime and one with $\omega<0$; for three of them, $\lambda$ is the separation constant of a spheroidal harmonic with $s=\pm 2$, the others being arbitrary real numbers.
+The solutions are continued analytically between the horizon and a large radius by means of successive Taylor expansions, whose coefficients obey a recurrence relation (the radial equation has polynomial coefficients); they are started from the Frobenius series at $r_+$, or from the asymptotic series of Property~\ref{p:teu:radial_inf}, truncated at its smallest term at $r = 90/|\omega|$, and projected onto the other basis by solving a linear system for the function and its derivative.
+In this way, the coefficients of the subdominant solutions are obtained reliably, contrary to what happens in the scripts described above;
+\item checks, to better than $10^{-25}$ in relative value, the four relations of Property~\ref{p:teu:amplitudes} for the three values of $|s|$, the relations (\ref{e:teu:cons_scalar}), the four relations (\ref{e:teu:TS_B_C}), which test Property~\ref{p:teu:TS_basis} independently of the checks described above, and the relations (\ref{e:teu:cons_p2})-(\ref{e:teu:one_minus_R}).
+\end{itemize}
+It also checks the formulas (\ref{e:lin:Psi4_wave}) and $\delta\Psi_0 = - ( \ddot{h}_+ + \mathrm{i}\ddot{h}_\times )$ for plane waves propagating in the directions $+\wpar_z$ and $-\wpar_z$, from the linearized Riemann tensor.
+The energy fluxes of the gravitational perturbations (\ref{e:teu:P_out_grav}) and (\ref{e:teu:P_hole_grav}) are not derived in this chapter and are therefore not checked, except for their mutual consistency expressed by (\ref{e:teu:balance_grav}); the numerical factors of (\ref{e:teu:power_inf}) are not checked by computer either.
