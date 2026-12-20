@@ -1083,7 +1083,7 @@ When $r\to+\infty$, $G = (s+1)/r + O(r^{-2})$, hence $G^2 + \D G/\D r_* = O(r^{-
 Equation~(\ref{e:teu:Schrodinger}) generalizes the Regge-Wheeler equation of Chap.~\ref{s:psc}; for $s=0$ and $a=0$, it reduces to the equation of the massless scalar field, with $Y = rR$ and $V = \omega^2 - V^{(0)}_\ell$. The limits (\ref{e:teu:V_limits}) are consistent with Properties~\ref{p:teu:radial_H} and \ref{p:teu:radial_inf}:
 near the horizon, $Y\sim\mathrm{e}^{\pm\mathrm{i}(k-\mathrm{i}s\kappa) r_*} = \mathrm{e}^{\pm\mathrm{i}k r_*} \, \mathrm{e}^{\pm s\kappa r_*}$ and $\Delta^{s/2}\sim{\rm const}\times\mathrm{e}^{s\kappa r_*}$ by (\ref{e:teu:tortoise_asympt}), which gives back $R\sim\mathrm{e}^{\mathrm{i}k r_*}$ and $R\sim\Delta^{-s}\mathrm{e}^{-\mathrm{i}k r_*}$.
 However, for $s\neq 0$, the ``potential'' $\omega^2 - V$ has two unpleasant features, which are absent from the Regge-Wheeler and Zerilli equations: it is complex, and it is long-ranged, decaying only as $1/r$ at infinity. As a result, the two independent solutions have different power-law behaviours at both ends [Eqs.~(\ref{e:teu:R_H_asympt}) and (\ref{e:teu:R_inf})],
-which is a source of difficulties in the numerical integration (the subdominant solution is swamped by the dominant one) and prevents a direct application of the scattering theory of Sec.~\ref{s:ode:Jost}. We shall see in Sec.~\fwdref{s:teu:SN}{7.8} how to transform the radial equation into an equation with a real or short-range potential.
+which is a source of difficulties in the numerical integration (the subdominant solution is swamped by the dominant one) and prevents a direct application of the scattering theory of Sec.~\ref{s:ode:Jost}. We shall see in Sec.~\ref{s:teu:SN} how to transform the radial equation into an equation with a short-range potential.
 For $a\neq 0$, there is another, more fundamental, difference with the Schwarzschild case, which is present even for $s=0$: at the horizon, $V$ tends to $k^2 = ( \omega - \mm\Omega_{\Hor} )^2$ and not to $\omega^2$.
 
 \section{The Teukolsky-Starobinsky identities} \label{s:teu:TS}
@@ -1492,6 +1492,288 @@ We have established the identities at the level of the separated equations. They
 This will be settled in Chap.~\fwdref{s:rec}{10}, where the metric perturbation is reconstructed: we shall see that, for a vacuum perturbation, the modes of $\Psi_0^{(1)}$ and of $\spr^{-4}\Psi_4^{(1)}$ are indeed related by the operators $( \mathcal{D}_0^\pm )^4$ and $\mathcal{L}_{-1}^\pm \mathcal{L}_0^\pm \mathcal{L}_1^\pm \mathcal{L}_2^\pm$, with definite numerical factors.
 \end{remark}
 
+\section{The Sasaki-Nakamura transformation} \label{s:teu:SN}
+
+\subsection{Motivation}
+
+We have seen in Sec.~\ref{s:teu:radial} that, for $s\neq 0$, the radial Teukolsky equation is not well suited to the study of scattering problems, nor to numerical integration: written in the form (\ref{e:teu:Schrodinger}), it involves a complex potential which decays only as $1/r$ at infinity, and its two independent solutions behave as different powers of $r$ for $r\to+\infty$ and as different powers of $\Delta$ for $r\to r_+$.
+For instance, for $s=-2$, the outgoing solution grows as $r^3$ while the ingoing one decays as $1/r$ [Eq.~(\ref{e:teu:R_inf})]: when a solution is integrated numerically up to large values of $r$, the ingoing part, which contains the amplitude $B^{\rm inc}$ of (\ref{e:teu:R_in}), is smaller than the outgoing one by a factor of order $r^{-4}$ and is lost in the numerical errors.
+For the Schwarzschild black hole, no such difficulty arises with the Regge-Wheeler and Zerilli equations, whose potentials are real and decay as $1/r^2$ at infinity and exponentially in $r_*$ at the horizon. It is therefore natural to look for a transformation of the radial function that brings the Teukolsky equation to an equation of that kind.
+Such transformations were found by Chandrasekhar and Detweiler \cite{ChandD76} and by Sasaki and Nakamura \cite{SasakN82}. We present the latter, which is the most widely used, in particular for computing the gravitational radiation emitted by a particle orbiting a Kerr black hole (Chap.~\fwdref{s:gsf}{12}); in that problem, the transformation has the additional virtue of taming the source term of the Teukolsky equation, which diverges at infinity for a particle on an unbound orbit, and this was the main motivation of Ref.~\cite{SasakN82} (see the review \cite{SasakT03}).
+We restrict ourselves to $s=-2$, which governs the outgoing radiation at infinity; the solutions for $s=2$ are deduced from those for $s=-2$ by the Teukolsky-Starobinsky identities, which preserve the boundary conditions (Property~\ref{p:teu:TS_basis}), or, for real frequencies, by $R\mapsto\Delta^{-2}\bar{R}$ (Property~\ref{p:teu:radial_sym}), which exchanges the ingoing and outgoing behaviours.
+
+Throughout this section, $R$ denotes a solution of the radial equation for $s=-2$, with the separation constant $\lbar$ [third equation (\ref{e:teu:eqs_reduced})], which we write as
+\be \label{e:teu:radial_m2}
+    \Delta^2 \derd{}{r} \left( \frac{1}{\Delta} \derd{R}{r} \right) = \mathcal{V} \, R , \qquad \mathcal{V} := - \frac{K^2 + 4\mathrm{i}(r-m)K}{\Delta} + 8\mathrm{i}\omega r + \lbar .
+\ee
+This is (\ref{e:teu:radial}) for $s=-2$ and $\lambda = \lbar$. The functions $\alpha$, $\beta$, $\chi$ and $\eta$ introduced below, for which we keep the notations of Ref.~\cite{SasakN82}, should not be confused with the spin coefficients $\alpha$ and $\beta$, with the constant $\beta_\ell$ of Chap.~\ref{s:psc}, nor with the Killing vectors $\w{\chi}$ and $\w{\eta}$.
+
+\subsection{First-order transformations of the radial equation}
+
+\begin{tlemma}{transformation $\chi = \alpha R + (\beta/\Delta) R'$}{teu:transf}
+Let $\Delta$, $\mathcal{V}$, $\alpha$ and $\beta$ be smooth functions on an interval where $\Delta$ does not vanish, and let $R$ be a solution of $\Delta^2 ( R'/\Delta )' = \mathcal{V} R$ on that interval. Let
+\be \label{e:teu:def_chi}
+    \chi := \alpha R + \frac{\beta}{\Delta} R' , \qquad \mathfrak{p} := \alpha + \frac{\beta'}{\Delta} , \qquad \mathfrak{a} := \alpha' + \frac{\beta\mathcal{V}}{\Delta^2} , \qquad \eta := \alpha \, \mathfrak{p} - \frac{\beta}{\Delta} \, \mathfrak{a} .
+\ee
+Then
+\begin{enumerate}
+\item $\chi' = \mathfrak{a} R + \mathfrak{p} R'$;
+\item on any interval where $\eta$ does not vanish, the transformation is invertible:
+\be \label{e:teu:transf_inverse}
+    R = \frac{1}{\eta} \left( \mathfrak{p} \, \chi - \frac{\beta}{\Delta} \, \chi' \right) , \qquad R' = \frac{1}{\eta} \left( \alpha \, \chi' - \mathfrak{a} \, \chi \right) ;
+\ee
+\item on such an interval, $\chi$ obeys
+\be \label{e:teu:eq_chi}
+    \begin{split}
+    & \Delta^2 \derd{}{r} \left( \frac{1}{\Delta} \derd{\chi}{r} \right) - \Delta \, \frac{\eta'}{\eta} \derd{\chi}{r} - U_1 \, \chi = 0 , \\
+    & U_1 := \frac{\Delta}{\eta} \left[ \left( \mathfrak{a}' + \frac{\mathfrak{p}\mathcal{V}}{\Delta} \right) \mathfrak{p} - \left( \mathfrak{a} + \mathfrak{p}' + \frac{\mathfrak{p}\Delta'}{\Delta} \right) \mathfrak{a} \right] ;
+    \end{split}
+\ee
+\item if $R_1$ and $R_2$ are two solutions and $\chi_1$, $\chi_2$ their transforms, then $\chi_1 \chi_2' - \chi_2 \chi_1' = \eta \, ( R_1 R_2' - R_2 R_1' )$.
+\end{enumerate}
+\end{tlemma}
+\begin{proof}
+The equation for $R$ is $R'' = ( \Delta'/\Delta ) R' + ( \mathcal{V}/\Delta ) R$.
+
+\emph{1.} $\chi' = \alpha' R + \alpha R' + ( \beta/\Delta )' R' + ( \beta/\Delta ) R''$, and $( \beta/\Delta )' + ( \beta/\Delta ) ( \Delta'/\Delta ) = \beta'/\Delta$. Hence the coefficient of $R'$ is $\alpha + \beta'/\Delta = \mathfrak{p}$ and that of $R$ is $\alpha' + \beta\mathcal{V}/\Delta^2 = \mathfrak{a}$.
+
+\emph{2 and 4.} The pair $(\chi,\chi')$ is deduced from $(R,R')$ by the matrix of rows $(\alpha,\beta/\Delta)$ and $(\mathfrak{a},\mathfrak{p})$, whose determinant is $\eta$. Inverting it gives (\ref{e:teu:transf_inverse}), and point~4 is the multiplicativity of the determinant.
+
+\emph{3.} Differentiating the relation of point~1 and using the equation for $R$ again,
+\[
+    \chi'' = \mathfrak{a}' R + \mathfrak{a} R' + \mathfrak{p}' R' + \mathfrak{p} \left( \frac{\Delta'}{\Delta} R' + \frac{\mathcal{V}}{\Delta} R \right)
+    = \left( \mathfrak{a}' + \frac{\mathfrak{p}\mathcal{V}}{\Delta} \right) R + \left( \mathfrak{a} + \mathfrak{p}' + \frac{\mathfrak{p}\Delta'}{\Delta} \right) R' .
+\]
+Substituting (\ref{e:teu:transf_inverse}), we get $\chi'' = \mathfrak{b}_1 \chi' + \mathfrak{b}_0 \chi$ with
+\[
+    \begin{split}
+    \mathfrak{b}_1 & = \frac{1}{\eta} \left[ - \frac{\beta}{\Delta} \left( \mathfrak{a}' + \frac{\mathfrak{p}\mathcal{V}}{\Delta} \right) + \alpha \left( \mathfrak{a} + \mathfrak{p}' + \frac{\mathfrak{p}\Delta'}{\Delta} \right) \right] , \\
+    \mathfrak{b}_0 & = \frac{1}{\eta} \left[ \left( \mathfrak{a}' + \frac{\mathfrak{p}\mathcal{V}}{\Delta} \right) \mathfrak{p} - \left( \mathfrak{a} + \mathfrak{p}' + \frac{\mathfrak{p}\Delta'}{\Delta} \right) \mathfrak{a} \right] .
+    \end{split}
+\]
+Let us show that $\mathfrak{b}_1 = \Delta'/\Delta + \eta'/\eta$. We have $\eta' = \alpha' \mathfrak{p} + \alpha \mathfrak{p}' - ( \beta/\Delta )' \mathfrak{a} - ( \beta/\Delta ) \mathfrak{a}'$, hence
+\begin{align*}
+    \eta \, \mathfrak{b}_1 - \eta' - \eta \, \frac{\Delta'}{\Delta}
+    & = - \frac{\beta\mathfrak{p}\mathcal{V}}{\Delta^2} + \alpha \mathfrak{a} + \frac{\alpha\mathfrak{p}\Delta'}{\Delta} - \alpha' \mathfrak{p} + \left( \frac{\beta}{\Delta} \right) ' \mathfrak{a} - \left( \alpha \mathfrak{p} - \frac{\beta}{\Delta} \mathfrak{a} \right) \frac{\Delta'}{\Delta} \\
+    & = \mathfrak{a} \left[ \alpha + \left( \frac{\beta}{\Delta} \right) ' + \frac{\beta\Delta'}{\Delta^2} \right] - \mathfrak{p} \left[ \alpha' + \frac{\beta\mathcal{V}}{\Delta^2} \right] = \mathfrak{a} \, \mathfrak{p} - \mathfrak{p} \, \mathfrak{a} = 0 .
+\end{align*}
+Since $\Delta^2 ( \chi'/\Delta )' = \Delta \chi'' - \Delta' \chi'$, this gives (\ref{e:teu:eq_chi}) with $U_1 = \Delta \, \mathfrak{b}_0$.
+\end{proof}
+When $\beta$ does not vanish, $U_1$ can also be written as
+\be \label{e:teu:U1_SN}
+    U_1 = \mathcal{V} + \frac{\Delta^2}{\beta} \left[ \left( 2\alpha + \frac{\beta'}{\Delta} \right) ' - \frac{\eta'}{\eta} \left( \alpha + \frac{\beta'}{\Delta} \right) \right] ,
+\ee
+which is the expression given in Ref.~\cite{SasakN82}; the equality of the two expressions, where $\beta\neq 0$, is an algebraic identity, which we have checked by computer algebra (Sec.~\ref{s:teu:computer}). We shall not need it.
+
+The lemma shows that \emph{any} combination of $R$ and $R'$ obeys a second-order differential equation of the same type as the original one, with an additional term in $\chi'$. The art is in the choice of $\alpha$ and $\beta$.
+
+\subsection{The Sasaki-Nakamura function}
+
+The choice of Sasaki and Nakamura is suggested by the Schwarzschild case: there, a solution of the Regge-Wheeler equation is obtained from $\Psi_4^{(1)}$ by applying twice the derivative along the outgoing principal null direction (cf. Property~\ref{p:teu:SN_Schw} below). Accordingly, one sets
+\be \label{e:teu:def_X}
+    \encadre{ \begin{array}{l}
+    \displaystyle \chi := r^2 \Delta \; \mathcal{D}_0^+ \mathcal{D}_0^+ \left( \frac{R}{r^2} \right) , \\[2ex]
+    \displaystyle X := \frac{(r^2+a^2)^{1/2}}{\Delta} \; \chi = r^2 (r^2+a^2)^{1/2} \; \mathcal{D}_0^+ \mathcal{D}_0^+ \left( \frac{R}{r^2} \right)
+    \end{array} } ,
+\ee
+where $\mathcal{D}_0^+ = \D/\D r - \mathrm{i}K/\Delta$ [Eq.~(\ref{e:teu:DL_modes})]. The function $X$ is called the \defin{Sasaki-Nakamura function}\index{Sasaki-Nakamura!function}.
+Since $\mathcal{D}_0^+ = \mathrm{e}^{\mathrm{i}\varpi} \, ( \D/\D r ) \, \mathrm{e}^{-\mathrm{i}\varpi}$ with $\varpi := \omega r_* - a\mm \, r_\sharp$ [Eq.~(\ref{e:teu:integrating_factor}); $\D\varpi/\D r = K/\Delta$], $\mathcal{D}_0^+ \mathcal{D}_0^+$ is the second derivative with respect to $r$ at fixed retarded Kerr coordinates:
+\be \label{e:teu:X_retarded}
+    X = r^2 (r^2+a^2)^{1/2} \; \mathrm{e}^{\mathrm{i}\varpi} \, \dderd{}{r} \left( \mathrm{e}^{-\mathrm{i}\varpi} \, \frac{R}{r^2} \right) .
+\ee
+
+\begin{tprop}{Sasaki-Nakamura equation}{teu:SN}
+Let $\omega\in\mathbb{C}$, $\mm\in\mathbb{Z}$, $\lbar\in\mathbb{C}$ and let $R$ be a solution of (\ref{e:teu:radial_m2}).
+\begin{enumerate}
+\item The function $\chi$ defined by (\ref{e:teu:def_X}) is $\chi = \alpha R + ( \beta/\Delta ) R'$ with
+\be \label{e:teu:SN_alpha_beta}
+    \encadre{ \beta = 2\Delta \left( - \mathrm{i}K + r - m - \frac{2\Delta}{r} \right) , \qquad \alpha = - \frac{\mathrm{i}K\beta}{\Delta^2} + 6\mathrm{i}\omega r + \lbar + \frac{6\Delta}{r^2} } .
+\ee
+\item The function $\eta$ of Lemma~\ref{p:teu:transf} associated with these $\alpha$ and $\beta$ and with $\mathcal{V}$ given by (\ref{e:teu:radial_m2}) is a polynomial of degree at most four in $1/r$:
+\be \label{e:teu:SN_eta}
+    \encadre{ \eta = c_0 + \frac{c_1}{r} + \frac{c_2}{r^2} + \frac{c_3}{r^3} + \frac{c_4}{r^4} } ,
+\ee
+with
+\be \label{e:teu:SN_c}
+    \begin{array}{l}
+    c_0 = \lbar ( \lbar + 2 ) - 12 \, a\omega ( a\omega - \mm ) - 12\mathrm{i}m\omega , \\[1ex]
+    c_1 = 8\mathrm{i}a \left[ 3a\omega - \lbar ( a\omega - \mm ) \right] , \\[1ex]
+    c_2 = - 24\mathrm{i}am ( a\omega - \mm ) + 12 a^2 \left[ 1 - 2 ( a\omega - \mm )^2 \right] , \\[1ex]
+    c_3 = 24\mathrm{i}a^3 ( a\omega - \mm ) - 24 m a^2 , \qquad c_4 = 12 a^4 .
+    \end{array}
+\ee
+\item On any interval of $(r_+,+\infty)$ where $\eta$ does not vanish, $X$ obeys the \defin{Sasaki-Nakamura equation}\index{Sasaki-Nakamura!equation}
+\be \label{e:teu:SN}
+    \encadre{ \dderd{X}{r_*} - F \, \derd{X}{r_*} - U \, X = 0 } ,
+\ee
+where
+\be \label{e:teu:SN_F_U}
+    \encadre{ \begin{array}{l}
+    \displaystyle F := \frac{\Delta}{r^2+a^2} \, \frac{\eta'}{\eta} = \frac{1}{\eta} \derd{\eta}{r_*} , \qquad G := - \frac{2(r-m)}{r^2+a^2} + \frac{r\Delta}{(r^2+a^2)^2} , \\[2ex]
+    \displaystyle U := \frac{\Delta \, U_1}{(r^2+a^2)^2} + G^2 + \derd{G}{r_*} - F G
+    \end{array} } ,
+\ee
+$U_1$ being given by (\ref{e:teu:eq_chi}) [or by (\ref{e:teu:U1_SN}) where $\beta\neq 0$] and $G$ being the function (\ref{e:teu:def_Y}) for $s=-2$.
+\item If $\eta(r_+)\neq 0$ (for the limits at the horizon) and $c_0\neq 0$ (for the behaviour at infinity), then
+\be \label{e:teu:SN_limits}
+    \encadre{ \begin{array}{lll}
+    F\to 0 , & \quad U\to - k^2 & \quad ( r\to r_+ ) , \\[1ex]
+    \displaystyle F = - \frac{c_1}{c_0 \, r^2} + O\left( \frac{1}{r^3} \right) , & \quad \displaystyle U = - \omega^2 + O\left( \frac{1}{r^2} \right) & \quad ( r\to+\infty ) ,
+    \end{array} }
+\ee
+where $k = \omega - \mm\Omega_{\Hor}$; near the horizon, $F$ and $U + k^2$ are $O(r-r_+)$, i.e. decay as $\mathrm{e}^{2\kappa r_*}$ for $r_*\to-\infty$.
+\end{enumerate}
+\end{tprop}
+\begin{proof}
+\emph{1.} Let $u := R/r^2$. Since $\mathcal{D}_0^+ \mathcal{D}_0^+ u = u'' - 2\mathrm{i} ( K/\Delta ) u' - \mathrm{i} ( K/\Delta )' u - ( K^2/\Delta^2 ) u$, with $u' = R'/r^2 - 2R/r^3$ and $u'' = R''/r^2 - 4R'/r^3 + 6R/r^4$, we get
+\[
+    r^2 \, \mathcal{D}_0^+ \mathcal{D}_0^+ u = R'' - \left( \frac{4}{r} + \frac{2\mathrm{i}K}{\Delta} \right) R' + \left[ \frac{6}{r^2} + \frac{4\mathrm{i}K}{r\Delta} - \mathrm{i} \left( \frac{K}{\Delta} \right) ' - \frac{K^2}{\Delta^2} \right] R .
+\]
+Replacing $R''$ by $( \Delta'/\Delta ) R' + ( \mathcal{V}/\Delta ) R$ and multiplying by $\Delta$, we obtain $\chi = \alpha R + ( \beta/\Delta ) R'$ with $\beta/\Delta = \Delta' - 4\Delta/r - 2\mathrm{i}K$, which is the first formula (\ref{e:teu:SN_alpha_beta}) since $\Delta' = 2(r-m)$, and
+\[
+    \begin{split}
+    \alpha & = \mathcal{V} + \frac{6\Delta}{r^2} + \frac{4\mathrm{i}K}{r} - \mathrm{i}K' + \frac{\mathrm{i}K\Delta'}{\Delta} - \frac{K^2}{\Delta} \\
+    & = - \frac{2K^2}{\Delta} - \frac{2\mathrm{i}(r-m)K}{\Delta} + \frac{4\mathrm{i}K}{r} + 6\mathrm{i}\omega r + \lbar + \frac{6\Delta}{r^2} ,
+    \end{split}
+\]
+where we have used the expression (\ref{e:teu:radial_m2}) of $\mathcal{V}$ and $K' = 2\omega r$. The first three terms are $- \mathrm{i}K\beta/\Delta^2$.
+
+\emph{2.} The computation of $\eta = \alpha ( \alpha + \beta'/\Delta ) - ( \beta/\Delta ) ( \alpha' + \beta\mathcal{V}/\Delta^2 )$ is elementary but long: each of the two terms is a rational function of $r$ with poles at the zeros of $\Delta$, and these poles cancel in the difference, as well as all the positive powers of $r$. We have performed it by computer algebra (Sec.~\ref{s:teu:computer}).
+
+\emph{3.} By Lemma~\ref{p:teu:transf}, $\chi$ obeys (\ref{e:teu:eq_chi}). We proceed as in the proof of Property~\ref{p:teu:Schrodinger}, whose computations for $s=-2$ do not depend on the equation obeyed by the function: with $\D/\D r_* = [ \Delta/(r^2+a^2) ] \, \D/\D r$ and $G$ as in (\ref{e:teu:def_Y}) for $s=-2$,
+\[
+    \begin{split}
+    & \Delta^2 \derd{}{r} \left( \frac{1}{\Delta} \derd{\chi}{r} \right) = \frac{(r^2+a^2)^2}{\Delta} \left[ \dderd{\chi}{r_*} + 2G \derd{\chi}{r_*} \right] , \\
+    & \Delta \, \frac{\eta'}{\eta} \derd{\chi}{r} = \frac{(r^2+a^2)^2}{\Delta} \, F \, \derd{\chi}{r_*} ,
+    \end{split}
+\]
+so that (\ref{e:teu:eq_chi}) is equivalent to
+\[
+    \dderd{\chi}{r_*} + ( 2G - F ) \derd{\chi}{r_*} - \frac{\Delta \, U_1}{(r^2+a^2)^2} \, \chi = 0 .
+\]
+Now $X = \Upsilon \chi$ with $\Upsilon := (r^2+a^2)^{1/2}/\Delta$, and $\Upsilon^{-1} \D\Upsilon/\D r_* = G$ (proof of Property~\ref{p:teu:Schrodinger}). Hence
+\[
+    \derd{X}{r_*} = \Upsilon \left( \derd{\chi}{r_*} + G \chi \right) , \qquad \dderd{X}{r_*} = \Upsilon \left[ \dderd{\chi}{r_*} + 2G \derd{\chi}{r_*} + \left( G^2 + \derd{G}{r_*} \right) \chi \right] ,
+\]
+and
+\[
+    \begin{split}
+    \dderd{X}{r_*} - F \derd{X}{r_*} & = \Upsilon \left[ \dderd{\chi}{r_*} + ( 2G - F ) \derd{\chi}{r_*} + \left( G^2 + \derd{G}{r_*} - F G \right) \chi \right] \\
+    & = \Upsilon \left[ \frac{\Delta \, U_1}{(r^2+a^2)^2} + G^2 + \derd{G}{r_*} - F G \right] \chi ,
+    \end{split}
+\]
+which is (\ref{e:teu:SN}).
+
+\emph{4.} The behaviour of $F$ follows from its definition: $F$ contains the factor $\Delta$, which vanishes at $r_+$, and $\eta'/\eta = - c_1/(c_0 r^2) + O(r^{-3})$ at infinity. The limits of $U$ result from the explicit expression of $U_1$ in terms of $\alpha$, $\beta$, $\mathcal{V}$ and $\eta$;
+in particular, the absence of a term in $1/r$ in the expansion of $U$ at infinity is the result of a cancellation between the various terms. These limits have been obtained by computer algebra (Sec.~\ref{s:teu:computer}). Since $U$ is a rational function of $r$ which is finite at $r_+$ when $\eta(r_+)\neq 0$, $U + k^2 = O(r-r_+)$.
+\end{proof}
+
+The Sasaki-Nakamura equation thus has the desired properties: by (\ref{e:teu:SN_limits}), its coefficients tend to those of the equations $X'' + k^2 X = 0$ at the horizon and $X'' + \omega^2 X = 0$ at infinity, the differences being integrable functions of $r_*$ at both ends.
+Its solutions behave as $\mathrm{e}^{\pm\mathrm{i}k r_*}$ for $r_*\to-\infty$ and as $\mathrm{e}^{\pm\mathrm{i}\omega r_*}$ for $r_*\to+\infty$, without any power of $r$ or of $\Delta$ (this will be made precise in Property~\ref{p:teu:SN_amplitudes}). Let us make a few comments.
+\begin{itemize}
+\item \emph{The first-derivative term} can be removed: since $F = \eta^{-1} \D\eta/\D r_*$, the function $Z := \eta^{-1/2} X$ (for a continuous determination of the square root) obeys
+\be \label{e:teu:SN_Z}
+    \dderd{Z}{r_*} - \left( U + \frac{F^2}{4} - \frac{1}{2} \derd{F}{r_*} \right) Z = 0 ,
+\ee
+as shown by a direct computation: $X' = \eta^{1/2} ( Z' + F Z/2 )$ and $X'' = \eta^{1/2} [ Z'' + F Z' + ( F'/2 + F^2/4 ) Z ]$, the prime denoting here the derivative with respect to $r_*$. This is an equation of Schr\"odinger type, whose coefficient tends to $-k^2$ exponentially in $r_*$ at the horizon and to $-\omega^2$ as $1/r^2$ at infinity.
+\item \emph{The potential is complex} for $a\neq 0$, even for real frequencies, and so is $F$: the functions $\mathcal{V}$, $\alpha$ and $\beta$ are complex and $\eta$ is no longer a constant (for $a=0$, $F = 0$ and $U$ is real, cf. Property~\ref{p:teu:SN_Schw}).
+Chandrasekhar and Detweiler \cite{ChandD76} have obtained equations of the form $Z'' + ( \omega^2 - V ) Z = 0$ in terms of a modified radial variable, with four different potentials, which are real in some cases only and are singular for some values of the parameters\stated\ (see Ref.~\cite{Chand83}).
+\item \emph{Zeros of $\eta$.} The transformation is singular at the zeros of $\eta$: there, it is not invertible, and $F$ and $U$ have poles, although $X$ itself, which is defined from $R$ by (\ref{e:teu:def_X}), remains smooth. For a real non-zero frequency and a real $\lbar$, $c_0\neq 0$, since $\mathrm{Im}\, c_0 = - 12m\omega$.
+A zero of $\eta$ in $[r_+,+\infty)$ requires the simultaneous vanishing of the real and imaginary parts of the polynomial (\ref{e:teu:SN_eta}) at the same point; for given $a$, $\ell$ and $\mm$, this can happen for isolated real frequencies only, but it does happen for rapidly rotating black holes.
+For instance, for $a = 0.9\, m$ and $\ell = \mm = 2$, one finds numerically (Sec.~\ref{s:teu:computer}) that $\eta$ vanishes at $r \simeq 1.70241\, m$, outside the horizon $r_+ \simeq 1.43589\, m$, for the frequency $m\omega \simeq 0.826141$, for which $\lbar \simeq -0.833447$.
+At such a frequency, the Sasaki-Nakamura equation cannot be integrated along the real axis through the pole, and one has to use the Teukolsky equation in the vicinity of the zero of $\eta$, or to deform the path of integration in the complex plane. In the Schwarzschild case, $\eta$ is a non-zero constant (Property~\ref{p:teu:SN_Schw}).
+\item \emph{Conserved quantity.} By point~4 of Lemma~\ref{p:teu:transf} and $X = (r^2+a^2)^{1/2} \chi/\Delta$, two solutions $R_1$, $R_2$ of the radial equation and their transforms $X_1$, $X_2$ are related by
+\be \label{e:teu:SN_Wronskian}
+    \frac{1}{\eta} \left( X_1 \derd{X_2}{r_*} - X_2 \derd{X_1}{r_*} \right) = \frac{1}{\Delta} \left( R_1 \derd{R_2}{r} - R_2 \derd{R_1}{r} \right) ,
+\ee
+and the right-hand side is the constant (\ref{e:teu:Wronskian}).
+\item \emph{Other choices.} The functions $r^2$ and $1/r^2$ in (\ref{e:teu:def_X}) can be replaced by other functions having the same behaviour at infinity and at the horizon, without spoiling the properties (\ref{e:teu:SN_limits}); this freedom is used in the so-called generalized Sasaki-Nakamura transformations, for other spin weights in particular \cite{Hughe00}.
+\end{itemize}
+
+\subsection{Asymptotic amplitudes}
+
+\begin{tprop}{asymptotic behaviour of the Sasaki-Nakamura function}{teu:SN_amplitudes}
+Let $\omega$ be real, with $\omega\neq 0$ and $\omega\neq\mm\Omega_{\Hor}$, and let $\lbar$ be real. With the notations introduced before Property~\ref{p:teu:TS_basis} for the solutions of the radial equation for $s=-2$, their Sasaki-Nakamura transforms (\ref{e:teu:def_X}) obey
+\begin{align}
+    X\left[ R_{-2}^{\Hor,{\rm in}} \right] & = (r_+^2+a^2)^{1/2} \, ( 2 - 2\mathrm{i}q ) ( 1 - 2\mathrm{i}q ) \; (r-r_+)^{-\mathrm{i}q} \left( 1 + o(1) \right) & & ( r\to r_+ ) , \label{e:teu:SN_H} \\
+    X\left[ R_{-2}^{\infty,{\rm in}} \right] & = - 4\omega^2 \; \mathrm{e}^{-\mathrm{i}\omega r_*} \left( 1 + O(1/r) \right) & & ( r\to+\infty ) , \label{e:teu:SN_inf} \\
+    X\left[ R_{-2}^{\infty,{\rm out}} \right] & = - \frac{c_0}{4\omega^2} \; \mathrm{e}^{\mathrm{i}\omega r_*} \left( 1 + O(1/r) \right) & & ( r\to+\infty ) . \label{e:teu:SN_inf_out}
+\end{align}
+Consequently, the transform $X^{\rm in}$ of the solution $R^{\rm in}$ defined by (\ref{e:teu:R_in}) for $s=-2$, which is normalized by $R^{\rm in}\sim\Delta^2 \mathrm{e}^{-\mathrm{i}k r_*}$ at the horizon, behaves as
+\be \label{e:teu:X_in}
+    \encadre{ X^{\rm in} \sim \left\{ \begin{array}{ll}
+        A^{\rm trans} \, \mathrm{e}^{-\mathrm{i}k r_*} & ( r\to r_+ ) \\[1ex]
+        A^{\rm inc} \, \mathrm{e}^{-\mathrm{i}\omega r_*} + A^{\rm ref} \, \mathrm{e}^{\mathrm{i}\omega r_*} & ( r\to+\infty )
+        \end{array} \right. }
+\ee
+with
+\be \label{e:teu:SN_A_B}
+    \encadre{ A^{\rm inc} = - 4\omega^2 \, B^{\rm inc} , \qquad A^{\rm ref} = - \frac{c_0}{4\omega^2} \, B^{\rm ref} , \qquad A^{\rm trans} = d } ,
+\ee
+where
+\be \label{e:teu:SN_d}
+    d := (2mr_+)^{1/2} \, (r_+-r_-)^2 \, ( 2 - 2\mathrm{i}q ) ( 1 - 2\mathrm{i}q ) = 4 \, (2mr_+)^{5/2} \, ( \kappa - \mathrm{i}k ) ( 2\kappa - \mathrm{i}k ) .
+\ee
+\end{tprop}
+\begin{proof}
+\emph{Horizon.} As in the proof of Property~\ref{p:teu:TS_basis}, $\mathrm{e}^{-\mathrm{i}\varpi} = (r-r_+)^{-\mathrm{i}q} g_0(r)$, with $g_0$ analytic and non-vanishing at $r_+$, and $R_{-2}^{\Hor,{\rm in}} = (r-r_+)^{2-\mathrm{i}q} h_1$ with $h_1(r_+) = 1$. By (\ref{e:teu:X_retarded}),
+\[
+    X\left[ R_{-2}^{\Hor,{\rm in}} \right] = r^2 (r^2+a^2)^{1/2} \, (r-r_+)^{\mathrm{i}q} \, g_0^{-1} \, \dderd{}{r} \left[ (r-r_+)^{2-2\mathrm{i}q} \, \frac{g_0 h_1}{r^2} \right] ,
+\]
+and the second derivative is $(r-r_+)^{-2\mathrm{i}q}$ times an analytic function whose value at $r_+$ is $(2-2\mathrm{i}q)(1-2\mathrm{i}q) \, g_0(r_+)/r_+^2$. This gives (\ref{e:teu:SN_H}).
+Now, by (\ref{e:teu:R_in}) and (\ref{e:teu:q_k}), $R^{\rm in} = \mathcal{N} R_{-2}^{\Hor,{\rm in}}$, where the constant $\mathcal{N}$ is such that $\mathcal{N} \, (r-r_+)^{-\mathrm{i}q} \sim (r_+-r_-)^2 \, \mathrm{e}^{-\mathrm{i}k r_*}$ for $r\to r_+$ [because $\Delta^2\sim(r_+-r_-)^2 (r-r_+)^2$].
+Hence $X^{\rm in} \sim d \, \mathrm{e}^{-\mathrm{i}k r_*}$ with $d$ given by the first expression (\ref{e:teu:SN_d}), since $r_+^2+a^2 = 2mr_+$. The second expression follows from $r_+-r_- = 4mr_+\kappa$ [Eq.~(\ref{e:teu:OmegaH_kappa})] and $q = k/(2\kappa)$: $(r_+-r_-)^2 (2-2\mathrm{i}q)(1-2\mathrm{i}q) = 2 \, (4mr_+)^2 ( \kappa - \mathrm{i}k/2 ) ( \kappa - \mathrm{i}k )$.
+
+\emph{Infinity, ingoing solution.} As in the proof of Property~\ref{p:teu:TS_basis}, $\mathcal{D}_0^+ ( \mathrm{e}^{-\mathrm{i}\omega r_*} f ) = \mathrm{e}^{-\mathrm{i}\omega r_*} [ f' - ( 2\mathrm{i}\omega + O(1/r) ) f ]$ and the asymptotic expansion of $R_{-2}^{\infty,{\rm in}} = \mathrm{e}^{-\mathrm{i}\omega r_*} r^{-1} ( 1 + O(1/r) )$ can be differentiated term by term any number of times (Property~\ref{p:teu:radial_inf} and the remark made in the proof of Property~\ref{p:teu:TS_basis}).
+Hence $\mathcal{D}_0^+ \mathcal{D}_0^+ ( R_{-2}^{\infty,{\rm in}}/r^2 ) = ( -2\mathrm{i}\omega )^2 \, \mathrm{e}^{-\mathrm{i}\omega r_*} r^{-3} ( 1 + O(1/r) )$, and the multiplication by $r^2 (r^2+a^2)^{1/2}$ gives (\ref{e:teu:SN_inf}).
+
+\emph{Infinity, outgoing solution.} By (\ref{e:teu:X_retarded}), $X[ R_{-2}^{\infty,{\rm out}} ] = r^2 (r^2+a^2)^{1/2} \, \mathrm{e}^{\mathrm{i}\varpi} \, ( \mathrm{e}^{-\mathrm{i}\varpi} R_{-2}^{\infty,{\rm out}}/r^2 )''$.
+We have $\omega r_* - \varpi = a\mm \, r_\sharp$, where $r_\sharp = O(1/r)$ is an analytic function of $1/r$ at infinity [Eq.~(\ref{e:teu:tortoise})], as well as $r_* - r - 2m\ln(r/2m)$. Hence, by Property~\ref{p:teu:radial_inf}, the function $\mathrm{e}^{-\mathrm{i}\varpi} R_{-2}^{\infty,{\rm out}}/r^2$ has an asymptotic expansion of the form $r \, ( 1 + b_1/r + b_2/r^2 + \cdots )$, which can be differentiated term by term any number of times;
+its second derivative is $O(r^{-3})$, with an expansion in powers of $1/r$. Therefore $X[ R_{-2}^{\infty,{\rm out}} ] = \mathrm{e}^{\mathrm{i}\omega r_*} ( \mathcal{A} + O(1/r) )$ for some constant $\mathcal{A}$: it contains no term in $\mathrm{e}^{-\mathrm{i}\omega r_*}$.
+To determine $\mathcal{A}$, we use the inverse transformation (\ref{e:teu:transf_inverse}), which is available for $r$ large enough since $\eta\to c_0\neq 0$. The corresponding $\chi = \Delta X/(r^2+a^2)^{1/2}$ obeys $\chi = r \, \mathrm{e}^{\mathrm{i}\omega r_*} ( \mathcal{A} + O(1/r) )$ and $\chi' = \mathrm{i}\omega \, r \, \mathrm{e}^{\mathrm{i}\omega r_*} ( \mathcal{A} + O(1/r) )$, while, by (\ref{e:teu:SN_alpha_beta}) and $K = \omega r^2 + O(1)$,
+\[
+    \frac{\beta}{\Delta} = - 2\mathrm{i}\omega r^2 + O(r) , \qquad \mathfrak{p} = \alpha + \frac{\beta'}{\Delta} = - 2\omega^2 r^2 + O(r) , \qquad \eta = c_0 + O\left( \frac{1}{r} \right) .
+\]
+Hence
+\[
+    R_{-2}^{\infty,{\rm out}} = \frac{1}{\eta} \left( \mathfrak{p} \, \chi - \frac{\beta}{\Delta} \, \chi' \right) = \frac{1}{c_0} \left[ - 2\omega^2 - 2\omega^2 \right] r^3 \, \mathrm{e}^{\mathrm{i}\omega r_*} \left( \mathcal{A} + O(1/r) \right) ,
+\]
+and the comparison with $R_{-2}^{\infty,{\rm out}} \sim r^3 \mathrm{e}^{\mathrm{i}\omega r_*}$ gives $\mathcal{A} = - c_0/(4\omega^2)$.
+
+\emph{The solution $X^{\rm in}$.} By (\ref{e:teu:R_in}), $R^{\rm in} = B^{\rm inc} R_{-2}^{\infty,{\rm in}} + B^{\rm ref} R_{-2}^{\infty,{\rm out}}$; the transformation being linear, (\ref{e:teu:SN_inf}) and (\ref{e:teu:SN_inf_out}) give (\ref{e:teu:SN_A_B}).
+\end{proof}
+
+In contrast with the amplitudes $B^{\rm inc}$ and $B^{\rm ref}$ of the Teukolsky function, which multiply terms of very different magnitudes, $A^{\rm inc}$ and $A^{\rm ref}$ multiply two terms of the same order and can both be extracted accurately from a numerical solution of the Sasaki-Nakamura equation; the relations (\ref{e:teu:SN_A_B}) then provide $B^{\rm inc}$ and $B^{\rm ref}$.
+In practice, when $\eta$ has no zero on $[r_+,+\infty)$, one integrates (\ref{e:teu:SN}) from the horizon, with the initial behaviour $X^{\rm in}\sim d \, \mathrm{e}^{-\mathrm{i}k r_*}$, up to large values of $r$. In the literature, where $R^{\rm in}$ is often normalized by $X^{\rm in}\sim\mathrm{e}^{-\mathrm{i}k r_*}$, the last relation (\ref{e:teu:SN_A_B}) reads $B^{\rm trans} = 1/d$.
+The same can be done for the solution $R^{\rm up}$: its transform is $X^{\rm up} = - ( c_0/(4\omega^2) ) \, \mathrm{e}^{\mathrm{i}\omega r_*} ( 1 + O(1/r) )$ at infinity, by (\ref{e:teu:SN_inf_out}).
+
+\subsection{The Schwarzschild limit}
+
+\begin{tprop}{Sasaki-Nakamura transformation for $a=0$}{teu:SN_Schw}
+For $a=0$ and $\lbar = \lambda_\ell = (\ell-1)(\ell+2)$, with $\ell\geq 2$:
+\begin{enumerate}
+\item $\eta$ is constant, $F = 0$ and $U = V^{(2)}_\ell - \omega^2$, where $V^{(2)}_\ell$ is the Regge-Wheeler potential (\ref{e:psc:V_s}):
+\be \label{e:teu:SN_Schw}
+    \encadre{ \begin{array}{l}
+    \eta = c_0 = \lbar ( \lbar + 2 ) - 12\mathrm{i}m\omega = 12 m \left( \beta_\ell - \mathrm{i}\omega \right) , \\[1ex]
+    \displaystyle \dderd{X}{r_*} + \left( \omega^2 - V^{(2)}_\ell \right) X = 0
+    \end{array} } ;
+\ee
+the Sasaki-Nakamura function obeys the radial Regge-Wheeler equation (\ref{e:psc:radial_eq}).
+\item Let $\mathrm{e}^{-\mathrm{i}\omega t} \, \Psi_{\rm odd}(r)$ and $\mathrm{e}^{-\mathrm{i}\omega t} \, \Psi_{\rm even}(r)$ be mode solutions of the Regge-Wheeler and Zerilli equations, and let $R$ be the radial function of the corresponding $\psi^{[-2]} = r^4 \Psi_4^{(1)}$, i.e., by (\ref{e:psc:dPsi4}), $r^4 \Psi_4^{(1)} = \mathrm{e}^{-\mathrm{i}\omega t} R(r) \, {}_{-2}Y_{\ell\mm}$. Then the Sasaki-Nakamura function of $R$ is
+\be \label{e:teu:SN_RW}
+    \encadre{ X = \frac{\mathrm{i} N_2 \, c_0}{8} \; \Psi_{\rm odd} - \frac{3 m N_2}{2} \; \mathsf{C}_- \Psi_{\rm even} } , \qquad N_2 = \frac{1}{2} \left[ (\ell-1)\ell(\ell+1)(\ell+2) \right] ^{1/2} ,
+\ee
+where $\mathsf{C}_- = - \D/\D r_* + \mathsf{W}_\ell$ is the operator of the Chandrasekhar transformation (\ref{e:psc:def_C}), which maps the solutions of the Zerilli equation to solutions of the Regge-Wheeler equation.
+\end{enumerate}
+\end{tprop}
+\begin{proof}
+For $a=0$, $c_1 = c_2 = c_3 = c_4 = 0$ in (\ref{e:teu:SN_c}), whence $\eta = c_0$ and $F = 0$; $12m\beta_\ell = \lbar(\lbar+2)$ by (\ref{e:psc:def_W}). The expression of $U$, obtained from (\ref{e:teu:SN_F_U}), and the relation (\ref{e:teu:SN_RW}), obtained by substituting (\ref{e:psc:dPsi4}) into (\ref{e:teu:def_X}) and eliminating the second and higher derivatives of $\Psi_{\rm odd}$ and $\Psi_{\rm even}$ by means of the Regge-Wheeler and Zerilli equations,
+have been checked by computer algebra (Sec.~\ref{s:teu:computer}), $\lambda_\ell$ and $m$ being kept symbolic.
+\end{proof}
+The Sasaki-Nakamura transformation is thus the generalization to the Kerr black hole of the passage from the Teukolsky function to the Regge-Wheeler function, i.e. of the inverse of the formula (\ref{e:psc:dPsi4}) of Chap.~\ref{s:psc}.
+Note that the constant $c_0 = 12m(\beta_\ell - \mathrm{i}\omega)$ vanishes precisely for the algebraically special frequency $\omega = -\mathrm{i}\beta_\ell$ (Remark~\ref{r:psc:alg_special}), for which the transformation degenerates, and that, for $a=0$ and real $\omega$, $|c_0|^2 = \mathfrak{C}$ [Eq.~(\ref{e:teu:C_Schw})]; this is no longer true for $a\neq 0$.
+
 \section{Computer algebra checks} \label{s:teu:computer}
 
 The computations of this chapter are checked by the Python script \texttt{teu\_check.py} (SymPy), available with the sources of these notes. Identities between differential operators with coefficients independent of $t$ and $\ph$ are tested on functions of the form $\mathrm{e}^{-\mathrm{i}\omega t} \mathrm{e}^{\mathrm{i}\mm\ph} R(r) S(\th)$,
@@ -1522,3 +1804,14 @@ The results of Sec.~\ref{s:teu:TS} are checked by a third script, \texttt{teu\_c
 \item checks numerically, for four sets of parameters, the first relation (\ref{e:teu:TS_H}) and its counterpart for $\Delta^2 ( \mathcal{D}_0^- )^4$ stated at the end of Property~\ref{p:teu:TS_basis}, hence the value of $\mathfrak{C}$, as well as the relation $\Delta^2 ( \mathcal{D}_0^- )^4 \Delta^2 R_{2}^{\Hor,{\rm out}} = (r_+-r_-)^4 \, \bar\Gamma \, R_{-2}^{\Hor,{\rm out}}$ used in the proof, on solutions obtained from their Frobenius series and integrated numerically.
 \end{itemize}
 The relations (\ref{e:teu:TS_inf}) at infinity are not checked by this script.
+
+The results of Sec.~\ref{s:teu:SN} are checked by a fourth script, \texttt{teu\_check4.py} (SymPy, NumPy, SciPy), which
+\begin{itemize}
+\item checks Lemma~\ref{p:teu:transf} for generic functions $\Delta$, $\mathcal{V}$, $\alpha$ and $\beta$, including the equality of the two expressions (\ref{e:teu:eq_chi}) and (\ref{e:teu:U1_SN}) of $U_1$, and the equation (\ref{e:teu:SN_Z});
+\item computes $\alpha$ and $\beta$ from the definition (\ref{e:teu:def_X}) and checks (\ref{e:teu:SN_alpha_beta}), then computes $\eta$ and checks (\ref{e:teu:SN_eta})-(\ref{e:teu:SN_c}), all the parameters being symbolic;
+\item checks the passage from (\ref{e:teu:eq_chi}) to the Sasaki-Nakamura equation (\ref{e:teu:SN}) for generic functions $\eta$, $U_1$ and $\chi$ (which, together with Lemma~\ref{p:teu:transf}, proves point~3 of Property~\ref{p:teu:SN}) and, as a redundant test, the equation (\ref{e:teu:SN}) on $X$ expressed in terms of $R$ and $R'$, at two exact rational points;
+\item checks the limits (\ref{e:teu:SN_limits}) for five sets of exact rational parameters, with different values of $a/m$, one of them with complex $\omega$ and $\lbar$, and Property~\ref{p:teu:SN_Schw} ($\lambda_\ell$ and $m$ symbolic);
+\item checks the two expressions (\ref{e:teu:SN_d}) of $d$ against the expression found in the literature \cite{SasakT03} (symbolically), and finds the zero of $\eta$ quoted in Sec.~\ref{s:teu:SN};
+\item integrates numerically the radial equation for $s=-2$ from the horizon, for five sets of parameters, and checks that the function $X$ built from $R^{\rm in}$ obeys (\ref{e:teu:SN}), that $X^{\rm in}\sim d \, \mathrm{e}^{-\mathrm{i}k r_*}$ at the horizon and, by fitting the solutions at large $r$, that $A^{\rm ref} = - c_0 B^{\rm ref}/(4\omega^2)$.
+\end{itemize}
+The relation $A^{\rm inc} = - 4\omega^2 B^{\rm inc}$ is not tested by this script, $B^{\rm inc}$ being the coefficient of the subdominant term; it has been confirmed independently, to twenty digits, by a high-precision computation in which $B^{\rm inc}$ is obtained by means of the Wronskian (\ref{e:teu:Wronskian}) with the asymptotic series of $R^{\infty,{\rm out}}$.
