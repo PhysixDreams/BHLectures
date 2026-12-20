@@ -17,7 +17,7 @@ One must also specify what ``tend to a stationary solution'' means. A perturbati
 linearized Kerr solutions. The correct statement is therefore that a perturbed Schwarzschild black hole settles down to a \emph{nearby Kerr black hole}, and this involves the choice of a suitable gauge.
 
 In this chapter, we establish what can be proved by elementary means for the master equations of Chap.~\ref{s:psc}, harmonic by harmonic: mode stability (Sec.~\ref{s:stb:mode}), uniform boundedness of the solutions (Sec.~\ref{s:stb:bounded}), boundedness of their derivatives up to the horizon thanks to the \emph{red-shift effect} (Sec.~\ref{s:stb:redshift})
-and decay of the local energy by means of a \emph{Morawetz estimate}, in which the photon sphere plays a distinguished role (Sec.~\ref{s:stb:Morawetz}). These three ingredients --- a conserved energy, the red shift at the horizon and the control of trapping --- are precisely those on which the modern proofs of linear and nonlinear stability are built;
+and decay of the local energy by means of a \emph{Morawetz estimate}, in which the photon sphere plays a distinguished role (Sec.~\ref{s:stb:Morawetz}). We then prove the boundedness of the solutions of the Regge-Wheeler equations whose initial data do not vanish near the bifurcation sphere, and their local decay (Sec.~\ref{s:stb:bifurcation}), and show, on the example of the scalar field, how to sum the estimates over the harmonics (Sec.~\ref{s:stb:field}). These three ingredients --- a conserved energy, the red shift at the horizon and the control of trapping --- are precisely those on which the modern proofs of linear and nonlinear stability are built;
 the corresponding theorems are stated in Sec.~\ref{s:stb:theorems}. Finally, Sec.~\ref{s:stb:instab} briefly describes, for comparison, some black-hole-like configurations that \emph{are} unstable.
 
 As in Chap.~\ref{s:qnm}, we set $x := r_*$ and consider the wave equation
@@ -144,11 +144,30 @@ whence (\ref{e:stb:sup_bound}).
 The time derivatives of $\psi$ are solutions with smooth initial data supported in $[-X,X]$, so that the same bounds apply to them. Finally, $\psi_{xx} = \psi_{tt} + V\psi$ is bounded, and it is square-integrable in $x$ uniformly in $t$, as $\psi_{tt}$ (by the energy of $\psi_t$) and $V\psi$ are;
 then $\psi_x^2 = 2\int_{-\infty}^x \psi_x \psi_{xx} \, \D x'$ is bounded by $2 ( 2E[\psi] )^{1/2} ( \int \psi_{xx}^2 \, \D x' )^{1/2}$.
 \end{proof}
+The constant $\mathcal{N}$ involves the solution $\chi$ of a differential equation. It can be bounded by an integral of the initial data alone, which will be essential when summing over the harmonics (Sec.~\ref{s:stb:field}):
+
+\begin{tprop}{bound on $\mathcal{N}$ in terms of the data}{stb:N_bound}
+Under the hypotheses of Lemma~\ref{p:stb:static}, the function $\chi$ defined by (\ref{e:stb:def_chi}) obeys
+\be \label{e:stb:chi_bound}
+    0 \leq - \int \chi \, \psi_1 \, \D x \leq \int \frac{\psi_1^2}{V} \, \D x ,
+    \qquad\mbox{hence}\qquad
+    \encadre{ \mathcal{N}^2 \leq \int \left( \psi_0^2 + \frac{\psi_1^2}{V} \right) \D x } .
+\ee
+\end{tprop}
+\begin{proof}
+The first inequality follows from (\ref{e:stb:chi_energy}). For the second one, the Cauchy-Schwarz inequality and (\ref{e:stb:chi_energy}) give
+\[
+    \left( \int \chi \, \psi_1 \, \D x \right)^2 = \left( \int \sqrt{V} \chi \, \frac{\psi_1}{\sqrt{V}} \, \D x \right)^2 \leq \int V \chi^2 \, \D x \int \frac{\psi_1^2}{V} \, \D x \leq \left( - \int \chi \, \psi_1 \, \D x \right) \int \frac{\psi_1^2}{V} \, \D x .
+\]
+If $\int\chi\psi_1 \, \D x = 0$, there is nothing to prove; otherwise, one divides by $-\int\chi\psi_1 \, \D x > 0$. The integral $\int \psi_1^2/V \, \D x$ is finite, $\psi_1$ being of compact support and $V$ positive and continuous.
+\end{proof}
+The weight $1/V$ is large near the horizon and at infinity, where $V$ tends to zero: the bound (\ref{e:stb:chi_bound}) is finite only if $\psi_1$ decays fast enough at both ends. It is far from optimal there: the left-hand side of (\ref{e:stb:chi_bound}) is finite under much weaker decay assumptions.
+
 Property~\ref{p:stb:bounded} is a genuine linear stability statement for each harmonic of the fields considered in Chap.~\ref{s:psc}: the master function remains bounded, for all times and on the whole range $r\in(2m,+\infty)$, by a constant that is computable from the initial data.
 The quantity $-\int\chi\psi_1 \, \D x = \int\!\!\int \psi_1(x) G_0(x,x') \psi_1(x') \, \D x \, \D x'$, where $G_0(x,x') := R^{\rm in}_0(x_<) R^{\rm dec}_0(x_>)$ is the Green function of the positive operator $-\D^2/\D x^2 + V$, is the square of the norm of $\psi_1$ naturally associated with the inverse of this operator.
 Two limitations must however be stressed:
 \begin{itemize}
-\item the initial data have been assumed to vanish near the bifurcation sphere; the extension to data that are merely smooth on a hypersurface crossing the future horizon, or on the hypersurface $t=0$ including the bifurcation sphere, was achieved by Kay and Wald \cite{KayW87}, by means of a clever use of the discrete isometry of the maximally extended Schwarzschild spacetime (\IChap{s:max});
+\item the initial data have been assumed to vanish near the bifurcation sphere; the extension to data that are merely smooth on the hypersurface $t=0$ including the bifurcation sphere, first achieved by Kay and Wald \cite{KayW87}, is the subject of Sec.~\ref{s:stb:bifurcation};
 \item the bounds of Property~\ref{p:stb:bounded} concern $\psi$, $\psi_t$ and $\psi_x$, i.e. the derivatives with respect to the coordinates $(t,x)$, which are singular at the horizon; in view of (\ref{e:stb:d_r_EF}), it does not imply that the derivative of $\psi$ transverse to $\Hor$ is bounded.
 \end{itemize}
 The second point is addressed in the next section.
@@ -245,7 +264,7 @@ is positive for all $r>2m$ and, for any solution $\psi$ of the Cauchy problem (\
 \be \label{e:stb:Morawetz}
     \encadre{ \int_0^{+\infty} \!\! \int \left( \frac{3mf}{r^2} \, \psi_x^2 + w \, \psi^2 \right) \D x \, \D t \leq 3 \, E[\psi] } .
 \ee
-Moreover, for any bounded interval $I\subset\R$, there exists a constant $C_I$, depending only on $I$, $s$, $\ell$ and $m$, such that
+Moreover, for any bounded interval $I\subset\R$, there exists a constant $C_I$, depending only on $I$, $s$, $\ell$ and $m$, such that (here and in similar estimates below, we do not seek dimensional homogeneity: the lengths are understood in units of $m$)
 \be \label{e:stb:ILED}
     \int_0^{+\infty} \!\! \int_I \left( \psi_t^2 + \psi_x^2 + \psi^2 \right) \D x \, \D t \leq C_I \, E[\psi] .
 \ee
@@ -286,32 +305,162 @@ The first term of the right-hand side is bounded by a constant times the left-ha
 The second term is bounded by $2 \sup(\eta/\sqrt{V}) \, E[\psi]$, since $| \psi\psi_t | \leq ( V\psi^2 + \psi_t^2 )/( 2\sqrt{V} )$. This proves (\ref{e:stb:ILED}).
 \end{proof}
 
+\subsection{The spherically symmetric mode of the scalar field}
+
+The case $s=\ell=0$ is not covered by Property~\ref{p:stb:Morawetz}: for $g = 1-3m/r$ and $V = V^{(0)}_0 = 2mf/r^3$, the bracket of (\ref{e:stb:weight}) reduces to $m ( -\frac{3}{2} r^2 + 13 m r - 21 m^2 )$, so that
+\be \label{e:stb:w_00}
+    w = \frac{m f}{r^6} \left( - \frac{3}{2} r^2 + 13 m r - 21 m^2 \right)
+\ee
+is negative for $r > r_+ := (13+\sqrt{43}) m/3 \simeq 6.52 \, m$ and for $2m < r < r_- := (13-\sqrt{43}) m/3 \simeq 2.15 \, m$. The term $w\psi^2$ is however not the only one at our disposal:
+a negative part of $w$ can be compensated by the term $g'\psi_x^2$, thanks to the following elementary identity, valid for any smooth functions $g$, $\sigma$, $w$ and $\psi$ of $x$, which is checked by expanding the right-hand side:
+\be \label{e:stb:square}
+    g' \psi_x^2 + w \psi^2 = g' \left( \psi_x - \sigma \psi \right)^2 + \left( g' \sigma \psi^2 \right)' + \left[ w - (g'\sigma)' - g' \sigma^2 \right] \psi^2 .
+\ee
+Indeed, $g' ( \psi_x - \sigma\psi )^2 = g'\psi_x^2 - 2 g'\sigma\psi\psi_x + g'\sigma^2\psi^2$ and $( g'\sigma\psi^2 )' = (g'\sigma)'\psi^2 + 2g'\sigma\psi\psi_x$. This is the mechanism behind the Hardy inequality.
+
+\begin{tprop}{Morawetz estimate for $s=\ell=0$}{stb:Morawetz_0}
+Let $V = V^{(0)}_0 = 2mf/r^3$, $g := 1-3m/r$ and
+\be \label{e:stb:def_sigma}
+    \sigma := \frac{r-3m}{3r^2} .
+\ee
+Then
+\be \label{e:stb:w_hat}
+    \hat{w} := w - (g'\sigma)' - g' \sigma^2 = \frac{m f}{6 r^6} \left( 7 r^2 - 30 m r + 36 m^2 \right)
+\ee
+is positive for all $r>2m$ and any solution $\psi$ of the Cauchy problem (\ref{e:stb:wave_eq})-(\ref{e:stb:initial_data}) obeys
+\be \label{e:stb:Morawetz_0}
+    \encadre{ \int_0^{+\infty} \!\! \int \left[ \frac{3mf}{r^2} \left( \psi_x - \sigma \psi \right)^2 + \hat{w} \, \psi^2 \right] \D x \, \D t \leq 3 \, E[\psi] } ,
+\ee
+as well as the integrated local energy decay estimate (\ref{e:stb:ILED}), with a constant $C_I$ depending only on $I$ and $m$.
+\end{tprop}
+\begin{proof}
+\emph{Step 1: computation of $\hat{w}$.} We have $g'\sigma = ( 3mf/r^2 ) (r-3m)/(3r^2) = m (r-2m)(r-3m)/r^5$. Hence, with $\D/\D x = f \, \D/\D r$,
+\[
+    \begin{split}
+    (g'\sigma)' & = m f \left[ \frac{2r-5m}{r^5} - \frac{5 ( r^2 - 5mr + 6m^2 )}{r^6} \right] = \frac{m f}{r^6} \left( - 3r^2 + 20 m r - 30 m^2 \right) , \\
+    g'\sigma^2 & = \frac{m f}{r^6} \, \frac{(r-3m)^2}{3} .
+    \end{split}
+\]
+Subtracting these two expressions from (\ref{e:stb:w_00}), we get
+\[
+    \begin{split}
+    \hat{w} & = \frac{m f}{r^6} \left[ \left( - \frac{3}{2} + 3 - \frac{1}{3} \right) r^2 + ( 13 - 20 + 2 ) m r + ( -21 + 30 - 3 ) m^2 \right] \\
+    & = \frac{m f}{r^6} \left( \frac{7}{6} r^2 - 5 m r + 6 m^2 \right) ,
+    \end{split}
+\]
+which is (\ref{e:stb:w_hat}). The discriminant of $7r^2 - 30mr + 36m^2$ is $(900 - 1008) m^2 < 0$: this polynomial is positive for all $r$.
+
+\emph{Step 2: the estimate (\ref{e:stb:Morawetz_0}).} The identity (\ref{e:stb:Morawetz_exact}) holds for any potential. Substituting (\ref{e:stb:square}) in its left-hand side and noticing that the integral over $x$ of $( g'\sigma\psi^2 )'$ vanishes, $\psi(t,\cdot)$ being of compact support, we get
+\[
+    \int_0^T \!\! \int \left[ g' \left( \psi_x - \sigma\psi \right)^2 + \hat{w} \, \psi^2 \right] \D x \, \D t = B(0) - B(T) .
+\]
+The bound $|B(t)|\leq\frac{3}{2} E[\psi]$ is obtained as in Step~3 of the proof of Property~\ref{p:stb:Morawetz}, provided that $g'^2\leq (9/32) V$. Here $g'^2/V = 9 m f/(2r) = \frac{9}{2} z (1-2z)$ with $z := m/r \in (0,1/2)$; the maximum of $z(1-2z)$ being $1/8$, reached at $z=1/4$, we have $g'^2\leq (9/16) V$,
+whence $|B(t)| \leq \int ( \frac{3}{4} \psi_t^2 + \frac{1}{2} \psi_x^2 + \frac{9}{64} V\psi^2 ) \, \D x \leq \frac{3}{2} E[\psi]$.
+
+\emph{Step 3: the estimate (\ref{e:stb:ILED}).} On a bounded interval $I$, $g'$ and $\hat{w}$ are bounded from below by positive constants and $\sigma$ is bounded, so that (\ref{e:stb:Morawetz_0}) controls the integral over $[0,+\infty)\times I$ of $\psi^2$ and of $( \psi_x - \sigma\psi )^2$, hence of $\psi_x^2 \leq 2 ( \psi_x - \sigma\psi )^2 + 2\sigma^2\psi^2$.
+The integral of $\psi_t^2$ is then bounded as in Step~4 of the proof of Property~\ref{p:stb:Morawetz}, which uses only the positivity of $V$.
+\end{proof}
+
 \begin{remark}
-The case $s=\ell=0$ of the scalar field is not covered by Property~\ref{p:stb:Morawetz}: with $g = 1-3m/r$, the bracket of (\ref{e:stb:weight}) is then $m ( -\frac{3}{2} r^2 + 13 m r - 21 m^2 )$, which is negative for large $r$. An estimate of the type (\ref{e:stb:ILED}) still holds, with another multiplier\stated\ \cite{DaferR13}.
-We do not treat the Zerilli potential here either; in the general theory, the even-parity sector is handled via the Chandrasekhar transformation (Sec.~\ref{s:stb:theorems}).
+The function $\sigma$ has not been guessed at random. If $\Theta$ is a positive function and $\sigma := \Theta'/\Theta$, then $(g'\sigma)' + g'\sigma^2 = ( g'\Theta' )'/\Theta$, so that the bracket of (\ref{e:stb:square}) is positive iff $( g'\Theta' )' < w\Theta$.
+One is thus led to look for a positive ``supersolution'' of the equation $( g'\Theta' )' = w\Theta$. The choice (\ref{e:stb:def_sigma}) corresponds to $\Theta = r^{1/2} (r-2m)^{-1/6}$.
 \end{remark}
 
 \subsection{Consequences: decay of each harmonic}
 
-The estimate (\ref{e:stb:ILED}), called \emph{integrated local energy decay}\index{integrated local energy decay}, expresses that the energy cannot stay forever in a bounded region: the time integral of the local energy converges. It implies the decay of the field itself:
+The estimate (\ref{e:stb:ILED}), called \emph{integrated local energy decay}\index{integrated local energy decay}, expresses that the energy cannot stay forever in a bounded region: the time integral of the local energy converges. Together with the uniform bounds of Sec.~\ref{s:stb:bounded}, it implies the decay of the field itself:
 
 \begin{tprop}{local decay}{stb:decay}
-Under the hypotheses of Property~\ref{p:stb:Morawetz}, the solution of the Cauchy problem (\ref{e:stb:wave_eq})-(\ref{e:stb:initial_data}) obeys, for any bounded interval $I$,
-\be
-    \lim_{t\to+\infty} \int_I \left( \psi_t^2 + \psi_x^2 + \psi^2 \right) \D x = 0 \qand \lim_{t\to+\infty} \, \sup_{x\in I} | \psi(t,x) | = 0 .
+Let $V$ be any of the Regge-Wheeler potentials $V^{(s)}_\ell$ ($s\in\{0,1,2\}$, $\ell\geq s$). The solution of the Cauchy problem (\ref{e:stb:wave_eq})-(\ref{e:stb:initial_data}) obeys, for any bounded interval $I$,
+\be \label{e:stb:decay}
+    \lim_{t\to+\infty} \int_I \left( \psi_t^2 + \psi_x^2 + \psi^2 \right) \D x = 0 \qand \lim_{t\to+\infty} \, \sup_{x\in I} \left( | \psi | + | \psi_t | + | \psi_x | \right) = 0 .
 \ee
 \end{tprop}
 
 \begin{proof}
-Let $\mathcal{E}_I(t) := \int_I ( \psi_t^2 + \psi_x^2 + \psi^2 ) \, \D x$. By (\ref{e:stb:ILED}), $\mathcal{E}_I$ is integrable on $[0,+\infty)$. Its derivative, $\D\mathcal{E}_I/\D t = 2\int_I ( \psi_t\psi_{tt} + \psi_x\psi_{xt} + \psi\psi_t ) \, \D x$, is bounded, since $\psi$, $\psi_t$, $\psi_{tt}$, $\psi_x$ and $\psi_{xt}$ are bounded on $[0,+\infty)\times\R$
+Let $\mathcal{E}_I(t) := \int_I ( \psi_t^2 + \psi_x^2 + \psi^2 ) \, \D x$. By (\ref{e:stb:ILED}), which holds in all cases (Properties~\ref{p:stb:Morawetz} and \ref{p:stb:Morawetz_0}), $\mathcal{E}_I$ is integrable on $[0,+\infty)$. Its derivative, $\D\mathcal{E}_I/\D t = 2\int_I ( \psi_t\psi_{tt} + \psi_x\psi_{xt} + \psi\psi_t ) \, \D x$, is bounded, since $\psi$, $\psi_t$, $\psi_{tt}$, $\psi_x$ and $\psi_{xt}$ are bounded on $[0,+\infty)\times\R$
 by Property~\ref{p:stb:bounded} (applied to $\psi$ and to $\psi_t$). A non-negative integrable function with a bounded derivative tends to zero at infinity: otherwise, there would exist $\epsilon>0$ and a sequence $t_n\to+\infty$, with $t_{n+1}-t_n\geq 1$, such that $\mathcal{E}_I(t_n)\geq\epsilon$;
 if $C$ is a bound on $|\D\mathcal{E}_I/\D t|$, then $\mathcal{E}_I\geq\epsilon/2$ on the intervals $[ t_n, t_n+\delta ]$ with $\delta := \min( 1, \epsilon/(2C) )$, which are disjoint, and the integral of $\mathcal{E}_I$ would diverge. Hence $\mathcal{E}_I(t)\to 0$.
-Finally, for $x$ and $x'$ in $I$, $\psi(t,x)^2 = \psi(t,x')^2 + 2\int_{x'}^x \psi\psi_x \, \D x''$; averaging over $x'\in I$, we get $\sup_I \psi^2 \leq ( |I|^{-1} + 1 ) \, \mathcal{E}_I(t)$, where $|I|$ is the length of $I$.
+Next, for $x$ and $x'$ in $I$, $\psi(t,x)^2 = \psi(t,x')^2 + 2\int_{x'}^x \psi\psi_x \, \D x''$; averaging over $x'\in I$, we get
+\be \label{e:stb:sup_local}
+    \sup_I \psi^2 \leq \left( |I|^{-1} + 1 \right) \int_I \left( \psi^2 + \psi_x^2 \right) \D x \leq \left( |I|^{-1} + 1 \right) \mathcal{E}_I(t) ,
+\ee
+where $|I|$ is the length of $I$; hence $\sup_I|\psi|\to 0$. The function $\psi_t$ being a solution with smooth initial data of compact support, the same holds for it. Finally, applying the first inequality of (\ref{e:stb:sup_local}) to $\psi_x$ instead of $\psi$,
+$\sup_I \psi_x^2 \leq ( |I|^{-1} + 1 ) \int_I ( \psi_x^2 + \psi_{xx}^2 ) \, \D x$, where $\psi_{xx} = \psi_{tt} + V\psi$, so that $\int_I \psi_{xx}^2 \, \D x \leq 2\int_I \psi_{tt}^2 \, \D x + 2\sup V^2 \int_I \psi^2 \, \D x$ tends to zero, by the first limit of (\ref{e:stb:decay}) applied to $\psi_t$ and to $\psi$.
 \end{proof}
-We have thus proved, by elementary means, the \emph{asymptotic stability} of each harmonic with $\ell\geq\max(s,1)$: for initial data of compact support, the master function tends to zero at late times, uniformly on any bounded range of $x=r_*$. This qualitative statement is consistent with, and of course weaker than, Price's law (\ref{e:qnm:Price}), which gives the rate $t^{-(2\ell+3)}$.
+We have thus proved, by elementary means, the \emph{asymptotic stability} of each harmonic governed by a Regge-Wheeler equation: for initial data of compact support, the master function tends to zero at late times, uniformly on any bounded range of $x=r_*$. This qualitative statement is consistent with, and of course weaker than, Price's law (\ref{e:qnm:Price}), which gives the rate $t^{-(2\ell+3)}$.
 Quantitative decay rates can be derived from (\ref{e:stb:ILED}) by combining it with estimates in the far region, where the equation is close to that of flat spacetime; a flexible method to do so is the \emph{$r^p$-weighted energy method} of Dafermos and Rodnianski \cite{DaferR10}\stated.
 
-\subsection{Trapping and the photon sphere}
+\subsection{The Zerilli function} \label{s:stb:Zerilli}
+
+For the even-parity gravitational perturbations, one could look for a multiplier adapted to the Zerilli potential. It is more instructive to deduce the decay of the Zerilli function from that of the Regge-Wheeler function, by means of the Chandrasekhar transformation (Property~\ref{p:psc:Chandra}).
+Let $\psi$ be the solution of the Cauchy problem (\ref{e:stb:wave_eq})-(\ref{e:stb:initial_data}) with $V = V^{\rm Z}_\ell$, $\ell\geq 2$. By Property~\ref{p:psc:Chandra},
+\be \label{e:stb:def_phi_RW}
+    \varphi := \mathsf{C}_- \psi = - \psi_x + \mathsf{W}_\ell \, \psi
+\ee
+is a solution of the Regge-Wheeler equation ($s=2$), with smooth initial data of support in $[-X,X]$, and [second relation of (\ref{e:psc:C_C_solutions})]
+\be \label{e:stb:ODE_Z}
+    \psi_{tt} - \beta_\ell^2 \, \psi = - F , \qquad F := \mathsf{C}_+ \varphi = \varphi_x + \mathsf{W}_\ell \, \varphi .
+\ee
+At each fixed $x$, this is an ordinary differential equation in $t$ for $\psi(\cdot,x)$, with a source that is known to decay by the results of the preceding subsections. Its exponentially growing solutions are excluded by the boundedness of $\psi$:
+
+\begin{tlemma}{bounded solutions of $\ddot{y} - \beta^2 y = -F$}{stb:ODE}
+Let $\beta>0$, let $F$ be a bounded continuous function on $[0,+\infty)$ and let $y$ be a \emph{bounded} solution of $\ddot{y} - \beta^2 y = -F$ on $[0,+\infty)$. Then
+\be \label{e:stb:ODE_sol}
+    y(t) = \left[ y(0) - y_{\rm p}(0) \right] \mathrm{e}^{-\beta t} + y_{\rm p}(t) , \qquad y_{\rm p}(t) := \frac{1}{2\beta} \int_0^{+\infty} \mathrm{e}^{-\beta |t-t'|} F(t') \, \D t' .
+\ee
+Moreover,
+\begin{enumerate}
+\item if $F(t)\to 0$ for $t\to+\infty$, then $y(t)\to 0$;
+\item if $F$ is square-integrable, then so is $y$, with $y_{\rm p}(0)^2 \leq (8\beta^3)^{-1} \int_0^{+\infty} F^2 \, \D t$ and $\int_0^{+\infty} y_{\rm p}^2 \, \D t \leq \beta^{-4} \int_0^{+\infty} F^2 \, \D t$.
+\end{enumerate}
+\end{tlemma}
+\begin{proof}
+Writing $y_{\rm p}(t) = (2\beta)^{-1} [ \mathrm{e}^{-\beta t} \int_0^t \mathrm{e}^{\beta t'} F(t') \, \D t' + \mathrm{e}^{\beta t} \int_t^{+\infty} \mathrm{e}^{-\beta t'} F(t') \, \D t' ]$ and differentiating twice, the terms arising from the bounds of the integrals cancel in $\dot{y}_{\rm p}$ and yield $-F$ in $\ddot{y}_{\rm p}$:
+$\ddot{y}_{\rm p} = \beta^2 y_{\rm p} - F$. Moreover, $|y_{\rm p}| \leq (2\beta)^{-1} \sup|F| \int_{-\infty}^{+\infty} \mathrm{e}^{-\beta|\tau|} \D\tau = \beta^{-2} \sup|F|$. Hence $y - y_{\rm p}$ is a bounded solution of the homogeneous equation, i.e. a bounded combination of $\mathrm{e}^{-\beta t}$ and $\mathrm{e}^{\beta t}$:
+the coefficient of $\mathrm{e}^{\beta t}$ vanishes, which gives (\ref{e:stb:ODE_sol}).
+
+\emph{1.} Let $\epsilon>0$ and $t_0$ be such that $|F|\leq\epsilon$ on $[t_0,+\infty)$. For $t\geq t_0$, splitting the integral defining $y_{\rm p}$ at $t'=t_0$,
+\[
+    | y_{\rm p}(t) | \leq \frac{\sup|F|}{2\beta} \int_0^{t_0} \mathrm{e}^{-\beta(t-t')} \D t' + \frac{\epsilon}{\beta^2} \leq \frac{\sup|F|}{2\beta^2} \, \mathrm{e}^{-\beta(t-t_0)} + \frac{\epsilon}{\beta^2} ,
+\]
+which is smaller than $2\beta^{-2}\epsilon$ for $t$ large enough.
+
+\emph{2.} By the Cauchy-Schwarz inequality,
+\begin{align*}
+    y_{\rm p}(0)^2 & \leq \frac{1}{4\beta^2} \int_0^{+\infty} \mathrm{e}^{-2\beta t'} \D t' \int_0^{+\infty} F^2 \, \D t' = \frac{1}{8\beta^3} \int_0^{+\infty} F^2 \, \D t' , \\
+    y_{\rm p}(t)^2 & \leq \frac{1}{4\beta^2} \int_0^{+\infty} \mathrm{e}^{-\beta|t-t'|} \D t' \int_0^{+\infty} \mathrm{e}^{-\beta|t-t'|} F(t')^2 \, \D t' \leq \frac{1}{2\beta^3} \int_0^{+\infty} \mathrm{e}^{-\beta|t-t'|} F(t')^2 \, \D t' .
+\end{align*}
+Integrating the second inequality over $t$ and exchanging the order of the integrations, we get the announced bound, since $\int_0^{+\infty} \mathrm{e}^{-\beta|t-t'|} \D t \leq 2/\beta$.
+\end{proof}
+
+\begin{tprop}{decay of the Zerilli function}{stb:Zerilli}
+Let $\psi$ be the solution of the Cauchy problem (\ref{e:stb:wave_eq})-(\ref{e:stb:initial_data}) with $V = V^{\rm Z}_\ell$, $\ell\geq 2$, and let $\varphi$ and $F$ be defined by (\ref{e:stb:def_phi_RW})-(\ref{e:stb:ODE_Z}). Then, for all $t\geq 0$ and $x\in\R$,
+\be \label{e:stb:Zerilli_rep}
+    \begin{split}
+    & \psi(t,x) = \left[ \psi_0(x) - y_{\rm p}(0,x) \right] \mathrm{e}^{-\beta_\ell t} + y_{\rm p}(t,x) , \\
+    & y_{\rm p}(t,x) := \frac{1}{2\beta_\ell} \int_0^{+\infty} \mathrm{e}^{-\beta_\ell |t-t'|} F(t',x) \, \D t' .
+    \end{split}
+\ee
+Consequently, $\psi$ obeys the local decay (\ref{e:stb:decay}) and an integrated local energy decay estimate: for any bounded interval $I$, $\int_0^{+\infty} \!\! \int_I ( \psi_t^2 + \psi_x^2 + \psi^2 ) \, \D x \, \D t < +\infty$.
+\end{tprop}
+\begin{proof}
+At fixed $x$, the function $y := \psi(\cdot,x)$ is bounded (Property~\ref{p:stb:bounded}, which holds for the Zerilli potential) and obeys (\ref{e:stb:ODE_Z}), where $F(\cdot,x)$ is bounded, by Property~\ref{p:stb:bounded} applied to the Regge-Wheeler function $\varphi$. Formula (\ref{e:stb:Zerilli_rep}) is thus (\ref{e:stb:ODE_sol}).
+
+\emph{Local decay.} By Property~\ref{p:stb:decay} applied to $\varphi$, $\sup_{x\in I} |F(t,x)| \to 0$ for $t\to+\infty$, $\mathsf{W}_\ell$ being bounded. The estimate of point~1 of Lemma~\ref{p:stb:ODE} is uniform with respect to $x\in I$ (with $\sup|F|$ and $\epsilon$ replaced by the suprema over $x\in I$), and $\psi_0$ and $y_{\rm p}(0)$ are bounded;
+hence $\sup_I |\psi(t,\cdot)| \to 0$. Since $\psi_t$ is a solution of the Zerilli equation with smooth initial data of compact support, $\sup_I |\psi_t| \to 0$ as well, and so does $\sup_I |\psi_x|$, because $\psi_x = \mathsf{W}_\ell \psi - \varphi$. The first limit of (\ref{e:stb:decay}) follows, $I$ being bounded.
+
+\emph{Integrated decay.} By (\ref{e:stb:ILED}) for $\varphi$, $\int_0^{+\infty} \!\! \int_I F^2 \, \D x \, \D t \leq 2 ( 1 + \sup\mathsf{W}_\ell^2 ) \, C_I \, E[\varphi]$. By point~2 of Lemma~\ref{p:stb:ODE} and $(a+b)^2\leq 2a^2+2b^2$, we have, at each $x$,
+$\int_0^{+\infty} \psi^2 \, \D t \leq [ y(0) - y_{\rm p}(0) ]^2/\beta_\ell + 2\beta_\ell^{-4} \int_0^{+\infty} F^2 \, \D t \leq 2\psi_0^2/\beta_\ell + \frac{9}{4} \beta_\ell^{-4} \int_0^{+\infty} F^2 \, \D t$. Integrating over $x\in I$, we obtain
+\[
+    \int_0^{+\infty} \!\! \int_I \psi^2 \, \D x \, \D t \leq \frac{2}{\beta_\ell} \int_I \psi_0^2 \, \D x + \frac{9 ( 1 + \sup\mathsf{W}_\ell^2 )}{2 \beta_\ell^4} \, C_I \, E[\varphi] .
+\]
+The same estimate holds for $\psi_t$ (with $\psi_0$, $\varphi$ replaced by $\psi_1$, $\varphi_t$), and $\psi_x^2 \leq 2\mathsf{W}_\ell^2\psi^2 + 2\varphi^2$ is controlled by the above and by (\ref{e:stb:ILED}) for $\varphi$.
+\end{proof}
+Note that the energy $E[\varphi]$ of the Regge-Wheeler function involves second derivatives of the initial data of $\psi$: this indirect argument loses one derivative, which is harmless here. Formula (\ref{e:stb:Zerilli_rep}) also shows that, pointwise, the Zerilli function inherits the late-time behaviour of the Regge-Wheeler one, the kernel $\mathrm{e}^{-\beta_\ell|t-t'|}$ being of short range:
+this is consistent with the isospectrality of the two potentials (Property~\ref{p:qnm:properties}).
+
+\subsection{Trapping and the photon sphere} \label{s:stb:trapping}
 
 The weight $w$ in (\ref{e:stb:Morawetz}) and the constant $C_I$ in (\ref{e:stb:ILED}) depend on $\ell$, and the way they do is instructive. For large $\ell$, $E[\psi]$ contains the term $\int V\psi^2 \D x \simeq \ell(\ell+1) \int f r^{-2} \psi^2 \D x$, while the weight (\ref{e:stb:weight}) is
 \be
@@ -323,6 +472,316 @@ so that no estimate of the form $\int_0^{\infty} (\mbox{local energy}) \, \D t \
 it is overcome at the price of a loss of derivatives (one is enough), i.e. by bounding the non-degenerate local energy of $\psi$ in terms of the initial energy of $\psi$ \emph{and of its angular derivatives}. This is the same instability that gives the quasinormal modes their damping rate $\lambda_{\rm c}$, independent of $\ell$, in the eikonal limit (\ref{e:qnm:eikonal_geom}).
 To pass from the estimates for each harmonic to estimates for the full field on spacetime, one must sum over $\ell$ and $\mm$ with constants that are controlled uniformly in $\ell$; this is why trapping is, together with the red shift, the central issue of the general theory.
 
+\section{Solutions that do not vanish at the bifurcation sphere} \label{s:stb:bifurcation}
+
+\subsection{Regularity at the horizon}
+
+So far, the initial data have been assumed to be of compact support in $x=r_*$, i.e. to vanish in a neighbourhood of the bifurcation sphere $\mathscr{S}$, where the hypersurface $t=0$ meets the horizon. This is a genuine restriction: a field that is smooth on a hypersurface crossing the horizon has no reason to vanish there.
+Moreover, the argument of Sec.~\ref{s:stb:bounded} really needs it: the auxiliary solution $\zeta$ has a finite energy only if $\psi_0$ is square-integrable with respect to $x$, which requires $\psi_0\to 0$ for $x\to-\infty$.
+To formulate the appropriate class of solutions, let us introduce the null coordinates
+\be \label{e:stb:Kruskal}
+    \hat{u} := - \mathrm{e}^{-\kappa u} , \qquad \hat{v} := \mathrm{e}^{\kappa v} , \qquad \kappa = \frac{1}{4m} ,
+\ee
+which are, up to constant factors, the null Kruskal-Szekeres coordinates of \ISec{s:sch:KS_coord}. The black hole exterior is the quadrant $\hat{u}<0$, $\hat{v}>0$; the future event horizon $\Hor$ is the half-line $\hat{u}=0$, $\hat{v}>0$, and the bifurcation sphere is located at $\hat{u}=\hat{v}=0$.
+Since $v-u = 2x$ and $\mathrm{e}^{x/(2m)} = ( r/(2m) - 1 ) \, \mathrm{e}^{r/(2m)}$ [Eq.~(\ref{e:psc:tortoise})],
+\be \label{e:stb:r_Kruskal}
+    - \hat{u} \hat{v} = \mathrm{e}^{2\kappa x} = \left( \frac{r}{2m} - 1 \right) \mathrm{e}^{r/(2m)} ,
+\ee
+which defines $r$ as a smooth function of $\hat{u}\hat{v}$ on a neighbourhood of the closed quadrant. The hypersurface $t=0$ is the half-line $\hat{u} = -\hat{v}$. From (\ref{e:stb:Kruskal}), $\partial/\partial u = -\kappa\hat{u} \, \partial/\partial\hat{u}$ and $\partial/\partial v = \kappa\hat{v} \, \partial/\partial\hat{v}$, so that
+\be \label{e:stb:dt_dx_Kruskal}
+    \der{}{t} = \kappa \left( \hat{v} \der{}{\hat{v}} - \hat{u} \der{}{\hat{u}} \right) , \qquad \der{}{x} = \kappa \left( \hat{v} \der{}{\hat{v}} + \hat{u} \der{}{\hat{u}} \right) ,
+\ee
+and the wave equation $4 \, \partial^2\psi/\partial u\partial v + V\psi = 0$ becomes
+\be \label{e:stb:wave_Kruskal}
+    \frac{\partial^2\psi}{\partial\hat{u} \, \partial\hat{v}} + \hat{V} \psi = 0 , \qquad \hat{V} := \frac{V}{4\kappa^2 (-\hat{u}\hat{v})} = \frac{8 m^3}{r} \, \mathrm{e}^{-r/(2m)} \, \frac{V}{f} ,
+\ee
+where we have used (\ref{e:stb:r_Kruskal}) and $f = (r-2m)/r$. For all the potentials of Chap.~\ref{s:psc}, $V/f$ is a rational function of $r$ without pole for $r>0$: $\hat{V}$ is a smooth function of $(\hat{u},\hat{v})$ near the closed quadrant. In these coordinates, nothing singular happens at the horizon. This motivates the following definition.
+
+\begin{tdef}{solution regular at the horizon}{stb:regular}
+A solution $\psi$ of (\ref{e:stb:wave_eq}) in the region $t\geq 0$ is said to be \defin{regular at the horizon} if $\psi(t,x) = \hat\psi(\hat{u},\hat{v})$, where $\hat\psi$ is a smooth function defined on a neighbourhood of the closed region $\{ \hat{v}\geq 0, \ -\hat{v}\leq\hat{u}\leq 0 \}$ of the $(\hat{u},\hat{v})$ plane.
+\end{tdef}
+The harmonic components of any field that is smooth on the Schwarzschild spacetime up to and including the future event horizon and the bifurcation sphere are of this type. So are the solutions arising from initial data that are smooth functions of $(\hat{u},\hat{v})$ on the half-line $\hat{u}=-\hat{v}$, $\hat{v}\geq 0$, in the sense that they extend to smooth functions on the whole line $\hat{u}=-\hat{v}$:
+the equation (\ref{e:stb:wave_Kruskal}) having smooth coefficients near the closed quadrant, the standard theory of linear wave equations in two dimensions provides a smooth solution of it for such data\stated, which coincides with $\psi$ in the exterior by Lemma~\ref{p:stb:dod} below.
+This covers in particular the solutions considered in the preceding sections, whose data, of compact support in $x$, vanish near $\hat{v}=0$.
+Let us list the properties of these solutions that we shall use. Let $\psi$ be regular at the horizon and let $t_0\geq 0$.
+\begin{enumerate}
+\item[(R1)] For $x\to-\infty$ with $t\in[0,t_0]$, one has $(\hat{u},\hat{v})\to(0,0)$. Hence $\psi\to\hat\psi(0,0)$, a constant that has no reason to vanish, while, by (\ref{e:stb:dt_dx_Kruskal}), $\psi_t$ and $\psi_x$ are $O(\mathrm{e}^{\kappa x})$, uniformly with respect to $t\in[0,t_0]$, and so are their derivatives with respect to $t$ and $x$.
+In particular, the energy (\ref{e:stb:energy}) is finite if $\psi$ vanishes for $x$ large enough, and it is conserved, the flux $\psi_t\psi_x$ tending to zero for $x\to-\infty$.
+\item[(R2)] In terms of the ingoing Eddington-Finkelstein coordinates $(v,r)$, $\hat{v} = \mathrm{e}^{\kappa v}$ and $\hat{u} = - ( r/(2m) - 1 ) \, \mathrm{e}^{r/(2m)} \, \mathrm{e}^{-\kappa v}$ are smooth functions on $\R\times(0,+\infty)$. Hence $\psi$ is a smooth function of $(v,r)$ up to and including $r=2m$:
+$\psi$ and its transverse derivative $\Lambda = \partial\psi/\partial r|_v$ are bounded on any set of the form $\{ v_1\leq v\leq v_2, \ 2m<r\leq r_1 \}$ contained in $t\geq 0$.
+\item[(R3)] For any $v_1$, the set $\{ t\geq 0, \ v\leq v_1 \}$ is $\{ 0<\hat{v}\leq\mathrm{e}^{\kappa v_1}, \ -\hat{v}\leq\hat{u}<0 \}$, whose closure is compact: $\psi$ is bounded on it.
+\end{enumerate}
+In contrast with (R2), $\Lambda$ is in general not bounded near the bifurcation sphere: by (\ref{e:stb:def_Lambda}), $\Lambda = (2\kappa\hat{u}/f) \, \partial\hat\psi/\partial\hat{u} = - r \, \mathrm{e}^{r/(2m)} (4m^2 \hat{v})^{-1} \, \partial\hat\psi/\partial\hat{u}$, which diverges for $\hat{v}\to 0$ unless $\partial\hat\psi/\partial\hat{u}$ vanishes on $\mathscr{S}$.
+This merely reflects the fact that the coordinates $(v,r)$ are singular on $\mathscr{S}$.
+
+Let us first make precise two facts that have been used implicitly so far.
+
+\begin{tlemma}{domain of dependence and uniqueness}{stb:dod}
+Let $V$ be a non-negative continuous function and let $\psi$ be a solution of (\ref{e:stb:wave_eq}), of class $C^2$ on $[0,T]\times\R$, whose initial data $\psi_0$ and $\psi_1$ vanish on an interval $[a,b]$. Then $\psi$ vanishes on the trapezoid $\{ 0\leq t\leq T, \ a+t\leq x\leq b-t \}$. Consequently,
+\begin{enumerate}
+\item if $\psi_0$ and $\psi_1$ vanish for $x>X$, then $\psi(t,x) = 0$ for $x>X+t$ (and similarly on the left);
+\item two solutions of class $C^2$ on $[0,T]\times\R$ with the same initial data coincide.
+\end{enumerate}
+\end{tlemma}
+\begin{proof}
+Let $e := \frac{1}{2} ( \psi_t^2 + \psi_x^2 + V\psi^2 )$ and $\epsilon(t) := \int_{a+t}^{b-t} e(t,x) \, \D x$ for $0\leq t\leq\min( T, (b-a)/2 )$. By the energy identity $\partial_t e = \partial_x ( \psi_t\psi_x )$,
+\[
+    \derd{\epsilon}{t} = \left[ \psi_t \psi_x \right]_{x=a+t}^{x=b-t} - e(t,b-t) - e(t,a+t) = - \left( e - \psi_t\psi_x \right)(t,b-t) - \left( e + \psi_t\psi_x \right)(t,a+t) \leq 0 ,
+\]
+because $e\pm\psi_t\psi_x = \frac{1}{2} ( \psi_t\pm\psi_x )^2 + \frac{1}{2} V\psi^2\geq 0$. Since $\epsilon(0) = 0$ and $\epsilon\geq 0$, $\epsilon$ vanishes identically: $\psi_t = 0$ on the trapezoid, hence $\psi(t,x) = \psi_0(x) = 0$ there.
+Point~1 follows by applying this result to all the intervals $[X',b]$ with $X<X'<b$, and point~2 by applying it to the difference of the two solutions, with $[a,b]$ arbitrarily large.
+\end{proof}
+In particular, any solution of class $C^2$ on $t\geq 0$ with the data (\ref{e:stb:initial_data}) is the solution considered in Secs.~\ref{s:stb:bounded} to \ref{s:stb:Morawetz}.
+
+For the solutions regular at the horizon, the hypothesis of compact support can be relaxed in the Morawetz estimates:
+
+\begin{tlemma}{Morawetz estimates for solutions regular at the horizon}{stb:Morawetz_regular}
+Let $V$ be a Regge-Wheeler potential and let $\psi$ be a solution of (\ref{e:stb:wave_eq}) that is regular at the horizon and whose initial data vanish for $x>X$. Then $\psi(t,x) = 0$ for $x>X+t$, and the estimates (\ref{e:stb:Morawetz}) [or (\ref{e:stb:Morawetz_0}) if $s=\ell=0$] and (\ref{e:stb:ILED}) hold.
+\end{tlemma}
+\begin{proof}
+The vanishing of $\psi$ for $x>X+t$ is point~1 of Lemma~\ref{p:stb:dod}. In the proofs of Properties~\ref{p:stb:Morawetz} and \ref{p:stb:Morawetz_0}, the compactness of the support of $\psi(t,\cdot)$ has been used only (i) to discard the integral over $x$ of $\partial F_g/\partial x$ and of $( g'\sigma\psi^2 )'$ and (ii) to ensure the convergence of the integrals.
+Regarding (i), for $x\to-\infty$, uniformly on $[0,T]$: $g\to-1/2$, while $\psi_t^2 + \psi_x^2 = O(\mathrm{e}^{2\kappa x})$ by (R1), $V$, $g'$ and $g''$ are $O(\mathrm{e}^{2\kappa x})$ and $\psi$ is bounded; hence $F_g\to 0$ and $g'\sigma\psi^2\to 0$.
+Regarding (ii), $g\psi_t\psi_x$ and $g'\psi\psi_t$ are integrable by (R1), as are $g'\psi_x^2$ and $w\psi^2$ ($g'$ and $w$ being $O(\mathrm{e}^{2\kappa x})$ and $\psi$ bounded on $[0,T]\times(-\infty,X+T]$ by (R3)), so that $B(t)$ is well defined and can be differentiated under the integral sign, and the bound $|B(t)|\leq\frac{3}{2}E[\psi]$ is unchanged, as is Step~4 of the proof of Property~\ref{p:stb:Morawetz}, where the cut-off function $\eta$ has a compact support.
+\end{proof}
+
+\subsection{Three regions, three arguments}
+
+We are going to prove that the solutions regular at the horizon are bounded, by a method that differs from that of Sec.~\ref{s:stb:bounded} and is closer in spirit to the modern treatments \cite{DaferR09,DaferR13}: the conserved energy controls the solution on bounded intervals of $x$, the red shift propagates this control to the horizon and a weighted estimate propagates it to infinity.
+
+\begin{tlemma}{bound on bounded intervals}{stb:compact}
+Let $V$ be a positive continuous potential and $\psi$ a smooth solution of (\ref{e:stb:wave_eq}) on $t\geq 0$ with a finite conserved energy $E[\psi]$. Let $I_0\subset J$ be two bounded closed intervals. Then, for all $t\geq 0$ and $x\in J$,
+\be \label{e:stb:compact}
+    | \psi(t,x) | \leq C_J \sqrt{2E[\psi]} , \qquad C_J := \left( |I_0| \, \min_{I_0} V \right)^{-1/2} + |J|^{1/2} .
+\ee
+\end{tlemma}
+\begin{proof}
+At each $t$, $\min_{I_0} V \int_{I_0} \psi^2 \, \D x \leq \int V\psi^2 \, \D x \leq 2E[\psi]$. By the mean value theorem for integrals, there exists $x'\in I_0$ such that $\psi(t,x')^2 = |I_0|^{-1} \int_{I_0} \psi^2 \, \D x \leq 2E[\psi] / ( |I_0| \min_{I_0} V )$.
+For $x\in J$, the Cauchy-Schwarz inequality gives $| \psi(t,x) - \psi(t,x') | \leq | \int_{x'}^x \psi_x \, \D x'' | \leq |x-x'|^{1/2} ( \int \psi_x^2 \, \D x )^{1/2} \leq ( |J| \, 2E[\psi] )^{1/2}$.
+\end{proof}
+This bound deteriorates as $|J|^{1/2}$ when $J$ is extended towards the horizon or towards infinity: there, the potential is too small for the energy to control $\psi$ itself.
+
+\begin{tlemma}{bound near the horizon}{stb:near_horizon}
+Let $V$ be one of the potentials of Chap.~\ref{s:psc} and $\psi$ a solution of (\ref{e:stb:wave_eq}) that is regular at the horizon. Let $r_1>2m$ be such that
+\be \label{e:stb:def_q}
+    q := ( r_1 - 2m ) \, \frac{r_1^2}{2m} \, \sup_{2m<r\leq r_1} \frac{V}{f} < 1 ,
+\ee
+and let $x_1 := r_*(r_1)$. Assume that $| \psi(t,x_1) | \leq C_1$ for all $t\geq 0$. Then, in the region $\mathscr{R} := \{ v\geq x_1, \ 2m<r\leq r_1 \}$ (which is contained in $t\geq 0$, since $t = v-x$ and $x\leq x_1$ there),
+\be \label{e:stb:near_horizon}
+    | \psi | \leq \frac{C_1 + ( r_1 - 2m ) \, \Lambda_{\rm b}}{1-q} \qand | \Lambda | \leq \Lambda_{\rm b} + \frac{q}{r_1 - 2m} \, \sup_{\mathscr{R}} | \psi | ,
+\ee
+where $\Lambda_{\rm b}$ is the supremum of $|\Lambda|$ on the segment $\{ v=x_1, \ 2m<r\leq r_1 \}$ of the boundary of $\mathscr{R}$, which is finite.
+\end{tlemma}
+\begin{proof}
+By (R2), $\Lambda$ is bounded on the segment $\{ v=x_1, \ 2m<r\leq r_1 \}$; hence $\Lambda_{\rm b}<+\infty$.
+Let $v_{\rm max}>x_1$ and $\mathscr{R}_2 := \mathscr{R}\cap\{ v\leq v_{\rm max} \}$. By (R2) again, $M := \sup_{\mathscr{R}_2} |\psi|$ and $\sup_{\mathscr{R}_2} |\Lambda|$ are finite.
+
+Let $(v,r)$ be a point of $\mathscr{R}_2$ and let us follow backwards the outgoing null geodesic $u=\mathrm{const}$ through it: $v$ decreases and so does $r$, so that the geodesic remains in $\mathscr{R}_2$ until it reaches the segment $v=x_1$, where $| \Lambda | \leq \Lambda_{\rm b}$.
+Along this portion of geodesic, $m/r^2\geq\kappa_1 := m/r_1^2$, and the integration of the red-shift identity (\ref{e:stb:redshift}) performed in the proof of Property~\ref{p:stb:redshift} (with $v_0 = x_1$) yields
+\be \label{e:stb:Lambda_M}
+    | \Lambda(u,v) | \leq \Lambda_{\rm b} + \frac{1}{\kappa_1} \sup_{2m<r\leq r_1} \frac{V}{2f} \; M = \Lambda_{\rm b} + \frac{q}{r_1-2m} \, M .
+\ee
+On the other hand, at fixed $v$, $\psi(v,r) = \psi(v,r_1) - \int_r^{r_1} \Lambda(v,r') \, \D r'$, where the points $(v,r')$, $r\leq r'\leq r_1$, belong to $\mathscr{R}_2$ and the point $(v,r_1)$ has $x=x_1$ and $t = v-x_1\geq 0$. Hence, by (\ref{e:stb:Lambda_M}),
+\[
+    | \psi(v,r) | \leq C_1 + ( r_1-2m ) \sup_{\mathscr{R}_2} |\Lambda| \leq C_1 + ( r_1-2m ) \Lambda_{\rm b} + q M .
+\]
+Taking the supremum over $\mathscr{R}_2$, we get $M \leq C_1 + ( r_1-2m ) \Lambda_{\rm b} + qM$, i.e. $M \leq [ C_1 + ( r_1-2m ) \Lambda_{\rm b} ]/(1-q)$, since $M$ is finite and $q<1$. This bound does not depend on $v_{\rm max}$; letting $v_{\rm max}\to+\infty$ gives the first inequality of (\ref{e:stb:near_horizon}), and the second one is then (\ref{e:stb:Lambda_M}).
+\end{proof}
+Condition (\ref{e:stb:def_q}) can always be fulfilled by choosing $r_1$ close enough to $2m$, $V/f$ being bounded near $r=2m$. For instance, for the Regge-Wheeler potentials, $V/f \leq [ \ell(\ell+1)+1 ]/r^2 \leq [ \ell(\ell+1)+1 ]/(4m^2)$, and $r_1 = 2m ( 1+\delta_1 )$ with $\delta_1 := \{ 4 [ \ell(\ell+1)+1 ] \}^{-1}$ gives $q \leq \delta_1 (1+\delta_1)^2 [ \ell(\ell+1)+1 ] \leq 25/64$.
+The mechanism is transparent: near the horizon, $\psi$ is obtained from its value at $r=r_1$ by integrating its transverse derivative over a short interval, and the red shift bounds this derivative in terms of $\psi$ itself; if the interval is short enough, the loop closes.
+Note that this argument does not use the conservation of energy near the horizon, and that it provides the boundedness of the transverse derivative at the same time.
+
+In the far region, the tool is a weighted estimate on the outgoing null half-lines, of the type introduced by Dafermos and Rodnianski \cite{DaferR10} (the \emph{$r^p$ method}\index{r^p method@$r^p$ method}).
+
+\begin{tlemma}{weighted estimate in the far region}{stb:rp}
+Let $V$ be a Regge-Wheeler potential, $p := 3/2$, $r_2 := 20m$ and $x_2 := r_*(r_2)$. Let $\psi$ be a smooth solution of (\ref{e:stb:wave_eq}) on $t\geq 0$ whose initial data vanish for $x>X$ and such that $\mathcal{Q} := \int_0^{+\infty} \psi(t,x_2)^2 \, \D t < +\infty$. Then, for any $u_1\in\R$,
+\be \label{e:stb:rp}
+    \encadre{ \int_{C_{u_1}} r^p \left( \der{\psi}{v} \right)^2 \D v \leq \mathcal{D} := \int_{x_2}^{+\infty} r^p \left[ \frac{( \psi_1 + \psi_0' )^2}{4} + \frac{V\psi_0^2}{4} \right] \D x + \frac{r_2^p \, V(r_2)}{4} \, \mathcal{Q} } ,
+\ee
+where $C_{u_1}$ is the part of the outgoing null line $u=u_1$ located in $\{ t\geq 0, \ x\geq x_2 \}$. Consequently, if $(t_{\rm s},x_{\rm s})$ denotes the past end point of $C_u$ [i.e. $(u+x_2,x_2)$ if $u\geq -x_2$ and $(0,-u)$ otherwise], then, for any point $(t,x)$ of $C_u$,
+\be \label{e:stb:far_bound}
+    | \psi(t,x) - \psi(t_{\rm s},x_{\rm s}) | \leq \left( \frac{40}{9} \right)^{1/2} ( 20 m )^{-1/4} \, \mathcal{D}^{1/2} .
+\ee
+\end{tlemma}
+\begin{proof}
+\emph{Step 1: a pointwise identity.} At fixed $v$, $\partial r/\partial u = -f/2$ and, at fixed $u$, $\partial r/\partial v = f/2$. Using the wave equation in the form $\partial^2\psi/\partial u\partial v = -V\psi/4$, we get, for any $p$,
+\begin{align*}
+    \der{}{u} \left( r^p \psi_v^2 \right) & = - \frac{p}{2} f r^{p-1} \psi_v^2 - \frac{r^p V}{2} \psi \psi_v , \\
+    - \frac{r^p V}{2} \psi \psi_v & = - \der{}{v} \left( \frac{r^p V}{4} \psi^2 \right) + \frac{f}{8} \, \derd{}{r} ( r^p V ) \, \psi^2 ,
+\end{align*}
+where $\psi_v := \partial\psi/\partial v$. Hence
+\be \label{e:stb:rp_id}
+    \der{P}{u} + \der{Q}{v} + K = 0 , \quad P := r^p \psi_v^2 , \quad Q := \frac{r^p V}{4} \psi^2 , \quad K := \frac{p}{2} f r^{p-1} \psi_v^2 - \frac{f}{8} \, \derd{}{r} ( r^p V ) \, \psi^2 .
+\ee
+
+\emph{Step 2: sign of $K$.} For $p=3/2$ and $V = f [ L/r^2 + 2m(1-s^2)/r^3 ]$, with $L := \ell(\ell+1)$, expanding $r^{3/2} V = L r^{-1/2} + 2m ( 1-s^2-L ) r^{-3/2} - 4m^2 (1-s^2) r^{-5/2}$ and differentiating,
+\[
+    r^{7/2} \, \derd{}{r} \left( r^{3/2} V \right) = - \frac{L}{2} r^2 + 3m ( L - 1 + s^2 ) r + 10 m^2 ( 1 - s^2 ) =: \Pi(r) .
+\]
+At $r=20m$, $\Pi = [ -140 L + 60 (s^2-1) + 10 (1-s^2) ] m^2 = [ -140 L + 50 (s^2-1) ] m^2$, which is negative in all cases ($s=0$, $L\geq 0$; $s=1$, $L\geq 2$; $s=2$, $L\geq 6$, where it equals $(-140L+150) m^2$).
+Moreover, $\Pi'(r) = -Lr + 3m(L-1+s^2)$ is negative for $r\geq 20m$: for $L\geq 1$ because $-20L + 3(L+3) < 0$, and for $L=0$ (hence $s=0$) because it equals $-3m$. Therefore $\Pi<0$ on $[20m,+\infty)$: $r^{3/2} V$ is a decreasing function of $r$ there and $K\geq 0$ in the region $x\geq x_2$.
+
+\emph{Step 3: integration.} In terms of $(t,x)$, $\partial/\partial u = \frac{1}{2} ( \partial_t - \partial_x )$ and $\partial/\partial v = \frac{1}{2} ( \partial_t + \partial_x )$, so that (\ref{e:stb:rp_id}) reads $\partial_t (P+Q) + \partial_x (Q-P) + 2K = 0$.
+Let $v_{\rm max}$ be large and let us integrate this identity over the domain $\mathscr{T} := \{ t\geq 0, \ x\geq x_2, \ u\leq u_1, \ v\leq v_{\rm max} \}$ of the $(t,x)$ plane. By the divergence theorem, the integral of $\partial_t (P+Q) + \partial_x (Q-P)$ is the sum of the following boundary terms:
+$-\int (P+Q) \, \D x$ on the segment $t=0$; $-\int (Q-P) \, \D t$ on the segment $x=x_2$ (which is absent if $u_1<-x_2$); $\int [ (P+Q) - (Q-P) ] \, \D x = \int P \, \D v$ on the segment $u=u_1$, along which $\D v = 2 \, \D x$;
+and $\int [ (P+Q) + (Q-P) ] \, \D x = \int 2Q \, \D x\geq 0$ on the segment $v=v_{\rm max}$. Since $K\geq 0$, $P\geq 0$ and $Q\geq 0$, we obtain
+\[
+    \int_{C_{u_1}\cap\{ v\leq v_{\rm max} \}} P \, \D v \leq \int_{t=0, \, x\geq x_2} (P+Q) \, \D x + \int_{x=x_2} Q \, \D t \leq \mathcal{D} ,
+\]
+because $\psi_v = ( \psi_1 + \psi_0' )/2$ at $t=0$ and $Q = \frac{1}{4} r_2^p V(r_2) \, \psi(t,x_2)^2$ at $x=x_2$. Letting $v_{\rm max}\to+\infty$ gives (\ref{e:stb:rp}).
+
+\emph{Step 4: pointwise bound.} Along $C_u$, $\psi(t,x) - \psi(t_{\rm s},x_{\rm s}) = \int \psi_v \, \D v$ and, by the Cauchy-Schwarz inequality, $( \int | \psi_v | \, \D v )^2 \leq \int r^p \psi_v^2 \, \D v \int r^{-p} \, \D v$, the integrals being taken on $C_u$.
+With $\D v = 2 \, \D x = 2 \, \D r/f$ and $f\geq 9/10$ for $r\geq 20m$, $\int_{C_u} r^{-3/2} \, \D v \leq \frac{20}{9} \int_{20m}^{+\infty} r^{-3/2} \, \D r = \frac{40}{9} (20m)^{-1/2}$.
+\end{proof}
+The weight $r^p$ with $p>1$ is what makes the last integral converge; on the other hand, $p$ must be smaller than $2$ for $r^p V$ to decrease at large $r$ when $\ell\geq 1$. The only place where information flows into the estimate from the rest of the spacetime is the term $\mathcal{Q}$, i.e. the boundary $x=x_2$:
+it is controlled by the integrated local energy decay.
+
+\subsection{Boundedness and decay}
+
+\begin{tprop}{boundedness of the solutions regular at the horizon}{stb:bounded_regular}
+Let $V$ be a Regge-Wheeler potential and let $\psi$ be a solution of (\ref{e:stb:wave_eq}) that is regular at the horizon and whose initial data vanish for $x$ large enough. Then
+\be
+    \sup_{t\geq 0, \ x\in\R} | \psi(t,x) | < +\infty
+\ee
+and, for any $\bar{v}\in\R$ and $\bar{r}>2m$, the transverse derivative $\Lambda = \partial\psi/\partial r|_v$ is bounded in the region $\{ t\geq 0, \ v\geq\bar{v}, \ r\leq\bar{r} \}$.
+\end{tprop}
+\begin{proof}
+By (R1), the energy $E[\psi]$ is finite and conserved. Let $r_1<20m$ be such that (\ref{e:stb:def_q}) holds, $x_1 = r_*(r_1)$, $x_2 = r_*(20m)$ and $J := [x_1,x_2]$.
+
+\emph{Intermediate region.} By Lemma~\ref{p:stb:compact} with $I_0 = J$, $|\psi| \leq C_J \sqrt{2E[\psi]}$ for $t\geq 0$ and $x\in J$.
+
+\emph{Near the horizon.} By Lemma~\ref{p:stb:near_horizon}, with $C_1 := C_J \sqrt{2E[\psi]}$, $\psi$ and $\Lambda$ are bounded in the region $\{ t\geq 0, \ v\geq x_1, \ r\leq r_1 \}$. The rest of the region $\{ t\geq 0, \ r\leq r_1 \}$ is contained in $\{ t\geq 0, \ v\leq x_1 \}$, where $\psi$ is bounded by (R3).
+
+\emph{Far region.} By Lemma~\ref{p:stb:Morawetz_regular}, the estimate (\ref{e:stb:ILED}) holds on an interval $I$ containing $x_2$; together with (\ref{e:stb:sup_local}), it gives $\mathcal{Q} = \int_0^{+\infty} \psi(t,x_2)^2 \, \D t \leq ( |I|^{-1}+1 ) \, C_I \, E[\psi] < +\infty$.
+Lemma~\ref{p:stb:rp} then applies: any point $(t,x)$ with $t\geq 0$ and $x\geq x_2$ lies on a half-line $C_u$, whose past end point is either on $x=x_2$, where $|\psi|\leq C_J \sqrt{2E[\psi]}$, or on $t=0$, where $|\psi|\leq\sup|\psi_0|$. By (\ref{e:stb:far_bound}), $|\psi(t,x)| \leq \max( C_J \sqrt{2E[\psi]}, \sup|\psi_0| ) + (40/9)^{1/2} (20m)^{-1/4} \mathcal{D}^{1/2}$.
+
+\emph{Transverse derivative.} Any point of the region $\{ t\geq 0, \ v\geq\bar{v}, \ r\leq\bar{r} \}$ is connected by an outgoing null geodesic, followed backwards, to the segment $\{ v=\bar{v}, \ t\geq 0, \ 2m<r\leq\bar{r} \}$ or to the segment $\{ t=0, \ \bar{v}\leq x\leq r_*(\bar{r}) \}$. On these two segments, whose closures in the domain $r\geq 2m$ of the coordinates $(v,r)$ are compact, $|\Lambda|$ is bounded by some $\Lambda_{\rm b}$, thanks to (R2), and the integration of the red-shift identity along the outgoing null geodesics, as in the proof of Property~\ref{p:stb:redshift}, gives $|\Lambda| \leq \Lambda_{\rm b} + ( \bar{r}^2/2m ) \sup_{r\leq\bar{r}} (V/f) \, \sup|\psi|$.
+\end{proof}
+
+\begin{tprop}{local decay of the solutions regular at the horizon}{stb:decay_regular}
+Under the hypotheses of Property~\ref{p:stb:bounded_regular}, $\psi$ obeys the local decay (\ref{e:stb:decay}) on any bounded interval $I$.
+\end{tprop}
+\begin{proof}
+By (\ref{e:stb:dt_dx_Kruskal}), the time derivatives $\partial_t^k\psi$ are solutions regular at the horizon; their initial data vanish for $x$ large enough, by point~1 of Lemma~\ref{p:stb:dod}. Hence $\psi$, $\psi_t$, $\psi_{tt}$ and $\psi_{ttt}$ are bounded on $[0,+\infty)\times\R$ (Property~\ref{p:stb:bounded_regular}).
+Let $I = [a,b]$. Then $\psi_{xx} = \psi_{tt} + V\psi$ is bounded on $[0,+\infty)\times I$ and, by the mean value theorem, there exists at each $t$ some $x'\in I$ such that $\psi_x(t,x') = [ \psi(t,b) - \psi(t,a) ]/|I|$; hence $|\psi_x| \leq 2\sup|\psi|/|I| + |I| \sup|\psi_{xx}|$ on $[0,+\infty)\times I$.
+The same argument applied to $\psi_t$ shows that $\psi_{xt}$ is bounded there. The function $\mathcal{E}_I$ of the proof of Property~\ref{p:stb:decay} has therefore a bounded derivative; it is integrable on $[0,+\infty)$ by Lemma~\ref{p:stb:Morawetz_regular}. The rest of that proof applies without change, with Lemma~\ref{p:stb:Morawetz_regular} applied to $\psi_t$ as well.
+\end{proof}
+
+\begin{remark}
+In the region $\{ t\geq 0, \ v\geq x_1 \}$, all the constants of the proof of Property~\ref{p:stb:bounded_regular} are explicit in terms of the energy, of the initial data and of the values of $\Lambda$ on a compact segment of the ingoing null line $v=x_1$. For $v\leq x_1$, i.e. near the bifurcation sphere, we have only invoked the continuity of $\hat\psi$ on a compact set.
+A quantitative bound there is obtained by estimating the solution of the regular equation (\ref{e:stb:wave_Kruskal}) in terms of its data on the segment $\hat{u} = -\hat{v}$, $0\leq\hat{v}\leq\mathrm{e}^{\kappa x_1}$, by Gr\"onwall-type arguments on this compact domain.
+\end{remark}
+
+\begin{remark}
+The original proof of Kay and Wald \cite{KayW87} proceeds differently: it keeps the argument of Sec.~\ref{s:stb:bounded}, based on the auxiliary solution $\zeta$, and reduces the general case to that of data for which this argument applies, by exploiting the fact that the solution in the black hole exterior depends only on part of the data on a Cauchy surface of the maximally extended spacetime (\IChap{s:max}),
+as well as the discrete isometries of the latter. It yields a bound for the full field $\Phi$, and not only for each harmonic, but no control on the transverse derivatives.
+\end{remark}
+
+\section{From the harmonics to the field} \label{s:stb:field}
+
+All the above results concern a single harmonic. A physical field is an infinite superposition of harmonics [Eq.~(\ref{e:psc:scalar_psi})], and the convergence of a series of bounded terms is not automatic: one must control how the bounds depend on $\ell$.
+Let us carry out this step for the massless scalar field, for which the estimates of Sec.~\ref{s:stb:bounded} have a simple dependence on $\ell$.
+
+\subsection{A Sobolev inequality on the sphere}
+
+\begin{tlemma}{Sobolev inequality on $\SS^2$}{stb:Sobolev}
+Let $F$ be a smooth complex-valued function on $\SS^2$ and $F_{\ell\mm} := \int_{\SS^2} F \, \overline{Y^{\ell\mm}} \, \D\Omega$ its harmonic coefficients. Then, for any integer $\ell_0\geq 0$ and at any point of the sphere,
+\be \label{e:stb:Sobolev_tail}
+    \bigg| \sum_{\ell\geq\ell_0} \sum_{\mm=-\ell}^{\ell} F_{\ell\mm} Y^{\ell\mm} \bigg|^2 \leq \frac{c_{\ell_0}}{4\pi} \sum_{\ell\geq\ell_0} \sum_{\mm=-\ell}^{\ell} \left[ 1 + \ell(\ell+1) \right]^2 | F_{\ell\mm} |^2 ,
+\ee
+with $c_0 := 2$ and $c_{\ell_0} := 1/\ell_0^2$ for $\ell_0\geq 1$,
+and
+\be \label{e:stb:Parseval}
+    \sum_{\ell=0}^{+\infty} \sum_{\mm=-\ell}^{\ell} \left[ 1 + \ell(\ell+1) \right]^2 | F_{\ell\mm} |^2 = \int_{\SS^2} \left| F - \Delta_{\SS^2} F \right|^2 \D\Omega .
+\ee
+In particular, $\sup_{\SS^2} |F|^2 \leq (2\pi)^{-1} \int_{\SS^2} | F - \Delta_{\SS^2} F |^2 \, \D\Omega$.
+\end{tlemma}
+\begin{proof}
+By the divergence theorem on $\SS^2$, for any smooth functions $F_1$ and $F_2$,
+\be \label{e:stb:Green_sphere}
+    \int_{\SS^2} F_1 \, \Delta_{\SS^2} F_2 \, \D\Omega = - \int_{\SS^2} \mathring{q}^{ab} \, \partial_a F_1 \, \partial_b F_2 \, \D\Omega = \int_{\SS^2} F_2 \, \Delta_{\SS^2} F_1 \, \D\Omega .
+\ee
+Since $\Delta_{\SS^2}$ is thus symmetric and $\Delta_{\SS^2} Y^{\ell\mm} = -\ell(\ell+1) Y^{\ell\mm}$ [Eq.~(\ref{e:swh:Ylm_eigen})], the harmonic coefficients of the smooth function $G := F - \Delta_{\SS^2} F$ are $G_{\ell\mm} = \int_{\SS^2} F \, \overline{( 1 - \Delta_{\SS^2} ) Y^{\ell\mm}} \, \D\Omega = [ 1+\ell(\ell+1) ] F_{\ell\mm}$.
+The expansion (\ref{e:swh:Ylm_complete}) of $G$ converging uniformly, it can be multiplied by $\overline{G}$ and integrated term by term, which gives, thanks to the orthonormality (\ref{e:swh:Ylm_ortho}), $\int_{\SS^2} |G|^2 \, \D\Omega = \sum_{\ell,\mm} |G_{\ell\mm}|^2$. This is (\ref{e:stb:Parseval}).
+Next, by the Cauchy-Schwarz inequality for the sum over $\mm$ and the sum rule (\ref{e:swh:sum_rule}) (which holds at the poles as well, by continuity), then by the Cauchy-Schwarz inequality for the sum over $\ell$, with $a_\ell := 1+\ell(\ell+1)$,
+\[
+    \begin{split}
+    \sum_{\ell\geq\ell_0} \bigg| \sum_\mm F_{\ell\mm} Y^{\ell\mm} \bigg| & \leq \sum_{\ell\geq\ell_0} \bigg( \frac{2\ell+1}{4\pi} \bigg)^{1/2} \bigg( \sum_\mm |F_{\ell\mm}|^2 \bigg)^{1/2} \\
+    & \leq \bigg( \sum_{\ell\geq\ell_0} \frac{2\ell+1}{4\pi \, a_\ell^2} \bigg)^{1/2} \bigg( \sum_{\ell\geq\ell_0} \sum_\mm a_\ell^2 \, |F_{\ell\mm}|^2 \bigg)^{1/2} .
+    \end{split}
+\]
+For $\ell\geq 1$, $(2\ell+1)/a_\ell^2 \leq (2\ell+1)/[ \ell^2 (\ell+1)^2 ] = \ell^{-2} - (\ell+1)^{-2}$, a telescoping series: $\sum_{\ell\geq\ell_0} (2\ell+1)/a_\ell^2 \leq \ell_0^{-2}$ for $\ell_0\geq 1$ and $\leq 1+1 = 2$ for $\ell_0=0$. This proves (\ref{e:stb:Sobolev_tail}) and shows that the series converges absolutely.
+For $\ell_0=0$, its sum is $F$ [Eq.~(\ref{e:swh:Ylm_complete})], whence the last statement.
+\end{proof}
+
+\subsection{Boundedness and decay of the scalar field}
+
+Let $\Phi$ be a smooth real solution of the wave equation $\Box_{\w{g}}\Phi = 0$ in the region $t\geq 0$ of the black hole exterior, with initial data
+\be
+    \Phi|_{t=0} = \Phi_0 , \qquad \left. \der{\Phi}{t} \right| _{t=0} = \Phi_1 ,
+\ee
+where $\Phi_0$ and $\Phi_1$ are smooth functions of $(r,\th,\ph)$ that vanish outside a region $r_{\rm a}\leq r\leq r_{\rm b}$, with $r_{\rm a}>2m$ (the existence of such a solution is a standard result of the theory of linear wave equations\stated; we shall only use its smoothness).
+For a smooth function $A$ on the hypersurface $t=\mathrm{const}$, let us write $\| A \|^2 := \int_{\R} \int_{\SS^2} |A|^2 \, \D\Omega \, \D x$, and let us introduce the energy of $\Phi$,
+\be \label{e:stb:energy_field}
+    \mathcal{E}[\Phi] := \frac{1}{2} \int_{\R} \int_{\SS^2} \left[ \left( \der{(r\Phi)}{t} \right)^2 + \left( \der{(r\Phi)}{x} \right)^2 + f \left( \mathring{q}^{ab} \, \partial_a\Phi \, \partial_b\Phi + \frac{2m}{r} \Phi^2 \right) \right] \D\Omega \, \D x ,
+\ee
+where $\mathring{q}^{ab}$ is the inverse metric of the unit sphere (Appendix~\ref{s:swh}).
+
+\begin{tprop}{boundedness and decay of the scalar field}{stb:field}
+Under the above hypotheses, let $\tilde\Phi := \Phi - \Delta_{\SS^2}\Phi$, which is a solution of the wave equation with initial data $\tilde\Phi_0 = \Phi_0 - \Delta_{\SS^2}\Phi_0$ and $\tilde\Phi_1 = \Phi_1 - \Delta_{\SS^2}\Phi_1$. Then
+\begin{enumerate}
+\item the energy $\mathcal{E}[\Phi]$ is conserved and is the sum of the energies of the harmonic components $\psi_{\ell\mm}$ of $r\Phi$, defined by (\ref{e:stb:energy}) with the squares replaced by squared moduli;
+\item for all $t\geq 0$ and all $(r,\th,\ph)$ with $r>2m$,
+\be \label{e:stb:field_bound}
+    \encadre{ | \Phi(t,r,\th,\ph) | \leq \frac{1}{\sqrt{\pi} \; r} \left( \| r \tilde\Phi_0 \|^2 + \Big\| \frac{r^{5/2}}{\sqrt{2mf}} \, \tilde\Phi_1 \Big\|^2 \right)^{1/4} \left( 2 \, \mathcal{E}[\tilde\Phi] \right)^{1/4} } ;
+\ee
+\item for any $r'<r''$ in $(2m,+\infty)$, $\ \sup \{ | \Phi(t,r,\th,\ph) | , \ r'\leq r\leq r'', \ (\th,\ph)\in\SS^2 \} \to 0$ for $t\to+\infty$.
+\end{enumerate}
+\end{tprop}
+\begin{proof}
+Let $\psi_{\ell\mm}(t,x) := r \int_{\SS^2} \Phi \, \overline{Y^{\ell\mm}} \, \D\Omega$. By Sec.~\ref{s:psc:harmonic_decomp} and Property~\ref{p:psc:scalar}, $\psi_{\ell\mm}$ is a smooth complex-valued solution of (\ref{e:stb:wave_eq}) with $V = V^{(0)}_\ell$, with smooth initial data $\psi_{\ell\mm,0}$, $\psi_{\ell\mm,1}$ of support in $[-X,X]$, where $X := \max( |r_*(r_{\rm a})|, |r_*(r_{\rm b})| )$.
+By Lemma~\ref{p:stb:dod}, it is the solution of the Cauchy problem for these data. Its real and imaginary parts are real solutions of the same type. The results of Sec.~\ref{s:stb:bounded} extend to complex solutions as follows: defining $E[\psi]$ by (\ref{e:stb:energy}) with squares replaced by squared moduli, and $\mathcal{N}^2$ as the sum of the corresponding quantities for $\mathrm{Re}\,\psi$ and $\mathrm{Im}\,\psi$,
+we have $E[\psi] = E[\mathrm{Re}\,\psi] + E[\mathrm{Im}\,\psi]$ and, by (\ref{e:stb:sup_bound}) and the Cauchy-Schwarz inequality in $\R^2$,
+\be \label{e:stb:sup_complex}
+    |\psi|^2 \leq 2 \mathcal{N}_{\rm R} \sqrt{2E_{\rm R}} + 2 \mathcal{N}_{\rm I} \sqrt{2E_{\rm I}} \leq 2 \, \mathcal{N} \sqrt{2E[\psi]} ,
+\ee
+with obvious notations, while (\ref{e:stb:chi_bound}) gives $\mathcal{N}^2 \leq \int ( |\psi_0|^2 + |\psi_1|^2/V ) \, \D x$.
+
+\emph{1.} At fixed $(t,x)$, the functions $r\partial_t\Phi$, $\partial_x(r\Phi)$ and $r\Phi$ on $\SS^2$ have the harmonic coefficients $\partial_t\psi_{\ell\mm}$, $\partial_x\psi_{\ell\mm}$ and $\psi_{\ell\mm}$ (Sec.~\ref{s:psc:harmonic_decomp}). As in the proof of Lemma~\ref{p:stb:Sobolev}, the integral over $\SS^2$ of the squared modulus of a smooth function is the sum of the squared moduli of its coefficients, and
+by (\ref{e:stb:Green_sphere}), $\int_{\SS^2} \mathring{q}^{ab} \partial_a\Phi \, \partial_b\Phi \, \D\Omega = - \int_{\SS^2} \Phi \, \Delta_{\SS^2}\Phi \, \D\Omega = r^{-2} \sum_{\ell,\mm} \ell(\ell+1) |\psi_{\ell\mm}|^2$. Hence, $V^{(0)}_\ell$ being $f [ \ell(\ell+1)/r^2 + 2m/r^3 ]$,
+\[
+    \begin{split}
+    & \int_{\SS^2} \left[ ( \partial_t (r\Phi) )^2 + ( \partial_x (r\Phi) )^2 + f \left( \mathring{q}^{ab} \partial_a\Phi \, \partial_b\Phi + \frac{2m}{r} \Phi^2 \right) \right] \D\Omega \\
+    & \qquad = \sum_{\ell,\mm} \left( | \partial_t\psi_{\ell\mm} |^2 + | \partial_x\psi_{\ell\mm} |^2 + V^{(0)}_\ell |\psi_{\ell\mm}|^2 \right) .
+    \end{split}
+\]
+Integrating over $x\in[-X-t,X+t]$ (a series of non-negative continuous functions with a continuous sum can be integrated term by term), we get $\mathcal{E}[\Phi] = \sum_{\ell,\mm} E[\psi_{\ell\mm}]$; each term being conserved, so is the sum.
+
+\emph{2.} The operator $\Delta_{\SS^2}$ commutes with $\Box_{\w{g}}$ (it involves only the angular coordinates, and the angular part of $\Box_{\w{g}}$ is $r^{-2}\Delta_{\SS^2}$); hence $\tilde\Phi$ is a smooth solution, with the stated data, and its harmonic components are $\tilde\psi_{\ell\mm} = a_\ell \psi_{\ell\mm}$, $a_\ell := 1+\ell(\ell+1)$.
+By Lemma~\ref{p:stb:Sobolev} applied to $r\Phi(t,r,\cdot)$, then (\ref{e:stb:sup_complex}) for each harmonic and the Cauchy-Schwarz inequality for the sum over $(\ell,\mm)$,
+\[
+    \begin{split}
+    | r\Phi |^2 & \leq \frac{1}{2\pi} \sum_{\ell,\mm} a_\ell^2 |\psi_{\ell\mm}|^2 \leq \frac{1}{\pi} \sum_{\ell,\mm} a_\ell \mathcal{N}_{\ell\mm} \; a_\ell \sqrt{2E[\psi_{\ell\mm}]} \\
+    & \leq \frac{1}{\pi} \bigg( \sum_{\ell,\mm} a_\ell^2 \mathcal{N}_{\ell\mm}^2 \bigg)^{1/2} \bigg( \sum_{\ell,\mm} 2E[\tilde\psi_{\ell\mm}] \bigg)^{1/2} .
+    \end{split}
+\]
+The last sum is $2\mathcal{E}[\tilde\Phi]$ by point~1. In the other one, $a_\ell^2 \mathcal{N}_{\ell\mm}^2 \leq \int ( |\tilde\psi_{\ell\mm,0}|^2 + |\tilde\psi_{\ell\mm,1}|^2 / V^{(0)}_\ell ) \, \D x$, and $V^{(0)}_\ell \geq V^{(0)}_0 = 2mf/r^3$ for all $\ell$;
+summing over $(\ell,\mm)$, exchanging the sum and the integral over $x$ as in point~1 and using again the Parseval identity on the sphere, $\sum_{\ell,\mm} a_\ell^2 \mathcal{N}_{\ell\mm}^2 \leq \int_\R \int_{\SS^2} [ r^2 \tilde\Phi_0^2 + r^5 \tilde\Phi_1^2/(2mf) ] \, \D\Omega \, \D x$. This is (\ref{e:stb:field_bound}).
+
+\emph{3.} Let $\epsilon>0$. By (\ref{e:stb:Sobolev_tail}) and the computation of point~2, for any $\ell_0\geq 1$ and all $t\geq 0$,
+\[
+    \bigg| \sum_{\ell\geq\ell_0} \sum_\mm \psi_{\ell\mm} Y^{\ell\mm} \bigg|^2 \leq \frac{1}{4\pi \ell_0^2} \sum_{\ell,\mm} a_\ell^2 |\psi_{\ell\mm}|^2 \leq \frac{\mathcal{B}}{\ell_0^2} ,
+\]
+where $\mathcal{B}$ is a constant depending only on the initial data [half the square of the right-hand side of (\ref{e:stb:field_bound}) multiplied by $r$]. Let us choose $\ell_0$ such that $\mathcal{B}/\ell_0^2\leq\epsilon^2$.
+The remaining sum, over $\ell<\ell_0$, has $\ell_0^2$ terms, each of which tends to zero uniformly for $x$ in the bounded interval $[r_*(r'),r_*(r'')]$, by Property~\ref{p:stb:decay} applied to the real and imaginary parts of $\psi_{\ell\mm}$, and $|Y^{\ell\mm}|\leq [ (2\ell+1)/4\pi ]^{1/2}$ by (\ref{e:swh:sum_rule}).
+Hence $|r\Phi|\leq 2\epsilon$ for $t$ large enough, uniformly on the region considered.
+\end{proof}
+The estimate (\ref{e:stb:field_bound}) is a complete, quantitative statement of linear stability for the scalar field: the field is bounded for all times, in the whole black hole exterior, by a constant computed from the initial data; it even shows that $\Phi$ is $O(1/r)$, uniformly in time.
+Two derivatives on the sphere have been lost in the process (the right-hand side involves $\tilde\Phi$ and not $\Phi$): this is the price of the Sobolev inequality, and it is harmless.
+The qualitative decay statement of point~3, on the other hand, illustrates the role of trapping discussed in Sec.~\ref{s:stb:trapping}: since the decay of the harmonics is not uniform in $\ell$, the argument provides no rate.
+The boundedness of the derivatives of $\Phi$ and the extension to initial data that do not vanish at the bifurcation sphere follow from the same summation procedure applied to the results of Secs.~\ref{s:stb:redshift} and \ref{s:stb:bifurcation}, provided that the dependence of the constants on $\ell$ is kept track of;
+we shall not do it here and refer to \cite{KayW87,DaferR13}.
+For the gravitational perturbations, the same method applies to the Regge-Wheeler and Zerilli master functions $\Psi_{\rm odd}$ and $\Psi_{\rm even}$, viewed as functions on spacetime.
+
 \section{Linear and nonlinear stability: the theorems} \label{s:stb:theorems}
 
 We now state, without proof, the results that crown the line of research initiated by Regge and Wheeler\stated.
@@ -331,7 +790,7 @@ We now state, without proof, the results that crown the line of research initiat
 up to and including $\Hor$, and $\Phi$ decays at late times, uniformly up to the horizon, with rates consistent with Price's law. The boundedness of $\Phi$ was proved by Kay and Wald \cite{KayW87}; that of its derivatives up to the horizon follows from the red-shift estimates \cite{DaferR09,DaferR13}. Decay results were obtained by several groups in the 2000s, notably Blue and Soffer \cite{BlueS03} and Dafermos and Rodnianski \cite{DaferR09},
 whose lecture notes \cite{DaferR13} give a complete account, based on the three ingredients described in this chapter. The sharp asymptotics are those quoted in Sec.~\ref{s:qnm:tails}.
 
-\paragraph{Linearized gravity.} The Regge-Wheeler and Zerilli functions being gauge invariant, the above methods yield the boundedness of both and the decay of the former (the Zerilli function requiring a separate treatment). The full statement of linear stability must however handle the gauge freedom and the non-decaying modes. It was established by Dafermos, Holzegel and Rodnianski \cite{DaferHR19}:
+\paragraph{Linearized gravity.} The Regge-Wheeler and Zerilli functions being gauge invariant, the above methods yield their boundedness and local decay for initial data of compact support in $r_*$ (Secs.~\ref{s:stb:bounded} and \ref{s:stb:Morawetz}) and, for the Regge-Wheeler function, for the general data of Sec.~\ref{s:stb:bifurcation}. The full statement of linear stability must however handle the gauge freedom and the non-decaying modes. It was established by Dafermos, Holzegel and Rodnianski \cite{DaferHR19}:
 \emph{all the solutions of the linearized vacuum Einstein equation around the Schwarzschild metric, expressed in a double null gauge and arising from regular, asymptotically flat initial data, remain uniformly bounded in the exterior region and, after the addition of a pure-gauge solution that is itself controlled by the initial data,
 decay at an inverse polynomial rate to a linearized Kerr solution.} The limiting linearized Kerr solution accounts for the changes $\delta m$ and $\delta\vec{J}$ of the mass and angular momentum found in Sec.~\ref{s:psc:low}. The proof does not use the decomposition into spherical harmonics; its starting point is a physical-space version
 of the Chandrasekhar transformation, which maps the gauge-invariant quantities $\delta\Psi_0$ and $\delta\Psi_4$, solutions of the Bardeen-Press-Teukolsky equations (Chap.~\fwdref{s:teu}{6}), to solutions of the Regge-Wheeler equation, to which the estimates of the scalar case apply.
@@ -354,14 +813,102 @@ the expectation is that, generically, no extension is regular enough to be a sol
 \item \emph{Stable trapping: anti-de Sitter black holes and ultracompact stars.} If the unstable photon orbit is accompanied by a \emph{stable} one, or if the waves are reflected back by a boundary, as in asymptotically anti-de Sitter spacetimes with reflecting boundary conditions, the energy can remain trapped for very long times.
 For Kerr-AdS black holes, linear waves decay only as an inverse power of $\ln t$ \cite{HolzeS13,HolzeS14}, a rate that is too slow to control nonlinear terms; anti-de Sitter spacetime itself is conjectured to be nonlinearly unstable, on the basis of numerical and perturbative evidence for the spherically symmetric Einstein-scalar field system \cite{BizonR11}.
 \item \emph{Negative potential: black strings.} In five dimensions, the product of the Schwarzschild solution by a line (a \emph{black string}) is a solution of the vacuum Einstein equation, which has perturbations of the form $\mathrm{e}^{\Omega t + \mathrm{i}kz} \times ( \mbox{function of}\ r )$, where $z$ is the coordinate along the string;
-the corresponding radial problem no longer has a positive potential and, for $k$ smaller than a critical value of order $1/m$, there exists a growing mode with $\Omega>0$. This is the \emph{Gregory-Laflamme instability} \cite{GregoL93}: mode stability itself fails.
+the corresponding radial problem no longer has a positive potential and, for $k$ smaller than a critical value of order $1/m$, there exists a growing mode with $\Omega>0$. This is the \emph{Gregory-Laflamme instability} \cite{GregoL93}: mode stability itself fails. The threshold of this instability is derived in Sec.~\ref{s:stb:GL}.
 \item \emph{Negative energy: rotating black holes.} For the Kerr black hole, the Killing vector $\wpar_t$ is spacelike in the ergoregion, so that the conserved energy is no longer positive definite and the argument of Sec.~\ref{s:stb:mode} breaks down.
 Waves can extract energy from the black hole (\emph{superradiance}); for massless fields the Kerr black hole is nevertheless stable, but massive fields can form exponentially growing bound states. This is the subject of Chap.~\fwdref{s:sup}{7}.
 \end{itemize}
 
+\subsection{The Gregory-Laflamme instability: the threshold mode} \label{s:stb:GL}
+
+Let us substantiate the fourth item of the above list by an explicit computation. Let $(\M,\w{g})$ be the Schwarzschild spacetime of mass $m$. The \defin{black string}\index{black string} is the 5-dimensional spacetime $\M\times\R$ endowed with the product metric
+\be \label{e:stb:black_string}
+    \hat{\w{g}} := \w{g} + \dd z\otimes\dd z = - f \, \dd t^2 + f^{-1} \, \dd r^2 + r^2 \left( \dd\th^2 + \sin^2\th \, \dd\ph^2 \right) + \dd z^2 ,
+\ee
+where $z$ is the coordinate along the factor $\R$. Being the product of a Ricci-flat metric by a flat one, $\hat{\w{g}}$ is Ricci-flat: it is a solution of the vacuum Einstein equation in dimension $5$, whose event horizon, located at $r=2m$, has the topology $\R\times\SS^2\times\R$.
+Let us consider a perturbation that is static, spherically symmetric, periodic in $z$, with the wave number $k>0$, and without components along $\dd z$:
+\be \label{e:stb:GL_ansatz}
+    \hat{\w{h}} = \cos(kz) \, \w{h} , \qquad \w{h} := A(r) \, \dd t^2 + B(r) \, \dd r^2 + K(r) \, r^2 \left( \dd\th^2 + \sin^2\th \, \dd\ph^2 \right) .
+\ee
+The absence of components along $\dd z$ is a gauge choice, which we take for granted here \cite{GregoL93}; a term $C(r) \, ( \dd t\otimes\dd r + \dd r\otimes\dd t )$, also compatible with the symmetries, has not been included in $\w{h}$ because the linearized Einstein equation forces it to vanish: it contributes only to $\delta\hat{R}_{tr}$, by $\frac{1}{2} k^2 C \cos(kz)$, and to $\delta\hat{R}_{tz}$.
+The linearized Ricci tensor is given by formula (\ref{e:lin:delta_Ricci}), whose derivation did not depend on the dimension.
+
+\begin{tprop}{static perturbations of the black string}{stb:GL}
+\begin{enumerate}
+\item Let $A$, $B$ and $K$ be functions of class $C^2$ on $(2m,+\infty)$. The perturbation (\ref{e:stb:GL_ansatz}) of the metric (\ref{e:stb:black_string}) obeys the linearized vacuum Einstein equation $\delta\hat{R}_{AB} = 0$ for $r>2m$ iff, with $b := fB$,
+\be \label{e:stb:GL_system}
+    \begin{split}
+    & A = f ( b + 2K ) , \qquad \derd{b}{r} = \frac{2 \left[ (r-3m) K - (r-m) b \right]}{r (r-2m)} , \\
+    & b = \frac{2r (r-3m) K' - 2 (6m-r) K}{k^2 r^3 + 2 (r-2m)} ,
+    \end{split}
+\ee
+where $K' := \D K/\D r$, and these relations hold iff $A$ and $b$ are given by the first and third ones in terms of $K$, and $K$ is a solution of
+\be \label{e:stb:GL_ODE}
+    \encadre{ \dderd{K}{r} + \mathsf{p}(r) \, \derd{K}{r} + \mathsf{q}(r) \, K = 0 } ,
+\ee
+with
+\be \label{e:stb:GL_pq}
+    \mathsf{p} := \frac{2 \left[ k^2 r^3 (r-m) + 4 (r-2m)^2 \right]}{r (r-2m) \left[ k^2 r^3 + 2(r-2m) \right]} , \quad \mathsf{q} := - \frac{k^2 r \left[ k^2 r^3 + 4 (r-4m) \right]}{(r-2m) \left[ k^2 r^3 + 2(r-2m) \right]} .
+\ee
+\item The first relation of (\ref{e:stb:GL_system}) expresses that $\w{h}$ is traceless with respect to $\w{g}$ and, given it, the second one expresses that $\w{h}$ is divergence-free. Moreover $\delta\hat{R}_{\mu\nu} = \cos(kz) \, ( \delta R_{\mu\nu} + \frac{1}{2} k^2 h_{\mu\nu} )$ for the indices $\mu,\nu$ relative to $\M$, where $\delta R_{\mu\nu}$ is the linearized Ricci tensor of $\w{h}$ on $(\M,\w{g})$.
+Hence, by (\ref{e:lin:delta_Ricci_Lichne}), the solutions of (\ref{e:stb:GL_system}) are the transverse-traceless eigentensors of the form (\ref{e:stb:GL_ansatz}) of the Lichnerowicz operator of the Schwarzschild metric:
+\be \label{e:stb:Lichne_eigen}
+    \Delta_{\rm L} h_{\mu\nu} = - k^2 \, h_{\mu\nu} .
+\ee
+\item The point $r=2m$ is a regular singular point of (\ref{e:stb:GL_ODE}), with the double characteristic exponent $0$. The solutions that are finite at $r=2m$ are proportional to a solution $K_{\rm reg}$ that is analytic there, with $K_{\rm reg}(2m) = 1$, and the corresponding perturbation $\hat{\w{h}}$ is smooth on the future event horizon.
+\end{enumerate}
+\end{tprop}
+\begin{proof}
+\emph{1 and 2.} The components of $\delta\hat{\w{R}}$ have been computed by computer algebra, by expanding to first order in $\epsilon$ the Ricci tensor of $\hat{\w{g}} + \epsilon\hat{\w{h}}$ (Sec.~\ref{s:stb:computer}). The non-vanishing ones are $\delta\hat{R}_{tt}$, $\delta\hat{R}_{rr}$, $\delta\hat{R}_{\th\th}$, $\delta\hat{R}_{\ph\ph} = \sin^2\th \, \delta\hat{R}_{\th\th}$, $\delta\hat{R}_{rz}$ and $\delta\hat{R}_{zz}$.
+One finds $\delta\hat{R}_{zz} = \frac{1}{2} k^2 \cos(kz) \, g^{\mu\nu} h_{\mu\nu}$, with $g^{\mu\nu} h_{\mu\nu} = -A/f + fB + 2K$: since $k\neq 0$, its vanishing is the first relation of (\ref{e:stb:GL_system}).
+Next, $\delta\hat{R}_{rz} = -\frac{1}{2} k \sin(kz) \, [ \nabla^\mu h_{\mu r} - \partial_r ( g^{\mu\nu} h_{\mu\nu} ) ]$, the other components of the divergence $\nabla^\mu h_{\mu\nu}$ vanishing identically; once $A$ is replaced by $f(b+2K)$, $K'$ disappears from this component, which reduces to the second relation of (\ref{e:stb:GL_system}).
+The difference between $\delta\hat{R}_{\mu\nu}/\cos(kz)$ and its value for $k=0$, which is $\delta R_{\mu\nu}$, is found to be $\frac{1}{2} k^2 h_{\mu\nu}$; this proves point~2, since $\delta R_{\mu\nu} = \frac{1}{2} \Delta_{\rm L} h_{\mu\nu}$ for a transverse-traceless $\w{h}$ [Eq.~(\ref{e:lin:delta_Ricci_Lichne})].
+Eliminating $b'$ and $b''$ from $\delta\hat{R}_{rr}$ by means of the second relation, one obtains a multiple of $2r(r-3m) K' - k^2 r^3 b - 2(6m-r) K - 2(r-2m) b$, whose vanishing is the third relation; note that $k^2 r^3 + 2(r-2m) > 0$ for $r\geq 2m$.
+Substituting the third relation into the second one yields $2r(r-3m) \, [ k^2 r^3 + 2(r-2m) ]^{-1} \, ( K'' + \mathsf{p} K' + \mathsf{q} K ) = 0$, i.e. (\ref{e:stb:GL_ODE}) for $r\neq 3m$, hence for all $r>2m$ by continuity. Conversely, if $K$ is a solution of (\ref{e:stb:GL_ODE}) and $b$, $A$ are defined by the third and first relations, the second relation holds and all the components of $\delta\hat{\w{R}}$, including $\delta\hat{R}_{tt}$ and $\delta\hat{R}_{\th\th}$, vanish identically.
+
+\emph{3.} For $r\to 2m$, $(r-2m) \, \mathsf{p}\to 2 \cdot 8 k^2 m^4/(2m \cdot 8 k^2 m^3) = 1$ and $(r-2m)^2 \mathsf{q}\to 0$: by Sec.~\ref{s:ode:singular}, $r=2m$ is a regular singular point, with the indicial equation $\alpha(\alpha-1) + \alpha = \alpha^2 = 0$.
+The exponent $0$ being double, there is one solution analytic at $r=2m$, with a non-zero value there, and any solution that is not proportional to it diverges as $\ln(r-2m)$ (Property~\ref{p:ode:Frobenius}); since $K = h_{\th\th}/r^2$ is a scalar field on the quotient of spacetime by the rotation group, this divergence is not a coordinate effect.
+From the limit of $(r-2m) \, \mathsf{q}$ at $r=2m$, which is $2 (1 - k^2 m^2)/m$, one gets $K_{\rm reg}'(2m) = 2 ( k^2 m^2 - 1 )/m$, and the third relation of (\ref{e:stb:GL_system}) then gives $b(2m) = -K_{\rm reg}(2m)$, $b$ being analytic at $r=2m$ as well.
+In terms of the ingoing Eddington-Finkelstein coordinates $(v,r)$, which are regular on $\Hor$, $\dd t = \dd v - f^{-1} \dd r$ and
+\[
+    \begin{split}
+    A \, \dd t^2 + B \, \dd r^2 & = A \, \dd v^2 - \frac{2A}{f} \, \dd v \, \dd r + \left( \frac{A}{f^2} + B \right) \dd r^2 \\
+    & = f ( b+2K ) \, \dd v^2 - 2 ( b+2K ) \, \dd v \, \dd r + \frac{2 (b+K)}{f} \, \dd r^2 .
+    \end{split}
+\]
+Since $b+K$ is analytic and vanishes at $r=2m$, where $f$ has a simple zero, all the components are analytic at $r=2m$. The perturbation being invariant under $t\mapsto -t$, it is regular on the past event horizon as well.
+\end{proof}
+
+For $r\to+\infty$, $\mathsf{p} = 2/r + O(r^{-2})$ and $\mathsf{q} = -k^2 - 2k^2 m/r + O(r^{-2})$, so that the solutions behave as combinations of $\mathrm{e}^{kr} r^{-1+km}$ and $\mathrm{e}^{-kr} r^{-1-km}$ [Sec.~\ref{s:ode:irregular}, Eq.~(\ref{e:ode:char_irregular})]. A perturbation that is regular on the horizon and bounded at infinity exists iff $K_{\rm reg}$ has no component along the growing solution.
+This is one real condition on the single parameter $km$. Integrating (\ref{e:stb:GL_ODE}) numerically from the horizon (Sec.~\ref{s:stb:computer}), one finds that, in the explored range $0.03\leq km\leq 4$, the coefficient of the growing solution changes sign exactly once, at
+\be \label{e:stb:k_c}
+    \encadre{ k_{\rm c} \, m = 0.43808 } , \qquad\mbox{i.e.}\qquad k_{\rm c} \, r_{\Hor} = 0.87616 , \quad r_{\Hor} := 2m ,
+\ee
+the corresponding function $K_{\rm reg}$ having no zero. For $k=k_{\rm c}$, and for no other value in the explored range, the black string admits a static perturbation of the type (\ref{e:stb:GL_ansatz}) that is regular on the horizon and decays exponentially at infinity. This is the \emph{threshold mode} of the Gregory-Laflamme instability\index{Gregory-Laflamme instability} \cite{GregoL93}:
+a time-dependent analysis, which we shall not perform, shows that the perturbations $\mathrm{e}^{\Omega t} \cos(kz) \times ( \mbox{function of}\ r )$ regular on the horizon and decaying at infinity exist with $\Omega>0$ precisely for $0<k<k_{\rm c}$, $\Omega$ vanishing at both ends of this interval\stated.
+The black string is thus unstable with respect to the perturbations of wavelength larger than
+\be
+    \lambda_{\rm c} = \frac{2\pi}{k_{\rm c}} \simeq 14.34 \, m \simeq 7.17 \, r_{\Hor} ,
+\ee
+which tend to make its horizon ``pinch off''; a black string compactified on a circle of length smaller than $\lambda_{\rm c}$ has no unstable mode of this type.
+
+Two comments are in order. First, by (\ref{e:stb:Lichne_eigen}), the threshold mode is an eigentensor of the Lichnerowicz operator of the 4-dimensional Schwarzschild metric, with the \emph{negative} eigenvalue
+\be
+    - k_{\rm c}^2 = - \frac{0.19191}{m^2} .
+\ee
+After the substitution $t\to -\mathrm{i}\tau$, it is the negative mode of the Euclidean Schwarzschild solution found by Gross, Perry and Yaffe \cite{GrossPY82}, an identification due to Reall \cite{Reall01}.
+Second, the existence of this mode is not in contradiction with the stability of the Schwarzschild black hole established in this chapter: the linearized vacuum Einstein equation in dimension $4$ is $\Delta_{\rm L} \w{h} = 0$ for a transverse-traceless $\w{h}$ [Eq.~(\ref{e:lin:delta_Ricci_Lichne})], and the eigentensors of $\Delta_{\rm L}$ with a non-zero eigenvalue are not solutions of it.
+In dimension $5$, the extra dimension provides the term $k^2 h_{\mu\nu}$ that compensates the negative eigenvalue. For $k<k_{\rm c}$, this compensation is insufficient and mode stability itself fails\stated.
+
+\begin{remark}
+The threshold mode is not a pure-gauge perturbation. Indeed, let $\hat{\w{h}} = \Lie{\xi}\hat{\w{g}}$ be a pure-gauge perturbation of the black string without components along $\dd z$. Then $\hat{h}_{zz} = 2 \partial_z \xi_z = 0$, so that $\xi_z$ does not depend on $z$, and $\hat{h}_{z\mu} = \partial_z \xi_\mu + \partial_\mu \xi_z = 0$, so that $\xi_\mu = - z \, \partial_\mu \xi_z + \eta_\mu$, where $\eta_\mu$ does not depend on $z$.
+Hence $\hat{h}_{\mu\nu} = \nabla_\mu \xi_\nu + \nabla_\nu \xi_\mu = - 2z \, \nabla_\mu \nabla_\nu \xi_z + \nabla_\mu \eta_\nu + \nabla_\nu \eta_\mu$ is an affine function of $z$: it cannot be proportional to $\cos(kz)$ with $k\neq 0$ unless it vanishes.
+\end{remark}
+
 \section{Computer checks} \label{s:stb:computer}
 
-The computations of this chapter are checked by the Python script \texttt{stb\_check.py} (SymPy and NumPy/SciPy), available with the sources of these notes. The script
+The main computations of this chapter are checked by three Python scripts (SymPy and NumPy/SciPy), available with the sources of these notes.
+
+The script \texttt{stb\_check.py}
 \begin{itemize}
 \item checks symbolically the multiplier identities (\ref{e:stb:Morawetz_id}) and (\ref{e:stb:Lagrange_id}) and the energy identity;
 \item checks the expression (\ref{e:stb:weight}) of the weight $w$, the polynomials $p_0$, $p_1$, $p_2$, their minima on $[2,+\infty)$, and the inequalities $m^2 f/r^2\leq 1/27$ and $V\geq 2f/r^2$;
@@ -371,6 +918,21 @@ The computations of this chapter are checked by the Python script \texttt{stb\_c
 the conservation of the energy (to $10^{-4}$), the bounds (\ref{e:stb:L2_bound}) and (\ref{e:stb:sup_bound}) (the first one being nearly saturated: the maximum of $\int\psi^2\D x$ reaches $86\%$ and $79\%$ of $\mathcal{N}^2$ in the two cases), the identity (\ref{e:stb:Morawetz_exact}) (to $0.1\%$) and the bound (\ref{e:stb:Morawetz}),
 the bound (\ref{e:stb:Lambda_bound}) with $r_1=3m$, and the decay of the local energy.
 \end{itemize}
+
+The second script, \texttt{stb\_check2.py},
+\begin{itemize}
+\item checks the identity (\ref{e:stb:square}), the expression (\ref{e:stb:w_hat}) of $\hat{w}$ and, on a numerical evolution with $s=\ell=0$, the integrated identity behind (\ref{e:stb:Morawetz_0}) (observed agreement: $0.07\%$);
+\item checks the inequality (\ref{e:stb:chi_bound}) for five potentials;
+\item evolves the Zerilli equation for $\ell=2$ and verifies the differential equation (\ref{e:stb:ODE_Z}) and the representation (\ref{e:stb:Zerilli_rep}) at three values of $x$ (observed relative error $9\times 10^{-4}$, on the first $80\%$ of the time interval, the source $F$ being computed from $\psi$ itself), as well as the two inequalities of Lemma~\ref{p:stb:ODE};
+\item checks the identity (\ref{e:stb:rp_id}) and the sign of the polynomial $\Pi$ of Lemma~\ref{p:stb:rp};
+\item evolves, for $(s,\ell) = (2,2)$, $(0,1)$ and $(0,0)$, initial data that tend to a non-zero constant at the bifurcation sphere, $\psi_0 = [ 1+\mathrm{e}^{(x-4m)/(2m)} ]^{-1} + \mbox{Gaussian}$ (negligible, but not strictly zero, for large $x$), and verifies the three bounds of Sec.~\ref{s:stb:bifurcation}:
+(\ref{e:stb:compact}), (\ref{e:stb:near_horizon}) with the value of $r_1$ given after Lemma~\ref{p:stb:near_horizon} (computed $q = 0.12$, $0.29$ and $0.39$), and (\ref{e:stb:rp}) on four outgoing null lines; the solutions are found to be bounded, with $\sup|\psi| \simeq 1.9$, $2.1$ and $2.4$ respectively;
+\item checks the numerical series of Lemma~\ref{p:stb:Sobolev} and, on random band-limited functions, its last inequality.
+\end{itemize}
+The formulas of Sec.~\ref{s:stb:bifurcation} relative to the coordinates $(\hat{u},\hat{v})$, the constants of (\ref{e:stb:far_bound}) and (\ref{e:stb:field_bound}) and the estimates of Sec.~\ref{s:stb:field} are not covered by the scripts; they have been checked by hand only.
+
+The third script, \texttt{stb\_gl.py}, deals with the black string (Sec.~\ref{s:stb:GL}): it computes the linearized Ricci tensor of the 5-dimensional metric $\hat{\w{g}} + \epsilon\hat{\w{h}}$ (including the term in $C(r)$ mentioned in Sec.~\ref{s:stb:GL}), checks the algebraic statements of points~1 and 2 of Property~\ref{p:stb:GL} (in particular that all the components of $\delta\hat{\w{R}}$ vanish on the solutions of (\ref{e:stb:GL_ODE})) and the limits used in point~3,
+integrates (\ref{e:stb:GL_ODE}) from $r = 2m ( 1 + 5\times 10^{-4} )$, with a three-term Frobenius expansion as initial data, up to $r = 40m$, $60m$ and $80m$, and determines $k_{\rm c}$ as the zero of $K_{\rm reg}(r_{\rm end}) \, \mathrm{e}^{-k r_{\rm end}}$; the three values agree to $10^{-10}$ and the accuracy, limited by the truncation of the Frobenius expansion, is estimated to $10^{-8}$. A scan of $158$ values of $km$ between $0.03$ and $4$ shows a single change of sign.
 
 \section{Going further}
 

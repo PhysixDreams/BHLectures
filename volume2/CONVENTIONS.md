@@ -96,3 +96,6 @@
 - u := t − x, v := t + x; Λ := ∂ψ/∂r|_v = (ψ_x − ψ_t)/f (e:stb:def_Lambda); Λ_k := ∂^kψ/∂r^k|_v; Λ_init initial value.
 - Multipliers: g := 1 − 3m/r (e:stb:def_g), cutoff η; weight w := −gV'/2 − g'''/4 (e:stb:weight), prime = d/dx there; B(t) (e:stb:Morawetz_exact); L := ℓ(ℓ+1) inside proofs.
 - Appendix C (grf) no longer exists; appendices are A (swh), B (ode), then alg, sam2, num.
+- (stage 2) σ := (r−3m)/(3r²), ŵ (e:stb:w_hat) for s = ℓ = 0; Zerilli: φ := 𝖢₋ψ, F := 𝖢₊φ, y_p (e:stb:Zerilli_rep); Kruskal-type null coordinates û := −e^{−κu}, v̂ := e^{κv} (e:stb:Kruskal), V̂ (e:stb:wave_Kruskal), ψ̂; properties (R1)–(R3); near horizon: r₁, x₁, q (e:stb:def_q), Λ_b; far region: p = 3/2, r₂ = 20m, x₂, C_u (outgoing half-lines), P, Q, K (e:stb:rp_id), 𝒬, 𝒟.
+- Field: ‖A‖² := ∫∫|A|² dΩ dx, 𝓔[Φ] (e:stb:energy_field), Φ̃ := Φ − Δ_{S²}Φ, a_ℓ := 1 + ℓ(ℓ+1); harmonics written Y^{ℓ𝗆} as in Chap. 3.
+- Black string: ĝ = g + dz², ĥ = cos(kz)[A dt² + B dr² + K r² dΩ²], b := fB, coefficients 𝗉, 𝗊 (e:stb:GL_pq), K_reg, k_c, λ_c.

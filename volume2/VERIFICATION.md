@@ -159,6 +159,22 @@ Independent review (separate agent, own scripts): all displayed formulas of the 
 - Minor: (1+t)^{1/2} attribution to the proof of the lemma of Chap. 4; ℓ-dependence wording; red-shift vector field sign/citation; one-way light signal; "loss of derivatives"; Zerilli decay not claimed; notation clashes (cutoff χ → η, half-width L → b, f', y → z, Λ_0 → Λ_init, ∂_v|_u); English.
 - Not changed: hyphens in compound names (Vol. 1 style); symbols g (multiplier) and 𝒩 kept, being local to their sections.
 
+## Chapter 5 (stage 2): scripts and reviews (20 Dec 2026)
+
+Scripts: `sage/stb_check2.py` (7 s): identity (square), ŵ and its discriminant, s = ℓ = 0 evolution (bulk 1.1772 vs boundary 1.1780), bound on 𝒩² for five potentials, Zerilli ODE and representation at three x (rel. error 9e-4), r^p identity and sign of Π for r ≥ 20m, evolutions with data non-vanishing at the bifurcation sphere for (2,2), (0,1), (0,0) (compact bound, near-horizon bootstrap with q = 0.115, 0.293, 0.391, r^p inequality on four cones), series of the Sobolev lemma. `sage/stb_gl.py` (48 s): 5D linearized Ricci tensor, reduction to the K equation, converse, limits at the horizon, extra C(r) dt dr term, scan of 158 wave numbers, k_c m = 0.4380802.
+
+Review 1 (new sections; reviewer's own SymPy/NumPy scripts): no wrong formula, constant, sign or inequality. Findings and resolutions:
+- GAP finite speed of propagation / uniqueness on t ≥ 0 was only quoted → Lemma `p:stb:dod` added with a complete energy proof.
+- GAP "solutions of the preceding sections are regular at the horizon" unproved → restated with the argument (regular equation + uniqueness), existence marked as stated.
+- GAP scope: decay claimed beyond what was proved → Property `p:stb:decay_regular` added (local decay for regular RW solutions); sentences on Zerilli restricted to compactly supported data.
+- Minor: symbol clashes (r₁, v₂, script D, φ in the remark), I₀ = J, compactness wording, forward reference after `p:stb:N_bound`, citations in the Sobolev lemma (e:swh:Ylm_complete; Green identity on the sphere now displayed), units remark, "Computer checks" wording (observed vs asserted tolerances, what is not covered), `static_chi` for ℓ = 0 (Neumann condition; value 81.52).
+- Not changed: several local symbol reuses listed by the reviewer (𝓔_I vs 𝓔[Φ], C_J vs C_u, F, hats), judged harmless.
+
+Review 2 (Gregory–Laflamme subsection; independent derivation via δΓ and independent numerics with a 40-term Frobenius series and two-sided shooting): all relations, the ODE, the converse, the 4D form and k_c m = 0.4380802 confirmed. Findings and resolutions:
+- ERROR asymptotics at infinity: e^{±kr} r^{-1±km}, not e^{±kr}/r → corrected.
+- GAPs: uniqueness of the sign change (scan added, range stated); generality of the ansatz (h_tr term treated and checked by script, ĥ_zA = 0 stated as a gauge choice); pure-gauge question (remark with proof added); r = 3m in the equivalence (continuity argument added).
+- Minor: positivity for r ≥ 2m, exact factor of δR_rz, scalar character of K, past horizon, attribution to Reall (reference added), unproved sentence on positivity replaced by a stated claim, "Computer checks" wording.
+
 ## Discrepancies with the literature
 - Goldberg et al. (1967), Eq. (3.1): our closed-form sum (A.x) has an extra factor (−1)^m (Condon–Shortley phase included in Y_ℓm here).
 - (Chapter 1: none — the 18 field equations, 8 Bianchi identities and 4 commutators coincide with the standard forms of Newman–Penrose/Chandrasekhar once κ → ϰ, ρ → ϱ, Δ → △, n → k, Λ → R/24)
