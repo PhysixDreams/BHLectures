@@ -1,6 +1,8 @@
 \chapter{The Teukolsky equation}
 \label{s:teu}
 
+\providecommand{\lbar}{{\mkern0.75mu\mathchar '26\mkern -9.75mu\lambda}}
+
 \minitoc
 
 \section{Introduction}
@@ -206,7 +208,7 @@ This is the linearized counterpart of Kinnersley's determination of all the type
 \end{enumerate}
 Consequently, a well-behaved vacuum perturbation of the Kerr black hole with $\Psi_0^{(1)} = 0$ (or $\Psi_4^{(1)} = 0$) is, up to gauge, a perturbation towards another Kerr solution, $(m,a)\mapsto( m+\eps m^{(1)}, a+\eps a^{(1)} )$, and each of the two scalars $\Psi_0^{(1)}$ and $\Psi_4^{(1)}$ determines the other one, as well as the whole perturbation up to these trivial ones.
 Wald deduces from this that a well-behaved \emph{stationary} perturbation of the Kerr black hole is necessarily a change of $m$ and $a$, since the stationary solutions of the Teukolsky equation are not regular both at the horizon and at infinity [a fact that will follow from the study of the radial equation at $\omega = 0$]; in particular, there is no well-behaved stationary non-axisymmetric perturbation.
-Regarding the relations between $\Psi_0^{(1)}$ and $\Psi_4^{(1)}$: the explicit relations between them, the \emph{Teukolsky-Starobinsky identities}, will be derived in Sec.~\fwdref{s:teu:TS}{7.7}, and the reconstruction of the metric perturbation from them in Chap.~\fwdref{s:rec}{10}.
+Regarding the relations between $\Psi_0^{(1)}$ and $\Psi_4^{(1)}$: the explicit relations between them, the \emph{Teukolsky-Starobinsky identities}, will be derived in Sec.~\ref{s:teu:TS}, and the reconstruction of the metric perturbation from them in Chap.~\fwdref{s:rec}{10}.
 \item In the Schwarzschild case, $\Psi_0^{(1)}$ and $\Psi_4^{(1)}$ have been expressed in terms of the Regge-Wheeler and Zerilli functions in Property~\ref{p:psc:Weyl}. For an outgoing gravitational wave far from the source, $\Psi_4^{(1)}$ is directly related to the two polarizations of the wave [Sec.~\ref{s:lin:Minkowski} and Eq.~(\ref{e:psc:dPsi4_infty})],
 while $\Psi_0^{(1)}$ plays the same role for ingoing waves, in particular at the horizon.
 \end{itemize}
@@ -459,7 +461,7 @@ which is $- \mathcal{T}_0\Phi$.
 The main intermediate formulas of the two preceding proofs have been checked by computer algebra as well; they are listed in Sec.~\ref{s:teu:computer}.
 
 \begin{remark}
-The expressions (\ref{e:teu:O0_reduced})-(\ref{e:teu:O4_reduced}) are, up to the conventions, the forms of the Teukolsky equations used by Chandrasekhar \cite{Chand83}. They exhibit a striking symmetry between the radial and the angular variables, which will be exploited in Sec.~\fwdref{s:teu:TS}{7.7}.
+The expressions (\ref{e:teu:O0_reduced})-(\ref{e:teu:O4_reduced}) are, up to the conventions, the forms of the Teukolsky equations used by Chandrasekhar \cite{Chand83}. They exhibit a striking symmetry between the radial and the angular variables, which will be exploited in Sec.~\ref{s:teu:TS}.
 \end{remark}
 
 \subsection{First properties}
@@ -721,7 +723,7 @@ For integers $s$, $\ell$, $\mm$ with $\ell\geq\max(|\mm|,|s|)$ and for $c\in\mat
 \be \label{e:teu:normalization_S}
     \int_0^\pi \left[ {}_{s}S_{\ell\mm}^{c}(\th) \right] ^2 \sin\th \, \D\th = 1 ,
 \ee
-its sign being fixed by the continuity in $c$ and by ${}_{s}S_{\ell\mm}^{0}(\th) \, \mathrm{e}^{\mathrm{i}\mm\ph} = \sqrt{2\pi} \; {}_{s}Y_{\ell\mm}(\th,\ph)$.
+its sign being fixed by the continuity in $c$ (in the sense of $L^2$) and by ${}_{s}S_{\ell\mm}^{0}(\th) \, \mathrm{e}^{\mathrm{i}\mm\ph} = \sqrt{2\pi} \; {}_{s}Y_{\ell\mm}(\th,\ph)$.
 The functions ${}_{s}S_{\ell\mm}^{c}(\th) \, \mathrm{e}^{\mathrm{i}\mm\ph}$ are called the \defin{spin-weighted spheroidal harmonics}\index{spin-weighted!spheroidal harmonics}\index{spheroidal harmonics}. The separation constant of the radial equation is then
 \be \label{e:teu:lambda_A}
     {}_{s}\lambda_{\ell\mm} = {}_{s}A_{\ell\mm}(a\omega) - 2a\mm\omega + a^2\omega^2 .
@@ -958,7 +960,7 @@ For $\omega\in\mathbb{C}\setminus\{0\}$, the radial equation (\ref{e:teu:radial}
 \be \label{e:teu:R_inf}
     \encadre{ R^{\infty,{\rm out}} \sim \frac{\mathrm{e}^{\mathrm{i}\omega r_*}}{r^{2s+1}} , \qquad R^{\infty,{\rm in}} \sim \frac{\mathrm{e}^{-\mathrm{i}\omega r_*}}{r} } ,
 \ee
-each of them admitting moreover an asymptotic expansion to all orders, of the form (\ref{e:ode:formal_sol}): for all $N\in\mathbb{N}$, $R^{\infty,{\rm out}} = \mathrm{e}^{\mathrm{i}\omega r} r^{-2s-1+2\mathrm{i}m\omega} [ \sum_{n=0}^{N-1} a_n r^{-n} + O(r^{-N}) ]$, and similarly for $R^{\infty,{\rm in}}$.
+each of them admitting moreover an asymptotic expansion to all orders, of the form (\ref{e:ode:formal_sol}): for all $N\in\mathbb{N}$, $R^{\infty,{\rm out}} = \mathrm{e}^{\mathrm{i}\omega r} r^{-2s-1+2\mathrm{i}m\omega} [ \sum_{n=0}^{N-1} a_n r^{-n} + O(r^{-N}) ]$, and similarly for $R^{\infty,{\rm in}}$; these expansions can be differentiated term by term (cf. Chap.~7 of Ref.~\cite{Olver74}).
 For real $\omega$, these two solutions are unique up to a constant factor.
 \end{tprop}
 The uniqueness for real $\omega$ deserves a comment. The moduli of the two solutions (\ref{e:teu:R_inf}) are then $r^{-2s-1}$ and $r^{-1}$: for $s\neq 0$, one of them is negligible with respect to the other one and the equivalent (\ref{e:teu:R_inf}) alone determines the dominant solution only up to the addition of a multiple of the subdominant one.
@@ -1084,6 +1086,412 @@ However, for $s\neq 0$, the ``potential'' $\omega^2 - V$ has two unpleasant feat
 which is a source of difficulties in the numerical integration (the subdominant solution is swamped by the dominant one) and prevents a direct application of the scattering theory of Sec.~\ref{s:ode:Jost}. We shall see in Sec.~\fwdref{s:teu:SN}{7.8} how to transform the radial equation into an equation with a real or short-range potential.
 For $a\neq 0$, there is another, more fundamental, difference with the Schwarzschild case, which is present even for $s=0$: at the horizon, $V$ tends to $k^2 = ( \omega - \mm\Omega_{\Hor} )^2$ and not to $\omega^2$.
 
+\section{The Teukolsky-Starobinsky identities} \label{s:teu:TS}
+
+The radial functions for $s=2$ and $s=-2$ obey different equations, and so do the angular functions. Yet, the two cases cannot be independent: $\Psi_0^{(1)}$ and $\Psi_4^{(1)}$ of a given well-behaved perturbation determine each other (Sec.~\ref{s:teu:invariance}).
+The counterpart of this fact at the level of the separated equations is a set of differential relations of fourth order between the solutions for $s=2$ and those for $s=-2$, discovered by Starobinsky and Churilov \cite{StaroC74} and by Teukolsky and Press \cite{TeukoP74}.
+We establish them in this section, following in part the presentation of Chandrasekhar \cite{Chand83}, and we determine the constants that they involve.
+
+\subsection{Reduced form of the separated equations}
+
+On functions proportional to $\mathrm{e}^{-\mathrm{i}\omega t + \mathrm{i}\mm\ph}$, the operators $\partial_t$, $\mathcal{K}$ and $\mathcal{Q}$ of Sec.~\ref{s:teu:proof_master} act as the multiplications by $-\mathrm{i}\omega$, $-\mathrm{i}K$ and $Q$ respectively, where $K = (r^2+a^2)\omega - a\mm$ as above and
+\be \label{e:teu:def_Q}
+    Q := a\omega\sin\th - \frac{\mm}{\sin\th} .
+\ee
+Accordingly, we shall denote by the same symbols $\mathcal{D}_n^\pm$ and $\mathcal{L}_n^\pm$ the ordinary differential operators
+\be \label{e:teu:DL_modes}
+    \encadre{ \mathcal{D}_n^\pm = \derd{}{r} \mp \frac{\mathrm{i}K}{\Delta} + \frac{n\Delta'}{\Delta} , \qquad \mathcal{L}_n^\pm = \derd{}{\th} \pm Q + n\cot\th } ,
+\ee
+which act on the functions of $r$ and on the functions of $\th$ respectively. Two elementary properties will be used constantly: for any integers $n$ and $j$,
+\be \label{e:teu:shift}
+    \mathcal{D}_n^\pm \, \Delta^j = \Delta^j \, \mathcal{D}_{n+j}^\pm , \qquad \mathcal{L}_n^\pm \, (\sin\th)^j = (\sin\th)^j \, \mathcal{L}_{n+j}^\pm ,
+\ee
+where $\Delta^j$ and $(\sin\th)^j$ stand for the operators of multiplication by these functions [indeed $\D ( \Delta^j f )/\D r = \Delta^j ( f' + j \Delta' f/\Delta )$ and $\D ( \sin^j\th \, f )/\D\th = \sin^j\th \, ( f' + j\cot\th \, f )$].
+
+\begin{tlemma}{reduced form of the radial and angular operators for $s=\pm 2$}{teu:reduced_modes}
+The radial and angular operators (\ref{e:teu:radial_op})-(\ref{e:teu:angular_op}) for $s=2$ and $s=-2$ are
+\begin{align}
+    & \mathcal{R}_{2} = \mathcal{D}_0^+ \, \Delta \, \mathcal{D}_2^- + 6\mathrm{i}\omega r - ( \lambda + 4 ) , & & \mathcal{S}_{2} = \mathcal{L}_{-1}^+ \mathcal{L}_2^- - 6a\omega\cos\th + ( \lambda + 4 ) , \label{e:teu:RS_plus} \\
+    & \mathcal{R}_{-2} = \Delta \, \mathcal{D}_{-1}^- \mathcal{D}_0^+ - 6\mathrm{i}\omega r - \lambda , & & \mathcal{S}_{-2} = \mathcal{L}_{-1}^- \mathcal{L}_2^+ + 6a\omega\cos\th + \lambda , \label{e:teu:RS_minus}
+\end{align}
+where $\lambda$ is the separation constant of the corresponding equation.
+\end{tlemma}
+\begin{proof}
+With the above substitutions, (\ref{e:teu:DD_plus}) and (\ref{e:teu:DD_minus}) become
+\begin{align*}
+    \mathcal{D}_0^+ \Delta \, \mathcal{D}_2^- R & = \Delta^{-2} \left( \Delta^3 R' \right) ' + \frac{K^2 - 4\mathrm{i}(r-m)K}{\Delta} \, R + 2\mathrm{i}\omega r R + 4R , \\
+    \Delta \, \mathcal{D}_{-1}^- \mathcal{D}_0^+ R & = \Delta^{2} \left( \Delta^{-1} R' \right) ' + \frac{K^2 + 4\mathrm{i}(r-m)K}{\Delta} \, R - 2\mathrm{i}\omega r R .
+\end{align*}
+Comparing with (\ref{e:teu:radial_op}) for $s=2$ and $s=-2$ gives the two expressions of $\mathcal{R}_{\pm 2}$. Likewise, (\ref{e:teu:LL_plus}) and its analogue with $\mathcal{Q}$ changed into $-\mathcal{Q}$ become (upper and lower signs respectively)
+\[
+    \mathcal{L}_{-1}^\pm \mathcal{L}_2^\mp S = \frac{1}{\sin\th} \left( \sin\th \, S' \right) ' + \left[ - Q^2 \pm 2a\omega\cos\th \mp \frac{4\mm\cos\th}{\sin^2\th} - 2 - 4\cot^2\th \right] S ,
+\]
+with $- Q^2 = a^2\omega^2\cos^2\th - a^2\omega^2 + 2a\mm\omega - \mm^2/\sin^2\th$. On the other hand, for $s = \pm 2$, the bracket of (\ref{e:teu:angular_op}) is
+$a^2\omega^2\cos^2\th \mp 4a\omega\cos\th - \mm^2/\sin^2\th \mp 4\mm\cos\th/\sin^2\th - 4\cot^2\th \pm 2 + A$. Hence
+\[
+    \mathcal{S}_{\pm 2} S - \mathcal{L}_{-1}^\pm \mathcal{L}_2^\mp S = \left[ \mp 6a\omega\cos\th + A + a^2\omega^2 - 2a\mm\omega + 2 \pm 2 \right] S ,
+\]
+and $A + a^2\omega^2 - 2a\mm\omega = \lambda$.
+\end{proof}
+
+Consider now the modes $(s=2,\ell,\mm,\omega)$ and $(s=-2,\ell,\mm,\omega)$, with the same $\ell$, $\mm$ and $\omega$. By (\ref{e:teu:sym_A}), their separation constants obey ${}_{-2}\lambda_{\ell\mm} = {}_{2}\lambda_{\ell\mm} + 4$. We set
+\be \label{e:teu:def_lbar}
+    \encadre{ \lbar := {}_{-2}\lambda_{\ell\mm} = {}_{2}\lambda_{\ell\mm} + 4 = {}_{-2}A_{\ell\mm}(a\omega) - 2a\mm\omega + a^2\omega^2 } ,
+\ee
+so that the same constant $\lbar$ appears in the four operators (\ref{e:teu:RS_plus})-(\ref{e:teu:RS_minus}); for $a\omega = 0$, $\lbar = (\ell-1)(\ell+2)$. Furthermore, it is convenient to use, instead of the radial function $R$ for $s=2$, the function $\Delta^2 R$: by (\ref{e:teu:shift}),
+\be \label{e:teu:R2_P}
+    \mathcal{D}_0^+ \Delta \, \mathcal{D}_2^- \left( \Delta^{-2} P \right) = \mathcal{D}_0^+ \Delta^{-1} \mathcal{D}_0^- P = \Delta^{-1} \mathcal{D}_{-1}^+ \mathcal{D}_0^- P = \Delta^{-2} \left( \Delta \, \mathcal{D}_{-1}^+ \mathcal{D}_0^- P \right) .
+\ee
+In summary, with the notations
+\be \label{e:teu:def_P}
+    P_{+2} := \Delta^2 R_{+2} , \qquad P_{-2} := R_{-2} , \qquad S_{\pm 2} : \mbox{angular functions for $s=\pm 2$} ,
+\ee
+the radial and angular Teukolsky equations for $s=\pm 2$ are equivalent to
+\be \label{e:teu:eqs_reduced}
+    \encadre{ \begin{array}{ll}
+    \left[ \Delta \, \mathcal{D}_{-1}^+ \mathcal{D}_0^- + 6\mathrm{i}\omega r - \lbar \right] P_{+2} = 0 , & \qquad \left[ \mathcal{L}_{-1}^+ \mathcal{L}_2^- - 6a\omega\cos\th + \lbar \right] S_{+2} = 0 , \\[1ex]
+    \left[ \Delta \, \mathcal{D}_{-1}^- \mathcal{D}_0^+ - 6\mathrm{i}\omega r - \lbar \right] P_{-2} = 0 , & \qquad \left[ \mathcal{L}_{-1}^- \mathcal{L}_2^+ + 6a\omega\cos\th + \lbar \right] S_{-2} = 0 .
+    \end{array} }
+\ee
+For real $\omega$ and $\lbar$, the equations for $P_{+2}$ and $P_{-2}$ are complex conjugate of each other, in agreement with Property~\ref{p:teu:radial_sym}, and the equations for $S_{+2}$ and $S_{-2}$ are exchanged by $\th\mapsto\pi-\th$, under which $\mathcal{L}_n^\pm\mapsto - \mathcal{L}_n^\mp$ and $\cos\th\mapsto-\cos\th$.
+
+\subsection{A class of ordinary differential operators} \label{s:teu:abstract}
+
+The four equations (\ref{e:teu:eqs_reduced}) have a common structure, which we now exhibit; it will allow us to treat the radial and the angular cases at once. Let
+\be \label{e:teu:def_PK}
+    \mathsf{P}(y) = \mathsf{p}_2 y^2 + \mathsf{p}_1 y + \mathsf{p}_0 \qand \mathsf{K}(y) = \mathsf{k}_2 y^2 + \mathsf{k}_1 y + \mathsf{k}_0
+\ee
+be two polynomials of degree at most two, with complex coefficients, $\mathsf{P}$ being not identically zero. On an interval where $\mathsf{P}$ does not vanish, we define the differential operators
+\be \label{e:teu:def_abstract}
+    \encadre{ \begin{array}{lll}
+    \displaystyle \mathsf{D} := \derd{}{y} + \frac{\mathsf{K}}{\mathsf{P}} , & \qquad \mathsf{O} := \mathsf{P}^2 \, \tilde{\mathsf{D}} \, \mathsf{P}^{-1} \, \mathsf{D} + 3\mathsf{K}' , & \qquad \mathsf{T} := \mathsf{P}^2 \, \mathsf{D}^4 , \\[2ex]
+    \displaystyle \tilde{\mathsf{D}} := \derd{}{y} - \frac{\mathsf{K}}{\mathsf{P}} , & \qquad \tilde{\mathsf{O}} := \mathsf{P}^2 \, \mathsf{D} \, \mathsf{P}^{-1} \, \tilde{\mathsf{D}} - 3\mathsf{K}' , & \qquad \tilde{\mathsf{T}} := \mathsf{P}^2 \, \tilde{\mathsf{D}}^4 ,
+    \end{array} }
+\ee
+where $\mathsf{P}^{\pm 1}$, $\mathsf{P}^2$ and $\mathsf{K}'$ stand for the operators of multiplication by these functions. The operators of the second line are deduced from those of the first one by changing $\mathsf{K}$ into $-\mathsf{K}$.
+
+\begin{tlemma}{intertwining relations}{teu:intertwining}
+The operators (\ref{e:teu:def_abstract}) obey
+\be \label{e:teu:intertwining}
+    \encadre{ \tilde{\mathsf{O}} \, \mathsf{T} = \mathsf{T} \, \mathsf{O} \qand \mathsf{O} \, \tilde{\mathsf{T}} = \tilde{\mathsf{T}} \, \tilde{\mathsf{O}} } .
+\ee
+Consequently, for any $\mu\in\mathbb{C}$, $\mathsf{T}$ maps the solutions of $( \mathsf{O} - \mu ) f = 0$ to solutions of $( \tilde{\mathsf{O}} - \mu ) f = 0$, and $\tilde{\mathsf{T}}$ maps the solutions of the second equation to solutions of the first one.
+\end{tlemma}
+\begin{proof}
+The second relation follows from the first one by changing $\mathsf{K}$ into $-\mathsf{K}$. To prove the first one, let us express all the operators in terms of $\mathsf{D}$, using $\tilde{\mathsf{D}} = \mathsf{D} - 2\mathsf{K}/\mathsf{P}$ and the rule $\mathsf{D} \, g = g \, \mathsf{D} + g'$, valid for any function $g$ (considered as a multiplication operator).
+
+\emph{Step 1: expression of $\mathsf{O}$.} Since $\tilde{\mathsf{D}} \, \mathsf{P}^{-1} = \mathsf{P}^{-1} ( \tilde{\mathsf{D}} - \mathsf{P}'/\mathsf{P} )$,
+\be \label{e:teu:O_abstract}
+    \mathsf{O} = \mathsf{P} \, \tilde{\mathsf{D}} \mathsf{D} - \mathsf{P}' \mathsf{D} + 3\mathsf{K}' = \mathsf{P} \, \mathsf{D}^2 - ( 2\mathsf{K} + \mathsf{P}' ) \, \mathsf{D} + 3\mathsf{K}' .
+\ee
+
+\emph{Step 2: expression of $\tilde{\mathsf{O}}$.} Similarly, $\tilde{\mathsf{O}} = ( \mathsf{P} \mathsf{D} - \mathsf{P}' ) ( \mathsf{D} - 2\mathsf{K}/\mathsf{P} ) - 3\mathsf{K}'$. Since $\mathsf{P} \, \mathsf{D} \, ( \mathsf{K}/\mathsf{P} ) = \mathsf{K} \, \mathsf{D} + \mathsf{P} ( \mathsf{K}/\mathsf{P} )' = \mathsf{K} \, \mathsf{D} + \mathsf{K}' - \mathsf{K}\mathsf{P}'/\mathsf{P}$, we get
+\[
+    \tilde{\mathsf{O}} = \mathsf{P} \, \mathsf{D}^2 - ( 2\mathsf{K} + \mathsf{P}' ) \, \mathsf{D} - 5\mathsf{K}' + \frac{4\mathsf{K}\mathsf{P}'}{\mathsf{P}} .
+\]
+
+\emph{Step 3: conjugation by $\mathsf{P}^2$.} Since $\mathsf{D} \, \mathsf{P}^2 = \mathsf{P}^2 ( \mathsf{D} + 2\mathsf{P}'/\mathsf{P} )$, the operator $\mathsf{P}^{-2} \, \tilde{\mathsf{O}} \, \mathsf{P}^2$ is obtained by replacing $\mathsf{D}$ by $\mathsf{D} + 2\mathsf{P}'/\mathsf{P}$ in the expression of $\tilde{\mathsf{O}}$. Now
+\[
+    \left( \mathsf{D} + \frac{2\mathsf{P}'}{\mathsf{P}} \right) ^2 = \mathsf{D}^2 + \frac{4\mathsf{P}'}{\mathsf{P}} \, \mathsf{D} + \frac{2\mathsf{P}''}{\mathsf{P}} - \frac{2\mathsf{P}'^2}{\mathsf{P}^2} + \frac{4\mathsf{P}'^2}{\mathsf{P}^2} ,
+\]
+hence
+\begin{align}
+    \mathsf{P}^{-2} \, \tilde{\mathsf{O}} \, \mathsf{P}^2 & = \mathsf{P} \, \mathsf{D}^2 + 4\mathsf{P}' \mathsf{D} + 2\mathsf{P}'' + \frac{2\mathsf{P}'^2}{\mathsf{P}} - ( 2\mathsf{K} + \mathsf{P}' ) \, \mathsf{D} - \frac{2 ( 2\mathsf{K} + \mathsf{P}' ) \mathsf{P}'}{\mathsf{P}} - 5\mathsf{K}' + \frac{4\mathsf{K}\mathsf{P}'}{\mathsf{P}} \nonumber \\
+    & = \mathsf{P} \, \mathsf{D}^2 + ( 3\mathsf{P}' - 2\mathsf{K} ) \, \mathsf{D} + 2\mathsf{P}'' - 5\mathsf{K}' . \label{e:teu:O_tilde_conj}
+\end{align}
+
+\emph{Step 4: commutation with $\mathsf{D}^4$.} By the Leibniz formula, $\mathsf{D}^4 g = g \, \mathsf{D}^4 + 4g' \mathsf{D}^3 + 6g'' \mathsf{D}^2 + 4g''' \mathsf{D} + g''''$. Since $\mathsf{P}$ and $\mathsf{K}$ are of degree at most two, $\mathsf{P}''' = 0$, $( 2\mathsf{K} + \mathsf{P}' )''' = 0$ and $( \mathsf{K}' )'' = 0$. Hence, by (\ref{e:teu:O_abstract}),
+\begin{align*}
+    \mathsf{D}^4 \, \mathsf{O} & = \left( \mathsf{P} \mathsf{D}^4 + 4\mathsf{P}' \mathsf{D}^3 + 6\mathsf{P}'' \mathsf{D}^2 \right) \mathsf{D}^2 - \left[ ( 2\mathsf{K} + \mathsf{P}' ) \mathsf{D}^4 + 4 ( 2\mathsf{K}' + \mathsf{P}'' ) \mathsf{D}^3 + 12 \mathsf{K}'' \mathsf{D}^2 \right] \mathsf{D} \\
+    & \quad + 3 \left( \mathsf{K}' \mathsf{D}^4 + 4\mathsf{K}'' \mathsf{D}^3 \right) \\
+    & = \mathsf{P} \, \mathsf{D}^6 + ( 3\mathsf{P}' - 2\mathsf{K} ) \, \mathsf{D}^5 + ( 2\mathsf{P}'' - 5\mathsf{K}' ) \, \mathsf{D}^4 ,
+\end{align*}
+the terms in $\mathsf{D}^3$ cancelling ($-12\mathsf{K}'' + 12\mathsf{K}'' = 0$) and the coefficient of $\mathsf{D}^4$ being $6\mathsf{P}'' - 8\mathsf{K}' - 4\mathsf{P}'' + 3\mathsf{K}'$. Comparing with (\ref{e:teu:O_tilde_conj}), we conclude that $\mathsf{D}^4 \, \mathsf{O} = \mathsf{P}^{-2} \, \tilde{\mathsf{O}} \, \mathsf{P}^2 \, \mathsf{D}^4$, i.e. $\mathsf{T} \, \mathsf{O} = \tilde{\mathsf{O}} \, \mathsf{T}$.
+
+Finally, if $( \mathsf{O} - \mu ) f = 0$, then $( \tilde{\mathsf{O}} - \mu ) \mathsf{T} f = \mathsf{T} ( \mathsf{O} - \mu ) f = 0$.
+\end{proof}
+It is remarkable that the only properties of $\mathsf{P}$ and $\mathsf{K}$ used in this proof are their degrees.
+
+By Lemma~\ref{p:teu:intertwining}, $\tilde{\mathsf{T}} \, \mathsf{T}$ commutes with $\mathsf{O}$: $\mathsf{O} \, \tilde{\mathsf{T}} \mathsf{T} = \tilde{\mathsf{T}} \, \tilde{\mathsf{O}} \, \mathsf{T} = \tilde{\mathsf{T}} \mathsf{T} \, \mathsf{O}$. In fact, this operator of order eight is a polynomial in the operator $\mathsf{O}$, of order two:
+
+\begin{tprop}{the operator $\tilde{\mathsf{T}}\mathsf{T}$}{teu:TT}
+The operators (\ref{e:teu:def_abstract}) obey
+\be \label{e:teu:TT}
+    \encadre{ \tilde{\mathsf{T}} \, \mathsf{T} = \Pi( \mathsf{O} ) \qand \mathsf{T} \, \tilde{\mathsf{T}} = \Pi( \tilde{\mathsf{O}} ) } ,
+\ee
+where $\Pi$ is the polynomial of degree four
+\be \label{e:teu:def_Pi}
+    \encadre{ \begin{array}{l}
+    \Pi(X) := X^2 ( X + 2\mathsf{p}_2 )^2 - 10 \, \mathsf{d} \, X^2 - 12 \left( 8\mathsf{p}_0\mathsf{k}_2^2 - 4\mathsf{p}_1\mathsf{k}_1\mathsf{k}_2 - 4\mathsf{p}_2\mathsf{k}_0\mathsf{k}_2 + 3\mathsf{p}_2\mathsf{k}_1^2 \right) X \\[1ex]
+    \qquad\qquad + \, 9 \, \mathsf{d}^2 - 36 \left( \mathsf{p}_1\mathsf{k}_2 - \mathsf{p}_2\mathsf{k}_1 \right) ^2 , \qquad \mathsf{d} := \mathsf{k}_1^2 - 4\mathsf{k}_0\mathsf{k}_2 .
+    \end{array} }
+\ee
+Consequently, if $( \mathsf{O} - \mu ) f = 0$, then $\tilde{\mathsf{T}} \mathsf{T} f = \Pi(\mu) \, f$, and if $( \tilde{\mathsf{O}} - \mu ) f = 0$, then $\mathsf{T} \tilde{\mathsf{T}} f = \Pi(\mu) \, f$.
+\end{tprop}
+\begin{proof}
+The second identity follows from the first one by changing $\mathsf{K}$ into $-\mathsf{K}$, which leaves $\Pi$ unchanged. The first one is an identity between two differential operators of order eight whose coefficients are rational functions of $y$, with polynomials in the six parameters $\mathsf{p}_j$, $\mathsf{k}_j$ as coefficients.
+Its verification by expanding both sides by means of the Leibniz rule is purely mechanical but very long; we have performed it by computer algebra (Sec.~\ref{s:teu:computer}), with all the parameters kept symbolic. To this aim, it is convenient to conjugate all the operators by the function $\mathsf{g}$ of (\ref{e:teu:integrating_factor}) below:
+$\mathsf{g} \, \mathsf{D} \, \mathsf{g}^{-1} = \D/\D y$ and $\mathsf{g} \, \tilde{\mathsf{D}} \, \mathsf{g}^{-1} = \D/\D y - 2\mathsf{K}/\mathsf{P} =: \mathsf{E}$, so that $\mathsf{g} \, \mathsf{O} \, \mathsf{g}^{-1}$ is given by (\ref{e:teu:O_abstract}) with $\mathsf{D}$ replaced by $\D/\D y$. Moreover, the rule $\mathsf{P}\mathsf{E} \, \mathsf{P}^{j} = \mathsf{P}^{j} ( \mathsf{P}\mathsf{E} + j\mathsf{P}' )$ gives $\mathsf{P}^{j+1} \mathsf{E}^{j+1} = \mathsf{P}^{j} \, \mathsf{P}\mathsf{E} \, \mathsf{E}^{j} = ( \mathsf{P}\mathsf{E} - j\mathsf{P}' ) \, \mathsf{P}^{j} \mathsf{E}^{j}$, hence $\mathsf{P}^4 \mathsf{E}^4 = ( \mathsf{P}\mathsf{E} - 3\mathsf{P}' ) ( \mathsf{P}\mathsf{E} - 2\mathsf{P}' ) ( \mathsf{P}\mathsf{E} - \mathsf{P}' ) \, \mathsf{P}\mathsf{E}$. The identity to be proved, multiplied on the left by $\mathsf{P}^2$, is therefore equivalent to
+\[
+    \begin{split}
+    & ( \mathsf{P}\mathsf{E} - 3\mathsf{P}' ) ( \mathsf{P}\mathsf{E} - 2\mathsf{P}' ) ( \mathsf{P}\mathsf{E} - \mathsf{P}' ) \, \mathsf{P}\mathsf{E} \; \mathsf{P}^2 \, \frac{\D^4}{\D y^4} = \mathsf{P}^2 \; \Pi\!\left( \mathsf{P} \frac{\D^2}{\D y^2} - ( 2\mathsf{K} + \mathsf{P}' ) \frac{\D}{\D y} + 3\mathsf{K}' \right) , \\
+    & \mbox{with} \quad \mathsf{P}\mathsf{E} = \mathsf{P} \frac{\D}{\D y} - 2\mathsf{K} ,
+    \end{split}
+\]
+which is an identity between two differential operators with \emph{polynomial} coefficients; both sides are expanded exactly by the script.
+\end{proof}
+
+\begin{remark}
+As a partial check that can be done by hand, consider the terms of highest order: the operators $\tilde{\mathsf{T}}\mathsf{T}$ and $\mathsf{O}^4$ have the same term of order eight, $\mathsf{P}^4 \, \D^8/\D y^8$. Another check is the case $\mathsf{P} = 1$, $\mathsf{K} = \mathsf{k}_0$:
+then $\mathsf{D} = \D/\D y + \mathsf{k}_0$, $\tilde{\mathsf{D}} = \D/\D y - \mathsf{k}_0$, $\mathsf{O} = \tilde{\mathsf{D}}\mathsf{D} = \D^2/\D y^2 - \mathsf{k}_0^2$ and $\tilde{\mathsf{T}}\mathsf{T} = ( \tilde{\mathsf{D}}\mathsf{D} )^4 = \mathsf{O}^4$, the operators $\mathsf{D}$ and $\tilde{\mathsf{D}}$ commuting; this agrees with (\ref{e:teu:def_Pi}), which reduces to $\Pi(X) = X^4$ since $\mathsf{p}_2 = \mathsf{p}_1 = \mathsf{k}_2 = \mathsf{k}_1 = 0$.
+\end{remark}
+
+The operator $\mathsf{D}$ has a simple interpretation, which makes the operator $\mathsf{T}$ transparent: if $\mathsf{g}$ denotes a non-vanishing function such that $\mathsf{g}'/\mathsf{g} = \mathsf{K}/\mathsf{P}$, then
+\be \label{e:teu:integrating_factor}
+    \begin{split}
+    & \mathsf{D} = \mathsf{g}^{-1} \, \derd{}{y} \, \mathsf{g} , \qquad \tilde{\mathsf{D}} = \mathsf{g} \, \derd{}{y} \, \mathsf{g}^{-1} , \\
+    & \mbox{hence} \quad \mathsf{T} f = \mathsf{P}^2 \, \mathsf{g}^{-1} \, \frac{\D^4}{\D y^4} \left( \mathsf{g} f \right) , \qquad \tilde{\mathsf{T}} f = \mathsf{P}^2 \, \mathsf{g} \, \frac{\D^4}{\D y^4} \left( \mathsf{g}^{-1} f \right) .
+    \end{split}
+\ee
+In particular, $\mathsf{T} f = 0$ iff $\mathsf{g} f$ is a polynomial of degree at most three.
+
+\subsection{The radial identities}
+
+\begin{tprop}{radial Teukolsky-Starobinsky identities}{teu:TS_radial}
+Let $\omega\in\mathbb{C}$, $\mm\in\mathbb{Z}$ and $\lbar\in\mathbb{C}$.
+\begin{enumerate}
+\item If $P_{-2}$ is a solution of the radial equation for $s=-2$ [third equation (\ref{e:teu:eqs_reduced})], then $\Delta^2 ( \mathcal{D}_0^+ )^4 P_{-2}$ is a solution of the equation for $P_{+2}$ [first equation (\ref{e:teu:eqs_reduced})], i.e. $( \mathcal{D}_0^+ )^4 P_{-2}$ is a solution of the radial equation for $s=2$, with the separation constant $\lbar - 4$.
+Likewise, if $P_{+2}$ is a solution of the first equation (\ref{e:teu:eqs_reduced}), then $\Delta^2 ( \mathcal{D}_0^- )^4 P_{+2}$ is a solution of the radial equation for $s=-2$.
+\item These two maps are inverse of each other up to a constant factor:
+\be \label{e:teu:TS_radial}
+    \encadre{ \Delta^2 ( \mathcal{D}_0^- )^4 \, \Delta^2 ( \mathcal{D}_0^+ )^4 \, P_{-2} = \mathfrak{C} \, P_{-2} , \qquad \Delta^2 ( \mathcal{D}_0^+ )^4 \, \Delta^2 ( \mathcal{D}_0^- )^4 \, P_{+2} = \mathfrak{C} \, P_{+2} } ,
+\ee
+where the \defin{radial Starobinsky constant}\index{Starobinsky constant} is
+\be \label{e:teu:Starobinsky_C}
+    \encadre{ \begin{array}{l}
+    \mathfrak{C} := \lbar^2 ( \lbar + 2 )^2 - 8\lbar \left[ a\omega ( a\omega - \mm ) ( 5\lbar + 6 ) - 12 a^2\omega^2 \right] \\[1ex]
+    \qquad\quad + \, 144 \, a^2\omega^2 ( a\omega - \mm )^2 + 144 \, m^2\omega^2
+    \end{array} } .
+\ee
+\end{enumerate}
+\end{tprop}
+\begin{proof}
+Let us apply the results of Sec.~\ref{s:teu:abstract} with
+\be \label{e:teu:dict_radial}
+    y = r , \qquad \mathsf{P} = \Delta = r^2 - 2mr + a^2 , \qquad \mathsf{K} = - \mathrm{i}K = - \mathrm{i}\omega r^2 - \mathrm{i} ( a^2\omega - a\mm ) .
+\ee
+Then $\mathsf{D} = \mathcal{D}_0^+$, $\tilde{\mathsf{D}} = \mathcal{D}_0^-$ and, since $\Delta \, \mathcal{D}_0^\pm \, \Delta^{-1} = \mathcal{D}_{-1}^\pm$ by (\ref{e:teu:shift}) and $3\mathsf{K}' = - 6\mathrm{i}\omega r$,
+\[
+    \begin{array}{ll}
+    \mathsf{O} = \Delta \, \mathcal{D}_{-1}^- \mathcal{D}_0^+ - 6\mathrm{i}\omega r , & \qquad \mathsf{T} = \Delta^2 ( \mathcal{D}_0^+ )^4 , \\[1ex]
+    \tilde{\mathsf{O}} = \Delta \, \mathcal{D}_{-1}^+ \mathcal{D}_0^- + 6\mathrm{i}\omega r , & \qquad \tilde{\mathsf{T}} = \Delta^2 ( \mathcal{D}_0^- )^4 .
+    \end{array}
+\]
+The equations (\ref{e:teu:eqs_reduced}) for $P_{-2}$ and $P_{+2}$ are thus $( \mathsf{O} - \lbar ) P_{-2} = 0$ and $( \tilde{\mathsf{O}} - \lbar ) P_{+2} = 0$, and point~1 is Lemma~\ref{p:teu:intertwining} [together with (\ref{e:teu:R2_P}) for the statement about $( \mathcal{D}_0^+ )^4 P_{-2} = \Delta^{-2} \, \mathsf{T} P_{-2}$].
+Point~2 is Property~\ref{p:teu:TT} with $\mathfrak{C} = \Pi(\lbar)$. The coefficients are $\mathsf{p}_2 = 1$, $\mathsf{p}_1 = -2m$, $\mathsf{p}_0 = a^2$, $\mathsf{k}_2 = -\mathrm{i}\omega$, $\mathsf{k}_1 = 0$ and $\mathsf{k}_0 = -\mathrm{i} ( a^2\omega - a\mm )$, so that
+\[
+    \begin{split}
+    & \mathsf{k}_0\mathsf{k}_2 = - a\omega ( a\omega - \mm ) , \qquad \mathsf{d} = 4 a\omega ( a\omega - \mm ) , \\
+    & 8\mathsf{p}_0\mathsf{k}_2^2 - 4\mathsf{p}_2\mathsf{k}_0\mathsf{k}_2 = - 8a^2\omega^2 + 4a\omega ( a\omega - \mm ) , \qquad ( \mathsf{p}_1\mathsf{k}_2 )^2 = - 4m^2\omega^2 ,
+    \end{split}
+\]
+and (\ref{e:teu:def_Pi}) gives
+\[
+    \begin{split}
+    \Pi(\lbar) = & \; \lbar^2 ( \lbar + 2 )^2 - 40 \, a\omega ( a\omega - \mm ) \, \lbar^2 + \left[ 96 a^2\omega^2 - 48 a\omega ( a\omega - \mm ) \right] \lbar \\
+    & + 144 \, a^2\omega^2 ( a\omega - \mm )^2 + 144 \, m^2\omega^2 ,
+    \end{split}
+\]
+which is (\ref{e:teu:Starobinsky_C}).
+\end{proof}
+
+Let us comment on this result.
+\begin{itemize}
+\item \emph{Interpretation of the operators.} By (\ref{e:teu:integrating_factor}), with $\mathsf{g} = \mathrm{e}^{-\mathrm{i} ( \omega r_* - a\mm \, r_\sharp )}$ [indeed $\D ( \omega r_* - a\mm \, r_\sharp ) / \D r = K/\Delta$ by (\ref{e:teu:dr_star})],
+\be \label{e:teu:D4_radial}
+    \Delta^2 ( \mathcal{D}_0^\pm )^4 P = \Delta^2 \, \mathrm{e}^{\pm\mathrm{i} ( \omega r_* - a\mm \, r_\sharp )} \, \frac{\D^4}{\D r^4} \left[ \mathrm{e}^{\mp\mathrm{i} ( \omega r_* - a\mm \, r_\sharp )} P \right] .
+\ee
+This reflects the fact that $\mathcal{D}_0^+$ and $\mathcal{D}_0^-$ are the derivatives along the principal null vectors $\wl$ and $-(2\rho^2/\Delta) \w{k}$ [Eq.~(\ref{e:teu:tetrad_ops})]: $( \mathcal{D}_0^- )^4$ is the fourth derivative with respect to $r$ at fixed advanced Kerr coordinates $(v,\th,\tph)$, cf. (\ref{e:teu:mode_Kerr}),
+and $( \mathcal{D}_0^+ )^4$ is the fourth derivative with respect to $r$ at fixed retarded Kerr coordinates $(u,\th,\hat\ph)$, where $u := t - r_*$ and $\hat\ph := \ph - a \, r_\sharp$ are constant along the outgoing principal null geodesics: indeed $\mathrm{e}^{-\mathrm{i}\omega t} \mathrm{e}^{\mathrm{i}\mm\ph} = \mathrm{e}^{-\mathrm{i}\omega u} \mathrm{e}^{\mathrm{i}\mm\hat\ph} \, \mathrm{e}^{-\mathrm{i} ( \omega r_* - a\mm \, r_\sharp )}$.
+\item \emph{Real frequencies.} For real $\omega$ and real $\lbar$, $\mathcal{D}_0^-$ is the complex conjugate of $\mathcal{D}_0^+$ and the two maps of point~1 are complex conjugate of each other. We shall see below [Eq.~(\ref{e:teu:C_D})] that $\mathfrak{C} > 0$ in this case, when $\lbar$ is the separation constant of a spheroidal harmonic.
+Both maps are then bijections between the two-dimensional spaces of solutions. Chandrasekhar \cite{Chand83} writes $\mathfrak{C} = |\mathscr{C}|^2$, where $\mathscr{C}$ is a complex constant that depends on the relative normalization chosen for $P_{+2}$ and $P_{-2}$.
+\item \emph{Non-rotating case.} For $a=0$, $\lbar = (\ell-1)(\ell+2)$, $\lbar + 2 = \ell(\ell+1)$ and
+\be \label{e:teu:C_Schw}
+    \mathfrak{C} = \left[ (\ell-1)\ell(\ell+1)(\ell+2) \right] ^2 + 144 \, m^2\omega^2 = 144 \, m^2 \left( \beta_\ell^2 + \omega^2 \right) ,
+\ee
+where $\beta_\ell = (\ell-1)\ell(\ell+1)(\ell+2)/(12m)$ is the constant that appears in the Chandrasekhar transformation between the Regge-Wheeler and Zerilli equations (Chap.~\ref{s:psc}).
+\item \emph{Algebraically special modes.} If $\mathfrak{C} = 0$, the two maps of point~1 cannot be both injective, by (\ref{e:teu:TS_radial}): one of them at least has a non-trivial kernel in the corresponding space of solutions. By (\ref{e:teu:D4_radial}), there is then a solution $P_{-2}\neq 0$ such that $\mathrm{e}^{-\mathrm{i} ( \omega r_* - a\mm \, r_\sharp )} P_{-2}$ is a polynomial of degree at most three in $r$, or a solution $P_{+2}\neq 0$ with the analogous property; conversely, the existence of such a solution implies $\mathfrak{C} = 0$.
+For the corresponding perturbation, if any, $\Psi_4^{(1)}\neq 0$ would be associated with $\Psi_0^{(1)} = 0$: these are the algebraically special perturbations discussed in Sec.~\ref{s:teu:invariance}, and one recovers the result of Wald quoted there: $\spr^{-4}\Psi_4^{(1)}$ is a cubic polynomial in $r$ at fixed retarded Kerr coordinates, which are the coordinates used in Ref.~\cite{Wald73}.
+For $a=0$, (\ref{e:teu:C_Schw}) shows that $\mathfrak{C} = 0$ iff $\omega = \pm\mathrm{i}\beta_\ell$, which are the frequencies of the algebraically special modes of the Schwarzschild black hole (Remark~\ref{r:psc:alg_special}). By (\ref{e:teu:C_D}), such frequencies cannot be real.
+\end{itemize}
+
+\paragraph{Action on the distinguished solutions.} The identities relate the solutions of Sec.~\ref{s:teu:radial} for $s=2$ and $s=-2$. Let us write $R_{s}^{\Hor,{\rm in}}$, etc. for the solutions (\ref{e:teu:R_H}) and (\ref{e:teu:R_inf}) with the spin weight $s$, normalized as follows:
+$R_{s}^{\Hor,{\rm in}} = (r-r_+)^{-s-\mathrm{i}q} h_1$ and $R_{s}^{\Hor,{\rm out}} = (r-r_+)^{\mathrm{i}q} h_2$ with $h_1(r_+) = h_2(r_+) = 1$; $R_{s}^{\infty,{\rm out}} \sim \mathrm{e}^{\mathrm{i}\omega r_*}/r^{2s+1}$ and $R_{s}^{\infty,{\rm in}} \sim \mathrm{e}^{-\mathrm{i}\omega r_*}/r$.
+
+\begin{tprop}{Teukolsky-Starobinsky identities for the distinguished solutions}{teu:TS_basis}
+Let $\omega$ be real, with $\omega\neq 0$ and $\omega\neq\mm\Omega_{\Hor}$, let $q = k/(2\kappa)$ as in (\ref{e:teu:q_k}) and let the radial equations for $s=-2$ and $s=2$ be taken with the separation constants $\lbar$ and $\lbar-4$ respectively, $\lbar$ being real. Then
+\begin{align}
+    \Delta^2 ( \mathcal{D}_0^+ )^4 \, R_{-2}^{\Hor,{\rm in}} & = \Gamma \; \Delta^2 R_{2}^{\Hor,{\rm in}} , & \Delta^2 ( \mathcal{D}_0^+ )^4 \, R_{-2}^{\Hor,{\rm out}} & = \frac{\mathfrak{C}}{(r_+-r_-)^4 \, \bar\Gamma} \; \Delta^2 R_{2}^{\Hor,{\rm out}} , \label{e:teu:TS_H} \\
+    \Delta^2 ( \mathcal{D}_0^+ )^4 \, R_{-2}^{\infty,{\rm in}} & = 16\omega^4 \; \Delta^2 R_{2}^{\infty,{\rm in}} , & \Delta^2 ( \mathcal{D}_0^+ )^4 \, R_{-2}^{\infty,{\rm out}} & = \frac{\mathfrak{C}}{16\omega^4} \; \Delta^2 R_{2}^{\infty,{\rm out}} , \label{e:teu:TS_inf}
+\end{align}
+where
+\be \label{e:teu:def_Gamma}
+    \Gamma := ( 2 - 2\mathrm{i}q ) ( 1 - 2\mathrm{i}q ) ( - 2\mathrm{i}q ) ( - 1 - 2\mathrm{i}q ) = 4\mathrm{i}q \, ( 1 - \mathrm{i}q ) ( 1 + 4q^2 ) = \frac{\mathrm{i}k \, ( 2\kappa - \mathrm{i}k ) ( k^2 + \kappa^2 )}{\kappa^4} .
+\ee
+The relations for $\Delta^2 ( \mathcal{D}_0^- )^4$ follow by (\ref{e:teu:TS_radial}): for instance, $\Delta^2 ( \mathcal{D}_0^- )^4 \, \Delta^2 R_{2}^{\Hor,{\rm in}} = ( \mathfrak{C}/\Gamma ) \, R_{-2}^{\Hor,{\rm in}}$ and $\Delta^2 ( \mathcal{D}_0^- )^4 \, \Delta^2 R_{2}^{\infty,{\rm out}} = 16\omega^4 \, R_{-2}^{\infty,{\rm out}}$.
+\end{tprop}
+\begin{proof}
+Let $\varpi := \omega r_* - a\mm \, r_\sharp$. By (\ref{e:teu:phase_H}), $\mathrm{e}^{-\mathrm{i}\varpi} = (r-r_+)^{-\mathrm{i}q} g_0(r)$, where $g_0$ is analytic and non-vanishing at $r=r_+$.
+
+\emph{Horizon, ingoing solution.} By (\ref{e:teu:D4_radial}),
+\[
+    \Delta^2 ( \mathcal{D}_0^+ )^4 R_{-2}^{\Hor,{\rm in}} = \Delta^2 \, (r-r_+)^{\mathrm{i}q} \, g_0^{-1} \, \frac{\D^4}{\D r^4} \left[ (r-r_+)^{2-2\mathrm{i}q} \, g_0 \, h_1 \right] .
+\]
+The fourth derivative is $(r-r_+)^{-2-2\mathrm{i}q}$ times a function analytic at $r_+$, whose value at $r_+$ is $\Gamma \, g_0(r_+)$.
+Hence the left-hand side is $(r-r_+)^{-\mathrm{i}q}$ times an analytic function, equal to $(r_+-r_-)^2 \, \Gamma$ at $r_+$. On the other hand, by point~1 of Property~\ref{p:teu:TS_radial}, it is a combination of $\Delta^2 R_{2}^{\Hor,{\rm in}} = \Delta^2 (r-r_+)^{-2-\mathrm{i}q} h_1$ and $\Delta^2 R_{2}^{\Hor,{\rm out}} = \Delta^2 (r-r_+)^{\mathrm{i}q} h_2$.
+Since $2\mathrm{i}q\not\in\mathbb{Z}$, the second one cannot contribute, and the comparison of the values of the analytic factors at $r_+$ gives the coefficient $\Gamma$. The second and third expressions of $\Gamma$ in (\ref{e:teu:def_Gamma}) follow from $(2-2\mathrm{i}q)(-1-2\mathrm{i}q) = -2(1-\mathrm{i}q)(1+2\mathrm{i}q)$ and $q = k/(2\kappa)$.
+
+\emph{Horizon, outgoing solution.} The same computation with $\mathcal{D}_0^-$, applied to $\Delta^2 R_{2}^{\Hor,{\rm out}} = \Delta^2 (r-r_+)^{\mathrm{i}q} h_2$, gives
+\[
+    \Delta^2 ( \mathcal{D}_0^- )^4 \Delta^2 R_{2}^{\Hor,{\rm out}} = \Delta^2 \, (r-r_+)^{-\mathrm{i}q} \, g_0 \, \frac{\D^4}{\D r^4} \left[ (r-r_+)^{2\mathrm{i}q} \, g_0^{-1} \, \Delta^2 \, h_2 \right] ,
+\]
+which is $(r-r_+)^{\mathrm{i}q}$ times an analytic function whose value at $r_+$ is $(r_+-r_-)^4 (2+2\mathrm{i}q)(1+2\mathrm{i}q)(2\mathrm{i}q)(-1+2\mathrm{i}q) = (r_+-r_-)^4 \, \bar\Gamma$; as above, the solution $R_{-2}^{\Hor,{\rm in}} = (r-r_+)^{2-\mathrm{i}q} h_1$ cannot contribute, hence $\Delta^2 ( \mathcal{D}_0^- )^4 \Delta^2 R_{2}^{\Hor,{\rm out}} = (r_+-r_-)^4 \, \bar\Gamma \, R_{-2}^{\Hor,{\rm out}}$.
+Applying $\Delta^2 ( \mathcal{D}_0^+ )^4$ to both sides and using (\ref{e:teu:TS_radial}) gives the second relation (\ref{e:teu:TS_H}); note that $\Gamma\neq 0$ since $q$ is real and non-zero.
+
+\emph{Infinity.} For any function $f$,
+\[
+    \mathcal{D}_0^\pm \left( \mathrm{e}^{-\mathrm{i}\omega r_*} f \right) = \mathrm{e}^{-\mathrm{i}\omega r_*} \left[ f' - \mathrm{i} \left( \omega \derd{r_*}{r} \pm \frac{K}{\Delta} \right) f \right] ,
+\]
+and, by (\ref{e:teu:dr_star}), $\omega \, \D r_*/\D r + K/\Delta = 2\omega + O(1/r)$, while $\omega \, \D r_*/\D r - K/\Delta = a\mm/\Delta$; the same formulas hold for $\mathrm{e}^{+\mathrm{i}\omega r_*} f$ with the roles of $\mathcal{D}_0^+$ and $\mathcal{D}_0^-$ exchanged and $\mathrm{i}$ changed into $-\mathrm{i}$.
+The asymptotic expansions of Property~\ref{p:teu:radial_inf} can be differentiated term by term any number of times (this is part of that property for the first derivative; the higher derivatives of a solution are then expressed in terms of the solution and of its first derivative by means of the equation). Therefore
+\[
+    \Delta^2 ( \mathcal{D}_0^+ )^4 R_{-2}^{\infty,{\rm in}} = (-2\mathrm{i}\omega)^4 \, r^3 \, \mathrm{e}^{-\mathrm{i}\omega r_*} \left( 1 + O(1/r) \right) ,
+\]
+with an asymptotic expansion in powers of $1/r$ to all orders; being a solution of the equation for $P_{+2}$, this function is $16\omega^4 \Delta^2 R_{2}^{\infty,{\rm in}}$, by the uniqueness statement of Property~\ref{p:teu:radial_inf}. In the same way,
+\[
+    \Delta^2 ( \mathcal{D}_0^- )^4 \Delta^2 R_{2}^{\infty,{\rm out}} = (2\mathrm{i}\omega)^4 \, r^3 \, \mathrm{e}^{\mathrm{i}\omega r_*} \left( 1 + O(1/r) \right) = 16\omega^4 R_{-2}^{\infty,{\rm out}} ,
+\]
+and applying $\Delta^2 ( \mathcal{D}_0^+ )^4$ gives the last relation (\ref{e:teu:TS_inf}).
+\end{proof}
+The Teukolsky-Starobinsky identities thus preserve the boundary conditions: they map the solution $R^{\rm in}$ (resp. $R^{\rm up}$) for $s=-2$ to a multiple of $\Delta^2 R^{\rm in}$ (resp. $\Delta^2 R^{\rm up}$) for $s=2$.
+The explicit factors of Property~\ref{p:teu:TS_basis} will be used in Sec.~\fwdref{s:teu:fluxes}{7.9} to relate the amplitudes (\ref{e:teu:R_in})-(\ref{e:teu:R_up}) of the two spin weights.
+
+\subsection{The angular identities}
+
+\begin{tprop}{angular Teukolsky-Starobinsky identities}{teu:TS_angular}
+Let $c = a\omega$ be real and let $S_{+2} := {}_{2}S_{\ell\mm}^{c}$ and $S_{-2} := {}_{-2}S_{\ell\mm}^{c}$ be the spheroidal harmonics of Definition~\ref{d:teu:spheroidal}, with $\ell\geq\max(|\mm|,2)$. Then
+\be \label{e:teu:TS_angular}
+    \encadre{ \mathcal{L}_{-1}^- \mathcal{L}_0^- \mathcal{L}_1^- \mathcal{L}_2^- \, S_{+2} = \mathfrak{D} \, S_{-2} , \qquad \mathcal{L}_{-1}^+ \mathcal{L}_0^+ \mathcal{L}_1^+ \mathcal{L}_2^+ \, S_{-2} = \mathfrak{D} \, S_{+2} } ,
+\ee
+where the \defin{angular Starobinsky constant} $\mathfrak{D}$ is the positive number such that
+\be \label{e:teu:Starobinsky_D}
+    \encadre{ \mathfrak{D}^2 = \lbar^2 ( \lbar + 2 )^2 - 8\lbar \left[ a\omega ( a\omega - \mm ) ( 5\lbar + 6 ) - 12 a^2\omega^2 \right] + 144 \, a^2\omega^2 ( a\omega - \mm )^2 } ,
+\ee
+the right-hand side being positive. Consequently, the radial Starobinsky constant (\ref{e:teu:Starobinsky_C}) is
+\be \label{e:teu:C_D}
+    \encadre{ \mathfrak{C} = \mathfrak{D}^2 + 144 \, m^2\omega^2 } .
+\ee
+\end{tprop}
+\begin{proof}
+\emph{Step 1: the operators in terms of $x = \cos\th$.} Let us apply the results of Sec.~\ref{s:teu:abstract} with
+\be \label{e:teu:dict_angular}
+    y = x = \cos\th , \qquad \mathsf{P} = 1 - x^2 = \sin^2\th , \qquad \mathsf{K} = c \, ( 1 - x^2 ) - \mm .
+\ee
+Since $\D/\D\th = - \sin\th \, \D/\D x$ and $\mathsf{K}/\mathsf{P} = c - \mm/\sin^2\th = Q/\sin\th$, we have
+\be \label{e:teu:L0_D}
+    \mathcal{L}_0^- = - \sin\th \; \mathsf{D} , \qquad \mathcal{L}_0^+ = - \sin\th \; \tilde{\mathsf{D}} .
+\ee
+By (\ref{e:teu:shift}), $\mathcal{L}_n^\pm = (\sin\th)^{-n} \mathcal{L}_0^\pm (\sin\th)^n$. Hence $\mathcal{L}_2^- = - (\sin\th)^{-1} \, \mathsf{D} \, \mathsf{P}$ and $\mathcal{L}_{-1}^+ = - \mathsf{P} \, \tilde{\mathsf{D}} \, (\sin\th)^{-1}$, so that, with $3\mathsf{K}' = - 6cx$,
+\[
+    \mathcal{L}_{-1}^+ \mathcal{L}_2^- - 6a\omega\cos\th = \mathsf{P} \, \tilde{\mathsf{D}} \, \mathsf{P}^{-1} \, \mathsf{D} \, \mathsf{P} - 6cx = \mathsf{P}^{-1} \, \mathsf{O} \, \mathsf{P} ,
+\]
+and similarly $\mathcal{L}_{-1}^- \mathcal{L}_2^+ + 6a\omega\cos\th = \mathsf{P}^{-1} \, \tilde{\mathsf{O}} \, \mathsf{P}$. The angular equations (\ref{e:teu:eqs_reduced}) are thus
+\be \label{e:teu:angular_abstract}
+    ( \mathsf{O} + \lbar ) \left( \mathsf{P} S_{+2} \right) = 0 , \qquad ( \tilde{\mathsf{O}} + \lbar ) \left( \mathsf{P} S_{-2} \right) = 0 .
+\ee
+Moreover,
+\[
+    \begin{split}
+    \mathcal{L}_{-1}^- \mathcal{L}_0^- \mathcal{L}_1^- \mathcal{L}_2^- & = \left( \sin\th \, \mathcal{L}_0^- \frac{1}{\sin\th} \right) \mathcal{L}_0^- \left( \frac{1}{\sin\th} \, \mathcal{L}_0^- \sin\th \right) \left( \frac{1}{\sin^2\th} \, \mathcal{L}_0^- \sin^2\th \right) \\
+    & = \sin\th \left( \mathcal{L}_0^- \frac{1}{\sin\th} \right) ^3 \mathcal{L}_0^- \sin^2\th ,
+    \end{split}
+\]
+and, by (\ref{e:teu:L0_D}), $\mathcal{L}_0^- (\sin\th)^{-1} = - \sin\th \, \mathsf{D} \, (\sin\th)^{-1}$, so that $( \mathcal{L}_0^- (\sin\th)^{-1} )^3 = - \sin\th \, \mathsf{D}^3 (\sin\th)^{-1}$. Therefore
+\be \label{e:teu:U_abstract}
+    \mathcal{L}_{-1}^- \mathcal{L}_0^- \mathcal{L}_1^- \mathcal{L}_2^- = \mathsf{P} \, \mathsf{D}^4 \, \mathsf{P} = \mathsf{P}^{-1} \, \mathsf{T} \, \mathsf{P} , \qquad \mathcal{L}_{-1}^+ \mathcal{L}_0^+ \mathcal{L}_1^+ \mathcal{L}_2^+ = \mathsf{P} \, \tilde{\mathsf{D}}^4 \, \mathsf{P} = \mathsf{P}^{-1} \, \tilde{\mathsf{T}} \, \mathsf{P} .
+\ee
+
+\emph{Step 2: the image of $S_{+2}$ is proportional to $S_{-2}$.} Let $\Phi := \mathcal{L}_{-1}^- \mathcal{L}_0^- \mathcal{L}_1^- \mathcal{L}_2^- S_{+2}$. By (\ref{e:teu:U_abstract}), (\ref{e:teu:angular_abstract}) and Lemma~\ref{p:teu:intertwining} (with $\mu = -\lbar$), $( \tilde{\mathsf{O}} + \lbar ) ( \mathsf{P} \Phi ) = ( \tilde{\mathsf{O}} + \lbar ) \mathsf{T} ( \mathsf{P} S_{+2} ) = 0$: $\Phi$ is a solution of the angular equation for $s=-2$, with the same $\lbar$.
+Let us show that it is bounded. By (\ref{e:teu:integrating_factor}), with the function $\mathsf{g} = \mathrm{e}^{cx} [ (1-x)/(1+x) ]^{\mm/2}$, which obeys $\mathsf{g}'/\mathsf{g} = c - \mm/(1-x^2)$,
+\be \label{e:teu:Phi}
+    \Phi = \mathsf{P} \, \mathsf{g}^{-1} \, \frac{\D^4}{\D x^4} \left( \mathsf{g} \, \mathsf{P} \, S_{+2} \right) .
+\ee
+By (\ref{e:teu:eigenfunction_form}) with $s=2$, the function $F := \mathsf{g} \, \mathsf{P} \, S_{+2}$ is $F = \mathrm{e}^{cx} (1-x)^{n_+} (1+x)^{n_-} h(x)$, where $h$ is analytic in a neighbourhood of $[-1,1]$ and
+\[
+    \begin{split}
+    n_+ & := \frac{\mm}{2} + 1 + \frac{|\mm+2|}{2} = \left\{ \begin{array}{ll} \mm+2 & \mbox{if}\ \mm\geq -2 \\ 0 & \mbox{if}\ \mm\leq -2 \end{array} \right. , \\
+    n_- & := - \frac{\mm}{2} + 1 + \frac{|\mm-2|}{2} = \left\{ \begin{array}{ll} 2-\mm & \mbox{if}\ \mm\leq 2 \\ 0 & \mbox{if}\ \mm\geq 2 \end{array} \right.
+    \end{split}
+\]
+are non-negative integers. Hence $F$ is analytic in a neighbourhood of $[-1,1]$, with a zero of order at least $n_+$ at $x=1$ and $n_-$ at $x=-1$; its fourth derivative is analytic, with zeros of order at least $\max(n_+-4,0)$ and $\max(n_--4,0)$.
+By (\ref{e:teu:Phi}), near $x=1$, $\Phi$ is $(1-x)^{1-\mm/2+\max(n_+-4,0)}$ times an analytic function. If $\mm\geq 2$, this exponent is $(\mm-2)/2$; if $\mm\leq 2$, it is $(2-\mm)/2$: in both cases, it is $|\mm-2|/2$, i.e. the exponent $k_+$ of the bounded solutions for $s=-2$.
+Similarly, near $x=-1$, $\Phi$ is $(1+x)^{1+\mm/2+\max(n_--4,0)}$ times an analytic function, and the exponent is $|\mm+2|/2$. Thus $\Phi$ is bounded on $(-1,1)$: either $\Phi = 0$ or $\Phi$ is an eigenfunction of the angular equation for $s=-2$, with the eigenvalue ${}_{2}A_{\ell\mm} + 4 = {}_{-2}A_{\ell\mm}$ [Eq.~(\ref{e:teu:sym_A})].
+The eigenvalues being simple, $\Phi = \mathfrak{D}_1 \, S_{-2}$ for some real constant $\mathfrak{D}_1$. The same argument, with $\mathsf{g}$ replaced by $\mathsf{g}^{-1}$, shows that $\mathcal{L}_{-1}^+ \mathcal{L}_0^+ \mathcal{L}_1^+ \mathcal{L}_2^+ S_{-2} = \mathfrak{D}_2 \, S_{+2}$ for some real constant $\mathfrak{D}_2$.
+
+\emph{Step 3: $\mathfrak{D}_1 = \mathfrak{D}_2$.} By (\ref{e:teu:U_abstract}) and (\ref{e:teu:integrating_factor}), and four integrations by parts,
+\begin{align*}
+    \mathfrak{D}_1 = \int_{-1}^1 \Phi \, S_{-2} \, \D x & = \int_{-1}^1 \frac{\D^4}{\D x^4} \left( \mathsf{g} \, \mathsf{P} \, S_{+2} \right) \, \mathsf{g}^{-1} \, \mathsf{P} \, S_{-2} \, \D x
+    = \int_{-1}^1 \mathsf{g} \, \mathsf{P} \, S_{+2} \, \frac{\D^4}{\D x^4} \left( \mathsf{g}^{-1} \, \mathsf{P} \, S_{-2} \right) \D x \\
+    & = \int_{-1}^1 S_{+2} \; \mathcal{L}_{-1}^+ \mathcal{L}_0^+ \mathcal{L}_1^+ \mathcal{L}_2^+ S_{-2} \, \D x = \mathfrak{D}_2 ,
+\end{align*}
+where we have used the normalization (\ref{e:teu:normalization_S}). The boundary terms are of the form $[ F^{(j)} \tilde F^{(3-j)} ]_{-1}^{1}$ with $0\leq j\leq 3$, $F = \mathsf{g} \, \mathsf{P} \, S_{+2}$ as above and $\tilde F := \mathsf{g}^{-1} \, \mathsf{P} \, S_{-2}$. Let us show that they vanish. The function $F$ has a zero of order at least $n_+$ at $x=1$. By the same computation as above, with $(s,\mathsf{g})$ replaced by $(-s,\mathsf{g}^{-1})$, $\tilde F$ is analytic,
+with a zero at $x=1$ of order at least $-\mm/2 + 1 + |\mm-2|/2 = n_-$. Note that
+\[
+    n_+ + n_- = 4 \quad \mbox{if} \ |\mm|\leq 2 , \qquad n_+ + n_- = |\mm| + 2 > 4 \quad \mbox{otherwise} .
+\]
+If $n_+\geq j$ and $n_-\geq 3-j$, the product $F^{(j)} \tilde F^{(3-j)}$ has a zero of order at least $n_+ + n_- - 3 \geq 1$ at $x=1$. If $n_+ < j$, then $n_-\geq 4 - n_+ > 3 - j$, so that $\tilde F^{(3-j)}$ vanishes at $x=1$; if $n_- < 3-j$, then $n_+\geq 4 - n_- > j$ and $F^{(j)}$ vanishes at $x=1$.
+In all cases, the product vanishes at $x=1$. The same holds at $x=-1$, with $n_+$ and $n_-$ exchanged.
+
+\emph{Step 4: value of $\mathfrak{D} := \mathfrak{D}_1 = \mathfrak{D}_2$.} By (\ref{e:teu:U_abstract}), (\ref{e:teu:angular_abstract}) and Property~\ref{p:teu:TT} with $\mu = -\lbar$,
+\[
+    \mathfrak{D}^2 \, S_{+2} = \mathcal{L}_{-1}^+ \mathcal{L}_0^+ \mathcal{L}_1^+ \mathcal{L}_2^+ \; \mathcal{L}_{-1}^- \mathcal{L}_0^- \mathcal{L}_1^- \mathcal{L}_2^- \, S_{+2} = \mathsf{P}^{-1} \, \tilde{\mathsf{T}} \mathsf{T} \left( \mathsf{P} S_{+2} \right) = \Pi(-\lbar) \, S_{+2} .
+\]
+The coefficients of (\ref{e:teu:dict_angular}) are $\mathsf{p}_2 = -1$, $\mathsf{p}_1 = 0$, $\mathsf{p}_0 = 1$, $\mathsf{k}_2 = -c$, $\mathsf{k}_1 = 0$ and $\mathsf{k}_0 = c - \mm$; hence $\mathsf{d} = 4c(c-\mm)$, $8\mathsf{p}_0\mathsf{k}_2^2 - 4\mathsf{p}_2\mathsf{k}_0\mathsf{k}_2 = 8c^2 - 4c(c-\mm)$ and
+\[
+    \Pi(-\lbar) = \lbar^2 ( \lbar + 2 )^2 - 40 \, c(c-\mm) \, \lbar^2 + \left[ 96c^2 - 48c(c-\mm) \right] \lbar + 144 \, c^2 (c-\mm)^2 ,
+\]
+which is the right-hand side of (\ref{e:teu:Starobinsky_D}). Comparing with the expression of $\Pi(\lbar)$ obtained in the proof of Property~\ref{p:teu:TS_radial} gives (\ref{e:teu:C_D}): the two polynomials differ only by the term $144m^2\omega^2$.
+
+\emph{Step 5: $\mathfrak{D} > 0$.} The constant $\mathfrak{D}$ is real, and $\mathfrak{D}^2 = \int_{-1}^1 \Phi^2 \, \D x \geq 0$. If $\mathfrak{D}$ vanished, we would have $\Phi = 0$, i.e., by (\ref{e:teu:Phi}), $F = \mathsf{g} \, \mathsf{P} \, S_{+2}$ would be a polynomial of degree at most three.
+This is impossible, since $F$ is not identically zero and the sum of the orders of its zeros at $x=1$ and $x=-1$ is at least $n_+ + n_- \geq 4$. Hence $\mathfrak{D}\neq 0$ for all $c\in\mathbb{R}$. Moreover, $\mathfrak{D}$ is a continuous function of $c$: for any smooth function $\chi$ with compact support in $(-1,1)$, the integrations by parts of Step~3, now without boundary terms, give
+\[
+    \mathfrak{D} \int_{-1}^1 S_{-2} \, \chi \, \D x = \int_{-1}^1 \Phi \, \chi \, \D x = \int_{-1}^1 S_{+2} \; \mathcal{L}_{-1}^+ \mathcal{L}_0^+ \mathcal{L}_1^+ \mathcal{L}_2^+ \chi \, \D x ,
+\]
+where both integrals depend continuously on $c$, since $S_{\pm 2}$ are continuous functions of $c$ with values in $L^2$ and the coefficients of the operators are polynomial in $c$; given $c_0$, it suffices to choose $\chi$ such that $\int S_{-2} \, \chi \, \D x \neq 0$ for $c = c_0$.
+Therefore the sign of $\mathfrak{D}$ is that of its value at $c=0$.
+For $c=0$, $\mathcal{L}_n^-$ acts on a function $\eta(\th) \, \mathrm{e}^{\mathrm{i}\mm\ph}$ of spin weight $n$ as $-\ethS'$ [Eq.~(\ref{e:swh:def_ethp}) with $Q = -\mm/\sin\th$], so that, by Definition~\ref{d:teu:spheroidal} and four applications of (\ref{e:swh:ethp_sYlm}),
+\[
+    \begin{split}
+    \mathcal{L}_{-1}^- \mathcal{L}_0^- \mathcal{L}_1^- \mathcal{L}_2^- \; {}_{2}Y_{\ell\mm} & = \ethS'^{\,4} \; {}_{2}Y_{\ell\mm} \\
+    & = \sqrt{(\ell+2)(\ell-1)} \, \sqrt{(\ell+1)\ell} \, \sqrt{\ell(\ell+1)} \, \sqrt{(\ell-1)(\ell+2)} \; {}_{-2}Y_{\ell\mm} ,
+    \end{split}
+\]
+i.e. $\mathfrak{D} = (\ell-1)\ell(\ell+1)(\ell+2) > 0$, in agreement with (\ref{e:teu:Starobinsky_D}) for $c=0$ [$\lbar ( \lbar + 2 ) = (\ell-1)(\ell+2) \, \ell(\ell+1)$].
+\end{proof}
+
+The radial and angular Starobinsky constants are thus two values of the same polynomial: by Sec.~\ref{s:teu:abstract}, the passage from the angular to the radial case amounts to the substitutions $1-x^2\mapsto\Delta$, $c(1-x^2)-\mm\mapsto-\mathrm{i}K$ and $\lbar\mapsto-\lbar$,
+which makes precise the symmetry between the radial and the angular variables noticed at the end of Sec.~\ref{s:teu:proof_master}. For $m=0$, these substitutions are realized by the formal change of variable $r = \mathrm{i}a\cos\th$ (then $\Delta = a^2\sin^2\th$ and $-\mathrm{i}K = -\mathrm{i}a \, [ c \, (1-x^2) - \mm ]$); the mass term of $\Delta$ breaks this symmetry, and the term $144m^2\omega^2$ of (\ref{e:teu:C_D}) is its only trace in the Starobinsky constants. For $a\omega\neq 0$, the positivity of the right-hand side of (\ref{e:teu:Starobinsky_D}) is not obvious from its expression; it results from the proof.
+
+\begin{remark}
+The identities (\ref{e:teu:TS_angular}) have a simple meaning for $a\omega = 0$: they express that ${}_{2}Y_{\ell\mm}$ and ${}_{-2}Y_{\ell\mm}$ are deduced from each other by four applications of $\ethS'$ or $\ethS$.
+For $a\omega\neq 0$, the first-order operators $\mathcal{L}_n^\pm$ no longer map the spheroidal harmonics of spin weight $s$ to those of spin weight $s\mp 1$; what survives is the operator of order $2|s|$ that relates the spin weights $s$ and $-s$ (of order four for $|s| = 2$; of order two, $\mathcal{L}_0^\pm \mathcal{L}_1^\pm$, for $|s| = 1$\stated).
+\end{remark}
+
+\begin{remark}
+We have established the identities at the level of the separated equations. They do not by themselves tell which solution $R_{-2}$ is associated with a given $R_{+2}$ \emph{for one and the same perturbation of the Kerr metric}, i.e. what the relative normalization of $\Psi_0^{(1)}$ and $\Psi_4^{(1)}$ is.
+This will be settled in Chap.~\fwdref{s:rec}{10}, where the metric perturbation is reconstructed: we shall see that, for a vacuum perturbation, the modes of $\Psi_0^{(1)}$ and of $\spr^{-4}\Psi_4^{(1)}$ are indeed related by the operators $( \mathcal{D}_0^\pm )^4$ and $\mathcal{L}_{-1}^\pm \mathcal{L}_0^\pm \mathcal{L}_1^\pm \mathcal{L}_2^\pm$, with definite numerical factors.
+\end{remark}
+
 \section{Computer algebra checks} \label{s:teu:computer}
 
 The computations of this chapter are checked by the Python script \texttt{teu\_check.py} (SymPy), available with the sources of these notes. Identities between differential operators with coefficients independent of $t$ and $\ph$ are tested on functions of the form $\mathrm{e}^{-\mathrm{i}\omega t} \mathrm{e}^{\mathrm{i}\mm\ph} R(r) S(\th)$,
@@ -1105,3 +1513,12 @@ The results of Secs.~\ref{s:teu:spheroidal} and \ref{s:teu:radial} are checked b
 \item checks the components (\ref{e:teu:Kinnersley_Kerr}) of the Kinnersley tetrad in advanced Kerr coordinates, the relations (\ref{e:teu:dr_star}), the exponents (\ref{e:teu:exponents_H}) and the relation (\ref{e:teu:q_k}), the coefficients $p_1$, $q_0$, $q_1$ and the exponents at infinity, the identities (\ref{e:teu:radial_s_minus_s}) and (\ref{e:teu:Wronskian}), the Schr\"odinger-type form (\ref{e:teu:Schrodinger}) and the limits (\ref{e:teu:V_limits});
 \item integrates numerically the radial equation from the horizon, starting from the Frobenius solution $R^{\Hor,{\rm in}}$, for four sets of parameters with $s\in\{0,\pm 2\}$, and checks that the quantity (\ref{e:teu:Wronskian}) is constant and that, at large $r$, the solution is fitted by the dominant behaviour of (\ref{e:teu:R_inf}) with two fitted corrections in powers of $1/r$ (for $s=0$: by a combination of the two behaviours). This numerical test is not sensitive to the subdominant behaviour when $s\neq 0$.
 \end{itemize}
+
+The results of Sec.~\ref{s:teu:TS} are checked by a third script, \texttt{teu\_check3.py} (SymPy, NumPy, SciPy), which
+\begin{itemize}
+\item implements the composition of differential operators with polynomial coefficients (Leibniz rule) and proves, with the six coefficients of $\mathsf{P}$ and $\mathsf{K}$ kept symbolic, the expression (\ref{e:teu:O_tilde_conj}), the intertwining relation (\ref{e:teu:intertwining}) and the identity (\ref{e:teu:TT}), in the form given in the proof of Property~\ref{p:teu:TT}; modified polynomials $\Pi$ are rejected;
+\item checks Lemma~\ref{p:teu:reduced_modes}, the rules (\ref{e:teu:shift}), the relation (\ref{e:teu:R2_P}), the two dictionaries (\ref{e:teu:dict_radial}) and (\ref{e:teu:dict_angular}), the relations (\ref{e:teu:U_abstract}), the values (\ref{e:teu:Starobinsky_C}) and (\ref{e:teu:Starobinsky_D}) of $\Pi(\lbar)$ and $\Pi(-\lbar)$, and the three expressions (\ref{e:teu:def_Gamma}) of $\Gamma$;
+\item checks numerically the two identities (\ref{e:teu:TS_angular}), with their sign, for seven sets $(\ell,\mm,c)$, the function $S_{-2}$ being deduced from $S_{+2}$ by (\ref{e:teu:sym_S}) and the fourth-order operators being evaluated through (\ref{e:teu:U_abstract}) and (\ref{e:teu:integrating_factor});
+\item checks numerically, for four sets of parameters, the first relation (\ref{e:teu:TS_H}) and its counterpart for $\Delta^2 ( \mathcal{D}_0^- )^4$ stated at the end of Property~\ref{p:teu:TS_basis}, hence the value of $\mathfrak{C}$, as well as the relation $\Delta^2 ( \mathcal{D}_0^- )^4 \Delta^2 R_{2}^{\Hor,{\rm out}} = (r_+-r_-)^4 \, \bar\Gamma \, R_{-2}^{\Hor,{\rm out}}$ used in the proof, on solutions obtained from their Frobenius series and integrated numerically.
+\end{itemize}
+The relations (\ref{e:teu:TS_inf}) at infinity are not checked by this script.
