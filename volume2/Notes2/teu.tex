@@ -1,0 +1,530 @@
+\chapter{The Teukolsky equation}
+\label{s:teu}
+
+\minitoc
+
+\section{Introduction}
+
+The perturbations of the Schwarzschild black hole have been reduced in Chap.~\ref{s:psc} to two scalar wave equations, the Regge-Wheeler and Zerilli equations, by expanding the metric perturbation onto tensor spherical harmonics. This strategy rests on the spherical symmetry of the background and does not extend to the Kerr black hole:
+there, the linearized Einstein equation, written for the components of the metric perturbation in Boyer-Lindquist coordinates, is a system of coupled partial differential equations in $(r,\th)$ that has resisted all attempts at separation.
+The way out was found by Teukolsky in 1972--1973 \cite{Teuko73}: instead of the metric perturbation, one considers the perturbations of the Weyl scalars $\Psi_0$ and $\Psi_4$ with respect to a null tetrad adapted to the principal null directions.
+Thanks to the algebraically special character of the Kerr metric (Petrov type~D, Sec.~\ref{s:npf:Kerr}), the Newman-Penrose equations then yield a \emph{decoupled} equation for each of these two complex scalars, and --- an unexpected gift --- this equation is \emph{separable} in Boyer-Lindquist coordinates.
+Moreover, the same equation, with a parameter $s$ taking the value $0$, governs the scalar field. This single master equation, the \defin{Teukolsky equation}\index{Teukolsky!equation}, is the basis of virtually all the perturbation theory of rotating black holes.
+
+In this chapter, we derive the Teukolsky equation for gravitational perturbations in every detail, starting from the Newman-Penrose equations of Chap.~\ref{s:npf} (Sec.~\ref{s:teu:decoupling}), discuss the invariance of the perturbed Weyl scalars with respect to the gauge and to the tetrad (Sec.~\ref{s:teu:invariance}),
+write the master equation in Boyer-Lindquist coordinates and separate the variables (Sec.~\ref{s:teu:master}).
+
+\begin{notation}
+In Chaps.~\ref{s:lin} to \ref{s:cst}, the first-order perturbation of a quantity $Q$ was denoted by $\delta Q$. In the Newman-Penrose formalism, the symbol $\delta$ stands for the directional derivative along $\w{m}$ [Eq.~(\ref{e:npf:def_D_Delta_delta})].
+To avoid any confusion, we shall in this chapter denote the background value of $Q$ by $Q$ and its first-order perturbation by $Q^{(1)}$; thus $\Psi_4^{(1)}$ is the quantity denoted by $\delta\Psi_4$ in Secs.~\ref{s:lin:Minkowski} and \ref{s:psc:Weyl}.
+We also recall that, in these notes, the second vector of a null tetrad is denoted by $\w{k}$ and the associated directional derivative by $\Dk$, the symbol $\Delta$ being reserved for the function $\Delta = r^2 - 2mr + a^2$ of the Kerr metric, and that $\spr$ and $\spk$ are the spin coefficients usually denoted by $\rho$ and $\kappa$ (Chap.~\ref{s:npf}), the symbol $\rho^2$ standing for $r^2 + a^2\cos^2\th$ as in \VolI.
+Finally, the reader should not confuse the perturbation parameter $\eps$ with the spin coefficient $\varepsilon$.
+\end{notation}
+
+\section{Decoupled equations for the perturbed Weyl scalars} \label{s:teu:decoupling}
+
+\subsection{Perturbations in the Newman-Penrose formalism}
+
+Let $(\M,\w{g})$ be a vacuum spacetime of Petrov type~D and $\w{g}(\eps)$ a smooth one-parameter family of solutions of the vacuum Einstein equation on $\M$, with $\w{g}(0) = \w{g}$, as in Chap.~\ref{s:lin}. Let $( \wl_\eps, \w{k}_\eps, \w{m}_\eps, \bar{\w{m}}_\eps )$ be a null tetrad field of $\w{g}(\eps)$, depending smoothly on $\eps$,
+such that for $\eps=0$ the vectors $\wl$ and $\w{k}$ are tangent to the two repeated principal null directions of the background. Every Newman-Penrose quantity $Q$ (spin coefficient, Weyl scalar) formed from $\w{g}(\eps)$ and this tetrad is then a smooth function of $\eps$ and of the point of $\M$, and we write
+\be \label{e:teu:expansion}
+    Q(\eps) = Q + \eps \, Q^{(1)} + O(\eps^2) .
+\ee
+Similarly, the directional derivatives along the tetrad vectors are $D_\eps = D + \eps D^{(1)} + O(\eps^2)$, etc., where $D^{(1)}$ is the derivative along the vector $\D\wl_\eps/\D\eps|_{\eps=0}$. By Property~\ref{p:npf:type_D}, the background quantities obey
+\be \label{e:teu:background}
+    \Psi_0 = \Psi_1 = \Psi_3 = \Psi_4 = 0 , \qquad \spk = \sigma = \nu = \lambda = 0 ,
+\ee
+together with the relations (\ref{e:npf:type_D_Bianchi}) for $\Psi_2$. The Newman-Penrose equations hold for each $\eps$; their linearization is governed by the following elementary rules.
+
+\begin{tlemma}{linearization rules}{teu:rules}
+Let $A(\eps)$ and $B(\eps)$ be two Newman-Penrose quantities and $\mathcal{D}_\eps$ one of the operators $D_\eps$, $\Dk_\eps$, $\delta_\eps$, $\bar\delta_\eps$. If the background value of $A$ vanishes, then
+\be \label{e:teu:rules}
+    ( A B )^{(1)} = A^{(1)} B \qand ( \mathcal{D} A )^{(1)} = \mathcal{D} A^{(1)} ,
+\ee
+where, in the right-hand sides, $B$ and $\mathcal{D}$ are the background quantities. If the background values of both $A$ and $B$ vanish, $( A B )^{(1)} = 0$.
+\end{tlemma}
+\begin{proof}
+With $A(\eps) = \eps A^{(1)} + O(\eps^2)$: $A(\eps) B(\eps) = \eps A^{(1)} B + O(\eps^2)$ and $\mathcal{D}_\eps A(\eps) = \eps \, \mathcal{D} A^{(1)} + O(\eps^2)$, the term $\eps \, \mathcal{D}^{(1)} A(\eps)$ being $O(\eps^2)$.
+\end{proof}
+In other words, in an equation whose terms all contain a factor that vanishes on the background, the perturbations of the tetrad derivatives and of the other factors never appear at first order. This is the mechanism of the decoupling.
+
+\subsection{An operator identity on type D backgrounds}
+
+\begin{tlemma}{commutation of two first-order operators}{teu:commutator}
+On a vacuum spacetime of type~D, with a null tetrad adapted to the repeated principal null directions, one has, for any complex constants $p$ and $q$ and any scalar field $F$,
+\be \label{e:teu:commutator}
+    \begin{split}
+    & \left[ D - (p+1) \varepsilon + \bar\varepsilon + q \spr - \bar\spr \right] \left( \delta - p \beta + q \tau \right) F \\
+    & \qquad = \left[ \delta - (p+1) \beta - \bar\alpha + \bar\pi + q \tau \right] \left( D - p \varepsilon + q \spr \right) F .
+    \end{split}
+\ee
+\end{tlemma}
+\begin{proof}
+Let $c_1 := - (p+1) \varepsilon + \bar\varepsilon + q \spr - \bar\spr$ and $c_2 := - (p+1) \beta - \bar\alpha + \bar\pi + q \tau$. Expanding both sides, the difference between the left-hand side and the right-hand side of (\ref{e:teu:commutator}) is
+\begin{align*}
+    & ( D\delta - \delta D ) F + ( - p\beta + q\tau - c_2 ) \, DF + ( c_1 + p\varepsilon - q\spr ) \, \delta F \\
+    & \qquad + \left[ - p \, D\beta + q \, D\tau + p \, \delta\varepsilon - q \, \delta\spr + c_1 ( - p\beta + q\tau ) - c_2 ( - p\varepsilon + q\spr ) \right] F .
+\end{align*}
+By the commutation relation (\ref{e:npf:comm_delta_D}) with $\spk = \sigma = 0$, $( D\delta - \delta D ) F = - ( \bar\alpha + \beta - \bar\pi ) \, DF + ( \bar\spr + \varepsilon - \bar\varepsilon ) \, \delta F$. Hence the coefficient of $DF$ is $- \bar\alpha - \beta + \bar\pi - p\beta + q\tau - c_2 = 0$ and that of $\delta F$ is $\bar\spr + \varepsilon - \bar\varepsilon + c_1 + p\varepsilon - q\spr = 0$.
+There remains the coefficient of $F$. The Newman-Penrose equations (\ref{e:npf:NP_e}), (\ref{e:npf:NP_c}) and (\ref{e:npf:NP_k}), in vacuum and with (\ref{e:teu:background}), reduce to
+\be \label{e:teu:NP_background}
+    \begin{split}
+    & D\beta - \delta\varepsilon = \beta ( \bar\spr - \bar\varepsilon ) - \varepsilon ( \bar\alpha - \bar\pi ) , \qquad
+    D\tau = \spr ( \tau + \bar\pi ) + \tau ( \varepsilon - \bar\varepsilon ) , \\
+    & \delta\spr = \spr ( \bar\alpha + \beta ) + \tau ( \spr - \bar\spr ) ,
+    \end{split}
+\ee
+so that
+\begin{align*}
+    - p ( D\beta - \delta\varepsilon ) & = - p\beta\bar\spr + p\beta\bar\varepsilon + p\varepsilon\bar\alpha - p\varepsilon\bar\pi , \\
+    q ( D\tau - \delta\spr ) & = q\spr\bar\pi + q\tau\varepsilon - q\tau\bar\varepsilon - q\spr\bar\alpha - q\spr\beta + q\tau\bar\spr .
+\end{align*}
+On the other hand, expanding the two products and cancelling the terms in $p(p+1)\beta\varepsilon$, $q^2\tau\spr$ and $pq$,
+\[
+    c_1 ( - p\beta + q\tau ) - c_2 ( - p\varepsilon + q\spr ) = - p\beta\bar\varepsilon + p\beta\bar\spr - p\varepsilon\bar\alpha + p\varepsilon\bar\pi + q\spr\beta - q\tau\varepsilon + q\tau\bar\varepsilon - q\tau\bar\spr + q\spr\bar\alpha - q\spr\bar\pi .
+\]
+The sum of the last three displayed expressions vanishes term by term.
+\end{proof}
+Note that the proof uses $\spk = \sigma = 0$ in the commutation relation and in the three equations (\ref{e:teu:NP_background}), as well as $\Psi_1 = 0$ in (\ref{e:npf:NP_e}), (\ref{e:npf:NP_c}) and (\ref{e:npf:NP_k}): if $\Psi_1$ did not vanish,
+the right-hand side of the first two equations (\ref{e:teu:NP_background}) would contain the additional term $\Psi_1$ and that of the third one the term $-\Psi_1$, and the coefficient of $F$ would be $( 2q - p ) \Psi_1$ instead of zero.
+Both $\spk = \sigma = 0$ (which, in vacuum, follows from the Goldberg-Sachs theorem) and $\Psi_1 = 0$ are thus needed; conversely, the lemma holds whenever $\spk = \sigma = \Psi_1 = 0$. (In non-vacuum spacetimes, the Ricci scalar $\Phi_{01}$ appears in the same way in (\ref{e:npf:NP_c}) and (\ref{e:npf:NP_k}) and cancels out in $D\tau - \delta\spr$.)
+The identity (\ref{e:teu:commutator}) has also been checked by computer algebra on the Kerr background, with symbolic $p$ and $q$ (Sec.~\ref{s:teu:computer}).
+
+\subsection{The equation for \texorpdfstring{$\Psi_0$}{Psi0}}
+
+\begin{tprop}{decoupled equation for the perturbation of $\Psi_0$}{teu:Psi0}
+With the above hypotheses, the first-order perturbation $\Psi_0^{(1)}$ of the Weyl scalar $\Psi_0$ obeys
+\be \label{e:teu:Psi0}
+    \encadre{ \begin{array}{l}
+    \Big[ \left( D - 3\varepsilon + \bar\varepsilon - 4\spr - \bar\spr \right) \left( \Dk - 4\gamma + \mu \right) \\[1ex]
+    \quad - \left( \delta + \bar\pi - \bar\alpha - 3\beta - 4\tau \right) \left( \bar\delta + \pi - 4\alpha \right) - 3 \Psi_2 \Big] \Psi_0^{(1)} = 0
+    \end{array} } ,
+\ee
+where all the operators and coefficients are those of the background.
+\end{tprop}
+\begin{proof}
+\emph{Step 1: three linearized equations.} The Bianchi identities (\ref{e:npf:Bianchi_1}) and (\ref{e:npf:Bianchi_5}) and the field equation (\ref{e:npf:NP_b}), in vacuum, read
+\begin{align*}
+    D \Psi_1 - \bar\delta \Psi_0 & = -3\spk\,\Psi_2 + (2\varepsilon + 4\spr)\,\Psi_1 - (4\alpha - \pi)\,\Psi_0 , \\
+    \Dk \Psi_0 - \delta \Psi_1 & = (4\gamma - \mu)\,\Psi_0 - (4\tau + 2\beta)\,\Psi_1 + 3\sigma\,\Psi_2 , \\
+    D \sigma - \delta \spk & = \sigma\,(\spr + \bar{\spr} + 3\varepsilon - \bar{\varepsilon}) - \spk\,(\tau - \bar{\pi} + \bar{\alpha} + 3\beta) + \Psi_0 .
+\end{align*}
+Each term contains exactly one of the quantities $\Psi_0$, $\Psi_1$, $\spk$, $\sigma$, which vanish on the background. By Lemma~\ref{p:teu:rules}, the first-order parts of these equations are
+\begin{align}
+    \left( \bar\delta - 4\alpha + \pi \right) \Psi_0^{(1)} - \left( D - 2\varepsilon - 4\spr \right) \Psi_1^{(1)} & = 3 \, \Psi_2 \, \spk^{(1)} , \label{e:teu:lin_B1} \\
+    \left( \Dk - 4\gamma + \mu \right) \Psi_0^{(1)} - \left( \delta - 2\beta - 4\tau \right) \Psi_1^{(1)} & = 3 \, \Psi_2 \, \sigma^{(1)} , \label{e:teu:lin_B5} \\
+    \left( D - 3\varepsilon + \bar\varepsilon - \spr - \bar\spr \right) \sigma^{(1)} - \left( \delta - \tau + \bar\pi - \bar\alpha - 3\beta \right) \spk^{(1)} & = \Psi_0^{(1)} . \label{e:teu:lin_NPb}
+\end{align}
+These are three equations for the four unknowns $\Psi_0^{(1)}$, $\Psi_1^{(1)}$, $\spk^{(1)}$ and $\sigma^{(1)}$, with background coefficients.
+
+\emph{Step 2: elimination of $\Psi_1^{(1)}$.} Let us apply the operator $( D - 3\varepsilon + \bar\varepsilon - 4\spr - \bar\spr )$ to (\ref{e:teu:lin_B5}), the operator $( \delta + \bar\pi - \bar\alpha - 3\beta - 4\tau )$ to (\ref{e:teu:lin_B1}), and subtract. The terms in $\Psi_1^{(1)}$ are
+\[
+    - \left( D - 3\varepsilon + \bar\varepsilon - 4\spr - \bar\spr \right) \left( \delta - 2\beta - 4\tau \right) \Psi_1^{(1)} + \left( \delta - 3\beta - \bar\alpha + \bar\pi - 4\tau \right) \left( D - 2\varepsilon - 4\spr \right) \Psi_1^{(1)} ,
+\]
+which vanishes by Lemma~\ref{p:teu:commutator} with $p=2$ and $q=-4$. We are left with
+\begin{align}
+    & \left[ \left( D - 3\varepsilon + \bar\varepsilon - 4\spr - \bar\spr \right) \left( \Dk - 4\gamma + \mu \right) - \left( \delta + \bar\pi - \bar\alpha - 3\beta - 4\tau \right) \left( \bar\delta + \pi - 4\alpha \right) \right] \Psi_0^{(1)} \nonumber \\
+    & \qquad = 3 \left( D - 3\varepsilon + \bar\varepsilon - 4\spr - \bar\spr \right) \big( \Psi_2 \, \sigma^{(1)} \big) - 3 \left( \delta + \bar\pi - \bar\alpha - 3\beta - 4\tau \right) \big( \Psi_2 \, \spk^{(1)} \big) . \label{e:teu:step2}
+\end{align}
+
+\emph{Step 3: elimination of $\sigma^{(1)}$ and $\spk^{(1)}$.} By (\ref{e:npf:type_D_Bianchi}), $D\Psi_2 = 3\spr\Psi_2$ and $\delta\Psi_2 = 3\tau\Psi_2$. Hence $D ( \Psi_2 \sigma^{(1)} ) = \Psi_2 ( D + 3\spr ) \sigma^{(1)}$ and $\delta ( \Psi_2 \spk^{(1)} ) = \Psi_2 ( \delta + 3\tau ) \spk^{(1)}$, and the right-hand side of (\ref{e:teu:step2}) is
+\[
+    3 \Psi_2 \left[ \left( D - 3\varepsilon + \bar\varepsilon - \spr - \bar\spr \right) \sigma^{(1)} - \left( \delta + \bar\pi - \bar\alpha - 3\beta - \tau \right) \spk^{(1)} \right] = 3 \Psi_2 \, \Psi_0^{(1)} ,
+\]
+by (\ref{e:teu:lin_NPb}). This is (\ref{e:teu:Psi0}).
+\end{proof}
+The remarkable feature of this computation is that the combination of $\sigma^{(1)}$ and $\spk^{(1)}$ produced by the elimination of $\Psi_1^{(1)}$ is exactly the one that the field equation (\ref{e:npf:NP_b}) expresses in terms of $\Psi_0^{(1)}$. Besides the fact that the background and the perturbed metrics obey the vacuum Einstein equation (the background Newman-Penrose equations enter via Lemma~\ref{p:teu:commutator}), two properties of the background have been used: the vanishing of $\Psi_0$, $\Psi_1$, $\spk$ and $\sigma$, and the relations $D\Psi_2 = 3\spr\Psi_2$, $\delta\Psi_2 = 3\tau\Psi_2$, i.e. the Goldberg-Sachs theorem and the Bianchi identities for a type~D spacetime.
+Nothing specific to the Kerr metric has been used: (\ref{e:teu:Psi0}) holds on any vacuum type~D background. Actually, the conditions $\Psi_3 = \Psi_4 = 0$ and $\nu = \lambda = 0$ have not been used at all: only the fact that $\wl$ is tangent to a repeated principal null direction matters for $\Psi_0^{(1)}$. If the perturbation is generated by an energy-momentum tensor, source terms appear in the right-hand sides of the three linearized equations and of (\ref{e:teu:Psi0}); they will be given in Chap.~\fwdref{s:rec}{10}, where they are needed.
+
+\subsection{The equation for \texorpdfstring{$\Psi_4$}{Psi4}}
+
+The hypotheses are symmetric in $\wl$ and $\w{k}$. The equation for $\Psi_4^{(1)}$ therefore follows from (\ref{e:teu:Psi0}) by the prime operation of Sec.~\ref{s:npf:interp_spin_coef}, i.e. the exchanges $\wl\leftrightarrow\w{k}$ and $\w{m}\leftrightarrow\bar{\w{m}}$ (Remark~\ref{r:npf:prime}). This operation commutes with the complex conjugation, so that (\ref{e:npf:prime_spin_coef}) also provides the primes of the complex conjugate spin coefficients, e.g. $(\bar\pi)' = -\bar\tau$ and $(\bar\alpha)' = -\bar\beta$. Under it, $D\leftrightarrow\Dk$, $\delta\leftrightarrow\bar\delta$, $\Psi_0\leftrightarrow\Psi_4$, $\Psi_2$ is unchanged and, by (\ref{e:npf:prime_spin_coef}),
+$\varepsilon\leftrightarrow-\gamma$, $\spr\leftrightarrow-\mu$, $\beta\leftrightarrow-\alpha$, $\tau\leftrightarrow-\pi$:
+
+\begin{tprop}{decoupled equation for the perturbation of $\Psi_4$}{teu:Psi4}
+With the same hypotheses,
+\be \label{e:teu:Psi4}
+    \encadre{ \begin{array}{l}
+    \Big[ \left( \Dk + 3\gamma - \bar\gamma + 4\mu + \bar\mu \right) \left( D + 4\varepsilon - \spr \right) \\[1ex]
+    \quad - \left( \bar\delta - \bar\tau + \bar\beta + 3\alpha + 4\pi \right) \left( \delta - \tau + 4\beta \right) - 3 \Psi_2 \Big] \Psi_4^{(1)} = 0
+    \end{array} } .
+\ee
+\end{tprop}
+\begin{proof}
+The Newman-Penrose field equations and the Bianchi identities are invariant under the prime operation (Secs.~\ref{s:npf:NP_eqs} and \ref{s:npf:Bianchi}), and so are the conditions (\ref{e:teu:background}) and the relations (\ref{e:npf:type_D_Bianchi}). The proof of Property~\ref{p:teu:Psi0} can thus be repeated with all the quantities replaced by their primes
+[it starts from (\ref{e:npf:Bianchi_8}), (\ref{e:npf:Bianchi_4}) and (\ref{e:npf:NP_j})], and leads to the primed version of (\ref{e:teu:Psi0}), in which $- 3\varepsilon + \bar\varepsilon - 4\spr - \bar\spr$ becomes $3\gamma - \bar\gamma + 4\mu + \bar\mu$, $- 4\gamma + \mu$ becomes $4\varepsilon - \spr$,
+$\bar\pi - \bar\alpha - 3\beta - 4\tau$ becomes $- \bar\tau + \bar\beta + 3\alpha + 4\pi$ and $\pi - 4\alpha$ becomes $- \tau + 4\beta$.
+\end{proof}
+
+\section{Invariance properties of the perturbed Weyl scalars} \label{s:teu:invariance}
+
+The quantities $\Psi_0^{(1)}$ and $\Psi_4^{(1)}$ are defined through two arbitrary choices: that of the identification between the perturbed spacetimes and the background (gauge freedom, Sec.~\ref{s:lin:gauge}) and that of the perturbed tetrad. They depend on neither.
+
+\begin{tprop}{invariance of $\Psi_0^{(1)}$ and $\Psi_4^{(1)}$}{teu:invariance}
+With the hypotheses of Sec.~\ref{s:teu:decoupling},
+\begin{enumerate}
+\item $\Psi_0^{(1)}$ and $\Psi_4^{(1)}$ are invariant under the gauge transformations $\w{h}\mapsto\w{h} + \Lie{\xi}\w{g}$ (the tetrad being transported accordingly);
+\item $\Psi_0^{(1)}$ and $\Psi_4^{(1)}$ do not depend on the first-order perturbation of the tetrad: they are determined by the perturbation $\w{C}^{(1)} := \D\w{C}(\eps)/\D\eps|_{\eps=0}$ of the Weyl tensor, considered as a tensor field of type $(0,4)$, and the background tetrad, according to
+\be \label{e:teu:Psi_C}
+    \Psi_0^{(1)} = \w{C}^{(1)} ( \wl, \w{m}, \wl, \w{m} ) , \qquad \Psi_4^{(1)} = \w{C}^{(1)} ( \w{k}, \bar{\w{m}}, \w{k}, \bar{\w{m}} ) ;
+\ee
+\item if the family $\w{g}(\eps)$ consists of type~D metrics and admits a tetrad field depending smoothly on $\eps$ and adapted to the repeated principal null directions of $\w{g}(\eps)$ for each $\eps$, then $\Psi_0^{(1)} = \Psi_4^{(1)} = 0$. In particular, the perturbations of the Kerr metric that merely change its parameters, $m\mapsto m + \eps \, m^{(1)}$ and $a\mapsto a + \eps \, a^{(1)}$, have $\Psi_0^{(1)} = \Psi_4^{(1)} = 0$.
+\end{enumerate}
+\end{tprop}
+\begin{proof}
+\emph{1.} Under an infinitesimal change of the identification generated by a vector field $\w{\xi}$, the perturbation of any scalar field $Q$ changes by $\Lie{\xi} Q = \xi^\mu \partial_\mu Q$, where $Q$ is the background value (Sec.~\ref{s:lin:gauge}); it is therefore invariant if $Q = 0$ on the background (Stewart-Walker lemma, Property~\ref{p:lin:Stewart_Walker}).
+This applies to $\Psi_0$ and $\Psi_4$, as well as to $\Psi_1$ and $\Psi_3$.
+
+\emph{2.} The argument is that of Sec.~\ref{s:psc:Weyl}. By definition, $\Psi_0(\eps) = \w{C}(\eps) ( \wl_\eps, \w{m}_\eps, \wl_\eps, \w{m}_\eps )$, hence, using the pair symmetry of the Weyl tensor,
+\[
+    \Psi_0^{(1)} = \w{C}^{(1)} ( \wl, \w{m}, \wl, \w{m} ) + 2 \, \w{C} ( \wl^{(1)}, \w{m}, \wl, \w{m} ) + 2 \, \w{C} ( \wl, \w{m}^{(1)}, \wl, \w{m} ) .
+\]
+Expanding $\wl^{(1)}$ and $\w{m}^{(1)}$ onto the background tetrad, the last two terms are combinations of the components $\w{C}(\w{e},\w{m},\wl,\w{m})$ and $\w{C}(\wl,\w{e},\wl,\w{m})$ of the background Weyl tensor, with $\w{e}\in\{ \wl,\w{k},\w{m},\bar{\w{m}} \}$.
+By the antisymmetries of the Weyl tensor and Property~\ref{p:npf:Weyl_components}, these components are $\w{C}(\wl,\w{m},\wl,\w{m}) = \Psi_0$, $\w{C}(\w{k},\w{m},\wl,\w{m}) = 0$, $\w{C}(\w{m},\w{m},\wl,\w{m}) = 0$, $\w{C}(\bar{\w{m}},\w{m},\wl,\w{m}) = \Psi_1$,
+$\w{C}(\wl,\wl,\wl,\w{m}) = 0$, $\w{C}(\wl,\w{k},\wl,\w{m}) = \Psi_1$ and $\w{C}(\wl,\bar{\w{m}},\wl,\w{m}) = 0$: they all vanish on a type~D background. The same reasoning applies to $\Psi_4$, with $\Psi_3$ and $\Psi_4$.
+
+\emph{3.} With respect to that tetrad, $\Psi_0(\eps) = \Psi_4(\eps) = 0$ for all $\eps$, by Property~\ref{p:npf:type_D}, hence $\Psi_0^{(1)} = \Psi_4^{(1)} = 0$; by point~2, the result holds for any other choice of the perturbed tetrad.
+For the Kerr family, let us identify the points having the same Boyer-Lindquist coordinates in the Kerr spacetimes of parameters $( m + \eps m^{(1)}, a + \eps a^{(1)} )$. At any point where $\Delta\neq 0$ and $\sin\th\neq 0$ for $\eps = 0$, hence for $|\eps|$ small enough, the components of the Kerr metric and of the Kinnersley tetrad (\ref{e:npf:Kinnersley})
+are smooth functions of $(m,a)$, hence of $\eps$, and $\Psi_0 = \Psi_4 = 0$ for all values of the parameters [Eq.~(\ref{e:npf:Kerr_Weyl})]. By point~1, the conclusion does not depend on the identification that has been chosen.
+\end{proof}
+
+Let us comment on these results.
+\begin{itemize}
+\item By contrast, $\Psi_1^{(1)}$ and $\Psi_3^{(1)}$ are gauge invariant but depend on the perturbed tetrad: under a rotation of class~II of parameter $b = \eps \, b^{(1)}$, $\Psi_1^{(1)}$ changes by $3 b^{(1)} \Psi_2$ [Eq.~(\ref{e:npf:Weyl_class_II})] and, under a rotation of class~I of parameter $\eps \, c^{(1)}$, $\Psi_3^{(1)}$ changes by $3 \overline{c^{(1)}} \, \Psi_2$ [Eq.~(\ref{e:npf:Weyl_class_I})], with $\Psi_2\neq 0$.
+One can thus choose the perturbed tetrad such that $\Psi_1^{(1)} = \Psi_3^{(1)} = 0$. As for $\Psi_2^{(1)}$, it is invariant under the infinitesimal changes of the tetrad, but not under the gauge transformations, $\Psi_2$ being non-constant on the background.
+\item Point~3 shows that $\Psi_0^{(1)}$ and $\Psi_4^{(1)}$ do not contain the whole information about a perturbation: they are blind to the changes of the mass and of the angular momentum of the black hole. This is the Kerr counterpart of the special role of the multipoles $\ell=0$ and $\ell=1$ for the Schwarzschild black hole (Sec.~\ref{s:psc:low}),
+the formulas (\ref{e:psc:dPsi4})-(\ref{e:psc:dPsi0}) involving only the multipoles $\ell\geq 2$.
+\item Conversely, a theorem of Wald \cite{Wald73} states that $\Psi_0^{(1)}$ (or $\Psi_4^{(1)}$) characterizes the well-behaved perturbations up to such trivial ones:
+a vacuum perturbation of the Kerr black hole that is smooth in the black hole exterior, rotation axis included, suitably regular at the horizon and at infinity, and has $\Psi_0^{(1)} = 0$ (or $\Psi_4^{(1)} = 0$) is, up to gauge, a perturbation towards another Kerr solution,
+$(m,a)\mapsto( m+\eps m^{(1)}, a+\eps a^{(1)} )$\stated. The regularity hypotheses are essential, and we refer to Ref.~\cite{Wald73} for their precise formulation: the Kerr metric belongs to larger families of type~D vacuum solutions (the Kerr-NUT metrics and the spinning C-metrics),
+and the perturbations towards them have $\Psi_0^{(1)} = \Psi_4^{(1)} = 0$ by point~3, but are singular on the rotation axis; moreover, the algebraically special modes encountered in Remark~\ref{r:psc:alg_special} have one of the two scalars vanishing and not the other, but are unbounded on the horizon or in the past.
+For well-behaved perturbations, each of the two scalars $\Psi_0^{(1)}$ and $\Psi_4^{(1)}$ thus determines the other one; the explicit relations between them, the \emph{Teukolsky-Starobinsky identities}, will be derived in Sec.~\fwdref{s:teu:TS}{7.7}, and the reconstruction of the metric perturbation from them in Chap.~\fwdref{s:rec}{10}.
+\item In the Schwarzschild case, $\Psi_0^{(1)}$ and $\Psi_4^{(1)}$ have been expressed in terms of the Regge-Wheeler and Zerilli functions in Property~\ref{p:psc:Weyl}. For an outgoing gravitational wave far from the source, $\Psi_4^{(1)}$ is directly related to the two polarizations of the wave [Sec.~\ref{s:lin:Minkowski} and Eq.~(\ref{e:psc:dPsi4_infty})],
+while $\Psi_0^{(1)}$ plays the same role for ingoing waves, in particular at the horizon.
+\end{itemize}
+
+\section{The master equation} \label{s:teu:master}
+
+\subsection{Boyer-Lindquist form} \label{s:teu:BL}
+
+Let us now specialize to the Kerr spacetime of parameters $(m,a)$, with the Boyer-Lindquist coordinates $(t,r,\th,\ph)$ and the Kinnersley tetrad (\ref{e:npf:Kinnersley}). We set, as in \VolI,
+\be
+    \rho^2 := r^2 + a^2\cos^2\th , \qquad \Delta := r^2 - 2mr + a^2 ,
+\ee
+and recall that the spin coefficient $\spr = -1/(r - \mathrm{i}a\cos\th)$ obeys $\spr\bar\spr = 1/\rho^2$ [Eq.~(\ref{e:npf:Kerr_spin_coef})]. By (\ref{e:npf:Kinnersley}), the directional derivatives along the tetrad vectors are
+\be \label{e:teu:operators_BL}
+    \begin{split}
+    & D = \frac{r^2+a^2}{\Delta} \der{}{t} + \der{}{r} + \frac{a}{\Delta} \der{}{\ph} , \qquad
+    \Dk = \frac{1}{2\rho^2} \left[ (r^2+a^2) \der{}{t} - \Delta \der{}{r} + a \der{}{\ph} \right] , \\
+    & \delta = - \frac{\bar\spr}{\sqrt{2}} \left( \mathrm{i}a\sin\th \, \der{}{t} + \der{}{\th} + \frac{\mathrm{i}}{\sin\th} \der{}{\ph} \right) .
+    \end{split}
+\ee
+
+\begin{tdef}{Teukolsky operator}{teu:operator}
+For $s\in\frac{1}{2}\mathbb{Z}$, the \defin{Teukolsky operator}\index{Teukolsky!operator} of spin weight $s$ on the Kerr spacetime is the second-order differential operator $\mathcal{T}_s$ acting on the complex functions $\psi(t,r,\th,\ph)$ as
+\begin{align}
+    \mathcal{T}_s \psi := & \; \left[ \frac{(r^2+a^2)^2}{\Delta} - a^2\sin^2\th \right] \dder{\psi}{t} + \frac{4mar}{\Delta} \, \frac{\partial^2\psi}{\partial t \, \partial\ph} + \left[ \frac{a^2}{\Delta} - \frac{1}{\sin^2\th} \right] \dder{\psi}{\ph} \nonumber \\
+    & - \Delta^{-s} \der{}{r} \left( \Delta^{s+1} \der{\psi}{r} \right) - \frac{1}{\sin\th} \der{}{\th} \left( \sin\th \, \der{\psi}{\th} \right) - 2s \left[ \frac{a(r-m)}{\Delta} + \frac{\mathrm{i}\cos\th}{\sin^2\th} \right] \der{\psi}{\ph} \nonumber \\
+    & - 2s \left[ \frac{m(r^2-a^2)}{\Delta} - r - \mathrm{i}a\cos\th \right] \der{\psi}{t} + \left( s^2\cot^2\th - s \right) \psi . \label{e:teu:def_T}
+\end{align}
+\end{tdef}
+
+\begin{tprop}{Teukolsky master equation}{teu:master}
+On the Kerr spacetime,
+\begin{enumerate}
+\item the operators of Eqs.~(\ref{e:teu:Psi0}) and (\ref{e:teu:Psi4}), denoted respectively by $\mathcal{O}_0$ and $\mathcal{O}_4$, and the d'Alembertian $\Box_{\w{g}}$ acting on scalar fields are related to the Teukolsky operators by
+\be \label{e:teu:O_T}
+    2\rho^2 \, \mathcal{O}_0 = \mathcal{T}_{2} , \qquad 2\rho^2 \, \spr^{-4} \, \mathcal{O}_4 \, \spr^{4} = \mathcal{T}_{-2} , \qquad \rho^2 \, \Box_{\w{g}} = - \mathcal{T}_0 ;
+\ee
+\item consequently, the perturbations of the Weyl scalars with respect to the Kinnersley tetrad and the massless scalar field obey the \defin{Teukolsky master equation}\index{Teukolsky!master equation}
+\be \label{e:teu:master}
+    \encadre{ \mathcal{T}_s \, \psi^{[s]} = 0 } , \qquad \psi^{[2]} := \Psi_0^{(1)} , \qquad \psi^{[-2]} := \spr^{-4} \, \Psi_4^{(1)} , \qquad \psi^{[0]} := \Phi .
+\ee
+\end{enumerate}
+\end{tprop}
+The second point follows from the first one and Properties~\ref{p:teu:Psi0} and \ref{p:teu:Psi4}: $\mathcal{T}_{-2} ( \spr^{-4} \Psi_4^{(1)} ) = 2\rho^2 \spr^{-4} \mathcal{O}_4 \Psi_4^{(1)} = 0$. The proof of the identities (\ref{e:teu:O_T}) is the subject of the next subsection.
+
+\subsection{Proof of the identities (\ref{e:teu:O_T})} \label{s:teu:proof_master}
+
+\paragraph{Notations.} Let us introduce the complex function
+\be \label{e:teu:def_zeta}
+    \begin{split}
+    & \zeta := r - \mathrm{i}a\cos\th , \qquad \mbox{so that} \quad \spr = - \frac{1}{\zeta} , \quad \bar\spr = - \frac{1}{\bar\zeta} , \quad \rho^2 = \zeta\bar\zeta , \quad \zeta + \bar\zeta = 2r , \\
+    & \der{\zeta}{r} = \der{\bar\zeta}{r} = 1 , \qquad \der{\zeta}{\th} = - \der{\bar\zeta}{\th} = \mathrm{i}a\sin\th ,
+    \end{split}
+\ee
+the two first-order operators
+\be \label{e:teu:def_KQ}
+    \mathcal{K} := (r^2+a^2) \der{}{t} + a \der{}{\ph} , \qquad \mathcal{Q} := \mathrm{i}a\sin\th \, \der{}{t} + \frac{\mathrm{i}}{\sin\th} \der{}{\ph} ,
+\ee
+and, for $n\in\mathbb{Z}$,
+\be \label{e:teu:def_DL}
+    \mathcal{D}_n^\pm := \der{}{r} \pm \frac{\mathcal{K}}{\Delta} + \frac{n\Delta'}{\Delta} , \qquad \mathcal{L}_n^\pm := \der{}{\th} \pm \mathcal{Q} + n\cot\th , \qquad \Delta' := \derd{\Delta}{r} = 2 (r-m) .
+\ee
+On functions proportional to $\mathrm{e}^{-\mathrm{i}\omega t + \mathrm{i}\mm\ph}$, these operators are the analogues, in the present conventions, of the operators $\mathscr{D}_n$, $\mathscr{D}_n^\dagger$, $\mathscr{L}_n$ and $\mathscr{L}_n^\dagger$ introduced by Chandrasekhar \cite{Chand83} for a dependence in $\mathrm{e}^{\mathrm{i}(\sigma t + m\ph)}$; the precise dictionary depends on the sign conventions and will not be needed.
+The operators $\mathcal{K}$ and $\mathcal{Q}$ commute with the multiplication by any function of $(r,\th)$, so that, for any such function $f$,
+\be \label{e:teu:Leibniz}
+    \mathcal{D}_n^\pm ( f \psi ) = f \, \mathcal{D}_n^\pm \psi + \der{f}{r} \, \psi , \qquad \mathcal{L}_n^\pm ( f \psi ) = f \, \mathcal{L}_n^\pm \psi + \der{f}{\th} \, \psi .
+\ee
+Furthermore, since $\partial_r$ and $\partial_\th$ commute with $\partial_t$ and $\partial_\ph$,
+\be \label{e:teu:comm_K}
+    \der{}{r} ( \mathcal{K} \psi ) = \mathcal{K} \der{\psi}{r} + 2r \der{\psi}{t} , \qquad \der{}{\th} ( \mathcal{Q} \psi ) = \mathcal{Q} \der{\psi}{\th} + \mathrm{i}a\cos\th \, \der{\psi}{t} - \frac{\mathrm{i}\cos\th}{\sin^2\th} \der{\psi}{\ph} .
+\ee
+Finally, we shall use the identity
+\be \label{e:teu:K_Q}
+    \mathcal{K} + \mathrm{i}a\sin\th \, \mathcal{Q} = \left( r^2 + a^2 - a^2\sin^2\th \right) \der{}{t} + ( a - a ) \der{}{\ph} = \rho^2 \der{}{t} .
+\ee
+In terms of these quantities, the operators (\ref{e:teu:operators_BL}) and the Kerr spin coefficients (\ref{e:npf:Kerr_spin_coef}) are
+\be \label{e:teu:tetrad_ops}
+    D = \mathcal{D}_0^+ , \qquad \Dk = - \frac{\Delta}{2\rho^2} \, \mathcal{D}_0^- , \qquad \delta = \frac{1}{\sqrt{2} \, \bar\zeta} \, \mathcal{L}_0^+ , \qquad \bar\delta = \frac{1}{\sqrt{2} \, \zeta} \, \mathcal{L}_0^- ,
+\ee
+\be \label{e:teu:spin_zeta}
+    \begin{array}{l}
+    \displaystyle \varepsilon = 0 , \quad \mu = - \frac{\Delta}{2\rho^2\zeta} , \quad \gamma = \mu + \frac{\Delta'}{4\rho^2} , \quad \tau = - \frac{\mathrm{i}a\sin\th}{\sqrt{2} \, \rho^2} , \quad \pi = \frac{\mathrm{i}a\sin\th}{\sqrt{2} \, \zeta^2} , \\[2ex]
+    \displaystyle \beta = \frac{\cot\th}{2\sqrt{2} \, \bar\zeta} , \quad \alpha = \pi - \bar\beta , \quad \Psi_2 = - \frac{m}{\zeta^3} .
+    \end{array}
+\ee
+
+\begin{tlemma}{reduced form of the decoupled operators}{teu:reduced}
+On the Kerr spacetime, with the Kinnersley tetrad, the operators $\mathcal{O}_0$ and $\mathcal{O}_4$ of Eqs.~(\ref{e:teu:Psi0}) and (\ref{e:teu:Psi4}) obey
+\begin{align}
+    2\rho^2 \, \mathcal{O}_0 & = - \mathcal{D}_0^+ \, \Delta \, \mathcal{D}_2^- - \mathcal{L}_{-1}^+ \mathcal{L}_2^- + 6 \bar\zeta \, \der{}{t} , \label{e:teu:O0_reduced} \\
+    2\rho^2 \, \spr^{-4} \, \mathcal{O}_4 \, \spr^{4} & = - \Delta \, \mathcal{D}_{-1}^- \mathcal{D}_0^+ - \mathcal{L}_{-1}^- \mathcal{L}_2^+ - 6 \bar\zeta \, \der{}{t} . \label{e:teu:O4_reduced}
+\end{align}
+\end{tlemma}
+\begin{proof}
+\emph{Radial part of $\mathcal{O}_0$.} By (\ref{e:teu:tetrad_ops})-(\ref{e:teu:spin_zeta}), $- 4\gamma + \mu = - 3\mu - \Delta'/\rho^2 = 3\Delta/(2\rho^2\zeta) - \Delta'/\rho^2$, hence
+\[
+    \begin{split}
+    & \Dk - 4\gamma + \mu = - \frac{\Delta}{2\rho^2} \left( \mathcal{D}_0^- + \frac{2\Delta'}{\Delta} - \frac{3}{\zeta} \right) = - \frac{\Delta}{2\rho^2} \left( \mathcal{D}_2^- - \frac{3}{\zeta} \right) , \\
+    & D - 3\varepsilon + \bar\varepsilon - 4\spr - \bar\spr = \mathcal{D}_0^+ + \frac{4}{\zeta} + \frac{1}{\bar\zeta} .
+    \end{split}
+\]
+Since $\partial_r ( 1/\rho^2 ) = \partial_r ( \zeta^{-1} \bar\zeta^{-1} ) = - ( 1/\zeta + 1/\bar\zeta ) / \rho^2$, (\ref{e:teu:Leibniz}) gives, for any function $G$, $( \mathcal{D}_0^+ + 4/\zeta + 1/\bar\zeta ) ( G/\rho^2 ) = \rho^{-2} ( \mathcal{D}_0^+ + 3/\zeta ) G$. Therefore
+\be \label{e:teu:radial_block_1}
+    \left( D - 3\varepsilon + \bar\varepsilon - 4\spr - \bar\spr \right) \left( \Dk - 4\gamma + \mu \right) \psi = - \frac{1}{2\rho^2} \left( \mathcal{D}_0^+ + \frac{3}{\zeta} \right) \left[ \Delta \left( \mathcal{D}_2^- - \frac{3}{\zeta} \right) \psi \right] .
+\ee
+Let us expand the right-hand side. By (\ref{e:teu:Leibniz}), $\mathcal{D}_0^+ ( \Delta\psi/\zeta ) = ( \Delta/\zeta ) \, \mathcal{D}_0^+ \psi + ( \Delta'/\zeta - \Delta/\zeta^2 ) \, \psi$, so that
+\begin{align*}
+    & \left( \mathcal{D}_0^+ + \frac{3}{\zeta} \right) \left[ \Delta \left( \mathcal{D}_2^- - \frac{3}{\zeta} \right) \psi \right] \\
+    & \qquad = \mathcal{D}_0^+ \Delta \, \mathcal{D}_2^- \psi - \frac{3\Delta}{\zeta} \, \mathcal{D}_0^+ \psi - \frac{3\Delta'}{\zeta} \, \psi + \frac{3\Delta}{\zeta^2} \, \psi + \frac{3\Delta}{\zeta} \, \mathcal{D}_2^- \psi - \frac{9\Delta}{\zeta^2} \, \psi \\
+    & \qquad = \mathcal{D}_0^+ \Delta \, \mathcal{D}_2^- \psi - \frac{6}{\zeta} \, \mathcal{K} \psi + \frac{3\Delta'}{\zeta} \, \psi - \frac{6\Delta}{\zeta^2} \, \psi ,
+\end{align*}
+where we have used $\mathcal{D}_2^- - \mathcal{D}_0^+ = - 2\mathcal{K}/\Delta + 2\Delta'/\Delta$.
+
+\emph{Angular part of $\mathcal{O}_0$.} By (\ref{e:teu:spin_zeta}), $\pi - 4\alpha = - 3\pi + 4\bar\beta = ( 2\cot\th - 3\mathrm{i}a\sin\th/\zeta ) / ( \sqrt{2} \, \zeta )$ and, since $\bar\alpha = \bar\pi - \beta$,
+$\bar\pi - \bar\alpha - 3\beta - 4\tau = - 2\beta - 4\tau = ( - \cot\th + 4\mathrm{i}a\sin\th/\zeta ) / ( \sqrt{2} \, \bar\zeta )$. Hence
+\[
+    \bar\delta + \pi - 4\alpha = \frac{1}{\sqrt{2} \, \zeta} \left( \mathcal{L}_2^- - \frac{3\mathrm{i}a\sin\th}{\zeta} \right) , \qquad
+    \delta + \bar\pi - \bar\alpha - 3\beta - 4\tau = \frac{1}{\sqrt{2} \, \bar\zeta} \left( \mathcal{L}_{-1}^+ + \frac{4\mathrm{i}a\sin\th}{\zeta} \right) .
+\]
+Since $\partial_\th ( 1/\zeta ) = - \mathrm{i}a\sin\th/\zeta^2$, we have $( \mathcal{L}_{-1}^+ + 4\mathrm{i}a\sin\th/\zeta ) ( H/\zeta ) = \zeta^{-1} ( \mathcal{L}_{-1}^+ + 3\mathrm{i}a\sin\th/\zeta ) H$ for any function $H$. Therefore
+\be \label{e:teu:angular_block_1}
+    \left( \delta + \bar\pi - \bar\alpha - 3\beta - 4\tau \right) \left( \bar\delta + \pi - 4\alpha \right) \psi = \frac{1}{2\rho^2} \left( \mathcal{L}_{-1}^+ + \frac{3\mathrm{i}a\sin\th}{\zeta} \right) \left( \mathcal{L}_2^- - \frac{3\mathrm{i}a\sin\th}{\zeta} \right) \psi .
+\ee
+By (\ref{e:teu:Leibniz}) and $\partial_\th ( \mathrm{i}a\sin\th/\zeta ) = \mathrm{i}a\cos\th/\zeta + a^2\sin^2\th/\zeta^2$,
+\begin{align*}
+    & \left( \mathcal{L}_{-1}^+ + \frac{3\mathrm{i}a\sin\th}{\zeta} \right) \left( \mathcal{L}_2^- - \frac{3\mathrm{i}a\sin\th}{\zeta} \right) \psi \\
+    & \qquad = \mathcal{L}_{-1}^+ \mathcal{L}_2^- \psi - \frac{3\mathrm{i}a\sin\th}{\zeta} \, \mathcal{L}_{-1}^+ \psi - 3 \left( \frac{\mathrm{i}a\cos\th}{\zeta} + \frac{a^2\sin^2\th}{\zeta^2} \right) \psi \\
+    & \qquad \quad + \frac{3\mathrm{i}a\sin\th}{\zeta} \, \mathcal{L}_2^- \psi + \frac{9a^2\sin^2\th}{\zeta^2} \, \psi \\
+    & \qquad = \mathcal{L}_{-1}^+ \mathcal{L}_2^- \psi - \frac{6\mathrm{i}a\sin\th}{\zeta} \, \mathcal{Q} \psi + \frac{6\mathrm{i}a\cos\th}{\zeta} \, \psi + \frac{6a^2\sin^2\th}{\zeta^2} \, \psi ,
+\end{align*}
+where we have used $\mathcal{L}_2^- - \mathcal{L}_{-1}^+ = - 2\mathcal{Q} + 3\cot\th$ and $\sin\th\cot\th = \cos\th$.
+
+\emph{Sum.} Let us subtract (\ref{e:teu:angular_block_1}) and $3\Psi_2\psi$ from (\ref{e:teu:radial_block_1}), and multiply the result by $2\rho^2$. Since $- 6\rho^2\Psi_2 = 6m\bar\zeta/\zeta^2$, we get
+\[
+    \begin{split}
+    2\rho^2 \, \mathcal{O}_0 \psi = & - \mathcal{D}_0^+ \Delta \, \mathcal{D}_2^- \psi - \mathcal{L}_{-1}^+ \mathcal{L}_2^- \psi + \frac{6}{\zeta} \left( \mathcal{K} + \mathrm{i}a\sin\th \, \mathcal{Q} \right) \psi \\
+    & + \left[ - \frac{3\Delta'}{\zeta} - \frac{6\mathrm{i}a\cos\th}{\zeta} + \frac{6 ( \Delta - a^2\sin^2\th ) + 6m\bar\zeta}{\zeta^2} \right] \psi .
+    \end{split}
+\]
+By (\ref{e:teu:K_Q}), the third term is $6 ( \rho^2/\zeta ) \, \partial_t\psi = 6 \bar\zeta \, \partial_t\psi$. As for the bracket, $\Delta - a^2\sin^2\th = \rho^2 - 2mr = \zeta\bar\zeta - m ( \zeta + \bar\zeta )$, so that $6 ( \Delta - a^2\sin^2\th ) + 6m\bar\zeta = 6\zeta\bar\zeta - 6m\zeta$ and the bracket is
+\[
+    \frac{1}{\zeta} \left[ - 6 (r-m) - 6\mathrm{i}a\cos\th + 6\bar\zeta - 6m \right] = \frac{6}{\zeta} \left[ - r - \mathrm{i}a\cos\th + \bar\zeta \right] = 0 .
+\]
+This establishes (\ref{e:teu:O0_reduced}).
+
+\emph{Radial part of $\mathcal{O}_4$.} Let $\Psi_4^{(1)} = \spr^4 \psi = \psi/\zeta^4$. First, by (\ref{e:teu:Leibniz}), $( D + 4\varepsilon - \spr ) ( \psi/\zeta^4 ) = ( \mathcal{D}_0^+ + 1/\zeta ) ( \psi/\zeta^4 ) = \zeta^{-4} ( \mathcal{D}_0^+ - 3/\zeta ) \psi$.
+Second, by (\ref{e:teu:spin_zeta}), $3\gamma - \bar\gamma + 4\mu + \bar\mu = 7\mu + \Delta'/(2\rho^2) = - 7\Delta/(2\rho^2\zeta) + \Delta'/(2\rho^2)$, hence
+\[
+    \Dk + 3\gamma - \bar\gamma + 4\mu + \bar\mu = - \frac{\Delta}{2\rho^2} \left( \mathcal{D}_0^- - \frac{\Delta'}{\Delta} + \frac{7}{\zeta} \right) = - \frac{\Delta}{2\rho^2} \left( \mathcal{D}_{-1}^- + \frac{7}{\zeta} \right) ,
+\]
+and $( \mathcal{D}_{-1}^- + 7/\zeta ) ( G/\zeta^4 ) = \zeta^{-4} ( \mathcal{D}_{-1}^- + 3/\zeta ) G$. Therefore, using $\mathcal{D}_{-1}^- ( \psi/\zeta ) = \zeta^{-1} \mathcal{D}_{-1}^- \psi - \psi/\zeta^2$ and $\mathcal{D}_0^+ - \mathcal{D}_{-1}^- = 2\mathcal{K}/\Delta + \Delta'/\Delta$,
+\begin{align*}
+    & \left( \Dk + 3\gamma - \bar\gamma + 4\mu + \bar\mu \right) \left( D + 4\varepsilon - \spr \right) \frac{\psi}{\zeta^4}
+    = - \frac{\Delta}{2\rho^2\zeta^4} \left( \mathcal{D}_{-1}^- + \frac{3}{\zeta} \right) \left( \mathcal{D}_0^+ - \frac{3}{\zeta} \right) \psi \\
+    & \qquad = - \frac{\Delta}{2\rho^2\zeta^4} \left[ \mathcal{D}_{-1}^- \mathcal{D}_0^+ \psi - \frac{3}{\zeta} \, \mathcal{D}_{-1}^- \psi + \frac{3}{\zeta^2} \, \psi + \frac{3}{\zeta} \, \mathcal{D}_0^+ \psi - \frac{9}{\zeta^2} \, \psi \right] \\
+    & \qquad = - \frac{1}{2\rho^2\zeta^4} \left[ \Delta \, \mathcal{D}_{-1}^- \mathcal{D}_0^+ \psi + \frac{6}{\zeta} \, \mathcal{K} \psi + \frac{3\Delta'}{\zeta} \, \psi - \frac{6\Delta}{\zeta^2} \, \psi \right] .
+\end{align*}
+
+\emph{Angular part of $\mathcal{O}_4$.} By (\ref{e:teu:spin_zeta}), $- \tau + 4\beta = ( 2\cot\th + \mathrm{i}a\sin\th/\zeta ) / ( \sqrt{2} \, \bar\zeta )$ and, with $\bar\tau = \mathrm{i}a\sin\th/(\sqrt{2}\rho^2)$ and $\alpha = \pi - \bar\beta$,
+$- \bar\tau + \bar\beta + 3\alpha + 4\pi = - \bar\tau - 2\bar\beta + 7\pi = ( - \cot\th - \mathrm{i}a\sin\th/\bar\zeta + 7\mathrm{i}a\sin\th/\zeta ) / ( \sqrt{2} \, \zeta )$. Hence
+\[
+    \begin{split}
+    & \delta - \tau + 4\beta = \frac{1}{\sqrt{2} \, \bar\zeta} \left( \mathcal{L}_2^+ + \frac{\mathrm{i}a\sin\th}{\zeta} \right) , \\
+    & \bar\delta - \bar\tau + \bar\beta + 3\alpha + 4\pi = \frac{1}{\sqrt{2} \, \zeta} \left( \mathcal{L}_{-1}^- - \frac{\mathrm{i}a\sin\th}{\bar\zeta} + \frac{7\mathrm{i}a\sin\th}{\zeta} \right) .
+    \end{split}
+\]
+Since $\partial_\th ( \zeta^{-4} ) = - 4\mathrm{i}a\sin\th \, \zeta^{-5}$ and $\partial_\th ( 1/\bar\zeta ) = \mathrm{i}a\sin\th/\bar\zeta^2$, we have, for any functions $\psi$ and $H$,
+\[
+    \begin{split}
+    & \left( \mathcal{L}_2^+ + \frac{\mathrm{i}a\sin\th}{\zeta} \right) \frac{\psi}{\zeta^4} = \frac{1}{\zeta^{4}} \left( \mathcal{L}_2^+ - \frac{3\mathrm{i}a\sin\th}{\zeta} \right) \psi , \\
+    & \left( \mathcal{L}_{-1}^- - \frac{\mathrm{i}a\sin\th}{\bar\zeta} + \frac{7\mathrm{i}a\sin\th}{\zeta} \right) \frac{H}{\bar\zeta\zeta^4} = \frac{1}{\bar\zeta\zeta^4} \left( \mathcal{L}_{-1}^- + \frac{3\mathrm{i}a\sin\th}{\zeta} \right) H .
+    \end{split}
+\]
+Therefore
+\[
+    \begin{split}
+    & \left( \bar\delta - \bar\tau + \bar\beta + 3\alpha + 4\pi \right) \left( \delta - \tau + 4\beta \right) \frac{\psi}{\zeta^4} \\
+    & \qquad = \frac{1}{2\rho^2\zeta^4} \left( \mathcal{L}_{-1}^- + \frac{3\mathrm{i}a\sin\th}{\zeta} \right) \left( \mathcal{L}_2^+ - \frac{3\mathrm{i}a\sin\th}{\zeta} \right) \psi .
+    \end{split}
+\]
+This is the expression (\ref{e:teu:angular_block_1}) with the superscripts $+$ and $-$ exchanged, i.e. with $\mathcal{Q}$ changed into $-\mathcal{Q}$; the same expansion, with now $\mathcal{L}_2^+ - \mathcal{L}_{-1}^- = 2\mathcal{Q} + 3\cot\th$, gives
+\[
+    \begin{split}
+    & \left( \mathcal{L}_{-1}^- + \frac{3\mathrm{i}a\sin\th}{\zeta} \right) \left( \mathcal{L}_2^+ - \frac{3\mathrm{i}a\sin\th}{\zeta} \right) \psi \\
+    & \qquad = \mathcal{L}_{-1}^- \mathcal{L}_2^+ \psi + \frac{6\mathrm{i}a\sin\th}{\zeta} \, \mathcal{Q} \psi + \frac{6\mathrm{i}a\cos\th}{\zeta} \, \psi + \frac{6a^2\sin^2\th}{\zeta^2} \, \psi .
+    \end{split}
+\]
+
+\emph{Sum.} Collecting the two parts and $- 3\Psi_2 \psi/\zeta^4$, and multiplying by $2\rho^2\zeta^4$,
+\[
+    \begin{split}
+    2\rho^2 \zeta^4 \, \mathcal{O}_4 \frac{\psi}{\zeta^4} = & - \Delta \, \mathcal{D}_{-1}^- \mathcal{D}_0^+ \psi - \mathcal{L}_{-1}^- \mathcal{L}_2^+ \psi - \frac{6}{\zeta} \left( \mathcal{K} + \mathrm{i}a\sin\th \, \mathcal{Q} \right) \psi \\
+    & + \left[ - \frac{3\Delta'}{\zeta} - \frac{6\mathrm{i}a\cos\th}{\zeta} + \frac{6 ( \Delta - a^2\sin^2\th ) + 6m\bar\zeta}{\zeta^2} \right] \psi .
+    \end{split}
+\]
+The bracket is the same as for $\mathcal{O}_0$ and vanishes; the third term is $- 6\bar\zeta \, \partial_t\psi$ by (\ref{e:teu:K_Q}). Since $\zeta^4 = \spr^{-4}$, this is (\ref{e:teu:O4_reduced}).
+\end{proof}
+
+\begin{proof}[Proof of the identities (\ref{e:teu:O_T})]
+\emph{Case $s=2$.} Let us expand the right-hand side of (\ref{e:teu:O0_reduced}). Since $\Delta \, \mathcal{D}_2^- \psi = \Delta \, \partial_r\psi - \mathcal{K}\psi + 2\Delta'\psi$ and $\Delta'' = 2$, we get, using (\ref{e:teu:comm_K}),
+\begin{align}
+    \mathcal{D}_0^+ \Delta \, \mathcal{D}_2^- \psi & = \der{}{r} \left( \Delta \der{\psi}{r} \right) - \mathcal{K} \der{\psi}{r} - 2r \der{\psi}{t} + 2\Delta' \der{\psi}{r} + 4\psi \nonumber \\
+    & \quad + \mathcal{K} \der{\psi}{r} - \frac{\mathcal{K}^2\psi}{\Delta} + \frac{2\Delta'}{\Delta} \, \mathcal{K}\psi \nonumber \\
+    & = \Delta^{-2} \der{}{r} \left( \Delta^3 \der{\psi}{r} \right) - \frac{\mathcal{K}^2\psi}{\Delta} + \frac{4(r-m)}{\Delta} \, \mathcal{K}\psi - 2r \der{\psi}{t} + 4\psi , \label{e:teu:DD_plus}
+\end{align}
+where we have used $\Delta^{-2} \partial_r ( \Delta^3 \partial_r\psi ) = \partial_r ( \Delta \, \partial_r\psi ) + 2\Delta' \partial_r\psi$. Similarly, since $\mathcal{L}_2^- \psi = \partial_\th\psi - \mathcal{Q}\psi + 2\cot\th \, \psi$ and $\partial_\th\cot\th = - 1/\sin^2\th$, (\ref{e:teu:comm_K}) gives
+\begin{align}
+    \mathcal{L}_{-1}^+ \mathcal{L}_2^- \psi = & \; \dder{\psi}{\th} - \mathcal{Q} \der{\psi}{\th} - \mathrm{i}a\cos\th \der{\psi}{t} + \frac{\mathrm{i}\cos\th}{\sin^2\th} \der{\psi}{\ph} + 2\cot\th \der{\psi}{\th} - \frac{2\psi}{\sin^2\th} \nonumber \\
+    & + \mathcal{Q} \der{\psi}{\th} - \mathcal{Q}^2\psi + 2\cot\th \, \mathcal{Q}\psi - \cot\th \der{\psi}{\th} + \cot\th \, \mathcal{Q}\psi - 2\cot^2\th \, \psi \nonumber \\
+    = & \; \frac{1}{\sin\th} \der{}{\th} \left( \sin\th \der{\psi}{\th} \right) - \mathcal{Q}^2\psi + 2\mathrm{i}a\cos\th \der{\psi}{t} + \frac{4\mathrm{i}\cos\th}{\sin^2\th} \der{\psi}{\ph} - \left( 2 + 4\cot^2\th \right) \psi , \label{e:teu:LL_plus}
+\end{align}
+where we have used $3\cot\th \, \mathcal{Q} = 3\mathrm{i}a\cos\th \, \partial_t + 3\mathrm{i} ( \cos\th/\sin^2\th ) \, \partial_\ph$ and $2/\sin^2\th + 2\cot^2\th = 2 + 4\cot^2\th$. Now, by (\ref{e:teu:def_KQ}),
+\be \label{e:teu:K2_Q2}
+    \frac{\mathcal{K}^2}{\Delta} + \mathcal{Q}^2 = \left[ \frac{(r^2+a^2)^2}{\Delta} - a^2\sin^2\th \right] \dder{}{t} + \frac{4mar}{\Delta} \, \frac{\partial^2}{\partial t \, \partial\ph} + \left[ \frac{a^2}{\Delta} - \frac{1}{\sin^2\th} \right] \dder{}{\ph} ,
+\ee
+the coefficient of the mixed derivative being $2a(r^2+a^2)/\Delta - 2a = 2a ( r^2 + a^2 - \Delta ) / \Delta = 4mar/\Delta$. Inserting (\ref{e:teu:DD_plus}), (\ref{e:teu:LL_plus}) and (\ref{e:teu:K2_Q2}) into (\ref{e:teu:O0_reduced}), we obtain
+\begin{align*}
+    2\rho^2 \, \mathcal{O}_0 \psi = & \; \left( \frac{\mathcal{K}^2}{\Delta} + \mathcal{Q}^2 \right) \psi - \Delta^{-2} \der{}{r} \left( \Delta^3 \der{\psi}{r} \right) - \frac{1}{\sin\th} \der{}{\th} \left( \sin\th \der{\psi}{\th} \right) \\
+    & - 4 \left[ \frac{a(r-m)}{\Delta} + \frac{\mathrm{i}\cos\th}{\sin^2\th} \right] \der{\psi}{\ph} + \left( 4\cot^2\th - 2 \right) \psi \\
+    & + \left[ - \frac{4(r-m)(r^2+a^2)}{\Delta} + 8r + 4\mathrm{i}a\cos\th \right] \der{\psi}{t} ,
+\end{align*}
+the coefficient of $\partial_t\psi$ resulting from $- 4(r-m)(r^2+a^2)/\Delta$ [term in $\mathcal{K}$ of (\ref{e:teu:DD_plus})], $2r$ [(\ref{e:teu:DD_plus})], $- 2\mathrm{i}a\cos\th$ [(\ref{e:teu:LL_plus})] and $6\bar\zeta = 6r + 6\mathrm{i}a\cos\th$. Since
+\be \label{e:teu:identity_r}
+    \frac{(r-m)(r^2+a^2)}{\Delta} - 2r = \frac{(r-m)(r^2+a^2) - r ( r^2 - 2mr + a^2 )}{\Delta} - r = \frac{m ( r^2 - a^2 )}{\Delta} - r ,
+\ee
+that coefficient is $- 4 [ m(r^2-a^2)/\Delta - r - \mathrm{i}a\cos\th ]$, and the right-hand side is exactly $\mathcal{T}_2\psi$ as given by (\ref{e:teu:def_T}) with $s=2$.
+
+\emph{Case $s=-2$.} We have
+\begin{align}
+    \Delta \, \mathcal{D}_{-1}^- \mathcal{D}_0^+ \psi & = \Delta \left( \der{}{r} - \frac{\mathcal{K}}{\Delta} - \frac{\Delta'}{\Delta} \right) \left( \der{\psi}{r} + \frac{\mathcal{K}\psi}{\Delta} \right) \nonumber \\
+    & = \Delta \dder{\psi}{r} + \mathcal{K} \der{\psi}{r} + 2r \der{\psi}{t} - \frac{\Delta'}{\Delta} \, \mathcal{K}\psi - \mathcal{K} \der{\psi}{r} - \frac{\mathcal{K}^2\psi}{\Delta} - \Delta' \der{\psi}{r} - \frac{\Delta'}{\Delta} \, \mathcal{K}\psi \nonumber \\
+    & = \Delta^{2} \der{}{r} \left( \Delta^{-1} \der{\psi}{r} \right) - \frac{\mathcal{K}^2\psi}{\Delta} - \frac{4(r-m)}{\Delta} \, \mathcal{K}\psi + 2r \der{\psi}{t} , \label{e:teu:DD_minus}
+\end{align}
+and $\mathcal{L}_{-1}^- \mathcal{L}_2^+ \psi$ is given by (\ref{e:teu:LL_plus}) with $\mathcal{Q}$ changed into $-\mathcal{Q}$, i.e. with the opposite signs for the terms in $\partial_t\psi$ and $\partial_\ph\psi$. Inserting into (\ref{e:teu:O4_reduced}),
+\begin{align*}
+    2\rho^2 \, \spr^{-4} \mathcal{O}_4 ( \spr^{4} \psi ) = & \; \left( \frac{\mathcal{K}^2}{\Delta} + \mathcal{Q}^2 \right) \psi - \Delta^{2} \der{}{r} \left( \Delta^{-1} \der{\psi}{r} \right) - \frac{1}{\sin\th} \der{}{\th} \left( \sin\th \der{\psi}{\th} \right) \\
+    & + 4 \left[ \frac{a(r-m)}{\Delta} + \frac{\mathrm{i}\cos\th}{\sin^2\th} \right] \der{\psi}{\ph} + \left( 4\cot^2\th + 2 \right) \psi \\
+    & + \left[ \frac{4(r-m)(r^2+a^2)}{\Delta} - 8r - 4\mathrm{i}a\cos\th \right] \der{\psi}{t} ,
+\end{align*}
+which, by (\ref{e:teu:identity_r}), is $\mathcal{T}_{-2}\psi$.
+
+\emph{Case $s=0$.} By (\ref{e:npf:metric_tetrad}) and the scalar products of the tetrad vectors, the inverse metric is $g^{\mu\nu} = - \ell^\mu k^\nu - k^\mu \ell^\nu + m^\mu \bar{m}^\nu + \bar{m}^\mu m^\nu$. With the components (\ref{e:npf:Kinnersley}) of the Kinnersley tetrad, this yields
+$g^{tt} = - [ (r^2+a^2)^2/\Delta - a^2\sin^2\th ] / \rho^2$, $g^{t\ph} = - a(r^2+a^2)/(\rho^2\Delta) + a/\rho^2 = - 2mar/(\rho^2\Delta)$, $g^{\ph\ph} = [ 1/\sin^2\th - a^2/\Delta ] / \rho^2$, $g^{rr} = \Delta/\rho^2$, $g^{\th\th} = 1/\rho^2$,
+all the other components being zero, in agreement with \IEq{e:ker:inv_met_BL}. Since $\sqrt{-g} = \rho^2\sin\th$ (\ISec{s:ker:Kerr_solution}), the d'Alembertian $\Box_{\w{g}}\Phi = (-g)^{-1/2} \, \partial_\mu ( \sqrt{-g} \, g^{\mu\nu} \partial_\nu\Phi )$ is
+\[
+    \rho^2 \, \Box_{\w{g}}\Phi = \rho^2 \left( g^{tt} \dder{\Phi}{t} + 2 g^{t\ph} \frac{\partial^2\Phi}{\partial t \, \partial\ph} + g^{\ph\ph} \dder{\Phi}{\ph} \right) + \der{}{r} \left( \Delta \der{\Phi}{r} \right) + \frac{1}{\sin\th} \der{}{\th} \left( \sin\th \der{\Phi}{\th} \right) ,
+\]
+which is $- \mathcal{T}_0\Phi$.
+\end{proof}
+The main intermediate formulas of the two preceding proofs have been checked by computer algebra as well; they are listed in Sec.~\ref{s:teu:computer}.
+
+\begin{remark}
+The expressions (\ref{e:teu:O0_reduced})-(\ref{e:teu:O4_reduced}) are, up to the conventions, the forms of the Teukolsky equations used by Chandrasekhar \cite{Chand83}. They exhibit a striking symmetry between the radial and the angular variables, which will be exploited in Sec.~\fwdref{s:teu:TS}{7.7}.
+\end{remark}
+
+\subsection{First properties}
+
+The Teukolsky equation is a linear wave equation with complex coefficients for a single complex function. Let us list its main features.
+\begin{itemize}
+\item \emph{Principal part.} The terms of second order of $\mathcal{T}_s$ do not depend on $s$: by (\ref{e:teu:O_T}) for $s=0$, they are those of $-\rho^2 \, \Box_{\w{g}}$. The Teukolsky equation is thus a wave equation on the Kerr spacetime, with the same characteristics --- the null hypersurfaces --- as the scalar wave equation;
+the spin enters only through first-order terms, whose coefficients are complex, and a real term of order zero (for $s = 0$, all the coefficients are real).
+\item \emph{Other spins.} We have derived the master equation for $s=\pm 2$ and $s=0$. It also governs the test electromagnetic field ($s=\pm 1$, with $\psi^{[1]} = \phi_0$ and $\psi^{[-1]} = \spr^{-2}\phi_2$, where $\phi_0$ and $\phi_2$ are the extreme Newman-Penrose components of the field tensor)
+and the massless neutrino field ($s=\pm 1/2$)\stated\ \cite{Teuko73}.
+\item \emph{Non-rotating limit.} For $a=0$, (\ref{e:teu:master}) is the \emph{Bardeen-Press equation} \cite{BardeP73}; its angular part is the operator whose eigenfunctions are the spin-weighted spherical harmonics ${}_{s}Y_{\ell\mm}$ (Sec.~\ref{s:swh:sYlm}).
+We have checked, for $\ell\in\{2,3,5\}$, that the perturbed Weyl scalars (\ref{e:psc:dPsi4})-(\ref{e:psc:dPsi0}) obtained in Chap.~\ref{s:psc} from the Regge-Wheeler and Zerilli functions are solutions of it (Sec.~\ref{s:teu:computer}), which provides an independent verification of the non-rotating limit, for both signs of $s$: the formulas of Chap.~\ref{s:psc} were obtained from the linearized Riemann tensor in the Regge-Wheeler gauge, without any recourse to the Newman-Penrose equations.
+\item \emph{Singular coefficients.} The coefficients of $\mathcal{T}_s$ are singular at $\Delta=0$, i.e. on the horizons, and on the rotation axis. The first singularity reflects those of the Boyer-Lindquist coordinates and of the Kinnersley tetrad on the horizon (Remark~\ref{r:npf:Kinnersley_singular});
+the second one is that of the tetrad vector $\w{m}$ on the axis, as for the spin-weighted functions on the sphere (Appendix~\ref{s:swh}). Both will be dealt with in the next sections.
+\item \emph{No positive conserved energy.} In contrast with the Regge-Wheeler equation, the Teukolsky equation for $s\neq 0$ does not yield a conserved energy by the multiplier computation of Sec.~\ref{s:stb:bounded}: because of the complex first-order terms, multiplying it by $\partial_t\bar\psi$ and taking the real part does not produce a divergence, and this is already so for $a=0$. No positive conserved energy quadratic in $\psi^{[s]}$ and its first derivatives is known.
+Conserved quantities do exist for the underlying fields (the energy of the Maxwell field with respect to $\wpar_t$, the canonical energy of Sec.~\ref{s:cst:canonical} for gravitational perturbations), but for $a\neq 0$ their densities are not positive in the ergoregion, where $\wpar_t$ is spacelike; this is true even for $s=0$.
+This lack of positivity is the root of the phenomenon of superradiance and makes the question of the stability of the Kerr black hole much more delicate than that of the Schwarzschild black hole (Chap.~\fwdref{s:sup}{8}).
+\end{itemize}
+
+\subsection{Separation of variables}
+
+The coefficients of $\mathcal{T}_s$ do not depend on $t$ and $\ph$, as a consequence of the stationarity and axisymmetry of the Kerr metric and of the invariance of the Kinnersley tetrad under the corresponding isometries. One may therefore look for solutions of the form $\mathrm{e}^{-\mathrm{i}\omega t} \mathrm{e}^{\mathrm{i}\mm\ph} \times ( \mbox{function of}\ (r,\th) )$, with $\omega\in\mathbb{C}$ and, for integer $s$ --- the only case considered in what follows ---, $\mm\in\mathbb{Z}$ (the condition for the perturbation to be single-valued, cf. Appendix~\ref{s:swh}).
+The surprise is that the dependence on $r$ and $\th$ separates as well.
+
+\begin{tprop}{separation of the Teukolsky equation}{teu:separation}
+Let $\omega\in\mathbb{C}$ and $\mm\in\mathbb{Z}$, and let $R$ and $S$ be two functions of $r$ and $\th$ respectively. Then
+\be \label{e:teu:separation}
+    \mathcal{T}_s \left[ \mathrm{e}^{-\mathrm{i}\omega t} \mathrm{e}^{\mathrm{i}\mm\ph} R(r) \, S(\th) \right] = - \mathrm{e}^{-\mathrm{i}\omega t} \mathrm{e}^{\mathrm{i}\mm\ph} \left[ S \; \mathcal{R}_s R + R \; \mathcal{S}_s S \right] ,
+\ee
+where, for an arbitrary constant $\lambda$ and with $K := (r^2+a^2) \, \omega - a\mm$ and $A := \lambda + 2a\mm\omega - a^2\omega^2$,
+\begin{align}
+    \mathcal{R}_s R & := \Delta^{-s} \derd{}{r} \left( \Delta^{s+1} \derd{R}{r} \right) + \left[ \frac{K^2 - 2\mathrm{i}s(r-m) K}{\Delta} + 4\mathrm{i}s\omega r - \lambda \right] R , \label{e:teu:radial_op} \\
+    \mathcal{S}_s S & := \frac{1}{\sin\th} \derd{}{\th} \left( \sin\th \, \derd{S}{\th} \right) \nonumber \\
+    & \quad + \left[ a^2\omega^2\cos^2\th - 2a\omega s\cos\th - \frac{( \mm + s\cos\th )^2}{\sin^2\th} + s + A \right] S . \label{e:teu:angular_op}
+\end{align}
+Consequently, $\mathrm{e}^{-\mathrm{i}\omega t} \mathrm{e}^{\mathrm{i}\mm\ph} R(r) \, S(\th)$ is a solution of the Teukolsky equation whenever $R$ and $S$ obey, for some constant $\lambda$, the \defin{radial Teukolsky equation}\index{Teukolsky!radial equation} and the \defin{angular Teukolsky equation}\index{Teukolsky!angular equation}
+\be \label{e:teu:radial_angular}
+    \encadre{ \mathcal{R}_s R = 0 } \qand \encadre{ \mathcal{S}_s S = 0 } .
+\ee
+\end{tprop}
+\begin{proof}
+On a function of the form $\mathrm{e}^{-\mathrm{i}\omega t} \mathrm{e}^{\mathrm{i}\mm\ph} R(r) S(\th)$, $\partial_t$ and $\partial_\ph$ act as the multiplications by $-\mathrm{i}\omega$ and $\mathrm{i}\mm$. Each term of (\ref{e:teu:def_T}) then depends either on $r$ only or on $\th$ only, apart from the factors $R$ and $S$. The terms depending on $r$ are
+\[
+    \begin{split}
+    & \left[ - \frac{(r^2+a^2)^2\omega^2}{\Delta} + \frac{4mar\mm\omega}{\Delta} - \frac{a^2\mm^2}{\Delta} - \frac{2\mathrm{i}sa(r-m)\mm}{\Delta} + 2\mathrm{i}s\omega \left( \frac{m(r^2-a^2)}{\Delta} - r \right) \right] R \\
+    & \qquad - \Delta^{-s} \derd{}{r} \left( \Delta^{s+1} \derd{R}{r} \right) .
+    \end{split}
+\]
+Since $K^2 = (r^2+a^2)^2\omega^2 - 2a\mm\omega (r^2+a^2) + a^2\mm^2$ and $4mar = 2a (r^2+a^2) - 2a\Delta$, the first three terms of the bracket are $- K^2/\Delta - 2a\mm\omega$. Since $m (r^2-a^2) = (r-m)(r^2+a^2) - r\Delta$, the last two are $2\mathrm{i}s (r-m) K/\Delta - 4\mathrm{i}s\omega r$.
+The terms depending on $r$ are thus $- \mathcal{R}_s R - ( \lambda + 2a\mm\omega ) R$. The terms depending on $\th$ are
+\[
+    \left[ a^2\omega^2\sin^2\th + \frac{\mm^2}{\sin^2\th} + \frac{2s\mm\cos\th}{\sin^2\th} + 2a\omega s\cos\th + s^2\cot^2\th - s \right] S - \frac{1}{\sin\th} \derd{}{\th} \left( \sin\th \, \derd{S}{\th} \right) ,
+\]
+i.e., using $\sin^2\th = 1-\cos^2\th$ and $\mm^2 + 2s\mm\cos\th + s^2\cos^2\th = ( \mm+s\cos\th )^2$, $- \mathcal{S}_s S + ( A + a^2\omega^2 ) S$. Adding the two contributions, the constants cancel: $- ( \lambda + 2a\mm\omega ) + A + a^2\omega^2 = 0$.
+\end{proof}
+For $a\omega = 0$, the angular equation is the equation (\ref{e:swh:ODE_theta}) obeyed by the $\th$-dependent part of the spin-weighted spherical harmonics ${}_{s}Y_{\ell\mm}$, with $A = (\ell-s)(\ell+s+1)$ and $\ell\geq\max(|\mm|,|s|)$; we shall see that these are the only values of $A$ for which it admits solutions regular at both $\th=0$ and $\th=\pi$.
+For $a\omega = 0$, $\lambda = A$. The symbol $\lambda$ denotes from now on the separation constant, and no longer the spin coefficient (\ref{e:npf:def_spin_coef}), which vanishes on the background; for $a\omega\neq 0$, the regular solutions of the angular equation define the \emph{spin-weighted spheroidal harmonics}.
+The study of the two ordinary differential equations (\ref{e:teu:radial_angular}) --- existence and properties of the spheroidal harmonics, behaviour of the radial functions at the horizon and at infinity, boundary conditions, relations between the solutions for $s$ and $-s$ --- is the subject of the following sections.
+
+\begin{remark}
+The separability in $r$ and $\th$ is not explained by the isometries of the Kerr metric, which account only for the dependence on $t$ and $\ph$. As for the separability of the Hamilton-Jacobi equation of the geodesics (\IChap{s:gek}), it is related to the existence of the Killing tensor of the Kerr metric (Sec.~\ref{s:npf:hidden_sym}); we shall return to this point at the end of the chapter.
+\end{remark}
+
+\section{Computer algebra checks} \label{s:teu:computer}
+
+The computations of this chapter are checked by the Python script \texttt{teu\_check.py} (SymPy), available with the sources of these notes. Identities between differential operators with coefficients independent of $t$ and $\ph$ are tested on functions of the form $\mathrm{e}^{-\mathrm{i}\omega t} \mathrm{e}^{\mathrm{i}\mm\ph} R(r) S(\th)$,
+all of $\omega$, $\mm$, $r$, $m$, $a$ and the values of $R$, $S$ and of their derivatives being kept as independent symbols. (An operator of order two in $(t,\ph)$ that vanishes on all these functions vanishes identically, its coefficients being recovered as those of the monomials in $\omega$, $\mm$ and the derivatives of $R$ and $S$.)
+With $\cos\th$ and $\sin\th$ replaced by two symbols $x$ and $y$, each expression is a rational function of all these symbols, and the script checks that its numerator vanishes modulo $x^2 + y^2 - 1$: the tests are exact. Deliberately wrong variants of the identities (\ref{e:teu:O_T}) are rejected, as they should. The script
+\begin{itemize}
+\item checks the four commutation relations (\ref{e:npf:commutators}) and the relations (\ref{e:npf:type_D_Bianchi}) for the Kinnersley tetrad and the spin coefficients (\ref{e:npf:Kerr_spin_coef});
+\item checks the identity (\ref{e:teu:commutator}) and its primed version on the Kerr background, with symbolic $p$ and $q$;
+\item checks the three identities (\ref{e:teu:O_T}) directly from the definitions of $\mathcal{O}_0$, $\mathcal{O}_4$ and $\Box_{\w{g}}$, as well as the following formulas of Sec.~\ref{s:teu:proof_master}: (\ref{e:teu:comm_K}), (\ref{e:teu:K_Q}), (\ref{e:teu:tetrad_ops}), (\ref{e:teu:spin_zeta}), the first and last expressions of the radial and angular parts of $\mathcal{O}_0$ and $\mathcal{O}_4$ [including (\ref{e:teu:radial_block_1}) and (\ref{e:teu:angular_block_1})], the vanishing of the bracket in the two sums, (\ref{e:teu:O0_reduced}), (\ref{e:teu:O4_reduced}), (\ref{e:teu:DD_plus}), (\ref{e:teu:LL_plus}), (\ref{e:teu:K2_Q2}), (\ref{e:teu:identity_r}), (\ref{e:teu:DD_minus}) and the inverse metric;
+\item checks the separation formula (\ref{e:teu:separation}) for $s\in\{ 0,\pm 1,\pm 2 \}$, with a symbolic separation constant;
+\item checks that, for $a=0$, the radial parts of the perturbed Weyl scalars (\ref{e:psc:dPsi0}) and (\ref{e:psc:dPsi4}) of Chap.~\ref{s:psc}, for both parities, obey the radial equations deduced from (\ref{e:teu:def_T}) with $s=2$ and $s=-2$ (after multiplication by $r^4$ in the second case), the angular operator being replaced by its eigenvalue $(\ell-s)(\ell+s+1)$ on ${}_{s}Y_{\ell\mm}$;
+this check is performed for $(m,\ell)\in\{ (1,2), (3/2,3), (1,5) \}$, $r$ being symbolic.
+\end{itemize}

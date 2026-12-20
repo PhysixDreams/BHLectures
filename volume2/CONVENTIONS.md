@@ -108,3 +108,11 @@
 - W_Σ, 𝓔_Σ as in Chap. 2; 𝓔 = Σ (ℓ+2)!/[32π(ℓ−2)!] (E[Ψ_odd] + E[Ψ_even]).
 - Schwarzschild–AdS: F := 1 − 2m/r + r²/L² (L = AdS radius, only in Sec. s:cst:AdS), r₊, κ = (1 + 3r₊²/L²)/(2r₊), tortoise x := −∫_r^∞ dr'/F ∈ (−∞, 0), 𝗀(r), 𝖦₀(r), 𝗁(r) := F/r², b_c; conformally coupled scalar field μ² = −2/L²; Dirichlet condition ψ(t,0) = 0.
 - Chapter numbering: plan chapters 6–20 are now 7–21.
+
+## Chapter 7 (teu) — the Teukolsky equation
+- Perturbations are written Q⁽¹⁾ in this chapter (= δQ of Chaps. 2–6), because δ is the NP derivative along m; 𝒪₀, 𝒪₄: decoupled operators of e:teu:Psi0, e:teu:Psi4.
+- ρ² := r² + a²cos²θ (Vol. 1) vs spin coefficient ϱ (`\spr`); ζ := r − ia cosθ, ϱ = −1/ζ, ρ² = ζζ̄.
+- Teukolsky operator 𝒯_s (e:teu:def_T), sign such that 𝒯₀ = −ρ²□; master fields ψ^[2] = Ψ₀⁽¹⁾, ψ^[−2] = ϱ⁻⁴Ψ₄⁽¹⁾, ψ^[0] = Φ (ψ^[1] = φ₀, ψ^[−1] = ϱ⁻²φ₂ stated).
+- 𝒦 := (r²+a²)∂_t + a∂_φ, 𝒬 := ia sinθ ∂_t + (i/sinθ)∂_φ; 𝒟_n^± := ∂_r ± 𝒦/Δ + nΔ'/Δ, ℒ_n^± := ∂_θ ± 𝒬 + n cotθ (Δ' = 2(r−m)); D = 𝒟₀⁺, △ = −(Δ/2ρ²)𝒟₀⁻, δ = ℒ₀⁺/(√2 ζ̄), δ̄ = ℒ₀⁻/(√2 ζ).
+- Modes e^{−iωt}e^{i𝗆φ}R(r)S(θ); K := (r²+a²)ω − a𝗆; separation constant λ (Teukolsky's), A := λ + 2a𝗆ω − a²ω² (= (ℓ−s)(ℓ+s+1) at aω = 0); radial and angular operators ℛ_s, 𝒮_s (e:teu:radial_op, e:teu:angular_op). From Sec. 7.4 on, λ is the separation constant, not the spin coefficient.
+
