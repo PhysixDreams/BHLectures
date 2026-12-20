@@ -10,7 +10,7 @@ Volume 2, Chapter 7 (teu), Section "Hidden symmetry: the Carter operator": symbo
  4. s = 0: K_0 Phi = nabla_a (K^{ab} nabla_b Phi), with K the Walker-Penrose Killing tensor built from the Kinnersley tetrad;
     rho^2 Box = - T_0;  Killing equation for K (in the form of the conservation of K^{ab} p_a p_b along geodesics: Poisson bracket).
 
-Run:  python3 teu_check6.py      (about 7 min, mostly for the commutator on an arbitrary function and for item 4a)
+Run:  python3 teu_check6.py      (about 5 min, mostly for the commutator on an arbitrary function)
 """
 import time
 import sympy as sp
@@ -119,86 +119,65 @@ bad = lambda f: (a**2 * x**2 * T_r(f) + r**2 * T_th(f)) / rho2
 assert val(H(Carter(Et)) - Carter(H(Et))) < 1e-25 and val(H(bad(Et)) - bad(H(Et))) > 1e-3
 print("3. T^r, T^theta and K_s on separated functions (eigenvalue -lambda): OK  (%d s)" % (time.time() - T0))
 
-# 4. s = 0: geometric form.  Coordinates (t, r, theta, phi) -> here (t, r, x, phi) with x = cos(theta).
-th = sp.Symbol('theta', positive=True)
-X = (t, r, th, ph)
-st, ct = sp.sin(th), sp.cos(th)
-rho2t = r**2 + a**2 * ct**2
-ell = sp.Matrix([(r**2 + a**2) / Dl, 1, 0, a / Dl])
-kk = sp.Matrix([(r**2 + a**2), -Dl, 0, a]) / (2 * rho2t)
-mm = sp.Matrix([I * a * st, 0, 1, I / st]) / (sp.sqrt(2) * (r + I * a * ct))
-mb = mm.conjugate()
-ginv = (-(ell * kk.T + kk * ell.T) + mm * mb.T + mb * mm.T).applyfunc(sp.simplify)
-Kup = (a**2 * ct**2 * (ell * kk.T + kk * ell.T) + r**2 * (mm * mb.T + mb * mm.T)).applyfunc(sp.simplify)
-# metric
+# 4. s = 0: geometric form, in the coordinates (t, r, x = cos(theta), phi); y := sin(theta) = sqrt(1 - x^2);
+#    d/dtheta = - y d/dx; components along d/dx = - y * (components along d/dtheta); sqrt(-g) = rho^2 in these coordinates.
+y = sp.sqrt(sin2)
+Y = (t, r, x, ph)
+zb = r + I * a * x                                               # conj(zeta)
+ell = sp.Matrix([(r**2 + a**2) / Dl, 1, 0, a / Dl])              # Kinnersley tetrad
+kk = sp.Matrix([(r**2 + a**2), -Dl, 0, a]) / (2 * rho2)
+mm = sp.Matrix([I * a * y, 0, -y, I / y]) / (sp.sqrt(2) * zb)
+mb = sp.Matrix([-I * a * y, 0, -y, -I / y]) / (sp.sqrt(2) * (r - I * a * x))
+
+
+def msimp(M_):
+    return M_.applyfunc(lambda e: sp.factor(sp.radsimp(sp.expand(sp.together(e)))))
+
+
+ginv = msimp(-(ell * kk.T + kk * ell.T) + mm * mb.T + mb * mm.T)
+Kup = msimp(a**2 * x**2 * (ell * kk.T + kk * ell.T) + r**2 * (mm * mb.T + mb * mm.T))
+# Kerr metric in the coordinates (t, r, x, phi): g_xx = rho^2/(1 - x^2)
 gdd = sp.zeros(4, 4)
-gdd[0, 0] = -(1 - 2 * m * r / rho2t)
-gdd[0, 3] = gdd[3, 0] = -2 * a * m * r * st**2 / rho2t
-gdd[1, 1] = rho2t / Dl
-gdd[2, 2] = rho2t
-gdd[3, 3] = (r**2 + a**2 + 2 * a**2 * m * r * st**2 / rho2t) * st**2
-assert (ginv * gdd).applyfunc(sp.simplify) == sp.eye(4)
-# K^{ab} = g^{ac} g^{bd} K_{cd} with the covariant tensor of Volume 1:  K = (r^2+a^2)(k ell + ell k)_{V1} + r^2 g = rho^2 (ell k + k ell) + r^2 g
+gdd[0, 0] = -(1 - 2 * m * r / rho2)
+gdd[0, 3] = gdd[3, 0] = -2 * a * m * r * sin2 / rho2
+gdd[1, 1] = rho2 / Dl
+gdd[2, 2] = rho2 / sin2
+gdd[3, 3] = (r**2 + a**2 + 2 * a**2 * m * r * sin2 / rho2) * sin2
+assert msimp(ginv * gdd) == sp.eye(4)
+assert sp.simplify(gdd.det() + rho2**2) == 0
+# K^{ab} = g^{ac} g^{bd} K_{cd} with the covariant tensor of Volume 1:  K = (r^2+a^2)(k ell + ell k)_{V1} + r^2 g
 # principal null vectors of Volume 1 (k ingoing, ell outgoing; k.ell = - rho^2/(r^2+a^2))
 k1 = sp.Matrix([(r**2 + a**2) / Dl, -1, 0, a / Dl])
 l1 = sp.Matrix([sp.Rational(1, 2), Dl / (2 * (r**2 + a**2)), 0, a / (2 * (r**2 + a**2))])
-assert sp.simplify((k1.T * gdd * l1)[0] + rho2t / (r**2 + a**2)) == 0 and sp.simplify((k1.T * gdd * k1)[0]) == 0 and sp.simplify((l1.T * gdd * l1)[0]) == 0
+assert sp.simplify((k1.T * gdd * l1)[0] + rho2 / (r**2 + a**2)) == 0 and sp.simplify((k1.T * gdd * k1)[0]) == 0 and sp.simplify((l1.T * gdd * l1)[0]) == 0
 k1_d, l1_d = gdd * k1, gdd * l1
 Kdd = (r**2 + a**2) * (k1_d * l1_d.T + l1_d * k1_d.T) + r**2 * gdd
-assert (ginv * Kdd * ginv - Kup).applyfunc(sp.simplify) == sp.zeros(4, 4)
-Phi = sp.Function('Phi')(t, r, th, ph)
-sqrtg = rho2t * st
-dPhi = sp.Matrix([sp.diff(Phi, c) for c in X])
-box = sum(sp.diff(sqrtg * (ginv * dPhi)[i], X[i]) for i in range(4)) / sqrtg
-KPhi = sum(sp.diff(sqrtg * (Kup * dPhi)[i], X[i]) for i in range(4)) / sqrtg
-# the operators above, for s = 0, on a function of (t, r, theta, phi): substitute x = cos(theta)
+assert msimp(ginv * Kdd * ginv - Kup) == sp.zeros(4, 4)
+# components (K_contravariant):  rho^2 K = a^2 x^2 (-Delta d_r d_r + calK calK/Delta) + r^2 (d_theta d_theta + Qt Qt)
+calK = sp.Matrix([r**2 + a**2, 0, 0, a])
+Qt = sp.Matrix([a * y, 0, 0, 1 / y])
+dr_, dth_ = sp.Matrix([0, 1, 0, 0]), sp.Matrix([0, 0, -y, 0])
+P_r = -Dl * dr_ * dr_.T + calK * calK.T / Dl
+P_th = dth_ * dth_.T + Qt * Qt.T
+assert msimp(rho2 * Kup - (a**2 * x**2 * P_r + r**2 * P_th)) == sp.zeros(4, 4)
+assert msimp(rho2 * ginv - (P_th - P_r)) == sp.zeros(4, 4)
 G = sp.Function('G')(t, r, x, ph)
-
-
-def to_theta(expr):
-    """Expression in derivatives of G(t,r,x,phi) -> the same in terms of Phi(t,r,theta,phi), with x = cos(theta)."""
-    e = expr.subs(s, 0).doit()
-    # chain rule: G_x = - Phi_theta / sin, G_xx = (Phi_thth - cot Phi_th)/sin^2 ; mixed derivatives similarly
-    reps = {}
-    for d in e.atoms(sp.Derivative):
-        nx = sum(c for v, c in d.variable_count if v == x)
-        others = [(v, c) for v, c in d.variable_count if v != x]
-        base = Phi
-        if nx == 1:
-            base = -sp.diff(Phi, th) / st
-        elif nx == 2:
-            base = (sp.diff(Phi, th, 2) - ct / st * sp.diff(Phi, th)) / st**2
-        elif nx > 2:
-            raise ValueError
-        for v, c in others:
-            base = sp.diff(base, v, c)
-        reps[d] = base
-    return e.subs(reps).subs(G, Phi).subs(x, ct)
-
-
-assert sp.simplify(to_theta(T_r(G) + T_th(G)) + rho2t * box) == 0
-assert sp.simplify(to_theta(Carter(G)) - KPhi) == 0
-print("4a. rho^2 Box = -T_0 and K_0 Phi = nabla_a (K^{ab} nabla_b Phi): OK  (%d s)" % (time.time() - T0))
-# quadratic forms K^{ab} p_a p_b and g^{ab} p_a p_b
-p = sp.symbols('p_t p_r p_theta p_varphi', real=True)
-pv = sp.Matrix(p)
-Hg = (pv.T * ginv * pv)[0]
-HK = (pv.T * Kup * pv)[0]
-br_r = ((r**2 + a**2) * p[0] + a * p[3])**2 / Dl - Dl * p[1]**2
-br_th = p[2]**2 + (p[3] / st + a * st * p[0])**2
-assert sp.simplify(HK - (a**2 * ct**2 * br_r + r**2 * br_th) / rho2t) == 0
-assert sp.simplify(Hg - (br_th - br_r) / rho2t) == 0
-# Killing equation: {K^{ab} p_a p_b, g^{cd} p_c p_d} = 0 (Poisson bracket on the cotangent bundle) <=> nabla_(a K_bc) = 0.
-# The bracket is computed in the coordinates (t, r, x = cos(theta), phi), with p_theta = - sin(theta) p_x (canonical transformation).
-px = sp.Symbol('p_x', real=True)
-Y = (t, r, x, ph)
-q = (p[0], p[1], px, p[3])
-br_r_x = br_r
-br_th_x = sin2 * px**2 + p[3]**2 / sin2 + 2 * a * p[0] * p[3] + a**2 * sin2 * p[0]**2
-assert sp.simplify(sp.expand(br_th_x.subs(x, ct).subs(px, -p[2] / st) - br_th)) == 0
-HKx = (a**2 * x**2 * br_r_x + r**2 * br_th_x) / rho2
-Hgx = (br_th_x - br_r_x) / rho2
-PB = sum(sp.diff(HKx, Y[i]) * sp.diff(Hgx, q[i]) - sp.diff(HKx, q[i]) * sp.diff(Hgx, Y[i]) for i in range(4))
+dG = sp.Matrix([sp.diff(G, c) for c in Y])
+box = sum(sp.diff(rho2 * (ginv * dG)[i], Y[i]) for i in range(4)) / rho2
+KG = sum(sp.diff(rho2 * (Kup * dG)[i], Y[i]) for i in range(4)) / rho2
+assert zero((T_r(G) + T_th(G)).subs(s, 0) + rho2 * box)
+assert zero(Carter(G).subs(s, 0) - KG)
+print("4a. inverse metric, K^{ab} (tetrad form = Vol. 1 form = Eq. K_contravariant), rho^2 Box = -T_0, K_0 Phi = nabla_a (K^{ab} nabla_b Phi): OK  (%d s)" % (time.time() - T0))
+# quadratic forms and Killing equation: {K^{ab} p_a p_b, g^{cd} p_c p_d} = 0 (Poisson bracket) <=> nabla_(a K_bc) = 0
+q = sp.symbols('p_t p_r p_x p_varphi', real=True)
+qv = sp.Matrix(q)
+HK = sp.factor(sp.together((qv.T * Kup * qv)[0]))
+Hg = sp.factor(sp.together((qv.T * ginv * qv)[0]))
+PB = sum(sp.diff(HK, Y[i]) * sp.diff(Hg, q[i]) - sp.diff(HK, q[i]) * sp.diff(Hg, Y[i]) for i in range(4))
 assert sp.simplify(sp.numer(sp.together(PB))) == 0
-print("4b. K(p,p) and g(p,p) in terms of the two brackets; Poisson bracket {K(p,p), g(p,p)} = 0: OK  (%d s)" % (time.time() - T0))
+# Eq. (Carter_constant), with p_theta = - sin(theta) p_x, E = -p_t, L = p_phi
+En, Ln, pth = sp.symbols('E L p_theta', real=True)
+Kc = (a**2 * x**2 * (((r**2 + a**2) * En - a * Ln)**2 / Dl - Dl * q[1]**2) + r**2 * (pth**2 + (Ln / y - a * En * y)**2)) / rho2
+assert sp.simplify(HK.subs({q[0]: -En, q[3]: Ln, q[2]: -pth / y}) - Kc) == 0
+print("4b. Poisson bracket {K(p,p), g(p,p)} = 0; expression of K(p,p) in terms of E, L, p_r, p_theta: OK  (%d s)" % (time.time() - T0))
 print("ALL CHECKS PASSED  (%d s)" % (time.time() - T0))
