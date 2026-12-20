@@ -99,3 +99,4 @@
 - (stage 2) σ := (r−3m)/(3r²), ŵ (e:stb:w_hat) for s = ℓ = 0; Zerilli: φ := 𝖢₋ψ, F := 𝖢₊φ, y_p (e:stb:Zerilli_rep); Kruskal-type null coordinates û := −e^{−κu}, v̂ := e^{κv} (e:stb:Kruskal), V̂ (e:stb:wave_Kruskal), ψ̂; properties (R1)–(R3); near horizon: r₁, x₁, q (e:stb:def_q), Λ_b; far region: p = 3/2, r₂ = 20m, x₂, C_u (outgoing half-lines), P, Q, K (e:stb:rp_id), 𝒬, 𝒟.
 - Field: ‖A‖² := ∫∫|A|² dΩ dx, 𝓔[Φ] (e:stb:energy_field), Φ̃ := Φ − Δ_{S²}Φ, a_ℓ := 1 + ℓ(ℓ+1); harmonics written Y^{ℓ𝗆} as in Chap. 3.
 - Black string: ĝ = g + dz², ĥ = cos(kz)[A dt² + B dr² + K r² dΩ²], b := fB, coefficients 𝗉, 𝗊 (e:stb:GL_pq), K_reg, k_c, λ_c.
+- (stage 3, Sec. Decay rates) r₁ := 3m, r₂ := 20m, κ₁ := m/r₁²; Σ_τ = H_τ ∪ M_τ ∪ C_τ (e:stb:Sigma_tau), 𝒟(τ₁,τ₂), 𝒟'; 𝔼_T (e:stb:def_ET), N(τ) := ∫Λ² dr on H_τ, 𝔼 := 𝔼_T + N, S(τ), F_p(τ) (e:stb:def_Fp), 𝔇 := 𝔼(0) + F_{3/2}(0); C = generic constant depending on (m, s, ℓ); lengths in units of m in the estimates.

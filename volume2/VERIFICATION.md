@@ -175,6 +175,12 @@ Review 2 (Gregory–Laflamme subsection; independent derivation via δΓ and ind
 - GAPs: uniqueness of the sign change (scan added, range stated); generality of the ansatz (h_tr term treated and checked by script, ĥ_zA = 0 stated as a gauge choice); pure-gauge question (remark with proof added); r = 3m in the equivalence (continuity argument added).
 - Minor: positivity for r ≥ 2m, exact factor of δR_rz, scalar character of K, past horizon, attribution to Reall (reference added), unproved sentence on positivity replaced by a stated claim, "Computer checks" wording.
 
+## Chapter 5 (stage 3): script and review (20 Dec 2026)
+
+Script `sage/stb_check3.py` (3 s): fluxes of the energy and Morawetz currents through null lines (symbolic), algebra of the red-shift inequality, (rV)' + V/2 = r^{-1/2}(r^{3/2}V)'; evolutions for (2,2), (0,1), (0,0) with data non-vanishing at the bifurcation sphere: 𝔼_T non-increasing, integrated red-shift inequality, r^p inequalities (p = 3/2; cone part of the integrated energy with 40/9), 𝔼(1+τ)^{3/2} bounded (max at τ ≤ 21m); fitted late-time exponents of sup|ψ| on r ≤ 20m: −3.1 (ℓ = 0), −5.1 (ℓ = 1) (Price: −3, −5). The margins of the inequality tests are large (they test signs and structure, not constants); (E2) and the pointwise bounds are not tested numerically.
+
+Independent review (own SymPy scripts): all identities, flux orientations and constants (4, 16, 20, 9p/20, 40/9, exponents 3/2, 1/2, 3/4, 1/8) confirmed; no error. 20 findings addressed: decay "at fixed r" restricted to r ≤ 20m with the remark on r₂; p → 2 claim made precise (Hölder interpolation) ; statements on 𝔼_T and on the ℓ-dependence of C reworded; Price's law marked as stated for generic compactly supported data; truncation wording; |a| ≤ Ce in the cutoff step; horizon bound in terms of v; Zerilli proof simplified to a single global argument for φ_x (removing the need for φ_tt); "Computer checks" paragraph and script docstring corrected; script now uses data non-vanishing at the bifurcation sphere. Not changed: reuse of the letters C, 𝒟/𝔇, N/𝒩 (explained locally).
+
 ## Discrepancies with the literature
 - Goldberg et al. (1967), Eq. (3.1): our closed-form sum (A.x) has an extra factor (−1)^m (Condon–Shortley phase included in Y_ℓm here).
 - (Chapter 1: none — the 18 field equations, 8 Bianchi identities and 4 commutators coincide with the standard forms of Newman–Penrose/Chandrasekhar once κ → ϰ, ρ → ϱ, Δ → △, n → k, Λ → R/24)

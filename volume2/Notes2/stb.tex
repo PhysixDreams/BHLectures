@@ -17,7 +17,7 @@ One must also specify what ``tend to a stationary solution'' means. A perturbati
 linearized Kerr solutions. The correct statement is therefore that a perturbed Schwarzschild black hole settles down to a \emph{nearby Kerr black hole}, and this involves the choice of a suitable gauge.
 
 In this chapter, we establish what can be proved by elementary means for the master equations of Chap.~\ref{s:psc}, harmonic by harmonic: mode stability (Sec.~\ref{s:stb:mode}), uniform boundedness of the solutions (Sec.~\ref{s:stb:bounded}), boundedness of their derivatives up to the horizon thanks to the \emph{red-shift effect} (Sec.~\ref{s:stb:redshift})
-and decay of the local energy by means of a \emph{Morawetz estimate}, in which the photon sphere plays a distinguished role (Sec.~\ref{s:stb:Morawetz}). We then prove the boundedness of the solutions of the Regge-Wheeler equations whose initial data do not vanish near the bifurcation sphere, and their local decay (Sec.~\ref{s:stb:bifurcation}), and show, on the example of the scalar field, how to sum the estimates over the harmonics (Sec.~\ref{s:stb:field}). These three ingredients --- a conserved energy, the red shift at the horizon and the control of trapping --- are precisely those on which the modern proofs of linear and nonlinear stability are built;
+and decay of the local energy by means of a \emph{Morawetz estimate}, in which the photon sphere plays a distinguished role (Sec.~\ref{s:stb:Morawetz}). We then prove the boundedness and the local decay of the solutions whose initial data do not vanish near the bifurcation sphere (Sec.~\ref{s:stb:bifurcation}), establish decay rates for the energy and for the field, uniformly up to the horizon (Sec.~\ref{s:stb:rates}), and show, on the example of the scalar field, how to sum the estimates over the harmonics (Sec.~\ref{s:stb:field}). These three ingredients --- a conserved energy, the red shift at the horizon and the control of trapping --- are precisely those on which the modern proofs of linear and nonlinear stability are built;
 the corresponding theorems are stated in Sec.~\ref{s:stb:theorems}. Finally, Sec.~\ref{s:stb:instab} briefly describes, for comparison, some black-hole-like configurations that \emph{are} unstable.
 
 As in Chap.~\ref{s:qnm}, we set $x := r_*$ and consider the wave equation
@@ -389,7 +389,7 @@ where $|I|$ is the length of $I$; hence $\sup_I|\psi|\to 0$. The function $\psi_
 $\sup_I \psi_x^2 \leq ( |I|^{-1} + 1 ) \int_I ( \psi_x^2 + \psi_{xx}^2 ) \, \D x$, where $\psi_{xx} = \psi_{tt} + V\psi$, so that $\int_I \psi_{xx}^2 \, \D x \leq 2\int_I \psi_{tt}^2 \, \D x + 2\sup V^2 \int_I \psi^2 \, \D x$ tends to zero, by the first limit of (\ref{e:stb:decay}) applied to $\psi_t$ and to $\psi$.
 \end{proof}
 We have thus proved, by elementary means, the \emph{asymptotic stability} of each harmonic governed by a Regge-Wheeler equation: for initial data of compact support, the master function tends to zero at late times, uniformly on any bounded range of $x=r_*$. This qualitative statement is consistent with, and of course weaker than, Price's law (\ref{e:qnm:Price}), which gives the rate $t^{-(2\ell+3)}$.
-Quantitative decay rates can be derived from (\ref{e:stb:ILED}) by combining it with estimates in the far region, where the equation is close to that of flat spacetime; a flexible method to do so is the \emph{$r^p$-weighted energy method} of Dafermos and Rodnianski \cite{DaferR10}\stated.
+Quantitative decay rates are derived in Sec.~\ref{s:stb:rates}, by combining (\ref{e:stb:ILED}) with estimates in the far region, where the equation is close to that of flat spacetime, following the \emph{$r^p$-weighted energy method} of Dafermos and Rodnianski \cite{DaferR10}.
 
 \subsection{The Zerilli function} \label{s:stb:Zerilli}
 
@@ -666,6 +666,23 @@ Let $I = [a,b]$. Then $\psi_{xx} = \psi_{tt} + V\psi$ is bounded on $[0,+\infty)
 The same argument applied to $\psi_t$ shows that $\psi_{xt}$ is bounded there. The function $\mathcal{E}_I$ of the proof of Property~\ref{p:stb:decay} has therefore a bounded derivative; it is integrable on $[0,+\infty)$ by Lemma~\ref{p:stb:Morawetz_regular}. The rest of that proof applies without change, with Lemma~\ref{p:stb:Morawetz_regular} applied to $\psi_t$ as well.
 \end{proof}
 
+\begin{tprop}{Zerilli function for general data}{stb:Zerilli_regular}
+Let $\psi$ be a solution of (\ref{e:stb:wave_eq}) with $V = V^{\rm Z}_\ell$, $\ell\geq 2$, that is regular at the horizon and whose initial data vanish for $x$ large enough. Then $\psi$ is bounded on $[0,+\infty)\times\R$ and obeys the local decay (\ref{e:stb:decay}) on any bounded interval $I$.
+\end{tprop}
+\begin{proof}
+By (R1), the energy $E[\psi]$ is finite and conserved, and Lemma~\ref{p:stb:compact}, which holds for any positive potential, shows that $t\mapsto\psi(t,x)$ is bounded at each fixed $x$.
+The function $\varphi := \mathsf{C}_-\psi = -\psi_x + \mathsf{W}_\ell\psi$ is a solution of the Regge-Wheeler equation ($s=2$); it is regular at the horizon, by (\ref{e:stb:dt_dx_Kruskal}) and the smoothness of $\mathsf{W}_\ell$ as a function of $r$ [Eq.~(\ref{e:psc:def_W})], and its data vanish for $x$ large enough. So is $\varphi_t$.
+
+\emph{Boundedness of $F = \varphi_x + \mathsf{W}_\ell\varphi$.} By Property~\ref{p:stb:bounded_regular}, $\varphi$ and $\varphi_t$ are bounded on $[0,+\infty)\times\R$. So is $\varphi_x = 2\varphi_v - \varphi_t$: let $(t,x)$ be a point with $t\geq 0$ and let us integrate $\partial\varphi_v/\partial u = -V\varphi/4$ along the ingoing null line $v=\mathrm{const}$ through it, from its intersection with $\{ t=0 \}$, where $\varphi_v = ( \varphi_1+\varphi_0' )/2$, $\varphi_0$ and $\varphi_1$ denoting the initial data of $\varphi$:
+\[
+    | \varphi_v(t,x) | \leq \frac{1}{2} \sup_\R | \varphi_1+\varphi_0' | + \frac{1}{4} \sup|\varphi| \int V \, \D u \leq \frac{1}{2} \sup_\R | \varphi_1+\varphi_0' | + \frac{1}{2} \sup|\varphi| \int_\R V \, \D x ,
+\]
+since $\D u = 2 \, |\D x|$ along the line. The right-hand side is finite: $\varphi_1$ and $\varphi_0'$ are bounded by (R1) and $V$ is integrable.
+
+\emph{Conclusion.} At each fixed $x$, Lemma~\ref{p:stb:ODE} applies to $y := \psi(\cdot,x)$ and gives (\ref{e:stb:Zerilli_rep}), hence $| \psi(t,x) | \leq | \psi_0(x) | + 2\beta_\ell^{-2} \sup|F|$. Since $\psi_0$ is bounded on $\R$ (it has a limit for $x\to-\infty$ and vanishes for $x$ large), $\psi$ is bounded on $[0,+\infty)\times\R$; the boundedness of its transverse derivative $\Lambda$ then follows as in the last step of the proof of Property~\ref{p:stb:bounded_regular}.
+The local decay follows as in the proof of Property~\ref{p:stb:Zerilli}, with Property~\ref{p:stb:decay_regular} applied to $\varphi$ and $\varphi_t$ instead of Property~\ref{p:stb:decay}.
+\end{proof}
+
 \begin{remark}
 In the region $\{ t\geq 0, \ v\geq x_1 \}$, all the constants of the proof of Property~\ref{p:stb:bounded_regular} are explicit in terms of the energy, of the initial data and of the values of $\Lambda$ on a compact segment of the ingoing null line $v=x_1$. For $v\leq x_1$, i.e. near the bifurcation sphere, we have only invoked the continuity of $\hat\psi$ on a compact set.
 A quantitative bound there is obtained by estimating the solution of the regular equation (\ref{e:stb:wave_Kruskal}) in terms of its data on the segment $\hat{u} = -\hat{v}$, $0\leq\hat{v}\leq\mathrm{e}^{\kappa x_1}$, by Gr\"onwall-type arguments on this compact domain.
@@ -675,6 +692,222 @@ A quantitative bound there is obtained by estimating the solution of the regular
 The original proof of Kay and Wald \cite{KayW87} proceeds differently: it keeps the argument of Sec.~\ref{s:stb:bounded}, based on the auxiliary solution $\zeta$, and reduces the general case to that of data for which this argument applies, by exploiting the fact that the solution in the black hole exterior depends only on part of the data on a Cauchy surface of the maximally extended spacetime (\IChap{s:max}),
 as well as the discrete isometries of the latter. It yields a bound for the full field $\Phi$, and not only for each harmonic, but no control on the transverse derivatives.
 \end{remark}
+
+\section{Decay rates} \label{s:stb:rates}
+
+\subsection{Strategy}
+
+The decay statements obtained so far are qualitative. To get a \emph{rate}, one needs an energy that actually decreases to zero. This is not the case of the energy (\ref{e:stb:energy}) on the hypersurfaces $t=\mathrm{const}$, which is conserved:
+the energy radiated to infinity remains on these hypersurfaces forever, at larger and larger $x$, and so does the energy falling into the black hole, at more and more negative $x$, all the hypersurfaces $t=\mathrm{const}$ meeting at the bifurcation sphere.
+Following Dafermos and Rodnianski \cite{DaferR10}, we shall instead measure the energy on hypersurfaces that cross the future event horizon and reach future null infinity, so that the energy can leave through both ends.
+The argument combines all the tools introduced in this chapter: the energy identity, the Morawetz estimate, the red shift and the weighted estimate of Lemma~\ref{p:stb:rp}.
+
+Throughout this section, $V$ is a Regge-Wheeler potential ($s\in\{0,1,2\}$, $\ell\geq s$) and $\psi$ is a solution of (\ref{e:stb:wave_eq}) that is regular at the horizon (Definition~\ref{d:stb:regular}) and whose initial data vanish for $x$ large enough.
+We set $r_1 := 3m$ (the condition (\ref{e:stb:def_q}) plays no role in this section), $r_2 := 20m$, $x_1 := r_*(r_1)$, $x_2 := r_*(r_2)$ and $\kappa_1 := m/r_1^2$, and denote by $C$ any positive constant that depends only on $m$, $s$ and $\ell$; its value may change from line to line. As announced in Property~\ref{p:stb:Morawetz}, the lengths are understood in units of $m$ in the estimates.
+
+For $\tau\geq 0$, let $\Sigma_\tau := H_\tau\cup M_\tau\cup C_\tau$ be the union of the three pieces (cf. Fig.~\ref{f:stb:foliation})
+\be \label{e:stb:Sigma_tau}
+    \begin{split}
+    & H_\tau := \{ v = \tau + x_1 , \ x\leq x_1 \} , \qquad M_\tau := \{ t = \tau , \ x_1\leq x\leq x_2 \} , \\
+    & C_\tau := \{ u = \tau - x_2 , \ x\geq x_2 \} .
+    \end{split}
+\ee
+$H_\tau$ is an ingoing null half-line, which terminates on the future event horizon $\Hor$, and $C_\tau$ is the outgoing null half-line denoted by $C_{\tau-x_2}$ in Lemma~\ref{p:stb:rp}. On $H_\tau$, $t = \tau + x_1 - x\geq\tau$ and, on $C_\tau$, $t = \tau - x_2 + x\geq\tau$: $\Sigma_\tau$ lies in the region $t\geq\tau\geq 0$.
+For $0\leq\tau_1<\tau_2$, we denote by $\mathscr{D}(\tau_1,\tau_2)$ the region lying between $\Sigma_{\tau_1}$ and $\Sigma_{\tau_2}$, i.e. $\{ \tau_1+x_1\leq v\leq\tau_2+x_1 \}$ for $x\leq x_1$, $\{ \tau_1\leq t\leq\tau_2 \}$ for $x_1\leq x\leq x_2$ and $\{ \tau_1-x_2\leq u\leq\tau_2-x_2 \}$ for $x\geq x_2$.
+
+\begin{figure}
+\centerline{
+\begin{tikzpicture}[scale=0.85]
+\draw[thick] (0,0) -- (5,5) node[pos=0.45, above left] {$\Hor$};
+\draw[thick, dashed] (5,5) -- (10,0) node[pos=0.55, above right] {$\scri^+$};
+\draw (0,0) -- (10,0) node[pos=0.5, below] {$t=0$};
+\fill (0,0) circle (0.07) node[left] {$\mathscr{S}$};
+\draw (5,5) circle (0.07) node[above] {$i^+$};
+\draw (10,0) circle (0.07) node[right] {$i^0$};
+\draw[very thick, blue!70!black] (2.0,2.0) -- (2.9,1.1) -- (4.6,1.1) -- (6.75,3.25);
+\draw[very thick, blue!70!black] (3.2,3.2) -- (3.9,2.5) -- (5.0,2.5) -- (6.25,3.75);
+\node[right] at (6.8,3.0) {$\Sigma_{\tau_1}$};
+\node[right] at (6.3,3.95) {$\Sigma_{\tau_2}$};
+\node at (4.45,1.85) {$\mathscr{D}(\tau_1,\tau_2)$};
+\node[blue!70!black, below left] at (2.5,1.55) {$H_{\tau_1}$};
+\node[blue!70!black, below] at (3.75,1.1) {$M_{\tau_1}$};
+\node[blue!70!black, below right] at (5.6,2.1) {$C_{\tau_1}$};
+\end{tikzpicture}}
+\caption[]{\label{f:stb:foliation} \footnotesize
+Schematic conformal diagram of the region $t\geq 0$ of the black hole exterior, with two hypersurfaces $\Sigma_\tau = H_\tau\cup M_\tau\cup C_\tau$ [Eq.~(\ref{e:stb:Sigma_tau})]: the ingoing null piece $H_\tau$ reaches the future event horizon $\Hor$, the piece $M_\tau$ lies in the hypersurface $t=\tau$ and the outgoing null piece $C_\tau$ reaches future null infinity $\scri^+$.}
+\end{figure}
+
+\subsection{Energies and fluxes}
+
+All the identities used so far are of the form $\partial_t a + \partial_x b + c = 0$. Let us record how they are integrated on a domain of the $(t,x)$ plane bounded by segments of the three types that constitute $\Sigma_\tau$. By the divergence theorem, the integral of $c \, \D x \, \D t$ over the domain is the sum of the following contributions of the boundary segments, the first sign being relative to a segment in the past boundary of the domain and the second one to a segment in its future boundary:
+\be \label{e:stb:flux_rules}
+    \pm \int a \, \D x \ \ \mbox{for}\ t=\mathrm{const} ; \qquad \pm \int \frac{a-b}{2} \, \D v \ \ \mbox{for}\ u=\mathrm{const} ; \qquad \pm \int \frac{a+b}{2} \, \D u \ \ \mbox{for}\ v=\mathrm{const} .
+\ee
+Indeed, along $u=\mathrm{const}$, $t$ and $x$ increase together and $\D x = \D v/2$; along $v=\mathrm{const}$, $x$ decreases as $t$ increases and $|\D x| = \D u/2$. A segment $x=\mathrm{const}$ on the left (resp. right) of the domain contributes $+\int b \, \D t$ (resp. $-\int b \, \D t$).
+
+For the energy identity, $a = e := \frac{1}{2} ( \psi_t^2 + \psi_x^2 + V\psi^2 )$ and $b = -\psi_t\psi_x$, so that, with $\psi_v = \frac{1}{2} ( \psi_t+\psi_x )$ and $\psi_u = \frac{1}{2} ( \psi_t-\psi_x )$,
+\be \label{e:stb:flux_energy}
+    \frac{a-b}{2} = \psi_v^2 + \frac{V}{4} \psi^2 , \qquad \frac{a+b}{2} = \psi_u^2 + \frac{V}{4} \psi^2 .
+\ee
+The fluxes of the energy through null segments are non-negative. This leads us to define the energy of $\psi$ on $\Sigma_\tau$ by
+\be \label{e:stb:def_ET}
+    \mathbb{E}_{\rm T}(\tau) := \int_{H_\tau} \left( \psi_u^2 + \frac{V}{4} \psi^2 \right) \D u + \int_{M_\tau} e \, \D x + \int_{C_\tau} \left( \psi_v^2 + \frac{V}{4} \psi^2 \right) \D v .
+\ee
+On $H_\tau$, by (\ref{e:stb:def_Lambda}), $\psi_u = -f\Lambda/2$, and $\D u = 2 \, \D r/f$ at fixed $v$; hence $\psi_u^2 \, \D u = \frac{1}{2} f \Lambda^2 \, \D r$: as noticed in Sec.~\ref{s:stb:bounded}, this energy controls the transverse derivative $\Lambda$ only with the weight $f$, which vanishes on the horizon.
+We therefore introduce the \emph{non-degenerate} quantities
+\be \label{e:stb:def_N}
+    N(\tau) := \int_{2m}^{r_1} \Lambda(v,r)^2 \, \D r \Big|_{v=\tau+x_1} , \qquad \encadre{ \mathbb{E}(\tau) := \mathbb{E}_{\rm T}(\tau) + N(\tau) } ,
+\ee
+and, for the far region, the weighted fluxes
+\be \label{e:stb:def_Fp}
+    F_p(\tau) := \int_{C_\tau} r^p \, \psi_v^2 \, \D v \qquad (p\geq 0) .
+\ee
+By property (R2) of Sec.~\ref{s:stb:bifurcation}, $N(\tau)$ is finite. We have
+\be \label{e:stb:H_flux_N}
+    \int_{H_\tau} \left( \psi_u^2 + \frac{V}{4} \psi^2 \right) \D u \leq \frac{1}{2} N(\tau) + C \, S(\tau) , \qquad S(\tau) := \int_{2m}^{r_1} \psi(v,r)^2 \, \D r \Big|_{v=\tau+x_1} ,
+\ee
+since $V \, \D u = 2 (V/f) \, \D r$ and $V/f$ is bounded.
+
+\begin{tlemma}{basic estimates}{stb:basic}
+For all $0\leq\tau_1<\tau_2$,
+\begin{align}
+    & \mathbb{E}_{\rm T}(\tau_2) \leq \mathbb{E}_{\rm T}(\tau_1) \leq E[\psi] , \label{e:stb:E1} \\
+    & \int\!\!\!\int_{\mathscr{D}(\tau_1,\tau_2)} \frac{f}{r^4} \, \psi^2 \, \D x \, \D t + \int\!\!\!\int_{\mathscr{D}'(\tau_1,\tau_2)} \left( \psi_t^2 + \psi_x^2 + \psi^2 \right) \D x \, \D t \leq C \, \mathbb{E}_{\rm T}(\tau_1) , \label{e:stb:E2} \\
+    & N(\tau_2) + \frac{\kappa_1}{2} \int_{\tau_1}^{\tau_2} N(\tau) \, \D\tau \leq N(\tau_1) + C \, \mathbb{E}_{\rm T}(\tau_1) , \label{e:stb:E4} \\
+    & F_p(\tau_2) + \frac{9p}{20} \int_{\tau_1}^{\tau_2} F_{p-1}(\tau) \, \D\tau \leq F_p(\tau_1) + C \, \mathbb{E}_{\rm T}(\tau_1) \qquad \mbox{for}\ p\in\{ 1, 3/2 \} , \label{e:stb:E6} \\
+    & \int_{\tau_1}^{\tau_2} \mathbb{E}(\tau) \, \D\tau \leq C \left[ \mathbb{E}(\tau_1) + F_1(\tau_1) \right] , \label{e:stb:E5}
+\end{align}
+where $\mathscr{D}'(\tau_1,\tau_2)$ is the part of $\mathscr{D}(\tau_1,\tau_2)$ with $x_1-1\leq x\leq x_2+1$.
+\end{tlemma}
+
+\begin{proof}
+All the integrations are performed on the truncated domains $\mathscr{D}_{\rm tr} := \mathscr{D}(\tau_1,\tau_2)\cap\{ u\leq u_{\rm max}, \ v\leq v_{\rm max} \}$, with $u_{\rm max}$ and $v_{\rm max}$ large enough, which are compact subsets of the half-plane $t\geq 0$, where $\psi$ is smooth, and the limits $u_{\rm max}\to+\infty$, $v_{\rm max}\to+\infty$ are taken at the end.
+The boundary of $\mathscr{D}_{\rm tr}$ consists of parts of $\Sigma_{\tau_1}$ (past boundary), of $\Sigma_{\tau_2}$ (future boundary) and of two null segments in the future boundary, $\{ u=u_{\rm max} \}$ near the horizon and $\{ v=v_{\rm max} \}$ far away.
+
+\emph{Proof of (\ref{e:stb:E1}).} The energy identity integrated on $\mathscr{D}_{\rm tr}$ with the rules (\ref{e:stb:flux_rules})-(\ref{e:stb:flux_energy}) gives
+\be \label{e:stb:energy_id_D}
+    \mathbb{E}_{\rm T}^{\rm tr}(\tau_2) + \int_{u=u_{\rm max}} \left( \psi_v^2 + \frac{V}{4}\psi^2 \right) \D v + \int_{v=v_{\rm max}} \left( \psi_u^2 + \frac{V}{4}\psi^2 \right) \D u = \mathbb{E}_{\rm T}^{\rm tr}(\tau_1) ,
+\ee
+where the superscript ``tr'' indicates that the integrals (\ref{e:stb:def_ET}) are restricted to $u\leq u_{\rm max}$, $v\leq v_{\rm max}$. The two fluxes being non-negative, $\mathbb{E}_{\rm T}^{\rm tr}(\tau_2)\leq\mathbb{E}_{\rm T}(\tau_1)$ and, by monotone convergence, we get the first inequality of (\ref{e:stb:E1}).
+Moreover, (\ref{e:stb:energy_id_D}) shows that \emph{the energy fluxes through the two segments $u=u_{\rm max}$ and $v=v_{\rm max}$ are bounded by $\mathbb{E}_{\rm T}(\tau_1)$}.
+The same computation on the region lying between the hypersurface $t=0$ and $\Sigma_{\tau_1}$ gives $\mathbb{E}_{\rm T}(\tau_1)\leq E[\psi]$, the energy (\ref{e:stb:energy}), which is finite by (R1).
+
+\emph{Proof of (\ref{e:stb:E2}).} The Morawetz identity (\ref{e:stb:Morawetz_id}) is of the form $\partial_t a + \partial_x b + c = 0$ with $a = g\psi_t\psi_x + \frac{1}{2} g'\psi\psi_t$, $b = -F_g$ and $c = g'\psi_x^2 + w\psi^2$. A direct computation gives
+\be \label{e:stb:flux_Morawetz}
+    \frac{a-b}{2} = g \psi_v^2 + \frac{g'}{2} \psi\psi_v - \frac{gV}{4} \psi^2 - \frac{g''}{8} \psi^2 , \qquad \frac{a+b}{2} = - g \psi_u^2 + \frac{g'}{2} \psi\psi_u + \frac{gV}{4} \psi^2 + \frac{g''}{8} \psi^2 .
+\ee
+We have $|g|\leq 1$, $g'^2\leq\frac{9}{16} V$ (proofs of Properties~\ref{p:stb:Morawetz} and \ref{p:stb:Morawetz_0}) and $|g''| = 3mf \, | 6m-2r |/r^4 \leq 6mf/r^3 \leq 3V$, because $V/f\geq 2m/r^3$ for all the Regge-Wheeler potentials
+[for $s=0$, $V/f = \ell(\ell+1)/r^2 + 2m/r^3$; for $s=1$, $V/f = \ell(\ell+1)/r^2\geq 2/r^2\geq 2m/r^3$; for $s=2$, $V/f\geq [ \ell(\ell+1)-3 ]/r^2\geq 3/r^2$].
+With $| g'\psi\psi_v | \leq \frac{1}{2} ( \psi_v^2 + g'^2\psi^2 )$, we get $| (a-b)/2 | \leq \frac{5}{4} \psi_v^2 + ( \frac{9}{64} + \frac{1}{4} + \frac{3}{8} ) V\psi^2 \leq 4 ( \psi_v^2 + \frac{1}{4} V\psi^2 )$ and, similarly, $| (a+b)/2 | \leq 4 ( \psi_u^2 + \frac{1}{4} V\psi^2 )$, while $|a|\leq\frac{3}{2} e$ on $t=\mathrm{const}$ (Step~3 of the proof of Property~\ref{p:stb:Morawetz}).
+Hence the absolute value of each boundary term of the Morawetz identity on $\mathscr{D}_{\rm tr}$ is bounded by four times the corresponding energy flux: by (\ref{e:stb:E1}) and the remark following (\ref{e:stb:energy_id_D}),
+\be \label{e:stb:Morawetz_D}
+    \int\!\!\!\int_{\mathscr{D}_{\rm tr}} \left( g'\psi_x^2 + w\psi^2 \right) \D x \, \D t \leq 4 \left[ \mathbb{E}_{\rm T}(\tau_1) + \mathbb{E}_{\rm T}(\tau_2) + 2 \mathbb{E}_{\rm T}(\tau_1) \right] \leq 16 \, \mathbb{E}_{\rm T}(\tau_1) .
+\ee
+If $s=\ell=0$, the left-hand side is rewritten by means of (\ref{e:stb:square}); the additional term $( g'\sigma\psi^2 )'$ is of the form $\partial_x \tilde{b}$ with $| \tilde{b} | = m f |r-3m| \psi^2/r^4 \leq m f \psi^2/r^3 = \frac{1}{2} V\psi^2$ and contributes, by (\ref{e:stb:flux_rules}), boundary terms on the null segments only, each bounded by the corresponding energy flux; the constant $16$ is then replaced by $20$ and the integrand by $g' ( \psi_x-\sigma\psi )^2 + \hat{w}\psi^2$.
+In all cases, $w/f$ (or $\hat{w}/f$) is a positive continuous function of $r\in[2m,+\infty)$ which behaves at infinity as $\ell(\ell+1) \, r^{-3}$ if $\ell\geq 1$ and as $\frac{7}{6} m \, r^{-4}$ if $\ell=0$ [Eqs.~(\ref{e:stb:weight}) and (\ref{e:stb:w_hat})]; hence $w\geq C^{-1} f/r^4$ (resp. $\hat{w}\geq C^{-1} f/r^4$) and the first term of (\ref{e:stb:E2}) is bounded by $C \, \mathbb{E}_{\rm T}(\tau_1)$, after letting $u_{\rm max}$ and $v_{\rm max}$ tend to infinity.
+On the bounded interval $[x_1-1,x_2+1]$, $g'$ is bounded from below, so that $\psi_x^2$ is controlled as well [if $s=\ell=0$, via $\psi_x^2\leq 2 ( \psi_x-\sigma\psi )^2 + 2\sigma^2\psi^2$].
+For $\psi_t^2$, we use the identity (\ref{e:stb:Lagrange_id}), with a smooth function $\eta$, $0\leq\eta\leq 1$, equal to $1$ on $[x_1-1,x_2+1]$ and vanishing outside $[x_1-2,x_2+2]$. It is of the form $\partial_t a + \partial_x b + c = 0$ with $a = \eta\psi\psi_t$, $b = - \eta\psi\psi_x + \frac{1}{2}\eta'\psi^2$ and $c = - \eta ( \psi_t^2 - \psi_x^2 - V\psi^2 ) - \frac{1}{2}\eta''\psi^2$;
+then $(a-b)/2 = \eta\psi\psi_v - \frac{1}{4}\eta'\psi^2$ and $(a+b)/2 = \eta\psi\psi_u + \frac{1}{4}\eta'\psi^2$, which are bounded in absolute value by $C ( \psi_v^2 + \frac{1}{4} V\psi^2 )$ and $C ( \psi_u^2 + \frac{1}{4} V\psi^2 )$ respectively, $V$ being bounded from below on the support of $\eta$; for the same reason, $|a|\leq C e$ on $M_{\tau_1}$ and $M_{\tau_2}$. For $u_{\rm max}$ and $v_{\rm max}$ large enough, the segments $u=u_{\rm max}$ and $v=v_{\rm max}$ do not meet the support of $\eta$. Hence
+\[
+    \begin{split}
+    \int\!\!\!\int_{\mathscr{D}(\tau_1,\tau_2)} \eta \, \psi_t^2 \, \D x \, \D t & \leq \int\!\!\!\int_{\mathscr{D}(\tau_1,\tau_2)} \left[ \eta \left( \psi_x^2 + V\psi^2 \right) + \frac{|\eta''|}{2} \psi^2 \right] \D x \, \D t + C \left[ \mathbb{E}_{\rm T}(\tau_1) + \mathbb{E}_{\rm T}(\tau_2) \right] \\
+    & \leq C \, \mathbb{E}_{\rm T}(\tau_1) ,
+    \end{split}
+\]
+the functions $\eta$ and $\eta''$ being supported in a bounded interval, where the first part of the proof applies (with $[x_1-2,x_2+2]$ instead of $[x_1-1,x_2+1]$).
+
+\emph{Proof of (\ref{e:stb:E4}).} In the coordinates $(v,r)$, $\partial/\partial v|_u = \partial/\partial v|_r + \frac{f}{2} \, \partial/\partial r|_v$, so that the red-shift identity (\ref{e:stb:redshift}) reads $\partial_v\Lambda|_r = - (m/r^2) \Lambda + (V/2f) \psi - \frac{f}{2} \partial_r\Lambda$. Multiplying by $2\Lambda$,
+\[
+    \left. \der{(\Lambda^2)}{v} \right| _r = - \frac{2m}{r^2} \Lambda^2 + \frac{V}{f} \psi\Lambda - \frac{f}{2} \der{(\Lambda^2)}{r} = - \frac{m}{r^2} \Lambda^2 + \frac{V}{f} \psi\Lambda - \der{}{r} \left( \frac{f}{2} \Lambda^2 \right) ,
+\]
+since $\D f/\D r = 2m/r^2$. Let $\tilde{N}(v) := \int_{2m}^{r_1} \Lambda(v,r)^2 \, \D r$, so that $N(\tau) = \tilde{N}(\tau+x_1)$. Integrating over $r\in[2m,r_1]$ ($\Lambda$ is smooth up to $r=2m$, where $f=0$), and using $m/r^2\geq\kappa_1$ and $(V/f) |\psi\Lambda| \leq \frac{\kappa_1}{2} \Lambda^2 + (2\kappa_1)^{-1} (V/f)^2 \psi^2$,
+\be \label{e:stb:N_ODE}
+    \derd{\tilde{N}}{v} \leq - \kappa_1 \tilde{N} + \int_{2m}^{r_1} \frac{V}{f} \psi\Lambda \, \D r - \frac{f(r_1)}{2} \Lambda(v,r_1)^2 \leq - \frac{\kappa_1}{2} \tilde{N} + C \int_{2m}^{r_1} \psi(v,r)^2 \, \D r .
+\ee
+Integrating between $v = \tau_1+x_1$ and $v = \tau_2+x_1$, we get $N(\tau_2) + \frac{\kappa_1}{2} \int_{\tau_1}^{\tau_2} N \, \D\tau \leq N(\tau_1) + C \int_{\tau_1}^{\tau_2} S \, \D\tau$, with $S$ defined in (\ref{e:stb:H_flux_N}).
+Now $\int_{\tau_1}^{\tau_2} S \, \D\tau$ is the integral of $\psi^2 \, \D r \, \D v = f \psi^2 \, \D x \, \D t$ over the part $x\leq x_1$ of $\mathscr{D}(\tau_1,\tau_2)$ (at fixed $x$, $\D v = \D t$), where $r^{-4}\geq r_1^{-4}$; it is bounded by $C \, \mathbb{E}_{\rm T}(\tau_1)$, thanks to (\ref{e:stb:E2}).
+
+\emph{Proof of (\ref{e:stb:E6}).} Let us integrate the identity (\ref{e:stb:rp_id}), written as $\partial_t (P+Q) + \partial_x (Q-P) + 2K = 0$, over the part $x\geq x_2$ of $\mathscr{D}_{\rm tr}$. By (\ref{e:stb:flux_rules}), the segments of $C_{\tau_1}$, $C_{\tau_2}$ and $v=v_{\rm max}$ contribute $\int P \, \D v$ (with the appropriate signs) and $\int Q \, \D u\geq 0$, and the segment $x=x_2$, $\tau_1\leq t\leq\tau_2$, contributes $\int ( Q-P ) \, \D t$:
+\[
+    \int_{C_{\tau_2}, \, v\leq v_{\rm max}} P \, \D v + 2 \int\!\!\!\int K \, \D x \, \D t \leq \int_{C_{\tau_1}} P \, \D v + \int_{\tau_1}^{\tau_2} Q(t,x_2) \, \D t .
+\]
+For $p\leq 3/2$, $r^p V = r^{p-3/2} \, r^{3/2} V$ is the product of two positive non-increasing functions of $r\geq 20m$ (Step~2 of the proof of Lemma~\ref{p:stb:rp}), so that $K\geq\frac{p}{2} f r^{p-1} \psi_v^2\geq\frac{9p}{20} r^{p-1} \psi_v^2$. Moreover, $2 \, \D x \, \D t = \D u \, \D v$ and $u = \tau-x_2$ on $C_\tau$, hence $2 \int\!\!\int r^{p-1}\psi_v^2 \, \D x \, \D t = \int_{\tau_1}^{\tau_2} F_{p-1}(\tau) \, \D\tau$ in the limit $v_{\rm max}\to+\infty$.
+Finally, $Q(t,x_2) = \frac{1}{4} r_2^p V(r_2) \, \psi(t,x_2)^2 \leq C \int_{x_1}^{x_2} ( \psi^2 + \psi_x^2 )(t,x) \, \D x$ by (\ref{e:stb:sup_local}), and the integral over $t\in[\tau_1,\tau_2]$ is bounded by $C \, \mathbb{E}_{\rm T}(\tau_1)$ by (\ref{e:stb:E2}).
+
+\emph{Proof of (\ref{e:stb:E5}).} We bound separately the integrals over $\tau\in[\tau_1,\tau_2]$ of the four terms of $\mathbb{E}(\tau)$.
+(i) $\int N \, \D\tau \leq C [ N(\tau_1) + \mathbb{E}_{\rm T}(\tau_1) ]$ by (\ref{e:stb:E4}). (ii) By (\ref{e:stb:H_flux_N}), the contribution of $H_\tau$ to $\mathbb{E}_{\rm T}$ is bounded by $\frac{1}{2} N + CS$, the integral of which has just been estimated.
+(iii) $\int_{M_\tau} e \, \D x \leq C \int_{x_1}^{x_2} ( \psi_t^2 + \psi_x^2 + \psi^2 ) \, \D x$, and (\ref{e:stb:E2}) applies. (iv) For the contribution of $C_\tau$, we return to the above inequality for $p=1$, keeping the whole of $K$:
+since $r^{3/2} V$ is non-increasing, $r \, \D V/\D r\leq -\frac{3}{2} V$, hence $\D ( rV )/\D r \leq -\frac{1}{2} V$ and, for $r\geq 20m$, $K = \frac{1}{2} f \psi_v^2 - \frac{f}{8} \frac{\D (rV)}{\D r} \psi^2 \geq \frac{9}{20} \psi_v^2 + \frac{9}{160} V\psi^2 \geq \frac{9}{40} ( \psi_v^2 + \frac{1}{4} V\psi^2 )$. Therefore
+\[
+    \int_{\tau_1}^{\tau_2} \!\! \int_{C_\tau} \left( \psi_v^2 + \frac{V}{4}\psi^2 \right) \D v \, \D\tau \leq \frac{40}{9} \left[ F_1(\tau_1) + \int_{\tau_1}^{\tau_2} Q(t,x_2) \, \D t \right] \leq C \left[ F_1(\tau_1) + \mathbb{E}_{\rm T}(\tau_1) \right] .
+\]
+\end{proof}
+
+\subsection{Decay of the energy and of the field}
+
+\begin{tprop}{decay rates}{stb:rates}
+Let $V$ be a Regge-Wheeler potential and $\psi$ a solution of (\ref{e:stb:wave_eq}) that is regular at the horizon and whose initial data vanish for $x$ large enough. Let
+\be
+    \mathfrak{D} := \mathbb{E}(0) + F_{3/2}(0) ,
+\ee
+which is finite. There exists a constant $C$, depending only on $m$, $s$ and $\ell$, such that, for all $\tau\geq 0$,
+\be \label{e:stb:energy_decay}
+    \encadre{ \mathbb{E}(\tau) \leq \frac{C \, \mathfrak{D}}{(1+\tau)^{3/2}} } , \qquad F_1(\tau) \leq \frac{C \, \mathfrak{D}}{(1+\tau)^{1/2}} , \qquad F_{3/2}(\tau) \leq C \, \mathfrak{D} ,
+\ee
+and
+\be \label{e:stb:pointwise_decay}
+    \encadre{ \sup_{H_\tau\cup M_\tau} |\psi| \leq \frac{C \, \mathfrak{D}^{1/2}}{(1+\tau)^{3/4}} } , \qquad \sup_{C_\tau} |\psi| \leq \frac{C \, \mathfrak{D}^{1/2}}{(1+\tau)^{1/8}} .
+\ee
+In particular, $|\psi| \leq C \mathfrak{D}^{1/2} (1+v)^{-3/4}$ on the part $v\geq x_1$ of the future event horizon, and $\psi$ tends to zero uniformly on $\Sigma_\tau$ for $\tau\to+\infty$.
+\end{tprop}
+
+\begin{proof}
+\emph{Finiteness of $\mathfrak{D}$.} $\mathbb{E}_{\rm T}(0)\leq E[\psi]$ by (\ref{e:stb:E1}), $N(0)$ is finite by (R2) and $F_{3/2}(0)$ is finite by Lemma~\ref{p:stb:rp}, the hypothesis of which is fulfilled thanks to Lemma~\ref{p:stb:Morawetz_regular}.
+
+\emph{Step 1: boundedness of the fluxes.} By (\ref{e:stb:E1}) and (\ref{e:stb:E4}) with $\tau_1=0$, $\mathbb{E}(\tau)\leq C\mathfrak{D}$ for all $\tau$; more generally, for $\tau'\leq\tau$,
+\be \label{e:stb:E_quasi_monotone}
+    \mathbb{E}(\tau) \leq \mathbb{E}_{\rm T}(\tau') + N(\tau') + C \, \mathbb{E}_{\rm T}(\tau') \leq C \, \mathbb{E}(\tau') .
+\ee
+By (\ref{e:stb:E6}) with $p=3/2$ and $\tau_1=0$,
+\be \label{e:stb:F_half_int}
+    F_{3/2}(\tau) \leq C \mathfrak{D} \qand \int_0^{+\infty} F_{1/2}(\tau) \, \D\tau \leq C \mathfrak{D} .
+\ee
+Since $r\geq 20m$ on $C_\tau$, $F_1 \leq (20m)^{-1/2} F_{3/2} \leq C\mathfrak{D}$.
+
+\emph{Step 2: a first decay estimate.} Let $\tau>0$. By (\ref{e:stb:E_quasi_monotone}), $\mathbb{E}(\tau)\leq C \, \mathbb{E}(\tau')$ for all $\tau'\in[0,\tau]$; integrating over $\tau'$ and using (\ref{e:stb:E5}) with $\tau_1 = 0$,
+$\tau \, \mathbb{E}(\tau) \leq C \int_0^\tau \mathbb{E}(\tau') \, \D\tau' \leq C [ \mathbb{E}(0) + F_1(0) ] \leq C\mathfrak{D}$. Together with $\mathbb{E}(\tau)\leq C\mathfrak{D}$, this gives $\mathbb{E}(\tau)\leq C\mathfrak{D} (1+\tau)^{-1}$.
+
+\emph{Step 3: the improved estimate.} Let $\tau\geq 1$. By (\ref{e:stb:F_half_int}), the mean value of $F_{1/2}$ on $[\tau/4,\tau/2]$ is at most $4C\mathfrak{D}/\tau$, hence there exists $\tau_1\in[\tau/4,\tau/2]$ such that $F_{1/2}(\tau_1)\leq 4C\mathfrak{D}/\tau$.
+By the Cauchy-Schwarz inequality,
+\be \label{e:stb:interpolation}
+    F_1 = \int_{C_\tau} r^{1/4} \psi_v \; r^{3/4} \psi_v \, \D v \leq \left( F_{1/2} \, F_{3/2} \right)^{1/2} ,
+\ee
+hence $F_1(\tau_1) \leq C\mathfrak{D} \, \tau^{-1/2}$. By Step~2, $\mathbb{E}(\tau_1) \leq C\mathfrak{D}/\tau_1 \leq 4C\mathfrak{D}/\tau$. Proceeding as in Step~2, but on the interval $[\tau_1,\tau]$, whose length is at least $\tau/2$,
+\[
+    \frac{\tau}{2} \, \mathbb{E}(\tau) \leq C \int_{\tau_1}^{\tau} \mathbb{E}(\tau') \, \D\tau' \leq C \left[ \mathbb{E}(\tau_1) + F_1(\tau_1) \right] \leq C\mathfrak{D} \left( \tau^{-1} + \tau^{-1/2} \right) ,
+\]
+whence $\mathbb{E}(\tau) \leq C\mathfrak{D} \, \tau^{-3/2}$ for $\tau\geq 1$, and the first inequality of (\ref{e:stb:energy_decay}) for all $\tau\geq 0$. With the same $\tau_1$, (\ref{e:stb:E6}) with $p=1$ gives $F_1(\tau) \leq F_1(\tau_1) + C \, \mathbb{E}_{\rm T}(\tau_1) \leq C\mathfrak{D} \, \tau^{-1/2}$, which is the second one.
+
+\emph{Step 4: pointwise decay.} On $M_\tau$, by (\ref{e:stb:sup_local}) and the fact that $V$ is bounded from below on $[x_1,x_2]$, $\sup\psi^2 \leq C \int_{M_\tau} ( \psi^2 + \psi_x^2 ) \, \D x \leq C \, \mathbb{E}_{\rm T}(\tau)$.
+On $H_\tau$, for $2m<r\leq r_1$, $\psi(v,r) = \psi(v,r_1) - \int_r^{r_1} \Lambda \, \D r'$, where $(v,r_1)$ is the end point of $M_\tau$; by the Cauchy-Schwarz inequality, $| \psi(v,r) - \psi(v,r_1) | \leq ( r_1-2m )^{1/2} N(\tau)^{1/2}$.
+Hence $\sup_{H_\tau\cup M_\tau} \psi^2 \leq C \, \mathbb{E}(\tau)$, which gives the first inequality of (\ref{e:stb:pointwise_decay}); it extends to the horizon by continuity, with $v = \tau+x_1$; there, $1+v\leq ( 1+x_1 ) (1+\tau)$, since $x_1 = (3-2\ln 2) \, m>0$, which gives the bound in terms of $v$.
+On $C_\tau$, $\psi(t,x) - \psi(\tau,x_2) = \int \psi_v \, \D v$, the point $(\tau,x_2)$ being the other end point of $M_\tau$, and
+\[
+    \left( \int_{C_\tau} | \psi_v | \, \D v \right)^2 \leq F_{5/4} \int_{C_\tau} r^{-5/4} \, \D v \leq C \, F_{5/4} \leq C \left( F_1 \, F_{3/2} \right)^{1/2} \leq C\mathfrak{D} \, (1+\tau)^{-1/4} ,
+\]
+by the same interpolation as in (\ref{e:stb:interpolation}) and the convergence of $\int r^{-5/4} \, \D v = 2\int r^{-5/4} f^{-1} \D r$ on $r\geq 20m$.
+\end{proof}
+
+Let us comment on this result.
+\begin{itemize}
+\item The energy $\mathbb{E}(\tau)$ on the hypersurfaces $\Sigma_\tau$ decays at least as $\tau^{-3/2}$, and the field at least as $\tau^{-3/4}$ at fixed $r\leq 20m$ and on the horizon. The proof runs unchanged with any $r_2\geq 20m$, the polynomial $\Pi$ of Lemma~\ref{p:stb:rp} being negative on $[20m,+\infty)$, with a constant $C$ that depends on $r_2$: the rate $\tau^{-3/4}$ thus holds at any fixed $r$.
+On $C_\tau$, the exponent $1/8$ results from the arbitrary choice of the weight $r^{5/4}$ in Step~4; a weight $r^{1+2\varepsilon}$ gives $(1+\tau)^{-1/4+\varepsilon}$. The rates are tied to the exponent $p=3/2$ of the weighted estimate: the hierarchy (\ref{e:stb:E6}) converts one power of $r$ in the flux through $C_\tau$ into one power of $\tau^{-1}$.
+With a weight $r^p$, $3/2<p<2$, in place of $r^{3/2}$ (which requires $r_2$ large enough, depending on $2-p$, $s$ and $\ell$, for $r^pV$ to be non-increasing), the same proof gives $\mathbb{E}(\tau)\leq C \, [ \mathbb{E}(0) + F_p(0) ] \, (1+\tau)^{-p}$, the interpolation (\ref{e:stb:interpolation}) being replaced by $F_1\leq F_{p-1}^{p-1} F_p^{2-p}$ (H\"older inequality); $p=2$ can be reached at the price of an additional argument\stated\ \cite{DaferR10}.
+\item These rates are far from optimal: according to Price's law (\ref{e:qnm:Price}), for generic initial data of compact support, $\psi$ decays as $t^{-(2\ell+3)}$ at fixed $r$\stated. The numerical evolutions of Sec.~\ref{s:stb:computer} show indeed a much faster decay than (\ref{e:stb:pointwise_decay}), at rates compatible with Price's law.
+The interest of Property~\ref{p:stb:rates} lies elsewhere: its proof uses only energy-type identities, which have counterparts for the wave equation on spacetime, without decomposition into harmonics, and which are stable under small perturbations of the metric. This robustness is what makes the method suitable for nonlinear problems.
+\item The decay is uniform up to and including the event horizon. This is the output of the red-shift estimate (\ref{e:stb:E4}); with the degenerate energy $\mathbb{E}_{\rm T}$ alone, the above argument gives no control up to the horizon.
+\item The constant $C$ produced by the proof depends on $\ell$, and grows with it: for the field on spacetime, the sum over $\ell$ of such estimates loses derivatives, as explained in Sec.~\ref{s:stb:trapping}.
+\end{itemize}
 
 \section{From the harmonics to the field} \label{s:stb:field}
 
@@ -790,7 +1023,7 @@ We now state, without proof, the results that crown the line of research initiat
 up to and including $\Hor$, and $\Phi$ decays at late times, uniformly up to the horizon, with rates consistent with Price's law. The boundedness of $\Phi$ was proved by Kay and Wald \cite{KayW87}; that of its derivatives up to the horizon follows from the red-shift estimates \cite{DaferR09,DaferR13}. Decay results were obtained by several groups in the 2000s, notably Blue and Soffer \cite{BlueS03} and Dafermos and Rodnianski \cite{DaferR09},
 whose lecture notes \cite{DaferR13} give a complete account, based on the three ingredients described in this chapter. The sharp asymptotics are those quoted in Sec.~\ref{s:qnm:tails}.
 
-\paragraph{Linearized gravity.} The Regge-Wheeler and Zerilli functions being gauge invariant, the above methods yield their boundedness and local decay for initial data of compact support in $r_*$ (Secs.~\ref{s:stb:bounded} and \ref{s:stb:Morawetz}) and, for the Regge-Wheeler function, for the general data of Sec.~\ref{s:stb:bifurcation}. The full statement of linear stability must however handle the gauge freedom and the non-decaying modes. It was established by Dafermos, Holzegel and Rodnianski \cite{DaferHR19}:
+\paragraph{Linearized gravity.} The Regge-Wheeler and Zerilli functions being gauge invariant, the above methods yield their boundedness and local decay (Secs.~\ref{s:stb:bounded} to \ref{s:stb:bifurcation}) and, for the Regge-Wheeler function, the decay rates of Sec.~\ref{s:stb:rates}. The full statement of linear stability must however handle the gauge freedom and the non-decaying modes. It was established by Dafermos, Holzegel and Rodnianski \cite{DaferHR19}:
 \emph{all the solutions of the linearized vacuum Einstein equation around the Schwarzschild metric, expressed in a double null gauge and arising from regular, asymptotically flat initial data, remain uniformly bounded in the exterior region and, after the addition of a pure-gauge solution that is itself controlled by the initial data,
 decay at an inverse polynomial rate to a linearized Kerr solution.} The limiting linearized Kerr solution accounts for the changes $\delta m$ and $\delta\vec{J}$ of the mass and angular momentum found in Sec.~\ref{s:psc:low}. The proof does not use the decomposition into spherical harmonics; its starting point is a physical-space version
 of the Chandrasekhar transformation, which maps the gauge-invariant quantities $\delta\Psi_0$ and $\delta\Psi_4$, solutions of the Bardeen-Press-Teukolsky equations (Chap.~\fwdref{s:teu}{6}), to solutions of the Regge-Wheeler equation, to which the estimates of the scalar case apply.
@@ -906,7 +1139,7 @@ Hence $\hat{h}_{\mu\nu} = \nabla_\mu \xi_\nu + \nabla_\nu \xi_\mu = - 2z \, \nab
 
 \section{Computer checks} \label{s:stb:computer}
 
-The main computations of this chapter are checked by three Python scripts, based on SymPy, NumPy and SciPy and available with the sources of these notes.
+The main computations of this chapter are checked by four Python scripts, based on SymPy, NumPy and SciPy and available with the sources of these notes.
 
 The script \texttt{stb\_check.py}
 \begin{itemize}
@@ -931,7 +1164,13 @@ The second script, \texttt{stb\_check2.py},
 \end{itemize}
 The formulas of Sec.~\ref{s:stb:bifurcation} relative to the coordinates $(\hat{u},\hat{v})$, the constants of (\ref{e:stb:far_bound}) and (\ref{e:stb:field_bound}) and the estimates of Sec.~\ref{s:stb:field} are not covered by the scripts; they have been checked by hand only.
 
-The third script, \texttt{stb\_gl.py}, deals with the black string (Sec.~\ref{s:stb:GL}): it computes the linearized Ricci tensor of the 5-dimensional metric $\hat{\w{g}} + \epsilon\hat{\w{h}}$ (including the term in $C(r)$ mentioned in Sec.~\ref{s:stb:GL}), checks the algebraic statements of points~1 and 2 of Property~\ref{p:stb:GL} (in particular that all the components of $\delta\hat{\w{R}}$ vanish on the solutions of (\ref{e:stb:GL_ODE})) and the limits used in point~3,
+The script \texttt{stb\_check3.py} concerns Sec.~\ref{s:stb:rates}. It checks symbolically the fluxes (\ref{e:stb:flux_energy}) and (\ref{e:stb:flux_Morawetz}) and the computation leading to (\ref{e:stb:N_ODE}). It then evolves, for $(s,\ell) = (2,2)$, $(0,1)$ and $(0,0)$ and up to $\tau = 300 m$, the solutions with the initial data of the preceding item, which do not vanish at the bifurcation sphere,
+computes $\mathbb{E}_{\rm T}$, $N$ and $F_p$ on the hypersurfaces $\Sigma_\tau$ (with $r_1$ and $r_2$ moved to the nearest grid points, $H_\tau$ truncated at $x = x_1-60m$ and $C_\tau$ where the grid ends) and verifies:
+the monotonicity (\ref{e:stb:E1}); the integrated form of (\ref{e:stb:N_ODE}) with its explicit constant; the weighted inequality behind (\ref{e:stb:E6}) for $p=3/2$, with the constant $9p/20$; the inequality used for the contribution of $C_\tau$ to (\ref{e:stb:E5}), with the constant $40/9$; the boundedness of $\mathbb{E}(\tau) (1+\tau)^{3/2}$, whose maximum is reached for $\tau\leq 21m$.
+These tests have comfortable margins (the left-hand sides are between $0.3\%$ and $50\%$ of the right-hand sides); they detect errors of sign or of structure rather than confirm the constants. The estimate (\ref{e:stb:E2}), the constants $4$, $16$, $20$ of its proof and the pointwise bounds (\ref{e:stb:pointwise_decay}) are not tested numerically.
+For $150m<\tau<290m$, the fitted decay exponents of $\sup_{M_\tau} |\psi|$ are $-3.1$ for $\ell=0$ and $-5.1$ for $(s,\ell) = (0,1)$, close to the values $-(2\ell+3)$ of Price's law; for $(s,\ell) = (2,2)$, the field at fixed $r$ is still dominated by the quasinormal ringing on this interval.
+
+The fourth script, \texttt{stb\_gl.py}, deals with the black string (Sec.~\ref{s:stb:GL}): it computes the linearized Ricci tensor of the 5-dimensional metric $\hat{\w{g}} + \epsilon\hat{\w{h}}$ (including the term in $C(r)$ mentioned in Sec.~\ref{s:stb:GL}), checks the algebraic statements of points~1 and 2 of Property~\ref{p:stb:GL} (in particular that all the components of $\delta\hat{\w{R}}$ vanish on the solutions of (\ref{e:stb:GL_ODE})) and the limits used in point~3,
 integrates (\ref{e:stb:GL_ODE}) from $r = 2m ( 1 + 5\times 10^{-4} )$, with a three-term Frobenius expansion as initial data, up to $r = 40m$, $60m$ and $80m$, and determines $k_{\rm c}$ as the zero of $K_{\rm reg}(r_{\rm end}) \, \mathrm{e}^{-k r_{\rm end}}$; the three values agree to $10^{-10}$ and the accuracy, limited by the truncation of the Frobenius expansion, is estimated to $10^{-8}$. A scan of $158$ values of $km$ between $0.03$ and $4$ shows a single change of sign.
 
 \section{Going further}
