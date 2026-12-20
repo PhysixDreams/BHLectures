@@ -7,7 +7,7 @@ overtones -- numerical checks and data for the figures (m = 1 throughout).
   2. branch cut: discontinuity of the Green function across the negative imaginary axis, K(sigma) ~ sigma^(2l+2)
   3. time-domain evolution of the Regge-Wheeler equation (Cauchy data at t = 0): ringdown frequency,
      amplitude of the fundamental mode from the residue formula, power-law tails
-Writes gen/qnm_signal.tex (TikZ coordinates) and gen/qnm_overtones.tex (table).
+Writes gen/qnm_signal.tex, gen/qnm_tails.tex (TikZ coordinates) and gen/qnm_overtones.tex (table).
 """
 import os, time
 import numpy as np
@@ -115,6 +115,15 @@ def wronskian(omega, ell, spin, r_m=3.0, **kw):
 
 # ------------------------------------------------------------------ 2. branch cut
 print("2. discontinuity across the cut")
+# leading coefficient of the static solution (e:qnm:static_sol): c_sl = (2l)!/((l+s)!(l-s)!)
+import sympy as sp
+zz = sp.symbols('z')
+for spin in (0, 1, 2):
+    for ell in range(spin, 5):
+        pol = sp.expand(sp.hyperexpand(zz**(spin + 1) * sp.hyper([spin - ell, spin + ell + 1], [2 * spin + 1], zz)))
+        pol = sp.expand(pol / pol.subs(zz, 1))
+        assert sp.Poly(pol, zz).LC() == sp.factorial(2 * ell) / (sp.factorial(ell + spin) * sp.factorial(ell - spin)), (spin, ell)
+assert sp.expand(sp.hyperexpand(zz * sp.hyper([-1, 2], [1], zz)) / (-1) - zz * (2 * zz - 1)) == 0      # s = 0, l = 1: (r/2m)(r/m - 1)
 res_cut = {}
 for (ell, spin) in ((2, 2), (1, 1), (0, 0), (1, 0)):
     vals = []
@@ -134,7 +143,13 @@ for (ell, spin) in ((2, 2), (1, 1), (0, 0), (1, 0)):
     slope2 = np.log(vals[2] / vals[1]) / np.log(2)
     res_cut[(ell, spin)] = (vals, slope1, slope2)
     print("   l = %d, s = %d: K(0.01) = %.4e, local exponents %.3f, %.3f (expected 2l+2 = %d)" % (ell, spin, vals[0], slope1, slope2, 2 * ell + 2))
-    assert abs(slope1 - (2 * ell + 2)) < 0.25
+    assert abs(slope1 - (2 * ell + 2)) < 0.1
+    # coefficient: K ~ k sigma^(2l+2), k = (-1)^l 4 pi m (2m)^(2l+2) / ((2l+1)!!)^2 / c^2, c = (2l)!/((l+s)!(l-s)!)
+    c_sl = mp.factorial(2 * ell) / (mp.factorial(ell + spin) * mp.factorial(ell - spin))
+    k_sl = float((-1)**ell * 4 * mp.pi * 2**(2 * ell + 2) / mp.fac2(2 * ell + 1)**2 / c_sl**2)
+    ratios = [vals[i] / (k_sl * s_**(2 * ell + 2)) for i, s_ in enumerate((0.01, 0.02, 0.04))]
+    assert 0.95 < ratios[0] < 1.08 and abs(ratios[0] - 1) < abs(ratios[1] - 1) < abs(ratios[2] - 1), ratios
+    print("      K / (k sigma^(2l+2)) = %.3f, %.3f, %.3f at sigma = 0.01, 0.02, 0.04" % tuple(ratios))
 # l = s = 2: R^in_0 = (r/2m)^3 and K(sigma) -> 4 pi m (2 m sigma)^6 / (5!!)^2  (literature value of the tail amplitude)
 k_pred = 4 * np.pi * 64 / 225
 print("   l = s = 2: K/sigma^6 = %.3f, %.3f, %.3f  (limit expected from the literature: %.3f)" % tuple([res_cut[(2, 2)][0][i] / s_**6 for i, s_ in enumerate((0.01, 0.02, 0.04))] + [k_pred]))
@@ -234,6 +249,7 @@ print("   residue formula vs evolution, 75 < t < 125: max |difference| / envelop
 assert err_exc < 2e-2
 # excitation factor B_0 = A^out_0 / (2 w0 dA^in/dw) with W = 2 i w A^in  (dA^in/dw = W'/(2 i w0) at the zero)
 B0 = A_out0 / (2 * w0 * dW / (2j * w0))
+assert abs(B0 - (0.126902 + 0.0203152j)) < 2e-6          # value of Leaver (1986) and Berti & Cardoso (2006), entered from memory
 print("   A^out_0 = %.5f %+.5f i,  dA^in/dw = %.5f %+.5f i,  excitation factor B_0 = %.5f %+.5f i" % (A_out0.real, A_out0.imag, (dW / (2j * w0)).real, (dW / (2j * w0)).imag, B0.real, B0.imag))
 
 # (c) tails: scalar l = 0, 1 and comparison with the amplitude deduced from the cut function
@@ -249,14 +265,14 @@ for (ell, spin, T) in ((0, 0, 1500.0), (1, 0, 1500.0)):
         R0 = lambda rr: rr / (2 * M)
         kl = 16 * np.pi
     else:
-        R0 = lambda rr: (rr / (2 * M)) * (3 * rr / (2 * M) - 2)          # static scalar l = 1 solution regular at the horizon, = 1 at r = 2m
-        kl = -4 * np.pi * 16 / 9 / 9                                    # (r/2m)^2 x 3 at large r: K = k/9 for the normalized R_0
+        R0 = lambda rr: (rr / (2 * M)) * (rr / M - 1)                   # static scalar l = 1 solution regular at the horizon, = 1 at r = 2m
+        kl = -4 * np.pi * 16 / 9 / 4                                    # R_0 ~ 2 (r/2m)^2 at large r: c_01 = 2
     r_o, _ = r_of_x(np.array([x_obs]))
     amp_pred = -(mp.gamma(2 * ell + 3) / mp.pi) * kl * R0(r_o[0]) * np.sum(R0(rB) * psi1B) * 0.2
     ratio = pB[i2] * tB[i2]**(2 * ell + 3) / float(amp_pred)
     tails[(ell, spin)] = (tB, pB, slope, ratio)
     print("   s = %d, l = %d: local exponent between t = 700 and 1400: %.3f (Price: %d);  psi t^(2l+3) / predicted amplitude at t = 1400: %.3f" % (spin, ell, slope, -(2 * ell + 3), ratio))
-    assert abs(slope + 2 * ell + 3) < 0.15 and abs(ratio - 1) < 0.12
+    assert abs(slope + 2 * ell + 3) < 0.03 and abs(ratio - 1) < 0.02
 
 # (d) gravitational l = 2: transition from the ringdown to the tail
 tC, pC, (xgC, psi1C) = evolve(2, 2, 600.0, 0.1, x_obs, x_c, width, every=2)
@@ -266,7 +282,7 @@ rC, _ = r_of_x(xgC)
 r_o, _ = r_of_x(np.array([x_obs]))
 ampC = -(720 / np.pi) * (4 * np.pi * 64 / 225) * (r_o[0] / 2)**3 * np.sum((rC / 2)**3 * psi1C) * 0.1
 print("   s = 2, l = 2: local exponent between t = 420 and 590: %.3f (Price: -7);  psi t^7 / predicted amplitude at t = 590: %.3f" % (slopeC, pC[i2] * tC[i2]**7 / ampC))
-assert abs(slopeC + 7) < 0.6 and abs(pC[i2] * tC[i2]**7 / ampC - 1) < 0.35
+assert abs(slopeC + 7) < 0.05 and abs(pC[i2] * tC[i2]**7 / ampC - 1) < 0.03
 
 # ------------------------------------------------------------------ figure data
 def path(ts, ys, xmap, ymap, ymin):

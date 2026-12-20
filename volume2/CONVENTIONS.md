@@ -86,3 +86,6 @@
 - Pöschl–Teller: V₀/cosh²(αx), ξ = (1 + e^{−2αx})^{−1}, ν = (V₀/α² − 1/4)^{1/2}; ω_n^± = ±(V₀ − α²/4)^{1/2} − iα(n + 1/2).
 - Leaver: ρ := −2imω, u := (r − 2m)/r, series index k; R^in = (2me)^ρ (r−2m)^ρ r^{−2ρ} e^{−ρ(r−2m)/(2m)} Σ a_k u^k; α_k = (k+1)(k+2ρ+1), β_k = −[2k² + (8ρ+2)k + 8ρ² + 4ρ + ℓ(ℓ+1) + 1 − s²], γ_k = (k+2ρ)² − s².
 - WKB: x₀ position of the maximum, V₀, V₀''; ω_n² ≃ V₀ − i(n + 1/2)(−2V₀'')^{1/2}; eikonal: L := ℓ + 1/2, h(r) := f/r², Ω_c = λ_c = 1/(3√3 m); angular momentum of a null geodesic denoted 𝓛 (`\mathscr{L}`), impact parameter b.
+- Cut: R^{up±}_σ := limits of R^up_ω at ω = −iσ from Re ω > 0 (+) and Re ω < 0 (−); 𝒲_±(σ); G⁺_σ − G⁻_σ = 2i K(σ) R^in_{−iσ}(x) R^in_{−iσ}(x'), K(σ) := Wr[R^{up+}, R^{up−}]/(2i |𝒲_+|²) real; ψ_cut = (1/π) ∫₀^∞ e^{−σt} K(σ) R^in_{−iσ}(x) [∫ R^in_{−iσ}(σψ₀ − ψ₁) dx'] dσ; K ≃ k_{sℓ} σ^{2ℓ+2}, k_{sℓ} = (−1)^ℓ 4πm (2m)^{2ℓ+2}/([(2ℓ+1)!!]² c_{sℓ}²), R^in_0 ~ c_{sℓ} (r/2m)^{ℓ+1}.
+- Excitation: R^in_{ω_n} = A^out_n R^up_{ω_n}; B_n := A^out_n / (2ω_n dA^in/dω); ψ_QNM = −Σ_n B_n e^{−iω_n t} R^up_{ω_n}(x) ∫ R^up_{ω_n} 𝒮_{ω_n} dx'.
+- Hyperboloidal time τ := t − H(x), height function H with |H'| < 1, H ~ ∓x at x → ∓∞; operator 𝓛 (`\mathcal{L}`).
