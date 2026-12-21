@@ -207,7 +207,7 @@ i.e. the algebraically special modes of Remark~\ref{r:psc:alg_special}, which ar
 This is the linearized counterpart of Kinnersley's determination of all the type~D vacuum solutions \cite{Kinne69}, and it is consistent with point~3 of Property~\ref{p:teu:invariance}. The last two perturbations are stationary and axisymmetric, and they are not well-behaved: otherwise they would contradict Carter's theorem on the stationary axisymmetric perturbations of a black hole (the Kerr-NUT metric and the C-metric are indeed singular on the rotation axis).
 \end{enumerate}
 Consequently, a well-behaved vacuum perturbation of the Kerr black hole with $\Psi_0^{(1)} = 0$ (or $\Psi_4^{(1)} = 0$) is, up to gauge, a perturbation towards another Kerr solution, $(m,a)\mapsto( m+\eps m^{(1)}, a+\eps a^{(1)} )$, and each of the two scalars $\Psi_0^{(1)}$ and $\Psi_4^{(1)}$ determines the other one, as well as the whole perturbation up to these trivial ones.
-Wald deduces from this that a well-behaved \emph{stationary} perturbation of the Kerr black hole is necessarily a change of $m$ and $a$, since the stationary solutions of the Teukolsky equation are not regular both at the horizon and at infinity [a fact that will follow from the study of the radial equation at $\omega = 0$]; in particular, there is no well-behaved stationary non-axisymmetric perturbation.
+Wald deduces from this that a well-behaved \emph{stationary} perturbation of the Kerr black hole is necessarily a change of $m$ and $a$, since no stationary solution of the Teukolsky equation is both regular on the horizon and vanishing at infinity (this will be proved in Sec.~\ref{s:teu:static}, Property~\ref{p:teu:no_static}); in particular, there is no well-behaved stationary non-axisymmetric perturbation.
 Regarding the relations between $\Psi_0^{(1)}$ and $\Psi_4^{(1)}$: the explicit relations between them, the \emph{Teukolsky-Starobinsky identities}, will be derived in Sec.~\ref{s:teu:TS}, and the reconstruction of the metric perturbation from them in Chap.~\fwdref{s:rec}{10}.
 \item In the Schwarzschild case, $\Psi_0^{(1)}$ and $\Psi_4^{(1)}$ have been expressed in terms of the Regge-Wheeler and Zerilli functions in Property~\ref{p:psc:Weyl}. For an outgoing gravitational wave far from the source, $\Psi_4^{(1)}$ is directly related to the two polarizations of the wave [Sec.~\ref{s:lin:Minkowski} and Eq.~(\ref{e:psc:dPsi4_infty})],
 while $\Psi_0^{(1)}$ plays the same role for ingoing waves, in particular at the horizon.
@@ -934,7 +934,7 @@ For $R = b_1 R^{\Hor,{\rm in}} + b_2 R^{\Hor,{\rm out}}$, we have $( r-r_+ )^{s+
 its derivative of order $n$ is a non-zero multiple of $(r-r_+)^{s+2\mathrm{i}q-n}$, which is unbounded for $r\to r_+$ as soon as $n > s - 2 \, \mathrm{Im}\, q$. Hence the condition is fulfilled iff $b_2 = 0$.
 \end{proof}
 
-For a real frequency, $q$ is real and the hypothesis $s+2\mathrm{i}q\not\in\mathbb{Z}$ means $q\neq 0$, i.e. $\omega\neq\mm\Omega_{\Hor}$. We shall see in Chap.~\fwdref{s:sup}{8} that the frequency $\omega = \mm\Omega_{\Hor}$ is the threshold of superradiance. In this excluded case, the two exponents differ by the integer $s$, logarithmic terms may appear, and the condition (\ref{e:teu:regularity_H}) alone does not always select a single solution (for $s>0$, both $(r-r_+)^{-s}$ and $(r-r_+)^{0}$ fulfil it at leading order); we shall not consider it here.
+For a real frequency, $q$ is real and the hypothesis $s+2\mathrm{i}q\not\in\mathbb{Z}$ means $q\neq 0$, i.e. $\omega\neq\mm\Omega_{\Hor}$. We shall see in Chap.~\fwdref{s:sup}{8} that the frequency $\omega = \mm\Omega_{\Hor}$ is the threshold of superradiance. In this excluded case, the two exponents differ by the integer $s$ and logarithmic terms may appear, so that the analysis has to be redone (for $s>0$, both $(r-r_+)^{-s}$ and $(r-r_+)^{0}$ fulfil the condition (\ref{e:teu:regularity_H}) at leading order); this is done in Sec.~\ref{s:teu:static}.
 The regular solution is called \emph{ingoing}, and the other one \emph{outgoing}, for the following reason: with the time dependence, $\mathrm{e}^{-\mathrm{i}\omega t} \mathrm{e}^{\mathrm{i}\mm\ph} R^{\Hor,{\rm in}} \propto \Delta^{-s} \mathrm{e}^{-\mathrm{i}\omega v} \mathrm{e}^{\mathrm{i}\mm\tph}$ near the horizon, by (\ref{e:teu:mode_Kerr}),
 i.e. the mode depends on the advanced time $v$ and is carried by the ingoing principal null geodesics, along which $v$, $\th$ and $\tph$ are constant (\ISec{s:ker:principal_geod}); for $\mm = 0$, $\mathrm{e}^{-\mathrm{i}\omega t} R^{\Hor,{\rm out}} \sim \mathrm{e}^{-\mathrm{i}\omega(t-r_*)}$ represents on the contrary a wave emerging from the past horizon.
 Note the factor $\Delta^{-s}$ in the ingoing solution: for $s=2$, $\Psi_0^{(1)}$ relative to the Kinnersley tetrad diverges as $\Delta^{-2}$ at the horizon, while for $s=-2$, $\Psi_4^{(1)}$ vanishes as $\Delta^2$; this is an effect of the singular character of the Kinnersley tetrad, which disappears in (\ref{e:teu:Psi_HH}).
@@ -2388,6 +2388,275 @@ For $s\neq 0$, the Carter operator $\mathfrak{K}_s$ acts on the Teukolsky scalar
 The construction of symmetry operators that act covariantly on the Maxwell field or on the metric perturbation is a more involved matter, in which the Killing-Yano tensor of the Kerr spacetime, a ``square root'' of the Killing tensor, plays a central role\stated\ (see the review \cite{FroloKK17}); we shall not need it.
 \end{remark}
 
+\section{Stationary solutions and the threshold frequency} \label{s:teu:static}
+
+Two values of the frequency have been excluded from the analysis of the radial equation in Secs.~\ref{s:teu:radial} and \ref{s:teu:fluxes}: $\omega = 0$, for which the point at infinity is no longer an irregular singular point, and $\omega = \mm\Omega_{\Hor}$, for which the two exponents at the horizon differ by an integer.
+The first one corresponds to the stationary perturbations; we show that none of them is both regular on the horizon and vanishing at infinity, which is the result required by the corollary of Wald's theorem stated in Sec.~\ref{s:teu:invariance}. The second one is the threshold of superradiance; we show that the reflection is total there. As in Sec.~\ref{s:teu:radial}, $0\leq a<m$.
+
+\subsection{The radial equation for $\omega = 0$}
+
+For $\omega = 0$, the parameter $c = a\omega$ of the angular equation vanishes: the angular functions are the spin-weighted spherical harmonics and the separation constant is $\lambda = A = (\ell-s)(\ell+s+1)$, with $\ell\geq\max(|\mm|,|s|)$ (Sec.~\ref{s:teu:spheroidal}).
+Since $K = -a\mm$ and $2(r-m) = \Delta'$, the radial equation (\ref{e:teu:radial}) becomes, after expansion of the derivative,
+\be \label{e:teu:radial_static}
+    \Delta \dderd{R}{r} + (s+1) \, \Delta' \derd{R}{r} + \left[ \frac{a^2\mm^2 + \mathrm{i}s \, a\mm \, \Delta'}{\Delta} - (\ell-s)(\ell+s+1) \right] R = 0 .
+\ee
+The constant (\ref{e:teu:q_k}) takes the value
+\be \label{e:teu:q_static}
+    q = - \frac{a\mm}{r_+ - r_-} \qquad ( \omega = 0 ) .
+\ee
+The three singular points of (\ref{e:teu:radial_static}), $r_+$, $r_-$ and $\infty$, are regular. We are thus in the framework of Sec.~\ref{s:ode:hypergeom}, to which we refer for the hypergeometric function $F(a,b;c;z)$ --- no confusion should arise between its parameters $a$ and $c$ and the Kerr parameter $a$, which appears in this subsection only through $q$, or the parameter $c = a\omega$ of the angular equation, which vanishes here. For brevity, we call \emph{static} the solutions with $\omega=0$, although, for $a\mm\neq 0$, they are stationary without being axisymmetric.
+
+\begin{tprop}{static radial equation as a Riemann equation}{teu:static_Riemann}
+In terms of the variable
+\be \label{e:teu:def_z}
+    z := \frac{r_+ - r}{r_+ - r_-} , \qquad\mbox{so that}\quad -z = \frac{r - r_+}{r_+ - r_-} , \quad 1 - z = \frac{r - r_-}{r_+ - r_-}
+\ee
+for which $\Delta = (r_+-r_-)^2 \, z (z-1)$,
+Eq.~(\ref{e:teu:radial_static}) is Riemann's equation (\ref{e:ode:Riemann_pq}) with the exponents
+\be \label{e:teu:exponents_static}
+    ( -s-\mathrm{i}q , \; \mathrm{i}q ) \ \mbox{at}\ z=0 , \qquad ( -s+\mathrm{i}q , \; -\mathrm{i}q ) \ \mbox{at}\ z=1 , \qquad ( s-\ell , \; \ell+s+1 ) \ \mbox{at}\ z=\infty .
+\ee
+Consequently, for $r>r_+$ (i.e. $z<0$), a function $R$ is a solution of (\ref{e:teu:radial_static}) iff
+\be \label{e:teu:static_hyp}
+    R = (-z)^{-s-\mathrm{i}q} \, (1-z)^{-s+\mathrm{i}q} \, u(z) ,
+\ee
+where $u$ is a solution of the hypergeometric equation (\ref{e:ode:hypergeom}) of parameters $( -\ell-s , \; \ell-s+1 , \; 1-s-2\mathrm{i}q )$.
+\end{tprop}
+\begin{proof}
+We have $\D/\D r = - (r_+-r_-)^{-1} \D/\D z$ and $\Delta' = (r-r_+) + (r-r_-) = (r_+-r_-)(1-2z)$. Hence $\Delta \, \D^2 R/\D r^2 = z(z-1) \, \D^2 R/\D z^2$ and $\Delta' \, \D R/\D r = (2z-1) \, \D R/\D z$; moreover, by (\ref{e:teu:q_static}), $a^2\mm^2 = q^2 (r_+-r_-)^2$ and $a\mm \, \Delta' = - q \, (r_+-r_-)^2 (1-2z)$.
+Dividing (\ref{e:teu:radial_static}) by $z(z-1)$, we get $\D^2 R/\D z^2 + \hat{p} \, \D R/\D z + \hat{q} \, R = 0$ with
+\[
+    \hat{p} = \frac{(s+1)(2z-1)}{z(z-1)} = \frac{s+1}{z} + \frac{s+1}{z-1} , \qquad \hat{q} = \frac{q^2 - \mathrm{i}sq \, (1-2z)}{z^2 (z-1)^2} - \frac{(\ell-s)(\ell+s+1)}{z(z-1)} .
+\]
+Let us compare with (\ref{e:ode:Riemann_pq}) for the exponents (\ref{e:teu:exponents_static}), denoted there by $(\alpha_1,\alpha_2)$, $(\beta_1,\beta_2)$ and $(\gamma_1,\gamma_2)$. We have $1 - \alpha_1 - \alpha_2 = 1 - \beta_1 - \beta_2 = s+1$, $\alpha_1\alpha_2 = q^2 - \mathrm{i}sq$, $\beta_1\beta_2 = q^2 + \mathrm{i}sq$ and $\gamma_1\gamma_2 = - (\ell-s)(\ell+s+1)$, so that the first coefficient of (\ref{e:ode:Riemann_pq}) is $\hat{p}$ and the second one is
+\[
+    \frac{q^2 - \mathrm{i}sq}{z^2} + \frac{q^2 + \mathrm{i}sq}{(z-1)^2} - \frac{2q^2}{z(z-1)} - \frac{(\ell-s)(\ell+s+1)}{z(z-1)} ,
+\]
+and the first three terms add up to $[ q^2 ( (z-1)^2 + z^2 - 2z(z-1) ) + \mathrm{i}sq ( z^2 - (z-1)^2 ) ] / [ z^2 (z-1)^2 ] = [ q^2 + \mathrm{i}sq \, (2z-1) ] / [ z^2 (z-1)^2 ]$: this is $\hat{q}$. [The Fuchs relation (\ref{e:ode:Fuchs}) is satisfied: $-s -s + (2s+1) = 1$.]
+The second statement is point~2 of Property~\ref{p:ode:Riemann}, with $\alpha_1 = -s-\mathrm{i}q$, $\beta_1 = -s+\mathrm{i}q$, $\gamma_1 = s-\ell$ and $\gamma_2 = \ell+s+1$: by (\ref{e:ode:Riemann_abc}), the parameters of the hypergeometric equation are $\alpha_1+\beta_1+\gamma_1 = -\ell-s$, $\alpha_1+\beta_1+\gamma_2 = \ell-s+1$ and $1+\alpha_1-\alpha_2 = 1-s-2\mathrm{i}q$
+(on the domain $\mathbb{C}\setminus[0,+\infty)$, $z^{\alpha_1}$ is a constant multiple of $(-z)^{\alpha_1}$, the latter being defined with the principal determination, which is real for $z<0$; the statement for $z<0$ follows by restriction, the solutions on this half-line being the restrictions of the solutions holomorphic in a neighbourhood of it).
+\end{proof}
+
+The exponents at $r_+$ are those of Property~\ref{p:teu:radial_H}, and the exponents at infinity mean that the solutions behave as $r^{\ell-s}$ or as $r^{-\ell-s-1}$ when $r\to+\infty$.
+The remarkable feature of the parameters of the hypergeometric equation is that the first one, $-\ell-s$, is a non-positive integer: the hypergeometric series terminates. This gives the solutions regular on the horizon in closed form.
+
+\begin{tprop}{static solutions regular on the horizon}{teu:static_regular}
+Let $s\in\mathbb{Z}$, $\mm\in\mathbb{Z}$ and $\ell\geq\max(|\mm|,|s|)$, and consider the radial equation (\ref{e:teu:radial_static}) for $\omega = 0$.
+\begin{enumerate}
+\item If $a\mm\neq 0$, the solutions that fulfil the regularity condition (\ref{e:teu:regularity_H}) on the future horizon are the multiples of
+\be \label{e:teu:static_regular}
+    \encadre{ R^{\rm reg} := (-z)^{-s-\mathrm{i}q} \, (1-z)^{-s+\mathrm{i}q} \, F\left( -\ell-s, \, \ell-s+1; \, 1-s-2\mathrm{i}q; \, z \right) } ,
+\ee
+where $z$ is the variable (\ref{e:teu:def_z}).
+\item If $a\mm = 0$, i.e. $q=0$, the solutions that fulfil (\ref{e:teu:regularity_H}) are the multiples of the function $R^{\rm reg}$ given by (\ref{e:teu:static_regular}) with $q=0$ when $s\leq 0$, and by
+\be \label{e:teu:static_regular_0}
+    R^{\rm reg} := F\left( s-\ell, \, \ell+s+1; \, s+1; \, \frac{r_+-r}{r_+-r_-} \right) \qquad ( a\mm = 0, \ s > 0 ) .
+\ee
+\item In all cases, the hypergeometric function is a polynomial in $r$, of degree $\ell+s$ in (\ref{e:teu:static_regular}) and $\ell-s$ in (\ref{e:teu:static_regular_0}), and
+\be \label{e:teu:static_growth}
+    \encadre{ R^{\rm reg} \sim \mathfrak{n} \left( \frac{r}{r_+-r_-} \right) ^{\ell-s} \quad ( r\to+\infty ) } ,
+\ee
+where
+\be \label{e:teu:static_n}
+    \mathfrak{n} := \frac{(2\ell)!}{(\ell-s)! \; (1-s-2\mathrm{i}q)_{\ell+s}} \quad \mbox{for (\ref{e:teu:static_regular})} , \qquad \mathfrak{n} := \frac{(2\ell)! \; s!}{(\ell+s)! \; \ell!} \quad \mbox{for (\ref{e:teu:static_regular_0})} ,
+\ee
+with $\mathfrak{n}\neq 0$ in both cases. Consequently, no solution regular on the future horizon, other than zero, is negligible with respect to $r^{\ell-s}$ at infinity; in particular, none of them behaves as $r^{-\ell-s-1}$.
+\end{enumerate}
+\end{tprop}
+\begin{proof}
+For any $n\in\mathbb{N}$ and $c\not\in\{0,-1,-2,\ldots\}$, the series (\ref{e:ode:def_F}) reduces to the polynomial
+\be \label{e:teu:hyp_polynomial}
+    F(-n,b;c;z) = \sum_{j=0}^{n} \frac{(-n)_j \, (b)_j}{(c)_j \; j!} \, z^j ,
+\ee
+whose leading coefficient is $(-n)_n (b)_n / [ (c)_n \, n! ] = (-1)^n (b)_n/(c)_n$,
+since $(-n)_j = 0$ for $j>n$ and $(-n)_n = (-1)^n n!$. It is a solution of the hypergeometric equation for all $z$, equal to $1$ at $z=0$.
+
+Let $x := r - r_+$ (not to be confused with the variable $x = \cos\th$ of Sec.~\ref{s:teu:spheroidal}).
+
+\emph{1.} If $a\mm\neq 0$, $q$ is real and non-zero, so that $c = 1-s-2\mathrm{i}q$ is not real: the function (\ref{e:teu:static_regular}) is well defined and, by Property~\ref{p:teu:static_Riemann}, it is a solution of (\ref{e:teu:radial_static}).
+It is of the form $x^{-s-\mathrm{i}q} \times$ (function analytic at $r_+$, where it takes the non-zero value $(r_+-r_-)^{s+\mathrm{i}q}$). Writing it as $b_1 R^{\Hor,{\rm in}} + b_2 R^{\Hor,{\rm out}}$ [Eq.~(\ref{e:teu:R_H}), which applies since $s+2\mathrm{i}q\not\in\mathbb{Z}$], we see that $b_2 \, x^{s+2\mathrm{i}q} h_2$ is analytic at $x=0$, which requires $b_2 = 0$ (argument of the proof of Lemma~\ref{p:teu:conj_map}, $q$ being real and non-zero). It is therefore a multiple of $R^{\Hor,{\rm in}}$,
+and the result is point~3 of Property~\ref{p:teu:radial_H}, which holds for any $\omega$.
+
+\emph{2.} If $a\mm = 0$, the right-hand side of (\ref{e:teu:mode_Kerr}) reduces to $\mathrm{e}^{\mathrm{i}\mm\tph}$ for $\omega = 0$, so that the condition (\ref{e:teu:regularity_H}) means that $\Delta^s R$ is the restriction to $r>r_+$ of a function smooth in the vicinity of $r_+$. The exponents at $r_+$ are the integers $-s$ and $0$, and we apply Property~\ref{p:ode:Frobenius}, which provides a basis $(w_1,w_2)$ of solutions.
+
+If $s<0$, $w_1 = x^{-s} h$ and $w_2 = \sum_{n\geq 0} b_n x^n + C \, w_1 \ln x$, where $h$ is analytic at $x=0$, $h(0) = 1$ and $b_0\neq 0$. Then $\Delta^s w_1 = (r-r_-)^{s} h$ is smooth, whereas $\Delta^s w_2 \sim b_0 \, (r_+-r_-)^{s} x^{s}$ is unbounded when $x\to 0$: the regular solutions are the multiples of $w_1$.
+If $s = 0$, $w_1 = h$ and $w_2 = \sum_{n\geq 1} b_n x^n + w_1 \ln x$ is unbounded: same conclusion. In both cases, the function (\ref{e:teu:static_regular}) with $q=0$, for which $c = 1-s\geq 1$, is a solution of the form $x^{-s} \times$ (analytic function), hence a multiple of $w_1$.
+
+If $s>0$, $w_1 = h$ and $w_2 = x^{-s} \sum_{n\geq 0} b_n x^n + C \, w_1 \ln x$, with $h(0)=1$ and $b_0\neq 0$. The function (\ref{e:teu:static_regular_0}) is a solution: it is obtained by applying point~2 of Property~\ref{p:ode:Riemann} with the exponents taken in the order $\alpha_1 = \mathrm{i}q = 0$, $\beta_1 = -\mathrm{i}q = 0$, which gives the parameters $\gamma_1 = s-\ell$, $\gamma_2 = \ell+s+1$ and $1+\alpha_1-\alpha_2 = 1+s$; being analytic at $r_+$, with the value $1$, it is $w_1$.
+Let us show that $C\neq 0$. If $C$ were zero, (\ref{e:teu:radial_static}) would have a solution of the form $x^{-s} \sum_{n\geq 0} b_n x^n$ with $b_0\neq 0$. Now, for $a\mm = 0$, (\ref{e:teu:radial_static}) reads $L R = 0$ with $L := \Delta \, \D^2/\D r^2 + (s+1) \Delta' \, \D/\D r - \lambda$, $\lambda = (\ell-s)(\ell+s+1)\geq 0$, and, since $\Delta = x^2 + (r_+-r_-) x$ and $\Delta' = 2x + (r_+-r_-)$, we have, for any $\beta$,
+\be \label{e:teu:L_power}
+    L \, x^\beta = \left[ \beta ( \beta + 2s + 1 ) - \lambda \right] x^\beta + (r_+-r_-) \, \beta ( \beta + s ) \, x^{\beta-1} .
+\ee
+The coefficient of $x^{n-s-1}$ in $L ( x^{-s} \sum b_n x^n )$ is thus, for $n\geq 1$,
+\[
+    (r_+-r_-) \, n (n-s) \, b_n + \left[ (n-1-s)(n+s) - \lambda \right] b_{n-1} .
+\]
+For $1\leq n\leq s$, $(n-1-s)(n+s) - \lambda < 0$. The vanishing of these coefficients for $n = 1,\ldots,s-1$ gives successively $b_1\neq 0$, \ldots, $b_{s-1}\neq 0$, and for $n=s$ it requires $[ - 2s - \lambda ] \, b_{s-1} = 0$, which is impossible. Hence $C\neq 0$.
+Then $\Delta^s w_2 = (r-r_-)^s [ \sum b_n x^n + C \, x^s h \ln x ]$ is not smooth at $x=0$: its derivative of order $s$ is equivalent to $C \, s! \, (r_+-r_-)^s \ln x$. The regular solutions are thus the multiples of $w_1$.
+
+\emph{3.} In (\ref{e:teu:static_regular}), the hypergeometric function is (\ref{e:teu:hyp_polynomial}) with $n = \ell+s\geq 0$, $b = \ell-s+1$ and $c = 1-s-2\mathrm{i}q$; $(b)_n = (\ell-s+1)(\ell-s+2)\cdots(2\ell) = (2\ell)!/(\ell-s)!$ and $(c)_n\neq 0$ (for $q\neq 0$, none of the factors $c+j$ is real; for $q=0$ and $s\leq 0$, they are positive integers).
+Since $z\sim -r/(r_+-r_-)$ and the two prefactors of (\ref{e:teu:static_regular}) are equivalent to $[ r/(r_+-r_-) ]^{-s\mp\mathrm{i}q}$, we get $R^{\rm reg} \sim [ r/(r_+-r_-) ]^{-2s} \, (-1)^n [ (b)_n/(c)_n ] \, [ -r/(r_+-r_-) ]^{n}$, i.e. (\ref{e:teu:static_growth}).
+In (\ref{e:teu:static_regular_0}), $n = \ell-s$, $b = \ell+s+1$ and $c = s+1$, with $(b)_n = (2\ell)!/(\ell+s)!$ and $(c)_n = \ell!/s!$. A non-zero regular solution is $\varsigma R^{\rm reg}$ with $\varsigma\neq 0$, and $r^{-(\ell-s)} \, \varsigma R^{\rm reg}$ tends to a non-zero limit.
+\end{proof}
+
+\begin{texample}{lowest multipole of the static gravitational perturbations}{teu:static_l2}
+For $s=2$, $\ell=2$ and $a\mm=0$, (\ref{e:teu:static_regular_0}) is $R^{\rm reg} = 1$: the regular static solution of the Teukolsky equation is $\Psi_0^{(1)} = {\rm const}\times{}_{2}Y_{2\mm}(\th,\ph)$. For $s=-2$, $\ell=2$ and $a\mm=0$, (\ref{e:teu:static_regular}) is $R^{\rm reg} = \Delta^2/(r_+-r_-)^4$, so that $\Psi_4^{(1)} = \spr^4 \psi^{[-2]}$ tends to a function of the angles at infinity.
+These solutions, which do not vanish at infinity, describe a black hole immersed in an external static tidal field of quadrupolar type; the growth in $r^{\ell-2}$ for higher $\ell$ is that of the tidal fields of higher multipolar order. The response of the black hole to such fields will be discussed in Chap.~\fwdref{s:rec}{10}.
+For a non-rotating black hole, compare with the static solutions of the Regge-Wheeler equation of Example~\ref{x:ode:RW_static}.
+\end{texample}
+
+\subsection{Absence of stationary regular solutions vanishing at infinity}
+
+Property~\ref{p:teu:static_regular} deals with one mode at a time. Since, for $\omega=0$, the angular functions are the spin-weighted spherical harmonics, whose completeness is established in Appendix~\ref{s:swh}, it leads to a statement about all the stationary solutions of the Teukolsky equation.
+Given an interval $J\subset\mathbb{R}$, let us say that a function $\psi(r,\th,\ph)$ is a \emph{smooth function of spin weight $s$ on} $J\times\SS^2$ if, for each $r\in J$, $\psi(r,.)$ is a function of spin weight $s$ on $\SS^2$ and if the tensor field associated with it by (\ref{e:swh:assoc_tensor}) is a smooth function of $r$ and of the point of $\SS^2$.
+The partial derivatives of $\psi$ with respect to $r$ are then of the same type, the modulus $|\psi|$ is a continuous function on $J\times\SS^2$ and, for any smooth function $\zeta$ of spin weight $-s$ on $\SS^2$, the product $\psi\zeta$ is a smooth scalar function on $J\times\SS^2$ (it is, up to a numerical factor, the complete contraction of the two associated tensor fields).
+Moreover, the dyad (\ref{e:swh:def_m}) being invariant under the rotations about the axis, $\partial_\ph\psi$ is the function of spin weight $s$ associated with the Lie derivative of the tensor field along $\wpar_\ph$: it is smooth as well.
+
+\begin{tprop}{no stationary solution regular on the horizon and vanishing at infinity}{teu:no_static}
+Let $s\in\mathbb{Z}$ and let $\psi(r,\th,\ph)$ be a smooth function of spin weight $s$ on $(r_+,+\infty)\times\SS^2$ such that
+\begin{enumerate}
+\item[(i)] $\psi$ is a stationary solution of the Teukolsky equation: $\mathcal{T}_s\psi = 0$, with $\partial_t\psi = 0$;
+\item[(ii)] $\psi$ is regular on the future event horizon, in the following sense, which is a global version (i.e. including the rotation axis) of (\ref{e:teu:regularity_H}): the function $\tilde\psi(r,\th,\tph) := \Delta^s \, \psi( r, \th, \tph - a \, r_\sharp(r) )$ (which is of spin weight $s$ on the spheres, the dyad being invariant under the rotations about the axis) is the restriction to $r>r_+$ of a smooth function of spin weight $s$ on $(r_+-\delta,+\infty)\times\SS^2$, for some $\delta>0$;
+\item[(iii)] $r^{s-|s|} \, \sup_{\SS^2} |\psi(r,.)| \to 0$ when $r\to+\infty$.
+\end{enumerate}
+Then $\psi = 0$.
+\end{tprop}
+For the three physical cases, the condition (iii) simply expresses that the field tends to zero at infinity, uniformly with respect to the angles: for $s=0$, $\Phi\to 0$; for $s=2$, $\Psi_0^{(1)}\to 0$; for $s=-2$, $\psi = \spr^{-4} \Psi_4^{(1)}$ with $|\spr|^{-4}\sim r^4$, and (iii) reads $\Psi_4^{(1)}\to 0$.
+\begin{proof}
+\emph{Step 1: projection onto the harmonics.} For $\ell\geq|s|$ and $|\mm|\leq\ell$, let
+\[
+    R_{\ell\mm}(r) := \int_{\SS^2} \psi(r,\th,\ph) \; \overline{{}_{s}Y_{\ell\mm}(\th,\ph)} \; \D\Omega .
+\]
+The integrand being a smooth scalar function on $(r_+,+\infty)\times\SS^2$, $R_{\ell\mm}$ is a smooth function of $r$, whose derivatives are obtained by differentiating under the integral. On the functions independent of $t$, the operators (\ref{e:teu:def_KQ}) reduce to $\mathcal{K} = a \, \partial_\ph$ and $\mathcal{Q} = ( \mathrm{i}/\sin\th ) \, \partial_\ph$, and (\ref{e:teu:T_r})-(\ref{e:teu:T_th}) become
+\[
+    \mathcal{T}_s^{(r)} \psi = \frac{a^2}{\Delta} \dder{\psi}{\ph} - \frac{s \, a \, \Delta'}{\Delta} \der{\psi}{\ph} - \Delta^{-s} \der{}{r} \left( \Delta^{s+1} \der{\psi}{r} \right) , \qquad \mathcal{T}_s^{(\th)} \psi = - \ethS'\ethS \, \psi ,
+\]
+the second relation following from the comparison of (\ref{e:teu:T_th}), in which $\mathcal{Q}^2 = - (\sin\th)^{-2} \partial_\ph^2$ and $-2s\cot\th \, \mathcal{Q} = - 2\mathrm{i}s ( \cos\th/\sin^2\th ) \, \partial_\ph$, with the expression (\ref{e:swh:ethp_eth}) of $\ethS'\ethS$.
+Let us multiply the equation $\mathcal{T}_s^{(r)}\psi + \mathcal{T}_s^{(\th)}\psi = 0$ by $\overline{{}_{s}Y_{\ell\mm}}$ and integrate over the sphere. Let $f := \psi \, \overline{{}_{s}Y_{\ell\mm}}$, which is a smooth scalar function on the sphere, as well as $\partial_\ph f$ and $\partial_\ph^2 f$; the integrals over the sphere of the latter two vanish, by integration with respect to $\ph$ first. Since $\overline{{}_{s}Y_{\ell\mm}}$ depends on $\ph$ through the factor $\mathrm{e}^{-\mathrm{i}\mm\ph}$, we have $\partial_\ph\psi \; \overline{{}_{s}Y_{\ell\mm}} = \partial_\ph f + \mathrm{i}\mm f$ and $\partial_\ph^2\psi \; \overline{{}_{s}Y_{\ell\mm}} = \partial_\ph^2 f + 2\mathrm{i}\mm \, \partial_\ph f - \mm^2 f$, hence
+$\int_{\SS^2} \partial_\ph\psi \; \overline{{}_{s}Y_{\ell\mm}} \, \D\Omega = \mathrm{i}\mm \, R_{\ell\mm}$ and $\int_{\SS^2} \partial_\ph^2\psi \; \overline{{}_{s}Y_{\ell\mm}} \, \D\Omega = - \mm^2 R_{\ell\mm}$. For the angular part, we use twice the integration by parts on the sphere (Property~\ref{p:swh:int_parts}), together with (\ref{e:swh:eth_conj}):
+\[
+    \int_{\SS^2} ( \ethS'\ethS\psi ) \; \overline{{}_{s}Y_{\ell\mm}} \; \D\Omega = - \int_{\SS^2} ( \ethS\psi ) \; \overline{\ethS \, {}_{s}Y_{\ell\mm}} \; \D\Omega = \int_{\SS^2} \psi \; \overline{\ethS'\ethS \, {}_{s}Y_{\ell\mm}} \; \D\Omega = - (\ell-s)(\ell+s+1) \, R_{\ell\mm} ,
+\]
+by (\ref{e:swh:int_parts_ethp}) (the spin weights of $\ethS\psi$ and $\overline{{}_{s}Y_{\ell\mm}}$ being $s+1$ and $-s$, and $\ethS' \, \overline{{}_{s}Y_{\ell\mm}} = \overline{\ethS \, {}_{s}Y_{\ell\mm}}$), then (\ref{e:swh:int_parts_eth}) (spin weights $s$ and $-s-1$) and finally (\ref{e:swh:ethp_eth_sYlm}). We obtain
+\[
+    - \frac{a^2\mm^2}{\Delta} \, R_{\ell\mm} - \frac{\mathrm{i}s \, a\mm \, \Delta'}{\Delta} \, R_{\ell\mm} - \Delta^{-s} \derd{}{r} \left( \Delta^{s+1} \derd{R_{\ell\mm}}{r} \right) + (\ell-s)(\ell+s+1) \, R_{\ell\mm} = 0 ,
+\]
+which is the static radial equation (\ref{e:teu:radial_static}).
+
+\emph{Step 2: regularity on the horizon.} By the change of variable $\tph = \ph + a \, r_\sharp(r)$ in the integral, at fixed $r$, and since $\overline{{}_{s}Y_{\ell\mm}(\th,\ph + a r_\sharp)} = \mathrm{e}^{-\mathrm{i}a\mm \, r_\sharp} \, \overline{{}_{s}Y_{\ell\mm}(\th,\ph)}$,
+\[
+    \int_{\SS^2} \tilde\psi(r,\th,\tph) \; \overline{{}_{s}Y_{\ell\mm}(\th,\tph)} \; \D\Omega = \Delta^s \, \mathrm{e}^{-\mathrm{i}a\mm \, r_\sharp(r)} \, R_{\ell\mm}(r) .
+\]
+By hypothesis (ii), the left-hand side is the restriction to $r>r_+$ of a function smooth in the vicinity of $r_+$. So is therefore $\Delta^s \, \mathrm{e}^{-\mathrm{i}a\mm \, r_\sharp} R_{\ell\mm}$, which, by (\ref{e:teu:phase_H}) for $\omega=0$, is the product of $(r-r_+)^{s+\mathrm{i}q} R_{\ell\mm}$ by a function analytic and non-vanishing at $r_+$.
+This is precisely the regularity condition on the radial function used in the proofs of Properties~\ref{p:teu:radial_H} and \ref{p:teu:static_regular}. Hence $R_{\ell\mm} = \varsigma_{\ell\mm} \, R^{\rm reg}$ for some constant $\varsigma_{\ell\mm}$, where $R^{\rm reg}$ is the function of Property~\ref{p:teu:static_regular} for the values $(s,\ell,\mm)$.
+
+\emph{Step 3: behaviour at infinity.} By the Cauchy-Schwarz inequality and the normalization (\ref{e:swh:ortho}) of the harmonics,
+\[
+    | R_{\ell\mm}(r) | \leq \left( \int_{\SS^2} |\psi(r,.)|^2 \, \D\Omega \right) ^{1/2} \leq \sqrt{4\pi} \; \sup_{\SS^2} |\psi(r,.)| ,
+\]
+so that, by hypothesis (iii), $r^{s-|s|} R_{\ell\mm}(r)\to 0$ when $r\to+\infty$. Since $\ell\geq|s|$, this implies $r^{s-\ell} R_{\ell\mm}(r)\to 0$. By (\ref{e:teu:static_growth}), with $\mathfrak{n}\neq 0$, this is possible only if $\varsigma_{\ell\mm} = 0$.
+
+\emph{Step 4: conclusion.} For each $r>r_+$, all the coefficients $R_{\ell\mm}(r)$ of the expansion (\ref{e:swh:expansion}) of the smooth function $\psi(r,.)$ of spin weight $s$ vanish; by Property~\ref{p:swh:complete}, $\psi(r,.) = 0$.
+\end{proof}
+
+Property~\ref{p:teu:no_static} has the following consequences.
+\begin{itemize}
+\item \emph{Stationary gravitational perturbations.} Consider a stationary vacuum perturbation of the Kerr black hole whose scalars $\psi^{[2]} = \Psi_0^{(1)}$ and $\psi^{[-2]} = \spr^{-4}\Psi_4^{(1)}$ fulfil the hypotheses of Property~\ref{p:teu:no_static};
+the hypotheses (ii) and (iii) are a precise form of the conditions (iii) and (i) of Wald's definition of a well-behaved perturbation (Sec.~\ref{s:teu:invariance}), and we admit\stated\ that the smoothness of the perturbation on the rotation axis implies that these scalars are smooth functions of spin weight $\pm 2$ in the above sense.
+Then $\Psi_0^{(1)} = 0$ and $\Psi_4^{(1)} = 0$. This is the fact that was needed in Sec.~\ref{s:teu:invariance} to conclude, from Wald's theorem (which we have only stated), that such a perturbation is, up to gauge, a mere change of the parameters $m$ and $a$:
+the Kerr black hole admits no regular stationary vacuum perturbation that vanishes at infinity, apart from the perturbations towards neighbouring Kerr black holes. This is an infinitesimal counterpart of the uniqueness (``no-hair'') theorems for stationary black holes; note that axisymmetry is not assumed.
+\item \emph{Scalar and electromagnetic fields.} For $s=0$, a stationary massless scalar field on the Kerr spacetime that is regular on the future horizon and tends to zero at infinity vanishes identically: at the level of test fields, the black hole has no scalar ``hair''.
+For $s=\pm 1$, granted that the Teukolsky equation governs the Maxwell scalars $\phi_0$ and $\spr^{-2}\phi_2$ (Sec.~\ref{s:teu:master}), the same holds for them; the stationary electromagnetic fields that remain, described by $\phi_1$ alone, correspond to a black hole endowed with a small electric (or magnetic) charge, in the same way as $\Psi_2^{(1)}$ carries the changes of $m$ and $a$\stated\ (Chap.~\fwdref{s:ele}{20}).
+\item \emph{Role of the two boundary conditions.} Without the condition at infinity, regular stationary solutions exist: they describe the deformation of the black hole by external fields (Example~\ref{x:teu:static_l2}). Without the regularity on the horizon, stationary solutions that decay as $r^{-\ell-s-1}$ exist as well,
+and they would represent static multipole moments carried by the black hole itself; by Property~\ref{p:teu:static_regular}, they are all singular on the horizon.
+\end{itemize}
+
+\subsection{The threshold frequency $\omega = \mm\Omega_{\Hor}$}
+
+Let us now assume $a\neq 0$, $\mm\neq 0$ and
+\be \label{e:teu:threshold}
+    \omega = \mm \, \Omega_{\Hor} ,
+\ee
+which is a real non-zero frequency such that $k = 0$ and $q = 0$ [Eqs.~(\ref{e:teu:def_k})-(\ref{e:teu:q_k})]; the separation constant is assumed to be real. Then $K_+ = 0$, i.e. $K = \omega ( r^2 - r_+^2 )$, and
+\be \label{e:teu:K_threshold}
+    \frac{K}{\Delta} = \frac{\omega \, ( r + r_+ )}{r - r_-}
+\ee
+is analytic at $r=r_+$; so is the phase $\omega r_* - a\mm \, r_\sharp$, by (\ref{e:teu:phase_H}). The exponents (\ref{e:teu:exponents_H}) of the radial equation at $r_+$ are the integers $-s$ and $0$. By Property~\ref{p:ode:Frobenius}, there is a unique solution of the form
+\be \label{e:teu:R_reg_threshold}
+    \encadre{ R_s^{\rm th} := (r-r_+)^{\max(-s,0)} \, h_s(r) } , \qquad \mbox{$h_s$ analytic at $r_+$,} \quad h_s(r_+) = 1 ,
+\ee
+namely the Frobenius solution associated with the larger exponent, and the second solution of the basis has the form
+\be \label{e:teu:second_threshold}
+    w_2 = (r-r_+)^{\min(-s,0)} \sum_{n\geq 0} b_n \, (r-r_+)^n + C \, R_s^{\rm th} \ln ( r-r_+ ) ,
+\ee
+with $b_0\neq 0$ for $s\neq 0$ and $C=1$, $b_0=0$ for $s=0$. The phase factor of (\ref{e:teu:mode_Kerr}) being analytic at $r_+$, the regularity condition (\ref{e:teu:regularity_H}) means, as in the static case with $a\mm=0$, that $\Delta^s R$ is smooth at $r_+$.
+It is fulfilled by $R_s^{\rm th}$ for all $s$. For $s\leq 0$, it is not fulfilled by $w_2$ (same argument as in the proof of Property~\ref{p:teu:static_regular}): the regular solutions are the multiples of $R_s^{\rm th}$.
+For $s>0$, $w_2$ fulfils it iff $C=0$; we shall see that $R_s^{\rm th}$ is in any case the solution that corresponds to the regular solution for the spin weight $-s$, and that $C\neq 0$ for the gravitational perturbations.
+We keep the notations of Sec.~\ref{s:teu:fluxes}: $\lambda_{-s} = \lambda_s+2s$, the solutions at infinity $R_s^{\infty,{\rm in}}$ and $R_s^{\infty,{\rm out}}$ (the definition of which does not involve $k$), the constant $W_s$ and the map $\mathscr{J}_s$, and we define the amplitudes of $R_s^{\rm th}$ by
+\be \label{e:teu:B_threshold}
+    R_s^{\rm th} = B_s^{\rm inc} \, R_s^{\infty,{\rm in}} + B_s^{\rm ref} \, R_s^{\infty,{\rm out}} .
+\ee
+Note that the normalization (\ref{e:teu:R_reg_threshold}) differs from that of (\ref{e:teu:R_in}), and that the superscript ``th'' distinguishes these solutions from the static solutions $R^{\rm reg}$ of Property~\ref{p:teu:static_regular}.
+
+\begin{tprop}{total reflection at the threshold frequency}{teu:threshold}
+Let $a\neq 0$, $\mm\neq 0$ and $\omega = \mm\Omega_{\Hor}$, and let $\lambda_s$ and $\lambda_{-s} = \lambda_s+2s$ be real.
+\begin{enumerate}
+\item For any $s\in\mathbb{Z}$,
+\be \label{e:teu:J_threshold}
+    \mathscr{J}_s \, R_{-s}^{\rm th} = (r_+-r_-)^{-s} \, R_{s}^{\rm th} ,
+\ee
+and the amplitudes (\ref{e:teu:B_threshold}) obey
+\be \label{e:teu:B_threshold_rel}
+    \encadre{ \overline{B_{-s}^{\rm ref}} = (r_+-r_-)^{-s} \, B_s^{\rm inc} , \qquad \overline{B_{-s}^{\rm inc}} = (r_+-r_-)^{-s} \, B_s^{\rm ref} } .
+\ee
+In particular $\mathscr{W}_s [ R_s^{\rm th}, R_{-s}^{\rm th} ] = 0$.
+\item For the scalar field, $|B_0^{\rm ref}| = |B_0^{\rm inc}| \neq 0$: the reflected wave has the same power as the incident one, and the energy flux (\ref{e:teu:flux_scalar}) of the mode vanishes.
+\item For $s=\pm 2$, with $\lbar = \lambda_{-2}$ and $\mathfrak{C}\neq 0$, there exists a constant $\mathfrak{m}$ such that
+\be \label{e:teu:TS_threshold}
+    ( \mathcal{D}_0^+ )^4 \, R_{-2}^{\rm th} = \mathfrak{m} \, R_2^{\rm th} , \qquad |\mathfrak{m}|^2 = \frac{\mathfrak{C}}{(r_+-r_-)^4} ,
+\ee
+the amplitudes (\ref{e:teu:B_threshold}) for $s=\pm 2$ are all non-zero and the reflection coefficient (\ref{e:teu:reflectivity}), computed with them, is
+\be \label{e:teu:R_threshold}
+    \encadre{ \mathsf{R} = \frac{256 \, \omega^8}{\mathfrak{C}} \left| \frac{B_2^{\rm ref}}{B_2^{\rm inc}} \right| ^2 = \frac{\mathfrak{C}}{256 \, \omega^8} \left| \frac{B_{-2}^{\rm ref}}{B_{-2}^{\rm inc}} \right| ^2 = 1 } .
+\ee
+\item For $s=\pm 2$ and $\mathfrak{C}\neq 0$, the constant $C$ of (\ref{e:teu:second_threshold}) is non-zero. Consequently, for $s=2$ as for $s=-2$, the solutions that fulfil the regularity condition (\ref{e:teu:regularity_H}) are the multiples of $R_s^{\rm th}$.
+\end{enumerate}
+\end{tprop}
+\begin{proof}
+\emph{1.} Let $x := r-r_+$. Assume first $s\geq 0$, so that $R_{-s}^{\rm th} = x^s h_{-s}$ and $R_s^{\rm th} = h_s$. By Lemma~\ref{p:teu:conj_map}, the first statement of which requires only real $\omega$ and $\lambda_{\pm s}$, $\mathscr{J}_s R_{-s}^{\rm th} = \Delta^{-s} \, \overline{R_{-s}^{\rm th}} = (r-r_-)^{-s} \, \overline{h_{-s}}$ is a solution of the radial equation for the spin weight $s$.
+It is analytic at $r_+$ (as in the proof of that lemma, $\overline{h_{-s}}$ is analytic), where it takes the value $(r_+-r_-)^{-s}$. Now, by (\ref{e:teu:second_threshold}), a solution $\eta_1 R_s^{\rm th} + \eta_2 w_2$ that is analytic at $r_+$ has $\eta_2 = 0$, since $w_2$ is unbounded when $r\to r_+$ (for $s=0$ because of the logarithm, for $s>0$ because of the term $b_0 x^{-s}$). Hence (\ref{e:teu:J_threshold}).
+If $s<0$, $R_{-s}^{\rm th} = h_{-s}$ and $\mathscr{J}_s R_{-s}^{\rm th} = x^{-s} (r-r_-)^{-s} \, \overline{h_{-s}}$ is a solution for the spin weight $s$, of the form $x^{-s}\times$ (analytic function taking the value $(r_+-r_-)^{-s}$ at $r_+$); by (\ref{e:teu:second_threshold}), in which $w_2\sim b_0\neq 0$, it is $(r_+-r_-)^{-s} R_s^{\rm th}$.
+
+The relations (\ref{e:teu:conj_map}) at infinity hold for $k=0$, their proof involving only the behaviour at infinity. Applying the antilinear map $\mathscr{J}_s$ to (\ref{e:teu:B_threshold}) written for the spin weight $-s$, we thus get
+$\mathscr{J}_s R_{-s}^{\rm th} = \overline{B_{-s}^{\rm inc}} \, R_s^{\infty,{\rm out}} + \overline{B_{-s}^{\rm ref}} \, R_s^{\infty,{\rm in}}$. Comparing with $(r_+-r_-)^{-s} ( B_s^{\rm inc} R_s^{\infty,{\rm in}} + B_s^{\rm ref} R_s^{\infty,{\rm out}} )$ gives (\ref{e:teu:B_threshold_rel}), by the linear independence of the two solutions at infinity.
+By Property~\ref{p:teu:sesqui}, $\mathscr{W}_s [ R_s^{\rm th}, R_{-s}^{\rm th} ] = W_s [ R_s^{\rm th}, \mathscr{J}_s R_{-s}^{\rm th} ] = (r_+-r_-)^{-s} \, W_s [ R_s^{\rm th}, R_s^{\rm th} ] = 0$.
+
+\emph{2.} For $s=0$, (\ref{e:teu:B_threshold_rel}) reads $\overline{B_0^{\rm ref}} = B_0^{\rm inc}$ (the radial equation is real in this case, and so is $R_0^{\rm th}$). Since $R_0^{\rm th}\neq 0$, the two amplitudes cannot both vanish; having the same modulus, they are both non-zero. By (\ref{e:teu:flux_scalar}), the derivation of which does not use $k\neq 0$, $\langle \mathcal{F}_E \rangle = ( \mathrm{i}\pi\omega/2 ) \, \mathscr{W}_0 [ R_0^{\rm th}, R_0^{\rm th} ] = 0$ (for the field (\ref{e:teu:Phi_mode}) with $R = R_0^{\rm th}$ and $\lambda = {}_{0}\lambda_{\ell\mm}$).
+
+\emph{3.} By (\ref{e:teu:K_threshold}), the operator $\mathcal{D}_0^+ = \D/\D r - \mathrm{i}K/\Delta$ has coefficients analytic at $r_+$; hence $( \mathcal{D}_0^+ )^4 R_{-2}^{\rm th}$ is analytic at $r_+$. By Property~\ref{p:teu:TS_radial}, it is a solution of the radial equation for $s=2$, and it is not identically zero, since $\Delta^2 ( \mathcal{D}_0^- )^4 \Delta^2 ( \mathcal{D}_0^+ )^4 R_{-2}^{\rm th} = \mathfrak{C} R_{-2}^{\rm th} \neq 0$ [Eq.~(\ref{e:teu:TS_radial})].
+As in point~1, an analytic solution is a multiple of $R_2^{\rm th}$: this defines $\mathfrak{m}\neq 0$. The relations (\ref{e:teu:TS_inf}) hold for $k=0$, their proof involving only the behaviour at infinity. Applying $( \mathcal{D}_0^+ )^4$ to (\ref{e:teu:B_threshold}) for $s=-2$, we get, as in the proof of Property~\ref{p:teu:TS_amplitudes},
+\[
+    \mathfrak{m} \, B_2^{\rm inc} = 16\omega^4 \, B_{-2}^{\rm inc} , \qquad \mathfrak{m} \, B_2^{\rm ref} = \frac{\mathfrak{C}}{16\omega^4} \, B_{-2}^{\rm ref} .
+\]
+On the other hand, (\ref{e:teu:B_threshold_rel}) for $s=2$ gives $B_{-2}^{\rm inc} = (r_+-r_-)^{-2} \, \overline{B_2^{\rm ref}}$ and $B_{-2}^{\rm ref} = (r_+-r_-)^{-2} \, \overline{B_2^{\rm inc}}$. Therefore
+\be \label{e:teu:threshold_system}
+    \mathfrak{m} \, B_2^{\rm inc} = \frac{16\omega^4}{(r_+-r_-)^2} \, \overline{B_2^{\rm ref}} , \qquad \mathfrak{m} \, B_2^{\rm ref} = \frac{\mathfrak{C}}{16\omega^4 \, (r_+-r_-)^2} \, \overline{B_2^{\rm inc}} .
+\ee
+Since $R_2^{\rm th}\neq 0$, $B_2^{\rm inc}$ and $B_2^{\rm ref}$ are not both zero; by (\ref{e:teu:threshold_system}) and $\mathfrak{m}\neq 0$, $\mathfrak{C}\neq 0$, neither of them vanishes. Multiplying the first relation by the complex conjugate of the second one, we get $|\mathfrak{m}|^2 \, B_2^{\rm inc} \, \overline{B_2^{\rm ref}} = \mathfrak{C} \, (r_+-r_-)^{-4} \, B_2^{\rm inc} \, \overline{B_2^{\rm ref}}$, hence $|\mathfrak{m}|^2 = \mathfrak{C}/(r_+-r_-)^4$ (so that $\mathfrak{C}>0$), and the quotient of the moduli of the two relations gives
+$|B_2^{\rm inc}|^2 / |B_2^{\rm ref}|^2 = 256\,\omega^8/\mathfrak{C}$, i.e. the first expression of $\mathsf{R}$ is equal to $1$. By the two relations displayed above, $B_{-2}^{\rm inc}$ and $B_{-2}^{\rm ref}$ do not vanish either and the second expression of $\mathsf{R}$ is equal to the first one.
+
+\emph{4.} Let $C_{2}$ and $C_{-2}$ be the constants $C$ of (\ref{e:teu:second_threshold}) for $s=2$ and $s=-2$, and $w_2^{(\pm 2)}$ the corresponding solutions.
+For $s=-2$, the exponents are $2$ and $0$: $w_2^{(-2)} = \sum_n b_n x^n + C_{-2} R_{-2}^{\rm th} \ln x$. If $C_{-2}$ were zero, all the solutions of the radial equation for $s=-2$ would be analytic at $r_+$; their images by $( \mathcal{D}_0^+ )^4$, which has analytic coefficients, would be analytic as well.
+But $( \mathcal{D}_0^+ )^4$ is an injective linear map from the two-dimensional space of solutions for $s=-2$ to that for $s=2$, since $\mathfrak{C}\neq 0$ [Eq.~(\ref{e:teu:TS_radial})]; it is therefore surjective, and all the solutions for $s=2$ would be analytic at $r_+$, which is not the case of $w_2^{(2)}\sim b_0 x^{-2}$. Hence $C_{-2}\neq 0$.
+Next, the antilinear map $\mathscr{J}_2$ is a bijection from the solutions for $s=-2$ onto the solutions for $s=2$ (its inverse is $R\mapsto\Delta^{-2}\bar{R}$) and, by (\ref{e:teu:J_threshold}),
+$\mathscr{J}_2 w_2^{(-2)} = \Delta^{-2} \sum_n \bar{b}_n x^n + \overline{C_{-2}} \, (r_+-r_-)^{-2} R_2^{\rm th} \ln x$ is not of the form $x^{-2}\times$ (analytic function). If $C_2$ were zero, every solution for $s=2$ would be of that form. Hence $C_2\neq 0$.
+Finally, for $s=2$, $\Delta^2 w_2^{(2)} = (r-r_-)^2 [ \sum_n b_n x^n + C_2 \, x^2 h_2 \ln x ]$ is not smooth at $x=0$, its second derivative being unbounded: the solutions fulfilling (\ref{e:teu:regularity_H}) are the multiples of $R_2^{\rm th}$; for $s=-2$, this has been seen above.
+\end{proof}
+
+Thus, at the frequency $\omega = \mm\Omega_{\Hor}$, \emph{the black hole neither absorbs nor amplifies the waves}: the reflection is total. This is the natural boundary between the regime $\omega k>0$, where $\mathsf{R}<1$, and the superradiant regime $\omega k<0$, where $\mathsf{R}>1$ (Property~\ref{p:teu:cons_grav}),
+and it is consistent with the fact that the power absorbed by the black hole, (\ref{e:teu:P_hole_scalar}) or (\ref{e:teu:P_hole_grav}), changes sign at $k=0$.
+A wave of frequency $\omega = \mm\Omega_{\Hor}$ is stationary in the frame that rotates with the horizon: its pattern is carried along by the null generators of $\Hor$, whose tangent vector is $\w{\chi} = \w{\xi} + \Omega_{\Hor}\w{\eta}$, and $\w{\chi}(\psi) = - \mathrm{i} k \psi = 0$.
+
 \section{Computer algebra checks} \label{s:teu:computer}
 
 The computations of this chapter are checked by the Python script \texttt{teu\_check.py} (SymPy), available with the sources of these notes. Identities between differential operators with coefficients independent of $t$ and $\ph$ are tested on functions of the form $\mathrm{e}^{-\mathrm{i}\omega t} \mathrm{e}^{\mathrm{i}\mm\ph} R(r) S(\th)$,
@@ -2444,3 +2713,8 @@ The energy fluxes of the gravitational perturbations (\ref{e:teu:P_out_grav}) an
 
 Finally, the results of Sec.~\ref{s:teu:Carter} are checked symbolically by the script \texttt{teu\_check6.py} (SymPy), for an arbitrary symbol $s$ and arbitrary functions: the splitting of Lemma~\ref{p:teu:splitting} and the commutation relation (\ref{e:teu:comm_Tr_Tth}); the three expressions (\ref{e:teu:def_Carter}) of the Carter operator and the commutation relation (\ref{e:teu:Carter_commutes}), by direct computation on an arbitrary function of $(t,r,\th,\ph)$;
 the relations (\ref{e:teu:Tr_Tth_modes}) and (\ref{e:teu:Carter_modes}); for $s=0$, the components (\ref{e:teu:K_contravariant}), their agreement with the tensor \IEq{e:gek:def_K}, built from the null vectors of \VolI, with raised indices, the identity (\ref{e:teu:Carter_scalar}), the expression (\ref{e:teu:Carter_constant}) and the vanishing of the Poisson bracket of $K^{\mu\nu}p_\mu p_\nu$ and $g^{\mu\nu}p_\mu p_\nu$, which is equivalent to the Killing equation $\nabla_{(\alpha} K_{\beta\gamma)} = 0$. Two deliberately wrong variants (a wrong relative sign in $\mathfrak{K}_s$, and $\lambda + 2a\mm\omega$ instead of $\lambda$ in (\ref{e:teu:Tr_Tth_modes})) are checked to be rejected. The formula (\ref{e:teu:Carter_commutator}) is not checked by this script.
+
+The results of Sec.~\ref{s:teu:static} are checked by the script \texttt{teu\_check7.py} (SymPy, mpmath), which checks symbolically the reduction of (\ref{e:teu:radial_static}) to Riemann's equation with the exponents (\ref{e:teu:exponents_static}), for $s\in\{0,\pm 1,\pm 2\}$;
+the fact that the functions (\ref{e:teu:static_regular}) and (\ref{e:teu:static_regular_0}) are solutions, and the constants (\ref{e:teu:static_n}), for these values of $s$ and $|s|\leq\ell\leq|s|+2$; the formula (\ref{e:teu:L_power}) and the obstruction to a logarithm-free solution of exponent $-s$, for $s\in\{1,2,3\}$ (by applying the operator $L$ to the truncated series); the asymptotic law (\ref{e:teu:static_growth}), numerically at large $r$;
+the identity $\mathcal{T}_s^{(\th)} = - \ethS'\ethS$ on stationary functions. For the threshold frequency, it computes with sixty digits (by the method of \texttt{teu\_check5.py}, the common routines being gathered in the module \texttt{teu\_radial.py}) the amplitudes (\ref{e:teu:B_threshold}) for $s\in\{0,\pm 2\}$ and five sets of parameters,
+computes $\mathfrak{m}$ from its definition, as the value at $r_+$ of $( \mathcal{D}_0^+ )^4 R_{-2}^{\rm th}$ obtained by manipulating power series, and checks the relations (\ref{e:teu:B_threshold_rel}) (phases included), the two relations between the amplitudes used in the proof of point~3, the value of $|\mathfrak{m}|^2$ in (\ref{e:teu:TS_threshold}) and (\ref{e:teu:R_threshold}), to better than $10^{-25}$; in three of the five sets, $\lbar$ is an arbitrary real number. Property~\ref{p:teu:no_static} is not amenable to such a check, apart from its ingredients.
