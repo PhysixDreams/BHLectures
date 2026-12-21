@@ -1,0 +1,258 @@
+\chapter{Superradiance and stability of Kerr black holes}
+\label{s:sup}
+
+\minitoc
+
+\section{Introduction}
+
+A rotating black hole is a reservoir of rotational energy: according to \IChap{s:evo}, up to 29\% of the mass of a Kerr black hole (for an extremal one) can in principle be extracted from it, by processes that decrease its angular momentum without decreasing its irreducible mass. The Penrose process of \ISec{s:gek:Penrose_proc} achieves this with particles.
+\emph{Superradiance}\index{superradiance} achieves it with waves: a scalar, electromagnetic or gravitational wave of frequency $\omega$ and azimuthal number $\mm$ sent onto a Kerr black hole is reflected with a larger energy if
+\[
+    0 < \omega < \mm \, \Omega_{\Hor} ,
+\]
+where $\Omega_{\Hor}$ is the rotation velocity of the black hole. We have met this phenomenon in Chap.~\ref{s:teu}, as a consequence of the conservation relations obeyed by the solutions of the radial Teukolsky equation (Sec.~\ref{s:teu:fluxes}), and we have shown that the reflection is total at the threshold $\omega = \mm\Omega_{\Hor}$ (Sec.~\ref{s:teu:static}).
+The present chapter is devoted to a systematic study of superradiance and of its consequences.
+
+The existence of superradiant modes raises at once the question of \emph{stability}. For a non-rotating black hole, the stability of the perturbations follows from the existence of a conserved energy that is positive (Chap.~\ref{s:stb}). For a rotating black hole, the conserved energy associated with the stationarity is no longer positive: this is precisely what makes the extraction of energy possible.
+An amplified wave that would be sent back onto the black hole, again and again, would grow without bound; this actually happens if the black hole is surrounded by a mirror, or if the field has a mass, which acts as a mirror at low frequencies\stated\ (Sec.~\ref{s:sup:going_on}). That nothing of the kind occurs for the massless fields on the Kerr spacetime itself is a remarkable fact, which requires a proof.
+
+The chapter is organized as follows. In Sec.~\ref{s:sup:mechanism}, we analyse the mechanism of the extraction of energy by waves in a way that does not depend on the nature of the field: the energy and angular momentum that cross the event horizon are constrained by the null energy condition, exactly as those of the particles in the Penrose process, and the superradiance condition follows.
+We then illustrate the role of the boundary condition at the horizon on a one-dimensional model.
+The subsequent sections, announced in Sec.~\ref{s:sup:going_on}, will deal with the amplification factors, with the stability of the modes, with the instabilities triggered by a mass term or by a mirror, with the state of the art regarding the linear and nonlinear stability of the Kerr black hole, and with the extremal case.
+
+We use the notations of Chap.~\ref{s:teu}: $m$ and $a$ are the mass and spin parameters of the Kerr black hole, with $0\leq a<m$ unless otherwise stated, $\Delta = r^2 - 2mr + a^2 = (r-r_+)(r-r_-)$, $\rho^2 = r^2 + a^2\cos^2\th$, $\w{\xi} = \wpar_t$ and $\w{\eta} = \wpar_\ph$ are the Killing vectors,
+\be \label{e:sup:OmegaH_kappa}
+    \Omega_{\Hor} = \frac{a}{2mr_+} = \frac{a}{r_+^2+a^2} \qand \kappa = \frac{r_+-r_-}{4mr_+}
+\ee
+are the rotation velocity and the surface gravity of the event horizon $\Hor$ [Eq.~(\ref{e:teu:OmegaH_kappa})], and $k := \omega - \mm\Omega_{\Hor}$ [Eq.~(\ref{e:teu:def_k})].
+
+\section{Extraction of energy by waves: the mechanism} \label{s:sup:mechanism}
+
+\subsection{The Kerr metric near the horizon}
+
+The fluxes through the event horizon are conveniently evaluated in the advanced Kerr coordinates $(v,r,\th,\tph)$ of \ISec{s:ker:Kerr_coord}, which are regular on $\Hor$ and are related to the Boyer-Lindquist coordinates $(t,r,\th,\ph)$ by (\ref{e:teu:Kerr_coord}): $v = t + r_*$ and $\tph = \ph + a \, r_\sharp$, with $\D r_*/\D r = (r^2+a^2)/\Delta$ and $\D r_\sharp/\D r = 1/\Delta$.
+In these coordinates, $\w{\xi} = \wpar_v$ and $\w{\eta} = \wpar_{\tph}$, and the Killing vector
+\be \label{e:sup:def_chi}
+    \w{\chi} := \w{\xi} + \Omega_{\Hor} \, \w{\eta}
+\ee
+is tangent to the null generators of $\Hor$ [\IEq{e:ker:def_chi}]. We shall need the inverse metric.
+
+\begin{tlemma}{inverse Kerr metric in advanced Kerr coordinates}{sup:inverse_metric}
+Let us denote by
+\be \label{e:sup:def_K_Q}
+    \w{\mathcal{K}} := (r^2+a^2) \, \wpar_v + a \, \wpar_{\tph} \qand \w{\tilde{\mathcal{Q}}} := a\sin\th \, \wpar_v + \frac{1}{\sin\th} \, \wpar_{\tph}
+\ee
+the vector fields already used in Sec.~\ref{s:teu:Carter}. In the advanced Kerr coordinates, the inverse metric is
+\be \label{e:sup:inverse_metric}
+    \encadre{ \rho^2 \, g^{\mu\nu} \, \wpar_\mu\otimes\wpar_\nu = \Delta \; \wpar_r\otimes\wpar_r + \wpar_r\otimes\w{\mathcal{K}} + \w{\mathcal{K}}\otimes\wpar_r + \wpar_\th\otimes\wpar_\th + \w{\tilde{\mathcal{Q}}}\otimes\w{\tilde{\mathcal{Q}}} } ,
+\ee
+and the determinant of the metric is $g = - \rho^4\sin^2\th$. Consequently, the gradient of the coordinate $r$, i.e. the vector $\vec{\w{\nabla}} r$ of components $\nabla^\mu r = g^{\mu r}$, is
+\be \label{e:sup:grad_r}
+    \vec{\w{\nabla}} r = \frac{1}{\rho^2} \left( \Delta \; \wpar_r + \w{\mathcal{K}} \right) , \qquad\mbox{so that}\qquad \encadre{ \vec{\w{\nabla}} r \stackrel{\Hor}{=} \frac{r_+^2+a^2}{\rho^2} \; \w{\chi} } .
+\ee
+\end{tlemma}
+\begin{proof}
+The components of the right-hand side of (\ref{e:sup:inverse_metric}) with respect to $(v,r,\th,\tph)$ are read off from (\ref{e:sup:def_K_Q}): $\rho^2 g^{vv} = ( \tilde{\mathcal{Q}}^v )^2 = a^2\sin^2\th$, $\rho^2 g^{vr} = \mathcal{K}^v = r^2+a^2$, $\rho^2 g^{v\tph} = \tilde{\mathcal{Q}}^v \tilde{\mathcal{Q}}^{\tph} = a$, $\rho^2 g^{rr} = \Delta$, $\rho^2 g^{r\tph} = \mathcal{K}^{\tph} = a$, $\rho^2 g^{\th\th} = 1$, $\rho^2 g^{\tph\tph} = ( \tilde{\mathcal{Q}}^{\tph} )^2 = 1/\sin^2\th$,
+the other components being zero. This is the inverse metric \IEq{e:ker:inv_metric_AK}, which is valid in the whole domain of the advanced Kerr coordinates, the rotation axis excepted.
+[One may also recover (\ref{e:sup:inverse_metric}) from the Boyer-Lindquist expression $\rho^2 g^{\mu\nu} \partial_\mu\otimes\partial_\nu = \Delta \, \wpar_r^{\rm BL}\otimes\wpar_r^{\rm BL} - \Delta^{-1} \, \w{\mathcal{K}}\otimes\w{\mathcal{K}} + \wpar_\th\otimes\wpar_\th + \w{\tilde{\mathcal{Q}}}\otimes\w{\tilde{\mathcal{Q}}}$ established in the proof of Property~\ref{p:teu:Carter_scalar}:
+under the change of coordinates (\ref{e:teu:Kerr_coord}), the coordinate vectors associated with $t$, $\th$ and $\ph$ become those associated with $v$, $\th$ and $\tph$, while $\wpar_r^{\rm BL} = \wpar_r + ( \D r_*/\D r ) \, \wpar_v + a ( \D r_\sharp/\D r ) \, \wpar_{\tph} = \wpar_r + \Delta^{-1} \w{\mathcal{K}}$, so that
+$\Delta \, \wpar_r^{\rm BL}\otimes\wpar_r^{\rm BL} - \Delta^{-1} \w{\mathcal{K}}\otimes\w{\mathcal{K}} = \Delta \, \wpar_r\otimes\wpar_r + \wpar_r\otimes\w{\mathcal{K}} + \w{\mathcal{K}}\otimes\wpar_r$.]
+The Jacobian determinant of the change of coordinates (\ref{e:teu:Kerr_coord}) is one, so that the determinant of the metric is the same as in the Boyer-Lindquist coordinates.
+The contraction of (\ref{e:sup:inverse_metric}) with $\dd r$ on the second slot gives $\rho^2 \, \vec{\w{\nabla}} r = \Delta \, \wpar_r + \w{\mathcal{K}}$, since $\langle \dd r, \w{\mathcal{K}} \rangle = \langle \dd r, \wpar_\th \rangle = \langle \dd r, \w{\tilde{\mathcal{Q}}} \rangle = 0$; this expression holds on the rotation axis as well, by continuity.
+On $\Hor$, $\Delta = 0$ and $\w{\mathcal{K}} = (r_+^2+a^2) \, [ \wpar_v + a (r_+^2+a^2)^{-1} \wpar_{\tph} ] = (r_+^2+a^2) \, \w{\chi}$, by (\ref{e:sup:OmegaH_kappa}); this is \IEq{e:ker:n_rp_chi}.
+\end{proof}
+
+Formula (\ref{e:sup:grad_r}) expresses the fact that the event horizon, being the null hypersurface $r=r_+$, has a normal $\vec{\w{\nabla}} r$ that is tangent to it and collinear to its null generators.
+It also shows that $\w{\chi}$ is null on $\Hor$: there, $\w{g}(\w{\chi},\w{\chi}) = \rho^2 (r_+^2+a^2)^{-1} \langle \dd r, \w{\chi} \rangle = 0$.
+
+\subsection{Fluxes through the horizon and the null energy condition} \label{s:sup:fluxes}
+
+Let $\w{T}$ be the energy-momentum tensor of some matter or field on the Kerr spacetime, treated as a \emph{test} matter, i.e. without taking into account its gravitational effect: $\w{T}$ is a symmetric tensor field, smooth in the vicinity of the exterior region and of $\Hor$, which obeys $\nabla_\mu T^{\mu\nu} = 0$.
+As in Sec.~\ref{s:teu:flux_scalar}, the Killing vectors define the conserved currents (Sec.~\ref{s:lin:Killing_currents})
+\be \label{e:sup:currents}
+    P^\alpha := - T^{\alpha}_{\ \, \mu} \, \xi^\mu , \qquad M^\alpha := T^{\alpha}_{\ \, \mu} \, \eta^\mu ,
+\ee
+of energy and angular momentum (about the rotation axis), the signs being such that a particle of 4-momentum $\w{p}$ has the energy $E = - \w{p}\cdot\w{\xi}$ and the angular momentum $L = \w{p}\cdot\w{\eta}$.
+The conservation laws read $\partial_\mu ( \rho^2\sin\th \, P^\mu ) = 0$ and $\partial_\mu ( \rho^2\sin\th \, M^\mu ) = 0$ in the advanced Kerr coordinates, the determinant of the metric being $-\rho^4\sin^2\th$. Integrating them over a domain $v_1\leq v\leq v_2$, $r_+\leq r\leq r_1$, $0\leq\th\leq\pi$, $0\leq\tph\leq 2\pi$ (the terms in $\partial_\th$ and $\partial_{\tph}$ do not contribute, by the regularity on the axis and the periodicity), one obtains a balance equation in which the part of the boundary lying on $\Hor$ contributes by the integral over $[v_1,v_2]$ of the quantities
+\be \label{e:sup:def_fluxes_H}
+    \mathcal{F}_E^{\Hor}(v) := - \int_0^\pi \!\! \int_0^{2\pi} \left. \rho^2 P^r \right| _{r=r_+} \sin\th \, \D\th \, \D\tph , \qquad \mathcal{F}_L^{\Hor}(v) := - \int_0^\pi \!\! \int_0^{2\pi} \left. \rho^2 M^r \right| _{r=r_+} \sin\th \, \D\th \, \D\tph
+\ee
+These are the fluxes of the conserved currents through the portion of $\Hor$ comprised between the cross-sections $v=v_1$ and $v=v_2$, i.e. the energy and the angular momentum that cross the event horizon, towards the black hole, per unit of the advanced time $v$ (cf. Sec.~\ref{s:teu:flux_scalar}; that the hypersurfaces $v = {\rm const}$ are not spacelike for $a\neq 0$ is irrelevant for the identification of the flux through $\Hor$, and one may equally well bound the domain by the spacelike hypersurfaces $v - r = {\rm const}$).
+
+\begin{tprop}{fluxes of energy and angular momentum through the horizon}{sup:flux_horizon}
+With the above notations,
+\be \label{e:sup:flux_horizon}
+    \encadre{ \mathcal{F}_E^{\Hor} - \Omega_{\Hor} \, \mathcal{F}_L^{\Hor} = ( r_+^2 + a^2 ) \int_0^\pi \!\! \int_0^{2\pi} \left. \w{T}(\w{\chi},\w{\chi}) \right| _{r=r_+} \sin\th \, \D\th \, \D\tph } .
+\ee
+The right-hand side is the integral of $\w{T}(\w{\chi},\w{\chi})$ over the cross-section $\mathscr{S}_v$ of $\Hor$ at the advanced time $v$, with respect to its area element.
+Consequently, if $\w{T}$ obeys the null energy condition\index{null!energy condition} \IEq{e:neh:null_energy_cond_matter} on $\Hor$, i.e. if $\w{T}(\w{\ell},\w{\ell})\geq 0$ for any null vector $\w{\ell}$, then
+\be \label{e:sup:flux_ineq}
+    \encadre{ \mathcal{F}_E^{\Hor} \geq \Omega_{\Hor} \, \mathcal{F}_L^{\Hor} } .
+\ee
+\end{tprop}
+\begin{proof}
+By (\ref{e:sup:currents}) and (\ref{e:sup:def_chi}), $P^r - \Omega_{\Hor} M^r = - T^{r}_{\ \, \mu} \chi^\mu = - T_{\nu\mu} \, \nabla^\nu r \, \chi^\mu = - \w{T}( \vec{\w{\nabla}} r, \w{\chi} )$. By (\ref{e:sup:grad_r}), this is equal to $- (r_+^2+a^2) \, \rho^{-2} \, \w{T}(\w{\chi},\w{\chi})$ on $\Hor$, whence (\ref{e:sup:flux_horizon}), in view of (\ref{e:sup:def_fluxes_H}).
+The metric induced by (\IEq{e:ker:metric_Kerr_coord}) on the 2-surface $\mathscr{S}_v$ ($v = {\rm const}$, $r=r_+$) is $\rho^2 \, \dd\th^2 + [ (r_+^2+a^2)^2 / \rho^2 ] \sin^2\th \, \dd\tph^2$,
+since $r_+^2 + a^2 + 2a^2 m r_+ \sin^2\th/\rho^2 = [ (r_+^2+a^2) ( r_+^2 + a^2\cos^2\th ) + a^2\sin^2\th \, ( r_+^2 + a^2 ) ] / \rho^2$, by $2mr_+ = r_+^2+a^2$. Its area element is therefore $(r_+^2+a^2) \sin\th \, \D\th \, \D\tph$, in agreement with the area \IEq{e:ker:A_rp_a_m}. The inequality (\ref{e:sup:flux_ineq}) follows, $\w{\chi}$ being null on $\Hor$.
+\end{proof}
+
+A few comments are in order.
+\begin{itemize}
+\item \emph{Exactness.} Relation (\ref{e:sup:flux_horizon}) is an algebraic identity, which holds at each instant $v$, without any averaging, for any symmetric tensor field; the conservation of $\w{T}$ only matters for the interpretation of the two terms as fluxes. The left-hand side is the flux through $\Hor$ of the conserved current $- \w{T}(.,\w{\chi})$ associated with the Killing vector $\w{\chi}$: it is the flux of the ``energy relative to the horizon''.
+\item \emph{Why the energy can be negative.} By the same computation, $\mathcal{F}_E^{\Hor}$ is the integral of $\w{T}(\w{\chi},\w{\xi})$ over the cross-section. If the matter obeys the dominant energy condition, this is non-negative wherever $\w{\xi}$ is causal and future-directed. Now $\w{\xi}$ is tangent to the null hypersurface $\Hor$, so that it can only be spacelike or null there.
+For the Schwarzschild black hole, $\w{\xi} = \w{\chi}$ is null on $\Hor$: $\Omega_{\Hor} = 0$ and (\ref{e:sup:flux_ineq}) reads $\mathcal{F}_E^{\Hor}\geq 0$.
+For $a\neq 0$, the horizon lies in the ergoregion (\ISec{s:ker:ergoregion}), where $\w{\xi}$ is spacelike (except at the two points of each cross-section located on the rotation axis, where it is null), and only the combination (\ref{e:sup:flux_ineq}) has a sign: a negative energy can flow into the black hole provided that enough negative angular momentum flows with it, $\Omega_{\Hor} \mathcal{F}_L^{\Hor} \leq \mathcal{F}_E^{\Hor} < 0$.
+\item \emph{Examples.} For the scalar field, (\ref{e:lin:T_scalar}) with $\w{g}(\w{\chi},\w{\chi}) = 0$ gives
+\be \label{e:sup:T_chi_scalar}
+    \w{T}(\w{\chi},\w{\chi}) \stackrel{\Hor}{=} \left( \w{\chi}(\Phi) \right) ^2 \geq 0 ,
+\ee
+whatever the mass of the field. For the electromagnetic field, the first relation (\ref{e:lin:T_em_NP}), applied to a null tetrad whose first vector is $\w{\chi}$ at the considered point of $\Hor$, gives $\w{T}(\w{\chi},\w{\chi}) = (2/\mu_0) \, |\phi_0|^2\geq 0$, where $\phi_0$ is the first Maxwell scalar with respect to that tetrad.
+Equivalently, $\w{T}(\w{\chi},\w{\chi}) = \mu_0^{-1} \, \w{g}(\w{e},\w{e})$ with $e_\alpha := F_{\alpha\mu}\chi^\mu$, and the vector $\w{e}$, being orthogonal to the null vector $\w{\chi}$ by the antisymmetry of $\w{F}$, is either spacelike or collinear to $\w{\chi}$.
+\end{itemize}
+
+\subsection{The superradiance condition} \label{s:sup:condition}
+
+Consider now a field configuration that depends on $t$ and $\ph$ only through the combination $\mm\ph - \omega t$, with $\omega\neq 0$; the typical example is the real part of a mode proportional to $\mathrm{e}^{-\mathrm{i}\omega t} \mathrm{e}^{\mathrm{i}\mm\ph}$.
+Such a configuration is invariant under the action of the one-parameter group of isometries generated by the Killing vector $\mm \, \w{\xi} + \omega \, \w{\eta}$, since $( \mm \, \partial_t + \omega \, \partial_\ph ) ( \mm\ph - \omega t ) = 0$: it has a \emph{helical symmetry}. Note that $\mm\ph - \omega t = \mm\tph - \omega v \; +$ a function of $r$, so that the same holds in terms of $(v,\tph)$.
+
+\begin{tprop}{energy and angular momentum fluxes of a helically symmetric scalar field}{sup:helical}
+Let $\Phi$ be a real scalar field, solution of the Klein-Gordon equation $\Box_{\w{g}}\Phi - \mu_{\rm s}^2\Phi = 0$ on the Kerr spacetime, smooth in the vicinity of $\Hor$ and such that $( \mm \, \w{\xi} + \omega \, \w{\eta} )(\Phi) = 0$, with $\omega\neq 0$. Then the radial components of the currents (\ref{e:sup:currents}) obey, at every point,
+\be \label{e:sup:M_P}
+    \encadre{ \omega \, M^r = \mm \, P^r } ,
+\ee
+so that $\omega \, \mathcal{F}_L^{\Hor} = \mm \, \mathcal{F}_E^{\Hor}$ and, more generally, the fluxes of angular momentum and energy through any sphere $r = {\rm const}$ are in the ratio $\mm/\omega$. Moreover,
+\be \label{e:sup:flux_helical}
+    \encadre{ \frac{k}{\omega} \; \mathcal{F}_E^{\Hor} = ( r_+^2 + a^2 ) \int_0^\pi \!\! \int_0^{2\pi} \left. \left( \w{\chi}(\Phi) \right) ^2 \right| _{r=r_+} \sin\th \, \D\th \, \D\tph \; \geq 0 } , \qquad k = \omega - \mm\Omega_{\Hor} .
+\ee
+\end{tprop}
+\begin{proof}
+By (\ref{e:sup:currents}) and (\ref{e:lin:T_scalar}), $\mm P^r - \omega M^r = - T^{r}_{\ \, \mu} ( \mm \, \xi^\mu + \omega \, \eta^\mu ) = - \nabla^r\Phi \; ( \mm \, \w{\xi} + \omega \, \w{\eta} )(\Phi) + \frac{1}{2} ( \nabla_\sigma\Phi\nabla^\sigma\Phi + \mu_{\rm s}^2\Phi^2 ) \, \langle \dd r, \mm \, \w{\xi} + \omega \, \w{\eta} \rangle$.
+The first term vanishes by hypothesis and the second one because $\w{\xi}$ and $\w{\eta}$ have no component along $\wpar_r$, in the Boyer-Lindquist coordinates as in the Kerr ones. This proves (\ref{e:sup:M_P}), hence $\mathcal{F}_L^{\Hor} = (\mm/\omega) \mathcal{F}_E^{\Hor}$.
+Then $\mathcal{F}_E^{\Hor} - \Omega_{\Hor} \mathcal{F}_L^{\Hor} = ( 1 - \mm\Omega_{\Hor}/\omega ) \, \mathcal{F}_E^{\Hor} = (k/\omega) \, \mathcal{F}_E^{\Hor}$, and (\ref{e:sup:flux_helical}) is (\ref{e:sup:flux_horizon}) with (\ref{e:sup:T_chi_scalar}).
+\end{proof}
+
+For the mode $\Phi = \mathrm{Re} [ \mathrm{e}^{-\mathrm{i}\omega t} \mathrm{e}^{\mathrm{i}\mm\ph} R_0^{\rm in}(r) S(\th) ]$ of the massless field considered in Property~\ref{p:teu:flux_scalar}, one recovers the results of that property: by (\ref{e:teu:mode_Kerr}), $\Phi = \mathrm{Re} [ \mathrm{e}^{-\mathrm{i}\omega v} \mathrm{e}^{\mathrm{i}\mm\tph} f(r) S(\th) ]$ with $|f(r_+)| = 1$,
+hence $\w{\chi}(\Phi) = \mathrm{Re} [ - \mathrm{i}k \, \mathrm{e}^{-\mathrm{i}\omega v} \mathrm{e}^{\mathrm{i}\mm\tph} f S ]$ on $\Hor$, whose square has the average $k^2 S^2/2$ over $\tph$ (over $v$ if $\mm=0$); with (\ref{e:teu:normalization_S}), the right-hand side of (\ref{e:sup:flux_helical}) is $2mr_+ \times \pi k^2$ and $\mathcal{F}_E^{\Hor} = 2\pi m r_+ \, \omega k$, which is (\ref{e:teu:P_hole_scalar}).
+The present derivation is however more general (the field may be massive and need not be a single separated mode) and, above all, it reveals the origin of the sign of the absorbed energy:
+
+\begin{itemize}
+\item The flux of the ``energy relative to the horizon'', $(k/\omega) \mathcal{F}_E^{\Hor}$, is always non-negative. Hence $\mathcal{F}_E^{\Hor}$ has the sign of $\omega k$, and it does not vanish unless $\w{\chi}(\Phi) = 0$ on the whole cross-section of the horizon. Provided that $\w{\chi}(\Phi)$ is not identically zero on $\Hor$, the energy that enters the black hole is negative iff
+\be \label{e:sup:condition}
+    \encadre{ \omega \left( \omega - \mm\Omega_{\Hor} \right) < 0 } , \qquad\mbox{i.e.}\quad 0 < \omega < \mm \, \Omega_{\Hor} \quad\mbox{for}\ \omega>0 .
+\ee
+This is the \defin{superradiance condition}\index{superradiance!condition}. For a stationary helically symmetric configuration with $\mm\neq 0$, the flux of energy through every sphere $r = {\rm const}$ is then the same (the energy contained between two spheres being constant), so that the field carries away to infinity more energy than it brings in.
+Since the helical Killing vector is $\mm \, [ \w{\xi} + (\omega/\mm) \, \w{\eta} ]$, the field pattern rotates rigidly at the angular velocity $\omega/\mm$, and (\ref{e:sup:condition}) means that \emph{the pattern rotates in the same sense as the black hole, but more slowly}: $0 < \omega/\mm < \Omega_{\Hor}$ (for $\mm>0$). This is the criterion found by Zel'dovich for a rotating absorbing body \cite{Zeldo71,Zeldo72}.
+\item In terms of the \emph{wave action}\index{wave action} flux $\mathcal{I} := \mathcal{F}_E^{\Hor}/\omega$ (equal to $\mathcal{F}_L^{\Hor}/\mm$ if $\mm\neq 0$), which in a quantum description is $\hbar$ times the number of quanta crossing the horizon per unit time, each quantum carrying the energy $\hbar\omega$ and the angular momentum $\hbar\mm$, (\ref{e:sup:flux_helical}) reads $k \, \mathcal{I}\geq 0$:
+with respect to the Killing vector $\w{\chi}$, which is the one adapted to the horizon, a quantum has the energy $\hbar k = \hbar ( \omega - \mm\Omega_{\Hor} )$, and what enters the black hole always has a non-negative energy of this kind.
+The frequency $k$ is the one of the wave in the frame corotating with the horizon, $\w{\chi}(\Phi)$ being the derivative of the field along the null generators.
+\item The argument rests only on (\ref{e:sup:M_P}) and on the null energy condition. For the electromagnetic field and for the gravitational perturbations (whose energy-momentum is defined only in an effective sense), the fluxes of a mode, averaged over time, are also in the ratio $\mm/\omega$ and the quantity that plays the role of $\w{T}(\w{\chi},\w{\chi})$ is non-negative\stated; the superradiance condition is therefore the same for all these fields.
+For the gravitational perturbations, we have proved independently, from the radial Teukolsky equation alone, that the quantity $\mathsf{R}$ of (\ref{e:teu:reflectivity}), when it is defined, exceeds one iff (\ref{e:sup:condition}) holds (Property~\ref{p:teu:cons_grav}); its interpretation as a ratio of energies rests on flux formulas that we have only stated (Sec.~\ref{s:teu:flux_grav}).
+\item On the contrary, a field whose energy-momentum tensor does not obey the null energy condition escapes the conclusion. This is the case of the Dirac field treated as a classical field. For fermions, it is the conserved current of particle number that is future-directed, so that the flux of particles into the black hole is non-negative whatever the frequency; the energy flux of a mode being $\omega$ times its number flux, the absorbed energy has the sign of $\omega^2$:
+there is no superradiance for the fermion fields\stated\ \cite{Unruh74}.
+\end{itemize}
+
+\subsection{Comparison with the Penrose process and the area theorem} \label{s:sup:Penrose}
+
+The inequality (\ref{e:sup:flux_ineq}) is the exact counterpart, for continuous matter, of the inequality $E_* > \Omega_{\Hor} L_*$ obeyed by the energy $E_*$ and the angular momentum $L_*$ of any particle that crosses the event horizon [\IEq{e:gek:OmegaH_Lpp_Epp}]; for a particle, it expresses that $- \w{p}\cdot\w{\chi} > 0$, the 4-momentum $\w{p}$ being future-directed and transverse to $\Hor$ and $\w{\chi}$ being a future-directed null vector on $\Hor$.
+In the Penrose process (\ISec{s:gek:Penrose_proc}), a particle of negative energy $E_*<0$ is sent into the black hole; this requires $L_* < E_*/\Omega_{\Hor} < 0$, and the energy $\Delta E = -E_*$ and angular momentum $\Delta L = -L_*$ gained by the outgoing particle obey $\Omega_{\Hor}\Delta L > \Delta E > 0$ [\IEq{e:gek:penrose_proc_OmHDL_DE}].
+Superradiance is the same phenomenon for a wave, whose ``particles'' have $L/E = \mm/\omega$: the condition $E - \Omega_{\Hor}L > 0$ with $E<0$ becomes $k/\omega < 0$.
+There is however a difference. A particle coming from infinity with $E>0$ and a ratio $L/E$ in the superradiant range, $E - \Omega_{\Hor} L < 0$, cannot cross the horizon at all; only particles of negative energy with that ratio can, and they cannot come from infinity, whence the need for a disintegration in the ergoregion.
+A wave of frequency $\omega>0$ in the superradiant range, on the contrary, comes from infinity and always has a transmitted part, which carries negative energy into the black hole [as soon as $\w{\chi}(\Phi)\not\equiv 0$ on $\Hor$]: the amplification of the wave is a stimulated emission, which has no analogue for a single particle.
+
+Let us now admit\stated, as in Sec.~\ref{s:teu:flux_scalar}, that the energy and angular momentum that cross the horizon during a time interval $\delta v$ result in the changes $\delta M = \mathcal{F}_E^{\Hor} \delta v$ and $\delta J = \mathcal{F}_L^{\Hor} \delta v$ of the mass $M=m$ and of the angular momentum $J=am$ of the black hole, which passes from a Kerr state to a neighbouring one.
+The first law of black hole dynamics, in the form \IEq{e:evo:mass_variation_Kerr}, and (\ref{e:sup:flux_horizon}) then give the variation of the area $A$ of the horizon:
+\be \label{e:sup:area}
+    \encadre{ \frac{\kappa}{8\pi} \, \delta A = \delta M - \Omega_{\Hor} \, \delta J = \delta v \int_{\mathscr{S}_v} \w{T}(\w{\chi},\w{\chi}) \, \D S \; \geq 0 } .
+\ee
+The area does not decrease if the null energy condition holds, in agreement with Hawking's area theorem (\IProp{p:evo:area_thm}), whatever the signs of $\delta M$ and $\delta J$. In terms of the irreducible mass $M_{\rm irr} = ( A/16\pi )^{1/2}$ [\IEq{e:evo:Mirr_A}], $\delta M_{\rm irr}\geq 0$:
+superradiance, like the Penrose process, can only extract the rotational part $M - M_{\rm irr}$ of the mass, i.e. at most $1 - 1/\sqrt{2} \simeq 29\%$ of $M$, for an initially extremal black hole [\IEq{e:evo:M_M_irr_J}].
+For a helically symmetric field, $\delta J = (\mm/\omega) \, \delta M$ and (\ref{e:sup:area}) becomes
+\be \label{e:sup:area_mode}
+    \delta M = \frac{\omega}{\omega - \mm\Omega_{\Hor}} \; \frac{\kappa}{8\pi} \, \delta A .
+\ee
+The extraction of a given amount of energy $|\delta M|$ costs an increase of area proportional to $|k/\omega|$: the process is all the more ``reversible'' as the frequency is closer to the threshold $\mm\Omega_{\Hor}$. We know, however, that there is no amplification at the threshold itself, where the reflection is total (Property~\ref{p:teu:threshold}).
+
+\begin{remark}
+Formula (\ref{e:sup:area}) is a heuristic use of the first law, which is a relation between stationary black holes, for a dynamical process. Its justification lies in the study of the perturbed horizon\stated: for a small perturbation, the Raychaudhuri equation yields the expansion of the null generators of the perturbed horizon, hence the rate of increase of the area of its cross-sections,
+as an integral of $\w{T}(\w{\chi},\w{\chi})$ and of the squared shear of the generators over the \emph{future} of the considered instant, with the weight $\mathrm{e}^{-\kappa(v'-v)}$ (the Hawking-Hartle formula \cite{HawkiH72}; this anticipation reflects the teleological character of the event horizon).
+The shear term is the contribution of the gravitational waves, and it is non-negative as well. For perturbations that vary slowly on the time scale $1/\kappa$, or after averaging over time, one recovers (\ref{e:sup:area}), completed by the shear term. We shall not need this refinement in what follows.
+\end{remark}
+
+\subsection{A one-dimensional model} \label{s:sup:model}
+
+Why is the reflected wave amplified, from the point of view of the wave equation? The radial equation of the scalar field provides the simplest illustration. For $s=0$, Property~\ref{p:teu:Schrodinger} states that $Y := (r^2+a^2)^{1/2} R$ obeys
+\be \label{e:sup:Schrodinger_scalar}
+    \dderd{Y}{r_*} + V \, Y = 0 , \qquad V = \frac{K^2 - \lambda\Delta}{(r^2+a^2)^2} - G^2 - \derd{G}{r_*} , \quad G = \frac{r\Delta}{(r^2+a^2)^2} ,
+\ee
+where $K = (r^2+a^2)\omega - a\mm$. For real $\omega$ and $\lambda$, the function $V$ is real, and
+\be \label{e:sup:V_limits}
+    V\to k^2 \quad ( r_*\to-\infty ) , \qquad V\to\omega^2 \quad ( r_*\to+\infty ) .
+\ee
+This is a one-dimensional stationary Schr\"odinger equation, of the type studied in Chap.~\ref{s:psc} for the Schwarzschild black hole, with one essential difference: the two asymptotic wave numbers, $|k|$ and $|\omega|$, are different, and, above all, $k$ and $\omega$ may have opposite signs. Let us examine the consequences of this on a general equation of this type.
+
+\begin{tprop}{reflection with different asymptotic wave numbers}{sup:model}
+Let $W$ be a real continuous function on $\mathbb{R}$ (not to be confused with the Wronskian constants of Chap.~\ref{s:teu}) and $k$, $\omega$ two non-zero real numbers, and let $Y$ be a solution of
+\be \label{e:sup:model}
+    \dderd{Y}{x} + W(x) \, Y = 0
+\ee
+such that, with complex constants $\mathsf{A}^{\rm inc}$ and $\mathsf{A}^{\rm ref}$,
+\be \label{e:sup:model_bc}
+    \begin{array}{ll}
+    Y = \mathrm{e}^{-\mathrm{i}kx} + o(1) , \quad Y' = - \mathrm{i}k \, \mathrm{e}^{-\mathrm{i}kx} + o(1) & (x\to-\infty) , \\[1ex]
+    Y = \mathsf{A}^{\rm inc} \, \mathrm{e}^{-\mathrm{i}\omega x} + \mathsf{A}^{\rm ref} \, \mathrm{e}^{\mathrm{i}\omega x} + o(1) & (x\to+\infty) , \\[1ex]
+    Y' = - \mathrm{i}\omega \left( \mathsf{A}^{\rm inc} \, \mathrm{e}^{-\mathrm{i}\omega x} - \mathsf{A}^{\rm ref} \, \mathrm{e}^{\mathrm{i}\omega x} \right) + o(1) & (x\to+\infty) .
+    \end{array}
+\ee
+Then
+\be \label{e:sup:model_cons}
+    \encadre{ |\mathsf{A}^{\rm inc}|^2 - |\mathsf{A}^{\rm ref}|^2 = \frac{k}{\omega} } .
+\ee
+In particular, $|\mathsf{A}^{\rm ref}| > |\mathsf{A}^{\rm inc}|$ iff $k$ and $\omega$ have opposite signs.
+\end{tprop}
+\begin{proof}
+Since $W$ is real, $\bar{Y}$ is a solution of (\ref{e:sup:model}) as well, and the Wronskian $\bar{Y} Y' - Y \bar{Y}' = 2\mathrm{i} \, \mathrm{Im} ( \bar{Y} Y' )$ is a constant.
+For $x\to-\infty$, $\bar{Y} Y' = - \mathrm{i}k + o(1)$. For $x\to+\infty$, $\bar{Y} Y' = - \mathrm{i}\omega ( \overline{\mathsf{A}^{\rm inc}} \, \mathrm{e}^{\mathrm{i}\omega x} + \overline{\mathsf{A}^{\rm ref}} \, \mathrm{e}^{-\mathrm{i}\omega x} ) ( \mathsf{A}^{\rm inc} \, \mathrm{e}^{-\mathrm{i}\omega x} - \mathsf{A}^{\rm ref} \, \mathrm{e}^{\mathrm{i}\omega x} ) + o(1)$,
+whose imaginary part is $- \omega ( |\mathsf{A}^{\rm inc}|^2 - |\mathsf{A}^{\rm ref}|^2 ) + o(1)$, the cross terms $\overline{\mathsf{A}^{\rm ref}} \mathsf{A}^{\rm inc} \mathrm{e}^{-2\mathrm{i}\omega x} - \overline{\mathsf{A}^{\rm inc}} \mathsf{A}^{\rm ref} \mathrm{e}^{2\mathrm{i}\omega x}$ being purely imaginary. Equating the two limits of the constant $\mathrm{Im}(\bar{Y} Y')$ gives $-k = - \omega ( |\mathsf{A}^{\rm inc}|^2 - |\mathsf{A}^{\rm ref}|^2 )$.
+\end{proof}
+
+For the scalar field on the Kerr spacetime, with real $\lambda$, $\omega\neq 0$ and $k\neq 0$, we have $x = r_*$, $W = V$ and $Y = (2mr_+)^{-1/2} (r^2+a^2)^{1/2} R_0^{\rm in}$; the hypotheses (\ref{e:sup:model_bc}) are fulfilled, since $R_0^{\rm in} = \mathrm{e}^{-\mathrm{i}kr_*}\times$ (a function analytic at $r_+$, equal to $1$ there), whose derivative with respect to $r_*$ is $-\mathrm{i}k \, \mathrm{e}^{-\mathrm{i}kr_*} + O(\Delta)$, and since the asymptotic expansions at infinity can be differentiated term by term (Property~\ref{p:teu:radial_inf}). Hence $\mathsf{A}^{\rm inc} = (2mr_+)^{-1/2} B_0^{\rm inc}$ and $\mathsf{A}^{\rm ref} = (2mr_+)^{-1/2} B_0^{\rm ref}$: (\ref{e:sup:model_cons}) is the first relation (\ref{e:teu:cons_scalar}).
+
+The whole phenomenon is thus contained in the condition imposed at $x\to-\infty$, where the solution is required to be $\mathrm{e}^{-\mathrm{i}kx}$ \emph{whatever the sign of} $k$. If, instead, one had demanded that the wave $\mathrm{e}^{-\mathrm{i}\omega t} Y$ have a phase velocity directed towards $x\to-\infty$, one would have taken $\mathrm{e}^{-\mathrm{i}|k|x}$ for $\omega>0$, and (\ref{e:sup:model_cons}) would have read $|\mathsf{A}^{\rm inc}|^2 - |\mathsf{A}^{\rm ref}|^2 = |k|/\omega > 0$: no amplification.
+Two arguments show that $\mathrm{e}^{-\mathrm{i}kx}$ is the correct choice for a black hole.
+\begin{itemize}
+\item \emph{Regularity on the future horizon.} By Property~\ref{p:teu:radial_H}, the mode $\mathrm{e}^{-\mathrm{i}\omega t} \mathrm{e}^{\mathrm{i}\mm\ph} R(r) S(\th)$ is smooth on $\Hor$ iff $R\propto R^{\rm in}\sim\mathrm{e}^{-\mathrm{i}kr_*}$: then, and only then, it is a smooth function of the regular coordinates, of the form $\mathrm{e}^{-\mathrm{i}\omega v} \mathrm{e}^{\mathrm{i}\mm\tph}\times$ (smooth function of $r$ and $\th$).
+The other solution, $\mathrm{e}^{+\mathrm{i}kr_*}$, oscillates infinitely many times when the future horizon is approached; it corresponds to a wave that emerges from the past event horizon\stated.
+\item \emph{Group velocity.} A signal is carried by a wave packet, i.e. by a superposition of modes of neighbouring frequencies, at fixed $\mm$. Near the horizon, the mode behaves as $\exp [ -\mathrm{i} ( \omega t + k r_* ) ]$, i.e. as a plane wave of wave number $k_x = - k = - ( \omega - \mm\Omega_{\Hor} )$ along the axis of $x = r_*$.
+More generally, by (\ref{e:sup:V_limits}), the plane waves $\exp [ -\mathrm{i} ( \omega t - k_x r_* ) ]$ near the horizon obey the dispersion relation $( \omega - \mm\Omega_{\Hor} )^2 = k_x^2$, which has two branches: $\omega = \mm\Omega_{\Hor} - k_x$, of group velocity $\D\omega/\D k_x = -1$, and $\omega = \mm\Omega_{\Hor} + k_x$, of group velocity $+1$. The solution $\mathrm{e}^{-\mathrm{i}kr_*}$ belongs to the first branch: its group velocity is directed towards the horizon, for all frequencies, whereas the phase velocity $\omega/k_x = - \omega/k$ is directed towards the horizon iff $\omega k>0$.
+In the superradiant regime, the phase velocity of the transmitted wave is directed outwards while its group velocity, which is the velocity of propagation of the energy and of the information, is directed inwards.
+\end{itemize}
+In the superradiant regime, the transmitted wave thus carries towards the horizon an energy of the sign opposite to that of the incident wave, in agreement with Sec.~\ref{s:sup:condition}. This situation is not specific to black holes\stated: it occurs in the scattering of waves by a rotating absorbing body, for which it was discovered by Zel'dovich \cite{Zeldo71,Zeldo72}, before being established for the Kerr black hole \cite{Staro73,PressT72} and for charged black holes \cite{Beken73}, in the Klein paradox for charged bosonic fields in a strong electrostatic potential, and for sound or surface waves on a moving fluid (see Refs.~\cite{RichaWPU09,BritoCP20}).
+
+\begin{texample}{the step}{sup:step}
+The crudest model of this kind is the following. Let $\mu_0>0$ and consider, for a complex function $\psi(t,x)$, the wave equation
+\be \label{e:sup:step_wave}
+    - \left( \der{}{t} + \mathrm{i}\mu(x) \right) ^2 \psi + \dder{\psi}{x} = 0 , \qquad \mu(x) := \mu_0 \ \ \mbox{for}\ x<0 , \quad \mu(x) := 0 \ \ \mbox{for}\ x>0 ,
+\ee
+the solutions being required to be of class $C^1$ in $x$. It mimics the scalar field on the Kerr spacetime, with $\mu_0$ in the role of $\mm\Omega_{\Hor}$: for $\psi = \mathrm{e}^{-\mathrm{i}\omega t} Y(x)$, it reduces to (\ref{e:sup:model}) with $W = \omega^2$ for $x>0$ and $W = k^2$ for $x<0$, where $k := \omega - \mu_0$.
+On the left, the plane waves $\mathrm{e}^{-\mathrm{i}(\omega t - k_x x)}$ obey $( \omega - \mu_0 )^2 = k_x^2$ and, as above, those that propagate towards $x\to-\infty$ (group velocity $-1$) are $\mathrm{e}^{-\mathrm{i}\omega t} \mathrm{e}^{-\mathrm{i}kx}$.
+The solution equal to $\mathrm{e}^{-\mathrm{i}kx}$ for $x<0$ is $\mathsf{A}^{\rm inc} \mathrm{e}^{-\mathrm{i}\omega x} + \mathsf{A}^{\rm ref} \mathrm{e}^{\mathrm{i}\omega x}$ for $x>0$, the continuity of $Y$ and $Y'$ at $x=0$ giving $\mathsf{A}^{\rm inc} + \mathsf{A}^{\rm ref} = 1$ and $\omega ( \mathsf{A}^{\rm inc} - \mathsf{A}^{\rm ref} ) = k$, i.e.
+\be \label{e:sup:step}
+    \mathsf{A}^{\rm inc} = \frac{\omega+k}{2\omega} , \qquad \mathsf{A}^{\rm ref} = \frac{\omega-k}{2\omega} , \qquad \left| \frac{\mathsf{A}^{\rm ref}}{\mathsf{A}^{\rm inc}} \right| ^2 - 1 = - \frac{4\,\omega k}{(\omega+k)^2} .
+\ee
+One checks that $|\mathsf{A}^{\rm inc}|^2 - |\mathsf{A}^{\rm ref}|^2 = k/\omega$. The amplification is positive iff $\omega k<0$, i.e. iff $0<\omega<\mu_0$ (for $\omega>0$), and it becomes infinite for $k = -\omega$, i.e. $\omega = \mu_0/2$, where $\mathsf{A}^{\rm inc} = 0$.
+For this frequency, $W = \omega^2$ on both sides and the solution is simply the plane wave $\psi = \mathrm{e}^{-\mathrm{i}\omega(t-x)}$ on the whole line; what is remarkable is its interpretation: on the right, it is a wave that escapes to $x\to+\infty$; on the left, according to the above dispersion relation, it is a wave of the branch that propagates towards $x\to-\infty$.
+The model thus admits, at a real frequency, a solution that is purely outgoing at both ends, with no incident wave at all.
+This shows that the conservation relation (\ref{e:sup:model_cons}) alone does not prevent a superradiant system from emitting waves spontaneously. That the Kerr black hole admits no solution of this kind for the massless fields, i.e. that the amplitude $B_s^{\rm inc}$ of the mode regular on the horizon does not vanish for real $\omega\neq 0$, and no exponentially growing mode either, is the content of the mode stability theorems\stated, to which we shall come back (Sec.~\ref{s:sup:going_on}).
+\end{texample}
+
+\section{Outline of the rest of the chapter} \label{s:sup:going_on}
+
+\emph{This chapter is being written; the present section is a placeholder that lists the sections to come.} They will treat successively: the superradiant scattering of the scalar field (amplification factor, wave packets); the amplification factors at low frequency, by matched asymptotic expansions, and their numerical values for the scalar, electromagnetic and gravitational fields;
+the mode stability of the Kerr black hole (Whiting's theorem and its extension to real frequencies); the superradiant instabilities of massive fields and of a black hole surrounded by a mirror (the ``black-hole bomb''); the ergoregion instability of horizonless objects; the state of the art on the linear and nonlinear stability of the Kerr black hole; the extremal case and the Aretakis instability.
+
+\section{Computer algebra checks} \label{s:sup:computer}
+
+The results of Sec.~\ref{s:sup:mechanism} are checked by the script \texttt{sup\_check.py} (SymPy, NumPy), which verifies that (\ref{e:sup:inverse_metric}) is the inverse of the metric \IEq{e:ker:metric_Kerr_coord}, the determinant, the relation (\ref{e:sup:grad_r}), the nullity of $\w{\chi}$ on $\Hor$ and the area element of the cross-sections;
+for a scalar field with arbitrary derivatives at the horizon, the identity $\rho^2 ( P^r - \Omega_{\Hor} M^r ) = - (r_+^2+a^2) ( \w{\chi}(\Phi) )^2$ on $\Hor$ and, for a helically symmetric field, the relation (\ref{e:sup:M_P}) at any $r$, with a negative control (the relation fails for a field without the symmetry);
+for the electromagnetic field, the identity $\w{T}(\w{\chi},\w{\chi}) \propto \w{g}(\w{e},\w{e}) \geq 0$ on $\Hor$, on 200 random antisymmetric tensors; the algebra of Example~\ref{x:sup:step}, the limits (\ref{e:sup:V_limits}) and, numerically, the conservation relation (\ref{e:sup:model_cons}) on a smooth potential interpolating between $k^2$ and $\omega^2$.
+

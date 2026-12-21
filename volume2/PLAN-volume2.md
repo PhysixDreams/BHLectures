@@ -131,6 +131,19 @@ Entre parenthèses : trigramme du fichier, taille cible en milliers de mots LaTe
 7. Linear and nonlinear stability of Kerr: state of the art [E] — Teukolsky decay for |*a*| ≪ *M* and |*a*| < *M*, linear stability in the full subextremal range, nonlinear stability for |*a*| ≪ *M*
 8. Extremal Kerr: Aretakis instability (derivation of the conserved charges on the horizon; link with Vol. 1 Chap. 13)
 
+> **Mise à jour du 21 déc. 2026 (décision de l'auteur).** La taille allouée au chapitre `sup` (chapitre 8 du volume) est **doublée : ≈ 34k mots** au lieu de 17k, « avec toujours priorité au détail des calculs et à la rigueur des démonstrations ». Plan détaillé retenu (tailles indicatives en milliers de mots) :
+> 1. Introduction (0,8)
+> 2. Extraction of energy by waves: the mechanism (5) — métrique inverse en coordonnées de Kerr, flux à travers l'horizon et condition d'énergie nulle, condition de superradiance (symétrie hélicoïdale), comparaison avec le processus de Penrose et le théorème de l'aire, modèle unidimensionnel
+> 3. Superradiant scattering of the scalar field (4) — potentiel réel, facteur d'amplification Z, symétries et bornes, paquets d'ondes et bilan d'énergie dans le domaine temporel
+> 4. Amplification factors at low frequency (6) — développements asymptotiques raccordés pour s quelconque (formule de Starobinsky), dérivation complète, domaine de validité
+> 5. Numerical amplification factors (2) [N] — tables et figures pour s = 0, ±1, ±2 ; valeurs maximales
+> 6. Mode stability (8) — position du problème, échec de l'argument d'énergie, transformation de Whiting (preuve complète), axe réel (Shlapentokh-Rothman ; Andersson–Ma–Paganini–Whiting) [E]
+> 7. Massive fields and the black-hole bomb (5) — états quasi-liés, limite hydrogénoïde, taux d'instabilité (Detweiler), miroir, atomes gravitationnels [E]
+> 8. Ergoregion instability of horizonless objects (1,5) — Friedman [E]
+> 9. Linear and nonlinear stability of Kerr: state of the art (2) [E]
+> 10. Extremal Kerr: Aretakis instability (3)
+> 11. Computer checks; Going further; historical note (1)
+
 **Ch. 8 — Kerr quasinormal modes and black-hole spectroscopy** (`rin`, 15k)
 1. Introduction
 2. Leaver's method for Kerr: coupled angular and radial continued fractions; spectrum as a function of *a* [N]

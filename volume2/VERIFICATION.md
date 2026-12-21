@@ -237,6 +237,12 @@ Script `sage/teu_check7.py` (≈ 10 s). A (SymPy): ω = 0 radial equation in the
 
 Independent review (own mpmath code): 17 static sets with s ∈ {−3,…,3} (residual ≤ 2·10⁻³⁸), growth constant, log coefficient for a𝗆 = 0, s > 0 computed by reduction of order (never zero; fits (−1)^s(ℓ+s)!/[(ℓ−s)!(s!)²(r₊−r₋)^{2s+1}]), threshold relations for s = 0, ±1, ±2 at 50 digits (≤ 2·10⁻³³), 𝔠 > 0 at threshold over 20 000 random real parameter sets. 15 findings, all applied except: weakening hypothesis (ii) to one-sided bounds (kept as is), proof of the smooth-spin-weight lemma for Ψ₀, Ψ₄ (now explicitly admitted).
 
+## Chapter 8 (sup), part 1: script and review (21 Dec 2026)
+
+Script `sage/sup_check.py` (≈ 30 s): (1) g·g⁻¹ = 1 with Volume 1's metric in advanced Kerr coordinates and the inverse (e:sup:inverse_metric); determinant; ρ²∇r = (r₊²+a²)χ on 𝓗; χ null on 𝓗; area element; (2) scalar field with independent symbols for the derivatives at the horizon: ρ²(P^r − Ω_H M^r) = −(r₊²+a²)(χΦ)²; helical symmetry ⇒ ωM^r = 𝗆P^r at any r, massive case included; negative control; (3) electromagnetic T(χ,χ) ∝ g(e,e) ≥ 0 on 200 random antisymmetric tensors at horizon points; (4) step model algebra, limits of the scalar potential, conservation relation |A_inc|² − |A_ref|² = k/ω integrated numerically on a smooth potential for four (ω, k), two of them of opposite signs.
+
+Independent review: all displayed equations of Sec. 8.2 re-derived and confirmed. 27 findings: 3 errors (Hawking–Hartle "past history" → future/teleological; Chandrasekhar "symmetric tetrad" removed; step example degenerate at k = −ω → rewritten), 6 gaps, 6 overclaims, 12 minor; all applied except: renaming of ΔE, ΔL (kept as in Volume 1). Bibliographic data of the nine new entries checked by the reviewer from memory; three of them (Zeldo71, Zeldo72, Staro73) also compared by me with Volume 1's ref.tex.
+
 ## Discrepancies with the literature
 - Goldberg et al. (1967), Eq. (3.1): our closed-form sum (A.x) has an extra factor (−1)^m (Condon–Shortley phase included in Y_ℓm here).
 - (Chapter 1: none — the 18 field equations, 8 Bianchi identities and 4 commutators coincide with the standard forms of Newman–Penrose/Chandrasekhar once κ → ϰ, ρ → ϱ, Δ → △, n → k, Λ → R/24)

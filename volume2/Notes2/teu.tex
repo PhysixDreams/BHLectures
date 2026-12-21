@@ -478,7 +478,7 @@ We have checked, for $\ell\in\{2,3,5\}$, that the perturbed Weyl scalars (\ref{e
 the second one is that of the tetrad vector $\w{m}$ on the axis, as for the spin-weighted functions on the sphere (Appendix~\ref{s:swh}). Both will be dealt with in the next sections.
 \item \emph{No positive conserved energy.} In contrast with the Regge-Wheeler equation, the Teukolsky equation for $s\neq 0$ does not yield a conserved energy by the multiplier computation of Sec.~\ref{s:stb:bounded}: because of the complex first-order terms, multiplying it by $\partial_t\bar\psi$ and taking the real part does not produce a divergence, and this is already so for $a=0$. No positive conserved energy quadratic in $\psi^{[s]}$ and its first derivatives is known.
 Conserved quantities do exist for the underlying fields (the energy of the Maxwell field with respect to $\wpar_t$, the canonical energy of Sec.~\ref{s:cst:canonical} for gravitational perturbations), but for $a\neq 0$ their densities are not positive in the ergoregion, where $\wpar_t$ is spacelike; this is true even for $s=0$.
-This lack of positivity is the root of the phenomenon of superradiance and makes the question of the stability of the Kerr black hole much more delicate than that of the Schwarzschild black hole (Chap.~\fwdref{s:sup}{8}).
+This lack of positivity is the root of the phenomenon of superradiance and makes the question of the stability of the Kerr black hole much more delicate than that of the Schwarzschild black hole (Chap.~\ref{s:sup}).
 \end{itemize}
 
 \subsection{Separation of variables}
@@ -934,7 +934,7 @@ For $R = b_1 R^{\Hor,{\rm in}} + b_2 R^{\Hor,{\rm out}}$, we have $( r-r_+ )^{s+
 its derivative of order $n$ is a non-zero multiple of $(r-r_+)^{s+2\mathrm{i}q-n}$, which is unbounded for $r\to r_+$ as soon as $n > s - 2 \, \mathrm{Im}\, q$. Hence the condition is fulfilled iff $b_2 = 0$.
 \end{proof}
 
-For a real frequency, $q$ is real and the hypothesis $s+2\mathrm{i}q\not\in\mathbb{Z}$ means $q\neq 0$, i.e. $\omega\neq\mm\Omega_{\Hor}$. We shall see in Chap.~\fwdref{s:sup}{8} that the frequency $\omega = \mm\Omega_{\Hor}$ is the threshold of superradiance. In this excluded case, the two exponents differ by the integer $s$ and logarithmic terms may appear, so that the analysis has to be redone (for $s>0$, both $(r-r_+)^{-s}$ and $(r-r_+)^{0}$ fulfil the condition (\ref{e:teu:regularity_H}) at leading order); this is done in Sec.~\ref{s:teu:static}.
+For a real frequency, $q$ is real and the hypothesis $s+2\mathrm{i}q\not\in\mathbb{Z}$ means $q\neq 0$, i.e. $\omega\neq\mm\Omega_{\Hor}$. We shall see in Chap.~\ref{s:sup} that the frequency $\omega = \mm\Omega_{\Hor}$ is the threshold of superradiance. In this excluded case, the two exponents differ by the integer $s$ and logarithmic terms may appear, so that the analysis has to be redone (for $s>0$, both $(r-r_+)^{-s}$ and $(r-r_+)^{0}$ fulfil the condition (\ref{e:teu:regularity_H}) at leading order); this is done in Sec.~\ref{s:teu:static}.
 The regular solution is called \emph{ingoing}, and the other one \emph{outgoing}, for the following reason: with the time dependence, $\mathrm{e}^{-\mathrm{i}\omega t} \mathrm{e}^{\mathrm{i}\mm\ph} R^{\Hor,{\rm in}} \propto \Delta^{-s} \mathrm{e}^{-\mathrm{i}\omega v} \mathrm{e}^{\mathrm{i}\mm\tph}$ near the horizon, by (\ref{e:teu:mode_Kerr}),
 i.e. the mode depends on the advanced time $v$ and is carried by the ingoing principal null geodesics, along which $v$, $\th$ and $\tph$ are constant (\ISec{s:ker:principal_geod}); for $\mm = 0$, $\mathrm{e}^{-\mathrm{i}\omega t} R^{\Hor,{\rm out}} \sim \mathrm{e}^{-\mathrm{i}\omega(t-r_*)}$ represents on the contrary a wave emerging from the past horizon.
 Note the factor $\Delta^{-s}$ in the ingoing solution: for $s=2$, $\Psi_0^{(1)}$ relative to the Kinnersley tetrad diverges as $\Delta^{-2}$ at the horizon, while for $s=-2$, $\Psi_4^{(1)}$ vanishes as $\Delta^2$; this is an effect of the singular character of the Kinnersley tetrad, which disappears in (\ref{e:teu:Psi_HH}).
@@ -1926,7 +1926,7 @@ For $a\neq 0$, a new feature appears: the right-hand sides of (\ref{e:teu:cons_s
 \be \label{e:teu:superradiant}
     \encadre{ \omega \left( \omega - \mm\Omega_{\Hor} \right) < 0 } ,
 \ee
-which means $0 < \omega < \mm\Omega_{\Hor}$ for $\omega>0$. Then $|B_0^{\rm ref}| > |B_0^{\rm inc}|$: the reflected wave has a larger amplitude than the incident one. This is the phenomenon of \defin{superradiance}\index{superradiance}, to which Chap.~\fwdref{s:sup}{8} is devoted; its interpretation in terms of energy is given below.
+which means $0 < \omega < \mm\Omega_{\Hor}$ for $\omega>0$. Then $|B_0^{\rm ref}| > |B_0^{\rm inc}|$: the reflected wave has a larger amplitude than the incident one. This is the phenomenon of \defin{superradiance}\index{superradiance}, to which Chap.~\ref{s:sup} is devoted; its interpretation in terms of energy is given below.
 
 \subsection{Energy and angular-momentum fluxes of the scalar field} \label{s:teu:flux_scalar}
 
@@ -1955,7 +1955,7 @@ Hence $\partial_\mu ( \rho^2 \sin\th \, P^\mu ) = 0$ in the advanced Kerr coordi
 \be \label{e:teu:flux_H}
     - \int_0^\pi \!\! \int_0^{2\pi} \left. P^r \, \rho^2 \right| _{r=r_+} \sin\th \, \D\th \, \D\tph ,
 \ee
-which is the energy that crosses the event horizon, towards the black hole, per unit of $v$. If $\Phi$ is smooth in the vicinity of $\Hor$, this quantity is the limit for $r\to r_+$ of $- \mathcal{F}_E$ (expressed in terms of $v$).
+which is the energy that crosses the event horizon, towards the black hole, per unit of $v$ (it is the flux of the conserved current through $\Hor$; that the hypersurfaces $v={\rm const}$ are not spacelike for $a\neq 0$ plays no role here). If $\Phi$ is smooth in the vicinity of $\Hor$, this quantity is the limit for $r\to r_+$ of $- \mathcal{F}_E$ (expressed in terms of $v$).
 
 \begin{tprop}{energy and angular momentum fluxes of a scalar mode}{teu:flux_scalar}
 Let $\omega$ be real, with $\omega\neq 0$ and $k\neq 0$, let $S = {}_{0}S_{\ell\mm}^{a\omega}$ be the spheroidal harmonic normalized by (\ref{e:teu:normalization_S}), let $R$ be a solution of the radial equation for $s=0$ with the corresponding separation constant $\lambda = {}_{0}\lambda_{\ell\mm}$, and consider the real scalar field
@@ -2007,9 +2007,9 @@ With $\delta M = P_{\Hor} \, \delta v$ and $\delta J = (\mm/\omega) P_{\Hor} \, 
     \delta M - \Omega_{\Hor} \, \delta J = \frac{k}{\omega} \, P_{\Hor} \, \delta v = 2\pi \, m r_+ \, k^2 \, \delta v > 0 ,
 \ee
 whatever the sign of $\omega k$. By the first law \IEq{e:evo:mass_variation_Kerr}, $\delta A = (8\pi/\kappa) ( \delta M - \Omega_{\Hor} \delta J )$, the area of the horizon thus increases, even when the mass decreases, in agreement with the area theorem (\IProp{p:evo:area_thm}).
-Note that the same combination, $E - \Omega_{\Hor} L \geq 0$, governs the absorption of a particle by the black hole (\IProp{p:evo:area_law_Kerr}). We shall return to this point in Chap.~\fwdref{s:sup}{8}.
+Note that the same combination, $E - \Omega_{\Hor} L \geq 0$, governs the absorption of a particle by the black hole (\IProp{p:evo:area_law_Kerr}). We shall return to this point in Chap.~\ref{s:sup}.
 \item \emph{Non-superradiant real frequencies are not quasinormal.} If $\omega k > 0$, (\ref{e:teu:cons_scalar}) implies $|B_0^{\rm inc}|^2 \geq 2mr_+ k/\omega > 0$: the solution regular on the future horizon is never purely outgoing at infinity. In the superradiant regime, this conclusion cannot be drawn from (\ref{e:teu:cons_scalar}) alone.
-That $B_0^{\rm inc}\neq 0$ nevertheless holds for all real frequencies $\omega\neq 0$, when $\lambda$ is the separation constant ${}_{0}\lambda_{\ell\mm}$, is a much deeper result\stated\ \cite{Whiti89,Shlap15}, which will be discussed in Chap.~\fwdref{s:sup}{8}.
+That $B_0^{\rm inc}\neq 0$ nevertheless holds for all real frequencies $\omega\neq 0$, when $\lambda$ is the separation constant ${}_{0}\lambda_{\ell\mm}$, is a much deeper result\stated\ \cite{Whiti89,Shlap15}, which will be discussed in Chap.~\ref{s:sup}.
 \end{itemize}
 
 \subsection{Conservation relations for the gravitational perturbations} \label{s:teu:cons_grav}
@@ -2196,7 +2196,7 @@ and the quantities (\ref{e:teu:reflectivity})-(\ref{e:teu:one_minus_R}) are
 Conversely, the identity (\ref{e:teu:balance_grav}) shows that the three results (\ref{e:teu:P_in_grav}), (\ref{e:teu:P_out_grav}) and (\ref{e:teu:P_hole_grav}), which have quite different origins, are consistent with one another: any two of them imply the third one, if the conservation of energy is granted.
 As for the scalar field, $P_{\Hor}$ has the sign of $\omega k$: in the superradiant regime (\ref{e:teu:superradiant}), the black hole loses energy, and the gravitational wave is amplified.
 The corresponding fluxes of angular momentum are obtained by multiplying the energy fluxes by $\mm/\omega$\stated. The area of the horizon increases at the rate $(8\pi/\kappa) (k/\omega) P_{\Hor} > 0$; this is not an independent check of the area theorem, since (\ref{e:teu:P_hole_grav}) has precisely been obtained from the rate of increase of the area.
-The amplification factors of the scalar, electromagnetic and gravitational perturbations will be computed in Chap.~\fwdref{s:sup}{8}.
+The amplification factors of the scalar, electromagnetic and gravitational perturbations will be computed in Chap.~\ref{s:sup}.
 
 \section{Hidden symmetry: the Carter operator} \label{s:teu:Carter}
 
@@ -2718,3 +2718,26 @@ The results of Sec.~\ref{s:teu:static} are checked by the script \texttt{teu\_ch
 the fact that the functions (\ref{e:teu:static_regular}) and (\ref{e:teu:static_regular_0}) are solutions, and the constants (\ref{e:teu:static_n}), for these values of $s$ and $|s|\leq\ell\leq|s|+2$; the formula (\ref{e:teu:L_power}) and the obstruction to a logarithm-free solution of exponent $-s$, for $s\in\{1,2,3\}$ (by applying the operator $L$ to the truncated series); the asymptotic law (\ref{e:teu:static_growth}), numerically at large $r$;
 the identity $\mathcal{T}_s^{(\th)} = - \ethS'\ethS$ on stationary functions. For the threshold frequency, it computes with sixty digits (by the method of \texttt{teu\_check5.py}, the common routines being gathered in the module \texttt{teu\_radial.py}) the amplitudes (\ref{e:teu:B_threshold}) for $s\in\{0,\pm 2\}$ and five sets of parameters,
 computes $\mathfrak{m}$ from its definition, as the value at $r_+$ of $( \mathcal{D}_0^+ )^4 R_{-2}^{\rm th}$ obtained by manipulating power series, and checks the relations (\ref{e:teu:B_threshold_rel}) (phases included), the two relations between the amplitudes used in the proof of point~3, the value of $|\mathfrak{m}|^2$ in (\ref{e:teu:TS_threshold}) and (\ref{e:teu:R_threshold}), to better than $10^{-25}$; in three of the five sets, $\lbar$ is an arbitrary real number. Property~\ref{p:teu:no_static} is not amenable to such a check, apart from its ingredients.
+
+\section{Going further}
+
+The classical reference on the perturbations of the Kerr black hole is Chandrasekhar's treatise \cite{Chand83}, where the Teukolsky equation, the Teukolsky-Starobinsky identities and the transformations of the radial equation are derived in a different way, with other conventions, and where the electromagnetic and neutrino perturbations are treated in detail.
+More recent presentations, oriented towards the computation of the gravitational radiation emitted by orbiting bodies, are the reviews of Sasaki and Tagoshi \cite{SasakT03} and of Pound and Wardell \cite{PoundW21}; the former describes in particular the analytic method of Mano, Suzuki and Takasugi, which expresses the solutions of the radial equation as series of hypergeometric functions near the horizon and of Coulomb wave functions at infinity, the two series being matched in their common domain of convergence.
+The radial and angular Teukolsky equations are confluent Heun equations \cite{Ronve95}, a point of view that has recently led to exact expressions for the connection coefficients between the horizon and infinity \cite{BonelILT23}.
+For the hidden symmetries of the Kerr spacetime and their generalization to higher dimensions, see the review \cite{FroloKK17}, and for a historical account of the discovery of the Kerr metric and of its perturbation theory, Ref.~\cite{Teuko15}.
+
+Several topics have been left for the following chapters: superradiance, the stability of the Kerr black hole and the extremal case $a=m$, which we have excluded throughout (Chap.~\ref{s:sup}); the quasinormal modes (Chap.~\fwdref{s:rin}{9});
+the Teukolsky equation with sources, the reconstruction of the metric perturbation from the Weyl scalars and the relation between $\Psi_0^{(1)}$ and $\Psi_4^{(1)}$ (Chap.~\fwdref{s:rec}{10}).
+
+\begin{hist}
+The separability of the scalar wave equation on the Kerr spacetime was discovered by Brandon Carter\index[pers]{Carter, B.} in 1968, together with that of the Hamilton-Jacobi equation and the fourth constant of the geodesic motion \cite{Carte68a,Carte68b}; the underlying Killing tensor was identified by Martin Walker\index[pers]{Walker, M.} and Roger Penrose\index[pers]{Penrose, R.} in 1970 \cite{WalkeP70}.
+For the Schwarzschild black hole, a decoupled equation for the perturbations of the Weyl scalars in the Newman-Penrose formalism was obtained by James Bardeen\index[pers]{Bardeen, J.M.} and William Press\index[pers]{Press, W.H.} \cite{BardeP73}.
+In 1972, Saul Teukolsky\index[pers]{Teukolsky, S.A.}, then a graduate student at Caltech, showed that such decoupled equations exist for the Kerr black hole as well, for the gravitational and the electromagnetic perturbations, and that they are separable in the Boyer-Lindquist coordinates with the Kinnersley tetrad \cite{Teuko72}, which William Kinnersley\index[pers]{Kinnersley, W.} had introduced in 1969 in his study of the type~D vacuum metrics \cite{Kinne69};
+the detailed derivation, extended to the neutrino field, appeared in 1973 \cite{Teuko73}.
+It was followed by a study of the stability of the Kerr black hole by Press and Teukolsky \cite{PressT73} and by the article of Teukolsky and Press on the interaction of the black hole with incident radiation \cite{TeukoP74}, which contains the identities relating the radial functions of opposite spin weights and the expressions of the energy fluxes;
+these identities were found independently by Alexei Starobinsky\index[pers]{Starobinsky, A.A.} and Semyon Churilov\index[pers]{Churilov, S.M.} \cite{StaroC74}, whence their name.
+The proof that the perturbation of $\Psi_0$, or that of $\Psi_4$, determines a well-behaved perturbation of the metric, up to changes of the mass and angular momentum parameters, was given by Robert Wald\index[pers]{Wald, R.M.} in 1973 \cite{Wald73}, and the regularity conditions on the horizon rest on the tetrad introduced by Stephen Hawking\index[pers]{Hawking, S.W.} and James Hartle\index[pers]{Hartle, J.B.} in 1972 \cite{HawkiH72}.
+The transformations of the radial equation to equations with short-range potentials are due to Subrahmanyan Chandrasekhar\index[pers]{Chandrasekhar, S.} and Steven Detweiler\index[pers]{Detweiler, S.} \cite{ChandD76} and to Misao Sasaki\index[pers]{Sasaki, M.} and Takashi Nakamura\index[pers]{Nakamura, T.} \cite{SasakN82}.
+The operator form of the hidden symmetry was given by Carter in 1977 \cite{Carte77}.
+\end{hist}
+
