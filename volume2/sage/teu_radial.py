@@ -25,6 +25,24 @@ def eigen_m2(mz, cv, idx, nb=40):
     return float(np.sort(np.linalg.eigvalsh(Mx))[idx])
 
 
+def eigen_s(s, mz, cv, idx, nb=40):
+    """Eigenvalue _sA_{l m}(c) of the angular Teukolsky equation for any spin weight s (Galerkin method on Jacobi polynomials,
+    double precision); l = max(|m|,|s|) + idx.  The operator is  A = A(c=0) - c^2 x^2 + 2 c s x  in the basis of the c = 0 eigenfunctions."""
+    al, be = abs(mz + s), abs(mz - s)
+    xg, wg = roots_jacobi(nb + 6, al, be)
+    Pv = np.array([eval_jacobi(k_, al, be, xg) for k_ in range(nb)])
+    Pv /= np.sqrt(np.sum(wg * Pv**2, axis=1))[:, None]
+    lmin = max(abs(mz), abs(s))
+    A0 = np.array([(lmin + k_ - s) * (lmin + k_ + s + 1) for k_ in range(nb)], dtype=float)
+    Mx = np.diag(A0) - cv**2 * (Pv * wg * xg**2) @ Pv.T + 2 * cv * s * (Pv * wg * xg) @ Pv.T
+    return float(np.sort(np.linalg.eigvalsh(Mx))[idx])
+
+
+def lambda_true(s, l_, mz, av, wv):
+    """Separation constant _s lambda_{l m} = A - 2 a m omega + a^2 omega^2 (mass m = 1)."""
+    return eigen_s(s, mz, av * wv, l_ - max(abs(mz), abs(s))) - 2 * av * mz * wv + (av * wv)**2
+
+
 def lbar_true(l_, mz, av, wv):
     return eigen_m2(mz, av * wv, l_ - max(abs(mz), 2)) - 2 * av * mz * wv + (av * wv)**2
 class Radial:
@@ -192,3 +210,20 @@ class Radial:
 def starobinsky(lb, av, wv, mz, mv):
     aw = av * wv
     return lb**2 * (lb + 2)**2 - 8 * lb * (aw * (aw - mz) * (5 * lb + 6) - 12 * aw**2) + 144 * aw**2 * (aw - mz)**2 + 144 * mv**2 * wv**2
+
+
+def in_amplitudes(eq, rmax=None):
+    """B^inc, B^ref of the solution R^in ~ Delta^(-s) e^(-i k r_*) (k != 0) of the equation eq (a Radial instance)."""
+    if rmax is None:
+        rmax = 90 / abs(eq.w)
+    x0 = eq.eps / 4
+    (R, dR), _ = eq.horizon_basis(x0)
+    r0 = eq.rp + x0
+    while r0 < rmax:
+        r1 = min(rmax, r0 + (r0 - eq.rp) / 2)
+        R, dR = eq.taylor_step(r0, R, dR, r1)
+        r0 = r1
+    (Ro, dRo), (Ri, dRi) = eq.infinity_series(+1, rmax), eq.infinity_series(-1, rmax)
+    det = Ri * dRo - Ro * dRi
+    return (R * dRo - Ro * dR) / det, (Ri * dR - R * dRi) / det
+

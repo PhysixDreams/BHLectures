@@ -245,9 +245,172 @@ The model thus admits, at a real frequency, a solution that is purely outgoing a
 This shows that the conservation relation (\ref{e:sup:model_cons}) alone does not prevent a superradiant system from emitting waves spontaneously. That the Kerr black hole admits no solution of this kind for the massless fields, i.e. that the amplitude $B_s^{\rm inc}$ of the mode regular on the horizon does not vanish for real $\omega\neq 0$, and no exponentially growing mode either, is the content of the mode stability theorems\stated, to which we shall come back (Sec.~\ref{s:sup:going_on}).
 \end{texample}
 
+\section{Superradiant scattering of the scalar field} \label{s:sup:scalar}
+
+We now make the above considerations quantitative for the massless scalar field, for which the results of Chap.~\ref{s:teu} suffice, up to some regularity properties with respect to the frequency, which we shall admit. Throughout this section, $s=0$, $\ell\geq|\mm|$, $\omega$ is real and non-zero, and $\lambda = {}_{0}\lambda_{\ell\mm}(a\omega)$ is the separation constant of the spheroidal harmonic $S = {}_{0}S_{\ell\mm}^{a\omega}$;
+$R^{\rm in}$ is the solution (\ref{e:teu:R_in}) of the radial equation, of amplitudes $B^{\rm inc}$ and $B^{\rm ref}$ (we omit the index $s=0$).
+
+\subsection{Amplification factor}
+
+\begin{tdef}{amplification factor of the scalar field}{sup:Z_scalar}
+For $\omega\neq 0$, $\omega\neq\mm\Omega_{\Hor}$ and $B^{\rm inc}\neq 0$, the \defin{amplification factor}\index{amplification factor} of the mode $(\ell,\mm,\omega)$ of the massless scalar field is
+\be \label{e:sup:def_Z}
+    \encadre{ Z_{\ell\mm}(\omega) := \left| \frac{B^{\rm ref}}{B^{\rm inc}} \right| ^2 - 1 } .
+\ee
+\end{tdef}
+By Property~\ref{p:teu:flux_scalar}, $Z_{\ell\mm} = P_{\rm ref}/P_{\rm inc} - 1$ is the relative gain of energy of the wave in the scattering process: for the field (\ref{e:teu:Phi_mode}) with $R = R^{\rm in}$, the incident and reflected powers are $P_{\rm inc} = \pi\omega^2 |B^{\rm inc}|^2$ and $P_{\rm ref} = \pi\omega^2 |B^{\rm ref}|^2$.
+The hypothesis $B^{\rm inc}\neq 0$ is automatically fulfilled outside the superradiant band: for $\omega k>0$, the first relation (\ref{e:teu:cons_scalar}) gives $|B^{\rm inc}|^2 \geq 2mr_+k/\omega > 0$.
+For $\omega k<0$, it is not a consequence of the conservation relation (cf. Example~\ref{x:sup:step}); that it holds nevertheless is the content of the mode stability theorem for real frequencies\stated\ (Sec.~\ref{s:sup:going_on}).
+The opposite quantity, $-Z_{\ell\mm} = P_{\Hor}/P_{\rm inc}$, is the fraction of the incident energy that is absorbed by the black hole; it is also called the \emph{greybody factor}\index{greybody factor} of the mode, for a reason that will appear in Chap.~\fwdref{s:haw}{17}.
+
+\begin{tprop}{properties of the amplification factor}{sup:Z_properties}
+With the hypotheses of Definition~\ref{d:sup:Z_scalar}:
+\begin{enumerate}
+\item The amplification factor is related to the amplitude of the incident wave by
+\be \label{e:sup:Z_Binc}
+    \encadre{ Z_{\ell\mm}(\omega) = - \frac{\omega - \mm\Omega_{\Hor}}{\omega} \; \frac{2mr_+}{|B^{\rm inc}|^2} } .
+\ee
+\item $Z_{\ell\mm}(\omega) \geq -1$, and $Z_{\ell\mm}(\omega) > 0$ iff $\omega ( \omega - \mm\Omega_{\Hor} ) < 0$.
+In particular, there is no amplification for $a=0$, for $\mm = 0$, nor for the modes that counter-rotate with respect to the black hole ($\mm\omega<0$).
+\item $Z_{\ell,-\mm}(-\omega) = Z_{\ell\mm}(\omega)$; more precisely, the amplitudes $B^{\rm inc}$ and $B^{\rm ref}$ for $(\ell,-\mm,-\omega)$ are the complex conjugates of those for $(\ell,\mm,\omega)$.
+\end{enumerate}
+\end{tprop}
+\begin{proof}
+\emph{1.} By the first relation (\ref{e:teu:cons_scalar}), $|B^{\rm ref}|^2 = |B^{\rm inc}|^2 - 2mr_+ k/\omega$; dividing by $|B^{\rm inc}|^2$ gives (\ref{e:sup:Z_Binc}).
+
+\emph{2.} $Z_{\ell\mm}\geq -1$ is obvious from (\ref{e:sup:def_Z}), and the sign of $Z_{\ell\mm}$ is that of $-k/\omega$, by (\ref{e:sup:Z_Binc}). For $a=0$ or $\mm=0$, $k=\omega$; for $\mm\omega<0$, $\omega k = \omega^2 - \mm\omega\,\Omega_{\Hor} > 0$.
+
+\emph{3.} For $s=0$, the radial equation (\ref{e:teu:radial}) involves $\omega$ and $\mm$ only through $K^2$ and $\lambda$. Under $(\omega,\mm)\mapsto(-\omega,-\mm)$, $K\mapsto -K$ and $\lambda = A + a^2\omega^2 - 2a\mm\omega$ is unchanged, by the second relation (\ref{e:teu:sym_A}): the radial equation is the same for $(\ell,\mm,\omega)$ and $(\ell,-\mm,-\omega)$, and it has real coefficients (this is the case $s=0$ of Property~\ref{p:teu:radial_sym}).
+Hence $\overline{R^{\rm in}}$ is a solution of it. Since $k\mapsto -k$, $\overline{R^{\rm in}} = \mathrm{e}^{\mathrm{i}kr_*} (1+o(1))$ at the horizon is the function $R^{\rm in}$ of the mode $(\ell,-\mm,-\omega)$:
+indeed, the latter is characterized by this behaviour, since a solution $b_1 \mathrm{e}^{\mathrm{i}kr_*} (1+o(1)) + b_2 \mathrm{e}^{-\mathrm{i}kr_*} (1+o(1))$ with $k$ real and non-zero is of the form $\mathrm{e}^{\mathrm{i}kr_*} (1+o(1))$ only if $b_1 = 1$ and $b_2 = 0$.
+At infinity, $\overline{R^{\rm in}} = \overline{B^{\rm inc}} \; \overline{R^{\infty,{\rm in}}} + \overline{B^{\rm ref}} \; \overline{R^{\infty,{\rm out}}}$, and $\overline{R^{\infty,{\rm in}}}\sim\mathrm{e}^{\mathrm{i}\omega r_*}/r$ is the solution $R^{\infty,{\rm in}}$ for the frequency $-\omega$ (by the uniqueness statement of Property~\ref{p:teu:radial_inf}, the complex conjugate of an asymptotic expansion being an asymptotic expansion of the conjugate function); likewise for $R^{\infty,{\rm out}}$.
+\end{proof}
+
+By point~3, it suffices to consider $\omega>0$; the superradiant modes are then those with $\mm>0$ and $0<\omega<\mm\Omega_{\Hor}$. Formula (\ref{e:sup:Z_Binc}) shows that the computation of $Z_{\ell\mm}$ amounts to that of the single real number $|B^{\rm inc}|$, i.e. of the modulus of the incident amplitude for a transmitted wave normalized to unity on the horizon.
+The quantity $2mr_+/|B^{\rm inc}|^2 = |\mathsf{A}^{\rm inc}|^{-2}$, in the notations of Sec.~\ref{s:sup:model}, is the squared modulus of the transmission amplitude of the one-dimensional problem (\ref{e:sup:Schrodinger_scalar}). It is positive, and all the sign of $Z_{\ell\mm}$ comes from the ratio $k/\omega$ of the wave numbers at the two ends.
+
+\paragraph{Behaviour at the threshold.} At $\omega = \mm\Omega_{\Hor}$ (with $a\mm\neq 0$), $k=0$ and the two exponents at the horizon coincide for $s=0$: besides the solution analytic at $r_+$, the second solution has a logarithmic term and is unbounded (Sec.~\ref{s:teu:static}).
+The first line of (\ref{e:teu:R_in}), which reads $R^{\rm in}\to 1$ for $r\to r_+$, still defines a unique solution: it is the solution $R_0^{\rm th}$ of Sec.~\ref{s:teu:static}, and Property~\ref{p:teu:threshold} shows that $B^{\rm inc}\neq 0$ and $|B^{\rm ref}| = |B^{\rm inc}|$ there.
+Hence the definition (\ref{e:sup:def_Z}) extends to the threshold, with $Z_{\ell\mm}(\mm\Omega_{\Hor}) = 0$, and formula (\ref{e:sup:Z_Binc}) holds there as well.
+Moreover, we admit\stated\ that the amplitudes $B^{\rm inc}$ and $B^{\rm ref}$ are continuous functions of $\omega$ on $(0,+\infty)$, threshold included. This follows from the continuous (in fact analytic) dependence on $\omega$ of $\lambda$ (Sec.~\ref{s:teu:spheroidal}), of $R^{\rm in}$ and of the solutions $R^{\infty,{\rm in}}$ and $R^{\infty,{\rm out}}$, as well as of their derivatives with respect to $r$, at a fixed $r$,
+since the amplitudes are ratios of Wronskians of these functions; for $R^{\rm in}$, the dependence is that of a Frobenius series, whose recurrence relation has denominators proportional to $n(n-2\mathrm{i}q)$, $n\geq 1$, which do not vanish for real $q$, the value $q=0$ included, while for $R^{\infty,{\rm in}}$ and $R^{\infty,{\rm out}}$ it belongs to the theory of irregular singular points, which we have not developed. Then (\ref{e:sup:Z_Binc}) gives
+\be \label{e:sup:Z_threshold}
+    Z_{\ell\mm}(\omega) \sim - \frac{2mr_+}{\mm\Omega_{\Hor} \; |B^{\rm inc}_{\rm th}|^2} \left( \omega - \mm\Omega_{\Hor} \right) \qquad ( \omega\to\mm\Omega_{\Hor} ) ,
+\ee
+where $B^{\rm inc}_{\rm th}$ is the value of $B^{\rm inc}$ at the threshold: the amplification factor vanishes linearly and changes sign. We have checked this behaviour numerically (Sec.~\ref{s:sup:computer}).
+
+\paragraph{Numerical values.} The amplitude $B^{\rm inc}$ is easily computed by solving the radial equation numerically (Sec.~\ref{s:sup:computer}). Figure~\ref{f:sup:Z_scalar} shows the amplification factor of the mode $\ell=\mm=1$ for three values of $a/m$, and Table~\ref{t:sup:Z_scalar} gives its maximum over the superradiant band for $\ell=\mm=1$ and $\ell=\mm=2$.
+The amplification of scalar waves is tiny: in all the cases that we have computed, it is below $0.4\%$, the largest values ($\simeq 0.37\%$) being obtained for $\ell=\mm=1$ and $a\simeq 0.99\,m$ (according to a scan of the values of $a/m$ between $0.5$ and $0.9999$, in addition to those of the table), at a frequency in the upper part of the superradiant band; note that the maximum is not a monotonic function of $a$ close to extremality (compare the lines $a=0.99\,m$ and $a=0.999\,m$ of Table~\ref{t:sup:Z_scalar}). For $a\lesssim 0.99\,m$, it decreases rapidly when $a/m$ decreases (for $\ell=\mm=1$, the maximum is only $9.1\times 10^{-5}$ for $a=0.5\,m$), it decreases when $\ell$ increases and it is negligible at low frequency; these features will be explained in Sec.~\ref{s:sup:going_on}.
+Above the threshold, the mode is absorbed and $Z_{\ell\mm}$ becomes rapidly negative.
+
+\begin{figure}
+\centerline{
+\begin{tikzpicture}[xscale=9, yscale=7]
+\draw[->] (0,0) -- (1.16,0) node[right] {$\omega/(\mm\Omega_{\Hor})$};
+\draw[->] (0,-0.47) -- (0,0.5) node[above] {$100\times Z_{11}$};
+\foreach \x in {0.2,0.4,0.6,0.8,1} \draw (\x,0) -- (\x,-0.012) node[below] {\footnotesize $\x$};
+\foreach \y in {-0.4,-0.2,0.2,0.4} \draw (0,\y) -- (-0.008,\y) node[left] {\footnotesize $\y$};
+\draw[dotted] (1,-0.47) -- (1,0.45);
+\input{gen/sup_Z_scalar.tex}
+\node[right] at (0.66,0.12) {\footnotesize $a=0.9\,m$};
+\node[above] at (0.88,0.37) {\footnotesize $a=0.99\,m$};
+\node[left] at (0.60,0.30) {\footnotesize $a=0.999\,m$};
+\end{tikzpicture}}
+\caption[]{\label{f:sup:Z_scalar} \footnotesize
+Amplification factor $Z_{\ell\mm}$ of the massless scalar field (in per cent) for $\ell=\mm=1$, as a function of $\omega/(\mm\Omega_{\Hor})$, for $a/m = 0.9$, $0.99$ and $0.999$. The mode is superradiant for $\omega<\mm\Omega_{\Hor}$ (dotted line); beyond this value, $Z_{\ell\mm}<0$ and the curves, which plunge towards $-100\%$, have been cut.}
+\end{figure}
+
+\begin{table}
+\centerline{
+\begin{tabular}{ccccc}
+\hline
+$a/m$ & $\ell=\mm$ & $\omega_{\rm max}/(\mm\Omega_{\Hor})$ & $m\,\omega_{\rm max}$ & $\max Z_{\ell\mm}$ \\
+\hline
+\input{gen/sup_Z_scalar_table.tex}
+\end{tabular}}
+\caption[]{\label{t:sup:Z_scalar} \footnotesize
+Maximum of the amplification factor of the massless scalar field over the superradiant band, and frequency $\omega_{\rm max}$ at which it is reached, for $\ell=\mm\in\{1,2\}$ (numerical values, see Sec.~\ref{s:sup:computer}).}
+\end{table}
+
+\subsection{Wave packets} \label{s:sup:packets}
+
+A mode has an infinite extension in time, and its total energy is infinite. A physical experiment involves a signal that is localized in time, i.e. a wave packet, and one may wonder whether the amplification survives. It does, and the total energy exchanged with the black hole is simply the sum of the contributions of the frequencies that compose the packet.
+We consider packets whose spectrum has a compact support; such a signal cannot have a strictly finite duration (it is an analytic function of $t$), but it is square-integrable in time, which is all we need. Conversely, a signal of strictly finite duration necessarily contains non-superradiant frequencies.
+
+Let $\ell\geq|\mm|$ be fixed and let $\mathfrak{a}$ be a continuous complex function of $\omega$, not identically zero, with a compact support contained in $(0,+\infty)$ and not containing $\mm\Omega_{\Hor}$. Consider
+\be \label{e:sup:packet}
+    \Phi(t,r,\th,\ph) := \mathrm{Re} \int_0^{+\infty} \mathfrak{a}(\omega) \; \mathrm{e}^{-\mathrm{i}\omega t} \, \mathrm{e}^{\mathrm{i}\mm\ph} \, R^{\rm in}_\omega(r) \, S_\omega(\th) \; \D\omega ,
+\ee
+where $R^{\rm in}_\omega$ and $S_\omega$ denote the functions $R^{\rm in}$ and $S$ for the frequency $\omega$. We admit\stated\ that the functions $(\omega,r)\mapsto R^{\rm in}_\omega(r)$ and $(\omega,\th,\ph)\mapsto \mathrm{e}^{\mathrm{i}\mm\ph} S_\omega(\th)$ (the latter being considered as a function on the sphere) are continuous, as well as their derivatives of all orders with respect to $r$ and to the point of the sphere, for $\omega$ in the support of $\mathfrak{a}$,
+and likewise for the function $f_\omega$ analytic at $r_+$ such that the integrand of (\ref{e:sup:packet}) is $\mathfrak{a} \, \mathrm{e}^{-\mathrm{i}\omega v} \mathrm{e}^{\mathrm{i}\mm\tph} f_\omega(r) S_\omega(\th)$ [Eq.~(\ref{e:teu:mode_Kerr})], on a neighbourhood of $r_+$; we also use the continuity of $B^{\rm inc}_\omega$ and $B^{\rm ref}_\omega$ admitted above.
+Then $\Phi$ is a solution of $\Box_{\w{g}}\Phi = 0$, smooth on the exterior region and on $\Hor$, as a superposition of such solutions (differentiation under the integral sign). At a fixed point $(r,\th,\ph)$, it is the real part of the Fourier transform of a continuous function with compact support, so that it is square-integrable with respect to $t$, as well as its derivatives; the same holds with respect to $v$ at a fixed point $(\th,\tph)$ of the horizon.
+
+\begin{tprop}{energy balance of a wave packet}{sup:packet}
+For the scalar field (\ref{e:sup:packet}), the total energy that crosses the sphere of radius $r$ towards increasing $r$ is independent of $r$ and equal to
+\be \label{e:sup:packet_flux}
+    \int_{-\infty}^{+\infty} \mathcal{F}_E(t,r) \, \D t = 2\pi \int_0^{+\infty} |\mathfrak{a}(\omega)|^2 \; \pi\omega^2 \left( |B^{\rm ref}_\omega|^2 - |B^{\rm inc}_\omega|^2 \right) \D\omega ,
+\ee
+and the total energy absorbed by the black hole is
+\be \label{e:sup:packet_absorbed}
+    \encadre{ E_{\Hor} := \int_{-\infty}^{+\infty} \mathcal{F}_E^{\Hor}(v) \, \D v = 2\pi \int_0^{+\infty} |\mathfrak{a}(\omega)|^2 \; 2\pi m r_+ \, \omega \left( \omega - \mm\Omega_{\Hor} \right) \D\omega } .
+\ee
+The two quantities are opposite to each other. Consequently, with $E_{\rm in} := 2\pi\int_0^{+\infty} |\mathfrak{a}|^2 \pi\omega^2 |B^{\rm inc}_\omega|^2 \D\omega$ and $E_{\rm out} := 2\pi\int_0^{+\infty} |\mathfrak{a}|^2 \pi\omega^2 |B^{\rm ref}_\omega|^2 \D\omega$,
+\be \label{e:sup:packet_gain}
+    \encadre{ E_{\rm out} - E_{\rm in} = - E_{\Hor} , \qquad \frac{E_{\rm out}}{E_{\rm in}} - 1 = \frac{\int_0^{+\infty} w(\omega) \, Z_{\ell\mm}(\omega) \, \D\omega}{\int_0^{+\infty} w(\omega) \, \D\omega} } , \qquad w := |\mathfrak{a}|^2 \omega^2 |B^{\rm inc}_\omega|^2 .
+\ee
+the second relation (\ref{e:sup:packet_gain}) being valid if $B^{\rm inc}_\omega\neq 0$ on the support of $\mathfrak{a}$. If the support of $\mathfrak{a}$ is contained in the superradiant band $(0,\mm\Omega_{\Hor})$, then $E_{\Hor}<0$ and $E_{\rm out}>E_{\rm in}$.
+\end{tprop}
+\begin{proof}
+The proof rests on the following consequence of the Parseval-Plancherel theorem. Let $g_1$ and $g_2$ be two continuous functions with compact support in $(0,+\infty)$, and
+\[
+    F_1(t) := \int_0^{+\infty} g_1(\omega) \, \mathrm{e}^{-\mathrm{i}\omega t} \, \D\omega , \qquad F_2(t) := \int_0^{+\infty} g_2(\omega) \, \mathrm{e}^{-\mathrm{i}\omega t} \, \D\omega .
+\]
+Then
+\be \label{e:sup:Parseval}
+    \int_{-\infty}^{+\infty} \mathrm{Re}\, F_1(t) \; \mathrm{Re}\, F_2(t) \; \D t = \pi \; \mathrm{Re} \int_0^{+\infty} g_1(\omega) \, \overline{g_2(\omega)} \; \D\omega .
+\ee
+Indeed, $F_1$ and $F_2$ are square-integrable, as Fourier transforms of square-integrable functions, and $\mathrm{Re}\, F_1 \, \mathrm{Re}\, F_2 = \frac{1}{2} \mathrm{Re} ( F_1\bar{F}_2 + F_1F_2 )$; by the Parseval-Plancherel theorem, $\int F_1\bar{F}_2 \, \D t = 2\pi \int g_1\bar{g}_2 \, \D\omega$, while $\int F_1 F_2 \, \D t = \int F_1 \, \overline{\bar{F}_2} \, \D t = 0$, since $\bar{F}_2(t) = \int_{-\infty}^0 \overline{g_2(-\omega)} \, \mathrm{e}^{-\mathrm{i}\omega t} \D\omega$ is the Fourier transform of a function supported in $(-\infty,0)$, whose support is disjoint from that of $g_1$.
+Moreover, by the Cauchy-Schwarz inequality and the same theorem,
+\be \label{e:sup:Parseval_bound}
+    \int_{-\infty}^{+\infty} \left| \mathrm{Re}\, F_1 \; \mathrm{Re}\, F_2 \right| \D t \leq \| F_1 \|_{L^2} \, \| F_2 \|_{L^2} = 2\pi \, \| g_1 \|_{L^2} \, \| g_2 \|_{L^2} .
+\ee
+Comparing with the average $\frac{1}{2} \mathrm{Re} ( \alpha\bar\beta )$ of the product $\mathrm{Re} ( \alpha \, \mathrm{e}^{-\mathrm{i}\omega t} ) \, \mathrm{Re} ( \beta \, \mathrm{e}^{-\mathrm{i}\omega t} )$ over a period, which was used in the proof of Property~\ref{p:teu:flux_scalar}, we see that
+\emph{the integral over time of a product of two components of the wave packet is $2\pi$ times the integral over $\omega$ of the time average of the corresponding product for the mode of frequency $\omega$ and amplitude $\mathfrak{a}(\omega)$}.
+
+By (\ref{e:teu:Pr_Mr}), $\mathcal{F}_E(t,r) = - \Delta \int \partial_r\Phi \, \partial_t\Phi \, \sin\th \, \D\th \, \D\ph$. At each point $(r,\th,\ph)$, $\partial_r\Phi$ and $\partial_t\Phi$ are of the form $\mathrm{Re}\, F_1$ and $\mathrm{Re}\, F_2$ with $g_1 = \mathfrak{a} \, \mathrm{e}^{\mathrm{i}\mm\ph} ( R^{\rm in}_\omega )' S_\omega$ and $g_2 = - \mathrm{i}\omega \, \mathfrak{a} \, \mathrm{e}^{\mathrm{i}\mm\ph} R^{\rm in}_\omega S_\omega$.
+The $L^2$ norms of $g_1$ and $g_2$ are bounded on the sphere, these functions being continuous in $(\omega,\th,\ph)$ with a compact support in $\omega$. By (\ref{e:sup:Parseval_bound}) and the Fubini theorem, we may therefore integrate first over $t$ and then over the sphere, and, the integrand being continuous with compact support in $\omega$, exchange the integrations over the sphere and over $\omega$. Applying (\ref{e:sup:Parseval}), we get $\int \mathcal{F}_E \, \D t = 2\pi \int |\mathfrak{a}|^2 \, \langle \mathcal{F}_E \rangle_\omega \, \D\omega$, where $\langle \mathcal{F}_E \rangle_\omega$ is the average flux (\ref{e:teu:flux_scalar}) of the mode of frequency $\omega$ with $R = R^{\rm in}_\omega$.
+By (\ref{e:teu:power_scalar}), $\langle \mathcal{F}_E \rangle_\omega = \pi\omega^2 ( |B^{\rm ref}_\omega|^2 - |B^{\rm inc}_\omega|^2 ) = - 2\pi m r_+ \omega k$, which gives (\ref{e:sup:packet_flux}), shows that it is independent of $r$ and that it is the opposite of the right-hand side of (\ref{e:sup:packet_absorbed}).
+
+On the horizon, by (\ref{e:sup:def_fluxes_H}), (\ref{e:sup:grad_r}) and (\ref{e:lin:T_scalar}), $- \rho^2 P^r = \rho^2 \, \w{T}( \vec{\w{\nabla}} r, \w{\xi} ) = (r_+^2+a^2) \, \w{T}(\w{\chi},\w{\xi}) = (r_+^2+a^2) \, \w{\chi}(\Phi) \, \w{\xi}(\Phi)$, since $\w{g}(\w{\chi},\w{\xi}) = 0$ on $\Hor$
+[indeed $\w{\xi} = \w{\chi} - \Omega_{\Hor}\w{\eta}$, $\w{\chi}$ is null on $\Hor$ and orthogonal to $\w{\eta}$, which is tangent to $\Hor$, $\w{\chi}$ being normal to $\Hor$ by (\ref{e:sup:grad_r})].
+In the Kerr coordinates, $\w{\chi}(\Phi)$ and $\w{\xi}(\Phi) = \partial_v\Phi$ are, at each point of $\Hor$, of the form $\mathrm{Re}\, F_1$ and $\mathrm{Re}\, F_2$, with $v$ in the role of $t$, $g_1 = - \mathrm{i}k \, \mathfrak{a} \, \mathrm{e}^{\mathrm{i}\mm\tph} f_\omega(r_+) S_\omega$ and $g_2 = - \mathrm{i}\omega \, \mathfrak{a} \, \mathrm{e}^{\mathrm{i}\mm\tph} f_\omega(r_+) S_\omega$, so that $g_1 \bar{g}_2 = k\omega \, |\mathfrak{a}|^2 \, |f_\omega(r_+)|^2 S_\omega^2$.
+By (\ref{e:sup:Parseval}) and the same justification of the order of the integrations, with $|f_\omega(r_+)| = 1$ (Sec.~\ref{s:sup:condition}) and $\int_0^\pi S_\omega^2 \sin\th \, \D\th = 1$,
+\[
+    E_{\Hor} = (r_+^2+a^2) \; \pi \int_0^{+\infty} |\mathfrak{a}|^2 \, k \, \omega \left( \int_0^\pi \!\! \int_0^{2\pi} S_\omega^2 \sin\th \, \D\th \, \D\tph \right) \D\omega = 2mr_+ \; 2\pi^2 \int_0^{+\infty} |\mathfrak{a}|^2 \, \omega k \; \D\omega ,
+\]
+which is (\ref{e:sup:packet_absorbed}). The first relation (\ref{e:sup:packet_gain}) is the equality of (\ref{e:sup:packet_flux}) with the opposite of (\ref{e:sup:packet_absorbed}), and the second one follows from $\pi\omega^2 ( |B^{\rm ref}_\omega|^2 - |B^{\rm inc}_\omega|^2 ) = \pi\omega^2 |B^{\rm inc}_\omega|^2 Z_{\ell\mm}(\omega)$ when $B^{\rm inc}_\omega\neq 0$. Finally, $\omega k<0$ on the superradiant band and $\mathfrak{a}\not\equiv 0$.
+\end{proof}
+
+The quantities $E_{\rm in}$ and $E_{\rm out}$ have a precise meaning. Let $\Phi_{\rm inc}$ and $\Phi_{\rm ref}$ be the functions defined by (\ref{e:sup:packet}) with $R^{\rm in}_\omega$ replaced by $B^{\rm inc}_\omega R^{\infty,{\rm in}}_\omega$ and by $B^{\rm ref}_\omega R^{\infty,{\rm out}}_\omega$ respectively, so that $\Phi = \Phi_{\rm inc} + \Phi_{\rm ref}$ for $r>r_+$; they are solutions of the wave equation in the exterior region (but none of them is regular on $\Hor$).
+Admitting for $R^{\infty,{\rm in}}_\omega$ and $R^{\infty,{\rm out}}_\omega$ the same regularity in $\omega$ as for $R^{\rm in}_\omega$\stated, the proof of Property~\ref{p:sup:packet} applies to each of them: the total energy that crosses the sphere of radius $r$ is $2\pi\int |\mathfrak{a}|^2 \langle \mathcal{F}_E \rangle_\omega \, \D\omega$, where $\langle \mathcal{F}_E \rangle_\omega$ is given by (\ref{e:teu:flux_scalar}) for the corresponding radial function.
+Now, for $s=0$ and $\omega$ real, $R^{\infty,{\rm out}} = \overline{R^{\infty,{\rm in}}}$ (uniqueness statement of Property~\ref{p:teu:radial_inf}), and the quantity $\Delta \, \mathrm{Im} ( \bar{R} \, \D R/\D r )$ is independent of $r$ for any solution $R$; evaluating it at infinity for $R = R^{\infty,{\rm in}}$, with $\D r_*/\D r\to 1$, we get $\Delta \, \mathrm{Im} ( \overline{R^{\infty,{\rm in}}} \, \D R^{\infty,{\rm in}}/\D r ) = -\omega$.
+Hence $\langle \mathcal{F}_E \rangle_\omega = - \pi\omega^2 |B^{\rm inc}_\omega|^2$ for $\Phi_{\rm inc}$ and $+\pi\omega^2 |B^{\rm ref}_\omega|^2$ for $\Phi_{\rm ref}$:
+\emph{$E_{\rm in}$ is the total energy carried inwards by $\Phi_{\rm inc}$ through any sphere $r = {\rm const}$, and $E_{\rm out}$ is the total energy carried outwards by $\Phi_{\rm ref}$}.
+Moreover, there is no interference between the two: with $R_1 := B^{\rm inc} R^{\infty,{\rm in}}$ and $R_2 := B^{\rm ref} \, \overline{R^{\infty,{\rm in}}}$, the cross terms of $\mathrm{Im} ( \bar{R} R' )$ for $R = R_1 + R_2$ are
+$\mathrm{Im} ( \bar{R}_1 R_2' + \bar{R}_2 R_1' ) = \mathrm{Im} ( X + \bar{X} ) = 0$, where $X := \overline{B^{\rm inc}} \, B^{\rm ref} \; \overline{R^{\infty,{\rm in}}} \; \overline{R^{\infty,{\rm in}}}{}'$, in agreement with $E_{\rm out} - E_{\rm in} = - E_{\Hor}$.
+What we do not prove is that $\Phi_{\rm inc}$ and $\Phi_{\rm ref}$ represent the field at early and late times respectively, i.e. that $\Phi$ is asymptotic to $\Phi_{\rm inc}$ for $t\to-\infty$ (a packet arriving from past null infinity) and to $\Phi_{\rm ref}$, plus a part that enters the black hole, for $t\to+\infty$.
+This is intuitively clear from the form $\mathrm{e}^{-\mathrm{i}\omega(t\pm r_*)}/r$ of the two terms of $R^{\rm in}_\omega$ at infinity; it belongs to the scattering theory of the wave equation on the Kerr spacetime\stated, which has been established rigorously in Ref.~\cite{DaferRS18}.
+
+To summarize, Property~\ref{p:sup:packet} establishes, up to the regularity in $\omega$ that we have admitted, the balance (\ref{e:sup:packet_flux})-(\ref{e:sup:packet_absorbed}): the total energy that flows out through any sphere is the opposite of the total energy absorbed by the black hole, and the latter is \emph{negative} for a packet made of superradiant frequencies.
+By (\ref{e:sup:packet_gain}), the gain of a packet is a weighted average of the amplification factors of its components; it is therefore bounded by the supremum of $Z_{\ell\mm}$ over the support of $\mathfrak{a}$, which is below $0.4\%$ in all the cases that we have computed.
+
+\begin{remark}
+A wave packet with a finite number of values of $(\ell,\mm)$, each amplitude $\mathfrak{a}_{\ell\mm}$ fulfilling the above hypotheses, is treated in the same way: the contributions of the different $\mm$ add up by the orthogonality of the functions $\mathrm{e}^{\mathrm{i}\mm\ph}$, and those of the different $\ell$, for the same $\omega$ and $\mm$, by the orthogonality (\ref{e:teu:ortho}) of the spheroidal harmonics; Parseval's relation involves each frequency separately, so that the dependence of $S_\omega$ on $\omega$ raises no difficulty.
+\end{remark}
+
 \section{Outline of the rest of the chapter} \label{s:sup:going_on}
 
-\emph{This chapter is being written; the present section is a placeholder that lists the sections to come.} They will treat successively: the superradiant scattering of the scalar field (amplification factor, wave packets); the amplification factors at low frequency, by matched asymptotic expansions, and their numerical values for the scalar, electromagnetic and gravitational fields;
+\emph{This chapter is being written; the present section is a placeholder that lists the sections to come.} They will treat successively: the amplification factors at low frequency, by matched asymptotic expansions, and their numerical values for the electromagnetic and gravitational fields;
 the mode stability of the Kerr black hole (Whiting's theorem and its extension to real frequencies); the superradiant instabilities of massive fields and of a black hole surrounded by a mirror (the ``black-hole bomb''); the ergoregion instability of horizonless objects; the state of the art on the linear and nonlinear stability of the Kerr black hole; the extremal case and the Aretakis instability.
 
 \section{Computer algebra checks} \label{s:sup:computer}
@@ -255,4 +418,10 @@ the mode stability of the Kerr black hole (Whiting's theorem and its extension t
 The results of Sec.~\ref{s:sup:mechanism} are checked by the script \texttt{sup\_check.py} (SymPy, NumPy), which verifies that (\ref{e:sup:inverse_metric}) is the inverse of the metric \IEq{e:ker:metric_Kerr_coord}, the determinant, the relation (\ref{e:sup:grad_r}), the nullity of $\w{\chi}$ on $\Hor$ and the area element of the cross-sections;
 for a scalar field with arbitrary derivatives at the horizon, the identity $\rho^2 ( P^r - \Omega_{\Hor} M^r ) = - (r_+^2+a^2) ( \w{\chi}(\Phi) )^2$ on $\Hor$ and, for a helically symmetric field, the relation (\ref{e:sup:M_P}) at any $r$, with a negative control (the relation fails for a field without the symmetry);
 for the electromagnetic field, the identity $\w{T}(\w{\chi},\w{\chi}) \propto \w{g}(\w{e},\w{e}) \geq 0$ on $\Hor$, on 200 random antisymmetric tensors; the algebra of Example~\ref{x:sup:step}, the limits (\ref{e:sup:V_limits}) and, numerically, the conservation relation (\ref{e:sup:model_cons}) on a smooth potential interpolating between $k^2$ and $\omega^2$.
+
+The results of Sec.~\ref{s:sup:scalar} are checked by the script \texttt{sup\_check2.py} (mpmath, NumPy), which uses the routines of the module \texttt{teu\_radial.py} (Sec.~\ref{s:teu:computer}) to compute the amplitudes $B^{\rm inc}$ and $B^{\rm ref}$ of the scalar field with a working precision of sixty digits, the separation constant being obtained in double precision by the spectral method of Sec.~\ref{s:teu:spheroidal} (so that the amplitudes of the true modes are known to about fifteen digits).
+It checks, for seven modes, the relation (\ref{e:sup:Z_Binc}) and the sign of $Z_{\ell\mm}$ (which test the numerical integration, not the separation constant: the conservation relation holds for any real $\lambda$), and the consistency of the computation with point~3 of Property~\ref{p:sup:Z_properties};
+the behaviour (\ref{e:sup:Z_threshold}) at $\omega = \mm\Omega_{\Hor} ( 1\pm 10^{-6} )$, the amplitude at the threshold being computed from the Frobenius solution of exponent $0$; the relation (\ref{e:sup:Parseval}), by numerical quadratures, on an example.
+It also produces the data of Fig.~\ref{f:sup:Z_scalar} and of Table~\ref{t:sup:Z_scalar}, the maxima being located by a golden-section search, which assumes that $Z_{\ell\mm}$ has a single maximum on the superradiant band; this has been checked by an independent scan, which also confirmed the values of the table.
+The formulas (\ref{e:sup:packet_flux}) and (\ref{e:sup:packet_absorbed}) themselves are not tested numerically.
 
