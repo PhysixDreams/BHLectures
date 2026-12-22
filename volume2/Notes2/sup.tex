@@ -19,7 +19,8 @@ An amplified wave that would be sent back onto the black hole, again and again, 
 The chapter is organized as follows. In Sec.~\ref{s:sup:mechanism}, we analyse the mechanism of the extraction of energy by waves in a way that does not depend on the nature of the field: the energy and angular momentum that cross the event horizon are constrained by the null energy condition, exactly as those of the particles in the Penrose process, and the superradiance condition follows.
 We then illustrate the role of the boundary condition at the horizon on a one-dimensional model.
 Section~\ref{s:sup:scalar} is devoted to the superradiant scattering of the scalar field (amplification factor, wave packets), and Sec.~\ref{s:sup:low} to the amplification factors of the scalar and gravitational waves at low frequency, by matched asymptotic expansions.
-The subsequent sections, announced in Sec.~\ref{s:sup:going_on}, will deal with the numerical values of the amplification factors, with the stability of the modes, with the instabilities triggered by a mass term or by a mirror, with the state of the art regarding the linear and nonlinear stability of the Kerr black hole, and with the extremal case.
+Numerical values for the scalar, electromagnetic and gravitational waves are presented in Sec.~\ref{s:sup:numerical}.
+The subsequent sections, announced in Sec.~\ref{s:sup:going_on}, will deal with the stability of the modes, with the instabilities triggered by a mass term or by a mirror, with the state of the art regarding the linear and nonlinear stability of the Kerr black hole, and with the extremal case.
 
 We use the notations of Chap.~\ref{s:teu}: $m$ and $a$ are the mass and spin parameters of the Kerr black hole, with $0\leq a<m$ unless otherwise stated, $\Delta = r^2 - 2mr + a^2 = (r-r_+)(r-r_-)$, $\rho^2 = r^2 + a^2\cos^2\th$, $\w{\xi} = \wpar_t$ and $\w{\eta} = \wpar_\ph$ are the Killing vectors,
 \be \label{e:sup:OmegaH_kappa}
@@ -751,7 +752,7 @@ where its derivative $[ (2\ell+1) ( \mm\Omega_{\Hor} - \omega ) - \omega ] \, \o
 The numerical integration gives, for $a = 0.1\,m$, a maximum of $8.28\times 10^{-8}$ at $\omega = 0.758 \, \Omega_{\Hor}$, to be compared with $\frac{3}{16} ( m\Omega_{\Hor} )^4 = 7.40\times 10^{-8}$ and, for $a = 0.2\,m$, $1.51\times 10^{-6}$ at $\omega = 0.767 \, \Omega_{\Hor}$, to be compared with $1.22\times 10^{-6}$;
 the differences ($12\%$ and $24\%$) are those expected from corrections of the relative order $c \, m\omega$ with $m\omega_{\rm max}\simeq 0.019$ and $0.039$. The location of the maxima found in Sec.~\ref{s:sup:scalar} for rapidly rotating black holes ($\omega_{\rm max}/\Omega_{\Hor}$ between $0.79$ and $0.88$ for $\ell=\mm=1$) is not far from the value $3/4$.
 
-\paragraph{Other spins.} The low-frequency expansion can be carried out for any spin weight. For the electromagnetic field, the result is again (\ref{e:sup:Starobinsky}), with $s=1$ in the coefficient $\beta_{s\ell}$ and $\ell\geq 1$ \cite{StaroC74}\stated\ (for instance $\beta_{11} = 1/9$); we cannot derive it here, since we have not established the conservation relations for $s=\pm 1$.
+\paragraph{Other spins.} The low-frequency expansion can be carried out for any spin weight. For the electromagnetic field, the result is again (\ref{e:sup:Starobinsky}), with $s=1$ in the coefficient $\beta_{s\ell}$ and $\ell\geq 1$ \cite{StaroC74}\stated\ (for instance $\beta_{11} = 1/9$); we cannot derive it completely, since we have not established the Teukolsky-Starobinsky identities for $s=\pm 1$; see however Sec.~\ref{s:sup:em}.
 The analogous computation for the neutrino field ($s=\pm 1/2$) leads to an absorption probability that is positive at all frequencies\stated, in agreement with the absence of superradiance for fermions mentioned in Sec.~\ref{s:sup:condition} (see Ref.~\cite{Page76} for the formulas valid for all spins).
 
 \begin{remark} \label{r:sup:subdominant}
@@ -765,10 +766,134 @@ In this section, $\beta_{s\ell}$ is the numerical coefficient (\ref{e:sup:def_be
 The variable $x$ is that of (\ref{e:sup:def_eps}), and $\Gamma_\ell$ denotes an absorption probability.
 \end{notation}
 
+\section{Numerical values of the amplification factors} \label{s:sup:numerical}
+
+Outside the low-frequency regime, and in particular near the maximum of the amplification, the amplification factors have to be computed numerically. The first systematic computations are due to Teukolsky and Press \cite{TeukoP74} (see also Ref.~\cite{PressT72}). We present here the results for the scalar, electromagnetic and gravitational perturbations, obtained with the tools of Chap.~\ref{s:teu}.
+
+\subsection{Method} \label{s:sup:num_method}
+
+As in Sec.~\ref{s:sup:low}, the amplification factor is computed from the modulus of the incident amplitude of the solution $R_s^{\rm in}$ of spin weight $s\geq 0$:
+\be \label{e:sup:Z_all_spins}
+    \encadre{ \begin{array}{c}
+    \displaystyle Z_{0\ell\mm} = - \frac{2mr_+ \, k}{\omega \; |B_0^{\rm inc}|^2} , \qquad Z_{1\ell\mm} = - \frac{\omega}{2mr_+ \, k \; |B_1^{\rm inc}|^2} , \\[3ex]
+    \displaystyle Z_{2\ell\mm} = - \frac{\omega^3}{(2mr_+)^3 \, k \, ( k^2+\kappa^2 ) \; |B_2^{\rm inc}|^2} .
+    \end{array} }
+\ee
+The first and third relations are (\ref{e:sup:Z_Binc}) and (\ref{e:teu:one_minus_R}); the second one, which is not proved in this book, is discussed in Sec.~\ref{s:sup:em} below. These expressions have two advantages over the definitions of $Z_{s\ell\mm}$ in terms of the ratio of the reflected and incident amplitudes.
+First, for $s>0$, they involve the coefficient of the dominant term of the solution at infinity. Second, they give directly the difference between the reflection coefficient and unity, which may be extremely small (Table~\ref{t:sup:low}), without any cancellation.
+
+The amplitude $B_s^{\rm inc}$ is computed as follows (Sec.~\ref{s:sup:computer}): (i) the separation constant $\lambda = {}_{s}\lambda_{\ell\mm}(a\omega)$ is obtained by the spectral method of Sec.~\ref{s:teu:spheroidal}; (ii) $R_s^{\rm in}$ and its derivative are evaluated near the horizon by summing the Frobenius series of Property~\ref{p:teu:radial_H};
+(iii) the solution is continued up to $r\simeq 90/\omega$ by Taylor expansions around successive points, the coefficients being generated by the recurrence relation that the radial equation implies; (iv) there, $R^{\infty,{\rm in}}$ and $R^{\infty,{\rm out}}$ are evaluated by their asymptotic series (Property~\ref{p:teu:radial_inf}), truncated at their smallest term,
+and $B_s^{\rm inc}$ is the ratio of two Wronskians: $B_s^{\rm inc} = W_s[ R_s^{\rm in}, R_s^{\infty,{\rm out}} ] / W_s[ R_s^{\infty,{\rm in}}, R_s^{\infty,{\rm out}} ]$, where $W_s$ is the constant (\ref{e:teu:def_W}) associated with two solutions.
+All the computations are performed with sixty significant digits, except for the separation constant, which is obtained in double precision. The conservation relations of Property~\ref{p:teu:amplitudes}, which involve all the amplitudes, are satisfied to better than $10^{-25}$ (Sec.~\ref{s:teu:computer}), which tests steps (ii)-(iv) --- but not step (i), nor the coefficients of the equation, these relations being valid for any real $\lambda$; the agreement with Starobinsky's formula at low frequency (Sec.~\ref{s:sup:low}) is a complementary test.
+
+\subsection{Electromagnetic perturbations} \label{s:sup:em}
+
+For the electromagnetic perturbations, we have at our disposal the relations of Property~\ref{p:teu:amplitudes}, which hold for any integer $s$. For $s=1$, (\ref{e:teu:cons_in}) reads
+\be \label{e:sup:cons_em}
+    \omega \left( B_1^{\rm inc} \, \overline{B_{-1}^{\rm inc}} - B_1^{\rm ref} \, \overline{B_{-1}^{\rm ref}} \right) = 2mr_+ ( k - \mathrm{i}\kappa ) .
+\ee
+It involves the amplitudes of the two spin weights $s=1$ and $s=-1$, which correspond to the Maxwell scalars $\phi_0$ and $\phi_2$ of the same electromagnetic field (Sec.~\ref{s:teu:master}). As for the gravitational perturbations, the amplitudes for $s=-1$ can be expressed in terms of those for $s=1$ by means of the Teukolsky-Starobinsky identities, which we have established only for $s=\pm 2$ (Sec.~\ref{s:teu:TS}). We therefore quote the result without proof \cite{TeukoP74,Chand83}\stated, for $\omega$ real, $\omega\neq 0$, $k\neq 0$ and $B_{\pm 1}^{\rm inc}\neq 0$:
+\begin{itemize}
+\item the amplitudes of $R_{-1}^{\rm in}$ and $R_{1}^{\rm in}$ are related by
+\be \label{e:sup:TS_em}
+    B_{-1}^{\rm inc} = \frac{(2mr_+)^2 \, k \, ( k + \mathrm{i}\kappa )}{\omega^2} \; B_1^{\rm inc} , \qquad \left| B_{-1}^{\rm ref} \right| = \frac{16 \, \omega^2 \, (2mr_+)^2 \, | k ( k+\mathrm{i}\kappa ) |}{\mathfrak{B}^2} \; \left| B_{1}^{\rm ref} \right| ,
+\ee
+where $\mathfrak{B}^2 := ( {}_{-1}\lambda )^2 + 4a\mm\omega - 4a^2\omega^2$, with ${}_{-1}\lambda = {}_{1}\lambda + 2$, is positive and is the analogue for $s=\pm 1$ of the Starobinsky constant $\mathfrak{C}$ (not to be confused with the constant $\mathfrak{b}$ of Lemma~\ref{p:sup:far});
+\item the ratio $B_1^{\rm ref} \, \overline{B_{-1}^{\rm ref}} / ( B_1^{\rm inc} \, \overline{B_{-1}^{\rm inc}} )$ is real, and it is the fraction of the energy of an incident electromagnetic wave of the mode $(\ell,\mm,\omega)$ that is reflected by the black hole, i.e. the \emph{reflection coefficient} (the analogue of the coefficient $\mathsf{R}$ of (\ref{e:teu:reflectivity}), which is relative to $s=\pm 2$)
+\be \label{e:sup:R_em}
+    \mathsf{R}_1 := \frac{B_1^{\rm ref} \; \overline{B_{-1}^{\rm ref}}}{B_1^{\rm inc} \; \overline{B_{-1}^{\rm inc}}} = \frac{16 \, \omega^4}{\mathfrak{B}^2} \left| \frac{B_1^{\rm ref}}{B_1^{\rm inc}} \right| ^2 = \frac{\mathfrak{B}^2}{16 \, \omega^4} \left| \frac{B_{-1}^{\rm ref}}{B_{-1}^{\rm inc}} \right| ^2 .
+\ee
+\end{itemize}
+Dividing (\ref{e:sup:cons_em}) by $\omega \, B_1^{\rm inc} \, \overline{B_{-1}^{\rm inc}}$ and using the first relation (\ref{e:sup:TS_em}), in which $\overline{k(k+\mathrm{i}\kappa)} = k ( k-\mathrm{i}\kappa )$, we get
+\be \label{e:sup:one_minus_R_em}
+    1 - \mathsf{R}_1 = \frac{2mr_+ ( k-\mathrm{i}\kappa )}{\omega \, B_1^{\rm inc} \, \overline{B_{-1}^{\rm inc}}} = \frac{\omega}{2mr_+ \, k \; |B_1^{\rm inc}|^2} ,
+\ee
+so that the amplification factor $Z_{1\ell\mm} := \mathsf{R}_1 - 1$ of the electromagnetic waves is given by the second relation (\ref{e:sup:Z_all_spins}). It is positive iff $\omega k<0$ (for $B_1^{\rm inc}\neq 0$).
+
+Although we do not prove (\ref{e:sup:TS_em})-(\ref{e:sup:R_em}), we have tested them numerically: computing the four amplitudes $B_{\pm 1}^{\rm inc}$ and $B_{\pm 1}^{\rm ref}$ for six modes, by separate integrations of the radial equations for $s=1$ and $s=-1$, we have found that the first relation (\ref{e:sup:TS_em}) and the three expressions (\ref{e:sup:R_em}) hold with relative discrepancies smaller than $10^{-40}$,
+the imaginary part of the first expression being smaller than $10^{-45}$ (Sec.~\ref{s:sup:computer}). These checks are not all independent: given (\ref{e:sup:cons_em}), the first relation (\ref{e:sup:TS_em}) implies that $\mathsf{R}_1$ is real and obeys (\ref{e:sup:one_minus_R_em}), and the equality of the last two expressions (\ref{e:sup:R_em}) with the first one amounts to the second relation (\ref{e:sup:TS_em}); the independent content of the test is thus the two relations (\ref{e:sup:TS_em}).
+What it cannot establish is the physical interpretation of $\mathsf{R}_1$ as the ratio of the reflected and incident energy fluxes, which requires the expression of the electromagnetic energy flux at infinity in terms of $\phi_0$ and $\phi_2$ (and that of $1-\mathsf{R}_1$ as the absorbed fraction, the flux through the horizon).
+
+\begin{remark}
+Granting the second relation (\ref{e:sup:Z_all_spins}), the derivation of Sec.~\ref{s:sup:low} applies to $s=1$. Indeed, $2mr_+ k = (r_+-r_-) \, q$ and, by (\ref{e:sup:B_inc_low}) with $|\mathfrak{n}|^2 = [ (2\ell)!/(\ell-1)! ]^2 / [ 4q^2 \prod_{j=1}^\ell ( j^2 + 4q^2 ) ]$ [from (\ref{e:sup:def_n}) with $( -2\mathrm{i}q )_{\ell+1} = -2\mathrm{i}q \prod_{j=1}^\ell ( j - 2\mathrm{i}q )$],
+\[
+    |B_1^{\rm inc}|^2 \simeq \left[ \frac{(2\ell)!}{(\ell-1)!} \right] ^2 \left[ \frac{(2\ell+1)!! \; \ell!}{(\ell+1)!} \right] ^2 \frac{1}{(r_+-r_-)^{2\ell+2} \; \omega^{2\ell}} \; \frac{1}{4q^2 \, (\ell!)^2} \prod_{j=1}^{\ell} \left( 1 + \frac{4q^2}{j^2} \right) ^{-1} ,
+\]
+where we have used $(2\ell+1)!/2^\ell = (2\ell+1)!! \; \ell!$. Hence
+\[
+    Z_{1\ell\mm} = - \frac{\omega}{(r_+-r_-) \, q \; |B_1^{\rm inc}|^2} \simeq - 4q \left[ \frac{(\ell-1)! \; (\ell+1)!}{(2\ell)! \; (2\ell+1)!!} \right] ^2 \prod_{j=1}^{\ell} \left( 1 + \frac{4q^2}{j^2} \right) \left[ \omega (r_+-r_-) \right] ^{2\ell+1} ,
+\]
+which is Starobinsky's formula (\ref{e:sup:Starobinsky}) with $s=1$, as announced in Sec.~\ref{s:sup:low_discussion}. We have checked that the numerical values of $Z_{1\ell\mm}$ approach it at low frequency, with relative differences of the order of $m\omega$ (Sec.~\ref{s:sup:computer}).
+\end{remark}
+
+\subsection{Results} \label{s:sup:num_results}
+
+\begin{figure}
+\centerline{
+\begin{tikzpicture}[xscale=11, yscale=1.15]
+\draw[->] (0,-7) -- (1.08,-7) node[right] {$\omega/(\mm\Omega_{\Hor})$};
+\draw[->] (0,-7) -- (0,0.6) node[above] {$Z_{s\ell\mm}$};
+\foreach \x in {0.2,0.4,0.6,0.8,1} \draw (\x,-7) -- (\x,-7.1) node[below] {\footnotesize $\x$};
+\foreach \y in {-6,-5,-4,-3,-2,-1} \draw (0,\y) -- (-0.008,\y) node[left] {\footnotesize $10^{\y}$};
+\draw (0,0) -- (-0.008,0) node[left] {\footnotesize $1$};
+\draw[dotted] (0,0) -- (1,0);
+\draw[dotted] (1,-7) -- (1,0.4);
+\begin{scope}
+\clip (0,-7) rectangle (1.001,0.5);
+\input{gen/sup_Z_spins.tex}
+\end{scope}
+\node[fill=white, inner sep=1.5pt] at (0.70,-0.88) {\footnotesize $s=2$, $\ell=\mm=2$};
+\node[fill=white, inner sep=1.5pt] at (0.45,-2.11) {\footnotesize $s=1$, $\ell=\mm=1$};
+\node[fill=white, inner sep=1.5pt] at (0.30,-3.29) {\footnotesize $s=0$, $\ell=\mm=1$};
+\end{tikzpicture}}
+\caption[]{\label{f:sup:Z_spins} \footnotesize
+Amplification factors of the scalar ($s=0$), electromagnetic ($s=1$) and gravitational ($s=2$) perturbations of the Kerr black hole with $a = 0.99\,m$, for the lowest superradiant multipole, as functions of $\omega/(\mm\Omega_{\Hor})$ (logarithmic scale). Solid lines: numerical integration of the radial equation; dashed lines: Starobinsky's formula (\ref{e:sup:Starobinsky}). The curves are drawn for $0.05\leq\omega/(\mm\Omega_{\Hor})\leq 0.999$; the zero of $Z_{s\ell\mm}$ at the threshold, as well as the negative values beyond it, cannot be represented on a logarithmic scale.}
+\end{figure}
+
+\begin{table}
+\centerline{
+\begin{tabular}{cccccc}
+\hline
+$s$ & $\ell=\mm$ & $a/m$ & $\omega_{\rm max}/(\mm\Omega_{\Hor})$ & $m\,\omega_{\rm max}$ & $\max Z_{s\ell\mm}$ (\%) \\
+\hline
+\input{gen/sup_Z_spins_table.tex}
+\end{tabular}}
+\caption[]{\label{t:sup:Z_spins} \footnotesize
+Maximum over the superradiant band of the amplification factor of the electromagnetic ($s=1$) and gravitational ($s=2$) perturbations, in per cent, and frequency at which it is reached. The corresponding values for the scalar field are given in Table~\ref{t:sup:Z_scalar} (where they are not expressed in per cent).}
+\end{table}
+
+Figure~\ref{f:sup:Z_spins} shows the amplification factors of the lowest superradiant multipoles of the three fields for $a = 0.99\,m$, and Table~\ref{t:sup:Z_spins} gives the maxima for the electromagnetic and gravitational perturbations and several values of $a/m$. The main features are the following.
+\begin{itemize}
+\item \emph{The amplification increases strongly with the spin of the field.} For $a = 0.99\,m$, the maximal amplification is $0.37\%$ for the scalar waves (Table~\ref{t:sup:Z_scalar}), $4.1\%$ for the electromagnetic waves and $56\%$ for the gravitational waves.
+For the latter, the reflected wave can carry more than twice the energy of the incident one: we find a maximal amplification of $102\%$ for $a = 0.999\,m$, $125\%$ for $a = 0.9999\,m$ and $133\%$ for $a = 0.99999\,m$, which is consistent with a limit close to the value $138\%$ quoted in the literature for $a\to m$ \cite{TeukoP74,BritoCP20}\stated.
+For the electromagnetic waves, the maximum does not exceed $4.4\%$; it is not a monotonic function of $a$ near extremality ($4.39\%$ for $a = 0.999\,m$, $4.37\%$ for $a = 0.9999\,m$), as we have already observed for the scalar waves, whose maximal amplification remains below $0.4\%$.
+\item \emph{The maximum is reached close to the upper end of the superradiant band}, at $\omega$ between $0.87$ and $0.996$ times $\mm\Omega_{\Hor}$ in the cases of Table~\ref{t:sup:Z_spins}, and it moves towards the threshold when $\ell$ increases; for the gravitational waves, it also moves towards the threshold when $a\to m$.
+Since $Z_{s\ell\mm}$ vanishes at $\omega = \mm\Omega_{\Hor}$ (Property~\ref{p:teu:threshold}), the fall of the amplification factor beyond its maximum is very steep. Beyond the threshold, $Z_{s\ell\mm}<0$: the wave is partially absorbed.
+\item \emph{The amplification decreases when $\ell=\mm$ increases} (Table~\ref{t:sup:Z_spins}), and, at a given $\mm$, it is much larger for $\ell=\mm$ than for $\ell>\mm$, as (\ref{e:sup:Starobinsky}) suggests (the modes with $\ell>\mm$ are more suppressed by the centrifugal barrier, for a superradiant band of the same width). For instance, for the gravitational waves and $a = 0.99\,m$, the largest value found on a grid of frequencies is $6.0\times 10^{-6}$ for $(\ell,\mm) = (3,2)$, against $0.56$ for $(2,2)$, and $1.5\times 10^{-5}$ for $(2,1)$: the multipoles $\ell=\mm=1$ for $s\in\{0,1\}$ and $\ell=\mm=2$ for $s=2$ dominate.
+\item \emph{Starobinsky's formula is accurate at the lower end of the band only.} In Fig.~\ref{f:sup:Z_spins}, the dashed lines approach the solid ones only at the lower end of the band, where the amplification is tiny (at $\omega = 0.1 \, \mm\Omega_{\Hor}$, the ratio of the exact value to the formula is still $1.08$, $1.16$ and $1.44$ for $s=0$, $1$ and $2$ respectively); in the upper part of the band, the formula underestimates the amplification by a large factor: at $\omega = 0.9 \, \mm\Omega_{\Hor}$, by a factor of about $50$ for the scalar waves and by four orders of magnitude for the gravitational waves.
+\end{itemize}
+
+The behaviour in the extremal limit $a\to m$ is singular, as the last lines of Table~\ref{t:sup:Z_spins} suggest: for the gravitational perturbations with $\ell=\mm=2$ and $a = 0.9999\,m$, the amplification factor still exceeds $120\%$ at $\omega = 0.995 \, \mm\Omega_{\Hor}$, before dropping to zero at the threshold.
+For any $a<m$, $Z_{s\ell\mm}$ is a continuous function of $\omega$ that vanishes at $\omega=\mm\Omega_{\Hor}$; but, for some modes, its limit when $a\to m$ is discontinuous there, so that the limits $a\to m$ and $\omega\to\mm\Omega_{\Hor}$ do not commute \cite{StaroC74,TeukoP74}\stated.
+The modes in question can be identified by a local analysis of the radial equation (\ref{e:teu:radial}) for $a=m$ and $\omega = \mm\Omega_{\Hor} = \mm/(2m)$: then $\Delta = (r-m)^2$ and $K = \mm ( r^2 - m^2 )/(2m)$, so that, for $r\to m$, $K\sim\mm \, (r-m)$ and
+$( K^2 - 2\mathrm{i}s(r-m)K )/\Delta + 4\mathrm{i}s\omega r - \lambda \to \mm^2 - 2\mathrm{i}s\mm + 2\mathrm{i}s\mm - \lambda = \mm^2 - \lambda$. The point $r=m$ is thus a regular singular point, of indicial polynomial $\alpha(\alpha-1) + 2(s+1)\alpha + \mm^2 - \lambda$, whose roots are
+\be \label{e:sup:delta_extremal}
+    \alpha = - \left( s + \frac{1}{2} \right) \pm \mathrm{i} \, \delta , \qquad \delta^2 := \mm^2 - \lambda - \left( s + \frac{1}{2} \right) ^2 , \qquad \lambda = {}_{s}\lambda_{\ell\mm}\left( \frac{\mm}{2} \right) .
+\ee
+The discontinuity occurs for the modes such that $\delta^2>0$, for which the solutions oscillate at the horizon\stated; one finds numerically $\delta^2 = 4.21$ for $s=2$, $\ell=\mm=2$ and $\delta^2 = 0.147$ for $s=1$, $\ell=\mm=1$, but $\delta^2 = -0.450$ for $s=0$, $\ell=\mm=1$ and $\delta^2 = -3.68$ for $s=2$, $\ell=2$, $\mm=1$.
+We shall come back to the extremal Kerr black hole in Sec.~\ref{s:sup:going_on}.
+
+\paragraph{How efficient is superradiance?} The above figures should not be misinterpreted. An amplification of $138\%$ concerns a single mode $(\ell,\mm)$ of gravitational waves, of a well-tuned frequency, sent onto an almost extremal black hole.
+A realistic incident wave --- for instance a plane wave --- is a superposition of many modes. For a scalar plane wave, the absorbed modes dominate and the net effect is an absorption\stated\ \cite{BritoCP20}.
+There is however a notable exception: for an electromagnetic or gravitational plane wave that propagates along the rotation axis, with the circular polarization that co-rotates with the black hole, only the modes with $\mm = |s|$ are present, and all of them are amplified when $0<\omega<|s|\Omega_{\Hor}$; the absorption cross-section is then negative in this band\stated\ \cite{Dolan08,LeiteDC17}.
+In any case, for the scalar and electromagnetic fields, the amplification never exceeds a few per cent, even for a single mode.
+As a mechanism of extraction of the rotational energy of a black hole by a single scattering, superradiance is therefore of little practical importance. The situation changes radically if the amplified wave is sent back onto the black hole, the amplification being then repeated again and again: a small gain per reflection is sufficient to drive an exponential growth.
+This is what happens for a massive field, as we shall see after having shown, in the next section, that nothing of the kind occurs for the massless fields.
+
 \section{Outline of the rest of the chapter} \label{s:sup:going_on}
 
-\emph{This chapter is being written; the present section is a placeholder that lists the sections to come.} They will treat successively: the numerical values of the amplification factors of the electromagnetic and gravitational fields;
-the mode stability of the Kerr black hole (Whiting's theorem and its extension to real frequencies); the superradiant instabilities of massive fields and of a black hole surrounded by a mirror (the ``black-hole bomb''); the ergoregion instability of horizonless objects; the state of the art on the linear and nonlinear stability of the Kerr black hole; the extremal case and the Aretakis instability.
+\emph{This chapter is being written; the present section is a placeholder that lists the sections to come.} They will treat successively: the mode stability of the Kerr black hole (Whiting's theorem and its extension to real frequencies); the superradiant instabilities of massive fields and of a black hole surrounded by a mirror (the ``black-hole bomb''); the ergoregion instability of horizonless objects; the state of the art on the linear and nonlinear stability of the Kerr black hole; the extremal case and the Aretakis instability.
 
 \section{Computer algebra checks} \label{s:sup:computer}
 
@@ -787,4 +912,11 @@ the exact formula (\ref{e:sup:I_exact}), against a numerical quadrature of (\ref
 the algebra that leads from (\ref{e:sup:B_inc_low}) and (\ref{e:sup:Z_from_B}) to (\ref{e:sup:Starobinsky}), for $s=0$ ($\ell\leq 4$) and $s=2$ ($\ell\leq 6$).
 Then it compares (\ref{e:sup:B_inc_low}) and (\ref{e:sup:Starobinsky}) with the values obtained from the numerical integration of the exact radial equation by the routines of \texttt{teu\_radial.py}, for the eleven modes mentioned in Sec.~\ref{s:sup:matching} and $m\omega\in\{ 10^{-1}, 3\times 10^{-2}, 10^{-2}, 3\times 10^{-3}, 10^{-3} \}$:
 it checks that the relative difference of the amplification factors decreases with $\omega$ and is smaller than $15 \, m\omega$ for $m\omega\leq 10^{-2}$ (the exact $Z_{s\ell\mm}$ being obtained from $|B_s^{\rm inc}|$ by (\ref{e:sup:Z_from_B}), this is equivalent to a test of (\ref{e:sup:B_inc_low})), and it produces Table~\ref{t:sup:low}. It also checks the identity that leads to (\ref{e:sup:Z_low_rot_a}). Finally, it locates the maximum of $Z_{011}$ for $a/m = 0.1$ and $0.2$, for the comparison with (\ref{e:sup:omega_max_slow})-(\ref{e:sup:Z_max_slow}).
+
+The script \texttt{sup\_check4.py} (mpmath) is devoted to Sec.~\ref{s:sup:numerical}. For six modes of the electromagnetic perturbations, with $\ell\in\{1,2,3\}$, $\mm$ of both signs or zero and $a/m$ between $0.5$ and $0.99$, it computes the amplitudes $B_{\pm 1}^{\rm inc}$ and $B_{\pm 1}^{\rm ref}$ (two separate integrations, with ${}_{-1}\lambda = {}_{1}\lambda + 2$ imposed exactly)
+and checks the conservation relation (\ref{e:sup:cons_em}), the first relation (\ref{e:sup:TS_em}), the reality of the first expression (\ref{e:sup:R_em}), its equality with the two other ones and with $1 - \omega/( 2mr_+k \, |B_1^{\rm inc}|^2 )$, and $\mathfrak{B}^2>0$; the largest relative discrepancy is $2\times 10^{-41}$ (see Sec.~\ref{s:sup:em} for the redundancies between these checks).
+It checks that $Z_{1\ell\mm}$ approaches Starobinsky's formula with $s=1$ for $m\omega\to 0$ (three modes; relative differences $4\times 10^{-3}$ to $7\times 10^{-3}$ for $m\omega = 10^{-3}$).
+It then computes the maxima of Table~\ref{t:sup:Z_spins}, as well as that of $Z_{222}$ for $a = 0.99999\,m$: for each case, $Z_{s\ell\mm}$ is first evaluated on a grid of fourteen frequencies between $0.5$ and $0.9999$ times $\mm\Omega_{\Hor}$, on which it is checked to have a single maximum, and the maximum is then refined by a golden-section search between the neighbouring points of the grid.
+It evaluates the quantities quoted in Sec.~\ref{s:sup:num_results}: the value of $Z_{222}$ at $\omega = 0.995 \, \mm\Omega_{\Hor}$ for $a = 0.9999\,m$, the largest values of $Z_{232}$ and $Z_{221}$ for $a = 0.99\,m$ on a grid of nine frequencies, the ratios of the exact amplification factors to Starobinsky's formula at $\omega = 0.1$ and $0.9$ times $\mm\Omega_{\Hor}$, and the numbers $\delta^2$ of (\ref{e:sup:delta_extremal}).
+Finally, it produces the data of Fig.~\ref{f:sup:Z_spins}. All the maxima of Table~\ref{t:sup:Z_spins} have been recomputed by an independent code (double precision, different integration method), with which they agree to the digits given.
 
