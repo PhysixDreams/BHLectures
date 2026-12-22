@@ -18,7 +18,8 @@ An amplified wave that would be sent back onto the black hole, again and again, 
 
 The chapter is organized as follows. In Sec.~\ref{s:sup:mechanism}, we analyse the mechanism of the extraction of energy by waves in a way that does not depend on the nature of the field: the energy and angular momentum that cross the event horizon are constrained by the null energy condition, exactly as those of the particles in the Penrose process, and the superradiance condition follows.
 We then illustrate the role of the boundary condition at the horizon on a one-dimensional model.
-The subsequent sections, announced in Sec.~\ref{s:sup:going_on}, will deal with the amplification factors, with the stability of the modes, with the instabilities triggered by a mass term or by a mirror, with the state of the art regarding the linear and nonlinear stability of the Kerr black hole, and with the extremal case.
+Section~\ref{s:sup:scalar} is devoted to the superradiant scattering of the scalar field (amplification factor, wave packets), and Sec.~\ref{s:sup:low} to the amplification factors of the scalar and gravitational waves at low frequency, by matched asymptotic expansions.
+The subsequent sections, announced in Sec.~\ref{s:sup:going_on}, will deal with the numerical values of the amplification factors, with the stability of the modes, with the instabilities triggered by a mass term or by a mirror, with the state of the art regarding the linear and nonlinear stability of the Kerr black hole, and with the extremal case.
 
 We use the notations of Chap.~\ref{s:teu}: $m$ and $a$ are the mass and spin parameters of the Kerr black hole, with $0\leq a<m$ unless otherwise stated, $\Delta = r^2 - 2mr + a^2 = (r-r_+)(r-r_-)$, $\rho^2 = r^2 + a^2\cos^2\th$, $\w{\xi} = \wpar_t$ and $\w{\eta} = \wpar_\ph$ are the Killing vectors,
 \be \label{e:sup:OmegaH_kappa}
@@ -300,7 +301,7 @@ since the amplitudes are ratios of Wronskians of these functions; for $R^{\rm in
 where $B^{\rm inc}_{\rm th}$ is the value of $B^{\rm inc}$ at the threshold: the amplification factor vanishes linearly and changes sign. We have checked this behaviour numerically (Sec.~\ref{s:sup:computer}).
 
 \paragraph{Numerical values.} The amplitude $B^{\rm inc}$ is easily computed by solving the radial equation numerically (Sec.~\ref{s:sup:computer}). Figure~\ref{f:sup:Z_scalar} shows the amplification factor of the mode $\ell=\mm=1$ for three values of $a/m$, and Table~\ref{t:sup:Z_scalar} gives its maximum over the superradiant band for $\ell=\mm=1$ and $\ell=\mm=2$.
-The amplification of scalar waves is tiny: in all the cases that we have computed, it is below $0.4\%$, the largest values ($\simeq 0.37\%$) being obtained for $\ell=\mm=1$ and $a\simeq 0.99\,m$ (according to a scan of the values of $a/m$ between $0.5$ and $0.9999$, in addition to those of the table), at a frequency in the upper part of the superradiant band; note that the maximum is not a monotonic function of $a$ close to extremality (compare the lines $a=0.99\,m$ and $a=0.999\,m$ of Table~\ref{t:sup:Z_scalar}). For $a\lesssim 0.99\,m$, it decreases rapidly when $a/m$ decreases (for $\ell=\mm=1$, the maximum is only $9.1\times 10^{-5}$ for $a=0.5\,m$), it decreases when $\ell$ increases and it is negligible at low frequency; these features will be explained in Sec.~\ref{s:sup:going_on}.
+The amplification of scalar waves is tiny: in all the cases that we have computed, it is below $0.4\%$, the largest values ($\simeq 0.37\%$) being obtained for $\ell=\mm=1$ and $a\simeq 0.99\,m$ (according to a scan of the values of $a/m$ between $0.5$ and $0.9999$, in addition to those of the table), at a frequency in the upper part of the superradiant band; note that the maximum is not a monotonic function of $a$ close to extremality (compare the lines $a=0.99\,m$ and $a=0.999\,m$ of Table~\ref{t:sup:Z_scalar}). For $a\lesssim 0.99\,m$, it decreases rapidly when $a/m$ decreases (for $\ell=\mm=1$, the maximum is only $9.1\times 10^{-5}$ for $a=0.5\,m$), it decreases when $\ell$ increases and it is negligible at low frequency; these features will be explained in Sec.~\ref{s:sup:low}.
 Above the threshold, the mode is absorbed and $Z_{\ell\mm}$ becomes rapidly negative.
 
 \begin{figure}
@@ -408,9 +409,365 @@ By (\ref{e:sup:packet_gain}), the gain of a packet is a weighted average of the 
 A wave packet with a finite number of values of $(\ell,\mm)$, each amplitude $\mathfrak{a}_{\ell\mm}$ fulfilling the above hypotheses, is treated in the same way: the contributions of the different $\mm$ add up by the orthogonality of the functions $\mathrm{e}^{\mathrm{i}\mm\ph}$, and those of the different $\ell$, for the same $\omega$ and $\mm$, by the orthogonality (\ref{e:teu:ortho}) of the spheroidal harmonics; Parseval's relation involves each frequency separately, so that the dependence of $S_\omega$ on $\omega$ raises no difficulty.
 \end{remark}
 
+\section{Amplification factors at low frequency} \label{s:sup:low}
+
+The radial Teukolsky equation is a confluent Heun equation (Sec.~\ref{s:ode:RW}), and the amplitudes $B^{\rm inc}$ and $B^{\rm ref}$ have no expression in terms of elementary functions; they can be represented by convergent series of special functions (the formalism of Mano, Suzuki and Takasugi, reviewed in Ref.~\cite{SasakT03})\stated, which we shall not use. There is however a regime in which the amplification factor can be computed explicitly: that of low frequencies, $m\omega\ll 1$, in which the wavelength is much larger than the black hole.
+The radial equation can then be solved approximately in two overlapping regions, in terms of functions that we already know or that are elementary, and the two approximations can be matched. This is the method of \defin{matched asymptotic expansions}\index{matched asymptotic expansions}, which was applied to the Kerr black hole by Starobinsky \cite{Staro73} for the scalar field and by Starobinsky and Churilov \cite{StaroC74} for the electromagnetic and gravitational fields.
+
+We present the computation for the scalar field ($s=0$) and for the gravitational perturbations ($s=2$), the two cases for which Chap.~\ref{s:teu} provides the conservation relations.
+The reader should be aware of the status of this section: the solutions of the approximate equations are obtained rigorously (Lemmas~\ref{p:sup:near} and \ref{p:sup:far}), but the matching itself is a formal procedure --- we estimate the terms that are neglected, we do not bound the resulting errors. The final formula is therefore not proved here; it is confirmed by a comparison with the numerical solution of the exact equation (Table~\ref{t:sup:low}).
+
+Throughout this section, $0\leq a<m$, $\omega>0$, $\omega\neq\mm\Omega_{\Hor}$, $s\in\{0,2\}$ unless otherwise stated, and $\ell\geq\max(|\mm|,s)$. We recall that $k = \omega - \mm\Omega_{\Hor}$, $q = k/(2\kappa) = K_+/(r_+-r_-)$ and $\kappa = (r_+-r_-)/(4mr_+)$ [Eqs.~(\ref{e:teu:OmegaH_kappa})-(\ref{e:teu:q_k})], and we set
+\be \label{e:sup:def_eps}
+    \varepsilon := \omega \, ( r_+ - r_- ) , \qquad x := \frac{r - r_+}{r_+ - r_-} ,
+\ee
+so that $x$ is the opposite of the variable $z$ of Sec.~\ref{s:teu:static} [Eq.~(\ref{e:teu:def_z})]. Since $r_+-r_-\leq 2m$, $\varepsilon\leq 2m\omega$ is a small parameter. In this section, the symbol $\simeq$ denotes an approximate equality, in the sense of the formal procedure, and $\sim$ an asymptotic equivalence (the ratio of the two sides tends to $1$).
+
+\subsection{Strategy} \label{s:sup:low_strategy}
+
+The amplification factors of the scalar field and of the gravitational perturbations are $Z_{0\ell\mm} = | B_0^{\rm ref}/B_0^{\rm inc} |^2 - 1$ (denoted by $Z_{\ell\mm}$ in Sec.~\ref{s:sup:scalar}) and $Z_{2\ell\mm} = \mathsf{R} - 1$, where $\mathsf{R}$ is the reflection coefficient (\ref{e:teu:reflectivity}).
+By (\ref{e:sup:Z_Binc}) and by the first expression (\ref{e:teu:one_minus_R}), each of them is determined by the modulus of a single amplitude:
+\[
+    Z_{0\ell\mm} = - \frac{2mr_+ \, k}{\omega \, |B_0^{\rm inc}|^2} , \qquad Z_{2\ell\mm} = - \frac{\omega^3}{(2mr_+)^3 \, k \, ( k^2+\kappa^2 ) \, |B_2^{\rm inc}|^2} .
+\]
+Since $k = 2\kappa q$ and $2mr_+\kappa = (r_+-r_-)/2$, we have $2mr_+ k = (r_+-r_-) \, q$ and $(2mr_+)^3 k ( k^2 + \kappa^2 ) = (2mr_+\kappa)^3 \, 2q \, ( 4q^2 + 1 ) = (r_+-r_-)^3 \, q \, ( 1 + 4q^2 )/4$. Hence
+\be \label{e:sup:Z_from_B}
+    \encadre{ Z_{0\ell\mm} = - \frac{( r_+-r_- ) \, q}{\omega \; |B_0^{\rm inc}|^2} , \qquad Z_{2\ell\mm} = - \frac{4 \, \omega^3}{( r_+-r_- )^3 \; q \, ( 1+4q^2 ) \; |B_2^{\rm inc}|^2} } .
+\ee
+These relations are exact. They reduce the problem to the evaluation of $|B_s^{\rm inc}|$ for $s\geq 0$, i.e. of the coefficient of $\mathrm{e}^{-\mathrm{i}\omega r_*}/r$ in the behaviour at infinity of the solution $R^{\rm in}_s$ that is regular on the horizon. This is a considerable simplification, for two reasons.
+First, for $s\geq 0$, the term $\mathrm{e}^{-\mathrm{i}\omega r_*}/r$ is not negligible with respect to the other one, $\mathrm{e}^{\mathrm{i}\omega r_*}/r^{2s+1}$, so that its coefficient can be read off the leading behaviour of an approximate solution; this is why we use $s=2$ and not $s=-2$.
+Second, we shall not need the amplitude $B_s^{\rm ref}$, whose difference with $B_s^{\rm inc}$ --- in modulus, and with the appropriate normalization --- is extremely small at low frequency, since $Z_{s\ell\mm}\to 0$: a direct computation of the reflected amplitude would require a control of the approximate solutions far beyond the leading order (see Remark~\ref{r:sup:subdominant} below).
+The conservation relations do this work for us.
+
+\subsection{The near region} \label{s:sup:near}
+
+Let us write the radial equation (\ref{e:teu:radial}) in terms of the variable $x$. Expanding the derivative and using $2(r-m) = \Delta'$, it reads $\Delta R'' + (s+1) \Delta' R' + [ ( K^2 - \mathrm{i}s\Delta' K )/\Delta + 4\mathrm{i}s\omega r - \lambda ] R = 0$.
+We have $\Delta = (r_+-r_-)^2 \, x(x+1)$, $\Delta' = (r_+-r_-)(2x+1)$, $\D/\D r = (r_+-r_-)^{-1} \D/\D x$, $r = r_+ + (r_+-r_-) \, x$ and, since $r^2 - r_+^2 = (r-r_+)(r+r_+) = (r_+-r_-) \, x \, [ (r_+-r_-) \, x + 2r_+ ]$,
+\be \label{e:sup:K_x}
+    \frac{K}{r_+-r_-} = \frac{K_+ + \omega ( r^2 - r_+^2 )}{r_+-r_-} = q + \varepsilon \, x \left( x + \frac{2r_+}{r_+-r_-} \right) =: \mathcal{K}(x) .
+\ee
+The radial equation is thus equivalent to
+\be \label{e:sup:radial_x}
+    x(x+1) \dderd{R}{x} + (s+1)(2x+1) \derd{R}{x} + \left[ \frac{\mathcal{K}^2 - \mathrm{i}s (2x+1) \mathcal{K}}{x(x+1)} + 4\mathrm{i}s\varepsilon \left( x + \frac{r_+}{r_+-r_-} \right) - \lambda \right] R = 0 .
+\ee
+No approximation has been made so far. Let us now compare the various terms of the bracket with those obtained by setting $\varepsilon = 0$ in it, at a fixed $q$, and by replacing $\lambda$ by $(\ell-s)(\ell+s+1)$:
+\begin{itemize}
+\item with $\sigma := 2r_+/(r_+-r_-)\geq 1$, we have $\mathcal{K} - q = \varepsilon x ( x+\sigma )$ and
+\[
+    \frac{\mathcal{K}^2 - q^2}{x(x+1)} = 2q \; \frac{\varepsilon ( x+\sigma )}{x+1} + \left[ \varepsilon ( x+\sigma ) \right] ^2 \frac{x}{x+1} ;
+\]
+since $\varepsilon ( x+\sigma ) = \varepsilon x + 2r_+\omega$ and $( x+\sigma )/( x+1 ) \leq \sigma$, i.e. $\varepsilon ( x+\sigma )/( x+1 ) \leq \varepsilon\sigma = 2r_+\omega$, the first term is bounded by $4r_+\omega \, |q|$ and the second one by $( \varepsilon x + 2r_+\omega )^2$;
+\item the terms $- \mathrm{i}s (2x+1) ( \mathcal{K} - q ) / [ x(x+1) ] = - \mathrm{i}s (2x+1) \, \varepsilon ( x+\sigma )/( x+1 )$ and $4\mathrm{i}s\varepsilon ( x + \frac{r_+}{r_+-r_-} )$ are bounded by $2|s| ( \varepsilon x + 2r_+\omega )$ and $4|s| ( \varepsilon x + r_+\omega )$ respectively;
+\item by (\ref{e:teu:lambda_A}) and (\ref{e:teu:A_small_c}), $\lambda - (\ell-s)(\ell+s+1) = O( a\omega )$.
+\end{itemize}
+All these terms are small compared with unity in the \defin{near region}\index{near region}
+\be \label{e:sup:near_region}
+    \varepsilon \, x \ll 1 , \quad\mbox{i.e.}\quad r - r_+ \ll \frac{1}{\omega} , \qquad\mbox{provided that}\quad m\omega \, ( 1 + |q| ) \ll 1 .
+\ee
+In this region, we therefore approximate (\ref{e:sup:radial_x}) by the \emph{near equation}
+\be \label{e:sup:near_eq}
+    \encadre{ x(x+1) \dderd{R}{x} + (s+1)(2x+1) \derd{R}{x} + \left[ \frac{q^2 - \mathrm{i}s q \, (2x+1)}{x(x+1)} - (\ell-s)(\ell+s+1) \right] R = 0 } .
+\ee
+Note that the terms that have been kept are those that are singular at $x=0$, which govern the behaviour at the horizon, and the centrifugal term; the frequency enters the near equation only through $q$, i.e. through the frequency $k$ relative to the horizon.
+The second condition (\ref{e:sup:near_region}) holds when $\omega\to 0$ at fixed $a<m$, since $q$ then remains bounded; it is not uniform in $a$, $|q|$ being of the order of $a|\mm|/(r_+-r_-)$, which is large for a near-extremal black hole.
+
+\begin{tlemma}{solution of the near equation}{sup:near}
+Let $s\in\mathbb{Z}$, $\ell\geq|s|$ and $q\in\mathbb{R}$, with $q\neq 0$ if $s>0$. The function
+\be \label{e:sup:R_near}
+    \encadre{ R^{\rm near}(x) := x^{-s-\mathrm{i}q} \, (1+x)^{-s+\mathrm{i}q} \, F\left( -\ell-s, \, \ell-s+1; \, 1-s-2\mathrm{i}q; \, -x \right) } ,
+\ee
+in which the hypergeometric function is a polynomial of degree $\ell+s$, is a solution of the near equation (\ref{e:sup:near_eq}) for $x>0$. It obeys
+\be \label{e:sup:R_near_asympt}
+    R^{\rm near} \sim x^{-s-\mathrm{i}q} \quad ( x\to 0 ) , \qquad R^{\rm near} \sim \mathfrak{n} \, x^{\ell-s} \quad ( x\to+\infty ) ,
+\ee
+where $\mathfrak{n}$ is the constant (\ref{e:teu:static_n}), now for an arbitrary $q$:
+\be \label{e:sup:def_n}
+    \mathfrak{n} := \frac{(2\ell)!}{(\ell-s)! \; ( 1-s-2\mathrm{i}q )_{\ell+s}} ,
+\ee
+and
+\be \label{e:sup:n_modulus}
+    |\mathfrak{n}|^2 = \left\{ \begin{array}{ll}
+        \displaystyle \left[ \frac{(2\ell)!}{\ell!} \right] ^2 \prod_{j=1}^{\ell} \frac{1}{j^2 + 4q^2} & ( s=0 ) \\[3ex]
+        \displaystyle \left[ \frac{(2\ell)!}{(\ell-2)!} \right] ^2 \frac{1}{4q^2 ( 1 + 4q^2 )} \prod_{j=1}^{\ell} \frac{1}{j^2 + 4q^2} & ( s=2 ) .
+        \end{array} \right.
+\ee
+\end{tlemma}
+\begin{proof}
+For $\omega = 0$, the radial equation is (\ref{e:teu:radial_static}), in which $\omega$ has disappeared and $a\mm = - (r_+-r_-) \, q$ by (\ref{e:teu:q_static}). In terms of $x$, with the above expressions of $\Delta$ and $\Delta'$, $( a^2\mm^2 + \mathrm{i}s \, a\mm \, \Delta' ) / \Delta = [ q^2 - \mathrm{i}sq \, (2x+1) ] / [ x(x+1) ]$,
+so that (\ref{e:teu:radial_static}) is exactly the near equation (\ref{e:sup:near_eq}), for the particular value $q = - a\mm/(r_+-r_-)$.
+Now, the proofs of Property~\ref{p:teu:static_Riemann} and of point~3 of Property~\ref{p:teu:static_regular} involve $a\mm$ only through $q$, and they are valid for any real value of $q$ such that $c := 1-s-2\mathrm{i}q$ is not a non-positive integer, i.e. $q\neq 0$ or $s\leq 0$:
+the first one shows that (\ref{e:teu:static_hyp}) is a solution as soon as $u$ is a solution of the hypergeometric equation of parameters $( -\ell-s, \, \ell-s+1, \, c )$, and the second one that the polynomial (\ref{e:teu:hyp_polynomial}) is such a solution and gives the leading term at infinity.
+With $z = -x$, this is the statement, the behaviour at $x\to 0$ following from $F(\cdot,\cdot;\cdot;0) = 1$. [We have also checked directly, by computer algebra, that (\ref{e:sup:R_near}) solves (\ref{e:sup:near_eq}) for symbolic $q$ and the first values of $\ell$ (Sec.~\ref{s:sup:computer}).]
+
+For $s=0$, $(1-2\mathrm{i}q)_\ell = \prod_{j=1}^{\ell} ( j - 2\mathrm{i}q )$, of squared modulus $\prod_{j=1}^\ell ( j^2 + 4q^2 )$. For $s=2$, $(-1-2\mathrm{i}q)_{\ell+2} = \prod_{j=-1}^{\ell} ( j - 2\mathrm{i}q ) = ( -1-2\mathrm{i}q ) ( -2\mathrm{i}q ) \prod_{j=1}^{\ell} ( j - 2\mathrm{i}q )$, of squared modulus $( 1+4q^2 ) \, 4q^2 \prod_{j=1}^\ell ( j^2+4q^2 )$.
+\end{proof}
+
+The exponents of the near equation at $x=0$ are those of the exact equation, $-s-\mathrm{i}q$ and $\mathrm{i}q$ (Property~\ref{p:teu:radial_H}), and $R^{\rm near}$ corresponds to the first one, as $R^{\rm in}$ does.
+More precisely, $R^{\rm in}$ is the multiple of the Frobenius solution $R^{\Hor,{\rm in}} = (r-r_+)^{-s-\mathrm{i}q} h_1(r)$ that is equivalent to $\Delta^{-s} \mathrm{e}^{-\mathrm{i}kr_*}$ at the horizon; since $\Delta^{-s}\sim (r_+-r_-)^{-2s} x^{-s}$ and since $x^{\mathrm{i}q} \, \mathrm{e}^{-\mathrm{i}kr_*}$, which is of modulus one, has a limit when $r\to r_+$ [cf. the comment that follows (\ref{e:teu:q_k})], there exists a real number $\vartheta$ such that
+\[
+    R^{\rm in} \sim \mathrm{e}^{\mathrm{i}\vartheta} \, (r_+-r_-)^{-2s} \, x^{-s-\mathrm{i}q} \qquad ( x\to 0 ) .
+\]
+This is exact. The near equation being an approximation of the exact one in the region (\ref{e:sup:near_region}), which contains the horizon, we expect that
+\be \label{e:sup:R_in_near}
+    R^{\rm in}(r) \simeq \mathrm{e}^{\mathrm{i}\vartheta} \, (r_+-r_-)^{-2s} \, R^{\rm near}(x) \qquad\mbox{for}\quad r - r_+ \ll \frac{1}{\omega} .
+\ee
+
+\paragraph{The case $s=2$, $a\mm=0$.} When $a\mm = 0$, $q = 2mr_+\omega/(r_+-r_-)$ is itself of the order of $m\omega$, i.e. of the order of the terms that have been neglected, and one may wonder whether it is consistent to keep it in the near equation. For $s=0$, there is no difficulty: $R^{\rm near}$ and $\mathfrak{n}$ have a finite limit when $q\to 0$, and keeping $q$ or not is immaterial at the leading order.
+For $s=2$, on the contrary, $\mathfrak{n}$ is proportional to $1/q$ by (\ref{e:sup:n_modulus}), and the value of $q$ matters. The origin of this factor is the following: the Frobenius series of the solution of exponent $-s-\mathrm{i}q$ at $x=0$ is obtained from a recurrence relation in which the coefficient of order $n$ is divided by the value of the indicial polynomial at $-s-\mathrm{i}q+n$, namely $n \, ( n - s - 2\mathrm{i}q )$ [cf. (\ref{e:teu:exponents_H})];
+for $n = s$, this is $-2\mathrm{i}sq$, which is small: when $q\to 0$, the two exponents tend to differ by the integer $s$, and the solution is dominated, away from the horizon, by a term proportional to $1/q$.
+Now, the exact equation (\ref{e:sup:radial_x}) has the same exponents at $x=0$ as the near equation, with the same value of $q$, hence exactly the same small denominator, while the numerators of the two recurrence relations, which do not vanish at $q=0$, differ by relative corrections of the order of $m\omega$.
+We therefore expect that (\ref{e:sup:R_in_near}) holds with a relative error $O(m\omega)$ in that case as well, although $q$ itself is $O(m\omega)$. This heuristic argument is supported by the numerical checks, which include two modes with $s=2$ and $\mm=0$ (Sec.~\ref{s:sup:matching}).
+
+\subsection{The far region} \label{s:sup:far}
+
+In the \defin{far region}\index{far region} $r\gg m$, we have $\Delta = r^2 [ 1 + O(m/r) ]$, $\Delta' = 2r [ 1 + O(m/r) ]$ and $K = \omega r^2 + a^2\omega - a\mm$, so that, the terms of $K^2$ and $\Delta' K$ that contain $a\mm$ being written apart,
+\[
+    \begin{split}
+    \frac{K^2 - \mathrm{i}s\Delta' K}{\Delta} + 4\mathrm{i}s\omega r - \lambda = \ & \omega^2 r^2 \left[ 1 + O\left( \frac{m}{r} \right) \right] + 2\mathrm{i}s\omega r \left[ 1 + O\left( \frac{m}{r} \right) \right] \\
+    & - (\ell-s)(\ell+s+1) + O( a\omega ) + O\left( \frac{|s| \, a|\mm|}{r} \right) + O\left( \frac{a^2\mm^2}{r^2} \right) ,
+    \end{split}
+\]
+the last two terms being small compared with unity for $r\gg m$. Neglecting the corrections, as well as those of $\Delta$ and $\Delta'$ in the first two terms of the radial equation, we get the \emph{far equation}
+\be \label{e:sup:far_eq}
+    \encadre{ r^2 \dderd{R}{r} + 2(s+1) \, r \derd{R}{r} + \left[ \omega^2 r^2 + 2\mathrm{i}s\omega r - (\ell-s)(\ell+s+1) \right] R = 0 } ,
+\ee
+which is nothing but the radial Teukolsky equation in Minkowski spacetime ($m=0$, $a=0$). For $s=0$, it is the equation of the spherical Bessel functions of argument $\omega r$.
+Among the neglected terms, the most important ones at large distance are the first correction to $\omega^2 r^2$ in $K^2/\Delta$, namely $2m\omega^2 r$, and the correction $-2mr \, R''$ to $r^2 R''$ in $\Delta R''$, which is equivalent to $+2m\omega^2 r \, R$ for an oscillating solution ($R''\simeq-\omega^2 R$): together, they amount to an additional term $4m\omega^2 r$ in the bracket of (\ref{e:sup:far_eq}),
+in agreement with the expansion $\omega^2 ( 1 + 4m/r )$ found in Sec.~\ref{s:teu:radial}. This term is the analogue of an attractive Coulomb potential, and it is responsible for the logarithmic difference between $r$ and $r_*$ in the phase of the waves at infinity. It is small compared with $\omega^2r^2$ in the whole far region,
+but its relative contribution is of the order of $m\omega$ in the transition zone $r\sim 1/\omega$, where the solutions pass from a power-law behaviour to an oscillating one; we therefore expect that the replacement of the exact equation by the far equation induces relative errors of the order of $m\omega$ in the moduli of the amplitudes.
+
+\begin{tlemma}{solutions of the far equation}{sup:far}
+Let $s\in\mathbb{Z}$, $\ell\geq|s|$ and $\omega>0$. The function
+\be \label{e:sup:R_far}
+    \encadre{ R^{\rm far}(r) := r^{\ell-s} \int_{-1}^{1} \mathrm{e}^{\mathrm{i}\omega r\tau} \, (1+\tau)^{\ell-s} \, (1-\tau)^{\ell+s} \; \D\tau }
+\ee
+has the following properties.
+\begin{enumerate}
+\item $R^{\rm far}$ is a solution of the far equation (\ref{e:sup:far_eq}) for $r>0$.
+\item When $r\to 0$,
+\be \label{e:sup:R_far_0}
+    R^{\rm far}(r) = \mathfrak{b} \, r^{\ell-s} \left[ 1 + O( \omega r ) \right] , \qquad \mathfrak{b} := \frac{2^{2\ell+1} \, (\ell-s)! \, (\ell+s)!}{(2\ell+1)!} .
+\ee
+\item When $r\to+\infty$,
+\be \label{e:sup:R_far_inf}
+    R^{\rm far}(r) = c_{\rm in} \, \frac{\mathrm{e}^{-\mathrm{i}\omega r}}{r} \left[ 1 + O\left( \frac{1}{\omega r} \right) \right] + c_{\rm out} \, \frac{\mathrm{e}^{\mathrm{i}\omega r}}{r^{2s+1}} \left[ 1 + O\left( \frac{1}{\omega r} \right) \right] ,
+\ee
+with
+\be \label{e:sup:c_in_out}
+    c_{\rm in} := \mathrm{i}^{\ell-s+1} \; \frac{(\ell-s)! \; 2^{\ell+s}}{\omega^{\ell-s+1}} , \qquad c_{\rm out} := (-\mathrm{i})^{\ell+s+1} \; \frac{(\ell+s)! \; 2^{\ell-s}}{\omega^{\ell+s+1}} .
+\ee
+\item Any solution of (\ref{e:sup:far_eq}) that is not a multiple of $R^{\rm far}$ is equivalent to a non-zero multiple of $r^{-\ell-s-1}$ when $r\to 0$.
+\end{enumerate}
+\end{tlemma}
+\begin{proof}
+Let $w(\tau) := (1+\tau)^{\ell-s} (1-\tau)^{\ell+s}$, which is a polynomial of degree $2\ell$ since $\ell\pm s\geq 0$, and $\mathcal{I}(r) := \int_{-1}^1 \mathrm{e}^{\mathrm{i}\omega r\tau} w(\tau) \, \D\tau$, which is a smooth (entire) function of $r$, whose derivatives are obtained by differentiating under the integral sign.
+
+\emph{1.} Let $p := \ell-s$. For $R = r^p \, \mathcal{I}$, we have $R' = r^p ( \mathcal{I}' + p \, \mathcal{I}/r )$ and $R'' = r^p [ \mathcal{I}'' + 2p \, \mathcal{I}'/r + p(p-1) \, \mathcal{I}/r^2 ]$, so that the left-hand side of (\ref{e:sup:far_eq}) is
+\[
+    \begin{split}
+    r^p \Big\{ & r^2 \mathcal{I}'' + 2(p+s+1) \, r \, \mathcal{I}' \\
+    & + \left[ p(p-1) + 2(s+1) p - (\ell-s)(\ell+s+1) + \omega^2 r^2 + 2\mathrm{i}s\omega r \right] \mathcal{I} \Big\} .
+    \end{split}
+\]
+Since $p(p-1) + 2(s+1)p = p(p+2s+1) = (\ell-s)(\ell+s+1)$ and $p+s+1 = \ell+1$, this is $r^{p+1} \, [ r \mathcal{I}'' + 2(\ell+1) \mathcal{I}' + ( \omega^2 r + 2\mathrm{i}s\omega ) \mathcal{I} ]$. Now $\mathcal{I}' = \mathrm{i}\omega \int \tau \, \mathrm{e}^{\mathrm{i}\omega r\tau} w \, \D\tau$, $\mathcal{I}'' = - \omega^2 \int \tau^2 \, \mathrm{e}^{\mathrm{i}\omega r\tau} w \, \D\tau$ and, integrating by parts [with $r \, \mathrm{e}^{\mathrm{i}\omega r\tau} = ( \mathrm{i}\omega )^{-1} \, \D( \mathrm{e}^{\mathrm{i}\omega r\tau} )/\D\tau$],
+\[
+    \begin{split}
+    r \mathcal{I}'' + \omega^2 r \mathcal{I} & = \omega^2 r \int_{-1}^1 (1-\tau^2) \, w \; \mathrm{e}^{\mathrm{i}\omega r\tau} \, \D\tau \\
+    & = - \mathrm{i}\omega \left[ (1-\tau^2) \, w \; \mathrm{e}^{\mathrm{i}\omega r\tau} \right] _{-1}^{1} + \mathrm{i}\omega \int_{-1}^1 \derd{}{\tau} \left[ (1-\tau^2) \, w \right] \mathrm{e}^{\mathrm{i}\omega r\tau} \, \D\tau .
+    \end{split}
+\]
+The boundary term vanishes, since $(1-\tau^2) \, w = (1+\tau)^{\ell-s+1} (1-\tau)^{\ell+s+1}$ with $\ell\pm s+1\geq 1$, and
+\[
+    \begin{split}
+    \derd{}{\tau} \left[ (1+\tau)^{\ell-s+1} (1-\tau)^{\ell+s+1} \right] & = \left[ (\ell-s+1)(1-\tau) - (\ell+s+1)(1+\tau) \right] w \\
+    & = - \left[ 2s + 2(\ell+1) \tau \right] w .
+    \end{split}
+\]
+Hence $r \mathcal{I}'' + \omega^2 r \mathcal{I} = - \mathrm{i}\omega \int [ 2s + 2(\ell+1)\tau ] \, w \, \mathrm{e}^{\mathrm{i}\omega r\tau} \D\tau = - 2\mathrm{i}s\omega \, \mathcal{I} - 2(\ell+1) \, \mathcal{I}'$, which is the result.
+
+\emph{2.} $\mathcal{I}$ is smooth, hence $\mathcal{I}(r) = \mathcal{I}(0) + O(\omega r)$ (the derivative of $\mathcal{I}$ is bounded by $\omega\int w$), and, with $\tau = 2t-1$ and Euler's Beta integral (proof of Property~\ref{p:ode:Gauss}),
+\[
+    \mathcal{I}(0) = \int_{-1}^1 (1+\tau)^{\ell-s} (1-\tau)^{\ell+s} \, \D\tau = 2^{2\ell+1} \int_0^1 t^{\ell-s} (1-t)^{\ell+s} \, \D t = 2^{2\ell+1} \, \frac{(\ell-s)! \, (\ell+s)!}{(2\ell+1)!} .
+\]
+
+\emph{3.} Integrating by parts $2\ell+1$ times, each time integrating the exponential and differentiating the polynomial, we get the exact formula
+\be \label{e:sup:I_exact}
+    \mathcal{I}(r) = \sum_{n=0}^{2\ell} \frac{(-1)^n}{( \mathrm{i}\omega r )^{n+1}} \left[ \mathrm{e}^{\mathrm{i}\omega r} \, w^{(n)}(1) - \mathrm{e}^{-\mathrm{i}\omega r} \, w^{(n)}(-1) \right] ,
+\ee
+the remaining integral vanishing since $w^{(2\ell+1)} = 0$. By the Leibniz rule, $w^{(n)}(-1) = 0$ for $n<\ell-s$, the factor $(1+\tau)^{\ell-s}$ having to be differentiated exactly $\ell-s$ times to give a non-zero contribution at $\tau=-1$, and $w^{(\ell-s)}(-1) = (\ell-s)! \; 2^{\ell+s}$. Likewise, $w^{(n)}(1) = 0$ for $n<\ell+s$ and $w^{(\ell+s)}(1) = (-1)^{\ell+s} (\ell+s)! \; 2^{\ell-s}$.
+The terms of (\ref{e:sup:I_exact}) that contain $\mathrm{e}^{-\mathrm{i}\omega r}$ thus start at $n = \ell-s$, the following ones being smaller by powers of $1/(\omega r)$, and those that contain $\mathrm{e}^{\mathrm{i}\omega r}$ start at $n = \ell+s$:
+\[
+    \mathcal{I}(r) = - \frac{(-1)^{\ell-s} \, (\ell-s)! \; 2^{\ell+s}}{( \mathrm{i}\omega r )^{\ell-s+1}} \, \mathrm{e}^{-\mathrm{i}\omega r} \left[ 1 + O\left( \frac{1}{\omega r} \right) \right] + \frac{(\ell+s)! \; 2^{\ell-s}}{( \mathrm{i}\omega r )^{\ell+s+1}} \, \mathrm{e}^{\mathrm{i}\omega r} \left[ 1 + O\left( \frac{1}{\omega r} \right) \right] .
+\]
+Multiplying by $r^{\ell-s}$ and using $- (-1)^n \, \mathrm{i}^{-n-1} = \mathrm{i}^{n+1}$ [indeed $(-1)^n \mathrm{i}^{-n} = \mathrm{i}^{2n-n} = \mathrm{i}^n$ and $-\mathrm{i}^{-1} = \mathrm{i}$] and $\mathrm{i}^{-n-1} = (-\mathrm{i})^{n+1}$, we get (\ref{e:sup:R_far_inf})-(\ref{e:sup:c_in_out}).
+
+\emph{4.} The point $r=0$ is a regular singular point of (\ref{e:sup:far_eq}), whose indicial polynomial is $\alpha(\alpha-1) + 2(s+1)\alpha - (\ell-s)(\ell+s+1) = ( \alpha - \ell + s ) ( \alpha + \ell + s + 1 )$. The exponents are $\ell-s$ and $-\ell-s-1$, and they differ by the positive integer $2\ell+1$.
+By Property~\ref{p:ode:Frobenius}, there is a basis of solutions made of a function $w_1$ of the form $r^{\ell-s} \times$ (analytic function, equal to $1$ at $r=0$) and of a function $w_2$ of the form $r^{-\ell-s-1} \times ( \mbox{analytic function, equal to $1$ at $r=0$} ) + C \, w_1 \ln r$, which is equivalent to $r^{-\ell-s-1}$.
+A solution $b_1 w_1 + b_2 w_2$ is equivalent to $b_2 \, r^{-\ell-s-1}$ if $b_2\neq 0$; by point~2, $R^{\rm far}$ is therefore a multiple of $w_1$ (namely $\mathfrak{b} \, w_1$), and the solutions that are not multiples of $R^{\rm far}$ are those with $b_2\neq 0$.
+\end{proof}
+
+For $s=0$, $R^{\rm far}$ is, up to a factor, the spherical Bessel function $j_\ell(\omega r)$, and (\ref{e:sup:R_far}) is its Poisson integral representation; for instance, for $\ell = 0$, $R^{\rm far} = 2\sin(\omega r)/(\omega r)$, in agreement with (\ref{e:sup:R_far_0})-(\ref{e:sup:c_in_out}): $\mathfrak{b} = 2$, $c_{\rm in} = \mathrm{i}/\omega$ and $c_{\rm out} = -\mathrm{i}/\omega$.
+For a general $s$, it is a confluent hypergeometric function. The integral representation makes the general theory of these functions unnecessary here.
+
+\subsection{Matching} \label{s:sup:matching}
+
+When $m\omega\ll 1$, the near region $r - r_+ \ll 1/\omega$ and the far region $r\gg m$ overlap: both approximations are valid in the intermediate region
+\be \label{e:sup:overlap}
+    m \ll r \ll \frac{1}{\omega} .
+\ee
+In this region, $x\gg 1$ (since $r_+-r_-\leq 2m$) and $\omega r\ll 1$. By (\ref{e:sup:R_in_near}) and (\ref{e:sup:R_near_asympt}), with $x\simeq r/(r_+-r_-)$,
+\be \label{e:sup:R_in_overlap}
+    R^{\rm in} \simeq \mathrm{e}^{\mathrm{i}\vartheta} \, \mathfrak{n} \, (r_+-r_-)^{-\ell-s} \; r^{\ell-s} .
+\ee
+On the other hand, in the far region, $R^{\rm in}$ is approximately a solution of the far equation: by Lemma~\ref{p:sup:far}, $R^{\rm in}\simeq \alpha R^{\rm far} + \beta \tilde{R}$, where $\alpha$ and $\beta$ are two constants and $\tilde{R}$ is a solution equivalent to $r^{-\ell-s-1}$ for $\omega r\to 0$, which we fix as follows: the far equation involves $r$ and $\omega$ only through the product $y := \omega r$; let $\mathcal{G}(y)$ be a solution of it, considered as an equation in $y$, such that $\mathcal{G}(y)\sim y^{-\ell-s-1}$ for $y\to 0$ (point~4 of Lemma~\ref{p:sup:far}; $\mathcal{G}$ does not depend on $\omega$), and $\tilde{R}(r) := \omega^{\ell+s+1} \, \mathcal{G}(\omega r)$. In the intermediate region, by (\ref{e:sup:R_far_0}), this is $\alpha \, \mathfrak{b} \, r^{\ell-s} + \beta \, r^{-\ell-s-1}$.
+The comparison with (\ref{e:sup:R_in_overlap}) gives
+\be \label{e:sup:alpha}
+    \alpha \simeq \mathrm{e}^{\mathrm{i}\vartheta} \; \frac{\mathfrak{n}}{\mathfrak{b}} \; (r_+-r_-)^{-\ell-s} .
+\ee
+The constant $\beta$ is not determined at this order: the term $\beta \, r^{-\ell-s-1}$ is smaller than the corrections that we have neglected in (\ref{e:sup:R_in_overlap}), which are of the relative order $m/r$. Heuristically, it should not exceed them where they are the largest, at the inner edge $r\sim m$ of the far region: $|\beta| \, m^{-\ell-s-1} \lesssim |\alpha| \, m^{\ell-s}$, i.e. $|\beta| \lesssim |\alpha| \, m^{2\ell+1}$.
+Now, by its definition, the component of $\tilde{R}$ along $\mathrm{e}^{-\mathrm{i}\omega r}/r$ at infinity is of the order of $\omega^{\ell+s}$, to be compared with $c_{\rm in}\propto\omega^{-\ell+s-1}$ for $R^{\rm far}$.
+The contribution of $\beta\tilde{R}$ to the incoming amplitude is thus smaller than that of $\alpha R^{\rm far}$ by a factor of the order of $( m\omega )^{2\ell+1}$, and we neglect it.
+
+At infinity, by (\ref{e:sup:R_far_inf}), $R^{\rm in}\simeq\alpha R^{\rm far}$ contains the incoming wave $\alpha \, c_{\rm in} \, \mathrm{e}^{-\mathrm{i}\omega r}/r$, which, for $s\geq 0$, is not negligible with respect to the outgoing one.
+The exact incoming wave is $B_s^{\rm inc} \, \mathrm{e}^{-\mathrm{i}\omega r_*}/r$, where $\mathrm{e}^{-\mathrm{i}\omega r_*}$ differs from $\mathrm{e}^{-\mathrm{i}\omega r}$ by a factor of modulus one (it is the logarithmic phase discussed above, which is beyond the reach of the far equation). Identifying the moduli, we obtain $|B_s^{\rm inc}| \simeq |\alpha| \, |c_{\rm in}|$, i.e., by (\ref{e:sup:alpha}), (\ref{e:sup:R_far_0}) and (\ref{e:sup:c_in_out}),
+\be \label{e:sup:B_inc_low}
+    \encadre{ |B_s^{\rm inc}| \simeq |\mathfrak{n}| \; \frac{(2\ell+1)!}{(\ell+s)! \; 2^{\ell+1-s}} \; \frac{1}{(r_+-r_-)^{\ell+s} \; \omega^{\ell+1-s}} } \qquad ( s\geq 0 ) ,
+\ee
+since $|c_{\rm in}|/\mathfrak{b} = (\ell-s)! \, 2^{\ell+s} \, (2\ell+1)! / [ 2^{2\ell+1} (\ell-s)! \, (\ell+s)! \; \omega^{\ell-s+1} ]$. The incoming amplitude diverges when $\omega\to 0$: an incident wave of low frequency hardly reaches the horizon, where $R^{\rm in}$ is normalized.
+For $s<0$, the same reasoning would give the coefficient of a term that is negligible at infinity with respect to the outgoing wave, and nothing guarantees that the neglected corrections to the latter are smaller; (\ref{e:sup:B_inc_low}) is not claimed in that case.
+
+\begin{tprop}{Starobinsky's formula}{sup:Starobinsky}
+Let $0\leq a<m$, $s\in\{0,2\}$, $\mm\in\mathbb{Z}$ and $\ell\geq\max(|\mm|,s)$. When $\omega\to 0^+$, the amplification factor of the mode $(\ell,\mm,\omega)$ of the scalar field ($s=0$) or of the gravitational perturbations ($s=2$) of the Kerr black hole is\stated
+\be \label{e:sup:Starobinsky}
+    \encadre{ Z_{s\ell\mm}(\omega) \sim - 4 q \; \beta_{s\ell} \; \prod_{j=1}^{\ell} \left( 1 + \frac{4q^2}{j^2} \right) \left[ \omega ( r_+ - r_- ) \right] ^{2\ell+1} } ,
+\ee
+with
+\be \label{e:sup:def_beta}
+    \beta_{s\ell} := \left[ \frac{(\ell-s)! \; (\ell+s)!}{(2\ell)! \; (2\ell+1)!!} \right] ^2 ,
+\ee
+where $q = ( \omega - \mm\Omega_{\Hor} )/(2\kappa) = [ 2mr_+\omega - a\mm ]/( r_+-r_- )$, $(2\ell+1)!! := 1\cdot 3\cdot 5\cdots(2\ell+1)$ and the product is equal to $1$ for $\ell = 0$.
+\end{tprop}
+\begin{proof}[Derivation from (\ref{e:sup:B_inc_low})]
+\emph{Case $s=0$.} By (\ref{e:sup:B_inc_low}) and (\ref{e:sup:n_modulus}),
+\[
+    |B_0^{\rm inc}|^2 \simeq \left[ \frac{(2\ell)!}{\ell!} \right] ^2 \left[ \frac{(2\ell+1)!}{\ell! \; 2^{\ell+1}} \right] ^2 \frac{1}{(r_+-r_-)^{2\ell} \; \omega^{2\ell+2}} \; \prod_{j=1}^{\ell} \frac{1}{j^2+4q^2} .
+\]
+Since $(2\ell+1)! = (2\ell+1)!! \times 2\cdot 4\cdots(2\ell) = (2\ell+1)!! \; 2^\ell \, \ell!$, the second bracket is $[ (2\ell+1)!!/2 ]^2$, and since $\prod_{j=1}^\ell ( j^2 + 4q^2 ) = (\ell!)^2 \prod_{j=1}^\ell ( 1 + 4q^2/j^2 )$, the first relation (\ref{e:sup:Z_from_B}) gives
+\[
+    Z_{0\ell\mm} \simeq - \frac{(r_+-r_-) \, q}{\omega} \; \frac{4 \, (\ell!)^2}{[ (2\ell)! ]^2 \, [ (2\ell+1)!! ]^2} \; (r_+-r_-)^{2\ell} \, \omega^{2\ell+2} \; (\ell!)^2 \prod_{j=1}^{\ell} \left( 1 + \frac{4q^2}{j^2} \right) ,
+\]
+which is (\ref{e:sup:Starobinsky}) with $\beta_{0\ell} = [ (\ell!)^2 / ( (2\ell)! \, (2\ell+1)!! ) ]^2$.
+
+\emph{Case $s=2$.} By (\ref{e:sup:B_inc_low}) and (\ref{e:sup:n_modulus}),
+\[
+    |B_2^{\rm inc}|^2 \simeq \left[ \frac{(2\ell)!}{(\ell-2)!} \right] ^2 \left[ \frac{(2\ell+1)!}{(\ell+2)! \; 2^{\ell-1}} \right] ^2 \frac{1}{(r_+-r_-)^{2\ell+4} \; \omega^{2\ell-2}} \; \frac{1}{4q^2 ( 1+4q^2 )} \prod_{j=1}^{\ell} \frac{1}{j^2+4q^2} .
+\]
+The second bracket is $[ 2 \, (2\ell+1)!! \; \ell!/(\ell+2)! ]^2$. The second relation (\ref{e:sup:Z_from_B}) then gives
+\[
+    \begin{split}
+    Z_{2\ell\mm} \simeq \ & - \frac{4 \, \omega^3}{(r_+-r_-)^3 \, q \, ( 1+4q^2 )} \; \left[ \frac{(\ell-2)! \; (\ell+2)!}{(2\ell)! \; 2 \, (2\ell+1)!! \; \ell!} \right] ^2 (r_+-r_-)^{2\ell+4} \, \omega^{2\ell-2} \\
+    & \times 4q^2 ( 1+4q^2 ) \; (\ell!)^2 \prod_{j=1}^{\ell} \left( 1 + \frac{4q^2}{j^2} \right) .
+    \end{split}
+\]
+The factors $1+4q^2$ and $(\ell!)^2$ cancel, as well as one power of $q$ and the numerical factor $4$ against $2^2$, and there remains $- 4q \, \beta_{2\ell} \prod_j ( 1+4q^2/j^2 ) \, [ \omega (r_+-r_-) ]^{2\ell+1}$ with $\beta_{2\ell} = [ (\ell-2)! \, (\ell+2)! / ( (2\ell)! \, (2\ell+1)!! ) ]^2$.
+\end{proof}
+
+It is remarkable that the two cases, which involve different conservation relations and different normalizations, lead to the same formula, the spin entering only through the coefficient $\beta_{s\ell}$. The algebra of this derivation has been checked by computer for the first values of $\ell$ (Sec.~\ref{s:sup:computer}).
+
+\paragraph{Status of the result.} Lemmas~\ref{p:sup:near} and \ref{p:sup:far} and the relations (\ref{e:sup:Z_from_B}) are proved. The steps that are not are the approximations (\ref{e:sup:R_in_near}) and $R^{\rm in}\simeq\alpha R^{\rm far} + \beta\tilde{R}$ of the solution of the exact equation by solutions of the near and far equations, and the estimate of $\beta$;
+a proof would require uniform bounds on the errors, which could be sought with the Volterra integral equations of Sec.~\ref{s:ode:Volterra}, and which we have not attempted to establish.
+We have instead compared (\ref{e:sup:B_inc_low}) and (\ref{e:sup:Starobinsky}) with the values obtained by integrating numerically the exact radial equation (Sec.~\ref{s:sup:computer}), for eleven modes with $s=0$ or $s=2$, various values of $\ell$, $\mm$ (of both signs, and zero) and $a/m$ between $0$ and $0.99$, and $m\omega$ between $10^{-1}$ and $10^{-3}$.
+In all cases, the ratio of the exact value to the approximate one tends to $1$ when $\omega$ decreases, the difference being proportional to $m\omega$ for the smallest frequencies, in agreement with the estimate of the neglected terms. Table~\ref{t:sup:low} shows four of these cases.
+Since the exact value of $Z_{s\ell\mm}$ is itself computed from $|B_s^{\rm inc}|$ through (\ref{e:sup:Z_from_B}), the tests of (\ref{e:sup:B_inc_low}) and of (\ref{e:sup:Starobinsky}) are one and the same.
+
+\begin{table}
+\centerline{
+\begin{tabular}{ccccccccc}
+\hline
+$s$ & $\ell$ & $\mm$ & $a/m$ & $m\omega = 10^{-1}$ & $3\times 10^{-2}$ & $10^{-2}$ & $3\times 10^{-3}$ & $10^{-3}$ \\
+\hline
+\input{gen/sup_low_table.tex}
+\end{tabular}}
+\caption[]{\label{t:sup:low} \footnotesize
+Ratio of the amplification factor $Z_{s\ell\mm}$, computed by numerical integration of the radial equation, to Starobinsky's formula (\ref{e:sup:Starobinsky}), for decreasing values of $m\omega$.}
+\end{table}
+
+\subsection{Discussion} \label{s:sup:low_discussion}
+
+\paragraph{Sign and order of magnitude.} For $\omega>0$, the right-hand side of (\ref{e:sup:Starobinsky}) has the sign of $-q$, i.e. of $\mm\Omega_{\Hor} - \omega$, as it must. If $a\mm\neq 0$, $q$ tends to $q_0 := - a\mm/(r_+-r_-)$ when $\omega\to 0$, and
+\be \label{e:sup:Z_low_rot}
+    Z_{s\ell\mm}(\omega) \sim \frac{4 a \mm}{r_+-r_-} \; \beta_{s\ell} \; \prod_{j=1}^{\ell} \left( 1 + \frac{4q_0^2}{j^2} \right) \left[ \omega ( r_+ - r_- ) \right] ^{2\ell+1} \qquad ( \omega\to 0^+, \ a\mm\neq 0 ) :
+\ee
+the modes with $\mm>0$ are amplified and those with $\mm<0$ are absorbed, by an amount that vanishes as $\omega^{2\ell+1}$. If $a\mm = 0$, $q = 2mr_+\omega/(r_+-r_-)$ tends to zero and
+\be \label{e:sup:Z_low_static}
+    Z_{s\ell\mm}(\omega) \sim - 8 m r_+ \, \omega^2 \; \beta_{s\ell} \left[ \omega ( r_+ - r_- ) \right] ^{2\ell} \qquad ( \omega\to 0^+, \ a\mm = 0 ) :
+\ee
+the mode is absorbed, with a probability $-Z_{s\ell\mm}\propto\omega^{2\ell+2}$. In both cases, the black hole has almost no effect on the energy of a wave of low frequency --- the reflection is almost total, $|Z|\ll 1$, the wave being turned back by the centrifugal barrier before it reaches the hole --- and the higher the multipole, the more so.
+The factor $\varepsilon^{2\ell+1}$ comes from the two factors $(r_+-r_-)^{-\ell}$ and $\omega^{-\ell-1}$ of (\ref{e:sup:B_inc_low}): it expresses the decay of the regular solution $r^{\ell-s}$ of the far equation --- of $j_\ell(\omega r)\propto(\omega r)^\ell$ for the scalar field --- from the wave zone $r\sim 1/\omega$ down to the black hole, under the centrifugal barrier.
+The amplification at low frequency is therefore dominated by the smallest value of $\ell$ compatible with $\ell\geq\max(|\mm|,s)$ and $\mm\geq 1$: $\ell = 1$ for the scalar field and $\ell = 2$ for the gravitational perturbations. Since
+\[
+    \beta_{01} = \left( \frac{1}{2\times 3} \right) ^2 = \frac{1}{36} , \qquad \beta_{02} = \left( \frac{2!\,2!}{4!\times 15} \right) ^2 = \frac{1}{8100} , \qquad \beta_{22} = \left( \frac{0!\,4!}{4!\times 15} \right) ^2 = \frac{1}{225} ,
+\]
+the leading formulas are
+\be \label{e:sup:Z_low_examples}
+    Z_{01\mm} \simeq - \frac{q}{9} \left( 1+4q^2 \right) \varepsilon^3 , \qquad Z_{22\mm} \simeq - \frac{4q}{225} \left( 1+4q^2 \right) \left( 1+q^2 \right) \varepsilon^5 .
+\ee
+At a given $\ell$, the coefficient is larger for the gravitational waves than for the scalar ones, $(\ell-s)!(\ell+s)!$ being an increasing function of $|s|$ ($\beta_{22}/\beta_{02} = 36$).
+Finally, the dependence of (\ref{e:sup:Z_low_rot}) on the rotation parameter is not the one suggested by the product over $j$ alone, in which $|q_0| = a|\mm|/(r_+-r_-)$ is large for a rapidly rotating black hole: the factor $(r_+-r_-)^{2\ell}$ compensates it. Indeed, $(r_+-r_-)^2 = 4(m^2-a^2)$, so that $(r_+-r_-)^2 \, ( 1 + 4q_0^2/j^2 ) = 4 [ m^2 - a^2 + a^2\mm^2/j^2 ]$ and (\ref{e:sup:Z_low_rot}) is
+\be \label{e:sup:Z_low_rot_a}
+    Z_{s\ell\mm}(\omega) \sim 4^{\ell+1} \, \beta_{s\ell} \; a \mm \; \omega^{2\ell+1} \; \prod_{j=1}^{\ell} \left[ m^2 + a^2 \left( \frac{\mm^2}{j^2} - 1 \right) \right] \qquad ( \omega\to 0^+, \ a\mm\neq 0 ) .
+\ee
+For $\ell = |\mm| = 1$, the product reduces to $m^2$: $Z_{011}\sim\frac{4}{9} \, a \, m^2 \omega^3$ is exactly linear in $a$. For $\ell=\mm=2$, the product $( m^2 + 3a^2 ) \, m^2$ increases with $a$, while for $\ell=2$, $\mm=1$, the product $m^2 ( m^2 - \frac{3}{4} a^2 )$ decreases.
+Note that the right-hand side of (\ref{e:sup:Z_low_rot_a}) has a finite limit when $a\to m$, although the derivation is not uniform in $a$.
+
+\paragraph{Absorption of scalar waves of long wavelength.} For the scalar field and $\ell = \mm = 0$, (\ref{e:sup:Z_low_static}) with $\beta_{00} = 1$ gives the probability of absorption of the spherically symmetric mode:
+\be \label{e:sup:absorption_s_wave}
+    - Z_{000}(\omega) \sim 8 m r_+ \, \omega^2 = \frac{\mathcal{A} \, \omega^2}{\pi} \qquad ( \omega\to 0 ) ,
+\ee
+where $\mathcal{A} = 8\pi m r_+$ is the area of the event horizon [\IEq{e:ker:A_rp_a_m}]. In the scattering theory of a plane wave of frequency $\omega$ by a spherically symmetric object, the absorption cross-section is $\sigma_{\rm abs} = (\pi/\omega^2) \sum_\ell (2\ell+1) \, \Gamma_\ell$, where $\Gamma_\ell$ is the probability of absorption of the partial wave $\ell$\stated;
+for the Schwarzschild black hole, (\ref{e:sup:absorption_s_wave}) with $r_+ = 2m$ and the fact that the partial waves $\ell\geq 1$ are absorbed with probabilities $O(\omega^4)$ then imply, if one admits that the sum over $\ell\geq 1$ is negligible as well, that
+\[
+    \sigma_{\rm abs} \to 16\pi m^2 = \mathcal{A} \qquad ( \omega\to 0 ) :
+\]
+\emph{the absorption cross-section of a Schwarzschild black hole for massless scalar waves of long wavelength is the area of its horizon}. This result extends to a large class of black holes \cite{DasGM97}. We shall come back to the absorption cross-sections in Chap.~\fwdref{s:haw}{17}.
+
+\paragraph{Accuracy.} Table~\ref{t:sup:low} shows that Starobinsky's formula is accurate only at very low frequency: the relative error is of the order of $c \, m\omega$, with a coefficient $c$ that lies between $2.6$ and $12$ for the ten modes that we have tested, so that the error is already between $11\%$ and $45\%$ for $m\omega = 0.03$, and the formula is wrong by a factor between $1.6$ and $3.9$ for $m\omega = 0.1$. The largest coefficient is obtained for the mode with the largest value of $|q|$ ($a = 0.99\,m$), in agreement with the condition (\ref{e:sup:near_region}).
+For $a\mm=0$, we find $c\simeq 6.3$ to $6.4$ for all the modes tested, with $a=0$ or not; this is consistent with a correction factor $1 + 2\pi m\omega$, which is the low-frequency form of the enhancement of the absorption that one expects from the attractive Coulomb-like term $4m\omega^2 r$ neglected in the far equation (a factor $1+\pi\eta$ for a Coulomb parameter $\eta = 2m\omega$), but we have not derived it. For $a\mm\neq 0$, the coefficient is different ($2.6$ to $11.8$).
+Now, the superradiant band extends up to $\omega = \mm\Omega_{\Hor}$, and $m\Omega_{\Hor} = a/(2r_+)$ is not small for a rapidly rotating black hole ($0.31$ for $a = 0.9\,m$): the maxima of the amplification factor, which are reached in the upper part of the band (Table~\ref{t:sup:Z_scalar}), are out of the reach of the formula, all the more so as the condition $m\omega(1+|q|)\ll 1$ becomes more stringent near extremality.
+Formula (\ref{e:sup:Starobinsky}) explains the features observed in Sec.~\ref{s:sup:scalar} --- the smallness of the amplification at low frequency, its decrease with $\ell$, its growth with $a$ --- but the quantitative study of superradiance requires the numerical integration of the radial equation, which is the subject of the next section.
+
+\paragraph{Slowly rotating black holes.} There is one case in which the whole superradiant band lies in the low-frequency regime: $a\ll m$, for which $m\Omega_{\Hor}\simeq a/(4m)\ll 1$. The limit is not the one of Property~\ref{p:sup:Starobinsky}, since $a$ and $\omega$ now tend to zero together; but the condition (\ref{e:sup:near_region}) holds uniformly in that limit, and we assume that the formula remains valid, the following estimates being therefore consequences of the formal derivation. Then $r_+-r_-\simeq 2m$, $\kappa\simeq 1/(4m)$ and $|q|\leq|q_0|\simeq a|\mm|/(2m)\ll 1$ on the band, so that the product in (\ref{e:sup:Starobinsky}) can be replaced by $1$:
+\[
+    Z_{s\ell\mm}(\omega) \simeq 8m \, \beta_{s\ell} \left( \mm\Omega_{\Hor} - \omega \right) ( 2m\omega )^{2\ell+1} \qquad ( a\ll m, \ 0<\omega\lesssim\mm\Omega_{\Hor} ) .
+\]
+The function $( \mm\Omega_{\Hor} - \omega ) \, \omega^{2\ell+1}$ is maximal at
+\be \label{e:sup:omega_max_slow}
+    \omega_{\rm max} \simeq \frac{2\ell+1}{2\ell+2} \; \mm\Omega_{\Hor} ,
+\ee
+where its derivative $[ (2\ell+1) ( \mm\Omega_{\Hor} - \omega ) - \omega ] \, \omega^{2\ell}$ vanishes. For the scalar field and $\ell=\mm=1$, $\omega_{\rm max}\simeq\frac{3}{4}\Omega_{\Hor}$ and
+\be \label{e:sup:Z_max_slow}
+    \max Z_{011} \simeq \frac{8m}{36} \; \frac{\Omega_{\Hor}}{4} \left( \frac{3m\Omega_{\Hor}}{2} \right) ^3 = \frac{3}{16} \left( m\Omega_{\Hor} \right) ^4 \simeq \frac{3}{4096} \left( \frac{a}{m} \right) ^4 \qquad ( a\ll m ) .
+\ee
+The numerical integration gives, for $a = 0.1\,m$, a maximum of $8.28\times 10^{-8}$ at $\omega = 0.758 \, \Omega_{\Hor}$, to be compared with $\frac{3}{16} ( m\Omega_{\Hor} )^4 = 7.40\times 10^{-8}$ and, for $a = 0.2\,m$, $1.51\times 10^{-6}$ at $\omega = 0.767 \, \Omega_{\Hor}$, to be compared with $1.22\times 10^{-6}$;
+the differences ($12\%$ and $24\%$) are those expected from corrections of the relative order $c \, m\omega$ with $m\omega_{\rm max}\simeq 0.019$ and $0.039$. The location of the maxima found in Sec.~\ref{s:sup:scalar} for rapidly rotating black holes ($\omega_{\rm max}/\Omega_{\Hor}$ between $0.79$ and $0.88$ for $\ell=\mm=1$) is not far from the value $3/4$.
+
+\paragraph{Other spins.} The low-frequency expansion can be carried out for any spin weight. For the electromagnetic field, the result is again (\ref{e:sup:Starobinsky}), with $s=1$ in the coefficient $\beta_{s\ell}$ and $\ell\geq 1$ \cite{StaroC74}\stated\ (for instance $\beta_{11} = 1/9$); we cannot derive it here, since we have not established the conservation relations for $s=\pm 1$.
+The analogous computation for the neutrino field ($s=\pm 1/2$) leads to an absorption probability that is positive at all frequencies\stated, in agreement with the absence of superradiance for fermions mentioned in Sec.~\ref{s:sup:condition} (see Ref.~\cite{Page76} for the formulas valid for all spins).
+
+\begin{remark} \label{r:sup:subdominant}
+The amplification factor may also be computed from its definition, i.e. from the two amplitudes $B^{\rm inc}$ and $B^{\rm ref}$. At low frequency, this requires the coefficient of the decaying term $x^{-\ell-s-1}$ in the behaviour of the near solution at large $x$, which governs the small difference between the reflected and incident fluxes.
+For an integer $\ell$, this coefficient cannot be read off (\ref{e:sup:R_near}): the hypergeometric function is a polynomial, and the term in question is hidden behind the lower powers of $x$ of this polynomial, which are much larger. The difficulty can be circumvented by a formal continuation to non-integer values of $\ell$.
+The route followed here, which amounts to computing the ratio of the flux through the horizon to the incident flux, avoids it altogether: the conservation relations (\ref{e:sup:Z_from_B}), which are exact, express $Z_{s\ell\mm}$ in terms of the coefficient of the \emph{growing} term alone, which is unambiguous.
+\end{remark}
+
+\begin{notation}
+In this section, $\beta_{s\ell}$ is the numerical coefficient (\ref{e:sup:def_beta}), $\alpha$ and $\beta$ are the constants of the matching, and $\mathfrak{b}$, $c_{\rm in}$ and $c_{\rm out}$ the constants of Lemma~\ref{p:sup:far}; they should not be confused with the spin coefficients $\alpha$ and $\beta$, nor with the exponents $\alpha$ of the Frobenius method.
+The variable $x$ is that of (\ref{e:sup:def_eps}), and $\Gamma_\ell$ denotes an absorption probability.
+\end{notation}
+
 \section{Outline of the rest of the chapter} \label{s:sup:going_on}
 
-\emph{This chapter is being written; the present section is a placeholder that lists the sections to come.} They will treat successively: the amplification factors at low frequency, by matched asymptotic expansions, and their numerical values for the electromagnetic and gravitational fields;
+\emph{This chapter is being written; the present section is a placeholder that lists the sections to come.} They will treat successively: the numerical values of the amplification factors of the electromagnetic and gravitational fields;
 the mode stability of the Kerr black hole (Whiting's theorem and its extension to real frequencies); the superradiant instabilities of massive fields and of a black hole surrounded by a mirror (the ``black-hole bomb''); the ergoregion instability of horizonless objects; the state of the art on the linear and nonlinear stability of the Kerr black hole; the extremal case and the Aretakis instability.
 
 \section{Computer algebra checks} \label{s:sup:computer}
@@ -424,4 +781,10 @@ It checks, for seven modes, the relation (\ref{e:sup:Z_Binc}) and the sign of $Z
 the behaviour (\ref{e:sup:Z_threshold}) at $\omega = \mm\Omega_{\Hor} ( 1\pm 10^{-6} )$, the amplitude at the threshold being computed from the Frobenius solution of exponent $0$; the relation (\ref{e:sup:Parseval}), by numerical quadratures, on an example.
 It also produces the data of Fig.~\ref{f:sup:Z_scalar} and of Table~\ref{t:sup:Z_scalar}, the maxima being located by a golden-section search, which assumes that $Z_{\ell\mm}$ has a single maximum on the superradiant band; this has been checked by an independent scan, which also confirmed the values of the table.
 The formulas (\ref{e:sup:packet_flux}) and (\ref{e:sup:packet_absorbed}) themselves are not tested numerically.
+
+The script \texttt{sup\_check3.py} (SymPy, mpmath) is devoted to Sec.~\ref{s:sup:low}. With symbolic parameters, it checks the form (\ref{e:sup:radial_x}) of the radial equation ($s\in\{0,1,2,-2\}$); that (\ref{e:sup:R_near}) solves the near equation (\ref{e:sup:near_eq}), with the leading coefficient $\mathfrak{n}$, for $s\in\{0,\pm 1,\pm 2\}$, four values of $\ell$ for each $s$ and a symbolic $q$;
+the exact formula (\ref{e:sup:I_exact}), against a numerical quadrature of (\ref{e:sup:R_far}), the fact that it provides a solution of the far equation (\ref{e:sup:far_eq}), and the constants $\mathfrak{b}$, $|c_{\rm in}|$ and $|c_{\rm out}|$ ($s\in\{0,1,2,-2\}$, three values of $\ell$ for each $s$);
+the algebra that leads from (\ref{e:sup:B_inc_low}) and (\ref{e:sup:Z_from_B}) to (\ref{e:sup:Starobinsky}), for $s=0$ ($\ell\leq 4$) and $s=2$ ($\ell\leq 6$).
+Then it compares (\ref{e:sup:B_inc_low}) and (\ref{e:sup:Starobinsky}) with the values obtained from the numerical integration of the exact radial equation by the routines of \texttt{teu\_radial.py}, for the eleven modes mentioned in Sec.~\ref{s:sup:matching} and $m\omega\in\{ 10^{-1}, 3\times 10^{-2}, 10^{-2}, 3\times 10^{-3}, 10^{-3} \}$:
+it checks that the relative difference of the amplification factors decreases with $\omega$ and is smaller than $15 \, m\omega$ for $m\omega\leq 10^{-2}$ (the exact $Z_{s\ell\mm}$ being obtained from $|B_s^{\rm inc}|$ by (\ref{e:sup:Z_from_B}), this is equivalent to a test of (\ref{e:sup:B_inc_low})), and it produces Table~\ref{t:sup:low}. It also checks the identity that leads to (\ref{e:sup:Z_low_rot_a}). Finally, it locates the maximum of $Z_{011}$ for $a/m = 0.1$ and $0.2$, for the comparison with (\ref{e:sup:omega_max_slow})-(\ref{e:sup:Z_max_slow}).
 
