@@ -264,4 +264,5 @@ fonttitle=\bfseries, fontupper=\small}
 \newcommand{\ethS}{\mathring{\eth}}   % operator eth on the unit sphere (Appendix A)
 \providecommand{\lambdabar}{{\mkern0.75mu\mathchar '26\mkern -9.75mu\lambda}} % reduced wavelength
 \newcommand{\fwdref}[2]{\@ifundefined{r@#1}{#2}{\ref{#1}}}
+\newcommand{\tabinput}[1]{\@@input #1 }   % expandable input of generated table rows (LaTeX's \input leaves tokens that open an empty row)
 \makeatother

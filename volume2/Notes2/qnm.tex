@@ -412,7 +412,7 @@ A frequency $\omega\in\mathscr{D}$ with $\mathrm{Im}\, \omega\leq 0$ [so that $\
 where $\alpha_k$, $\beta_k$ and $\gamma_k$ are the functions of $\rho = -2\mathrm{i}m\omega$ given by (\ref{e:qnm:Leaver_coef}).
 \end{tprop}
 Equation~(\ref{e:qnm:Leaver_cf}) is a transcendental equation for $\omega$, which is solved numerically: the continued fraction is truncated at some large order $K$, the remainder being approximated by means of (\ref{e:qnm:ratio_asympt}) with the lower sign, it is evaluated from the bottom to the top
-and the roots are searched by a standard algorithm, such as the secant method, starting from an approximate value. By Pincherle's theorem, (\ref{e:qnm:Leaver_cf}) is equivalent to any of its \emph{inversions} (provided that the denominators involved do not vanish, i.e. $a_k\neq 0$ for $k\leq n$), obtained by writing that $a_{n+1}/a_n$ computed from the first $n$ equations is equal to its expression as an infinite continued fraction:
+and the roots are searched by a standard algorithm, such as the secant method, starting from an approximate value. By Pincherle's theorem, (\ref{e:qnm:Leaver_cf}) is equivalent to any of its \emph{inversions} (provided that the denominators involved do not vanish, i.e. $a_k\neq 0$ for $k\leq n$), obtained by writing that $a_{n+1}/a_n$ computed from the equations of indices $0$ to $n$ is equal to its expression as an infinite continued fraction:
 \be \label{e:qnm:Leaver_cf_inv}
     \beta_n - \cfrac{\alpha_{n-1}\gamma_n}{\beta_{n-1} - \cfrac{\alpha_{n-2}\gamma_{n-1}}{\beta_{n-2} - \cdots - \cfrac{\alpha_0\gamma_1}{\beta_0}}} = \cfrac{\alpha_n\gamma_{n+1}}{\beta_{n+1} - \cfrac{\alpha_{n+1}\gamma_{n+2}}{\beta_{n+2} - \cdots}} .
 \ee
@@ -425,7 +425,7 @@ The $n$-th inversion is numerically best suited to the computation of the $n$-th
 \hline
 $s$ & $\ell$ & $m\,\omega_{s\ell 0}$ & $m\,\omega_{s\ell 1}$ & $m\,\omega_{s\ell 2}$ & $m\,\omega_{s\ell 0}$ (WKB) \\
 \hline
-\input{gen/qnm_table}\end{tabular}}
+\tabinput{gen/qnm_table.tex}\end{tabular}}
 \caption[]{\label{t:qnm:freq} \small
 Quasinormal frequencies of the Schwarzschild black hole of mass $m$, for the scalar ($s=0$), electromagnetic ($s=1$) and gravitational ($s=2$) fields: fundamental mode ($n=0$) and first two overtones, computed by Leaver's method [Eq.~(\ref{e:qnm:Leaver_cf_inv})].
 The last column gives the lowest-order WKB approximation (\ref{e:qnm:Schutz_Will}) of the fundamental mode. Only the frequencies with a positive real part are listed; the others are obtained by $\omega\mapsto-\bar\omega$.}

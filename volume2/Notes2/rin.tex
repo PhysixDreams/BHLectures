@@ -21,7 +21,8 @@ the measurement of one complex frequency determines the mass and the spin of the
 
 The chapter is organized as follows. In Sec.~\ref{s:rin:def}, we define the quasinormal modes of the Kerr black hole. This requires the solution of the radial Teukolsky equation that is purely outgoing at infinity to be defined for complex frequencies with a negative imaginary part, for which it grows exponentially at infinity; we construct it as the solution that decays along suitable half-lines of the complex $r$-plane, and we prove the properties that were admitted in Chaps.~\ref{s:qnm} and \ref{s:teu}.
 We then establish the first properties of the spectrum: its location, its symmetries, the fact that the spin weights $s$ and $-s$ have the same quasinormal frequencies, the Schwarzschild limit and the splitting of the frequencies at slow rotation.
-The following sections, which are being written, will deal with the computation of the spectrum by Leaver's method, with its eikonal and near-extremal limits, with the excitation of the modes and the content of a ringdown signal, with the nonlinear effects, and with black-hole spectroscopy.
+Section~\ref{s:rin:Leaver} presents Leaver's method: the series expansion of the horizon-regular solution, the three-term recurrence relation obeyed by its coefficients, the criterion that characterizes the quasinormal frequencies --- which we prove thanks to the results of Sec.~\ref{s:rin:def}, up to a classical theorem on the asymptotic behaviour of the solutions of recurrence relations ---, and the spectrum so obtained, for the gravitational, electromagnetic and scalar perturbations.
+The following sections, which are being written, will deal with the eikonal and near-extremal limits of the spectrum, with the excitation of the modes and the content of a ringdown signal, with the nonlinear effects, and with black-hole spectroscopy.
 
 \begin{notation}
 We use the notations of Chap.~\ref{s:teu}. The Kerr black hole has the mass parameter $m$ and the spin parameter $a$, with $0\leq a<m$; $\Delta = r^2 - 2mr + a^2 = (r-r_+)(r-r_-)$, $r_\pm = m\pm ( m^2-a^2 )^{1/2}$; $\Omega_{\Hor} = a/(2mr_+)$ and $\kappa = (r_+-r_-)/(4mr_+)$ are the angular velocity and the surface gravity of the event horizon $\Hor$.
@@ -695,6 +696,504 @@ $N$ is the order of an expansion in Sec.~\ref{s:rin:recessive} and the integer $
 \end{notation}
 
 
+\section{Leaver's method for the Kerr black hole} \label{s:rin:Leaver}
+
+Definition~\ref{d:rin:QNM} can be implemented directly, by computing $R^{\rm in}_\omega$ and $R^{\rm up}_\omega$ and searching for the zeros of their Wronskian; this is how the values of the previous section have been obtained. A much more efficient method is due to Leaver \cite{Leave85}, who extended to the Kerr black hole the continued-fraction method presented in Sec.~\ref{s:qnm:Leaver} for the Schwarzschild black hole:
+the horizon-regular solution of the radial equation is expanded in a power series of a suitable variable, whose coefficients obey a three-term recurrence relation, and the quasinormal frequencies are characterized by the behaviour of these coefficients.
+The angular equation having been treated in the same way in Sec.~\ref{s:teu:spheroidal} (Property~\ref{p:teu:Leaver_angular}), the search for a quasinormal pair $(\omega,A)$ is reduced to the solution of two continued-fraction equations.
+The first numerical values of quasinormal frequencies of the Kerr black hole had been obtained a few years earlier by Detweiler \cite{Detwe80b}.
+
+\subsection{Series expansion of the horizon-regular solution} \label{s:rin:series}
+
+As in Chap.~\ref{s:sup}, we set
+\be \label{e:rin:def_d}
+    \mathfrak{d} := r_+ - r_- , \qquad K_\pm := K(r_\pm) = 2mr_\pm\omega - a\mm , \qquad q_\pm := \frac{K_\pm}{\mathfrak{d}} ,
+\ee
+so that $q_+ = q$ and $q_- = q - 2m\omega$. Leaver's variable is
+\be \label{e:rin:def_u}
+    \encadre{ u := \frac{r-r_+}{r-r_-} } , \qquad r - r_- = \frac{\mathfrak{d}}{1-u} , \qquad r - r_+ = \frac{\mathfrak{d} \, u}{1-u} , \qquad \derd{u}{r} = \frac{(1-u)^2}{\mathfrak{d}} .
+\ee
+It maps the event horizon to $u=0$, infinity to $u=1$ and the inner horizon $r=r_-$ to $u=\infty$; for $a=0$, it reduces to the variable (\ref{e:qnm:def_u}). In the complex domain, $|u|<1$ iff $| r-r_+ | < | r-r_- |$, i.e. iff $r$ is closer to $r_+$ than to $r_-$: \emph{the unit disc of the variable $u$ is the half-plane $\mathrm{Re}\,r>m$}.
+This half-plane contains the half-lines $\Gamma_\vartheta(r_{\rm c})$ of Sec.~\ref{s:rin:up} issued from the points $r_{\rm c}>r_+$ of the real axis, a remark that will play an essential role.
+
+\begin{tprop}{Leaver's series for the radial Teukolsky equation}{rin:Leaver_series}
+Let $0\leq a<m$, $s\in\mathbb{Z}$, $\mm\in\mathbb{Z}$, $\lambda\in\mathbb{C}$ and $\omega\in\mathbb{C}$, with $s+2\mathrm{i}q\not\in\{1,2,3,\ldots\}$. For $\mathrm{Re}\,r>m$, $r\not\in(m,r_+]$, the horizon-regular solution (\ref{e:rin:R_H_in}) is
+\be \label{e:rin:Leaver_series}
+    \encadre{ \begin{array}{l}
+    \displaystyle \mathrm{e}^{\mathrm{i}\omega r_+} \, \mathfrak{d}^{\,p} \; R^{\Hor,{\rm in}} = \mathrm{e}^{\mathrm{i}\omega r} \, ( r-r_- )^p \, ( r-r_+ )^{-s-\mathrm{i}q} \sum_{n=0}^{\infty} d_n \left( \frac{r-r_+}{r-r_-} \right) ^n , \\[2ex]
+    p := -s-1+2\mathrm{i}m\omega+\mathrm{i}q
+    \end{array} } ,
+\ee
+where the powers are the principal determinations, $d_0 = 1$ and the coefficients $d_n$ are determined by the three-term recurrence relation
+\be \label{e:rin:Leaver_rec}
+    \alpha_0 \, d_1 + \beta_0 \, d_0 = 0 , \qquad \alpha_n \, d_{n+1} + \beta_n \, d_n + \gamma_n \, d_{n-1} = 0 \quad ( n\geq 1 ) ,
+\ee
+with
+\be \label{e:rin:Leaver_coef}
+    \encadre{ \begin{array}{l}
+    \alpha_n = (n+1) \, ( n + 1 - s - 2\mathrm{i}q ) , \\[1ex]
+    \beta_n = - 2n^2 - 2n - \lambda - s - 1 + (2n+1) \, ( 2\mathrm{i}q + 2\mathrm{i}\omega r_+ ) + 8\omega r_+ q , \\[1ex]
+    \gamma_n = ( n - 4\mathrm{i}m\omega ) \, ( n + s - 2\mathrm{i}q ) .
+    \end{array} }
+\ee
+The series converges for $|u|<1$.
+\end{tprop}
+\begin{proof}
+Let $x_\pm := r-r_\pm$, so that $\Delta = x_+x_-$, $\Delta' = x_++x_-$, $r-m = ( x_++x_- )/2$ and $u = x_+/x_-$, and let us look for a solution of the radial equation $\Delta R'' + (s+1) \Delta' R' + \mathcal{V} R = 0$, where $\mathcal{V} = [ K^2 - 2\mathrm{i}s(r-m)K ]/\Delta + 4\mathrm{i}s\omega r - \lambda$, in the form
+\[
+    R = \mathsf{P}(r) \, y(u) , \qquad \mathsf{P} := \mathrm{e}^{\mathrm{i}\omega r} \, x_-^{\,p} \, x_+^{\,\sigma} , \qquad \mathsf{L} := \frac{\mathsf{P}'}{\mathsf{P}} = \mathrm{i}\omega + \frac{p}{x_-} + \frac{\sigma}{x_+} ,
+\]
+where $p$ and $\sigma$ are two constants, to be chosen. Since $R' = \mathsf{P} ( y_r + \mathsf{L} y )$ and $R'' = \mathsf{P} [ y_{rr} + 2\mathsf{L} y_r + ( \mathsf{L}' + \mathsf{L}^2 ) y ]$, where the indices denote derivatives with respect to $r$, the radial equation becomes
+\be \label{e:rin:eq_y_r}
+    \Delta \, y_{rr} + \left[ 2\Delta\mathsf{L} + (s+1) \Delta' \right] y_r + \mathcal{C} \, y = 0 , \qquad \mathcal{C} := \Delta ( \mathsf{L}' + \mathsf{L}^2 ) + (s+1) \Delta' \mathsf{L} + \mathcal{V} .
+\ee
+
+\emph{Terms in $y''$ and $y'$.} By (\ref{e:rin:def_u}), $y_r = (1-u)^2 y'/\mathfrak{d}$ and $y_{rr} = [ (1-u)^4 y'' - 2 (1-u)^3 y' ]/\mathfrak{d}^2$, where the primes on $y$ denote derivatives with respect to $u$; with $\Delta = \mathfrak{d}^2 u/(1-u)^2$ and $\Delta' = \mathfrak{d} (1+u)/(1-u)$,
+\[
+    \begin{split}
+    & \Delta \, y_{rr} = u (1-u)^2 y'' - 2u(1-u) \, y' , \qquad (s+1) \Delta' y_r = (s+1) (1-u^2) \, y' , \\
+    & 2\Delta\mathsf{L} \, y_r = 2\mathfrak{d} u \left[ \mathrm{i}\omega + \frac{p(1-u)}{\mathfrak{d}} + \frac{\sigma(1-u)}{\mathfrak{d}u} \right] y' = \left[ 2\mathrm{i}\omega\mathfrak{d} u + 2pu(1-u) + 2\sigma(1-u) \right] y' .
+    \end{split}
+\]
+The sum of the three terms is $u (1-u)^2 y'' + ( B_0 + B_1 u + B_2 u^2 ) y'$ with
+\be \label{e:rin:B012}
+    B_0 = 2\sigma + s + 1 , \qquad B_1 = 2p - 2\sigma - 2 + 2\mathrm{i}\omega\mathfrak{d} , \qquad B_2 = - ( 2p + s - 1 ) .
+\ee
+
+\emph{Term in $y$.} We have $\mathsf{L}' = - p/x_-^2 - \sigma/x_+^2$, hence
+\begin{align*}
+    \Delta ( \mathsf{L}' + \mathsf{L}^2 ) & = - \omega^2 x_+x_- + 2\mathrm{i}\omega ( p x_+ + \sigma x_- ) + p(p-1) \, \frac{x_+}{x_-} + \sigma(\sigma-1) \, \frac{x_-}{x_+} + 2p\sigma , \\
+    (s+1) \Delta' \mathsf{L} & = (s+1) \left[ \mathrm{i}\omega ( x_++x_- ) + p + \sigma + p \, \frac{x_+}{x_-} + \sigma \, \frac{x_-}{x_+} \right] .
+\end{align*}
+To handle $\mathcal{V}$, we divide the polynomial $K^2 = ( \omega r^2 + a^2\omega - a\mm )^2$ by $\Delta = r^2 - 2mr + a^2$: the quotient is $\omega^2 r^2 + 2m\omega^2 r + ( 4m^2-a^2 ) \omega^2 + 2\omega ( a^2\omega - a\mm )$, and the remainder, a polynomial of degree one, takes the values $K_\pm^2$ at $r_\pm$. Since $1/\Delta = \mathfrak{d}^{-1} ( 1/x_+ - 1/x_- )$,
+\[
+    \frac{K^2}{\Delta} = \omega^2 r^2 + 2m\omega^2 r + ( 4m^2-a^2 ) \omega^2 + 2\omega ( a^2\omega - a\mm ) + \frac{1}{\mathfrak{d}} \left( \frac{K_+^2}{x_+} - \frac{K_-^2}{x_-} \right) .
+\]
+Likewise, $(r-m)/\Delta = \frac{1}{2} ( 1/x_+ + 1/x_- )$ and $K/x_\pm = \omega ( r + r_\pm ) + K_\pm/x_\pm$ (since $K - K_\pm = \omega ( r^2 - r_\pm^2 )$), whence
+\[
+    - \frac{2\mathrm{i}s(r-m)K}{\Delta} = - \mathrm{i}s\omega ( 2r + 2m ) - \mathrm{i}s \left( \frac{K_+}{x_+} + \frac{K_-}{x_-} \right) .
+\]
+Let us collect the terms of $\mathcal{C}$ according to their behaviour.
+\begin{itemize}
+\item \emph{Terms singular at the horizon.} Writing $x_-/x_+ = 1 + \mathfrak{d}/x_+$, the coefficient of $\mathfrak{d}/x_+$ in $\mathcal{C}$ is
+\[
+    \sigma(\sigma-1) + (s+1)\sigma + q^2 - \mathrm{i}sq = ( \sigma + s + \mathrm{i}q ) ( \sigma - \mathrm{i}q ) ,
+\]
+where we have used $K_+ = \mathfrak{d} q$. It vanishes iff $\sigma$ is one of the two exponents of the radial equation at the horizon; we choose
+\be \label{e:rin:choice_sigma}
+    \sigma = - s - \mathrm{i}q .
+\ee
+\item \emph{Terms that grow at infinity.} With $r = x_- + r_-$ and $x_+ = x_- - \mathfrak{d}$, the terms in $x_-^2$ cancel between $-\omega^2 x_+x_-$ and $\omega^2 r^2$ (this is the reason for the factor $\mathrm{e}^{\mathrm{i}\omega r}$ in $\mathsf{P}$), and the coefficient of $x_-$ is
+\[
+    \begin{split}
+    & \omega^2\mathfrak{d} + 2r_-\omega^2 + 2m\omega^2 + 2\mathrm{i}\omega ( p+\sigma ) + 2\mathrm{i}\omega(s+1) - 2\mathrm{i}s\omega + 4\mathrm{i}s\omega \\
+    & \qquad = 2\mathrm{i}\omega \left( p + \sigma + 2s + 1 - 2\mathrm{i}m\omega \right) ,
+    \end{split}
+\]
+since $\mathfrak{d} + 2r_- = 2m$. It vanishes iff $p + \sigma = -2s-1+2\mathrm{i}m\omega$, which is the exponent of $r$ in the outgoing solution (\ref{e:rin:R_up}); with (\ref{e:rin:choice_sigma}), this gives the value of $p$ stated in (\ref{e:rin:Leaver_series}).
+\item \emph{Remaining terms.} They are constants, multiples of $x_+/x_- = u$ and multiples of $1/x_- = (1-u)/\mathfrak{d}$: the terms in $u$ are $[ p(p-1) + (s+1)p ] u = p(p+s) u$ and the terms in $1/x_-$ are $- K_-^2/( \mathfrak{d} x_- ) - \mathrm{i}s K_-/x_- = - q_- ( q_- + \mathrm{i}s ) (1-u)$.
+\end{itemize}
+Hence $\mathcal{C}$ is a polynomial of degree one in $u$, $\mathcal{C} = C_0 + C_1 u$, with $C_1 = p(p+s) + q_- ( q_- + \mathrm{i}s )$ and
+\[
+    \begin{split}
+    C_0 = \ & \omega^2 ( r_-^2 + 2mr_- + 4m^2 + a^2 ) - 2a\mm\omega - \lambda - \mathrm{i}\omega\mathfrak{d} ( 2p+2s+1 ) \\
+    & + \sigma^2 - \sigma + 2p\sigma + (s+1) ( p + 2\sigma ) - q_- ( q_- + \mathrm{i}s ) ,
+    \end{split}
+\]
+where the first line gathers the constants that come from $\omega^2 r^2 + 2m\omega^2 r$, from the quotient of $K^2$ by $\Delta$, from $-\lambda$ and from the terms proportional to $\mathrm{i}\omega$, and the second line the others.
+Let us simplify $C_1$. With $\mathsf{w} := 2\mathrm{i}m\omega + \mathrm{i}q$ and $\mathsf{v} := \mathrm{i}q_- = \mathrm{i}q - 2\mathrm{i}m\omega$, we have $p = \mathsf{w} - s - 1$, $p + s = \mathsf{w} - 1$ and $q_- ( q_- + \mathrm{i}s ) = - \mathsf{v}^2 + s\mathsf{v}$, so that
+\[
+    \begin{split}
+    C_1 & = \mathsf{w}^2 - \mathsf{v}^2 - (s+2) \mathsf{w} + s\mathsf{v} + s + 1 = - 8m\omega q - 4\mathrm{i}m\omega (s+1) - 2\mathrm{i}q + s + 1 \\
+    & = ( s + 1 - 2\mathrm{i}q ) ( 1 - 4\mathrm{i}m\omega ) ,
+    \end{split}
+\]
+where we have used $\mathsf{w}^2 - \mathsf{v}^2 = ( \mathsf{w} - \mathsf{v} ) ( \mathsf{w} + \mathsf{v} ) = ( 4\mathrm{i}m\omega ) ( 2\mathrm{i}q )$ and $- (s+2) \mathsf{w} + s\mathsf{v} = - s ( \mathsf{w} - \mathsf{v} ) - 2\mathsf{w}$.
+The same kind of algebra, in which $a\mm$ is eliminated by means of $a\mm = 2mr_+\omega - \mathfrak{d} q$ and $a^2 = r_+r_-$, reduces $C_0$ to a remarkably simple expression (this reduction, and the whole computation, have been checked by computer algebra, Sec.~\ref{s:rin:computer}). In summary, with (\ref{e:rin:B012}),
+\be \label{e:rin:Leaver_ODE}
+    \encadre{ u (1-u)^2 \, \dderd{y}{u} + \left( B_0 + B_1 u + B_2 u^2 \right) \derd{y}{u} + \left( C_0 + C_1 u \right) y = 0 } ,
+\ee
+\be \label{e:rin:Leaver_BC}
+    \begin{array}{ll}
+    B_0 = 1 - s - 2\mathrm{i}q , & \quad C_0 = - \lambda - s - 1 + 2\mathrm{i}q + 2\mathrm{i}\omega r_+ + 8\omega r_+ q , \\[1ex]
+    B_1 = - 4 + 4\mathrm{i}q + 4\mathrm{i}\omega r_+ , & \quad C_1 = ( s + 1 - 2\mathrm{i}q ) ( 1 - 4\mathrm{i}m\omega ) , \\[1ex]
+    B_2 = s + 3 - 4\mathrm{i}m\omega - 2\mathrm{i}q ,
+    \end{array}
+\ee
+where we have used $4\mathrm{i}m\omega + 2\mathrm{i}\omega\mathfrak{d} = 4\mathrm{i}\omega r_+$ in $B_1$.
+
+\emph{Series.} The point $u=0$ is a regular singular point of (\ref{e:rin:Leaver_ODE}), with the indicial polynomial $X(X-1) + B_0 X = X ( X - s - 2\mathrm{i}q )$. By Property~\ref{p:ode:Frobenius}, if $s+2\mathrm{i}q\not\in\{1,2,\ldots\}$, there is a solution $y = \sum_{n\geq 0} d_n u^n$ with $d_0 = 1$, and the series converges in the largest disc centred at $u=0$ that contains no other singular point, i.e. $|u|<1$. The coefficient of $u^n$ in (\ref{e:rin:Leaver_ODE}) is
+\[
+    \begin{split}
+    & (n+1)n \, d_{n+1} - 2n(n-1) \, d_n + (n-1)(n-2) \, d_{n-1} + B_0 (n+1) \, d_{n+1} + B_1 n \, d_n \\
+    & \qquad + B_2 (n-1) \, d_{n-1} + C_0 \, d_n + C_1 \, d_{n-1} ,
+    \end{split}
+\]
+with $d_{-1} := 0$, i.e. $\alpha_n d_{n+1} + \beta_n d_n + \gamma_n d_{n-1}$ with $\alpha_n = (n+1) ( n + B_0 )$, $\beta_n = - 2n(n-1) + B_1 n + C_0$ and $\gamma_n = (n-1)(n-2) + B_2 (n-1) + C_1$. The first two are the expressions (\ref{e:rin:Leaver_coef}), and
+\[
+    \begin{split}
+    \gamma_n & = n^2 + ( B_2 - 3 ) \, n + C_1 - B_2 + 2 = n^2 + ( s - 2\mathrm{i}q - 4\mathrm{i}m\omega ) \, n - 4\mathrm{i}m\omega ( s - 2\mathrm{i}q ) \\
+    & = ( n - 4\mathrm{i}m\omega ) ( n + s - 2\mathrm{i}q ) .
+    \end{split}
+\]
+
+\emph{Identification.} The function $R = \mathsf{P} \, y(u)$ so obtained is a solution of the radial equation in the half-plane $\mathrm{Re}\,r>m$ cut along $(m,r_+]$, and $( r-r_+ )^{s+\mathrm{i}q} R = \mathrm{e}^{\mathrm{i}\omega r} ( r-r_- )^p \, y(u)$ is analytic at $r=r_+$, where it takes the value $\mathrm{e}^{\mathrm{i}\omega r_+} \mathfrak{d}^{\,p}$. By Lemma~\ref{p:rin:hor_regular}, $R = \mathrm{e}^{\mathrm{i}\omega r_+} \mathfrak{d}^{\,p} R^{\Hor,{\rm in}}$.
+\end{proof}
+
+\begin{remark} \label{r:rin:Leaver_series}
+\begin{enumerate}
+\item In Leaver's article \cite{Leave85}, the units are such that $2m=1$, and the coefficients are written $\alpha_n = n^2 + (c^{\rm L}_0+1) n + c^{\rm L}_0$, $\beta_n = -2n^2 + (c^{\rm L}_1+2) n + c^{\rm L}_3$ and $\gamma_n = n^2 + (c^{\rm L}_2-3) n + c^{\rm L}_4 - c^{\rm L}_2 + 2$, with five constants that we denote here by $c^{\rm L}_0,\ldots,c^{\rm L}_4$; one has $c^{\rm L}_0 = B_0$, $c^{\rm L}_1 = B_1$, $c^{\rm L}_2 = B_2$, $c^{\rm L}_3 = C_0$ and $c^{\rm L}_4 = C_1$. The expressions (\ref{e:rin:Leaver_BC}), in terms of $q$ and of $r_+$, and the factorized form of $\gamma_n$ are more compact than the original ones.
+\item The frequency enters the coefficients through $m\omega$, $\omega r_+$ and $q$, the black hole parameters through $r_+$ and $q$, and the angular equation through $\lambda$ only, in $\beta_n$.
+\item The series (\ref{e:rin:Leaver_series}) represents the horizon-regular solution in the whole half-plane $\mathrm{Re}\,r>m$, whereas the Frobenius series in powers of $r-r_+$ converges only for $| r-r_+ | < \mathfrak{d}$. This is the virtue of the variable $u$: the unit disc reaches infinity.
+What happens there depends on the behaviour of $y(u)$ when $u\to 1$, i.e. on the behaviour of the coefficients $d_n$ when $n\to\infty$.
+\item The coefficient $\alpha_n$ vanishes for some $n\geq 0$ iff $s+2\mathrm{i}q\in\{1,2,\ldots\}$, i.e. at the exceptional frequencies (\ref{e:rin:exceptional}), where the series does not exist in general; $\gamma_n$ vanishes for some $n\geq 1$ iff $\omega = -\mathrm{i}n/(4m)$, a point of the cut, or $2\mathrm{i}q = n+s$. Both coefficients are non-zero for all $n$ if $\omega\in\mathscr{D}$ and $2\mathrm{i}q\not\in\mathbb{Z}$.
+\end{enumerate}
+\end{remark}
+
+\subsection{Behaviour of the coefficients} \label{s:rin:coefficients}
+
+The recurrence relation (\ref{e:rin:Leaver_rec}) is of the same type as that of the Schwarzschild case: $\alpha_n/n^2\to 1$, $\beta_n/n^2\to -2$ and $\gamma_n/n^2\to 1$, so that the characteristic equation $t^2 - 2t + 1 = 0$ has the double root $1$, and the theorem of Poincar\'e and Perron of Sec.~\ref{s:ode:recurrence} does not apply. The behaviour of the solutions is governed by the next terms of the coefficients.
+
+\begin{tlemma}{formal solutions of a recurrence relation with a double characteristic root}{rin:ratio}
+Consider a recurrence relation $\alpha_n d_{n+1} + \beta_n d_n + \gamma_n d_{n-1} = 0$ with
+\[
+    \alpha_n = n^2 + \alpha' n + O(1) , \qquad \beta_n = - 2n^2 + \beta' n + O(1) , \qquad \gamma_n = n^2 + \gamma' n + O(1) ,
+\]
+and suppose that a solution has ratios of the form
+\be \label{e:rin:ratio_ansatz}
+    \frac{d_{n+1}}{d_n} = 1 + \frac{c_1}{n^{1/2}} + \frac{c_2}{n} + \frac{c_3}{n^{3/2}} + O\left( \frac{1}{n^2} \right) , \qquad c_1\neq 0 .
+\ee
+Then
+\be \label{e:rin:c1_c2}
+    \encadre{ c_1^2 = - ( \alpha' + \beta' + \gamma' ) , \qquad c_2 = \frac{c_1^2}{2} + \frac{1}{4} - \frac{\alpha' - \gamma'}{2} } ,
+\ee
+and $d_n = {\rm const}\times n^{c_2 - c_1^2/2} \, \mathrm{e}^{2c_1\sqrt{n}} \, [ 1 + O( n^{-1/2} ) ]$.
+\end{tlemma}
+\begin{proof}
+Let $\varrho_n := d_{n+1}/d_n$ and $x := n^{-1/2}$. The recurrence relation reads $\alpha_n \varrho_n + \beta_n + \gamma_n/\varrho_{n-1} = 0$. From (\ref{e:rin:ratio_ansatz}), $1/\varrho_n = 1 - c_1 x + ( c_1^2 - c_2 ) x^2 - ( c_3 - 2c_1c_2 + c_1^3 ) x^3 + O(x^4)$, and replacing $n$ by $n-1$, i.e. $x$ by $(n-1)^{-1/2} = x + x^3/2 + O(x^5)$,
+\[
+    \frac{1}{\varrho_{n-1}} = 1 - c_1 x + ( c_1^2 - c_2 ) \, x^2 - \left( c_3 - 2c_1c_2 + c_1^3 + \frac{c_1}{2} \right) x^3 + O(x^4) .
+\]
+In $\alpha_n \varrho_n + \beta_n + \gamma_n/\varrho_{n-1}$, with $n = x^{-2}$: the terms in $n^2$ cancel ($1 - 2 + 1 = 0$), as well as those in $n^{3/2}$ ($c_1 - c_1 = 0$); the term in $n$ is $\alpha' + \beta' + \gamma' + c_2 + ( c_1^2 - c_2 )$, and the term in $n^{1/2}$ is
+\[
+    \alpha' c_1 - \gamma' c_1 + c_3 - \left( c_3 - 2c_1c_2 + c_1^3 + \frac{c_1}{2} \right) = c_1 \left( \alpha' - \gamma' + 2c_2 - c_1^2 - \frac{1}{2} \right) .
+\]
+Their vanishing gives (\ref{e:rin:c1_c2}). Finally $\ln( 1 + c_1 x + c_2 x^2 + O(x^3) ) = c_1 x + ( c_2 - c_1^2/2 ) x^2 + O(x^3)$, and summing over the indices $j<n$, with $\sum_{j<n} j^{-1/2} = 2\sqrt{n} + O(1)$ and $\sum_{j<n} j^{-1} = \ln n + O(1)$, the sums of the remainders being convergent up to $O( n^{-1/2} )$, yields the behaviour of $d_n$.
+\end{proof}
+
+For Leaver's coefficients (\ref{e:rin:Leaver_coef}), $\alpha' = 2 - s - 2\mathrm{i}q$, $\beta' = - 2 + 4\mathrm{i}q + 4\mathrm{i}\omega r_+$ and $\gamma' = s - 2\mathrm{i}q - 4\mathrm{i}m\omega$, whence $\alpha' + \beta' + \gamma' = 4\mathrm{i}\omega ( r_+ - m ) = 2\mathrm{i}\omega\mathfrak{d}$ and $\alpha' - \gamma' = 2 - 2s + 4\mathrm{i}m\omega$:
+\be \label{e:rin:c1_c2_Kerr}
+    \encadre{ \begin{array}{l}
+    \displaystyle c_1^2 = - 2\mathrm{i}\omega \, ( r_+-r_- ) , \qquad c_2 = s - \frac{3}{4} - 2\mathrm{i}\omega r_+ , \\[2ex]
+    \displaystyle d_n^\pm \propto n^{s - 3/4 - 2\mathrm{i}m\omega} \, \mathrm{e}^{\pm 2c_1\sqrt{n}} \left[ 1 + O\left( n^{-1/2} \right) \right]
+    \end{array} } .
+\ee
+For $a=0$ and $s=0$, we recover the result (\ref{e:qnm:ratio_asympt}) of Chap.~\ref{s:qnm}, with $c_1^2 = -4\mathrm{i}m\omega = 2\rho$. Lemma~\ref{p:rin:ratio} is a formal statement: it identifies the only two possible behaviours of the type (\ref{e:rin:ratio_ansatz}).
+That the recurrence relation actually possesses two linearly independent solutions $( d_n^+ )$ and $( d_n^- )$ with the behaviours (\ref{e:rin:c1_c2_Kerr}) follows from the theory of the asymptotic solutions of linear recurrence relations, which goes back to Birkhoff and Adams (see Ref.~\cite{WimpZ85}):
+for a relation $w_{n+2} + f(n) \, w_{n+1} + g(n) \, w_n = 0$ whose coefficients have expansions in powers of $1/n$ at infinity, with $g(\infty)\neq 0$ --- here $f(n) = \beta_{n+1}/\alpha_{n+1}$ and $g(n) = \gamma_{n+1}/\alpha_{n+1}$, which are rational functions of $n$ ---, and whose characteristic equation has a double root, the two formal solutions in powers of $n^{-1/2}$ obtained as above when $c_1\neq 0$ are the asymptotic expansions of two actual solutions\stated\ \cite{WongL92}.
+We shall admit this result, which is the only admitted result on which the criterion of Sec.~\ref{s:rin:criterion} depends; it is confirmed by the numerical checks of Sec.~\ref{s:rin:computer}.
+
+Let $\omega\in\mathscr{D}$. Then $-2\mathrm{i}\omega\mathfrak{d}$ is not a negative real number, and we can choose the determination of $c_1$ such that
+\be \label{e:rin:c1}
+    c_1 := \left[ - 2\mathrm{i}\omega \, ( r_+-r_- ) \right] ^{1/2} , \qquad \mathrm{Re}\,c_1 > 0 .
+\ee
+The solution $( d_n^- )$ decays as $\mathrm{e}^{-2 ( \mathrm{Re}\,c_1 ) \sqrt{n}}$, up to a power of $n$: it is the minimal solution of the recurrence relation, in the sense of Definition~\ref{d:ode:minimal}, and $\sum_n | d_n^- | < +\infty$. All the other solutions are dominant and grow as $\mathrm{e}^{2 ( \mathrm{Re}\,c_1 ) \sqrt{n}}$.
+For a generic frequency, the sequence $(d_n)$ of Property~\ref{p:rin:Leaver_series}, which is fixed by its first two terms, is dominant.
+
+\begin{remark} \label{r:rin:Laguerre}
+The two behaviours have a transparent meaning. The Laguerre polynomials $L_n^{(\alpha)}$ have the generating function
+\[
+    \sum_{n=0}^{\infty} L_n^{(\alpha)}(z) \, u^n = (1-u)^{-\alpha-1} \exp\left( - \frac{z u}{1-u} \right) \qquad ( |u|<1 ) ,
+\]
+for any complex numbers $\alpha$ and $z$. For $z\not\in[0,+\infty)$ and for large $n$, they behave as
+\[
+    L_n^{(\alpha)}(z) \sim {\rm const}\times n^{\alpha/2-1/4} \exp\left[ 2 ( -zn )^{1/2} \right] ,
+\]
+the square root being that of positive real part (Perron's formula \cite{Szego75}\stated, which we have checked numerically for the complex parameters considered here).
+With $z = 2\mathrm{i}\omega\mathfrak{d}$ and $\alpha = 2s-1-4\mathrm{i}m\omega$, this is the behaviour of the dominant solutions $d_n^+$, and the generating function is, by (\ref{e:rin:def_u}),
+\[
+    (1-u)^{4\mathrm{i}m\omega - 2s} \, \mathrm{e}^{-2\mathrm{i}\omega ( r-r_+ )} = {\rm const}\times\mathrm{e}^{-2\mathrm{i}\omega r} \, ( r-r_- )^{2s - 4\mathrm{i}m\omega} .
+\]
+Multiplied by the prefactor of (\ref{e:rin:Leaver_series}), which behaves as $\mathrm{e}^{\mathrm{i}\omega r} r^{2\mathrm{i}m\omega-2s-1}$, it gives $\mathrm{e}^{-\mathrm{i}\omega r} r^{-2\mathrm{i}m\omega-1}$: \emph{a dominant sequence of coefficients builds up, at infinity, the ingoing solution $R^{\infty,{\rm in}}\sim\mathrm{e}^{-\mathrm{i}\omega r_*}/r$}.
+The coefficients $d_n$ of a generic solution thus encode the presence of an incident wave, and the minimal solution is the one for which this wave is absent.
+\end{remark}
+
+\subsection{Leaver's criterion} \label{s:rin:criterion}
+
+We can now characterize the quasinormal frequencies by the behaviour of the coefficients $d_n$. Besides Property~\ref{p:rin:up}, the proof uses the following elementary estimate, which expresses that a solution of (\ref{e:rin:normal}) cannot grow faster than the larger of the two exponentials $\mathrm{e}^{\pm\mathrm{i}\omega r}$, up to a power of $r$.
+
+\begin{tlemma}{a priori bound along the rays}{rin:apriori}
+In the setting of Sec.~\ref{s:rin:recessive}, let
+\be \label{e:rin:def_cQ}
+    c_Q := \sup_{|r|\geq r_1} \left| r \left( Q(r) - \omega^2 \right) \right| , \qquad b_Q := \frac{c_Q}{|\omega|} ;
+\ee
+$c_Q$ is finite, since $r ( Q - \omega^2 )$ is holomorphic for $|r|>r_0$ and has the limit $2\omega\nu$ at infinity [Eq.~(\ref{e:rin:Q_Laurent})]. Let $\vartheta\in\mathbb{R}$ and let $W$ be a solution of (\ref{e:rin:normal}) in a neighbourhood of the ray $\{ \tau\mathrm{e}^{\mathrm{i}\vartheta}, \ \tau\geq r_1 \}$. Then, for all $\tau\geq r_1$,
+\be \label{e:rin:apriori}
+    \encadre{ \left| W( \tau\mathrm{e}^{\mathrm{i}\vartheta} ) \right| \leq M_\vartheta \left( \frac{\tau}{r_1} \right) ^{b_Q} \mathrm{e}^{|\mu_\vartheta| (\tau-r_1)} } , \qquad M_\vartheta := \left| W( r_1\mathrm{e}^{\mathrm{i}\vartheta} ) \right| + \frac{\left| W'( r_1\mathrm{e}^{\mathrm{i}\vartheta} ) \right|}{|\omega|} ,
+\ee
+where $\mu_\vartheta = \mathrm{Im} ( \omega\mathrm{e}^{\mathrm{i}\vartheta} )$ [Eq.~(\ref{e:rin:def_mu})].
+\end{tlemma}
+\begin{proof}
+Let $w(\tau) := W( \tau\mathrm{e}^{\mathrm{i}\vartheta} )$ and $\omega_\vartheta := \omega\mathrm{e}^{\mathrm{i}\vartheta}$, so that $\mu_\vartheta = \mathrm{Im}\,\omega_\vartheta$ and $|\omega_\vartheta| = |\omega|$. Then $w'' = \mathrm{e}^{2\mathrm{i}\vartheta} W'' = - \mathrm{e}^{2\mathrm{i}\vartheta} Q w$, i.e.
+\[
+    w'' + \omega_\vartheta^2 \, w = h , \qquad h(\tau) := - \mathrm{e}^{2\mathrm{i}\vartheta} \left[ Q( \tau\mathrm{e}^{\mathrm{i}\vartheta} ) - \omega^2 \right] w(\tau) , \qquad |h(\tau)| \leq \frac{c_Q}{\tau} \, |w(\tau)| .
+\]
+Regarding $h$ as a known function, the solution of this equation with the data $w(r_1)$ and $w'(r_1)$ is given by the formula of variation of constants,
+\[
+    w(\tau) = w(r_1) \cos\left[ \omega_\vartheta (\tau-r_1) \right] + w'(r_1) \, \frac{\sin\left[ \omega_\vartheta (\tau-r_1) \right]}{\omega_\vartheta} + \int_{r_1}^\tau \frac{\sin\left[ \omega_\vartheta (\tau-t) \right]}{\omega_\vartheta} \, h(t) \, \D t ,
+\]
+as one checks by differentiating twice: the derivative of the integral is $\int_{r_1}^\tau \cos[ \omega_\vartheta (\tau-t) ] \, h(t) \, \D t$, and its second derivative is $h(\tau)$ minus $\omega_\vartheta^2$ times the integral.
+Now $|\cos z|$ and $|\sin z|$ are at most $\mathrm{e}^{|\mathrm{Im}\,z|}$, $| \mathrm{Im} ( \omega_\vartheta x ) | = |\mu_\vartheta| \, x$ for $x\geq 0$, and $|w'(r_1)| = | W'( r_1\mathrm{e}^{\mathrm{i}\vartheta} ) |$. Hence
+\[
+    |w(\tau)| \leq M_\vartheta \, \mathrm{e}^{|\mu_\vartheta| (\tau-r_1)} + \frac{c_Q}{|\omega|} \int_{r_1}^\tau \mathrm{e}^{|\mu_\vartheta| (\tau-t)} \, \frac{|w(t)|}{t} \, \D t ,
+\]
+i.e., with $\xi(\tau) := |w(\tau)| \, \mathrm{e}^{-|\mu_\vartheta| (\tau-r_1)}$,
+\[
+    \xi(\tau) \leq \hat\xi(\tau) := M_\vartheta + b_Q \int_{r_1}^\tau \frac{\xi(t)}{t} \, \D t .
+\]
+The function $\hat\xi$ is differentiable, with $\hat\xi' = b_Q \, \xi/\tau \leq b_Q \, \hat\xi/\tau$, so that $( \tau^{-b_Q} \hat\xi )' \leq 0$ and $\hat\xi(\tau) \leq \hat\xi(r_1) \, ( \tau/r_1 )^{b_Q} = M_\vartheta \, ( \tau/r_1 )^{b_Q}$. This is (\ref{e:rin:apriori}).
+\end{proof}
+
+\begin{tprop}{Leaver's criterion for the Kerr black hole}{rin:Leaver}
+Let $0\leq a<m$, $s\in\mathbb{Z}$, $\mm\in\mathbb{Z}$ and $\omega\in\mathscr{D}$, with $2\mathrm{i}q\not\in\mathbb{Z}$. Let $A$ be an eigenvalue of the angular equation for $c = a\omega$, $\lambda = A - 2a\mm\omega + a^2\omega^2$, and let $(d_n)$ be the sequence defined by $d_0 = 1$ and (\ref{e:rin:Leaver_rec})-(\ref{e:rin:Leaver_coef}).
+\begin{enumerate}
+\item $(\omega,A)$ is a quasinormal pair iff the coefficients $d_n$ grow at most as a power of $n$:
+\be \label{e:rin:Leaver_criterion}
+    \encadre{ (\omega,A) \ \mbox{is a quasinormal pair} \quad\iff\quad \exists\, b\in\mathbb{R} , \quad d_n = O\left( n^b \right) \quad ( n\to\infty ) } .
+\ee
+\item $(\omega,A)$ is a quasinormal pair iff $(d_n)$ is the minimal solution of the recurrence relation\stated, i.e., by Pincherle's theorem (Property~\ref{p:ode:Pincherle}), iff
+\be \label{e:rin:Leaver_cf}
+    \encadre{ \beta_0 - \cfrac{\alpha_0\gamma_1}{\beta_1 - \cfrac{\alpha_1\gamma_2}{\beta_2 - \cfrac{\alpha_2\gamma_3}{\beta_3 - \cdots}}} = 0 } .
+\ee
+\item For a quasinormal pair, $\sum_n |d_n| < +\infty$\stated\ and the horizon-regular solution (\ref{e:rin:R_H_in}) is related to the outgoing solution (\ref{e:rin:R_up}) by
+\be \label{e:rin:in_up}
+    \encadre{ R^{\Hor,{\rm in}} = \mathrm{e}^{-\mathrm{i}\omega r_+} \, \mathfrak{d}^{\,-p} \, ( 2m )^{2\mathrm{i}m\omega} \left( \sum_{n=0}^{\infty} d_n \right) R^{\rm up}_\omega } .
+\ee
+\end{enumerate}
+Point~1 is proved below without any admitted result, and it holds as soon as $s+2\mathrm{i}q\not\in\{1,2,\ldots\}$, i.e. $\omega\not\in\mathsf{E}_{s\mm}$. Points~2 and 3 use in addition the existence of the solutions $( d_n^\pm )$ of Sec.~\ref{s:rin:coefficients} and the hypothesis $2\mathrm{i}q\not\in\mathbb{Z}$, which ensures that no coefficient $\alpha_n$ or $\gamma_n$ vanishes.
+\end{tprop}
+\begin{proof}
+Let $y(u) := \sum_n d_n u^n$ for $|u|<1$, and let $R$ be the function (\ref{e:rin:Leaver_series}):
+\be \label{e:rin:R_y}
+    R = \mathrm{e}^{\mathrm{i}\omega r} \, ( r-r_- )^p \, ( r-r_+ )^{-s-\mathrm{i}q} \, y(u) = \mathrm{e}^{\mathrm{i}\omega r_+} \, \mathfrak{d}^{\,p} \, R^{\Hor,{\rm in}} \qquad ( \mathrm{Re}\,r>m , \ r\not\in(m,r_+] ) .
+\ee
+Since $s+2\mathrm{i}q\not\in\{1,2,\ldots\}$, the horizon-regular solutions are the multiples of $R$ (Lemma~\ref{p:rin:hor_regular}), so that, by Definition~\ref{d:rin:QNM}, \emph{$(\omega,A)$ is a quasinormal pair iff $R$ is a multiple of $R^{\rm up}_\omega$}. We shall use two elementary facts.
+First, for $\mathrm{Re}\,r>m$ and $|r|\geq 2r_+$, the numbers $r$ and $r-r_-$ have their arguments in $(-\pi/2,\pi/2)$, $r-r_+$ has its argument in $(-\pi,\pi)$, and the moduli of these three numbers are between $|r|/2$ and $3|r|/2$; since $|z^{c}| = |z|^{\mathrm{Re}\,c} \, \mathrm{e}^{-( \mathrm{Im}\,c ) \arg z}$ and $-2\mathrm{i}m\omega + p - s - \mathrm{i}q = -2s-1$, there are two constants $C_\sharp\geq C_\flat>0$ such that
+\be \label{e:rin:prefactor}
+    C_\flat \, |r|^{-2s-1} \leq \left| r^{-2\mathrm{i}m\omega} \, ( r-r_- )^p \, ( r-r_+ )^{-s-\mathrm{i}q} \right| \leq C_\sharp \, |r|^{-2s-1} \qquad ( \mathrm{Re}\,r>m , \ |r|\geq 2r_+ ) .
+\ee
+Second, by (\ref{e:rin:def_u}), $1-u = \mathfrak{d}/( r-r_- )$ and
+\be \label{e:rin:one_minus_u}
+    1 - |u|^2 = \frac{| r-r_- |^2 - | r-r_+ |^2}{| r-r_- |^2} = \frac{2\mathfrak{d} \, ( \mathrm{Re}\,r - m )}{| r-r_- |^2} ,
+\ee
+because $| r-r_- |^2 - | r-r_+ |^2 = 2 ( r_+-r_- ) \, \mathrm{Re}\,r - ( r_+^2 - r_-^2 )$ and $r_++r_- = 2m$.
+
+\emph{1, sufficiency.} Suppose that $|d_n| \leq C n^b$ for $n\geq 1$, and let $J\geq 0$ be an integer such that $J\geq b$. Since $n^b \leq n^J \leq (n+1)(n+2)\cdots(n+J)$ and $\sum_{n\geq 0} (n+1)\cdots(n+J) \, \rho^n = J!/(1-\rho)^{J+1}$ for $0\leq\rho<1$ (the $J$-th derivative of the geometric series),
+\[
+    |y(u)| \leq 1 + \frac{C \, J!}{( 1-|u| )^{J+1}} \qquad ( |u|<1 ) .
+\]
+Let us consider a half-line $\Gamma_\vartheta(r_{\rm c})$ with $r_{\rm c}>r_+$ and $\vartheta\in\mathsf{I}(\omega)$. Since $|\vartheta|<\pi/2$, it is contained in the half-plane $\mathrm{Re}\,r\geq r_{\rm c}>m$; at its point $r = r_{\rm c} + \sigma\mathrm{e}^{\mathrm{i}\vartheta}$, we have $\mathrm{Re}\,r - m \geq ( r_{\rm c} - m + \sigma ) \cos\vartheta$ and $| r-r_- | \leq r_{\rm c} - r_- + \sigma$, so that, by (\ref{e:rin:one_minus_u}),
+\[
+    \frac{1}{1-|u|} \leq \frac{2}{1-|u|^2} \leq \frac{( r_{\rm c} - r_- + \sigma )^2}{\mathfrak{d} \, ( r_{\rm c} - m + \sigma ) \cos\vartheta}
+\]
+grows at most linearly with $\sigma$: the image of the half-line approaches the point $u=1$ non-tangentially.
+Consequently, $|y(u)|$ grows at most as a power of $|r|$ along $\Gamma_\vartheta(r_{\rm c})$, and so does $\mathrm{e}^{-\mathrm{i}\omega r} r^{-2\mathrm{i}m\omega} R$, by (\ref{e:rin:R_y}) and (\ref{e:rin:prefactor}). By the last assertion of point~1 of Property~\ref{p:rin:up}, applied to the part of this half-line that lies in a sector $\mathsf{S}_{\vartheta,\delta}$ (all its points beyond some value of $\sigma$, since $\arg r\to\vartheta$), $R$ is a multiple of $R^{\rm up}_\omega$: $(\omega,A)$ is a quasinormal pair.
+
+\emph{1, necessity.} Suppose that $R = C_{\rm up} R^{\rm up}_\omega$ for some constant $C_{\rm up}$. We have to bound $y$ in the whole unit disc, i.e. $R^{\rm up}_\omega$ in the whole half-plane $\mathrm{Re}\,r>m$, including the directions along which it is not recessive.
+
+\emph{(a) Away from $u=1$.} The only singular points of (\ref{e:rin:Leaver_ODE}) are $u=0$, $u=1$ and $u=\infty$. Each point $u_0\neq 1$ of the unit circle is thus the centre of a disc in which the equation is regular, and $y$, which is a solution in the part of this disc that lies in the unit disc, extends to a solution in the whole of it.
+Hence $y$ extends continuously to the closed unit disc deprived of the point $u=1$, and it is bounded on the compact set $\{ |u|\leq 1 , \ |1-u|\geq\varepsilon \}$ for every $\varepsilon>0$.
+
+\emph{(b) Bound on $R^{\rm up}_\omega$.} Let $r_1 := 2r_+$. The set $\mathsf{I}(\omega)$ is a non-empty open interval $(\vartheta_a,\vartheta_b)$, of length $\mathfrak{l}\leq\pi$ (Sec.~\ref{s:rin:up}). Let $\vartheta_1 := \vartheta_a + \mathfrak{l}/4$ and $\vartheta_2 := \vartheta_b - \mathfrak{l}/4$, which belong to $\mathsf{I}(\omega)$: any $\vartheta\in[\vartheta_a,\vartheta_b]$ is at a distance at most $\mathfrak{l}/4\leq\pi/4$ from $\vartheta_1$ or from $\vartheta_2$,
+so that the points $r$ with $|r|>r_1$ and $\arg r\in[\vartheta_a,\vartheta_b]$ belong to $\mathsf{S}_{\vartheta_1,\pi/8} \cup \mathsf{S}_{\vartheta_2,\pi/8}$ [Eq.~(\ref{e:rin:sector}), with $\pi/4 < \pi/2 - \pi/8$]. In these two sectors, (\ref{e:rin:R_up}) holds uniformly: there is a constant $\mathsf{C}_1$ such that
+\[
+    \left| \mathrm{e}^{-\mathrm{i}\omega r} \, r^{-2\mathrm{i}m\omega} R^{\rm up}_\omega(r) \right| \leq \mathsf{C}_1 \, |r|^{-2s-1} \qquad ( |r|>r_1 , \ \arg r\in[\vartheta_a,\vartheta_b] ) .
+\]
+The other directions $\vartheta\in(-\pi/2,\pi/2)$ are such that $\mu_\vartheta = \mathrm{Im} ( \omega\mathrm{e}^{\mathrm{i}\vartheta} ) \leq 0$, by the very definition (\ref{e:rin:admissible}) of $\mathsf{I}(\omega)$. For them, we apply Lemma~\ref{p:rin:apriori} to $W := \Delta^{(s+1)/2} R^{\rm up}_\omega$, which is a solution of $W'' + QW = 0$, holomorphic on $\mathscr{O}\cap\{ |r|>r_+ \}$ [Eqs.~(\ref{e:rin:R_W})-(\ref{e:rin:Q_Teuk})]. The quantity $M_\vartheta$ is a continuous function of $\vartheta\in[-\pi/2,\pi/2]$, hence bounded by a constant $M$,
+and $|\mu_\vartheta| \, |r| = - \mathrm{Im} ( \omega r )$ for $r = |r| \, \mathrm{e}^{\mathrm{i}\vartheta}$ when $\mu_\vartheta\leq 0$, so that (\ref{e:rin:apriori}) gives
+\[
+    |W(r)| \leq M \left( \frac{|r|}{r_1} \right) ^{b_Q} \mathrm{e}^{-\mathrm{Im} ( \omega r )} = M \left( \frac{|r|}{r_1} \right) ^{b_Q} \left| \mathrm{e}^{\mathrm{i}\omega r} \right|
+\]
+for $|r|\geq r_1$, $|\arg r|<\pi/2$ and $\arg r\not\in[\vartheta_a,\vartheta_b]$:
+\emph{in the directions along which $\mathrm{e}^{\mathrm{i}\omega r}$ is the larger of the two exponentials, no solution exceeds it by more than a power of $|r|$}. Now $| r^{-2\mathrm{i}m\omega} \Delta^{-(s+1)/2} |$ is at most a constant times $|r|^{2m\,\mathrm{Im}\,\omega - s - 1}$ for $|\arg r|<\pi/2$ and $|r|\geq r_1$. We conclude that, with the exponent $\mathsf{b} := \max( -2s-1 , \, b_Q + 2m\,\mathrm{Im}\,\omega - s - 1 )$ and some constant $\mathsf{C}_2$,
+\be \label{e:rin:R_up_bound}
+    \left| \mathrm{e}^{-\mathrm{i}\omega r} \, r^{-2\mathrm{i}m\omega} R^{\rm up}_\omega(r) \right| \leq \mathsf{C}_2 \, |r|^{\mathsf{b}} \qquad ( \mathrm{Re}\,r>m , \ |r|>r_1 ) .
+\ee
+
+\emph{(c) Bound on $y$.} Let $\varepsilon_0 := \mathfrak{d}/( 2r_1 )$. For $|u|<1$ and $|1-u|<\varepsilon_0$, we have $| r-r_- | = \mathfrak{d}/|1-u| > 2r_1$, hence $| r-r_- |/2 \leq |r| \leq 2 | r-r_- |$ (since $r_- < r_1 < | r-r_- |/2$) and in particular $|r|>r_1$; by (\ref{e:rin:R_y}), (\ref{e:rin:prefactor}) and (\ref{e:rin:R_up_bound}),
+\[
+    |y(u)| = \frac{\left| \mathrm{e}^{-\mathrm{i}\omega r} \, r^{-2\mathrm{i}m\omega} R \right|}{\left| r^{-2\mathrm{i}m\omega} \, ( r-r_- )^p \, ( r-r_+ )^{-s-\mathrm{i}q} \right|} \leq \frac{| C_{\rm up} | \, \mathsf{C}_2}{C_\flat} \, |r|^{\mathsf{b}+2s+1} \leq \mathsf{C}_3 \, |1-u|^{-b} ,
+\]
+where $b := \mathsf{b}+2s+1 \geq 0$ and $\mathsf{C}_3$ is a constant, because $|r| \leq 2\mathfrak{d}/|1-u|$. With step (a), applied with $\varepsilon = \varepsilon_0$, and $|1-u|<2$, this shows that, for some constant $\mathsf{C}_4$,
+\[
+    |y(u)| \leq \mathsf{C}_4 \, |1-u|^{-b} \qquad ( |u|<1 ) .
+\]
+
+\emph{(d) Cauchy's inequality.} For $n\geq 2$, on the circle $|u| = 1-1/n$, we have $|1-u|\geq 1/n$, hence $|y(u)| \leq \mathsf{C}_4 \, n^b$, and
+\[
+    |d_n| = \left| \frac{1}{2\mathrm{i}\pi} \oint_{|u| = 1-1/n} \frac{y(u)}{u^{n+1}} \, \D u \right| \leq \mathsf{C}_4 \, n^b \left( 1 - \frac{1}{n} \right) ^{-n} \leq 4 \, \mathsf{C}_4 \, n^b .
+\]
+
+\emph{2 and 3.} We admit that the recurrence relation has two solutions $( d_n^\pm )$ with the behaviours (\ref{e:rin:c1_c2_Kerr}), where $\mathrm{Re}\,c_1>0$ (Sec.~\ref{s:rin:coefficients}). They are linearly independent, and every solution is of the form $( a_+ d_n^+ + a_- d_n^- )$. Since $| d_n^+ |$ grows faster than any power of $n$ and $d_n^-\to 0$, such a solution is $O( n^b )$ for some $b$ iff $a_+ = 0$, i.e. iff it is a multiple of $( d_n^- )$, i.e. iff it is minimal; it is then summable.
+With point~1, this proves the first assertions of points~2 and 3. Under the hypotheses made on $\omega$, $\alpha_n\neq 0$ for $n\geq 0$ and $\gamma_n\neq 0$ for $n\geq 1$ (Remark~\ref{r:rin:Leaver_series}), so that Pincherle's theorem applies in the form (\ref{e:ode:Leaver_cf}).
+
+Finally, if $\sum_n |d_n| < +\infty$, the series of $y$ converges normally on the closed unit disc: $y$ is continuous there and $y(1) = \sum_n d_n$. Along a half-line $\Gamma_\vartheta(r_{\rm c})$ with $\vartheta\in\mathsf{I}(\omega)$, we have $u\to 1$, the ratio of the prefactor of (\ref{e:rin:R_y}) to $\mathrm{e}^{\mathrm{i}\omega r} r^{2\mathrm{i}m\omega-2s-1}$ tends to $1$ [since $p - s - \mathrm{i}q = 2\mathrm{i}m\omega - 2s - 1$],
+and $R^{\rm up}_\omega$ is equivalent to $( 2m )^{-2\mathrm{i}m\omega} \, \mathrm{e}^{\mathrm{i}\omega r} r^{2\mathrm{i}m\omega-2s-1}$ [Eq.~(\ref{e:rin:R_up})]. Hence the constant $C_{\rm up}$ of $R = C_{\rm up} R^{\rm up}_\omega$ is $( 2m )^{2\mathrm{i}m\omega} \sum_n d_n$, and (\ref{e:rin:in_up}) follows from (\ref{e:rin:R_y}).
+\end{proof}
+
+The criterion (\ref{e:rin:Leaver_criterion}) shows where the complex half-lines of Sec.~\ref{s:rin:def} enter. For $\mathrm{Im}\,\omega<0$, a solution $R$ for which $y$ is bounded is, on the real axis, at most of the order of $\mathrm{e}^{\mathrm{i}\omega r} r^{2\mathrm{i}m\omega-2s-1}$, but this is not sufficient to conclude that it is purely outgoing, since the ingoing solution is exponentially smaller there.
+The point is that the growth of the coefficients $d_n$ controls $y$ \emph{in the whole disc}, hence along the images of the half-lines $\Gamma_\vartheta(r_{\rm c})$, which are arcs of circles (a segment of the real axis for $\vartheta=0$) that end at $u=1$ in the directions $\arg(1-u) = -\vartheta$; along the half-lines with $\vartheta\in\mathsf{I}(\omega)$, the ingoing solution is exponentially \emph{larger} than the outgoing one, and its absence can be read off the growth of $y$.
+Conversely, in each direction of the half-plane $\mathrm{Re}\,r>m$, the outgoing solution is either recessive, or bounded by the dominant exponential times a power of $|r|$ (Lemma~\ref{p:rin:apriori}), and this exponential is then $\mathrm{e}^{\mathrm{i}\omega r}$ itself: this is what limits the growth of the $d_n$.
+The only result that we admit is the existence of the two families of solutions $( d_n^\pm )$; it serves to translate the criterion into the minimality of $(d_n)$ and into the continued-fraction equation (\ref{e:rin:Leaver_cf}), which is the form used in practice.
+
+Remark~\ref{r:rin:Laguerre} indicates where a dominant sequence makes $y$ large:
+for $u = 1 - \varepsilon \, c_1/|c_1|$, $\varepsilon\to 0^+$, which corresponds to the half-line of direction $\vartheta_0 = -\arg c_1$ --- the middle of the interval $\mathsf{I}(\omega)$, i.e. $\vartheta_0 = \pi/4 - ( \arg\omega )/2$ with the determination $\arg\omega\in(-\pi/2,3\pi/2)$ ---, the terms $n^{s-3/4-2\mathrm{i}m\omega} \, \mathrm{e}^{2c_1\sqrt{n}} u^n$ have, near the index $n\simeq |c_1|^2/\varepsilon^2$ where their modulus is maximal, phases that vary slowly, and their sum grows as $\exp( |c_1| \, \mathrm{Re}\,c_1/\varepsilon )$, which is the growth of $\mathrm{e}^{-2\mathrm{i}\omega r}$ along this half-line.
+In Sec.~\ref{s:rin:computer}, we check that the zeros of the continued fraction (\ref{e:rin:Leaver_cf}) coincide, to 26 digits, with the zeros of the Wronskian (\ref{e:rin:Wronskian}) computed independently, for modes of various spin weights and overtone numbers, and that the relation (\ref{e:rin:in_up}) holds at a quasinormal frequency. This relation will be used in Sec.~\fwdref{s:rin:excitation}{9.6}.
+
+As in the Schwarzschild case, (\ref{e:rin:Leaver_cf}) is equivalent to its \emph{inversions}: for any $n\geq 1$ such that $d_k\neq 0$ for $k\leq n$,
+\be \label{e:rin:Leaver_cf_inv}
+    \beta_n - \cfrac{\alpha_{n-1}\gamma_n}{\beta_{n-1} - \cfrac{\alpha_{n-2}\gamma_{n-1}}{\beta_{n-2} - \cdots - \cfrac{\alpha_0\gamma_1}{\beta_0}}} = \cfrac{\alpha_n\gamma_{n+1}}{\beta_{n+1} - \cfrac{\alpha_{n+1}\gamma_{n+2}}{\beta_{n+2} - \cdots}} ,
+\ee
+which expresses that the ratio $d_{n+1}/d_n$ computed from the relations (\ref{e:rin:Leaver_rec}) of indices $0$ to $n$ is equal to that of the minimal solution.
+
+\subsection{Numerical implementation} \label{s:rin:algorithm}
+
+A quasinormal pair $(\omega,A)$ is thus a solution of the system formed by the radial equation (\ref{e:rin:Leaver_cf}), in which $\lambda = A - 2a\mm\omega + a^2\omega^2$, and by the angular equation (\ref{e:ode:Leaver_cf}) with the coefficients (\ref{e:teu:Leaver_coef}), in which $c = a\omega$: \emph{two equations for two complex unknowns}. We solve it as follows (module \texttt{kerr\_qnm.py}, Sec.~\ref{s:rin:computer}).
+\begin{itemize}
+\item \emph{Radial continued fraction.} Let $\varrho_n := d_{n+1}/d_n$. For the minimal solution, the recurrence relation gives $\varrho_n = - \gamma_{n+1}/( \beta_{n+1} + \alpha_{n+1} \varrho_{n+1} )$; starting from a large index $N$, where $\varrho_N$ is replaced by its asymptotic value $1 - c_1/\sqrt{N} + c_2/N$ [Eqs.~(\ref{e:rin:c1_c2_Kerr})-(\ref{e:rin:c1})], this relation is iterated downwards to the index $n$ of the inversion.
+The backward recurrence is stable for the minimal solution, and the error made at the index $N$ is damped. On the other side, $\varrho_0 = -\beta_0/\alpha_0$ and $\varrho_k = - ( \beta_k + \gamma_k/\varrho_{k-1} )/\alpha_k$ are computed upwards to $k=n$. The equation to be solved is the equality of the two values of $\varrho_n$, which is (\ref{e:rin:Leaver_cf_inv}) [or (\ref{e:rin:Leaver_cf}) for $n=0$].
+As observed by Leaver, the $n$-th inversion is the form best suited to the $n$-th overtone.
+The error made at the index $N$ is damped as $\exp[ -4 ( \mathrm{Re}\,c_1 ) \sqrt{N} ]$, which is the order of magnitude of the ratio $d_N^-/d_N^+$ of the minimal solution to the dominant ones: an error on the ratio $\varrho_N$ amounts to adding to $( d_n^- )$ a multiple of $( d_n^+ )$ of relative size $d_N^-/d_N^+$ at the index $N$, which is negligible at the indices $n\ll N$. The index $N$ must therefore be large when $\mathrm{Re}\,c_1$ is small, i.e., by (\ref{e:rin:c1_c2_Kerr}), when $\omega$ is close to the negative imaginary axis (high overtones) or when $a$ is close to $m$ ($\mathfrak{d}\to 0$):
+we take $N = \max\{ 2000, ( 11/\mathrm{Re}\,c_1 )^2 \}$ in double-precision arithmetic, which makes the damping factor smaller than $10^{-19}$; the frequencies are then obtained with an accuracy better than $10^{-11}/m$.
+For most of the tabulated frequencies, $N = 2000$ would suffice, but not for all: for the scalar mode $\ell=\mm=0$ at $a = 0.999\,m$, for which $\mathrm{Re}\,c_1 = 0.069$, a truncation at $N = 2000$ leaves an error of $4\times 10^{-10}/m$, and for the overtone $n=5$ of the mode $\ell=\mm=2$ at $a = 0.9999\,m$ ($\mathrm{Re}\,c_1 = 0.067$) an error of $2\times 10^{-6}/m$; the rule above gives $N\simeq 2.6\times 10^4$ in both cases.
+\item \emph{Angular eigenvalue.} For a given $\omega$, the eigenvalues $A$ are computed as the eigenvalues of the matrix of the angular operator in the basis of the eigenfunctions for $c=0$ (truncated to $40$ functions), which is a complex symmetric matrix for complex $c$; the eigenvalue that is followed is the one closest to its previous value. In multi-precision arithmetic, it is refined by solving the angular continued-fraction equation.
+\item \emph{Root.} The radial equation, in which $A$ is the function of $\omega$ so defined, is solved by the secant method (or by Muller's method in multi-precision).
+\item \emph{Continuation.} Starting from the Schwarzschild frequency $\omega_{\ell n}$ at $a=0$, the frequency $\omega_{\ell\mm n}(a)$ is followed by increasing $a$ by small steps, the initial guess being extrapolated from the three previous values.
+The step is reduced whenever the root found differs from the extrapolated value by more than $2\times 10^{-4}/m$: this precaution prevents the algorithm from jumping to a neighbouring overtone, which would otherwise happen near the extremal limit, where the frequencies of the overtones come close to each other.
+\end{itemize}
+
+\subsection{The spectrum} \label{s:rin:spectrum}
+
+\begin{table}
+\centerline{\small\begin{tabular}{|c|c|c|c|}
+\hline
+$a/m$ & $m\,\omega_{220}$ & $m\,\omega_{221}$ & $m\,\omega_{222}$ \\
+\hline
+\tabinput{gen/rin_table_22n.tex}\end{tabular}}
+\caption[]{\label{t:rin:22n} \small
+Quasinormal frequencies of the gravitational perturbations ($s=\pm 2$) of the Kerr black hole for $\ell=\mm=2$: fundamental mode and first two overtones, computed by Leaver's method.}
+\end{table}
+
+\begin{table}
+\centerline{\footnotesize\begin{tabular}{|c|c|c|c|c|}
+\hline
+$a/m$ & $m\,\omega_{210}$ & $m\,\omega_{200}$ & $m\,\omega_{2\,-1\,0}$ & $m\,\omega_{2\,-2\,0}$ \\
+\hline
+\tabinput{gen/rin_table_l2.tex}\end{tabular}}
+\caption[]{\label{t:rin:l2} \small
+Quasinormal frequencies of the gravitational perturbations for $\ell=2$ and $n=0$: modes $\mm = 1$, $0$, $-1$ and $-2$ (the mode $\mm=2$ is in Table~\ref{t:rin:22n}).}
+\end{table}
+
+\begin{table}
+\centerline{\small\begin{tabular}{|c|c|c|c|}
+\hline
+$a/m$ & $m\,\omega_{330}$ & $m\,\omega_{320}$ & $m\,\omega_{440}$ \\
+\hline
+\tabinput{gen/rin_table_l34.tex}\end{tabular}}
+\caption[]{\label{t:rin:l34} \small
+Quasinormal frequencies of the gravitational perturbations: fundamental modes $(\ell,\mm) = (3,3)$, $(3,2)$ and $(4,4)$.}
+\end{table}
+
+\begin{table}
+\centerline{\footnotesize\begin{tabular}{|c|c|c|c|c|}
+\hline
+$a/m$ & $s=0$, $\ell=\mm=0$ & $s=0$, $\ell=\mm=1$ & $s=0$, $\ell=\mm=2$ & $s=\pm 1$, $\ell=\mm=1$ \\
+\hline
+\tabinput{gen/rin_table_s01.tex}\end{tabular}}
+\caption[]{\label{t:rin:s01} \small
+Quasinormal frequencies $m\,\omega$ of the fundamental modes ($n=0$) of the scalar field ($s=0$) and of the electromagnetic field ($s=\pm 1$) on the Kerr spacetime.}
+\end{table}
+
+The results are presented in Tables~\ref{t:rin:22n} to \ref{t:rin:s01} and in Figs.~\ref{f:rin:l2} and \ref{f:rin:overtones}. They agree with the published values \cite{BertiCS09,CookZ14}; a systematic comparison with the public code of Ref.~\cite{Stein19} is reported in Sec.~\ref{s:rin:computer}. As explained in Sec.~\ref{s:rin:properties}, only the frequencies with a positive real part are given; those with a negative real part are obtained by $(\omega,\mm)\mapsto(-\bar\omega,-\mm)$.
+
+\begin{figure}
+\centerline{\begin{tikzpicture}[xscale=14, yscale=62]
+\draw[->] (0.26,-0.095) -- (1.045,-0.095) node[right] {$m\,\mathrm{Re}\,\omega$};
+\draw[->] (0.27,-0.0965) -- (0.27,0.006) node[right] {$m\,\mathrm{Im}\,\omega$};
+\foreach \x in {0.3,0.4,0.5,0.6,0.7,0.8,0.9,1.0} {\draw (\x,-0.095) -- (\x,-0.0962) node[below] {\small $\x$};}
+\foreach \y in {-0.08,-0.06,-0.04,-0.02,0} {\draw (0.27,\y) -- (0.2655,\y) node[left] {\small $\y$};}
+\draw[dotted] (0.27,0) -- (1.02,0);
+\input{gen/rin_fig_l2}
+\node[blue] at (0.292,-0.0838) {\small $-2$};
+\node[blue!60!green] at (0.335,-0.0790) {\small $-1$};
+\node at (0.440,-0.0690) {\small $0$};
+\node[orange!90!black] at (0.602,-0.0400) {\small $1$};
+\node[red] at (0.770,-0.0280) {\small $\mm=2$};
+\end{tikzpicture}}
+\caption[]{\label{f:rin:l2} \small
+Fundamental quadrupolar modes of the gravitational perturbations ($\ell=2$, $n=0$): trajectories of the quasinormal frequencies $\omega_{2\mm 0}$, $\mm = -2,\ldots,2$, in the complex plane, when $a/m$ increases from $0$ (large black dot) to $0.9999$. The small dots mark $a/m = 0.5$, $0.9$, $0.99$ and $0.999$.
+The frequency of the mode $\mm=2$ tends to $\mm\Omega_{\Hor} = 1/m$, on the real axis, when $a\to m$.}
+\end{figure}
+
+\paragraph{Fundamental modes.} The five modes $\ell=2$, $n=0$ start, at $a=0$, from the Schwarzschild frequency (\ref{e:qnm:omega_220}), with the equidistant splitting (\ref{e:rin:slow}); the expansion to second order in $a$ of Sec.~\ref{s:rin:slow} is accurate to $0.4\%$ for $\mm=2$ and $a = 0.3\,m$. For larger $a$, their behaviours differ considerably (Fig.~\ref{f:rin:l2}).
+\begin{itemize}
+\item \emph{The mode $\mm=2$.} Its frequency increases and its damping rate decreases, both monotonically, slowly at first, then rapidly when $a$ approaches $m$: $m\,\omega_{220} = 0.5326 - 0.0808\,\mathrm{i}$ for $a = 0.7\,m$, $0.6716 - 0.0649\,\mathrm{i}$ for $a = 0.9\,m$, $0.8709 - 0.0294\,\mathrm{i}$ for $a = 0.99\,m$ and $0.9857 - 0.0035\,\mathrm{i}$ for $a = 0.9999\,m$.
+When $a\to m$, the frequency tends to the real number $1/m$, which is $\mm\Omega_{\Hor}$ for the extremal black hole [$\Omega_{\Hor} = 1/(2m)$]: \emph{the mode becomes a long-lived oscillation at the superradiance threshold, which co-rotates with the horizon}.
+The quality factor $\mathrm{Re}\,\omega/( 2 | \mathrm{Im}\,\omega | )$, which is $2.1$ for the Schwarzschild black hole, reaches $3.3$ for $a = 0.7\,m$, $5.2$ for $a = 0.9\,m$, $15$ for $a = 0.99\,m$ and $45$ for $a = 0.999\,m$. The convergence to the limit is slow: in Table~\ref{t:rin:22n}, $1 - m\,\mathrm{Re}\,\omega$ and $m\,|\mathrm{Im}\,\omega|$ decrease approximately as $( 1 - a/m )^{1/2}$.
+The modes $\ell=\mm=3$ and $\ell=\mm=4$ behave in the same way, with the limits $3/(2m)$ and $2/m$ (Table~\ref{t:rin:l34}), as well as the scalar mode $\ell=\mm=2$ (Table~\ref{t:rin:s01}).
+For all these modes, the damping rate becomes proportional to the surface gravity $\kappa$ of the black hole, which tends to zero as $( 1-a/m )^{1/2}$: for $1-a/m = 10^{-6}$, $\mathrm{Im}\,\omega/\kappa = -0.500$ for the three gravitational modes and $-0.502$ for the scalar one.
+The scalar mode $\ell=\mm=1$ also tends to $\mm\Omega_{\Hor}$, but in a different way: its frequency $\mathrm{Re}\,\omega$ approaches $1/(2m)$ from above (Table~\ref{t:rin:s01}), and its damping rate is $1.17\,\kappa$ instead of $\kappa/2$.
+For the electromagnetic mode $\ell=\mm=1$, the ratio $-\mathrm{Im}\,\omega/\kappa$ is still drifting at these values of $a$ ($0.55$, $0.53$ and $0.50$ for $1-a/m = 10^{-4}$, $10^{-5}$ and $10^{-6}$).
+\item \emph{The mode $\mm=1$.} Its frequency increases and its damping decreases, but both remain finite in the limit: $m\,\omega_{210} = 0.5814 - 0.0383\,\mathrm{i}$ for $a = 0.9999\,m$, a frequency that lies above $\mm\Omega_{\Hor} = 0.5/m$. Its first overtone also has a finite limit [$m\,\omega_{211} = 0.5389 - 0.1187\,\mathrm{i}$ for $a = 0.9999\,m$], although its frequency $\mathrm{Re}\,\omega$ passes through a maximum near $a = 0.987\,m$. The mode $(\ell,\mm) = (3,2)$ of Table~\ref{t:rin:l34} has a finite limit too: its frequency tends to $( 1.0286 - 0.0186\,\mathrm{i} )/m$, above $\mm\Omega_{\Hor} = 1/m$.
+But this is not true of all the modes with $\mm=1$: the overtones $n = 2,\ldots,7$ of $(\ell,\mm) = (2,1)$, which we have followed, do converge to $\mm\Omega_{\Hor}$ [for $a = 0.9999\,m$, $m\,\omega_{21n} = 0.5003 - 0.0171\,\mathrm{i}$, $0.5005 - 0.0242\,\mathrm{i}$ and $0.5006 - 0.0313\,\mathrm{i}$ for $n = 2$, $3$ and $4$, with a spacing close to $\kappa = 0.0070/m$].
+Two families thus coexist near the extremal limit: the \defin{damped modes}\index{damped modes}, whose damping rate has a non-zero limit, and the \defin{zero-damped modes}\index{zero-damped modes}, whose frequencies accumulate at $\mm\Omega_{\Hor}$.
+According to Ref.~\cite{YangZZNBC13}, the zero-damped modes exist for all $\ell$ and all $\mm\geq 0$, and the damped modes for $\mm<0$ and, according to a criterion obtained in the eikonal approximation, for $0\leq\mm/(\ell+1/2)\lesssim 0.74$.
+\item \emph{The modes $\mm\leq 0$.} They are much less sensitive to the rotation. For $\mm=0$, the frequency increases by $14\%$ and the damping rate decreases by $19\%$ between $a=0$ and $a = 0.9999\,m$. For the counter-rotating modes $\mm=-1$ and $\mm=-2$, the frequency decreases by $8\%$ and $22\%$ respectively, and the damping rate varies by less than $7\%$.
+\end{itemize}
+The limit $a\to m$ is studied in Sec.~\fwdref{s:rin:extremal}{9.5}; the dependence on $\ell$ and $\mm$ for large $\ell$ is explained in Sec.~\fwdref{s:rin:eikonal}{9.4} in terms of the null geodesics of the Kerr spacetime.
+For a given $(\ell,\mm)$, the dependence on the spin weight decreases when $\ell$ increases, as for the Schwarzschild black hole, and when $a\to m$: for $\ell=\mm=2$, the frequency $\mathrm{Re}\,\omega$ of the scalar mode (Table~\ref{t:rin:s01}) exceeds that of the gravitational mode by $29\%$ for $a=0$, by $23\%$ for $a = 0.7\,m$ and by $2\%$ for $a = 0.999\,m$.
+For the scalar mode $\ell=\mm=0$, the frequency varies by less than $4\%$ and the damping rate decreases by $15\%$ between $a=0$ and $a = 0.999\,m$.
+
+\begin{figure}
+\centerline{\begin{tikzpicture}[xscale=11.5, yscale=4.6]
+\draw[->] (-0.02,0) -- (1.09,0) node[right] {$m\,\mathrm{Re}\,\omega$};
+\draw[->] (0,-1.78) -- (0,0.09) node[above] {$m\,\mathrm{Im}\,\omega$};
+\foreach \x in {0.2,0.4,0.6,0.8,1.0} {\draw (\x,0) -- (\x,0.02) node[above] {\small $\x$};}
+\foreach \y in {-1.6,-1.4,-1.2,-1.0,-0.8,-0.6,-0.4,-0.2} {\draw (0,\y) -- (-0.01,\y) node[left] {\small $\y$};}
+\input{gen/rin_fig_overtones}
+\end{tikzpicture}}
+\caption[]{\label{f:rin:overtones} \small
+Overtones of the gravitational perturbations for $\ell=\mm=2$: trajectories of the quasinormal frequencies $\omega_{22n}$, $n=0,\ldots,7$, in the complex plane, when $a/m$ increases from $0$ (filled dots, labelled by $n$) to $0.9999$; the open dots mark $a/m = 0.5$, $0.9$ and $0.99$.
+All the trajectories converge to the point $1/m$ of the real axis, except that of the overtone $n=5$, which turns back near $a = 0.9\,m$ and ends at $m\,\omega = 0.5035 - 0.7074\,\mathrm{i}$.}
+\end{figure}
+
+\paragraph{Overtones.} The overtones of the mode $\ell=\mm=2$ are shown in Fig.~\ref{f:rin:overtones}. At $a=0$, they are the frequencies of Chap.~\ref{s:qnm}, whose damping rates increase with $n$ by steps that grow from $0.19/m$ to $0.26/m$. When $a$ increases, the frequencies $\omega_{22n}$ move towards the right and towards the real axis, and, when $a\to m$, \emph{they all converge to the same point $\mm\Omega_{\Hor} = 1/m$} --- with one exception.
+Close to the limit, their real parts coincide and their imaginary parts are in the ratios $1:3:5:7:9$: for $a = 0.9999\,m$, $m\,\omega_{22n} = 0.98567 - 0.003469\,(2n+1)\,\mathrm{i}$ for $n=0,\ldots,4$, to within $10^{-5}$.
+These are zero-damped modes: an infinite number of quasinormal frequencies thus accumulate at the threshold frequency of the extremal black hole, a phenomenon predicted by Detweiler \cite{Detwe80b} from an analytic study of the limit $a\to m$, which we shall analyse in Sec.~\fwdref{s:rin:extremal}{9.5}.
+
+The exception is the overtone $n=5$, whose peculiar behaviour was first noticed by Onozawa \cite{Onoza97} (see also Ref.~\cite{CookZ14}): its trajectory separates from the others for $a\simeq 0.9\,m$, turns back and ends, for $a\to m$, at the frequency $m\,\omega = 0.5035 - 0.7074\,\mathrm{i}$, far from the accumulation point.
+It is a damped mode (although $\mm/(\ell+1/2) = 0.8$ exceeds the bound quoted above, which is an eikonal estimate); the value obtained here for $1-a/m = 10^{-6}$, $m\,\omega = 0.503460 - 0.707399\,\mathrm{i}$, coincides to six digits with the frequency computed directly for the extremal black hole in the recent work \cite{ChenZCJ26}. The overtones $n=6$ and $n=7$ take the places left vacant: for $a = 0.9999\,m$, their imaginary parts are $11$ and $13$ times that of the fundamental mode.
+The trajectories of the overtones $n=5$ and $n=6$ come close to each other: the distance between $\omega_{225}$ and $\omega_{226}$ at the same $a$ has a minimum $0.067/m$ for $a = 0.897\,m$. This is an \emph{avoided crossing}: the two frequencies, continued analytically to complex values of the parameter, coincide for $a = ( 0.8977 + 0.0086\,\mathrm{i} )\,m$, where $m\,\omega = 0.5529 - 0.7561\,\mathrm{i}$ (Sec.~\ref{s:rin:computer}). Such a point, where two eigenvalues and the corresponding eigenfunctions merge, is called an \defin{exceptional point}\index{exceptional point} (not to be confused with the exceptional frequencies of Sec.~\ref{s:rin:horizon}); the real values of $a$ pass close to it, and the two modes exchange their roles there.
+The phenomenon, which is generic for the eigenvalues of a non-self-adjoint problem depending on a parameter, has been analysed in Ref.~\cite{Motoh25}; it is accompanied by a strong enhancement of the amplitudes with which the two modes are excited (Sec.~\fwdref{s:rin:excitation}{9.6}).
+Other anomalies of this kind occur in the spectrum, for higher overtones and for other values of $(\ell,\mm)$ \cite{CookZ14,BertiCC26}; they limit the validity of the labelling of the modes by continuity from $a=0$, which we have followed here, but they do not concern the least damped modes, which are the ones of interest for the observations.
+
+\paragraph{Orders of magnitude.} For a black hole of mass $M$, $m = GM/c^3 = 4.9255\;\mu{\rm s}\times( M/M_\odot )$. The oscillation frequency $f = \mathrm{Re}\,\omega/(2\pi)$ and the damping time $\tau = 1/|\mathrm{Im}\,\omega|$ of the mode $(\ell,\mm,n) = (2,2,0)$ are, for $a = 0.7\,m$,
+\be \label{e:rin:f_tau}
+    f_{220} = 17.21\;{\rm kHz} \left( \frac{M_\odot}{M} \right) , \qquad \tau_{220} = 60.96\;\mu{\rm s} \left( \frac{M}{M_\odot} \right) \qquad ( a = 0.7\,m ) ,
+\ee
+to be compared with $12.07\;{\rm kHz}$ and $55.4\;\mu{\rm s}$ for $a=0$ (Sec.~\ref{s:qnm:results}). For the same black hole, the first overtone has almost the same frequency, $f_{221} = 16.84\;{\rm kHz}\,( M_\odot/M )$, and a damping time three times shorter, $\tau_{221} = 20.17\;\mu{\rm s}\,( M/M_\odot )$;
+the mode $(3,3,0)$ has $f_{330} = 27.26\;{\rm kHz}\,( M_\odot/M )$ and $\tau_{330} = 59.45\;\mu{\rm s}\,( M/M_\odot )$. These numbers are the basis of black-hole spectroscopy, to which we shall return at the end of this chapter.
+
+\begin{notation}
+In this section, $\mathfrak{d} = r_+-r_-$, $x_\pm = r-r_\pm$ and $u = x_+/x_-$ is Leaver's variable (not a retarded time); $p$ and $\sigma$ are the exponents of the prefactor $\mathsf{P}$ of (\ref{e:rin:Leaver_series}) ($p$ is not a point of the complex plane as in Sec.~\ref{s:rin:recessive}), $\mathsf{L} = \mathsf{P}'/\mathsf{P}$; $y(u)$ is the sum of Leaver's series, $d_n$ its coefficients and $\varrho_n = d_{n+1}/d_n$;
+$\alpha_n$, $\beta_n$, $\gamma_n$ are the coefficients (\ref{e:rin:Leaver_coef}) of the radial recurrence relation (those of the angular one are given by (\ref{e:teu:Leaver_coef})), $\alpha'$, $\beta'$, $\gamma'$ the coefficients of $n$ in their expansions, and $B_0$, $B_1$, $B_2$, $C_0$, $C_1$ the constants (\ref{e:rin:Leaver_BC}); $c_1$, $c_2$, $c_3$ are the constants of (\ref{e:rin:ratio_ansatz}), given by (\ref{e:rin:c1_c2_Kerr})-(\ref{e:rin:c1}) for Leaver's recurrence (not the coefficients $c_n$ of Sec.~\ref{s:rin:recessive}, nor $c = a\omega$, nor the constants $c^{\rm L}_0,\ldots,c^{\rm L}_4$ of Leaver's article), and $x = n^{-1/2}$ in the proof of Lemma~\ref{p:rin:ratio};
+the constant $C_1$ of (\ref{e:rin:Leaver_BC}) is not that of (\ref{e:rin:constants}); $K_\pm = K(r_\pm)$ and $q_\pm = K_\pm/\mathfrak{d}$; $\mathcal{V}$ and $\mathcal{C}$ are the coefficients of the radial equation and of (\ref{e:rin:eq_y_r}), $\mathsf{w}$ and $\mathsf{v}$ two auxiliary constants;
+$L_n^{(\alpha)}(z)$ are the Laguerre polynomials (here $\alpha$ is their parameter and $z$ their variable);
+in Lemma~\ref{p:rin:apriori}, $w(\tau)$ is the solution along a ray of direction $\vartheta$ (any real number), $\omega_\vartheta = \omega\mathrm{e}^{\mathrm{i}\vartheta}$, $c_Q$ and $b_Q$ are the constants (\ref{e:rin:def_cQ}), $\xi$ and $\hat\xi$ two auxiliary functions;
+in the proof of Property~\ref{p:rin:Leaver}, $C_{\rm up}$ is the factor between $R$ and $R^{\rm up}_\omega$, $C$, $C_\flat$, $C_\sharp$, $\mathsf{C}_1,\ldots,\mathsf{C}_4$, $M$ are constants, $(\vartheta_a,\vartheta_b)$ is the interval $\mathsf{I}(\omega)$, of length $\mathfrak{l}$ and of middle $\vartheta_0$, $b$, $J$, $\mathsf{b}$ are exponents, $\varepsilon$ and $\varepsilon_0$ small positive numbers;
+$N$ is the index at which the continued fraction is truncated; $f$ and $\tau$ are the frequency and the damping time of a mode of a black hole of mass $M$ (in the lemma, $\tau$ is the abscissa along a ray).
+\end{notation}
+
 \section{Computer algebra checks} \label{s:rin:computer}
 
 The computations of this chapter are checked by the following scripts, which are available in the directory \texttt{sage} of the repository of this book.
@@ -713,6 +1212,28 @@ and by continuing the solution inwards along the half-line by Taylor series (the
 \item the simple pole of the coefficient of $( r-r_+ )^N$ of $R^{\Hor,{\rm in}}$ at an exceptional frequency (\ref{e:rin:exceptional}).
 \end{itemize}
 
+\paragraph{Section~\ref{s:rin:Leaver}.} The script \texttt{rin\_check2.py} (about four minutes) checks the results of Sec.~\ref{s:rin:Leaver} and produces its tables and figures.
+\emph{Symbolic part:} the derivation of (\ref{e:rin:Leaver_ODE}) --- the terms in $y''$ and $y'$, the fact that $\mathcal{C}$ is a polynomial of degree one in $u$, the intermediate and final expressions of $C_0$ and $C_1$, the identities used in the proof ---, the coefficients (\ref{e:rin:Leaver_coef}) and their agreement with those of Leaver's article in the units $2m=1$; Lemma~\ref{p:rin:ratio} (expansion in powers of $n^{-1/2}$ with symbolic coefficients) and (\ref{e:rin:c1_c2_Kerr}); the identification of the generating function of Remark~\ref{r:rin:Laguerre} of Sec.~\ref{s:rin:coefficients}.
+\emph{Numerical part} (34 digits):
+\begin{itemize}
+\item the identity (\ref{e:rin:Leaver_series}), the left-hand side being computed by the Frobenius series in powers of $r-r_+$ (five sets of parameters with $s = -2,\ldots,2$, two points each: relative differences below $10^{-30}$);
+\item the behaviour (\ref{e:rin:c1_c2_Kerr}) of the coefficients: for a generic frequency, $d_{n+1}/d_n - ( 1 + c_1/\sqrt{n} + c_2/n ) = O( n^{-3/2} )$ and $d_n n^{-s+3/4+2\mathrm{i}m\omega} \mathrm{e}^{-2c_1\sqrt{n}}$ tends to a constant ($n$ up to $4000$); for the quasinormal frequency (\ref{e:rin:omega_220}), the ratios of the minimal solution, computed by the backward recurrence from $n = 40\,000$, obey the same relation with $-c_1$, and $|d_{400}| = 1.3\times 10^{-21}$, against $2\times 10^{6}$ for a generic frequency;
+\item the generating function and Perron's formula for the Laguerre polynomials with the complex parameters of that remark (relative error $0.18$ at $n=1000$, halved at $n=4000$), and the fact that $d_n/L_n^{(\alpha)}(z)$ tends to a constant for a generic frequency;
+\item Leaver's criterion: for eight modes ($s = -2$, $-1$, $0$ and $2$; $n$ up to $5$; $a/m$ between $0.5$ and $0.95$), the zeros of the continued fraction (\ref{e:rin:Leaver_cf_inv}), computed with 30 digits, coincide with the zeros of the Wronskian (\ref{e:rin:Wronskian}) computed by the method of Sec.~\ref{s:rin:def}, the largest difference being $6\times 10^{-27}$;
+\item the a priori bound (\ref{e:rin:apriori}), for the function $Q$ of the Teukolsky equation with $a = 0.7\,m$, $r_1 = 6\,m$ and three sets of parameters [$s=-2$, $m\,\omega = 0.5 - 0.1\,\mathrm{i}$; $s=0$, $m\,\omega = 0.5 + 0.3\,\mathrm{i}$; $s=2$, $m\,\omega = -0.6 - 0.2\,\mathrm{i}$; $b_Q = 7.0$, $3.9$ and $5.5$ respectively]:
+along seven rays with $|\vartheta|\leq\pi/2$ and for two solutions, the ratio of the left-hand side to the right-hand side, evaluated at eight abscissae between $|r| = 6.2\,m$ and $80\,m$, never exceeds $0.62$ (the bound is far from optimal at large $|r|$, but only its form matters);
+\item at the quasinormal pair (\ref{e:rin:omega_220}): $|y|\leq 1.9$ on the unit circle, $y(1) = \sum_n d_n = 0.3113 - 0.1132\,\mathrm{i}$, and the relation (\ref{e:rin:in_up}) between $R^{\Hor,{\rm in}}$ and $R^{\rm up}_\omega$, the latter being computed along a complex half-line as in Sec.~\ref{s:rin:def}, holds to $10^{-18}$ at least;
+\item the double-precision implementation used for the tables and the figures: for five modes with $\mathrm{Re}\,c_1\geq 0.3$, insensitivity to the truncation index $N$ ($500$, $2000$, $8000$, or the adaptive value) and agreement with the 30-digit computations to $2\times 10^{-12}$; for the three modes $(\ell,\mm,n) = (2,2,7)$ at $a=0$, $(2,2,5)$ at $a = 0.9999\,m$ and the scalar mode $(0,0,0)$ at $a = 0.999\,m$, for which $\mathrm{Re}\,c_1\simeq 0.07$,
+the errors of the truncations at $N = 500$, $2000$ and $8000$ are $1.5\times 10^{-6}$, $6\times 10^{-10}$, $10^{-15}$ for the first, $9\times 10^{-4}$, $2\times 10^{-6}$, $7\times 10^{-12}$ for the second and $8\times 10^{-7}$, $4\times 10^{-10}$, $10^{-13}$ for the third, in agreement with the damping factor $\exp[ -4 ( \mathrm{Re}\,c_1 ) \sqrt{N} ]$, and the adaptive rule of Sec.~\ref{s:rin:algorithm} gives the converged values; agreement with 30-digit computations to $5\times 10^{-12}$ on a sample of the tabulated values;
+\item the statements of Sec.~\ref{s:rin:spectrum}: monotonic variation of $\omega_{220}$, quality factors, values for $a = 0.9999\,m$, ratios $1:3:5:7:9:11:13$ of the imaginary parts of the overtones $n = 0,\ldots,4,6,7$ of the mode $\ell=\mm=2$, limit of the overtone $n=5$, minimal distance between the overtones $5$ and $6$; the steps of the damping rates at $a=0$; the overtones $n\leq 7$ of the mode $(\ell,\mm) = (2,1)$ for $a = 0.9999\,m$ and the maximum of $\mathrm{Re}\,\omega_{211}$;
+the values of $( \omega - \mm\Omega_{\Hor} )/\kappa$ for $1-a/m = 10^{-5}$ and $10^{-6}$, the frequencies being followed up to $a = ( 1 - 10^{-6} )\,m$ with a tolerance proportional to $\kappa$, so as not to jump from one overtone to the next; the limits of the damped modes $(2,1,0)$, $(3,2,0)$ and $(2,2,5)$, the first and the last of which agree to $10^{-6}$ with the values given for $a=m$ in Ref.~\cite{ChenZCJ26};
+\item the exceptional point: the two frequencies $\omega_{225}$ and $\omega_{226}$ are followed for complex values of $a$, and the zero of the analytic function $( \omega_{225} - \omega_{226} )^2$ of $a$ is located by a contour integral on a circle of radius $0.003\,m$: $a = ( 0.89767 + 0.00863\,\mathrm{i} )\,m$.
+\end{itemize}
+
+\paragraph{Comparison with a public code.} The $175$ frequencies of Tables~\ref{t:rin:22n} to \ref{t:rin:s01} have been compared with those returned by the Python package \texttt{qnm} \cite{Stein19}, which combines Leaver's method for the radial equation with the spectral method of Ref.~\cite{CookZ14} for the angular equation (script \texttt{rin\_compare\_qnm.py}; this comparison requires that package and is not part of the checks above).
+The package was used without its precomputed tables, the frequencies being then computed on the fly, by continuation in $a$. All the digits agree for $173$ entries. The two others are the overtones $n=1$ and $n=2$ of the mode $\ell=\mm=2$ at $a = 0.999\,m$,
+for which the package, used in this way, returns the frequencies that we find for $n=2$ and $n=3$: its continuation skips one overtone between $a = 0.995\,m$ and $a = 0.999\,m$, where the overtones are separated by $\kappa = 0.021/m$ only. A continuation by steps of $10^{-5}\,m$ confirms the values of Table~\ref{t:rin:22n}, for which $-\mathrm{Im}\,\omega/\kappa = 0.49$, $1.48$ and $2.46$ for $n = 0$, $1$ and $2$.
+This illustrates the care required by the labelling of the modes near the extremal limit.
 
 \section{Going further}
 
