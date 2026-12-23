@@ -18,7 +18,7 @@ Volume 2, Chapter 8 (sup), Section "The extremal Kerr black hole": checks.
     identities for a/m = 1, 0.999, 0.9; non-decay of Y Phi and linear growth of Y^2 Phi for a = m; data supported
     away from the horizon; convergence test; similarity profile near the horizon.  Produces gen/sup_aretakis_fig.tex and gen/sup_aretakis_table.tex.
 
-Run:  python3 sup_check9.py            (about 15 min on two cores; parts A and B alone, with the option --fast: a few seconds)
+Run:  python3 sup_check9.py            (about 15 min on two cores; part A and B1-B3 alone, with the option --fast: a few seconds)
 """
 import sys
 import time
@@ -339,7 +339,7 @@ if not FAST:
 
 # ======================================================================================================================
 if FAST:
-    print("ALL CHECKS OF PARTS A AND B PASSED  (%.0f s)" % (time.time() - T0))
+    print("ALL CHECKS OF PART A AND OF B1-B3 PASSED; B4 (radial solution at a = m) and part C were skipped  (%.0f s)" % (time.time() - T0))
     sys.exit(0)
 
 # ======================================================================================================================

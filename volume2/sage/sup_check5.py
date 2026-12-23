@@ -4,7 +4,7 @@
 Volume 2, Chapter 8 (sup), Section "Mode stability": checks of the proof of Whiting's theorem for the scalar field.
 
  A. symbolic checks (SymPy): equation obeyed by g; asymptotic exponents; kernel identity; equation obeyed by h and
-    the function W; positivity (function N, imaginary part of conj(omega) W); the case a = 0; the direct energy argument;
+    the coefficient U (named W in this script); positivity (function w of the text, named N here; imaginary part of conj(omega) U); the case a = 0; the direct energy argument;
  B. numerical check (mpmath) of the integral transform on a solution regular at the horizon, for a complex frequency
     (s = 0, -1, -2, 1);
  C. numerical check of the identity for Im(A conj(omega)) (angular equation with a complex frequency), s = 0, -1, -2.

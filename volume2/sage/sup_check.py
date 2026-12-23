@@ -5,7 +5,7 @@ Volume 2, Chapter 8 (sup), Section "Extraction of energy by waves: the mechanism
 
  1. inverse Kerr metric in advanced Kerr coordinates, determinant, gradient of r, chi null on the horizon, area element;
  2. scalar field: P^r - Omega_H M^r on the horizon; helical symmetry: omega M^r = m_az P^r;
- 3. electromagnetic field: T(chi,chi) = g(e,e)/(4 pi) >= 0 on the horizon (random field tensors);
+ 3. electromagnetic field: T(chi,chi) = g(e,e)/mu_0 >= 0 on the horizon, computed with mu_0 = 4 pi (random field tensors);
  4. the step model.
 
 Run:  python3 sup_check.py      (about 30 s)
