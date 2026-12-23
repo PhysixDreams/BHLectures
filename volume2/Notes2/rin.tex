@@ -23,7 +23,8 @@ The chapter is organized as follows. In Sec.~\ref{s:rin:def}, we define the quas
 We then establish the first properties of the spectrum: its location, its symmetries, the fact that the spin weights $s$ and $-s$ have the same quasinormal frequencies, the Schwarzschild limit and the splitting of the frequencies at slow rotation.
 Section~\ref{s:rin:Leaver} presents Leaver's method: the series expansion of the horizon-regular solution, the three-term recurrence relation obeyed by its coefficients, the criterion that characterizes the quasinormal frequencies --- which we prove thanks to the results of Sec.~\ref{s:rin:def}, up to a classical theorem on the asymptotic behaviour of the solutions of recurrence relations ---, and the spectrum so obtained, for the gravitational, electromagnetic and scalar perturbations.
 Section~\ref{s:rin:eikonal} is devoted to the eikonal limit $\ell\to+\infty$, in which the quasinormal frequencies are determined by the spherical photon orbits of the Kerr spacetime: their real parts by the frequencies of the latitudinal oscillations and of the precession of these orbits, their imaginary parts by the Lyapunov exponent that measures their instability.
-The following sections, which are being written, will deal with the near-extremal limit of the spectrum, with the excitation of the modes and the content of a ringdown signal, with the nonlinear effects, and with black-hole spectroscopy.
+Section~\ref{s:rin:extremal} deals with the limit $a\to m$, in which an infinite number of quasinormal frequencies accumulate at the threshold frequency of superradiance: the frequencies of these zero-damped modes are obtained by matching, in the radial equation, a near-horizon region and a far region.
+The following sections, which are being written, will deal with the excitation of the modes and the content of a ringdown signal, with the nonlinear effects, and with black-hole spectroscopy.
 
 \begin{notation}
 We use the notations of Chap.~\ref{s:teu}. The Kerr black hole has the mass parameter $m$ and the spin parameter $a$, with $0\leq a<m$; $\Delta = r^2 - 2mr + a^2 = (r-r_+)(r-r_-)$, $r_\pm = m\pm ( m^2-a^2 )^{1/2}$; $\Omega_{\Hor} = a/(2mr_+)$ and $\kappa = (r_+-r_-)/(4mr_+)$ are the angular velocity and the surface gravity of the event horizon $\Hor$.
@@ -1637,7 +1638,7 @@ The orbits of the extremal black hole with $0\leq\mathfrak{q}<3m^2$ are thus the
     \omega_{\ell\mm n} \simeq \mm \, \Omega_{\Hor} - \mathrm{i} \left( n + \frac{1}{2} \right) \kappa \qquad ( a\to m ) :
 \ee
 these are the zero-damped modes of Sec.~\ref{s:rin:spectrum}, with the damping rates $\kappa/2$, $3\kappa/2$, $5\kappa/2$, \ldots\ observed there. For $\mu<\mu_{\rm c}$, on the contrary, $r_0$ and $\gamma_{\rm L}$ have limits different from $m$ and from zero (for $\mu = 0.7$, $r_0\to 1.1004\,m$ and $m\,\gamma_{\rm L}\to 0.0134$): the eikonal approximation describes damped modes.
-The value (\ref{e:rin:mu_c}) is the critical ratio $\mu_{\rm c}\simeq 0.74$ obtained in the eikonal limit by Yang \emph{et al.} \cite{YangZZNBC13} and quoted in Sec.~\ref{s:rin:spectrum}. It can be expressed in terms of the quantity $\delta^2 = \mm^2 - \lambda - ( s+1/2 )^2$ of Sec.~\ref{s:sup:numerical} [Eq.~(\ref{e:sup:delta_extremal})], which governs the behaviour of the solutions of the radial equation at the horizon of the extremal black hole at the threshold frequency:
+The value (\ref{e:rin:mu_c}) is the critical ratio $\mu_{\rm c}\simeq 0.74$ obtained in the eikonal limit by Hod \cite{Hod12b}, in the approximate closed form $[ ( 15-\sqrt{193} )/2 ]^{1/2} = 0.7442$, and by Yang \emph{et al.} \cite{YangZZNBC13}, and quoted in Sec.~\ref{s:rin:spectrum}. It can be expressed in terms of the quantity $\delta^2 = \mm^2 - \lambda - ( s+1/2 )^2$ of Sec.~\ref{s:sup:numerical} [Eq.~(\ref{e:sup:delta_extremal})], which governs the behaviour of the solutions of the radial equation at the horizon of the extremal black hole at the threshold frequency:
 by the dictionary (\ref{e:rin:dictionary}), $\lambda/\mm^2 = \mathscr{K}/L^2 = [ \mathfrak{q} + ( b-a )^2 ]/b^2 = ( \mathfrak{q} + m^2 )/( 4m^2 )$ for these orbits, so that $\lambda<\mm^2$, i.e. $\delta^2>0$ at leading order, iff $\mathfrak{q}<3m^2$, i.e. iff $\mu>\mu_{\rm c}$.
 The zero-damped modes with $\mu<\mu_{\rm c}$ found in Sec.~\ref{s:rin:spectrum}, which coexist with the damped ones, are not described by the present approximation, which is based on the maximum of the potential; the near-extremal regime is the subject of Sec.~\fwdref{s:rin:extremal}{9.5}.
 
@@ -1702,6 +1703,460 @@ $T_r$, $T_\th$, $\Phi_r$, $\Phi_\th$ the functions (\ref{e:rin:T_Phi}); $r_0$ is
 $\Lambda_\th$, $\Delta t$, $\Delta\ph$ are the increments of $\varsigma$, $t$, $\ph$ over a latitudinal period, $J_\th$ the latitudinal action, $I_2$ and $I_{-2}$ the integrals (\ref{e:rin:eik_integrals}); $\mathsf{K}$, $\mathsf{E}$, $\Pi$ are the complete elliptic integrals, of modulus $\mathsf{k}$ and characteristic $\mathsf{n}$; $p/p'$ is the ratio $\Omega_\th/\Omega_{\rm prec}$ of a closed orbit and $z$ an integer; $\xi = ( r_0-m )/( r_+-m )$ in the near-extremal limit; $\Omega_\th$, $\Omega_\ph$, $\Omega_{\rm prec}$, $\Omega_{\rm R}$ are the frequencies (\ref{e:rin:def_freq}) and (\ref{e:rin:eikonal}), $\gamma_{\rm L}$ the Lyapunov exponent (denoted by $\lambda_{\rm c}$ in Chap.~\ref{s:qnm} for $a=0$), $\Omega_{\rm c}^\pm$ the angular velocities of the circular photon orbits, $\mu_{\rm c}$ the critical ratio (\ref{e:rin:mu_c}); $\delta_{\rm R}$, $\delta_{\rm I}$ are the errors of the eikonal approximation ($\delta$ alone is the constant of the perturbed orbit, $\delta^2$ the quantity (\ref{e:sup:delta_extremal}), and $\delta E$, $\delta L$, $\delta\mathscr{K}$, $\delta J_\th$ are variations).
 \end{notation}
 
+\section{The near-extremal Kerr black hole} \label{s:rin:extremal}
+
+The numerical results of Sec.~\ref{s:rin:spectrum} have shown that, when $a\to m$, part of the spectrum behaves in a singular way: for the co-rotating modes, an infinite number of quasinormal frequencies accumulate at the threshold frequency $\mm\Omega_{\Hor}\to\mm/(2m)$ of superradiance, with damping rates proportional to the surface gravity $\kappa$ of the black hole, which tends to zero.
+In Sec.~\ref{s:rin:eikonal}, we have related this behaviour, for large $\ell$, to the spherical photon orbits that approach the horizon in the extremal limit.
+The purpose of the present section is to derive the frequencies of these \emph{zero-damped modes}\index{zero-damped modes} for any $\ell$, by an analysis of the radial equation in the limit $a\to m$.
+The result is simple: with the number $\delta$ of (\ref{e:sup:delta_extremal}), which governs the behaviour of the solutions at the horizon of the extremal black hole,
+\be \label{e:rin:ZDM_preview}
+    \omega_n \simeq \frac{\mm}{2m} - \kappa \left[ \delta + \mathrm{i} \left( n + \frac{1}{2} \right) \right] \qquad ( n = 0, 1, 2, \ldots; \ a\to m ) ,
+\ee
+$\delta$ being either real or purely imaginary.
+
+We shall use the method of \emph{matched asymptotic expansions}\index{matched asymptotic expansions}, which was introduced in this context by Starobinsky and Churilov \cite{StaroC74} and by Teukolsky and Press \cite{TeukoP74} to study the scattering of waves, and applied to the quasinormal modes by Detweiler\index[pers]{Detweiler, S.} \cite{Detwe80b}, who derived the condition (\ref{e:rin:matching}) below and inferred from it the accumulation of an infinite number of weakly damped modes at $\mm/(2m)$.
+Detweiler solved this condition in a regime that corresponds to $|q|\to\infty$ in our notations, so that his frequencies are not those of (\ref{e:rin:ZDM_preview}); the range of validity of his formula was discussed by Cardoso \cite{Cardo04}. The solutions with a bounded $q$, and the formula (\ref{e:rin:ZDM_preview}), for real and for imaginary $\delta$, are due to Hod\index[pers]{Hod, S.} \cite{Hod08};
+the coexistence of two families of modes near the extremal limit, zero-damped and damped, the correction to Hod's formula and the response of the black hole in the time domain were established by Yang \emph{et al.}\index[pers]{Yang, H.} \cite{YangZZNBC13,YangZZZBC13}.
+The radial equation is solved in two overlapping regions: close to the horizon, where it reduces to a hypergeometric equation, and far from it, where it reduces to the equation of the extremal black hole at the threshold frequency, which is a confluent hypergeometric equation; the comparison of the two solutions in the overlap region yields a condition on the frequency.
+
+As in Sec.~\ref{s:rin:eikonal}, the status of the results must be stated clearly. The two limiting equations, their solutions and the behaviour of these solutions in the overlap region are established rigorously (Properties~\ref{p:rin:near} and \ref{p:rin:far}), as well as the solutions of the resulting condition (Property~\ref{p:rin:ZDM});
+on the other hand, the matching itself --- the statement that the quasinormal frequencies are, in the limit, the solutions of this condition --- is a formal argument, which we do not justify\stated. We test it in detail against the frequencies computed by Leaver's method (Sec.~\ref{s:rin:ext_numerics}).
+Throughout the section, $\mm\geq 1$ and $\mathrm{Re}\,\omega>0$: the modes with $\mm\leq 0$ are discussed in Sec.~\ref{s:rin:ext_discussion}.
+
+\subsection{The two regions} \label{s:rin:ext_scales}
+
+\paragraph{Small parameter.} With $\mathfrak{d} = r_+-r_- = 2 ( m^2-a^2 )^{1/2}$ as in Sec.~\ref{s:rin:Leaver}, let
+\be \label{e:rin:def_sigma}
+    \encadre{ \sigma := \frac{\mathfrak{d}}{m} = 2 \left( 1 - \frac{a^2}{m^2} \right) ^{1/2} } , \quad\mbox{so that}\quad r_+ = m \left( 1 + \frac{\sigma}{2} \right) , \ \ \kappa = \frac{\sigma}{4r_+} , \ \ \frac{a}{m} = \left( 1 - \frac{\sigma^2}{4} \right) ^{1/2} .
+\ee
+The extremal limit is $\sigma\to 0$; note that $\sigma\simeq 2\sqrt{2} \, ( 1-a/m )^{1/2}$ tends to zero slowly: $\sigma = 2.8\times 10^{-3}$ for $1-a/m = 10^{-6}$.
+We measure the frequency from the threshold, in units of the surface gravity, by means of the quantity $q$ of (\ref{e:teu:q_k}):
+\be \label{e:rin:omega_q}
+    \omega = \mm\Omega_{\Hor} + 2\kappa \, q , \qquad q = \frac{k}{2\kappa} = \frac{K_+}{\mathfrak{d}} ,
+\ee
+and we look for quasinormal frequencies such that $q$ remains bounded when $\sigma\to 0$.
+Since $2r_+\Omega_{\Hor} = a/m$ and $4\kappa r_+ = \sigma$, we have
+\be \label{e:rin:two_rp_omega}
+    2r_+\omega = \frac{a}{m} \, \mm + \sigma q = \mm + O(\sigma) , \qquad a\omega = \frac{\mm}{2} + O(\sigma) :
+\ee
+the angular equation tends to that of the parameter $c = \mm/2$, and the separation constant $\lambda$ to
+\be \label{e:rin:lambda_0}
+    \begin{array}{l}
+    \displaystyle \lambda_0 := {}_{s}A_{\ell\mm}\left( \frac{\mm}{2} \right) - \frac{3\mm^2}{4} , \\[3ex]
+    \displaystyle \encadre{ \delta^2 := \mm^2 - \lambda_0 - \left( s + \frac{1}{2} \right) ^2 = \frac{7\mm^2}{4} - \left( s + \frac{1}{2} \right) ^2 - {}_{s}A_{\ell\mm}\left( \frac{\mm}{2} \right) } ,
+    \end{array}
+\ee
+since $\lambda = A - 2a\mm\omega + a^2\omega^2$. The number $\delta^2$ is real; it is the quantity (\ref{e:sup:delta_extremal}), and it is the same for the spin weights $s$ and $-s$ [by (\ref{e:teu:sym_A}), ${}_{-s}A_{\ell\mm} = {}_{s}A_{\ell\mm} + 2s$, and $( s+1/2 )^2 - ( -s+1/2 )^2 = 2s$].
+We assume $\delta^2\neq 0$ and we fix its square root by the convention
+\be \label{e:rin:delta_convention}
+    \delta > 0 \quad \mbox{if } \delta^2 > 0 , \qquad \delta = \mathrm{i} \, |\delta| \quad \mbox{if } \delta^2 < 0 .
+\ee
+
+\paragraph{The radial equation near the horizon.} Let
+\be \label{e:rin:def_y}
+    \encadre{ y := \frac{r - r_+}{\mathfrak{d}} } , \qquad\mbox{so that}\qquad \Delta = \mathfrak{d}^2 \, y (y+1) , \qquad r - m = \mathfrak{d} \left( y + \frac{1}{2} \right) .
+\ee
+From $K = K_+ + \omega ( r^2 - r_+^2 )$ and $r^2 - r_+^2 = \mathfrak{d} y \, ( 2r_+ + \mathfrak{d} y )$, we get $K = \mathfrak{d} \, \mathcal{K}$ with $\mathcal{K} := q + 2r_+\omega \, y + \mathfrak{d}\omega \, y^2$.
+Since $\Delta^{-s} \, \D/\D r \, ( \Delta^{s+1} \, \D R/\D r ) = [ y(y+1) ]^{-s} \, \D/\D y \, ( [ y(y+1) ]^{s+1} \, \D R/\D y )$ and $[ K^2 - 2\mathrm{i}s(r-m)K ]/\Delta = [ \mathcal{K}^2 - \mathrm{i}s(2y+1)\mathcal{K} ]/[ y(y+1) ]$, the radial equation (\ref{e:teu:radial}) reads, \emph{without any approximation},
+\be \label{e:rin:radial_y}
+    \left[ y(y+1) \right] ^{-s} \derd{}{y} \left( \left[ y(y+1) \right] ^{s+1} \derd{R}{y} \right) + \left[ \frac{\mathcal{K}^2 - \mathrm{i}s(2y+1)\mathcal{K}}{y(y+1)} + 4\mathrm{i}s\omega ( r_+ + \mathfrak{d} y ) - \lambda \right] R = 0 .
+\ee
+When $\sigma\to 0$ at fixed $y$ and $q$, (\ref{e:rin:two_rp_omega}) gives $\mathcal{K}\to q + \mm y$ and $4\mathrm{i}s\omega r_+\to 2\mathrm{i}s\mm$, and (\ref{e:rin:radial_y}) tends to the \defin{near equation}
+\be \label{e:rin:near_eq}
+    \encadre{ \begin{array}{l}
+    \displaystyle \left[ y(y+1) \right] ^{-s} \derd{}{y} \left( \left[ y(y+1) \right] ^{s+1} \derd{R}{y} \right) \\[2ex]
+    \displaystyle \qquad + \left[ \frac{( q + \mm y )^2 - \mathrm{i}s(2y+1) ( q + \mm y )}{y(y+1)} + 2\mathrm{i}s\mm - \lambda_0 \right] R = 0
+    \end{array} } .
+\ee
+The terms that have been dropped are of relative order $\sigma ( 1+y )$: the near equation is a good approximation of the radial equation as long as $r - r_+\ll m$, i.e. $y\ll 1/\sigma$.
+
+\paragraph{The radial equation far from the horizon.} When $\sigma\to 0$ at fixed $r>m$ and bounded $q$, on the other hand, $a\to m$, $\omega\to\mm/(2m)$, $\Delta\to( r-m )^2$ and $K\to\mm ( r^2-m^2 )/(2m)$. In terms of
+\be \label{e:rin:def_z}
+    z := r - m ,
+\ee
+$K\to\mm z ( z+2m )/(2m)$, $[ K^2 - 2\mathrm{i}szK ]/z^2 + 4\mathrm{i}s\omega r\to\mm^2 ( z+2m )^2/( 4m^2 ) - \mathrm{i}s\mm ( z+2m )/m + 2\mathrm{i}s\mm ( z+m )/m$, and the radial equation tends to the \defin{far equation}
+\be \label{e:rin:far_eq}
+    \encadre{ z^2 \, \dderd{R}{z} + 2(s+1) \, z \, \derd{R}{z} + \left[ \frac{\mm^2 z^2}{4m^2} + \frac{( \mm^2 + \mathrm{i}s\mm ) \, z}{m} + \mm^2 - \lambda_0 \right] R = 0 } ,
+\ee
+which is the radial equation of the extremal black hole at the threshold frequency (Sec.~\ref{s:sup:extremal}). It is a good approximation of the radial equation of the near-extremal black hole as long as $r - r_+\gg\mathfrak{d}$.
+
+\paragraph{Overlap.} The two domains of validity have a common part, $\mathfrak{d}\ll r - r_+\ll m$, i.e. $1\ll y\ll 1/\sigma$, in which both equations reduce to
+\[
+    z^2 \, \dderd{R}{z} + 2(s+1) \, z \, \derd{R}{z} + ( \mm^2 - \lambda_0 ) \, R = 0 \qquad ( z\simeq\mathfrak{d} y ) ,
+\]
+whose solutions are the powers $z^{-s-1/2\pm\mathrm{i}\delta}$, by the definition (\ref{e:rin:lambda_0}) of $\delta$ [the indicial polynomial is $\alpha(\alpha-1) + 2(s+1)\alpha + \mm^2 - \lambda_0 = ( \alpha+s+1/2 )^2 + \delta^2$].
+The idea of the method is the following. In the near region, the solution $R^{\rm in}$ that is regular on the future horizon is approximated by a solution of the near equation, which is a combination of these two powers for $y\gg 1$, with a ratio of coefficients that depends on $q$. In the far region, the outgoing solution $R^{\rm up}$ is approximated by a solution of the far equation, which is a combination of the same powers for $z\ll m$, with a ratio that does not depend on $q$.
+At a quasinormal frequency, $R^{\rm in}$ and $R^{\rm up}$ are proportional, and the two ratios must agree: this is an equation for $q$.
+
+\subsection{The near solution} \label{s:rin:ext_near}
+
+We denote by $F$ the hypergeometric function of Sec.~\ref{s:ode:hypergeom}, and its parameters by $\mathfrak{a}$, $\mathfrak{b}$, $\mathfrak{c}$, to avoid any confusion with the spin parameter $a$.
+
+\begin{tprop}{solution of the near equation that is regular on the horizon}{rin:near}
+Let $q\in\mathbb{C}$ be such that $s + 2\mathrm{i}q\not\in\{ 1, 2, 3, \ldots \}$, and let
+\be \label{e:rin:near_abc}
+    \mathfrak{a} := \frac{1}{2} + \mathrm{i}\mm - 2\mathrm{i}q - \mathrm{i}\delta , \qquad \mathfrak{b} := \frac{1}{2} + \mathrm{i}\mm - 2\mathrm{i}q + \mathrm{i}\delta , \qquad \mathfrak{c} := 1 - s - 2\mathrm{i}q .
+\ee
+\begin{enumerate}
+\item The function
+\be \label{e:rin:R_near}
+    \encadre{ R^{\rm near}(y) := y^{-s-\mathrm{i}q} \, ( 1+y )^{\mathrm{i}(\mm-q)} \, F( \mathfrak{a}, \mathfrak{b}; \mathfrak{c}; -y ) } \qquad ( y>0 )
+\ee
+is a solution of the near equation (\ref{e:rin:near_eq}), and $y^{s+\mathrm{i}q} R^{\rm near}$ is analytic at $y=0$, where it takes the value $1$.
+\item If $2\mathrm{i}\delta\not\in\mathbb{Z}$, then, for $y\to+\infty$,
+\be \label{e:rin:near_large_y}
+    \encadre{ R^{\rm near}(y) = N_+ \, y^{-s-1/2+\mathrm{i}\delta} \left[ 1 + O\left( \frac{1}{y} \right) \right] + N_- \, y^{-s-1/2-\mathrm{i}\delta} \left[ 1 + O\left( \frac{1}{y} \right) \right] } ,
+\ee
+\be \label{e:rin:N_pm}
+    N_+ := \frac{\Gamma(\mathfrak{c}) \, \Gamma( 2\mathrm{i}\delta )}{\Gamma(\mathfrak{b}) \, \Gamma\left( \frac{1}{2} - s - \mathrm{i}\mm + \mathrm{i}\delta \right)} , \qquad N_- := \frac{\Gamma(\mathfrak{c}) \, \Gamma( -2\mathrm{i}\delta )}{\Gamma(\mathfrak{a}) \, \Gamma\left( \frac{1}{2} - s - \mathrm{i}\mm - \mathrm{i}\delta \right)} ,
+\ee
+with the convention that $1/\Gamma$ vanishes at the poles of $\Gamma$.
+\end{enumerate}
+\end{tprop}
+\begin{proof}
+\emph{1.} Multiplied by $y(y+1)$, the near equation is
+\begin{align*}
+    & y^2 (y+1)^2 \, R'' + (s+1) ( 2y+1 ) \, y (y+1) \, R' \\
+    & \qquad + \left[ ( q+\mm y )^2 - \mathrm{i}s(2y+1) ( q+\mm y ) + y(y+1) ( 2\mathrm{i}s\mm - \lambda_0 ) \right] R = 0 .
+\end{align*}
+Its coefficients are polynomials: the only singular points are $y=0$, $y=-1$ and $y=\infty$, and they are regular singular points. Let us compute the exponents.
+For $y\to 0$, the equation reduces to $y^2 R'' + (s+1) y R' + ( q^2 - \mathrm{i}sq ) R = 0$, whose indicial polynomial is $\alpha(\alpha-1) + (s+1)\alpha + q^2 - \mathrm{i}sq = ( \alpha - \mathrm{i}q ) ( \alpha + \mathrm{i}q + s )$.
+For $y\to -1$, with $t := y+1$, it reduces to $t^2 R'' + (s+1) t R' + [ ( q-\mm )^2 + \mathrm{i}s ( q-\mm ) ] R = 0$, of indicial polynomial $( \alpha - \mathrm{i}(\mm-q) ) ( \alpha + \mathrm{i}(\mm-q) + s )$.
+For $y\to\infty$, it reduces to $y^2 R'' + 2(s+1) y R' + ( \mm^2 - 2\mathrm{i}s\mm + 2\mathrm{i}s\mm - \lambda_0 ) R = 0$: a solution behaves as $y^{\alpha}$ with $( \alpha+s+1/2 )^2 + \delta^2 = 0$. In terms of the variable $x := -y$, the equation is thus of the type considered in Property~\ref{p:ode:Riemann}, with the exponents
+\[
+    ( \alpha_1, \alpha_2 ) = ( -s-\mathrm{i}q, \ \mathrm{i}q ) \ \mbox{at } x=0 , \qquad ( \beta_1, \beta_2 ) = ( \mathrm{i}(\mm-q), \ -s-\mathrm{i}(\mm-q) ) \ \mbox{at } x=1 ,
+\]
+and $( \gamma_1, \gamma_2 ) = ( s+1/2-\mathrm{i}\delta, \ s+1/2+\mathrm{i}\delta )$ at infinity, with the convention of that Property, according to which the solutions behave as $x^{-\gamma_{1,2}}$ [the Fuchs relation (\ref{e:ode:Fuchs}) is satisfied: $-s - s + 2s + 1 = 1$].
+By point~2 of Property~\ref{p:ode:Riemann}, $R$ is a solution iff $x^{-\alpha_1} ( 1-x )^{-\beta_1} R$ is a solution of the hypergeometric equation of parameters $\alpha_1+\beta_1+\gamma_1 = \mathfrak{a}$, $\alpha_1+\beta_1+\gamma_2 = \mathfrak{b}$ and $1+\alpha_1-\alpha_2 = \mathfrak{c}$.
+Since $\mathfrak{c}\not\in\{ 0,-1,-2,\ldots \}$ by hypothesis, $F( \mathfrak{a},\mathfrak{b};\mathfrak{c};x )$ is such a solution, analytic at $x=0$, and $R^{\rm near}$ is a solution of the near equation, the constant factor $(-1)^{\alpha_1}$ being irrelevant.
+
+\emph{2.} We have $\mathfrak{b}-\mathfrak{a} = 2\mathrm{i}\delta\not\in\mathbb{Z}$, $\mathfrak{c}-\mathfrak{a} = 1/2 - s - \mathrm{i}\mm + \mathrm{i}\delta$ and $\mathfrak{c}-\mathfrak{b} = 1/2 - s - \mathrm{i}\mm - \mathrm{i}\delta$. The connection formula (\ref{e:ode:connection_inf}) gives, for $y>0$,
+\begin{align*}
+    F( \mathfrak{a},\mathfrak{b};\mathfrak{c};-y ) = & \; \frac{\Gamma(\mathfrak{c}) \, \Gamma( 2\mathrm{i}\delta )}{\Gamma(\mathfrak{b}) \, \Gamma( \mathfrak{c}-\mathfrak{a} )} \, ( 1+y )^{-\mathfrak{a}} \, F\left( \mathfrak{a}, \mathfrak{c}-\mathfrak{b}; 1-2\mathrm{i}\delta; \frac{1}{1+y} \right) \\
+    & + \frac{\Gamma(\mathfrak{c}) \, \Gamma( -2\mathrm{i}\delta )}{\Gamma(\mathfrak{a}) \, \Gamma( \mathfrak{c}-\mathfrak{b} )} \, ( 1+y )^{-\mathfrak{b}} \, F\left( \mathfrak{b}, \mathfrak{c}-\mathfrak{a}; 1+2\mathrm{i}\delta; \frac{1}{1+y} \right) .
+\end{align*}
+For $y\to+\infty$, the two hypergeometric functions of the right-hand side are $1 + O(1/y)$, and $y^{-s-\mathrm{i}q} ( 1+y )^{\mathrm{i}(\mm-q)-\mathfrak{a}} = y^{-s-2\mathrm{i}q+\mathrm{i}\mm-\mathfrak{a}} [ 1+O(1/y) ] = y^{-s-1/2+\mathrm{i}\delta} [ 1+O(1/y) ]$; similarly with $\mathfrak{b}$ and $-\delta$. This is (\ref{e:rin:near_large_y}).
+\end{proof}
+
+\begin{remark} \label{r:rin:near}
+\begin{enumerate}
+\item The behaviour $y^{-s-\mathrm{i}q}$ at $y=0$ is that of the solution regular on the future horizon, $R^{\rm in}\sim\Delta^{-s} \mathrm{e}^{-\mathrm{i}kr_*}\propto( r-r_+ )^{-s-\mathrm{i}q}$ [Eq.~(\ref{e:teu:R_in}) and Definition~\ref{d:rin:hor_regular}]: $R^{\rm near}$ is the approximation of $R^{\rm in}$ in the near region, up to a constant factor.
+The excluded values $s+2\mathrm{i}q\in\{ 1,2,\ldots \}$, i.e. $k = 2\kappa q = -\mathrm{i}\kappa ( N-s )$ with $N\geq 1$, are the exceptional frequencies $\mathsf{E}_{s\mm}$ of Sec.~\ref{s:rin:horizon}, at which the two exponents at the horizon differ by an integer.
+\item The near equation involves neither the mass nor $\sigma$: it depends only on $s$, $\mm$, $q$ and $\lambda_0$. It is the radial equation of a mode of frequency $2q$, in units of $\kappa$, in the geometry that is obtained from the Kerr metric by the limit $\sigma\to 0$ at fixed $y$, $\kappa t$ and $\ph - \Omega_{\Hor} t$, which is locally the near-horizon geometry of the extremal Kerr black hole (NHEK) studied in \ISec{s:exk:NHEK}, in coordinates adapted to a non-degenerate horizon\stated\ \cite{BardeH99}. The enhanced symmetry of this geometry --- its isometry group contains $\mathrm{SL}(2,\mathbb{R})$ --- is the reason why the radial equation, which has an irregular singular point at infinity (Sec.~\ref{s:rin:series}), reduces in this limit to an equation with three regular singular points, which can be solved in closed form.
+\end{enumerate}
+\end{remark}
+
+\subsection{The far solution} \label{s:rin:ext_far}
+
+The far equation (\ref{e:rin:far_eq}) has a regular singular point at $z=0$, with the exponents $-s-1/2\pm\mathrm{i}\delta$, and an irregular singular point at infinity. It can be reduced to \defin{Kummer's equation}\index{Kummer's equation}
+\be \label{e:rin:Kummer}
+    \zeta \, \dderd{w}{\zeta} + ( \beta - \zeta ) \, \derd{w}{\zeta} - \alpha \, w = 0 ,
+\ee
+of parameters $(\alpha,\beta)\in\mathbb{C}^2$, which has itself a regular singular point at $\zeta=0$, with the exponents $0$ and $1-\beta$, and an irregular one at infinity. The solution that is analytic at $\zeta=0$ and takes the value $1$ there is, for $\beta\not\in\{ 0,-1,-2,\ldots \}$, \defin{Kummer's function}\index{Kummer's function}
+\be \label{e:rin:Kummer_M}
+    M(\alpha,\beta,\zeta) := \sum_{j=0}^{\infty} \frac{(\alpha)_j}{(\beta)_j} \, \frac{\zeta^j}{j!} , \qquad (\alpha)_j := \alpha ( \alpha+1 ) \cdots ( \alpha+j-1 ) ,
+\ee
+an entire function of $\zeta$ [insert the series $\sum_j w_j\zeta^j$ into (\ref{e:rin:Kummer}): the coefficient of $\zeta^j$ is $(j+1)(j+\beta) \, w_{j+1} - (j+\alpha) \, w_j$]. We need the solution defined by its behaviour at infinity, and its expansion at $\zeta=0$. Since the confluent hypergeometric functions have not been studied in Appendix~\ref{s:ode}, we establish the required properties here.
+
+\begin{tlemma}{Tricomi's function}{rin:Tricomi}
+Let $(\alpha,\beta)\in\mathbb{C}^2$.
+\begin{enumerate}
+\item Kummer's equation (\ref{e:rin:Kummer}) has a unique solution $U(\alpha,\beta,\zeta)$, holomorphic on $\mathbb{C}\setminus(-\infty,0]$, such that
+\be \label{e:rin:U_asympt}
+    \encadre{ \zeta^{\alpha} \, U(\alpha,\beta,\zeta) \to 1 \qquad \mbox{when } \zeta\to+\infty } ;
+\ee
+this limit holds for $|\zeta|\to\infty$ uniformly in every sector $|\arg\zeta|\leq\pi-\epsilon$, $\epsilon>0$, and any solution $w$ of (\ref{e:rin:Kummer}) on $(0,+\infty)$ such that $\zeta^{\alpha} w$ is bounded by a power of $\zeta$ for $\zeta\to+\infty$ is a multiple of $U$. For each $\zeta$, $U(\alpha,\beta,\zeta)$ is a holomorphic function of $\alpha$ and of $\beta$.
+\item \emph{(Kummer's transformation)} $U(\alpha,\beta,\zeta) = \zeta^{1-\beta} \, U( \alpha-\beta+1, 2-\beta, \zeta )$.
+\item If $\mathrm{Re}\,\alpha>0$, then, for $\zeta>0$,
+\be \label{e:rin:U_Laplace}
+    U(\alpha,\beta,\zeta) = \frac{1}{\Gamma(\alpha)} \int_0^{+\infty} \mathrm{e}^{-\zeta t} \, t^{\alpha-1} \, ( 1+t )^{\beta-\alpha-1} \, \D t .
+\ee
+\item If $\beta\not\in\mathbb{Z}$, then, for $\zeta\in\mathbb{C}\setminus(-\infty,0]$,
+\be \label{e:rin:U_connection}
+    \encadre{ U(\alpha,\beta,\zeta) = \frac{\Gamma( 1-\beta )}{\Gamma( \alpha-\beta+1 )} M(\alpha,\beta,\zeta) + \frac{\Gamma( \beta-1 )}{\Gamma(\alpha)} \zeta^{1-\beta} M( \alpha-\beta+1, 2-\beta, \zeta ) }
+\ee
+with the principal determination of $\zeta^{1-\beta}$ and the convention that $1/\Gamma$ vanishes at the poles of $\Gamma$.
+\end{enumerate}
+\end{tlemma}
+\begin{proof}
+\emph{1.} The substitution $w = \zeta^{-\beta/2} \mathrm{e}^{\zeta/2} W$ turns (\ref{e:rin:Kummer}) into the equation $W'' + Q W = 0$ with
+\[
+    Q(\zeta) = - \frac{1}{4} + \frac{\beta/2 - \alpha}{\zeta} + \frac{( \beta/2 ) ( 1-\beta/2 )}{\zeta^2}
+\]
+[for an equation $w'' + p w' + p_0 w = 0$, the substitution $w = g W$ with $g'/g = -p/2$ gives $W'' + ( p_0 - p'/2 - p^2/4 ) W = 0$; here $p = \beta/\zeta - 1$ and $p_0 = -\alpha/\zeta$].
+This is the setting of Sec.~\ref{s:rin:recessive}, with the variable $\zeta$ in place of $r$, the square root $\mathrm{i}/2$ of the limit $-1/4$ of $Q$ in place of $\omega$, and the constant $\nu$ of (\ref{e:rin:Q_Laurent}) given by $2 ( \mathrm{i}/2 ) \nu = \beta/2 - \alpha$, i.e. $\nu = \mathrm{i} ( \alpha-\beta/2 )$: the function (\ref{e:rin:def_phi}) is such that $\mathrm{e}^{\mathrm{i}\phi} = \mathrm{e}^{-\zeta/2} \zeta^{\beta/2-\alpha}$.
+For every direction $\vartheta\in(-\pi/2,\pi/2)$, $\mathrm{Im} ( \mathrm{i} \, \mathrm{e}^{\mathrm{i}\vartheta}/2 ) = \cos\vartheta/2 > 0$. By Property~\ref{p:rin:recessive}, there is a solution $W_\vartheta = \mathrm{e}^{\mathrm{i}\phi} H_\vartheta$, holomorphic in the sectors $| \arg\zeta - \vartheta | < \pi/2-\epsilon$, $|\zeta|$ large enough, with $H_\vartheta\to 1$ at infinity in these sectors.
+Two such solutions, of directions $\vartheta$ and $\vartheta'$ with $| \vartheta-\vartheta' | < \pi/2-\epsilon$, coincide: a half-line of direction $\vartheta'$ that starts far enough is contained in the sectors of both, and $\mathrm{e}^{-\mathrm{i}\phi} W_\vartheta = H_\vartheta$ is bounded along it, so that $W_\vartheta$ is a multiple of $W_{\vartheta'}$ by the uniqueness statement of Property~\ref{p:rin:recessive}, and the factor is $1$ since $H_\vartheta$ and $H_{\vartheta'}$ both tend to $1$.
+Any two directions being connected by a finite chain of directions that are close in this sense, all the solutions $W_\vartheta$ coincide.
+We thus obtain a single solution $W$, and $U := \zeta^{-\beta/2} \mathrm{e}^{\zeta/2} W = \zeta^{-\alpha} H$ is a solution of (\ref{e:rin:Kummer}) such that $\zeta^{\alpha} U\to 1$ in every sector $|\arg\zeta|\leq\pi-\epsilon$. It extends to a solution holomorphic on the simply connected domain $\mathbb{C}\setminus(-\infty,0]$, which contains no singular point of the equation.
+The uniqueness statement is that of Property~\ref{p:rin:recessive} for $\vartheta = 0$, and the holomorphic dependence on $\alpha$ at fixed $\beta$, and on $\beta$ at fixed $\alpha$, is its point~4.
+
+\emph{2.} If $v$ is a solution of Kummer's equation of parameters $( \alpha-\beta+1, 2-\beta )$, then $\zeta^{1-\beta} v$ is a solution of (\ref{e:rin:Kummer}): indeed, a direct computation gives
+\[
+    \zeta \left( \zeta^{1-\beta} v \right) '' + ( \beta-\zeta ) \left( \zeta^{1-\beta} v \right) ' - \alpha \, \zeta^{1-\beta} v = \zeta^{1-\beta} \left[ \zeta v'' + ( 2-\beta-\zeta ) v' - ( \alpha-\beta+1 ) v \right] .
+\]
+The function $\zeta^{1-\beta} U( \alpha-\beta+1, 2-\beta, \zeta )$ is therefore a solution of (\ref{e:rin:Kummer}), and it behaves as $\zeta^{1-\beta} \zeta^{-(\alpha-\beta+1)} = \zeta^{-\alpha}$ for $\zeta\to+\infty$: by point~1, it is $U(\alpha,\beta,\zeta)$.
+
+\emph{3.} Let $I(\zeta)$ be the integral of (\ref{e:rin:U_Laplace}), which converges for $\mathrm{Re}\,\alpha>0$ and $\zeta>0$ and can be differentiated under the integral sign. With $f(t) := t^{\alpha-1} ( 1+t )^{\beta-\alpha-1}$,
+\begin{align*}
+    \zeta I'' + ( \beta-\zeta ) I' - \alpha I & = \int_0^{+\infty} \mathrm{e}^{-\zeta t} \left[ \zeta t^2 - ( \beta-\zeta ) t - \alpha \right] f(t) \, \D t \\
+    & = - \int_0^{+\infty} \derd{}{t} \left[ \mathrm{e}^{-\zeta t} \, t^{\alpha} \, ( 1+t )^{\beta-\alpha} \right] \D t = 0 ,
+\end{align*}
+since $\D/\D t \, [ \mathrm{e}^{-\zeta t} t^{\alpha} ( 1+t )^{\beta-\alpha} ] = \mathrm{e}^{-\zeta t} f(t) \, [ -\zeta t(1+t) + \alpha(1+t) + ( \beta-\alpha ) t ]$ and since the function between square brackets vanishes at $t=0$ and at infinity.
+Moreover, the change of variable $t = \tau/\zeta$ gives $\zeta^{\alpha} I(\zeta) = \int_0^{+\infty} \mathrm{e}^{-\tau} \tau^{\alpha-1} ( 1+\tau/\zeta )^{\beta-\alpha-1} \, \D\tau$, which tends to $\Gamma(\alpha)$ when $\zeta\to+\infty$, by dominated convergence [for $\zeta\geq 1$, $| ( 1+\tau/\zeta )^{\beta-\alpha-1} |\leq( 1+\tau )^{| \mathrm{Re} ( \beta-\alpha-1 ) |}$]. By point~1, $I = \Gamma(\alpha) \, U$.
+
+\emph{4.} Let $M_1 := M(\alpha,\beta,\zeta)$ and $M_2 := \zeta^{1-\beta} M( \alpha-\beta+1, 2-\beta, \zeta )$. For $\beta\not\in\mathbb{Z}$, they are two solutions of (\ref{e:rin:Kummer}) --- $M_2$ by the computation of point~2 --- which behave as $1$ and $\zeta^{1-\beta}$ at $\zeta=0$: they are linearly independent, and there are constants $C_1$ and $C_2$ such that $U = C_1 M_1 + C_2 M_2$.
+As in the proof of Property~\ref{p:ode:connection}, these constants are ratios of Wronskians evaluated at $\zeta=1$, and therefore holomorphic functions of $\alpha\in\mathbb{C}$ at fixed $\beta\not\in\mathbb{Z}$, and of $\beta\in\mathbb{C}\setminus\mathbb{Z}$ at fixed $\alpha$, by point~1.
+Assume $\mathrm{Re}\,\alpha>0$ and $\mathrm{Re}\,\beta<1$. For $\zeta\to 0^+$, $M_1\to 1$, $M_2\to 0$ and, by (\ref{e:rin:U_Laplace}) and by monotone or dominated convergence,
+\[
+    U(\alpha,\beta,\zeta) \to \frac{1}{\Gamma(\alpha)} \int_0^{+\infty} t^{\alpha-1} \, ( 1+t )^{\beta-\alpha-1} \, \D t = \frac{1}{\Gamma(\alpha)} \, \frac{\Gamma(\alpha) \, \Gamma( 1-\beta )}{\Gamma( \alpha-\beta+1 )} ,
+\]
+the integral being Euler's Beta integral of Sec.~\ref{s:ode:hypergeom} after the change of variable $t = u/(1-u)$: $\int_0^1 u^{\alpha-1} ( 1-u )^{-\beta} \, \D u$. Hence $C_1 = \Gamma( 1-\beta )/\Gamma( \alpha-\beta+1 )$ on an open set of values of $\alpha$, for each $\beta$ of an open set, and therefore for all $\alpha\in\mathbb{C}$ and all $\beta\in\mathbb{C}\setminus\mathbb{Z}$, by analytic continuation in $\alpha$, then in $\beta$ (the set $\mathbb{C}\setminus\mathbb{Z}$ is connected).
+Finally, let $\alpha' := \alpha-\beta+1$ and $\beta' := 2-\beta$, so that $\alpha'-\beta'+1 = \alpha$ and $2-\beta' = \beta$. By point~2 and by what precedes, applied to $(\alpha',\beta')$,
+\begin{align*}
+    U(\alpha,\beta,\zeta) & = \zeta^{1-\beta} \left[ C_1(\alpha',\beta') \, M(\alpha',\beta',\zeta) + C_2(\alpha',\beta') \, \zeta^{1-\beta'} M(\alpha,\beta,\zeta) \right] \\
+    & = C_1(\alpha',\beta') \, M_2 + C_2(\alpha',\beta') \, M_1 ,
+\end{align*}
+whence $C_2(\alpha,\beta) = C_1(\alpha',\beta') = \Gamma( 1-\beta' )/\Gamma( \alpha'-\beta'+1 ) = \Gamma( \beta-1 )/\Gamma(\alpha)$. The identity (\ref{e:rin:U_connection}), established for $\zeta>0$, extends to $\mathbb{C}\setminus(-\infty,0]$ by analytic continuation.
+\end{proof}
+
+\begin{tprop}{outgoing solution of the far equation}{rin:far}
+Let $\mm\geq 1$,
+\be \label{e:rin:far_ab}
+    \alpha_{\rm f} := \frac{1}{2} + s - \mathrm{i}\mm + \mathrm{i}\delta , \qquad \beta_{\rm f} := 1 + 2\mathrm{i}\delta , \qquad \zeta := - \frac{\mathrm{i}\mm}{m} \, z ,
+\ee
+and, for $z>0$, with $\arg\zeta = -\pi/2$,
+\be \label{e:rin:R_far}
+    \encadre{ R^{\rm far}(z) := z^{-s-1/2+\mathrm{i}\delta} \, \mathrm{e}^{\mathrm{i}\mm z/(2m)} \, U( \alpha_{\rm f}, \beta_{\rm f}, \zeta ) } .
+\ee
+\begin{enumerate}
+\item $R^{\rm far}$ is a solution of the far equation (\ref{e:rin:far_eq}), and it is outgoing at infinity: for $z\to+\infty$,
+\be \label{e:rin:far_infinity}
+    R^{\rm far}(z) = \left( - \frac{\mathrm{i}\mm}{m} \right) ^{-\alpha_{\rm f}} \mathrm{e}^{\mathrm{i}\mm z/(2m)} \, z^{\mathrm{i}\mm - 2s - 1} \left[ 1 + o(1) \right] ,
+\ee
+and $R^{\rm far}$ extends to a holomorphic function of $z$ in the upper half-plane, where it is recessive along the half-lines $\arg z = \vartheta\in(0,\pi/2)$.
+\item If $2\mathrm{i}\delta\not\in\mathbb{Z}$, then, for $z\to 0^+$,
+\be \label{e:rin:far_small_z}
+    \encadre{ R^{\rm far}(z) = F_+ \, z^{-s-1/2+\mathrm{i}\delta} \left[ 1 + O(z) \right] + F_- \, z^{-s-1/2-\mathrm{i}\delta} \left[ 1 + O(z) \right] } ,
+\ee
+\be \label{e:rin:F_pm}
+    F_+ := \frac{\Gamma( -2\mathrm{i}\delta )}{\Gamma\left( \frac{1}{2} + s - \mathrm{i}\mm - \mathrm{i}\delta \right)} , \qquad F_- := \frac{\Gamma( 2\mathrm{i}\delta )}{\Gamma\left( \frac{1}{2} + s - \mathrm{i}\mm + \mathrm{i}\delta \right)} \left( - \frac{\mathrm{i}\mm}{m} \right) ^{-2\mathrm{i}\delta} ,
+\ee
+where $( -\mathrm{i}\mm/m )^{-2\mathrm{i}\delta} := \mathrm{e}^{-\pi\delta} \, ( \mm/m )^{-2\mathrm{i}\delta}$.
+\end{enumerate}
+\end{tprop}
+\begin{proof}
+\emph{1.} Let $R = z^{-s-1/2+\mathrm{i}\delta} \, \mathrm{e}^{-\zeta/2} \, w(\zeta)$, where $\mathrm{e}^{-\zeta/2} = \mathrm{e}^{\mathrm{i}\mm z/(2m)}$. We first set $R = z^{-s-1} \mathsf{W}$, which turns (\ref{e:rin:far_eq}) into
+\[
+    \dderd{\mathsf{W}}{z} + \left[ \frac{\mm^2}{4m^2} + \frac{\mm^2 + \mathrm{i}s\mm}{m \, z} + \frac{\mm^2 - \lambda_0 - s(s+1)}{z^2} \right] \mathsf{W} = 0 , \qquad \mm^2 - \lambda_0 - s(s+1) = \delta^2 + \frac{1}{4} .
+\]
+In terms of $\zeta$, $\D^2/\D z^2 = - ( \mm^2/m^2 ) \, \D^2/\D\zeta^2$ and $1/z = - \mathrm{i}\mm/( m\zeta )$, so that
+\[
+    \dderd{\mathsf{W}}{\zeta} + \left[ - \frac{1}{4} + \frac{\mathrm{i}\mm - s}{\zeta} + \frac{\delta^2 + 1/4}{\zeta^2} \right] \mathsf{W} = 0 .
+\]
+This is the normal form found in the proof of Lemma~\ref{p:rin:Tricomi}, with $\beta/2 - \alpha = \mathrm{i}\mm - s$ and $( \beta/2 ) ( 1-\beta/2 ) = \delta^2 + 1/4$, which hold for $\beta = \beta_{\rm f}$ and $\alpha = \alpha_{\rm f}$ [$( 1/2+\mathrm{i}\delta ) ( 1/2-\mathrm{i}\delta ) = 1/4+\delta^2$].
+Hence $\mathsf{W} = \zeta^{\beta_{\rm f}/2} \mathrm{e}^{-\zeta/2} w$, i.e. $R\propto z^{-s-1/2+\mathrm{i}\delta} \mathrm{e}^{-\zeta/2} w$, is a solution iff $w$ is a solution of Kummer's equation of parameters $( \alpha_{\rm f}, \beta_{\rm f} )$: $R^{\rm far}$ is a solution of the far equation.
+By (\ref{e:rin:U_asympt}), which holds on the half-line $\arg\zeta = -\pi/2$, $U\sim\zeta^{-\alpha_{\rm f}}$, and $-s-1/2+\mathrm{i}\delta - \alpha_{\rm f} = \mathrm{i}\mm - 2s - 1$: this is (\ref{e:rin:far_infinity}), the behaviour $\mathrm{e}^{\mathrm{i}\omega r} r^{2\mathrm{i}m\omega - 2s - 1}$ of an outgoing solution [Eq.~(\ref{e:rin:R_up})] for $\omega = \mm/(2m)$.
+When $z$ is continued to the upper half-plane, with $0<\arg z<\pi$, $\arg\zeta = \arg z - \pi/2$ remains in $(-\pi/2,\pi/2)$; for $\arg z = \vartheta\in(0,\pi/2)$, $| \mathrm{e}^{-\zeta/2} | = \mathrm{e}^{-\mm |z| \sin\vartheta/(2m)}$ decays exponentially, whereas $\zeta^{\alpha_{\rm f}} U\to 1$: $R^{\rm far}$ is the recessive solution along these half-lines, which is the characterization of the outgoing solution adopted in Sec.~\ref{s:rin:up}.
+
+\emph{2.} By (\ref{e:rin:U_connection}), with $1-\beta_{\rm f} = -2\mathrm{i}\delta$ and $\alpha_{\rm f}-\beta_{\rm f}+1 = 1/2 + s - \mathrm{i}\mm - \mathrm{i}\delta$,
+\[
+    U( \alpha_{\rm f}, \beta_{\rm f}, \zeta ) = \frac{\Gamma( -2\mathrm{i}\delta )}{\Gamma\left( \frac{1}{2} + s - \mathrm{i}\mm - \mathrm{i}\delta \right)} \, M( \alpha_{\rm f}, \beta_{\rm f}, \zeta ) + \frac{\Gamma( 2\mathrm{i}\delta )}{\Gamma( \alpha_{\rm f} )} \, \zeta^{-2\mathrm{i}\delta} \, M( \alpha_{\rm f}-\beta_{\rm f}+1, 2-\beta_{\rm f}, \zeta ) ,
+\]
+and the two Kummer functions are $1 + O(z)$ for $z\to 0$, as well as $\mathrm{e}^{-\zeta/2}$. With $\arg\zeta = -\pi/2$, $\zeta^{-2\mathrm{i}\delta} = \exp[ -2\mathrm{i}\delta ( \ln( \mm z/m ) - \mathrm{i}\pi/2 ) ] = \mathrm{e}^{-\pi\delta} ( \mm z/m )^{-2\mathrm{i}\delta}$. This gives (\ref{e:rin:far_small_z}).
+\end{proof}
+
+\subsection{The matching condition and its solutions} \label{s:rin:ext_matching}
+
+\paragraph{Matching.} Consider a sequence of black holes with $\sigma\to 0$, and frequencies of the form (\ref{e:rin:omega_q}) with a bounded $q$. The argument sketched in Sec.~\ref{s:rin:ext_scales} runs as follows\stated.
+In the near region $y\ll 1/\sigma$, $R^{\rm in}\simeq\mathsf{c}_1 R^{\rm near}$, and in the far region $r-r_+\gg\mathfrak{d}$, $R^{\rm up}\simeq\mathsf{c}_2 R^{\rm far}$, for some constants $\mathsf{c}_1$ and $\mathsf{c}_2$.
+In the overlap region $1\ll y\ll 1/\sigma$, where $z = \mathfrak{d} ( y+1/2 )\simeq\mathfrak{d} y\ll m$, the expansions (\ref{e:rin:near_large_y}) and (\ref{e:rin:far_small_z}) hold simultaneously, the second one reading $R^{\rm far}\simeq F_+ \mathfrak{d}^{-s-1/2+\mathrm{i}\delta} y^{-s-1/2+\mathrm{i}\delta} + F_- \mathfrak{d}^{-s-1/2-\mathrm{i}\delta} y^{-s-1/2-\mathrm{i}\delta}$.
+The frequency is a quasinormal frequency iff $R^{\rm in}$ and $R^{\rm up}$ are proportional (Sec.~\ref{s:rin:QNM}), which requires the two expansions to be proportional:
+\be \label{e:rin:matching_ratio}
+    \frac{N_+}{N_-} = \frac{F_+}{F_-} \; \mathfrak{d}^{2\mathrm{i}\delta} .
+\ee
+By (\ref{e:rin:N_pm}) and (\ref{e:rin:F_pm}), and since $( \mathfrak{d}\mm/m )^{2\mathrm{i}\delta} = ( \mm\sigma )^{2\mathrm{i}\delta}$, this is the \defin{matching condition}\index{matching condition}
+\be \label{e:rin:matching}
+    \encadre{ \mathscr{G}(q) = \mathscr{C} \, \sigma^{2\mathrm{i}\delta} } , \qquad \encadre{ \mathscr{G}(q) := \frac{\Gamma\left( \frac{1}{2} + \mathrm{i}\mm - 2\mathrm{i}q - \mathrm{i}\delta \right)}{\Gamma\left( \frac{1}{2} + \mathrm{i}\mm - 2\mathrm{i}q + \mathrm{i}\delta \right)} } ,
+\ee
+with the constant
+\be \label{e:rin:def_C}
+    \mathscr{C} := \left[ \frac{\Gamma( -2\mathrm{i}\delta )}{\Gamma( 2\mathrm{i}\delta )} \right] ^2 \frac{\Gamma\left( \frac{1}{2} + s - \mathrm{i}\mm + \mathrm{i}\delta \right) \, \Gamma\left( \frac{1}{2} - s - \mathrm{i}\mm + \mathrm{i}\delta \right)}{\Gamma\left( \frac{1}{2} + s - \mathrm{i}\mm - \mathrm{i}\delta \right) \, \Gamma\left( \frac{1}{2} - s - \mathrm{i}\mm - \mathrm{i}\delta \right)} \; \mathrm{e}^{\pi\delta} \, \mm^{2\mathrm{i}\delta} ,
+\ee
+which depends only on $s$, $\mm$ and $\delta$. It is finite and non-zero for $\mm\geq 1$ and $2\mathrm{i}\delta\not\in\mathbb{Z}$: the arguments $1/2\pm s - \mathrm{i}\mm\pm\mathrm{i}\delta$ of the Gamma functions are never poles, since their imaginary part $-\mm\pm\delta$ (for a real $\delta$) vanishes only if $\delta = \mm$, in which case their real part is a half-integer, and since their imaginary part is $-\mm\neq 0$ for an imaginary $\delta$.
+The condition (\ref{e:rin:matching}) is invariant under the change of $\delta$ into $-\delta$, which replaces both sides by their inverses [$( -\mathrm{i}\mm )^{2\mathrm{i}\delta} = \mathrm{e}^{\pi\delta} \mm^{2\mathrm{i}\delta}$]: the convention (\ref{e:rin:delta_convention}) is immaterial. It is also invariant under $s\mapsto -s$, as it must be (Property~\ref{p:rin:properties}).
+Equation (\ref{e:rin:matching}) is, in our notations, the resonance condition derived by Detweiler \cite{Detwe80b}; all the dependence on the black hole is in the factor $\sigma^{2\mathrm{i}\delta}$, and all the dependence on the frequency in $\mathscr{G}(q)$.
+
+The two approximations on which the argument rests can be tested directly on the solutions of the radial equation of the near-extremal black hole, with its own separation constant $\lambda$. For the gravitational perturbations with $\ell=\mm=2$ and $q = 0.3 - 0.2\,\mathrm{i}$, which is not a quasinormal frequency, the logarithmic derivatives of $R^{\rm in}$ and of $R^{\rm near}$ differ, in relative value, by $1.8\times 10^{-3}$, $4.9\times 10^{-3}$ and $2.6\times 10^{-2}$ at $y = 0.5$, $2$ and $8$ for $1-a/m = 10^{-6}$, and by $1.8\times 10^{-5}$, $4.9\times 10^{-5}$ and $2.7\times 10^{-4}$ for $1-a/m = 10^{-10}$;
+those of $R^{\rm up}$ and of $R^{\rm far}$ by $2.2\times 10^{-2}$, $4.1\times 10^{-3}$ and $1.2\times 10^{-3}$ at $z/m = 0.05$, $0.3$ and $2$ in the first case, and by $2.2\times 10^{-4}$, $4.1\times 10^{-5}$ and $1.2\times 10^{-5}$ in the second one (Sec.~\ref{s:rin:computer}).
+The errors are proportional to $\sigma$, which is divided by $100$ between the two cases; they grow with $y$ in the near region and with $1/z$ in the far region, as expected.
+
+\paragraph{Solutions.} The function $\mathscr{G}$ is meromorphic, with the simple poles
+\be \label{e:rin:q_n}
+    \encadre{ q_n := \frac{\mm - \delta}{2} - \frac{\mathrm{i}}{2} \left( n + \frac{1}{2} \right) } \qquad ( n = 0, 1, 2, \ldots ) ,
+\ee
+at which the argument $\mathfrak{a} = 1/2 + \mathrm{i}\mm - 2\mathrm{i}q - \mathrm{i}\delta$ of the Gamma function of the numerator equals $-n$ [$\mathfrak{a} + n = -2\mathrm{i} ( q - q_n )$], and with the zeros $q_n + \delta$; the hypothesis $2\mathrm{i}\delta\not\in\mathbb{Z}$ ensures that no pole coincides with a zero.
+
+\begin{tprop}{solutions of the matching condition}{rin:ZDM}
+Let $\mm\geq 1$, $2\mathrm{i}\delta\not\in\mathbb{Z}$, with the convention (\ref{e:rin:delta_convention}), and $n\in\mathbb{N}$. Let
+\be \label{e:rin:first_corr}
+    \mathfrak{r}_n := \frac{\mathrm{i} \, (-1)^n}{2 \, n! \; \Gamma( 2\mathrm{i}\delta - n ) \; \mathscr{C}} .
+\ee
+\begin{enumerate}
+\item The function $1/\mathscr{G}$ is holomorphic in a neighbourhood of $q_n$, where it has a simple zero, and (\ref{e:rin:matching}) is equivalent there to $1/\mathscr{G}(q) = \sigma^{-2\mathrm{i}\delta}/\mathscr{C}$. There exist $\epsilon_n>0$ and a function $\mathsf{Q}_n$, holomorphic in the disc $|\mathsf{w}|<\epsilon_n$, with
+\be \label{e:rin:Q_n}
+    \mathsf{Q}_n(\mathsf{w}) = q_n + \mathfrak{r}_n \, \mathscr{C} \, \mathsf{w} + O( \mathsf{w}^2 ) ,
+\ee
+such that, for $| \sigma^{-2\mathrm{i}\delta}/\mathscr{C} | < \epsilon_n$, the matching condition has a solution $q = \mathsf{Q}_n( \sigma^{-2\mathrm{i}\delta}/\mathscr{C} )$, which is its only solution in a neighbourhood of $q_n$.
+\item \emph{If $\delta^2<0$}, $\sigma^{-2\mathrm{i}\delta} = \sigma^{2|\delta|}\to 0$: for $\sigma$ small enough, the solution exists and
+\be \label{e:rin:q_imag_delta}
+    \encadre{ q = \frac{\mm}{2} - \frac{\mathrm{i}}{2} \left( n + \frac{1}{2} + |\delta| \right) + \mathfrak{r}_n \, \sigma^{2|\delta|} + O\left( \sigma^{4|\delta|} \right) } .
+\ee
+\item \emph{If $\delta^2>0$}, $| \sigma^{-2\mathrm{i}\delta}/\mathscr{C} | = 1/|\mathscr{C}|$ does not depend on $\sigma$, and
+\be \label{e:rin:mod_C}
+    \encadre{ |\mathscr{C}| = \mathrm{e}^{\pi\delta} \; \frac{\cosh[ \pi ( \mm+\delta ) ]}{\cosh[ \pi ( \mm-\delta ) ]} } \ > \mathrm{e}^{\pi\delta} .
+\ee
+If $1/|\mathscr{C}|\leq\epsilon_n/2$, the solution exists for all $\sigma$, and
+\be \label{e:rin:q_real_delta}
+    \encadre{ q = \frac{\mm - \delta}{2} - \frac{\mathrm{i}}{2} \left( n + \frac{1}{2} \right) + \mathfrak{r}_n \, \sigma^{-2\mathrm{i}\delta} + \mathsf{R}_n } , \qquad | \mathsf{R}_n | \leq \frac{\mathsf{C}_n}{|\mathscr{C}|^2} ,
+\ee
+where the constant $\mathsf{C}_n$ depends only on $n$, $\mm$ and $\delta$. Moreover
+\be \label{e:rin:mod_r}
+    | \mathfrak{r}_n | = \frac{1}{2 \, |\mathscr{C}|} \left[ \frac{2\delta\sinh( 2\pi\delta )}{\pi} \right] ^{1/2} \prod_{j=1}^{n} \left( 1 + \frac{4\delta^2}{j^2} \right) ^{1/2} , \qquad \lim_{n\to\infty} | \mathfrak{r}_n | = \frac{\sinh( 2\pi\delta )}{2\pi \, |\mathscr{C}|} :
+\ee
+when $\sigma\to 0$, $q$ does not converge, but describes indefinitely a closed curve around $q_n$ --- approximately a circle of radius $| \mathfrak{r}_n |$ ---, one turn being completed each time $\sigma$ is divided by $\mathrm{e}^{\pi/\delta}$.
+\end{enumerate}
+\end{tprop}
+\begin{proof}
+\emph{1.} We have $1/\mathscr{G} = \Gamma(\mathfrak{b})/\Gamma(\mathfrak{a})$ with $\mathfrak{b} = \mathfrak{a} + 2\mathrm{i}\delta$. At $q = q_n$, $\mathfrak{a} = -n$ and $\mathfrak{b} = 2\mathrm{i}\delta - n$ is not a pole of $\Gamma$, since $2\mathrm{i}\delta\not\in\mathbb{Z}$: $\Gamma(\mathfrak{b})$ is holomorphic near $q_n$, and $1/\Gamma(\mathfrak{a})$ is an entire function of $\mathfrak{a}$, which vanishes at $\mathfrak{a} = -n$ with the derivative $(-1)^n n!$ [near $-n$, $\Gamma(\mathfrak{a}) = (-1)^n/( n! \, ( \mathfrak{a}+n ) ) + O(1)$].
+Since $\D\mathfrak{a}/\D q = -2\mathrm{i}$, the function $1/\mathscr{G}$ vanishes at $q_n$, with the derivative $-2\mathrm{i} \, (-1)^n n! \, \Gamma( 2\mathrm{i}\delta - n ) = 1/( \mathfrak{r}_n \mathscr{C} )\neq 0$.
+By the local inversion theorem for holomorphic functions, $1/\mathscr{G}$ is a bijection from a neighbourhood of $q_n$ onto a disc $|\mathsf{w}|<\epsilon_n$, and the inverse bijection $\mathsf{Q}_n$ is holomorphic, with $\mathsf{Q}_n(0) = q_n$ and $\mathsf{Q}_n'(0) = \mathfrak{r}_n \mathscr{C}$.
+
+\emph{2.} With $\delta = \mathrm{i}|\delta|$, $\sigma^{-2\mathrm{i}\delta} = \sigma^{2|\delta|}$ and $q_n = \mm/2 - \mathrm{i}|\delta|/2 - \mathrm{i}( n+1/2 )/2$; (\ref{e:rin:q_imag_delta}) is (\ref{e:rin:Q_n}) for $\mathsf{w} = \sigma^{2|\delta|}/\mathscr{C}$.
+
+\emph{3.} For a real $\delta$, $| \sigma^{-2\mathrm{i}\delta} | = 1$. In (\ref{e:rin:def_C}), $\Gamma( -2\mathrm{i}\delta )$ and $\Gamma( 2\mathrm{i}\delta )$ are complex conjugate, as well as $\mm^{2\mathrm{i}\delta}$ and its inverse, so that $|\mathscr{C}| = \mathrm{e}^{\pi\delta} \, \mathfrak{g}( \delta-\mm )/\mathfrak{g}( -\delta-\mm )$, with $\mathfrak{g}(x) := | \Gamma( 1/2+s+\mathrm{i}x ) \, \Gamma( 1/2-s+\mathrm{i}x ) |$ for $x\in\mathbb{R}$.
+Now $\mathfrak{g}(x) = | \Gamma( 1/2+\mathrm{i}x ) |^2$ for every integer $s$: for $s>0$, the functional equation $\Gamma(z+1) = z\Gamma(z)$ gives $\Gamma( 1/2+s+\mathrm{i}x ) = \Gamma( 1/2+\mathrm{i}x ) \prod_{j=1}^{s} ( j-1/2+\mathrm{i}x )$ and $\Gamma( 1/2+\mathrm{i}x ) = \Gamma( 1/2-s+\mathrm{i}x ) \prod_{j=1}^{s} ( -j+1/2+\mathrm{i}x )$, and the two products have the same modulus.
+By the reflection formula $\Gamma(z) \Gamma(1-z) = \pi/\sin( \pi z )$ for $z = 1/2+\mathrm{i}x$, $| \Gamma( 1/2+\mathrm{i}x ) |^2 = \pi/\cosh( \pi x )$. Hence $\mathfrak{g}( \delta-\mm )/\mathfrak{g}( -\delta-\mm ) = \cosh[ \pi(\mm+\delta) ]/\cosh[ \pi(\mm-\delta) ]$, which is larger than $1$ for $\mm>0$ and $\delta>0$: this is (\ref{e:rin:mod_C}).
+The expansion (\ref{e:rin:q_real_delta}) is (\ref{e:rin:Q_n}) for $\mathsf{w} = \sigma^{-2\mathrm{i}\delta}/\mathscr{C}$, of modulus $1/|\mathscr{C}|$, the remainder of the Taylor expansion of $\mathsf{Q}_n$ at the order one being bounded by a constant times $|\mathsf{w}|^2$ on the disc $|\mathsf{w}|\leq\epsilon_n/2$.
+As for (\ref{e:rin:mod_r}), $| \mathfrak{r}_n | = 1/( 2 \, n! \, | \Gamma( 2\mathrm{i}\delta-n ) | \, |\mathscr{C}| )$ and $\Gamma( 2\mathrm{i}\delta ) = \Gamma( 2\mathrm{i}\delta-n ) \prod_{j=1}^{n} ( 2\mathrm{i}\delta-j )$, so that $n! \, | \Gamma( 2\mathrm{i}\delta-n ) | = | \Gamma( 2\mathrm{i}\delta ) | \prod_{j=1}^{n} ( 1+4\delta^2/j^2 )^{-1/2}$;
+moreover $| \Gamma( \mathrm{i}x ) |^2 = \pi/( x\sinh( \pi x ) )$, which follows from the reflection formula and from $\Gamma( 1-\mathrm{i}x ) = -\mathrm{i}x \, \Gamma( -\mathrm{i}x )$, and $\prod_{j\geq 1} ( 1+x^2/j^2 ) = \sinh( \pi x )/( \pi x )$ (Euler's product for the sine function, at the point $\mathrm{i}x$).
+Finally, $\sigma^{-2\mathrm{i}\delta} = \mathrm{e}^{-2\mathrm{i}\delta\ln\sigma}$ describes the unit circle once when $\ln\sigma$ decreases by $\pi/\delta$.
+\end{proof}
+
+\paragraph{Zero-damped modes.} According to the matching argument, the near-extremal black hole has, for each $\mm\geq 1$ and each $\ell$, a sequence of quasinormal frequencies $\omega_n = \mm\Omega_{\Hor} + 2\kappa q$, where $q$ is the solution of Property~\ref{p:rin:ZDM}
+(when $\delta^2>0$, this supposes that $1/|\mathscr{C}|\leq\epsilon_n/2$; we have not estimated $\epsilon_n$, but the solution is found numerically for all the modes considered below, and (\ref{e:rin:mod_r}) shows that its distance to $q_n$ remains bounded when $n\to\infty$). At leading order,
+\be \label{e:rin:ZDM}
+    \encadre{ \omega_n \simeq \mm\Omega_{\Hor} + \kappa \left[ \mm - \delta - \mathrm{i} \left( n + \frac{1}{2} \right) \right] \simeq \frac{\mm}{2m} - \kappa \left[ \delta + \mathrm{i} \left( n + \frac{1}{2} \right) \right] } ,
+\ee
+the second form following from $\Omega_{\Hor} + \kappa = ( a + r_+ - m )/( 2mr_+ ) = [ 1 + O(\sigma^2) ]/(2m)$, by (\ref{e:rin:def_sigma}). Explicitly:
+\begin{itemize}
+\item \emph{if $\delta^2>0$}, $\mathrm{Re}\,\omega_n\simeq\mm/(2m) - \kappa\delta$ and $\mathrm{Im}\,\omega_n\simeq - ( n+1/2 ) \, \kappa$: the frequencies approach $\mm/(2m)$ from below, and the damping rates are the half-integer multiples of the surface gravity found numerically in Sec.~\ref{s:rin:spectrum} and, for large $\ell$, in Sec.~\ref{s:rin:eikonal} [Eq.~(\ref{e:rin:eik_ZDM})];
+\item \emph{if $\delta^2<0$}, $\mathrm{Re}\,\omega_n\simeq\mm/(2m)$, up to terms that are small with respect to $\kappa$, and $\mathrm{Im}\,\omega_n\simeq - ( n+1/2+|\delta| ) \, \kappa$: the damping rates are still equally spaced, with the spacing $\kappa$, but they are shifted by $|\delta| \, \kappa$.
+\end{itemize}
+In both cases, all these frequencies tend to $\mm/(2m)$ when $a\to m$. The corrections to (\ref{e:rin:ZDM}) are of two kinds: those of Property~\ref{p:rin:ZDM}, which come from the matching condition itself, and those that come from the terms neglected in the near and far equations, which change $q$ by a quantity of order $\sigma$.
+For $\delta^2<0$ and $2|\delta|>1$ --- the case of all the modes with $\delta^2<0$ considered below ---, the term $\mathfrak{r}_n\sigma^{2|\delta|}$ of (\ref{e:rin:q_imag_delta}) is smaller than the latter: it is then meaningful as a property of the matching condition only.
+
+\subsection{Comparison with the exact frequencies} \label{s:rin:ext_numerics}
+
+\begin{table}
+\centerline{\small\begin{tabular}{|r|c|c|r|c|c|c|c|c|}
+\hline
+$s$\ & $\ell$ & $\mm$ & $\delta^2$\ \ \ & $n$ & $q_n$ & $q$ (matching) & $q$ (exact) & $| \Delta q |/\sigma$ \\
+\hline
+\tabinput{gen/rin_ext_table.tex}\end{tabular}}
+\caption[]{\label{t:rin:ZDM} \small
+Zero-damped modes of the near-extremal Kerr black hole with $1-a/m = 10^{-8}$ ($\sigma = 2.83\times 10^{-4}$), in terms of $q = ( \omega - \mm\Omega_{\Hor} )/(2\kappa)$: pole $q_n$ of (\ref{e:rin:q_n}), solution of the matching condition (\ref{e:rin:matching}) and value computed by Leaver's method.
+The last column is the modulus of the difference between the last two, divided by $\sigma$.}
+\end{table}
+
+\begin{figure}
+\centerline{
+\begin{tikzpicture}[xscale=84, yscale=84]
+\draw[->] (0.263,-0.282) -- (0.334,-0.282) node[right] {$\mathrm{Re}\,q$};
+\draw[->] (0.265,-0.2835) -- (0.265,-0.2265) node[above] {$\mathrm{Im}\,q$};
+\foreach \x in {0.27,0.29,0.31,0.33} {\draw (\x,-0.282) -- (\x,-0.2828) node[below] {\small $\x$};}
+\foreach \y in {-0.28,-0.26,-0.24} {\draw (0.265,\y) -- (0.2642,\y) node[left] {\small $\y$};}
+\input{gen/rin_ext_figA}
+\node[above] at (0.26984,-0.2710) {\small $10^{-3}$};
+\node[below right] at (0.31587,-0.2646) {\small $10^{-5}$};
+\node[right] at (0.3190,-0.2396) {\small $10^{-7}$};
+\end{tikzpicture}
+\hspace{1mm}
+\begin{tikzpicture}[xscale=0.84, yscale=5.6]
+\draw[->] (2.8,0.4) -- (9.5,0.4);
+\node at (6.2,0.265) {\small $-\log_{10}( 1-a/m )$};
+\draw[->] (2.9,0.385) -- (2.9,1.27) node[above] {$-\mathrm{Im}\,\omega/\kappa$};
+\foreach \x in {3,4,5,6,7,8,9} {\draw (\x,0.4) -- (\x,0.388) node[below] {\small $\x$};}
+\foreach \y in {0.4,0.6,0.8,1.0,1.2} {\draw (2.9,\y) -- (2.82,\y) node[left] {\small $\y$};}
+\draw[dotted] (2.9,0.5) -- (9.3,0.5);
+\draw[dotted] (2.9,1.17061) -- (9.3,1.17061);
+\input{gen/rin_ext_figB}
+\node[red] at (6.6,1.08) {\small $s=0$, $\ell=\mm=1$};
+\node[blue] at (6.6,0.64) {\small $s=-1$, $\ell=\mm=1$};
+\node at (7.2,0.44) {\small $s=-2$, $\ell=\mm=2$};
+\end{tikzpicture}}
+\caption[]{\label{f:rin:ZDM} \small
+\emph{Left:} electromagnetic mode $\ell=\mm=1$, $n=0$ ($\delta = 0.384$): values of $q = ( \omega - \mm\Omega_{\Hor} )/(2\kappa)$ computed by Leaver's method for $1-a/m$ from $10^{-3}$ to $10^{-9}$ (dots; some values of $1-a/m$ are indicated), closed curve described by the solution of the matching condition (solid line), circle of radius $| \mathfrak{r}_0 |$ centred on the pole $q_0$ (dashed line; the cross is $q_0$).
+\emph{Right:} damping rate in units of the surface gravity, $-\mathrm{Im}\,\omega/\kappa = -2\,\mathrm{Im}\,q$, as a function of $1-a/m$, for three modes $n=0$: exact values (dots) and solutions of the matching condition (lines). The dotted lines are the values $1/2$ and $1/2+|\delta| = 1.171$.}
+\end{figure}
+
+We have computed the zero-damped modes by Leaver's method (Sec.~\ref{s:rin:Leaver}) for $1-a/m$ down to $10^{-9}$, the search being started from the solution of the matching condition. The results are compared with this solution in Table~\ref{t:rin:ZDM} and in Fig.~\ref{f:rin:ZDM}. The conclusions are the following.
+\begin{itemize}
+\item \emph{The matching condition is confirmed}, for the three spin weights, for both signs of $\delta^2$ and for the overtones: in all the cases of Table~\ref{t:rin:ZDM}, the exact value of $q$ differs from its solution by a quantity of order $\sigma$ --- the ratio $| \Delta q |/\sigma$ varies by less than $7\%$ between $1-a/m = 10^{-5}$ and $10^{-8}$ ---, as expected from the terms neglected in the near and far equations. The ratio lies between $0.02$ and $2.2$, depending on the mode; it increases with $n$.
+\item \emph{Modes with $\delta^2>0$ and a large $|\mathscr{C}|$.} For the gravitational modes $\ell=\mm=2$ and $\ell=\mm=3$, $1/|\mathscr{C}|$ is $9.6\times 10^{-9}$ and $4.7\times 10^{-12}$: the solution of the matching condition is very close to the pole $q_n$ [for $\ell=\mm=2$, $| \mathfrak{r}_n | = 2.4\times 10^{-6}$, $1.0\times 10^{-5}$ and $2.3\times 10^{-5}$ for $n = 0$, $1$ and $2$], and $-\mathrm{Im}\,\omega/\kappa\to n+1/2$, which accounts for the ratios $1:3:5:\ldots$ of the damping rates of the overtones observed in Sec.~\ref{s:rin:spectrum}.
+For $\ell=\mm=2$, $\delta = 2.051$ exceeds $\mm$, so that $\mathrm{Re}\,q<0$: the real part of the frequency is slightly \emph{smaller} than $\mm\Omega_{\Hor}$, i.e. it lies in the superradiant interval. There is no contradiction with Sec.~\ref{s:rin:properties}, which excludes only the frequencies with $\mathrm{Im}\,\omega\geq 0$,
+nor with the inequality (\ref{e:rin:eik_not_superradiant}), which concerns the eikonal limit, where $\delta/\mm\to 1/\xi<1$ [Eq.~(\ref{e:rin:delta_eikonal}) below]: $\delta>\mm$ is a peculiarity of this mode ($\delta/\mm = 1.026$ for $\ell=\mm=2$, but $0.931$ for $\ell=\mm=3$).
+\item \emph{Modes with $\delta^2>0$ and a moderate $|\mathscr{C}|$.} For the electromagnetic mode $\ell=\mm=1$, $\delta = 0.384$ and $1/|\mathscr{C}| = 0.027$: the oscillation predicted by point~3 of Property~\ref{p:rin:ZDM} is clearly visible (Fig.~\ref{f:rin:ZDM}). The solution of the matching condition turns around $q_0 = 0.3080 - 0.25\,\mathrm{i}$ on a curve close to a circle of radius $| \mathfrak{r}_0 | = 0.0159$, one turn corresponding to a division of $\sigma$ by $\mathrm{e}^{\pi/\delta} = 3.6\times 10^{3}$, i.e. of $1-a/m$ by $1.3\times 10^{7}$, and the exact values spiral towards this curve.
+The damping rate thus oscillates between $0.4685\,\kappa$ and $0.5325\,\kappa$, and never settles to $\kappa/2$: this is the origin of the drift noticed in Sec.~\ref{s:rin:spectrum} for this mode. The same phenomenon, with a smaller amplitude, occurs for the scalar mode $\ell=\mm=2$ ($\delta = 0.946$, $1/|\mathscr{C}| = 1.3\times 10^{-4}$) and for the electromagnetic mode $\ell=\mm=2$.
+\item \emph{Modes with $\delta^2<0$.} For the scalar mode $\ell=\mm=1$, $|\delta| = 0.6706$ and the damping rate tends to $( 1/2+|\delta| ) \, \kappa = 1.1706\,\kappa$, the value found in Sec.~\ref{s:rin:spectrum}; the frequency $\mathrm{Re}\,\omega$ approaches $\mm/(2m)$ from above, the difference being proportional to $\sigma\kappa$.
+For the gravitational modes $(\ell,\mm) = (2,1)$, $|\delta| = 1.919$ and the damping rates of the zero-damped modes are $2.42\,\kappa$, $3.42\,\kappa$, $4.42\,\kappa$, \ldots: continued to $a = 0.9999\,m$, the modes $n = 0$, $1$ and $2$ of Table~\ref{t:rin:ZDM} are the frequencies $( 0.5003 - 0.0171\,\mathrm{i} )/m$, $( 0.5005 - 0.0242\,\mathrm{i} )/m$ and $( 0.5006 - 0.0313\,\mathrm{i} )/m$ found in Sec.~\ref{s:rin:spectrum} as the overtones $n = 2$, $3$ and $4$ in the labelling by continuity from $a=0$.
+The index $n$ of (\ref{e:rin:q_n}), which labels the zero-damped modes of given $(\ell,\mm)$ by increasing damping, is therefore not the overtone number of Sec.~\ref{s:rin:spectrum} when damped modes are present.
+\item \emph{Other solutions of the matching condition.} For a bounded $q$, there is none: in the region $| \mathrm{Re}\,q | < 30$, $-5.1 < \mathrm{Im}\,q < 3$, the matching condition has no other solution than those of Property~\ref{p:rin:ZDM}, for the three modes $\ell=\mm=1$ ($s=0$, $-1$) and $\ell=\mm=2$ ($s=-2$) and for $\sigma = 10^{-2}$ and $10^{-5}$; this is checked by computing, by the argument principle, the number of zeros minus the number of poles of $1/\mathscr{G} - \sigma^{-2\mathrm{i}\delta}/\mathscr{C}$ in this rectangle.
+For $|q|\to\infty$ away from the poles, Stirling's formula gives $\mathscr{G}(q)\simeq( -2\mathrm{i}q )^{-2\mathrm{i}\delta}$, with $| \arg( -2\mathrm{i}q ) |<\pi$. When $\delta^2>0$, a solution in this regime would require $\arg( -2\mathrm{i}q ) = \ln|\mathscr{C}|/( 2\delta )$, which is impossible when $|\mathscr{C}|>\mathrm{e}^{2\pi\delta}$:
+this inequality holds for all the modes with $\delta^2>0$ of Table~\ref{t:rin:ZDM}, and indeed the argument principle finds no solution up to $| \mathrm{Re}\,q | = 300$ for three of them. The regime $|q|\to\infty$ is the one considered by Detweiler \cite{Detwe80b}.
+When $\delta^2<0$, on the contrary, the matching condition does have solutions with $|q|$ of order $1/\sigma$ [for the scalar mode $\ell=\mm=1$, $q\sigma\simeq 0.077\,\mathrm{i}$, for instance]; they contradict the hypothesis of a bounded $q$ under which the condition was derived --- for them, $\omega - \mm\Omega_{\Hor}$ does not tend to zero --- and they are not quasinormal frequencies (some of them have $\mathrm{Im}\,\omega>0$).
+\end{itemize}
+
+\subsection{Discussion} \label{s:rin:ext_discussion}
+
+\paragraph{Which modes?} The sign of $\delta^2$ depends on the mode. Table~\ref{t:rin:ZDM} gives some values; for the modes $\ell=\mm$ of the gravitational and electromagnetic perturbations, and for the scalar modes $\ell=\mm\geq 2$, $\delta^2>0$ (we have checked it up to $\ell = 8$), whereas $\delta^2<0$ for the scalar mode $\ell=\mm=1$ and for the modes $\mm<\ell$ of Table~\ref{t:rin:ZDM}.
+For large $\ell$, the sign is that of $\mu - \mu_{\rm c}$, where $\mu = \mm/(\ell+1/2)$ and $\mu_{\rm c} = 0.744$ is the critical ratio (\ref{e:rin:mu_c}), as we have seen in Sec.~\ref{s:rin:eik_explicit}.
+More precisely, the Bohr-Sommerfeld condition (\ref{e:rin:BS}) for $c = \mm/2$ and the dictionary (\ref{e:rin:dictionary}) associate with the mode the orbit $r_0 = m$, $b = 2m$ of the extremal black hole whose reduced Carter constant $\mathfrak{q}$ is such that $2m/( j+2m ) = \mu$, and then $\lambda_0\simeq\mm^2 ( \mathfrak{q}+m^2 )/( 4m^2 )$:
+\be \label{e:rin:delta_eikonal}
+    \frac{\delta^2}{\mm^2} \to \frac{3m^2 - \mathfrak{q}}{4m^2} = \frac{1}{\xi^2} \qquad ( \ell\to+\infty , \ \mu \mbox{ fixed} ) ,
+\ee
+where $\xi = 2m/( 3m^2-\mathfrak{q} )^{1/2}$ is, for $\mathfrak{q}<3m^2$, the quantity introduced in Sec.~\ref{s:rin:eik_explicit}: $r_0 - m = \xi ( r_+-m )$ for the corresponding orbit of the near-extremal black hole.
+For instance, for the gravitational modes $\ell=\mm$, $\delta^2/\mm^2 = 0.7202$, $0.7229$ and $0.7327$ for $\ell = 10$, $20$ and $40$, the right-hand side of (\ref{e:rin:delta_eikonal}) being $0.6598$, $0.7058$ and $0.7281$; for $(\ell,\mm) = (40,28)$, $\mu = 0.69<\mu_{\rm c}$ and $\delta^2/\mm^2 = -0.274$, to be compared with $-0.276$.
+With $\delta\simeq\mm/\xi$, (\ref{e:rin:ZDM}) gives $\mathrm{Re}\,\omega - \mm\Omega_{\Hor}\simeq\kappa\mm ( 1 - 1/\xi )$, which is precisely the value of $K(r_+)/( 2mr_+ )$ given by (\ref{e:rin:K_horizon}) for $r_0 - m = \xi ( r_+-m )$ [the trinomial of (\ref{e:rin:K_horizon}) is then $2m ( r_+-m )$ at leading order]: the eikonal formula of Sec.~\ref{s:rin:eikonal} and the formula (\ref{e:rin:ZDM}) agree in their common domain of validity, for the real parts as well as for the damping rates [$\gamma_{\rm L}\simeq\kappa$].
+
+\paragraph{What the analysis does not cover.} Three points must be stressed.
+\begin{itemize}
+\item \emph{The modes $\mm\leq 0$.} For $\mm<0$, the frequencies $\mm\Omega_{\Hor} + 2\kappa q$ with a bounded $q$ have a negative real part: they are the images of the zero-damped modes of $-\mm$ under the symmetry of point~2 of Property~\ref{p:rin:properties}, and there is no zero-damped mode with $\mm<0$ and $\mathrm{Re}\,\omega>0$.
+For $\mm=0$, the far equation degenerates ($\zeta\equiv 0$), $2\mathrm{i}\delta = -( 2\ell+1 )$ is an integer [$\delta^2 = -( \ell+1/2 )^2$ for $\mm=0$], so that the expansions (\ref{e:rin:near_large_y}) and (\ref{e:rin:far_small_z}) do not hold as such, and the candidates $q = -\mathrm{i} ( n+\ell+1 )/2$ suggested by (\ref{e:rin:q_n}) correspond to the frequencies $\omega = -\mathrm{i}\kappa ( n+\ell+1 )$, which lie on the cut of the frequency plane and coincide with exceptional frequencies of Sec.~\ref{s:rin:horizon}: this case requires a separate study, which we do not undertake. According to Ref.~\cite{YangZZNBC13}, zero-damped modes exist for $\mm=0$ as well\stated.
+\item \emph{The damped modes.} The modes whose damping rate has a non-zero limit when $a\to m$ (Sec.~\ref{s:rin:spectrum}) have a frequency that does not tend to $\mm/(2m)$, so that $q\to\infty$: they are not described by the near-horizon scaling.
+In the eikonal limit, they are the modes of Sec.~\ref{s:rin:eikonal} with $\mu<\mu_{\rm c}$, associated with a spherical photon orbit that stays at a finite distance from the horizon, i.e. with a maximum of the potential that lies outside the near region; they then exist iff $\mu<\mu_{\rm c}$ \cite{Hod12b,YangZZNBC13}, i.e. iff $\delta^2<0$.
+For small $\ell$, the situation is less simple: the overtone $n=5$ of the gravitational mode $\ell=\mm=2$ is a damped mode although $\delta^2>0$ (Sec.~\ref{s:rin:spectrum}), and its limiting frequency, $( 0.5035 - 0.7074\,\mathrm{i} )/m$, has a real part close to half of $\mm/(2m)$, which does not fit the above picture (see Ref.~\cite{CasalL19} for a study of the spectrum of the extremal black hole; the existence of damped modes for $\mu>\mu_{\rm c}$ has been debated \cite{Hod15,ZimmeYZNBC15}).
+When both families exist, as for $(\ell,\mm) = (2,1)$ and $(3,2)$, the zero-damped modes are the less damped ones for $a$ close enough to $m$, whatever $|\delta|$, since $\kappa\to 0$.
+\item \emph{Rigour.} The matching is a formal argument. To our knowledge, the existence of the zero-damped modes of the Kerr black hole has not been proved; a rigorous proof exists for the conformal Klein-Gordon equation on nearly extremal Reissner-Nordstr\"om-de Sitter black holes \cite{Joyku22}.
+\end{itemize}
+
+\paragraph{The extremal limit and the late-time behaviour.} For a given small $\sigma$, the zero-damped modes of given $(\ell,\mm)$ form a sequence of frequencies with the same real part and equally spaced damping rates. Consider the case $\delta^2>0$, where these rates are $( n+1/2 ) \, \kappa$: a superposition of such modes with slowly varying amplitudes $\mathsf{c}_n$ behaves, at a fixed point, as
+\[
+    \mathrm{e}^{-\mathrm{i}\,\mathrm{Re}\,\omega \, t} \sum_{n=0}^{\infty} \mathsf{c}_n \, \mathrm{e}^{-( n+1/2 ) \kappa t} \simeq \mathsf{c} \; \frac{\mathrm{e}^{-\mathrm{i}\,\mathrm{Re}\,\omega \, t}}{2\sinh( \kappa t/2 )} \qquad \mbox{if } \mathsf{c}_n\simeq\mathsf{c} ,
+\]
+i.e. as $1/( \kappa t )$ as long as $\kappa t\ll 1$, and as $\mathrm{e}^{-\kappa t/2}$ afterwards. This elementary remark suggests that the ringdown of a near-extremal black hole starts with a power-law decay and becomes exponential only after a time of order $1/\kappa$; this is what is found in Ref.~\cite{YangZZZBC13}, where the excitation of the zero-damped modes is computed and their sum is shown to decay as $1/( \kappa t )$ at early times\stated\ (the case $\delta^2<0$, which leads to a different power law, is also treated there).
+When $a = m$ exactly, $\kappa = 0$ and the modes of each sequence merge at the frequency $\mm/(2m)$, where the Green function of the extremal black hole has a branch point\stated\ \cite{CasalGZ16}: the horizon is then an irregular singular point of the radial equation, except at the threshold frequency (Sec.~\ref{s:sup:ext_changes}).
+The power-law decay then lasts forever, and it is accompanied, on the horizon, by the growth of the transverse derivatives of the field described in Sec.~\ref{s:sup:extremal} (see Sec.~\ref{s:sup:ext_status} and Refs.~\cite{CasalGZ16,GrallZ18}); the quasinormal modes of the extremal black hole itself are studied in Refs.~\cite{Richa16,CasalL19,ChenZCJ26}.
+The excitation of the modes is the subject of Sec.~\fwdref{s:rin:excitation}{9.6}.
+
+\begin{notation}
+In this section, $\sigma = \mathfrak{d}/m$ is the small parameter (not the parameter of the half-lines of Sec.~\ref{s:rin:recessive}, nor a variable of integration) and $\delta$ the number defined by (\ref{e:rin:lambda_0}) and (\ref{e:rin:delta_convention}) (not the opening of the sectors $\mathsf{S}_{\vartheta,\delta}$ of Sec.~\ref{s:rin:recessive}, nor the constant of Sec.~\ref{s:rin:eik_orbits});
+$\lambda_0$ is the limit of the separation constant; $q = k/(2\kappa)$ measures the frequency from the threshold; $y = ( r-r_+ )/\mathfrak{d}$ is the variable of the near region, $z = r-m$ that of the far region (not the variable of Remark~\ref{r:rin:Laguerre}) and $\zeta = -\mathrm{i}\mm z/m$; $\mathcal{K} = K/\mathfrak{d}$;
+$F$ is the hypergeometric function, of parameters $\mathfrak{a}$, $\mathfrak{b}$, $\mathfrak{c}$ given by (\ref{e:rin:near_abc}); $M$ and $U$ are Kummer's and Tricomi's functions, of parameters $(\alpha,\beta)$, with $( \alpha_{\rm f}, \beta_{\rm f} )$ given by (\ref{e:rin:far_ab}) (in the proof of Property~\ref{p:rin:near}, $\alpha$, $\alpha_i$, $\beta_i$, $\gamma_i$ are exponents); $W$, $Q$, $\nu$, $\phi$, $H_\vartheta$ are as in Sec.~\ref{s:rin:recessive}, $\mathsf{W} = z^{s+1} R$;
+$R^{\rm near}$ and $R^{\rm far}$ are the solutions (\ref{e:rin:R_near}) and (\ref{e:rin:R_far}), $N_\pm$ and $F_\pm$ their coefficients in the overlap region, $\mathsf{c}_1$, $\mathsf{c}_2$ constants; $\mathscr{G}(q)$ and $\mathscr{C}$ are the function and the constant of the matching condition (\ref{e:rin:matching}), $q_n$ the poles of $\mathscr{G}$, $\mathfrak{r}_n$ the coefficient (\ref{e:rin:first_corr}), $\mathsf{Q}_n$ the local inverse of $1/\mathscr{G}$, $\mathsf{w}$ its variable, $\epsilon_n$ its radius, $\mathsf{R}_n$ and $\mathsf{C}_n$ the remainder of (\ref{e:rin:q_real_delta}) and its constant; $\mathfrak{g}(x) = | \Gamma( 1/2+s+\mathrm{i}x ) \Gamma( 1/2-s+\mathrm{i}x ) |$; $C_1$, $C_2$ are the constants of the proof of Lemma~\ref{p:rin:Tricomi};
+$n$ labels the zero-damped modes of given $(\ell,\mm)$ by increasing damping; $\Delta q$ is the difference between the exact value of $q$ and the solution of the matching condition; $\xi$, $\mathfrak{q}$, $b$, $j$, $\mu$, $\mu_{\rm c}$ are as in Sec.~\ref{s:rin:eikonal}; $\mathsf{c}_n$ are amplitudes.
+\end{notation}
+
 \section{Computer algebra checks} \label{s:rin:computer}
 
 The computations of this chapter are checked by the following scripts, which are available in the directory \texttt{sage} of the repository of this book.
@@ -1755,6 +2210,20 @@ the constants (\ref{e:rin:b_q}), the second derivative (\ref{e:rin:R_second}), t
 \item the limits of Sec.~\ref{s:rin:eik_explicit}: $a\to 0$ [(\ref{e:rin:eik_slow}), for five values of $\mu$, including $\mu = 0$]; circular orbits; continuity at the polar orbit; $\mu_{\rm c}$ and the behaviour of $r_0$, $\Omega_{\rm R}$ and $\gamma_{\rm L}$ for $1-a/m = 10^{-6}$; the monotonicity of $b/( j+|b| )$, evaluated on a grid of $59$ radii for $a/m = 0.05$, $0.5$, $0.9$, $0.99$ and $0.9999$, and the inequality (\ref{e:rin:eik_not_superradiant}) ($a/m = 0.5$, $0.9$, $0.99$; $79$ values of $\mu$);
 \item the Bohr-Sommerfeld condition (\ref{e:rin:BS}) against the exact angular eigenvalues for real $c = \ell/4$ ($s=0$ and $s=-2$; $\ell = 16$, $32$, $64$; $\mm/\ell = 1$, $3/4$, $1/2$, $0$, $-1/2$, $-1$): the differences converge, to values between $-0.23$ and $-0.26$ for $s=0$ and between $-0.64$ and $-4.83$ for $s=-2$ at $\ell=64$; the constant $- s - s^2 ( \mm+c )/( \mm-c )$ for $\mm = \pm\ell$; the derivative $\D A/\D c$ and the values at $c = \ell/4 - 0.2\,\mathrm{i}$ against those deduced from (\ref{e:rin:BS}) ($s=-2$; $\mm/\ell = 1$, $1/2$, $-1$); and the counterexample $s=0$, $\mm=\ell$, $c = \tilde\ell$ quoted in Sec.~\ref{s:rin:eik_WKB};
 \item the comparison with the frequencies computed by Leaver's method (the modes are followed from $a=0$ by steps in $a$ small enough not to jump from one overtone to another, which is checked on the damping rates): Table~\ref{t:rin:eikonal} and the convergence of the scaled differences (with the modes $\ell = 64$, $\mm = 64$, $0$, $-64$ for the angular eigenvalue), the statements on the overtones, on the spin weights, on the spacings, on the modes $\mm = \pm\ell$ and on the slow-rotation coefficient made in Secs.~\ref{s:rin:eik_explicit} and \ref{s:rin:eik_numerics}.
+\end{itemize}
+
+\paragraph{Section~\ref{s:rin:extremal}.} The results of Sec.~\ref{s:rin:extremal} are checked by the script \texttt{rin\_check4.py} (about four minutes), with the module \texttt{kerr\_nearext.py}, which also produces Table~\ref{t:rin:ZDM} and the data of Fig.~\ref{f:rin:ZDM}.
+\emph{Symbolic part:} the form (\ref{e:rin:radial_y}) of the radial equation and its limit (\ref{e:rin:near_eq}); the exponents of the near equation at its three singular points and its reduction to the hypergeometric equation of parameters (\ref{e:rin:near_abc}); the far equation (\ref{e:rin:far_eq}) and its reduction to Kummer's equation of parameters (\ref{e:rin:far_ab});
+the normal form of Kummer's equation, Kummer's transformation and the identity used for the Laplace integral (proof of Lemma~\ref{p:rin:Tricomi}).
+\emph{Numerical part} (30 digits):
+\begin{itemize}
+\item Lemma~\ref{p:rin:Tricomi}: the connection formula (\ref{e:rin:U_connection}) against an independent computation of $U$, which does not use it --- the asymptotic series of $\zeta^{\alpha} U$ is summed to its smallest term at $\zeta = 80$, and the solution of Kummer's equation is then continued by Taylor series to $\zeta = 2.5$ and $0.3$ and, along the circle $|\zeta| = 3$, to the points $-3\,\mathrm{i}$, $-0.8\,\mathrm{i}$ and $-0.05\,\mathrm{i}$ of the half-line $\arg\zeta = -\pi/2$ ---, for five pairs $(\alpha,\beta)$, including $\mathrm{Re}\,\alpha<0$ and values that occur for $s=-2$ ($10^{-27}$);
+Kummer's transformation; the integral (\ref{e:rin:U_Laplace}) (the function of the library mpmath, which is also compared, evaluates the same connection formula and is not an independent test);
+\item the expansions (\ref{e:rin:near_large_y}) and (\ref{e:rin:far_small_z}), with the coefficients $N_\pm$ and $F_\pm$, for three modes (real and imaginary $\delta$) --- for the first one, the hypergeometric function is continued from $y = 0.4$ to $y = 200$ and $2000$ by Taylor series of its differential equation, without any connection formula ---, and the equivalence of (\ref{e:rin:matching_ratio}) with (\ref{e:rin:matching});
+\item the comparison of $R^{\rm in}$ and $R^{\rm up}$, computed as in Sec.~\ref{s:rin:def} for $1-a/m = 10^{-6}$ and $10^{-10}$, with the separation constant of the near-extremal black hole, with $R^{\rm near}$ and $R^{\rm far}$ (values quoted in Sec.~\ref{s:rin:ext_matching}; two modes): the differences are proportional to $\sigma$; this test is also an independent check of the phase conventions of $R^{\rm far}$;
+\item Property~\ref{p:rin:ZDM}: the modulus (\ref{e:rin:mod_C}), the first correction (for $n=0$) against the solution of the matching condition by Newton's method (nine modes), $| \mathfrak{r}_0 |$ and the limit (\ref{e:rin:mod_r}); the values of $\delta^2$, for $s$ and $-s$, and their sign for the modes $\ell=\mm\leq 8$; the counts of solutions by the argument principle, the inequality $|\mathscr{C}|>\mathrm{e}^{2\pi\delta}$ and the solutions with $|q|\sim 1/\sigma$ quoted in Sec.~\ref{s:rin:ext_numerics};
+\item the comparison with Leaver's method (double precision): for each mode of Table~\ref{t:rin:ZDM}, the exact frequency is computed for $1-a/m = 10^{-5}$, $10^{-6}$, $10^{-7}$ and $10^{-8}$, the search being started from the solution of the matching condition, and $| \Delta q |/\sigma$ is checked to be constant to within $8\%$; the statements of Sec.~\ref{s:rin:ext_numerics} on the damping rates, on the oscillation of the electromagnetic mode (including the three values quoted in Sec.~\ref{s:rin:spectrum}) and on the identification of the zero-damped modes of $(\ell,\mm) = (2,1)$ with the overtones of Sec.~\ref{s:rin:spectrum};
+\item the eikonal limit (\ref{e:rin:delta_eikonal}) of $\delta^2/\mm^2$ ($\ell$ up to $40$; the difference is divided by about four when $\ell$ is doubled).
 \end{itemize}
 
 \section{Going further}
