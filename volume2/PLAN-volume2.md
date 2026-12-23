@@ -144,6 +144,8 @@ Entre parenthèses : trigramme du fichier, taille cible en milliers de mots LaTe
 > 10. Extremal Kerr: Aretakis instability (3)
 > 11. Computer checks; Going further; historical note (1)
 
+> **Mise à jour du 23 déc. 2026 (décision de l'auteur).** « Il ne faut pas hésiter à augmenter le nombre de pages, qui n'est qu'une indication basse » : toutes les tailles de ce plan (chapitres et sections) sont désormais des **minima indicatifs** ; le détail des calculs et la rigueur des démonstrations priment. État du chapitre 8 au 23 déc. : ≈ 46k mots après la section 8.8 (budget initial doublé : 34k).
+
 **Ch. 8 — Kerr quasinormal modes and black-hole spectroscopy** (`rin`, 15k)
 1. Introduction
 2. Leaver's method for Kerr: coupled angular and radial continued fractions; spectrum as a function of *a* [N]

@@ -22,7 +22,8 @@ Section~\ref{s:sup:scalar} is devoted to the superradiant scattering of the scal
 Numerical values for the scalar, electromagnetic and gravitational waves are presented in Sec.~\ref{s:sup:numerical}.
 Section~\ref{s:sup:mode_stability} deals with the stability of the modes: we prove Whiting's theorem for the scalar field and for the spin weights $s=\pm 1$ and $s=\pm 2$, and we state its extensions.
 Section~\ref{s:sup:bomb} treats the instabilities triggered by a mirror (the ``black-hole bomb'') or by a mass term: we prove that the unstable modes of a confined scalar field are necessarily superradiant, and we compute their growth rates.
-The subsequent sections, announced in Sec.~\ref{s:sup:going_on}, will deal with the ergoregion instability, with the state of the art regarding the linear and nonlinear stability of the Kerr black hole, and with the extremal case.
+Section~\ref{s:sup:ergoregion} is devoted to the ergoregion instability of the objects that have an ergoregion but no horizon, analysed on the model of a Kerr exterior limited by a reflecting surface.
+The subsequent sections, announced in Sec.~\ref{s:sup:going_on}, will deal with the state of the art regarding the linear and nonlinear stability of the Kerr black hole, and with the extremal case.
 
 We use the notations of Chap.~\ref{s:teu}: $m$ and $a$ are the mass and spin parameters of the Kerr black hole, with $0\leq a<m$ unless otherwise stated, $\Delta = r^2 - 2mr + a^2 = (r-r_+)(r-r_-)$, $\rho^2 = r^2 + a^2\cos^2\th$, $\w{\xi} = \wpar_t$ and $\w{\eta} = \wpar_\ph$ are the Killing vectors,
 \be \label{e:sup:OmegaH_kappa}
@@ -2080,9 +2081,243 @@ In this section, $\varkappa$ is the constant (\ref{e:sup:def_varkappa}), not to 
 $\mathsf{q}$ is the coefficient of the radial equation divided by $\Delta$, not to be confused with $q = K_+/(r_+-r_-)$; $\mathfrak{d} = r_+-r_-$ as in Sec.~\ref{s:sup:mode_stability}; $\langle\cdot\rangle$ is the angular mean value (\ref{e:sup:mean_S}), whereas it denoted a time average in Chap.~\ref{s:teu} [except in $\langle 1/r \rangle$, which is a radial mean value]; $\psi$ and $j^\alpha$ are the complex mode and its conserved current (Sec.~\ref{s:sup:balance}); $R_{\rm th}$, $\omega_{\rm th}$, $\mathfrak{e}_{\rm th}$ and $\mathcal{J}$ refer to the threshold frequency (Property~\ref{p:sup:crossing}), a dot denoting there the derivative with respect to $\omega$ and $U$ the coefficient of the radial equation; $\mathsf{D}$ is the half-disc of Property~\ref{p:sup:count}, $F(r_0,\omega) = R^{\Hor,{\rm in}}(r_0;\omega)$ and $N(r_0)$ the number of unstable modes; $\mathsf{s} = ( 1 - a^2/m^2 )^{1/2}$ in (\ref{e:sup:spin_down}), not to be confused with the spin weight; $\Omega := \omega_{\rm R}/\mm$.
 \end{notation}
 
+\section{The ergoregion instability} \label{s:sup:ergoregion}
+
+In the two preceding sections, the horizon of the Kerr black hole played a double role. On the one hand, the condition of regularity on the horizon is at the origin of superradiance (Sec.~\ref{s:sup:model}); on the other hand, the horizon \emph{absorbs} the part of the field that carries a negative energy, and this is what makes the Kerr black hole stable with respect to the massless fields: the amplified waves escape to infinity and nothing remains.
+What happens if a spacetime has an ergoregion but no horizon? The negative-energy part of the field is then trapped in the ergoregion, while its positive-energy counterpart is radiated away; the conservation of the total energy forces the trapped part to become more and more negative, i.e. the field to grow.
+This is the \defin{ergoregion instability}\index{ergoregion!instability}\index{instability!ergoregion}, discovered by Friedman \cite{Fried78} and, independently, by Vilenkin \cite{Vilen78}: \emph{a stationary, asymptotically flat spacetime with an ergoregion and without horizon is unstable with respect to massless fields}.
+It can be regarded as a black-hole bomb in which the mirror is placed \emph{inside}: the waves amplified by the scattering in the ergoregion are sent back by the object itself instead of being absorbed.
+
+We shall analyse this instability on a model that can be treated with the tools of the preceding section, and for which the frequencies of the unstable modes can be confined rigorously (Property~\ref{p:sup:ergo}); we then describe the onset of the instability (Sec.~\ref{s:sup:zero_modes}), the growth rates (Sec.~\ref{s:sup:ergo_rate}) and the general results (Sec.~\ref{s:sup:Friedman}).
+
+\subsection{A model: the Kerr exterior with a reflecting surface} \label{s:sup:ergo_model}
+
+Let $0\leq a<m$ and $r_{\rm i}>r_+$. We consider the part $r>r_{\rm i}$ of the Kerr spacetime and a massless scalar field on it, subject to the Dirichlet condition $\Phi = 0$, or to the Neumann condition $\partial_r\Phi = 0$, on the timelike hypersurface $r = r_{\rm i}$.
+This is a crude model of a rotating compact object without horizon whose surface, of radius $r_{\rm i}$, reflects the waves perfectly; it is widely used in the literature on the ``exotic compact objects'' proposed as alternatives to black holes \cite{CardoPCC08,MaggiPF17,CardoP19}.
+Two caveats are in order: the exterior of a rotating body is not exactly a part of the Kerr spacetime (there is no analogue of Birkhoff's theorem for rotating bodies), and the interaction of the waves with a real object is not a mere reflection. The model retains, however, the two ingredients that matter: the ergoregion and the absence of absorption.
+Recall that the ergoregion of the Kerr spacetime is $r<m + ( m^2 - a^2\cos^2\th )^{1/2}$ (\ISec{s:ker:ergoregion}); its outer boundary lies between $r_+$, at the poles, and $2m$, at the equator. Hence
+\be \label{e:sup:ergo_exists}
+    \mbox{the region $r>r_{\rm i}$ contains a part of the ergoregion} \iff a\neq 0 \ \ \mbox{and}\ \ r_{\rm i} < 2m .
+\ee
+As in Sec.~\ref{s:sup:confined}, we call \emph{unstable mode} a non-zero solution $\Phi = \mathrm{e}^{-\mathrm{i}\omega t} \mathrm{e}^{\mathrm{i}\mm\ph} R(r) S(\th)$ with $\mathrm{Im}\,\omega>0$, where $S(\th) \, \mathrm{e}^{\mathrm{i}\mm\ph}$ is smooth on the sphere, which fulfils the boundary condition at $r_{\rm i}$ [$R(r_{\rm i}) = 0$ or $R'(r_{\rm i}) = 0$] and is bounded at infinity, i.e. such that $R$ is a multiple of $R^{\infty,{\rm out}}$ (Lemma~\ref{p:sup:mode_bc}).
+For a real frequency $\omega\neq 0$, we call \emph{mode} a solution of the same form such that $R$ fulfils the boundary condition at $r_{\rm i}$ and is a multiple of $R^{\infty,{\rm out}}$: no wave comes from infinity.
+Let us introduce the function
+\be \label{e:sup:def_Omega_Z}
+    \encadre{ \Omega_{\rm Z}(r) := \frac{2mar}{\Xi(r)} = \frac{2ma}{r^3 + a^2 r + 2ma^2} } ,
+\ee
+where $\Xi$ is the polynomial (\ref{e:sup:def_Xi}). By \IEq{e:ker:omega_ZAMO}, it is the angular velocity, with respect to infinity, of the zero-angular-momentum observers (ZAMOs) located in the equatorial plane at the radius $r$: the angular velocity of the ZAMOs is $2amr/[ \rho^2 (r^2+a^2) + 2a^2 mr\sin^2\th ]$, whose denominator is equal to $\Xi(r) + a^2\Delta\cos^2\th$.
+For $a>0$, the angular velocity of the ZAMOs is thus maximal on the equator at fixed $r$, and $\Omega_{\rm Z}$ is a decreasing function of $r$, with $\Omega_{\rm Z}(r_+) = \Omega_{\Hor}$: \emph{$\Omega_{\rm Z}(r_{\rm i})$ is the largest angular velocity of the dragging of inertial frames in the region $r\geq r_{\rm i}$}.
+Note also the identity $\Xi(r) = (2mr)^2 + \Delta \, r(r+2m)$, which shows that $2mr<\sqrt{\Xi(r)}$ for $r>r_+$, i.e.
+\be \label{e:sup:Omega_Z_bound}
+    \Omega_{\rm Z}(r) < \frac{a}{\sqrt{\Xi(r)}} \qquad ( r>r_+ , \ a>0 ) .
+\ee
+
+\begin{tprop}{unstable modes in the presence of a reflecting surface}{sup:ergo}
+Let $0\leq a<m$, $r_{\rm i}>r_+$ and $\mm\in\mathbb{Z}$, and consider the massless scalar field on the part $r>r_{\rm i}$ of the Kerr spacetime, with the Dirichlet or the Neumann condition at $r = r_{\rm i}$.
+\begin{enumerate}
+\item \emph{(An ergoregion is necessary.)} If $r_{\rm i}\geq 2m$, or if $a\mm = 0$, there is no unstable mode.
+\item If $r_{\rm i}<2m$, the frequency of any unstable mode obeys
+\be \label{e:sup:ergo_band}
+    \encadre{ 0 < \frac{\mathrm{Re}\,\omega}{\mm} < \Omega_{\rm Z}(r_{\rm i}) < \Omega_{\Hor} } \qand |\omega| < \frac{a \, |\mm|}{\sqrt{\Xi(r_{\rm i})}} < |\mm| \, \Omega_{\Hor} .
+\ee
+\item There is no mode of real frequency $\omega\neq 0$.
+\end{enumerate}
+\end{tprop}
+\begin{proof}
+The setting is that of Property~\ref{p:sup:confined} with $\mu_{\rm s} = 0$, the interval $(r_+,r_{\rm max})$ being replaced by $(r_{\rm i},+\infty)$: at $r_{\rm i}$, which is a regular point of the radial equation, $\bar{R}R'$ vanishes by the boundary condition; at infinity, $R$ and $R'$ decay exponentially for $\mathrm{Im}\,\omega>0$ (Lemma~\ref{p:sup:mode_bc}).
+The two identities of the proof of Property~\ref{p:sup:confined} therefore hold with the integrals taken over $(r_{\rm i},+\infty)$; we use the same notations, $\omega = \omega_{\rm R} + \mathrm{i}\omega_{\rm I}$ with $\omega_{\rm I}>0$.
+
+\emph{1.} By (\ref{e:sup:angular_im_massive}) with $\mu_{\rm s} = 0$, and since $1/\sin^2\th\geq 1$,
+\[
+    - \mathrm{Im} ( A\bar\omega ) \int_0^\pi |S|^2 \sin\th \, \D\th \geq \omega_{\rm I} \, \mm^2 \int_0^\pi \frac{|S|^2}{\sin^2\th} \, \sin\th \, \D\th \geq \omega_{\rm I} \, \mm^2 \int_0^\pi |S|^2 \sin\th \, \D\th ,
+\]
+i.e. $- \mathrm{Im} ( A\bar\omega ) \geq \mm^2 \omega_{\rm I}$. The first identity (\ref{e:sup:confined_I1}), on $(r_{\rm i},+\infty)$, then implies, after division by $\omega_{\rm I}$,
+\be \label{e:sup:ergo_I1}
+    \int_{r_{\rm i}}^{+\infty} \left\{ \Delta \, |R'|^2 + \frac{\Xi(r) \, |\omega|^2 + \mm^2 \, r ( r-2m )}{\Delta} \, |R|^2 \right\} \D r \leq 0 ,
+\ee
+where we have used $- a^2\mm^2/\Delta + \mm^2 = \mm^2 ( \Delta - a^2 )/\Delta = \mm^2 \, r(r-2m)/\Delta$. If $r_{\rm i}\geq 2m$, the integrand is non-negative; hence $R' = 0$ on $(r_{\rm i},+\infty)$, $R$ is a constant and this constant is zero since $R\to 0$ at infinity: there is no unstable mode.
+The term $\mm^2 r(r-2m)$ is the contribution of the Killing vector $\w{\xi}$ being spacelike somewhere: it is negative exactly in the range of $r$ that meets the ergoregion [cf. the end of Sec.~\ref{s:sup:direct_energy}].
+If $a\mm = 0$, the identity (\ref{e:sup:confined_I1}) itself has only non-negative terms and the same conclusion holds, whatever $r_{\rm i}$.
+
+\emph{2.} Let $r_{\rm i}<2m$ and suppose that an unstable mode exists; then $a\mm\neq 0$. In (\ref{e:sup:confined_I1}), all the terms are non-negative except possibly $( \Xi(r) |\omega|^2 - a^2\mm^2 )/\Delta$, and $\Xi$ is increasing: if $\Xi(r_{\rm i}) \, |\omega|^2 \geq a^2\mm^2$, we conclude as above that $R = 0$.
+Hence $|\omega|^2 < a^2\mm^2/\Xi(r_{\rm i})$, and $\Xi(r_{\rm i}) > \Xi(r_+) = (2mr_+)^2$ gives $a/\sqrt{\Xi(r_{\rm i})} < a/(2mr_+) = \Omega_{\Hor}$.
+The second identity (\ref{e:sup:confined_I2}), on $(r_{\rm i},+\infty)$, reads
+\[
+    \omega_{\rm R} \int_{r_{\rm i}}^{+\infty} \left[ \frac{(r^2+a^2)^2}{\Delta} - a^2 \langle\sin^2\th\rangle \right] |R|^2 \, \D r = a\mm \int_{r_{\rm i}}^{+\infty} \frac{2mr}{\Delta} \, |R|^2 \, \D r .
+\]
+As in the proof of Property~\ref{p:sup:confined}, the two integrals are positive, the bracket is not smaller than $\Xi/\Delta$ and $2mr/\Delta = ( 2mr/\Xi ) \, ( \Xi/\Delta )$; since $a \times 2mr/\Xi(r) = \Omega_{\rm Z}(r)$ is decreasing, $a \times 2mr/\Xi(r) < \Omega_{\rm Z}(r_{\rm i})$ for $r>r_{\rm i}$. Therefore $\omega_{\rm R}/\mm > 0$ and $\omega_{\rm R}/\mm < \Omega_{\rm Z}(r_{\rm i})$, which is smaller than $\Omega_{\rm Z}(r_+) = \Omega_{\Hor}$.
+
+\emph{3.} For a real $\omega\neq 0$, $A$ and $\lambda$ are real and $\Delta \, \mathrm{Im} ( \bar{R}R' )$ is a constant [Eq.~(\ref{e:sup:current})]. It vanishes at $r_{\rm i}$, by the boundary condition.
+At infinity, $R = c_\infty R^{\infty,{\rm out}}$ with $R^{\infty,{\rm out}}\sim\mathrm{e}^{\mathrm{i}\omega r_*}/r$ and $( R^{\infty,{\rm out}} )' \sim \mathrm{i}\omega \, \mathrm{e}^{\mathrm{i}\omega r_*}/r$ (Property~\ref{p:teu:radial_inf}; recall that $\D r_*/\D r\to 1$), so that $\Delta \, \mathrm{Im} ( \bar{R}R' ) \to \omega \, |c_\infty|^2$.
+Hence $c_\infty = 0$ and $R = 0$: a mode of real frequency would radiate energy to infinity without any source to feed it.
+\end{proof}
+
+\begin{remark} \label{r:sup:ergo}
+\begin{enumerate}
+\item Point~1 is the statement that the instability requires an ergoregion: if the Killing vector $\w{\xi}$ is timelike everywhere outside the object, the energy is positive and no mode can grow. It holds for a massive field as well, the mass term being non-negative in (\ref{e:sup:confined_I1}).
+\item Point~2 is the counterpart of the superradiance condition: the pattern of an unstable mode rotates in the same sense as the object, with an angular velocity $\mathrm{Re}\,\omega/\mm$ smaller than the largest angular velocity of the dragging of inertial frames outside the object.
+When $r_{\rm i}\to r_+$, the band (\ref{e:sup:ergo_band}) tends to the superradiant band of the black hole.
+\item Point~3 marks an essential difference with the black-hole bomb of Sec.~\ref{s:sup:mirror}: there, the modes became unstable by crossing the real axis at the threshold frequency $\mm\Omega_{\Hor}$; here, no real frequency other than $\omega = 0$ is available. Since, moreover, the frequencies of the unstable modes are bounded [point~2; by (\ref{e:sup:Omega_Z_bound}), the first bound (\ref{e:sup:ergo_band}) is the sharper one for the real part], \emph{an unstable mode can appear or disappear, when the parameters vary, only at $\omega = 0$}.
+This conclusion assumes that the frequencies of the modes depend continuously on the parameters, including in the vicinity of $\omega = 0$, which is a branch point of $R^{\infty,{\rm out}}$ as a function of $\omega$; we shall not prove it\stated.
+\end{enumerate}
+\end{remark}
+
+\subsection{Zero-frequency modes and the onset of the instability} \label{s:sup:zero_modes}
+
+The preceding remark leads us to examine the stationary solutions. For $\omega = 0$, the angular equation is that of the spherical harmonics, $A = \ell(\ell+1)$ with $\ell\geq|\mm|$, and the radial equation (\ref{e:sup:radial_scalar}) reduces to the real equation
+\be \label{e:sup:static_eq}
+    \derd{}{r} \left( \Delta \derd{R}{r} \right) + \left[ \frac{a^2\mm^2}{\Delta} - \ell(\ell+1) \right] R = 0 ,
+\ee
+which was studied in Sec.~\ref{s:teu:static}. In terms of $x = (r-r_+)/(r_+-r_-)$ and $q_0 := - a\mm/(r_+-r_-)$, it is the near equation (\ref{e:sup:near_eq}) with $s=0$ and $q = q_0$:
+\be \label{e:sup:static_eq_x}
+    x(x+1) \dderd{R}{x} + (2x+1) \derd{R}{x} + \left[ \frac{q_0^2}{x(x+1)} - \ell(\ell+1) \right] R = 0 .
+\ee
+The point at infinity is a regular singular point, with the exponents $\ell$ and $-\ell-1$ [the indicial equation is $\alpha(\alpha-1) + 2\alpha - \ell(\ell+1) = 0$ for a behaviour $x^\alpha$]: up to a constant factor, there is a unique solution that tends to zero at infinity.
+
+\begin{tprop}{stationary solution decaying at infinity and its zeros}{sup:static}
+Let $0<a<m$, $\mm\neq 0$ and $\ell\geq|\mm|$.
+\begin{enumerate}
+\item The function
+\be \label{e:sup:R_stat}
+    \encadre{ R_{\rm stat}(x) := x^{-\mathrm{i}q_0} \, (1+x)^{\mathrm{i}q_0} \, x^{-\ell-1} \, F\left( \ell+1, \, \ell+1+2\mathrm{i}q_0; \, 2\ell+2; \, -\frac{1}{x} \right) } ,
+\ee
+defined for $x>0$, is a solution of (\ref{e:sup:static_eq_x}), with $R_{\rm stat}\sim x^{-\ell-1}$ when $x\to+\infty$. It is real-valued.
+\item Every zero $r_{\rm s}>r_+$ of $R_{\rm stat}$ obeys
+\be \label{e:sup:static_zero_bound}
+    \Delta(r_{\rm s}) < \frac{a^2\mm^2}{\ell(\ell+1)} , \qquad\mbox{hence}\qquad r_{\rm s} < 2m .
+\ee
+\item $R_{\rm stat}$ has infinitely many zeros in $(r_+,2m)$, which form a decreasing sequence $( r_{\rm s}^{(j)} )_{j\geq 1}$ converging to $r_+$, with
+\be \label{e:sup:static_zero_ratio}
+    \encadre{ \lim_{j\to\infty} \frac{r_{\rm s}^{(j+1)} - r_+}{r_{\rm s}^{(j)} - r_+} = \exp\left( - \frac{\pi}{|q_0|} \right) = \exp\left( - \frac{\pi \, ( r_+-r_- )}{a \, |\mm|} \right) } .
+\ee
+\end{enumerate}
+\end{tprop}
+\begin{proof}
+\emph{1.} For $|x|>1$, the hypergeometric series of argument $-1/x$ converges. That (\ref{e:sup:R_stat}) solves (\ref{e:sup:static_eq_x}) follows from Property~\ref{p:sup:near}: by its proof, the near equation with $s=0$ is a Riemann equation whose solution of exponent $-\mathrm{i}q_0$ at $x=0$ is $x^{-\mathrm{i}q_0} (1+x)^{\mathrm{i}q_0} F( -\ell, \ell+1; 1-2\mathrm{i}q_0; -x )$, i.e. $x^{-\mathrm{i}q_0} (1+x)^{\mathrm{i}q_0} u(-x)$ where $u(z)$ obeys the hypergeometric equation with the parameters $( \mathsf{a}, \mathsf{b}, \mathsf{c} ) = ( -\ell, \ell+1, 1-2\mathrm{i}q_0 )$;
+and another solution of this hypergeometric equation is $(-z)^{-\mathsf{b}} F( \mathsf{b}, \mathsf{b}-\mathsf{c}+1; \mathsf{b}-\mathsf{a}+1; 1/z )$, which gives (\ref{e:sup:R_stat}) for $z = -x$.
+[Indeed, a direct computation, which we have checked by computer algebra (Sec.~\ref{s:sup:computer}), shows that the substitution $u(z) = (-z)^{-\mathsf{b}} v(t)$, $t = 1/z$, transforms the left-hand side of the hypergeometric equation (\ref{e:ode:hypergeom}) of parameters $( \mathsf{a}, \mathsf{b}, \mathsf{c} )$ for $u$ into $- t \, (-z)^{-\mathsf{b}}$ times the left-hand side of the hypergeometric equation of parameters $( \mathsf{b}, \mathsf{b}-\mathsf{c}+1, \mathsf{b}-\mathsf{a}+1 )$ for $v$, of which $F( \mathsf{b}, \mathsf{b}-\mathsf{c}+1; \mathsf{b}-\mathsf{a}+1; t )$ is a solution.] For $0<x\leq 1$, $R_{\rm stat}$ is defined by the analytic continuation of $F$ along the negative real axis (the argument $-1/x$ stays away from the cut $[1,+\infty)$ of the principal branch), which is a solution as well.
+Since $F\to 1$ and $x^{-\mathrm{i}q_0} (1+x)^{\mathrm{i}q_0} = ( 1 + 1/x )^{\mathrm{i}q_0} \to 1$ when $x\to+\infty$, $R_{\rm stat}\sim x^{-\ell-1}$.
+Finally, the equation (\ref{e:sup:static_eq_x}) being real, $\overline{R_{\rm stat}}$ is a solution too, with the same behaviour $x^{-\ell-1}$ at infinity; by the uniqueness of the solution that tends to zero at infinity, $\overline{R_{\rm stat}} = R_{\rm stat}$ on $(0,+\infty)$.
+
+\emph{2.} Let $r_{\rm s}$ be a zero of $R_{\rm stat}$. Multiplying (\ref{e:sup:static_eq}) by $R_{\rm stat}$ and integrating by parts over $(r_{\rm s},+\infty)$, the boundary terms vanishing [at infinity, $\Delta R_{\rm stat} R_{\rm stat}' = O( r^{-2\ell-1} )$], we get
+\[
+    \int_{r_{\rm s}}^{+\infty} \Delta \, ( R_{\rm stat}' )^2 \, \D r = \int_{r_{\rm s}}^{+\infty} \left[ \frac{a^2\mm^2}{\Delta} - \ell(\ell+1) \right] R_{\rm stat}^2 \, \D r .
+\]
+The left-hand side is positive. Hence the bracket must be positive somewhere in $(r_{\rm s},+\infty)$; $\Delta$ being increasing for $r>m$, this requires $a^2\mm^2/\Delta(r_{\rm s}) > \ell(\ell+1)$.
+Then $\Delta(r_{\rm s}) < a^2\mm^2/(\ell(\ell+1)) < a^2$, since $\mm^2\leq\ell^2<\ell(\ell+1)$, and $\Delta<a^2$ is equivalent to $r(r-2m)<0$.
+
+\emph{3.} The point $x=0$ is a regular singular point of (\ref{e:sup:static_eq_x}) with the exponents $\pm\mathrm{i}q_0$, which do not differ by an integer; by Property~\ref{p:ode:Frobenius}, there are two solutions $x^{\mathrm{i}q_0} h(x)$ and $x^{-\mathrm{i}q_0} \tilde{h}(x)$, with $h$ and $\tilde{h}$ analytic for $|x|<1$ and $h(0) = \tilde{h}(0) = 1$, and, the equation being real, $\tilde{h} = \bar{h}$ on the real axis.
+The real solution $R_{\rm stat}$ is therefore of the form $c \, x^{\mathrm{i}q_0} h + \bar{c} \, x^{-\mathrm{i}q_0} \bar{h}$ with $c\in\mathbb{C}\setminus\{0\}$, i.e.
+\[
+    R_{\rm stat}(x) = 2 \, |c| \, \left[ \cos\left( q_0 \ln x + \arg c \right) + O(x) \right] \qquad ( x\to 0^+ ) .
+\]
+When $x\to 0^+$, the argument of the cosine tends monotonically to infinity: $R_{\rm stat}$ changes sign infinitely many times, and its zeros $x_j$ in a neighbourhood of $0$ are simple and obey $|q_0| \ln( x_j/x_{j+1} ) \to \pi$ [the remainder $O(x)$ comes from $h(x) - 1$, which is analytic and vanishes at $0$, so that its derivative with respect to $\ln x$ is $O(x)$ as well; the derivative of the cosine with respect to $\ln x$ being $\pm q_0\neq 0$ at its zeros, the function has, for $x$ small enough, exactly one zero in the vicinity of each zero of the cosine, at a distance $O(x)$ in the variable $\ln x$, and no other zero].
+By point~2, all the zeros lie in $(r_+,2m)$; being isolated and accumulating only at $r_+$, they form a sequence that decreases to $r_+$, and $r_{\rm s}^{(j)} - r_+ = ( r_+-r_- ) \, x_j$ gives (\ref{e:sup:static_zero_ratio}).
+\end{proof}
+
+When $r_{\rm i}$ is one of the zeros of $R_{\rm stat}$, the stationary solution $\Phi = \mathrm{e}^{\mathrm{i}\mm\ph} R_{\rm stat}(r) \, {}_{0}S^{0}_{\ell\mm}(\th)$ obeys the Dirichlet condition at $r_{\rm i}$ and decays at infinity: it is a \defin{zero-frequency mode}\index{zero-frequency mode}.
+According to Remark~\ref{r:sup:ergo}, and if we admit in addition that the limit of a mode whose frequency tends to zero is a zero-frequency mode, these are the only configurations at which an unstable mode can appear or disappear.
+For the Neumann condition, the zero-frequency modes correspond to the zeros of $R_{\rm stat}'$; the bound (\ref{e:sup:static_zero_bound}) holds for them with the same proof. Since $R_{\rm stat}$ vanishes at $r_{\rm s}^{(1)}$ and at infinity, and nowhere in between, $R_{\rm stat}'$ has a zero larger than $r_{\rm s}^{(1)}$: the zero-frequency modes appear at larger radii for the Neumann condition than for the Dirichlet one. In what follows, we consider the Dirichlet condition only.
+Table~\ref{t:sup:ergo_zeros} gives the first zero for some values of $a$. Two features are worth noticing.
+\begin{itemize}
+\item \emph{The surface must be extremely close to the horizon radius unless the rotation is fast.} For $a = 0.99\,m$, $r_{\rm s}^{(1)} - r_+ = 0.11\,m$; for $a = 0.9\,m$, $0.014\,m$; for $a = 0.5\,m$, $5\times 10^{-6}\,m$.
+This is much more stringent than the mere existence of an ergoregion, $r_{\rm i}<2m$: the necessary condition of Property~\ref{p:sup:ergo} is far from sufficient for a given $(\ell,\mm)$.
+The reason is visible on (\ref{e:sup:static_eq}): the term $a^2\mm^2/\Delta$, which makes the solutions oscillate, must dominate the centrifugal term over a sufficient range of $\ln( r-r_+ )$.
+The modes of large $\ell = \mm$ are less demanding in this respect [the bound (\ref{e:sup:static_zero_bound}) tends to $\Delta<a^2$, i.e. $r<2m$, when $\ell=|\mm|\to\infty$], but, as for the black-hole bomb, their growth rates are much smaller.
+\item \emph{The zeros accumulate at $r_+$ geometrically}, with the ratio (\ref{e:sup:static_zero_ratio}), which is very small for slow rotation.
+\end{itemize}
+
+\begin{table}
+\centerline{\begin{tabular}{cccccc}
+\hline
+$a/m$ & $\ell=\mm$ & $r_+/m$ & $r_{\rm s}^{(1)}/m$ & $( r_{\rm s}^{(1)} - r_+ )/m$ & $\mathrm{e}^{-\pi/|q_0|}$ \\
+\hline
+\input{gen/sup_ergo_zeros}
+\end{tabular}}
+\caption[]{\label{t:sup:ergo_zeros} \footnotesize
+Largest zero $r_{\rm s}^{(1)}$ of the stationary solution (\ref{e:sup:R_stat}), i.e. largest radius of a reflecting surface (Dirichlet condition) for which a zero-frequency mode $(\ell,\mm)$ exists, and asymptotic ratio (\ref{e:sup:static_zero_ratio}) of the distances of the successive zeros to $r_+$.}
+\end{table}
+
+\paragraph{Numerical exploration.} For $a = 0.99\,m$ and $\ell=\mm=1$, the zeros of $R_{\rm stat}$ are $r_{\rm s}^{(j)}/m = 1.2509$, $1.1767$, $1.1545$, $1.1464$, \ldots, with $r_+ = 1.1411\,m$.
+We have computed the unstable modes for several positions of the surface, by solving $R^{\infty,{\rm out}}(r_{\rm i};\omega) = 0$ for the complex number $\omega$, the solution $R^{\infty,{\rm out}}$ being obtained from its asymptotic expansion at a large radius and continued inwards as in Sec.~\ref{s:sup:quasibound} (see Sec.~\ref{s:sup:computer}). The results are the following (Table~\ref{t:sup:ergo}).
+\begin{itemize}
+\item For $r_{\rm i} = 1.30\,m$, larger than $r_{\rm s}^{(1)}$ but well inside the equatorial ergoregion, we find no unstable mode. For $r_{\rm i} = 1.245\,m$ and $1.22\,m$, between $r_{\rm s}^{(2)}$ and $r_{\rm s}^{(1)}$, there is exactly one; for $r_{\rm i} = 1.16\,m$, between $r_{\rm s}^{(3)}$ and $r_{\rm s}^{(2)}$, exactly two; for $r_{\rm i} = r_+ + 10^{-4}\,m$ and $r_+ + 10^{-6}\,m$, eight and thirteen respectively.
+\emph{In the six cases computed, the number of unstable modes is equal to the number of zeros of $R_{\rm stat}$ larger than $r_{\rm i}$.}
+\item All the unstable modes obey (\ref{e:sup:ergo_band}), as they must.
+\item Following the first mode across $r_{\rm s}^{(1)} = 1.2509\,m$, we find $m\,\omega = -0.01174 - 1.8\times 10^{-8}\,\mathrm{i}$ for $r_{\rm i} = 1.2575\,m$, $-0.00645 - 2.8\times 10^{-9}\,\mathrm{i}$ for $1.2545\,m$, $0.00620 + 2.1\times 10^{-9}\,\mathrm{i}$ for $1.2475\,m$ and $0.01083 + 1.06\times 10^{-8}\,\mathrm{i}$ for $1.245\,m$ [for $\mathrm{Im}\,\omega<0$, $R^{\infty,{\rm out}}$ denotes the analytic continuation in $\omega$, from the upper half-plane, of the outgoing solution]:
+the frequency passes through zero, its real part vanishing linearly and its imaginary part approximately as the third power of the real part, which is the behaviour $\omega^{2\ell+1}$ of the amplification factor at low frequency (Sec.~\ref{s:sup:low}). On the stable side, the mode is counter-rotating ($\mathrm{Re}\,\omega/\mm<0$).
+\end{itemize}
+These observations support the following picture, which we have not proved: \emph{when the surface is moved inwards, one more mode $(\ell,\mm)$ becomes unstable each time $r_{\rm i}$ crosses a zero of $R_{\rm stat}$}.
+A proof along the lines of Property~\ref{p:sup:count} would require a control of the modes in the vicinity of $\omega = 0$, which is a branch point of $R^{\infty,{\rm out}}$ as a function of $\omega$ (because of the long-range term in $1/r$ of the potential, which is responsible for the factor $r^{2\mathrm{i}m\omega}$): one would have to show that a suitably normalized $R^{\infty,{\rm out}}$ tends to $R_{\rm stat}$ when $\omega\to 0$ in the closed upper half-plane, and to determine on which side of the real axis the mode lies when $r_{\rm i}$ is close to a zero of $R_{\rm stat}$.
+
+\begin{table}
+\centerline{\begin{tabular}{cccc}
+\hline
+$r_{\rm i}/m$ & $m \, \omega_{\rm R}$ & $m \, \omega_{\rm I}$ & ratio \\
+\hline
+\input{gen/sup_ergo_table}
+\end{tabular}}
+\caption[]{\label{t:sup:ergo} \footnotesize
+Unstable modes $\ell=\mm=1$ of the massless scalar field on the part $r>r_{\rm i}$ of the Kerr spacetime with $a = 0.99\,m$ ($r_+ = 1.1411\,m$, $m\Omega_{\Hor} = 0.4338$), with the Dirichlet condition at $r_{\rm i}$ and the outgoing condition at infinity: all the unstable modes found for four positions of the surface.
+For the surface closest to the horizon, the last column is the ratio of $\omega_{\rm I}$ to the formula (\ref{e:sup:ergo_rate}).}
+\end{table}
+
+\subsection{Growth rate for a surface close to the horizon} \label{s:sup:ergo_rate}
+
+When $r_{\rm i}$ is close to $r_+$, the growth rate can be obtained by the heuristic argument of Sec.~\ref{s:sup:mirror}. For a real frequency, the solution that is purely outgoing at infinity is $R_0^{\rm up}$, which behaves near the horizon as $C^{\rm up} \, \mathrm{e}^{\mathrm{i}kr_*} + C^{\rm ref} \, \mathrm{e}^{-\mathrm{i}kr_*}$, with $k = \omega - \mm\Omega_{\Hor}$ [Eq.~(\ref{e:teu:R_up})].
+Assuming, as in Sec.~\ref{s:sup:mirror}, that the amplitudes can be continued to complex frequencies close to the real axis\stated, the Dirichlet condition at $r_{\rm i}$ reads, up to corrections of relative order $( r_{\rm i}-r_+ )/m$,
+\[
+    \mathrm{e}^{2\mathrm{i}k r_{{\rm i}*}} = - \, \frac{C^{\rm ref}(\omega)}{C^{\rm up}(\omega)} , \qquad r_{{\rm i}*} := r_*(r_{\rm i}) \to -\infty .
+\]
+The modulus of the left-hand side is $\mathrm{e}^{-2\omega_{\rm I} r_{{\rm i}*}} = \mathrm{e}^{2\omega_{\rm I} |r_{{\rm i}*}|}$. As for the right-hand side, the relations (\ref{e:teu:B_C_up}) and (\ref{e:teu:B_C_ref}) for $s=0$, $\omega B^{\rm inc} = 2mr_+ k \, C^{\rm up}$ and $\omega B^{\rm ref} = - 2mr_+ k \, \overline{C^{\rm ref}}$, show that, for a real frequency,
+\be \label{e:sup:reciprocity}
+    \left| \frac{C^{\rm ref}}{C^{\rm up}} \right| ^2 = \left| \frac{B^{\rm ref}}{B^{\rm inc}} \right| ^2 = 1 + Z_{\ell\mm}(\omega) :
+\ee
+a wave that emerges from the vicinity of the horizon and is reflected back by the potential barrier is amplified by exactly the same factor as a wave coming from infinity. Evaluating the right-hand side at the real frequency $\omega_{\rm R}$, we get
+\be \label{e:sup:ergo_rate}
+    \encadre{ \omega_{\rm I} \simeq \frac{\ln \left[ 1 + Z_{\ell\mm}(\omega_{\rm R}) \right]}{4 \, |r_{{\rm i}*}|} } , \qquad r_{{\rm i}*} \simeq \frac{2mr_+}{r_+-r_-} \, \ln\frac{r_{\rm i}-r_+}{m} = \frac{1}{2\kappa} \, \ln\frac{r_{\rm i}-r_+}{m} ,
+\ee
+where $\kappa$ is the surface gravity of the Kerr black hole of the same parameters. This is the formula (\ref{e:sup:bomb_rate}) of the black-hole bomb, the cavity being now the region between the surface and the potential barrier, of length $|r_{{\rm i}*}|$ in terms of the tortoise coordinate: at each round trip, of duration $2|r_{{\rm i}*}|$, the wave is reflected once by the surface, without loss, and once by the barrier, with the gain $1+Z_{\ell\mm}$: the trapped wave has a negative energy, and the growth of its absolute value is balanced by the positive energy of the transmitted wave, which escapes to infinity.
+\emph{The mode grows iff $Z_{\ell\mm}(\omega_{\rm R})>0$, i.e. iff $0<\omega_{\rm R}/\mm<\Omega_{\Hor}$}, in agreement with Property~\ref{p:sup:ergo}.
+The frequencies of the successive modes are separated by approximately $\pi/|r_{{\rm i}*}|$, so that the number of unstable modes is of the order of $|\mm| \, \Omega_{\Hor} |r_{{\rm i}*}|/\pi \simeq |q_0| \, |\ln[ ( r_{\rm i}-r_+ )/m ]|/\pi$, since $\Omega_{\Hor}/(2\kappa) = a/(r_+-r_-)$: this is, to leading order in $|\ln( r_{\rm i}-r_+ )|$, the number of zeros of $R_{\rm stat}$ larger than $r_{\rm i}$ given by (\ref{e:sup:static_zero_ratio}). The two descriptions of the onset of the instability are consistent.
+
+For $a = 0.99\,m$ and $r_{\rm i} = r_+ + 10^{-4}\,m$ ($r_{{\rm i}*} = -67.0\,m$ with the normalization of the tortoise coordinate used in our computations), the eight unstable modes are listed in Table~\ref{t:sup:ergo}: the ratio of the numerical growth rate to (\ref{e:sup:ergo_rate}) increases with the frequency, from $1.01$ to $1.24$.
+For $r_{\rm i} = r_+ + 10^{-6}\,m$ ($r_{{\rm i}*} = -104.3\,m$), it ranges from $1.00$ to $1.18$ for the thirteen unstable modes, whose growth rates lie between $4.7\times 10^{-9}/m$ and $1.0\times 10^{-5}/m$.
+The formula thus underestimates the growth rate, by an amount that decreases, slowly, when the surface approaches $r_+$. The origin of the discrepancy is the dependence of the phase of $C^{\rm ref}/C^{\rm up}$ on the frequency, which we have neglected.
+Let $\phi(\omega) := \arg ( - C^{\rm ref}/C^{\rm up} )$ for real $\omega$. For an analytic function $f$ without zero, the Cauchy-Riemann relations give $\partial \ln|f|/\partial\omega_{\rm I} = - \partial \arg f/\partial\omega_{\rm R}$; to first order in $\omega_{\rm I}$, the modulus of $- C^{\rm ref}/C^{\rm up}$ at the complex frequency $\omega$ is therefore $( 1+Z_{\ell\mm} )^{1/2} \, \mathrm{e}^{-\omega_{\rm I} \phi'(\omega_{\rm R})}$, and the condition on the moduli becomes $2\omega_{\rm I} |r_{{\rm i}*}| = \frac{1}{2} \ln( 1+Z_{\ell\mm} ) - \omega_{\rm I} \, \phi'(\omega_{\rm R})$, i.e.
+\be \label{e:sup:ergo_rate_corr}
+    \omega_{\rm I} \simeq \frac{\ln \left[ 1 + Z_{\ell\mm}(\omega_{\rm R}) \right]}{4 \left[ |r_{{\rm i}*}| + \frac{1}{2} \phi'(\omega_{\rm R}) \right]} .
+\ee
+The quantity $\phi'$ is the time delay of the reflection by the potential barrier; it is negative here, the reflection taking place at $r_*<0$ (with our normalization of $r_*$), and its natural scale is $1/\kappa$, which is $16\,m$ for $a = 0.99\,m$: the corrections to (\ref{e:sup:ergo_rate}) are of relative order $1/( \kappa |r_{{\rm i}*}| )$.
+With $\phi'$ computed numerically from the amplitudes $B^{\rm inc}$ and $B^{\rm ref}$ [by (\ref{e:teu:B_C_up})-(\ref{e:teu:B_C_ref}), $- C^{\rm ref}/C^{\rm up} = \overline{B^{\rm ref}}/B^{\rm inc}$], the ratio of the numerical growth rates to (\ref{e:sup:ergo_rate_corr}) differs from $1$ by less than $10^{-4}$ for all the modes of the two surfaces considered here whose frequency is larger than $0.05/m$ (Sec.~\ref{s:sup:computer}): \emph{the bounce picture is quantitatively exact for the weakly unstable modes of a surface close to the horizon}.
+The same remark applies to the black-hole bomb of Sec.~\ref{s:sup:mirror}, with the phase of $B^{\rm ref}/B^{\rm inc}$.
+
+\paragraph{The limit $r_{\rm i}\to r_+$.} According to (\ref{e:sup:ergo_rate}) and to the counting of the modes observed above, when the surface approaches the horizon radius, the number of unstable modes $(\ell,\mm)$ tends to infinity while their growth rates tend to zero, as $1/|\ln( r_{\rm i}-r_+ )|$: the limit is not uniform.
+The black hole itself, with its absorbing horizon, has no unstable mode (Sec.~\ref{s:sup:mode_stability}), whereas an object with a perfectly reflecting surface is unstable however close its surface is to $r_+$, with a time scale that is only logarithmically long.
+For instance, for $r_{\rm i}-r_+ = 10^{-38}\,m$, a coordinate distance which is of the order of the Planck length if $M = M_\odot$ (the corresponding proper distance to the surface $r = r_+$ being much larger), and for $a = 0.99\,m$, $|r_{{\rm i}*}|\simeq 8.1\times 87.5\,m\simeq 710\,m$; with $Z_{11}\simeq 3\times 10^{-3}$, the $\mathrm{e}$-folding time is $4|r_{{\rm i}*}|/Z_{11}\sim 10^6\,m$, i.e. about five seconds for $M = M_\odot$.
+For the gravitational perturbations, whose amplification factors are much larger (Sec.~\ref{s:sup:numerical}), the same estimate, $4|r_{{\rm i}*}|/\ln( 1+Z )$, gives several thousand times $m$\stated. On astrophysical time scales, this is instantaneous.
+
+\subsection{General results and astrophysical significance} \label{s:sup:Friedman}
+
+\paragraph{Friedman's argument.} The mechanism does not depend on the details of the model. Let $(\M,\w{g})$ be a stationary, asymptotically flat spacetime without horizon, and let $E$ be the conserved energy of a scalar field associated with the stationary Killing vector $\w{\xi}$ (Sec.~\ref{s:sup:fluxes}), evaluated on a hypersurface that extends to spatial infinity.
+If there is an ergoregion, the energy density is not positive there and one can choose initial data, supported in the ergoregion, for which $E<0$. Outside the ergoregion, the energy density is non-negative; $E$ being conserved, the energy contained in any region that contains the ergoregion is therefore at most $E$ at all later times: it stays negative and \emph{the field cannot decay}. This is the observation of Friedman \cite{Fried78}, who argued moreover that the field must keep radiating, so that the field in the ergoregion grows without bound: the conserved energy $E$ remains constant, of course, but a positive-definite measure of the size of the field, such as the energy associated with a vector field that is timelike everywhere, tends to infinity.
+A rigorous proof was given by Moschidis \cite{Mosch18} for the scalar wave equation\stated: there exists a smooth solution, with compactly supported initial data, whose positive-definite energy is unbounded in time.
+His theorem assumes a unique continuation property near a point of the boundary of the ergoregion, which holds if the spacetime is analytic near that point, or if it is axisymmetric with a timelike combination of the two Killing vectors there; it allows an event horizon, provided that the latter does not intersect the ergoregion, and it extends, under suitable conditions, to reflecting boundaries of the kind considered above. The Kerr black hole, whose horizon lies inside the ergoregion, is not concerned, as it should.
+Property~\ref{p:sup:ergo} shows the two sides of this statement on our model: no growing mode without ergoregion (point~1), no stationary state with radiation (point~3).
+
+\paragraph{Growth times.} For ordinary rotating stars the question does not arise, since they have no ergoregion. For hypothetical ultracompact stars with an ergoregion, Comins and Schutz \cite{CominS78} showed, by a WKB analysis of the scalar field valid for large $\mm$, that the growth times are extremely long, increasing exponentially with $\mm$\stated. (In our model, the corresponding statement is that, for slow rotation, the surface would have to be exponentially close to $r_+$ for the modes of low $\mm$ to be unstable, Table~\ref{t:sup:ergo_zeros}.)
+The situation is different for objects whose surface is close to that of a black hole and that rotate fast: Cardoso \emph{et al.} \cite{CardoPCC08} found, for models of gravastars and boson stars and mostly for scalar perturbations, instability time scales of $0.1$ second to a week for masses between $1$ and $10^6\,M_\odot$ and angular momenta $J>0.4\,m^2$\stated, in line with the estimate above.
+
+\paragraph{An argument for horizons.} The ergoregion instability is thus one of the theoretical arguments in favour of the black-hole nature of the compact objects observed in the Universe, which are in general rapidly rotating: \emph{an ultracompact, rapidly rotating object without horizon that reflects (nearly) perfectly the waves falling onto it is unstable on a short time scale}; it must spin down until its ergoregion disappears or becomes harmless.
+The argument has a loophole: the instability is quenched if the object absorbs a sufficient fraction of the incoming waves. In the bounce picture, if the surface absorbs the fraction $\alpha$ of the energy at each reflection, the energy is multiplied by $( 1-\alpha )( 1+Z )$ at each round trip, and the mode is stable iff $\alpha > Z/(1+Z)$: about $0.4\,\%$ for the scalar field, but about $60\,\%$ for the gravitational perturbations of a nearly extremal object, for which $Z$ reaches $138\,\%$ \cite{MaggiPF17,MaggiCDP19}\stated. The horizon is the extreme case of a perfect absorber. We refer to the review by Cardoso and Pani \cite{CardoP19} for the status of these questions.
+
+\begin{notation}
+In this section, $r_{\rm i}$ is the radius of the reflecting surface and $r_{{\rm i}*} = r_*(r_{\rm i})$; $\Omega_{\rm Z}$ is defined by (\ref{e:sup:def_Omega_Z}); $q_0 = - a\mm/(r_+-r_-)$ is the value of $q$ for $\omega = 0$, as in Sec.~\ref{s:teu:static} (not the coefficient $q_0$ of Secs.~\ref{s:ode:irregular} and \ref{s:sup:confined}); $\phi$ is the phase of $- C^{\rm ref}/C^{\rm up}$ and $\alpha$ an absorption coefficient; $R_{\rm stat}$ is the stationary solution (\ref{e:sup:R_stat}) and $r_{\rm s}^{(j)}$ its zeros; $( \mathsf{a}, \mathsf{b}, \mathsf{c} )$ are the parameters of a hypergeometric equation; $E$ is the energy of the field.
+\end{notation}
+
 \section{Outline of the rest of the chapter} \label{s:sup:going_on}
 
-\emph{This chapter is being written; the present section is a placeholder that lists the sections to come.} They will treat successively: the ergoregion instability of horizonless objects; the state of the art on the linear and nonlinear stability of the Kerr black hole; the extremal case and the Aretakis instability.
+\emph{This chapter is being written; the present section is a placeholder that lists the sections to come.} They will treat successively: the state of the art on the linear and nonlinear stability of the Kerr black hole; the extremal case and the Aretakis instability.
 
 \section{Computer algebra checks} \label{s:sup:computer}
 
@@ -2130,3 +2365,9 @@ For the black-hole bomb, the script locates the zeros of $\omega\mapsto R^{\Hor,
 Finally, the balance law (\ref{e:sup:balance}) and the energy balance (\ref{e:sup:balance_energy}) are verified on two computed modes, a quasi-bound state ($a = 0.9\,m$, $m\mu_{\rm s} = 0.2$) and a mode of the cavity $r_0 = 20\,m$ ($a = 0.99\,m$):
 the integrals are evaluated by Gauss-Legendre quadrature on the numerical solution, and the two sides agree to a relative accuracy of $10^{-16}$ (the script requires $10^{-9}$), although each of them is smaller than the individual terms by the factor $\omega_{\rm I}/\omega_{\rm R}\sim 10^{-8}$ or $10^{-4}$; on the same modes, the current $\Delta \, \mathrm{Im} ( \bar{R}R' )$ at $r_1$ (taken at a distance of $m$ and $0.46\,m$ from the horizon, respectively) differs from the value $- 2mr_+ k |c_{\Hor}|^2$ used in (\ref{e:sup:balance_approx}) by the relative amounts $6\times 10^{-8}$ and $10^{-3}$.
 Property~\ref{p:sup:confined} itself is a statement about all conceivable modes and cannot be tested numerically, beyond these verifications of the identities on which its proof relies and of its consequences on the computed spectra.
+
+The script \texttt{sup\_check7.py} (SymPy, mpmath) is devoted to Sec.~\ref{s:sup:ergoregion}. It checks symbolically the identities $\Xi = (2mr)^2 + \Delta \, r(r+2m)$ and $\Delta - a^2 = r(r-2m)$, the expression (\ref{e:sup:def_Omega_Z}) of the equatorial angular velocity of the ZAMOs and the transformation of the hypergeometric equation used in the proof of Property~\ref{p:sup:static};
+numerically (thirty digits), for six sets of parameters, that the function (\ref{e:sup:R_stat}), evaluated with the hypergeometric function of mpmath, solves (\ref{e:sup:static_eq_x}) and is real, at a point $x<1$ and at a point $x>1$; it computes the zeros of $R_{\rm stat}$ (Table~\ref{t:sup:ergo_zeros}), checks the bound (\ref{e:sup:static_zero_bound}) on each of them and the limit (\ref{e:sup:static_zero_ratio}) on the first sixteen zeros for $a = 0.99\,m$.
+The modes are the zeros of $\omega\mapsto R^{\infty,{\rm out}}(r_{\rm i};\omega)$, this solution being computed by the routines of \texttt{kg\_radial.py} (asymptotic expansion at $r\geq 36/|\omega|$, then Taylor expansions inwards, with $28$ digits); they are located by a scan of $|R^{\infty,{\rm out}}(r_{\rm i};\omega)|$ on a grid of real frequencies, from $0.004/m$ or $0.006/m$ up to $0.45/m$ (up to $\Omega_{\Hor}$ for the two surfaces closest to the horizon), followed by secant iterations.
+For the six positions of the surface quoted in Sec.~\ref{s:sup:zero_modes}, the script checks that the number of unstable modes found is equal to the number of zeros of $R_{\rm stat}$ beyond $r_{\rm i}$ ($0$, $1$, $1$, $2$, $8$, $13$) and that all of them obey (\ref{e:sup:ergo_band}); it compares the growth rates with (\ref{e:sup:ergo_rate}) and with (\ref{e:sup:ergo_rate_corr}), $Z_{11}$ and the phases of $B^{\rm inc}$ and $B^{\rm ref}$ being computed with \texttt{teu\_radial.py} (the derivative $\phi'$ by centred finite differences), and follows the first mode through $\omega = 0$.
+A scan of the real axis can only reveal the modes that are close to it, and the modes with $|\omega|<0.004/m$ are not searched: the statement that no unstable mode has been missed relies on the fact that all the growth rates found are very small compared with the spacing of the modes, and it is not a proof.

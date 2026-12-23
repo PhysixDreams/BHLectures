@@ -82,10 +82,15 @@ class KG:
             R, dR = self.taylor(r0, R, dR, rn)
             r0 = rn
         return R, dR
-    def at_infinity(self, rr):
-        """Decaying solution e^{-kappa r} r^sigma sum a_n r^{-n}, kappa = sqrt(mu^2 - omega^2), Re kappa > 0."""
+    def at_infinity(self, rr, outgoing=False):
+        """Decaying solution e^{-kappa r} r^sigma sum a_n r^{-n}, kappa = sqrt(mu^2 - omega^2), Re kappa > 0.
+        With outgoing=True (massless field): kappa = -i omega, i.e. the outgoing solution e^{i omega r} r^{-1 + 2 i m omega} (...),
+        whatever the sign of Im omega (it coincides with the decaying solution for Im omega > 0)."""
         kap = mp.sqrt(self.mu**2 - self.w**2)
         if mp.re(kap) < 0: kap = -kap
+        if outgoing:
+            assert self.mu == 0
+            kap = -j * self.w
         Lam = -kap
         p2, p1, p0 = self.p2 + [0], self.p1 + [0, 0], self.p0 + [0]
         g = lambda p, i: p[i] if 0 <= i < len(p) else 0
@@ -109,8 +114,8 @@ class KG:
         pref = mp.exp(Lam * rr + sig * mp.log(rr))
         self.trunc = last
         return pref * R, pref * dR, kap, sig
-    def from_infinity(self, r1, rmax, hcap):
-        R, dR, kap, sig = self.at_infinity(rmax)
+    def from_infinity(self, r1, rmax, hcap, outgoing=False):
+        R, dR, kap, sig = self.at_infinity(rmax, outgoing)
         r0 = rmax
         while r0 > r1:
             rn = max(r1, r0 - min((r0 - self.rp) / 2.5, hcap))
