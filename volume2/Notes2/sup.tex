@@ -20,7 +20,8 @@ The chapter is organized as follows. In Sec.~\ref{s:sup:mechanism}, we analyse t
 We then illustrate the role of the boundary condition at the horizon on a one-dimensional model.
 Section~\ref{s:sup:scalar} is devoted to the superradiant scattering of the scalar field (amplification factor, wave packets), and Sec.~\ref{s:sup:low} to the amplification factors of the scalar and gravitational waves at low frequency, by matched asymptotic expansions.
 Numerical values for the scalar, electromagnetic and gravitational waves are presented in Sec.~\ref{s:sup:numerical}.
-The subsequent sections, announced in Sec.~\ref{s:sup:going_on}, will deal with the stability of the modes, with the instabilities triggered by a mass term or by a mirror, with the state of the art regarding the linear and nonlinear stability of the Kerr black hole, and with the extremal case.
+Section~\ref{s:sup:mode_stability} deals with the stability of the modes: we prove Whiting's theorem for the scalar field and for the spin weights $s=\pm 1$ and $s=\pm 2$, and we state its extensions.
+The subsequent sections, announced in Sec.~\ref{s:sup:going_on}, will deal with the instabilities triggered by a mass term or by a mirror, with the state of the art regarding the linear and nonlinear stability of the Kerr black hole, and with the extremal case.
 
 We use the notations of Chap.~\ref{s:teu}: $m$ and $a$ are the mass and spin parameters of the Kerr black hole, with $0\leq a<m$ unless otherwise stated, $\Delta = r^2 - 2mr + a^2 = (r-r_+)(r-r_-)$, $\rho^2 = r^2 + a^2\cos^2\th$, $\w{\xi} = \wpar_t$ and $\w{\eta} = \wpar_\ph$ are the Killing vectors,
 \be \label{e:sup:OmegaH_kappa}
@@ -244,7 +245,7 @@ The solution equal to $\mathrm{e}^{-\mathrm{i}kx}$ for $x<0$ is $\mathsf{A}^{\rm
 One checks that $|\mathsf{A}^{\rm inc}|^2 - |\mathsf{A}^{\rm ref}|^2 = k/\omega$. The amplification is positive iff $\omega k<0$, i.e. iff $0<\omega<\mu_0$ (for $\omega>0$), and it becomes infinite for $k = -\omega$, i.e. $\omega = \mu_0/2$, where $\mathsf{A}^{\rm inc} = 0$.
 For this frequency, $W = \omega^2$ on both sides and the solution is simply the plane wave $\psi = \mathrm{e}^{-\mathrm{i}\omega(t-x)}$ on the whole line; what is remarkable is its interpretation: on the right, it is a wave that escapes to $x\to+\infty$; on the left, according to the above dispersion relation, it is a wave of the branch that propagates towards $x\to-\infty$.
 The model thus admits, at a real frequency, a solution that is purely outgoing at both ends, with no incident wave at all.
-This shows that the conservation relation (\ref{e:sup:model_cons}) alone does not prevent a superradiant system from emitting waves spontaneously. That the Kerr black hole admits no solution of this kind for the massless fields, i.e. that the amplitude $B_s^{\rm inc}$ of the mode regular on the horizon does not vanish for real $\omega\neq 0$, and no exponentially growing mode either, is the content of the mode stability theorems\stated, to which we shall come back (Sec.~\ref{s:sup:going_on}).
+This shows that the conservation relation (\ref{e:sup:model_cons}) alone does not prevent a superradiant system from emitting waves spontaneously. That the Kerr black hole admits no solution of this kind for the massless fields, i.e. that the amplitude $B_s^{\rm inc}$ of the mode regular on the horizon does not vanish for real $\omega\neq 0$, and no exponentially growing mode either, is the content of the mode stability theorems, to which Sec.~\ref{s:sup:mode_stability} is devoted.
 \end{texample}
 
 \section{Superradiant scattering of the scalar field} \label{s:sup:scalar}
@@ -262,7 +263,7 @@ For $\omega\neq 0$, $\omega\neq\mm\Omega_{\Hor}$ and $B^{\rm inc}\neq 0$, the \d
 \end{tdef}
 By Property~\ref{p:teu:flux_scalar}, $Z_{\ell\mm} = P_{\rm ref}/P_{\rm inc} - 1$ is the relative gain of energy of the wave in the scattering process: for the field (\ref{e:teu:Phi_mode}) with $R = R^{\rm in}$, the incident and reflected powers are $P_{\rm inc} = \pi\omega^2 |B^{\rm inc}|^2$ and $P_{\rm ref} = \pi\omega^2 |B^{\rm ref}|^2$.
 The hypothesis $B^{\rm inc}\neq 0$ is automatically fulfilled outside the superradiant band: for $\omega k>0$, the first relation (\ref{e:teu:cons_scalar}) gives $|B^{\rm inc}|^2 \geq 2mr_+k/\omega > 0$.
-For $\omega k<0$, it is not a consequence of the conservation relation (cf. Example~\ref{x:sup:step}); that it holds nevertheless is the content of the mode stability theorem for real frequencies\stated\ (Sec.~\ref{s:sup:going_on}).
+For $\omega k<0$, it is not a consequence of the conservation relation (cf. Example~\ref{x:sup:step}); that it holds nevertheless is the content of the mode stability theorem for real frequencies\stated\ (Property~\ref{p:sup:real_axis}).
 The opposite quantity, $-Z_{\ell\mm} = P_{\Hor}/P_{\rm inc}$, is the fraction of the incident energy that is absorbed by the black hole; it is also called the \emph{greybody factor}\index{greybody factor} of the mode, for a reason that will appear in Chap.~\fwdref{s:haw}{17}.
 
 \begin{tprop}{properties of the amplification factor}{sup:Z_properties}
@@ -891,9 +892,625 @@ In any case, for the scalar and electromagnetic fields, the amplification never 
 As a mechanism of extraction of the rotational energy of a black hole by a single scattering, superradiance is therefore of little practical importance. The situation changes radically if the amplified wave is sent back onto the black hole, the amplification being then repeated again and again: a small gain per reflection is sufficient to drive an exponential growth.
 This is what happens for a massive field, as we shall see after having shown, in the next section, that nothing of the kind occurs for the massless fields.
 
+\section{Mode stability} \label{s:sup:mode_stability}
+
+We have seen in Sec.~\ref{s:sup:model} that the conservation relations do not prevent a superradiant system from possessing modes that grow exponentially in time, and that the absence of such modes for the Kerr black hole is not a consequence of anything that we have established so far.
+For the Schwarzschild black hole, it follows from the positivity of the energy (Chap.~\ref{s:stb}); for the Kerr black hole, the energy associated with the Killing vector $\w{\xi}$ is not positive, and the question remained open for some time.
+The numerical search of Press and Teukolsky \cite{PressT73} found no unstable mode, and the analysis of Hartle and Wilkins \cite{HartlW74} supported this conclusion; the proof was given by Whiting in 1989 \cite{Whiti89}, by means of a remarkable transformation of the radial and angular functions, which maps the Teukolsky equation to an equation that does possess a positive conserved energy.
+Whiting's theorem concerns the frequencies with $\mathrm{Im}\,\omega>0$. Its extension to the real frequencies, which is the statement $B_s^{\rm inc}\neq 0$ that we have used several times, is more recent: it is due to Shlapentokh-Rothman \cite{Shlap15} for the scalar field and to Andersson, Ma, Paganini and Whiting \cite{AnderMPW17} for the other spins.
+
+In this section, we give a complete proof of Whiting's theorem for the scalar field (Secs.~\ref{s:sup:complex_modes} to \ref{s:sup:Whiting_proof}), which we then extend to the spin weights $s=\pm 1$ and $s=\pm 2$ (Sec.~\ref{s:sup:Whiting_spin}); it relies on the results of Chap.~\ref{s:teu} and App.~\ref{s:ode}, including the asymptotic behaviour of the solutions at infinity quoted in Property~\ref{p:teu:radial_inf}.
+We then state the results for the real frequencies, with an outline of the argument, and review the state of the art (Secs.~\ref{s:sup:real_modes} and \ref{s:sup:other_spins}). Throughout, $0\leq a<m$ and, unless otherwise stated, $s=0$.
+
+\subsection{Modes of complex frequency} \label{s:sup:complex_modes}
+
+Let $\mm\in\mathbb{Z}$ and $\omega\in\mathbb{C}\setminus\{0\}$. We call \defin{mode}\index{mode!of complex frequency} of the scalar field a non-zero solution of $\Box_{\w{g}}\Phi = 0$ on the black hole exterior that is of the form
+\be \label{e:sup:complex_mode}
+    \Phi = \mathrm{e}^{-\mathrm{i}\omega t} \, \mathrm{e}^{\mathrm{i}\mm\ph} \, R(r) \, S(\th) ,
+\ee
+where $S(\th) \, \mathrm{e}^{\mathrm{i}\mm\ph}$ is a smooth function on the sphere. By the separation of variables (Property~\ref{p:teu:separation}, which holds for a complex $\omega$: by (\ref{e:teu:separation}), $\Phi$ is a solution iff $S \, \mathcal{R}_0 R + R \, \mathcal{S}_0 S = 0$; evaluating this relation at a value $\th_0$ such that $S(\th_0)\neq 0$ shows that $\mathcal{R}_0 R$ is a constant multiple of $R$, a constant that can be absorbed in $\lambda$; then $\mathcal{R}_0 R = 0$ and $R \, \mathcal{S}_0 S = 0$, hence $\mathcal{S}_0 S = 0$, $R$ being non-zero), this means that there exists a constant $A\in\mathbb{C}$ such that $S$ obeys the angular equation (\ref{e:teu:angular_x}) with $s=0$, i.e., in terms of $\th$,
+\be \label{e:sup:angular_theta}
+    \frac{1}{\sin\th} \derd{}{\th} \left( \sin\th \derd{S}{\th} \right) + \left( a^2\omega^2 \cos^2\th - \frac{\mm^2}{\sin^2\th} + A \right) S = 0 ,
+\ee
+and $R$ obeys the radial equation (\ref{e:teu:radial}) with $s=0$,
+\be \label{e:sup:radial_scalar}
+    \derd{}{r} \left( \Delta \derd{R}{r} \right) + \left( \frac{K^2}{\Delta} - \lambda \right) R = 0 , \qquad \lambda = A + a^2\omega^2 - 2a\mm\omega ,
+\ee
+with $K = (r^2+a^2) \, \omega - a\mm$.
+For a complex $\omega$, the constants $A$ and $\lambda$ are in general complex. We shall not need the theory of the spheroidal eigenvalues for complex $a\omega$; the only information on $A$ that will be used is the following one.
+
+\begin{tlemma}{imaginary part of the angular separation constant}{sup:angular_im}
+Let $\omega\in\mathbb{C}$, $\mm\in\mathbb{Z}$ and $A\in\mathbb{C}$, and let $S$ be a non-zero solution of (\ref{e:sup:angular_theta}) on $(0,\pi)$ such that $S(\th) \, \mathrm{e}^{\mathrm{i}\mm\ph}$ is a smooth function on the sphere. Then
+\be \label{e:sup:angular_im}
+    \encadre{ \begin{array}{l}
+    \displaystyle \mathrm{Im} ( A \bar\omega ) \int_0^\pi |S|^2 \sin\th \, \D\th \\[2ex]
+    \displaystyle \qquad = - \, \mathrm{Im}\,\omega \int_0^\pi \left( \left| \derd{S}{\th} \right| ^2 + \frac{\mm^2}{\sin^2\th} \, |S|^2 + a^2 |\omega|^2 \cos^2\th \, |S|^2 \right) \sin\th \, \D\th .
+    \end{array} }
+\ee
+In particular, $\mathrm{Im} ( A\bar\omega ) \leq 0$ if $\mathrm{Im}\,\omega\geq 0$.
+\end{tlemma}
+\begin{proof}
+The restriction of a smooth function on the sphere to the meridian $\ph = 0$, completed by the meridian $\ph=\pi$, is a smooth function of the arc length: $S$ is thus the restriction to $[0,\pi]$ of a smooth function of $\th$; in particular, $S$ and $\D S/\D\th$ are bounded.
+Moreover, if $\mm\neq 0$, the continuity of $S \, \mathrm{e}^{\mathrm{i}\mm\ph}$ at the poles requires $S(0) = S(\pi) = 0$, so that $S = O(\sin\th)$ and $|S|^2/\sin\th$ is integrable. All the integrals of (\ref{e:sup:angular_im}) are therefore convergent.
+Let us multiply (\ref{e:sup:angular_theta}) by $\bar{S} \sin\th$ and integrate over $(0,\pi)$. Integrating the first term by parts, with a boundary term $[ \sin\th \, ( \D S/\D\th ) \, \bar{S} ]_0^\pi = 0$, we get
+\[
+    \begin{split}
+    & - \int_0^\pi \left| \derd{S}{\th} \right| ^2 \sin\th \, \D\th + a^2 \omega^2 \int_0^\pi \cos^2\th \, |S|^2 \sin\th \, \D\th \\
+    & \qquad - \mm^2 \int_0^\pi \frac{|S|^2}{\sin\th} \, \D\th + A \int_0^\pi |S|^2 \sin\th \, \D\th = 0 .
+    \end{split}
+\]
+Let us multiply this relation by $\bar\omega$ and take the imaginary part. Since $\mathrm{Im}\,\bar\omega = - \mathrm{Im}\,\omega$ and
+\[
+    \mathrm{Im} ( \bar\omega \, \omega^2 ) = \mathrm{Im} ( |\omega|^2 \omega ) = |\omega|^2 \, \mathrm{Im}\,\omega ,
+\]
+we obtain (\ref{e:sup:angular_im}).
+\end{proof}
+
+\paragraph{Boundary conditions.} Let us now assume $\mathrm{Im}\,\omega>0$, so that the mode grows as $\mathrm{e}^{( \mathrm{Im}\,\omega ) t}$ at each point of the exterior. We recall the notations $K_+ = K(r_+) = 2mr_+\omega - a\mm$ and $q = K_+/(r_+-r_-)$ [Eqs.~(\ref{e:teu:def_k})-(\ref{e:teu:q_k})]; $q$ is now a complex number, with
+\be \label{e:sup:Im_q}
+    \mathrm{Im}\, q = \frac{2mr_+}{r_+-r_-} \; \mathrm{Im}\,\omega > 0 .
+\ee
+The exponents of the radial equation at $r=r_+$ are $-\mathrm{i}q$ and $\mathrm{i}q$ (Property~\ref{p:teu:radial_H}, point~1), of real parts $\mathrm{Im}\,q$ and $-\mathrm{Im}\,q$. By Property~\ref{p:ode:Frobenius}, there always exists a solution associated with the exponent of the largest real part,
+\be \label{e:sup:R_H_in_complex}
+    R^{\Hor,{\rm in}}(r) = ( r-r_+ )^{-\mathrm{i}q} \, h_1(r) , \qquad h_1(r_+) = 1 ,
+\ee
+where $h_1$ is analytic in the disc $|r-r_+|<r_+-r_-$.
+
+\begin{tlemma}{boundary conditions for $\mathrm{Im}\,\omega>0$}{sup:mode_bc}
+Let $\mathrm{Im}\,\omega>0$ and let $R$ be a solution of the radial equation (\ref{e:sup:radial_scalar}).
+\begin{enumerate}
+\item The function (\ref{e:sup:complex_mode}), where $S$ is a non-zero function such that $S(\th) \, \mathrm{e}^{\mathrm{i}\mm\ph}$ is smooth on the sphere, extends to a smooth function in the vicinity of the future event horizon $\Hor$ iff $R$ is a multiple of $R^{\Hor,{\rm in}}$.
+\item $R$ is bounded when $r\to+\infty$ iff $R$ is a multiple of the solution $R^{\infty,{\rm out}}$ of Property~\ref{p:teu:radial_inf}. In that case, there exists a constant $c_\infty$ such that, for $r\to+\infty$,
+\be \label{e:sup:R_inf_complex}
+    R = c_\infty \, \mathrm{e}^{\mathrm{i}\omega r} \, r^{2\mathrm{i}m\omega - 1} \left[ 1 + O\left( \frac{1}{r} \right) \right] , \quad \derd{R}{r} = R \left[ \mathrm{i}\omega + \frac{2\mathrm{i}m\omega - 1}{r} + O\left( \frac{1}{r^2} \right) \right] ,
+\ee
+so that $R$ and $\D R/\D r$ decay as $\mathrm{e}^{-( \mathrm{Im}\,\omega ) r}$, up to a power of $r$.
+\end{enumerate}
+\end{tlemma}
+\begin{proof}
+\emph{1.} By (\ref{e:teu:mode_Kerr}) and (\ref{e:teu:phase_H}), which hold for a complex $\omega$, $\Phi = \mathrm{e}^{-\mathrm{i}\omega v} \mathrm{e}^{\mathrm{i}\mm\tph} S(\th) \times \mathfrak{g}(r) \, ( r-r_+ )^{\mathrm{i}q} R(r)$ in terms of the Kerr coordinates, where $\mathfrak{g}$ is analytic and non-vanishing at $r_+$. Since $\mathrm{e}^{-\mathrm{i}\omega v} \mathrm{e}^{\mathrm{i}\mm\tph} S(\th)$ is smooth and does not vanish identically (consider a direction $\th_0$ such that $S(\th_0)\neq 0$), $\Phi$ is smooth across $\Hor$ iff $( r-r_+ )^{\mathrm{i}q} R$ is the restriction to $r>r_+$ of a smooth function.
+This is the case for $R = R^{\Hor,{\rm in}}$, for which this function is $h_1$. Let $R_2$ be a second solution, independent of $R^{\Hor,{\rm in}}$. If $2\mathrm{i}q\not\in\mathbb{Z}$, we can take $R_2 = (r-r_+)^{\mathrm{i}q} h_2$ with $h_2(r_+) = 1$ (Property~\ref{p:teu:radial_H}), and $( r-r_+ )^{\mathrm{i}q} R_2 = ( r-r_+ )^{2\mathrm{i}q} h_2$ is unbounded when $r\to r_+$, since $\mathrm{Re} ( 2\mathrm{i}q ) = - 2 \, \mathrm{Im}\,q < 0$.
+If $2\mathrm{i}q\in\mathbb{Z}$, then $2\mathrm{i}q = -n$ with $n\geq 1$ [by (\ref{e:sup:Im_q})]; the exponents $-\mathrm{i}q = n/2$ and $\mathrm{i}q = -n/2$ differ by the integer $n$ and, by Property~\ref{p:ode:Frobenius}, we can take $R_2 = ( r-r_+ )^{-n/2} h_2 + C \, R^{\Hor,{\rm in}} \ln( r-r_+ )$ with $h_2(r_+) = 1$; then $( r-r_+ )^{\mathrm{i}q} R_2 = ( r-r_+ )^{-n} h_2 + C h_1 \ln( r-r_+ )$ is unbounded as well.
+In both cases, $( r-r_+ )^{\mathrm{i}q} ( b_1 R^{\Hor,{\rm in}} + b_2 R_2 )$ is smooth only if $b_2 = 0$.
+
+\emph{2.} By Property~\ref{p:teu:radial_inf} with $s=0$, the radial equation has two independent solutions such that $R^{\infty,{\rm out}} \sim \mathrm{e}^{\mathrm{i}\omega r_*}/r$ and $R^{\infty,{\rm in}} \sim \mathrm{e}^{-\mathrm{i}\omega r_*}/r$; since $r_*$ is real and tends to $+\infty$, $|R^{\infty,{\rm out}}| = \mathrm{e}^{-( \mathrm{Im}\,\omega ) r_*} r^{-1} ( 1 + o(1) ) \to 0$ and $|R^{\infty,{\rm in}}| = \mathrm{e}^{( \mathrm{Im}\,\omega ) r_*} r^{-1} ( 1+o(1) ) \to +\infty$.
+A solution $b_1 R^{\infty,{\rm out}} + b_2 R^{\infty,{\rm in}}$ is therefore bounded iff $b_2 = 0$. The expansion of $R^{\infty,{\rm out}}$ given in Property~\ref{p:teu:radial_inf}, namely $\mathrm{e}^{\mathrm{i}\omega r} r^{-1+2\mathrm{i}m\omega} [ a_0 + a_1/r + O(r^{-2}) ]$ with $a_0\neq 0$, which can be differentiated term by term, yields (\ref{e:sup:R_inf_complex}).
+\end{proof}
+
+A mode with $\mathrm{Im}\,\omega>0$ that fulfils these two conditions would be a genuine instability of the Kerr black hole: a solution of the wave equation that is smooth on the exterior region and on the future event horizon, that decays exponentially at spatial infinity on each hypersurface $t = {\rm const}$, and that grows exponentially in time. The following theorem asserts that there is none.
+
+\begin{tprop}{mode stability of the Kerr black hole (Whiting's theorem for the scalar field)}{sup:Whiting}
+Let $0\leq a<m$, $\mm\in\mathbb{Z}$ and $\omega\in\mathbb{C}$ with $\mathrm{Im}\,\omega>0$. There is no mode (\ref{e:sup:complex_mode}) of the massless scalar field on the Kerr spacetime that is smooth on the future event horizon and bounded at infinity.
+Equivalently: if $A$ is such that the angular equation (\ref{e:sup:angular_theta}) has a non-zero solution regular on the sphere, and if $R$ is a solution of the radial equation (\ref{e:sup:radial_scalar}) that is both a multiple of $R^{\Hor,{\rm in}}$ and a multiple of $R^{\infty,{\rm out}}$, then $R = 0$.
+\end{tprop}
+
+The proof occupies the next three subsections.
+
+\subsection{Why the energy argument fails} \label{s:sup:direct_energy}
+
+It is instructive to see first what the most natural argument gives. Let $R$ be as in Property~\ref{p:sup:Whiting}. Let us multiply (\ref{e:sup:radial_scalar}) by $\bar\omega\bar{R}$ and integrate over $(r_+,+\infty)$.
+By (\ref{e:sup:R_H_in_complex}), $R = O( (r-r_+)^{\mathrm{Im}\,q} )$ and $R' = O( (r-r_+)^{\mathrm{Im}\,q - 1} )$ at the horizon, so that $\Delta R' \bar{R} = O( (r-r_+)^{2\,\mathrm{Im}\,q} ) \to 0$ and all the integrals converge there; at infinity, everything decays exponentially by (\ref{e:sup:R_inf_complex}). An integration by parts gives
+\[
+    - \bar\omega \int_{r_+}^{+\infty} \Delta \, |R'|^2 \, \D r + \int_{r_+}^{+\infty} \bar\omega \left( \frac{K^2}{\Delta} - \lambda \right) |R|^2 \, \D r = 0 .
+\]
+Now $K^2 = (r^2+a^2)^2 \omega^2 - 2a\mm (r^2+a^2) \, \omega + a^2\mm^2$, so that $\mathrm{Im} ( \bar\omega K^2 ) = [ (r^2+a^2)^2 |\omega|^2 - a^2\mm^2 ] \, \mathrm{Im}\,\omega$, and $\mathrm{Im} ( \bar\omega\lambda ) = \mathrm{Im} ( A\bar\omega ) + a^2 |\omega|^2 \, \mathrm{Im}\,\omega$. Taking the imaginary part, we get
+\be \label{e:sup:direct_energy}
+    \begin{split}
+    & \mathrm{Im}\,\omega \int_{r_+}^{+\infty} \left\{ \Delta \, |R'|^2 + \left[ \frac{(r^2+a^2)^2 - a^2\Delta}{\Delta} \, |\omega|^2 - \frac{a^2\mm^2}{\Delta} \right] |R|^2 \right\} \D r \\
+    & \qquad - \mathrm{Im} ( A\bar\omega ) \int_{r_+}^{+\infty} |R|^2 \, \D r = 0 .
+    \end{split}
+\ee
+By Lemma~\ref{p:sup:angular_im}, $- \mathrm{Im} ( A\bar\omega ) \geq 0$, and all the terms of (\ref{e:sup:direct_energy}) are non-negative except one: $- a^2\mm^2/\Delta$. For $a = 0$, or for $\mm = 0$, this term is absent and (\ref{e:sup:direct_energy}) implies $R = 0$: we recover the mode stability of the Schwarzschild black hole, and that of the axisymmetric modes of the Kerr black hole.
+For $a\mm\neq 0$, the identity still excludes the modes of large frequency: the function $(r^2+a^2)^2 - a^2\Delta$ is equal to $(r_+^2+a^2)^2 = (2mr_+)^2$ at $r_+$ and it is increasing for $r>0$ [its derivative is $4r(r^2+a^2) - 2a^2(r-m) = 4r^3 + 2a^2 r + 2a^2 m$], so that the bracket of (\ref{e:sup:direct_energy}) is larger than $[ (2mr_+)^2 |\omega|^2 - a^2\mm^2 ]/\Delta$, which is non-negative iff
+\be \label{e:sup:direct_range}
+    |\omega| \geq \frac{a |\mm|}{2mr_+} = |\mm| \, \Omega_{\Hor} .
+\ee
+\emph{There is no unstable mode with $|\omega|\geq|\mm|\Omega_{\Hor}$}: the energy argument fails only in the disc $|\omega|<|\mm|\Omega_{\Hor}$, whose real points include the superradiant band.
+For $|\omega|<|\mm|\Omega_{\Hor}$, the negative term dominates near the horizon, where it is unbounded, and nothing can be concluded. The best that Lemma~\ref{p:sup:angular_im} offers to compensate it is the term $\mm^2 |S|^2/\sin^2\th$, which gives $- \mathrm{Im} ( A\bar\omega ) \geq \mm^2 \, \mathrm{Im}\,\omega$;
+the resulting coefficient $\mm^2 ( 1 - a^2/\Delta )$ is negative for $\Delta<a^2$, i.e. for $r<2m$: this is the equatorial section of the ergoregion (\ISec{s:ker:ergoregion}).
+The identity (\ref{e:sup:direct_energy}) is in fact the expression, for a mode, of the balance of the energy associated with the Killing vector $\w{\xi}$, whose density is not positive in the ergoregion. The obstruction is the very phenomenon that makes superradiance possible.
+
+\subsection{Whiting's transformation} \label{s:sup:Whiting_transf}
+
+Whiting's idea is to replace $R$ by another function, obtained from it by an integral transformation, which obeys an equation of the same type but with a ``potential'' whose imaginary part has a sign. We set
+\be \label{e:sup:def_d_xi_eta}
+    \encadre{ \mathfrak{d} := r_+ - r_- , \qquad \xi := - \frac{\mathrm{i} K_+}{\mathfrak{d}} = - \mathrm{i}q , \qquad \eta := \frac{\mathrm{i} K_-}{\mathfrak{d}} } , \qquad K_\pm := K(r_\pm) = 2mr_\pm \omega - a\mm ,
+\ee
+where we have used $r_\pm^2 + a^2 = 2mr_\pm$. Since $K_+ - K_- = 2m\omega \, \mathfrak{d}$,
+\be \label{e:sup:xi_plus_eta}
+    \xi + \eta = - 2\mathrm{i}m\omega \qand \mathrm{Re}\,\xi = \mathrm{Im}\,q = \frac{2mr_+}{\mathfrak{d}} \; \mathrm{Im}\,\omega > 0 .
+\ee
+The transformation proceeds in three steps: a change of unknown function, from $R$ to $g$ (Lemma~\ref{p:sup:eq_g}), an integral transformation, from $g$ to $\tilde{g}$ (Lemma~\ref{p:sup:transform}), and a second change of unknown function, from $\tilde{g}$ to $h$ (Lemma~\ref{p:sup:eq_h}).
+
+\begin{tlemma}{first step: the function $g$}{sup:eq_g}
+Let $\omega\in\mathbb{C}$ and $\lambda\in\mathbb{C}$. A function $R$ is a solution of the radial equation (\ref{e:sup:radial_scalar}) for $r>r_+$ iff the function
+\be \label{e:sup:def_g}
+    \encadre{ g := ( r-r_- )^{\eta} \, ( r-r_+ )^{\xi} \, \mathrm{e}^{-\mathrm{i}\omega r} \, R }
+\ee
+obeys
+\be \label{e:sup:eq_g}
+    \encadre{ \Delta \dderd{g}{r} + \left( \Delta' + 2\mathrm{i}K \right) \derd{g}{r} + \left( 2\mathrm{i}\omega r - \lambda \right) g = 0 } .
+\ee
+In terms of the variable $y := r - r_-\in(\mathfrak{d},+\infty)$, for which $\Delta = y ( y-\mathfrak{d} )$, this equation reads $P_2 \, g'' + P_1 \, g' + P_0 \, g = 0$, with the polynomials
+\be \label{e:sup:P_g}
+    P_2 := y ( y-\mathfrak{d} ) , \qquad P_1 := 2\mathrm{i}\omega y^2 + 2 ( 1 + 2\mathrm{i}\omega r_- ) \, y - \mathfrak{d} \, ( 1-2\eta ) , \qquad P_0 := 2\mathrm{i}\omega ( y + r_- ) - \lambda .
+\ee
+\end{tlemma}
+\begin{proof}
+Let $E := ( r-r_- )^{-\eta} ( r-r_+ )^{-\xi} \mathrm{e}^{\mathrm{i}\omega r}$, so that $R = E g$. Its logarithmic derivative is $L := E'/E = \mathrm{i}\omega - \eta/y - \xi/( y-\mathfrak{d} )$, and
+\[
+    \Delta L = \mathrm{i}\omega\Delta - \frac{\mathrm{i}K_-}{\mathfrak{d}} \, ( y-\mathfrak{d} ) + \frac{\mathrm{i}K_+}{\mathfrak{d}} \, y = \mathrm{i} \left[ \omega\Delta + \frac{K_+-K_-}{\mathfrak{d}} \, y + K_- \right] = \mathrm{i} \left[ \omega\Delta + 2m\omega y + K_- \right] .
+\]
+On the other hand, $r^2 + a^2 = \Delta + 2mr$, so that $K = \omega\Delta + 2m\omega r - a\mm = \omega\Delta + 2m\omega y + ( 2mr_-\omega - a\mm ) = \omega\Delta + 2m\omega y + K_-$. Hence
+\be \label{e:sup:L_K}
+    \Delta \, \frac{E'}{E} = \mathrm{i} K .
+\ee
+[In other words, by (\ref{e:teu:dr_star}), $E$ is a constant multiple of $\mathrm{e}^{\mathrm{i} ( \omega r_* - a\mm \, r_\sharp )}$.] From $R' = E ( g' + L g )$ and $\Delta R' = E ( \Delta g' + \mathrm{i}K g )$, we get
+\[
+    \begin{split}
+    ( \Delta R' )' & = E \left[ ( \Delta g' )' + \mathrm{i}K g' + \mathrm{i}K' g + L \left( \Delta g' + \mathrm{i}K g \right) \right] \\
+    & = E \left[ \Delta g'' + ( \Delta' + 2\mathrm{i}K ) g' + \left( \mathrm{i}K' - \frac{K^2}{\Delta} \right) g \right] ,
+    \end{split}
+\]
+where we have used $L\Delta = \mathrm{i}K$ twice. Since $K' = 2\omega r$, the left-hand side of (\ref{e:sup:radial_scalar}) is $E$ times that of (\ref{e:sup:eq_g}), the terms $\mp K^2/\Delta$ cancelling each other; $E$ does not vanish, which proves the equivalence.
+Finally, $\Delta' = 2y - \mathfrak{d}$ and $2\mathrm{i}K = 2\mathrm{i}\omega y ( y-\mathfrak{d} ) + 4\mathrm{i}m\omega y + 2\mathrm{i}K_-$, with $2\mathrm{i}K_- = 2\eta\,\mathfrak{d}$ and $4m - 2\mathfrak{d} = 2 ( r_+ + r_- ) - 2 ( r_+ - r_- ) = 4r_-$, so that $\Delta' + 2\mathrm{i}K = 2\mathrm{i}\omega y^2 + ( 2 + 4\mathrm{i}\omega r_- ) y - \mathfrak{d} + 2\eta\,\mathfrak{d} = P_1$, and $2\mathrm{i}\omega r - \lambda = P_0$.
+\end{proof}
+
+By (\ref{e:teu:mode_Kerr}), the mode is $\Phi = \mathrm{e}^{-\mathrm{i}\omega v} \mathrm{e}^{\mathrm{i}\mm\tph} S \times \mathrm{e}^{\mathrm{i} ( \omega r_* - a\mm \, r_\sharp )} R$ in the Kerr coordinates, which are regular on the future horizon; in the same way, it is $\mathrm{e}^{-\mathrm{i}\omega ( t-r_* )} \, \mathrm{e}^{\mathrm{i}\mm ( \ph - a r_\sharp )} S \times \mathrm{e}^{-\mathrm{i} ( \omega r_* - a\mm \, r_\sharp )} R$:
+up to a constant factor, $g$ is the radial function of the mode with respect to the \emph{retarded} Kerr coordinates $( t-r_*, r, \th, \ph - a r_\sharp )$, which are adapted to the outgoing principal null geodesics.
+
+\begin{tlemma}{behaviour of $g$ at the two ends}{sup:g_ends}
+Let $\mathrm{Im}\,\omega>0$, let $R$ be a solution of (\ref{e:sup:radial_scalar}) that is a multiple of $R^{\Hor,{\rm in}}$ and a multiple of $R^{\infty,{\rm out}}$, and let $g$ be defined by (\ref{e:sup:def_g}). Then $g$ is a smooth function of $y\in(\mathfrak{d},+\infty)$ such that
+\be \label{e:sup:g_ends}
+    \begin{array}{lll}
+    \displaystyle g = O\left( ( y-\mathfrak{d} )^{2\,\mathrm{Re}\,\xi} \right) , & \displaystyle g' = O\left( ( y-\mathfrak{d} )^{2\,\mathrm{Re}\,\xi - 1} \right) & ( y\to\mathfrak{d} ) , \\[2ex]
+    \displaystyle g = O\left( \frac{1}{y} \right) , & \displaystyle g' = O\left( \frac{1}{y^2} \right) & ( y\to+\infty ) .
+    \end{array}
+\ee
+In particular, $g$ is bounded and tends to zero at both ends.
+\end{tlemma}
+\begin{proof}
+\emph{At the horizon.} By (\ref{e:sup:R_H_in_complex}) and $-\mathrm{i}q = \xi$, $R = c \, ( y-\mathfrak{d} )^{\xi} h_1$, hence $g = ( y-\mathfrak{d} )^{2\xi} \, G$ with $G := c \, y^\eta \, \mathrm{e}^{-\mathrm{i}\omega r} h_1$ analytic at $y = \mathfrak{d}$. Then $|g| = ( y-\mathfrak{d} )^{2\,\mathrm{Re}\,\xi} |G|$ and $g' = ( y-\mathfrak{d} )^{2\xi-1} [ 2\xi G + ( y-\mathfrak{d} ) G' ]$.
+
+\emph{At infinity.} We have $( r-r_- )^{\eta} ( r-r_+ )^{\xi} = r^{\eta+\xi} ( 1 - r_-/r )^{\eta} ( 1 - r_+/r )^{\xi} = r^{-2\mathrm{i}m\omega} [ 1 + O(1/r) ]$ by (\ref{e:sup:xi_plus_eta}). With (\ref{e:sup:R_inf_complex}), the exponentials and the powers $r^{\pm 2\mathrm{i}m\omega}$ cancel: $g = c_\infty \, r^{-1} [ 1 + O(1/r) ]$. Moreover,
+\[
+    \begin{split}
+    \frac{g'}{g} & = \frac{\eta}{r-r_-} + \frac{\xi}{r-r_+} - \mathrm{i}\omega + \frac{R'}{R} \\
+    & = \frac{\eta+\xi}{r} + O\left( \frac{1}{r^2} \right) - \mathrm{i}\omega + \mathrm{i}\omega + \frac{2\mathrm{i}m\omega - 1}{r} + O\left( \frac{1}{r^2} \right) = - \frac{1}{r} + O\left( \frac{1}{r^2} \right) ,
+    \end{split}
+\]
+so that $g' = O(1/r^2)$. (If $c_\infty = 0$, then $R = 0$ and there is nothing to prove.)
+\end{proof}
+
+\begin{tlemma}{second step: the integral transformation}{sup:transform}
+Let $\mathrm{Im}\,\omega>0$ and let $g$ be as in Lemma~\ref{p:sup:g_ends}. For $u>0$, let
+\be \label{e:sup:def_gtilde}
+    \encadre{ \tilde{g}(u) := \int_{\mathfrak{d}}^{+\infty} \mathrm{e}^{2\mathrm{i}\omega u y/\mathfrak{d}} \; g(y) \, \D y } .
+\ee
+\begin{enumerate}
+\item The integral converges absolutely and $\tilde{g}$ is a smooth function on $(0,+\infty)$, whose derivatives are obtained by differentiating under the integral sign.
+\item $\tilde{g}$ obeys the differential equation
+\be \label{e:sup:eq_gtilde}
+    \begin{split}
+    u ( u-\mathfrak{d} ) \, \dderd{\tilde{g}}{u} & + \left[ - 2\mathrm{i}\omega u^2 + 2 ( 1 - 2\mathrm{i}\omega r_- ) \, u - \mathfrak{d} \right] \derd{\tilde{g}}{u} \\
+    & - \left[ 2\mathrm{i}\omega ( 1+2\eta ) \, u + 2\mathrm{i}\omega r_- + \lambda \right] \tilde{g} = 0 .
+    \end{split}
+\ee
+\item For any $u_0>0$, there exists a constant $C$ such that $|\tilde{g}(u)| + |\tilde{g}'(u)| \leq C \, \mathrm{e}^{-2 ( \mathrm{Im}\,\omega ) u}$ for all $u\geq u_0$.
+\end{enumerate}
+\end{tlemma}
+\begin{proof}
+Let $\mathsf{A} := 2\mathrm{i}\omega/\mathfrak{d}$ and $\mathsf{k}(u,y) := \mathrm{e}^{\mathsf{A} u y}$, of modulus $\mathrm{e}^{-\beta y}$ with $\beta := 2 ( \mathrm{Im}\,\omega ) \, u/\mathfrak{d} > 0$. Let $\| g \|_\infty$ be the supremum of $|g|$, which is finite by Lemma~\ref{p:sup:g_ends}.
+
+\emph{1.} For $u\geq u_0>0$ and $n\in\mathbb{N}$, $| \partial_u^n \mathsf{k} \; g | = | \mathsf{A} y |^n \, |\mathsf{k}| \, |g| \leq |\mathsf{A}|^n \, \| g \|_\infty \; y^n \, \mathrm{e}^{-2 ( \mathrm{Im}\,\omega ) u_0 y/\mathfrak{d}}$, which is integrable on $(\mathfrak{d},+\infty)$ and independent of $u$. The theorem of differentiation under the integral sign gives the result, with $\tilde{g}^{(n)}(u) = \mathsf{A}^n \int y^n \mathsf{k} \, g \, \D y$.
+
+\emph{2.} Let $\mathsf{M}_u$ be the differential operator on the left-hand side of (\ref{e:sup:eq_gtilde}). By point~1, $\mathsf{M}_u \tilde{g} = \int_{\mathfrak{d}}^{+\infty} ( \mathsf{M}_u \mathsf{k} ) \, g \, \D y$. We claim that
+\be \label{e:sup:kernel_identity}
+    \mathsf{M}_u \mathsf{k} = \der{^2}{y^2} ( P_2 \, \mathsf{k} ) - \der{}{y} ( P_1 \, \mathsf{k} ) + P_0 \, \mathsf{k} ,
+\ee
+i.e. that $\mathsf{M}_u$ acts on the kernel as the formal adjoint of the operator $P_2 \partial_y^2 + P_1 \partial_y + P_0$ of Lemma~\ref{p:sup:eq_g}. Indeed, $\partial_y \mathsf{k} = \mathsf{A}u \, \mathsf{k}$ and $\partial_u \mathsf{k} = \mathsf{A}y \, \mathsf{k}$. With $P_2' = 2y - \mathfrak{d}$, $P_2'' = 2$ and $P_1' = 4\mathrm{i}\omega y + 2 ( 1 + 2\mathrm{i}\omega r_- )$, the right-hand side of (\ref{e:sup:kernel_identity}) is $\mathsf{k}$ times
+\[
+    P_2 \, \mathsf{A}^2 u^2 + 2 P_2' \, \mathsf{A} u + P_2'' - P_1 \, \mathsf{A} u - P_1' + P_0 ,
+\]
+which is a polynomial of degree two in $y$, of coefficients
+\[
+    \begin{array}{ll}
+    y^2 : & \mathsf{A}^2 u^2 - 2\mathrm{i}\omega \mathsf{A} u , \\[1ex]
+    y^1 : & - \mathfrak{d} \mathsf{A}^2 u^2 + 4 \mathsf{A} u - 2 ( 1 + 2\mathrm{i}\omega r_- ) \mathsf{A} u - 4\mathrm{i}\omega + 2\mathrm{i}\omega \\
+          & \qquad = - \mathfrak{d} \mathsf{A}^2 u^2 + 2 ( 1 - 2\mathrm{i}\omega r_- ) \mathsf{A} u - 2\mathrm{i}\omega , \\[1ex]
+    y^0 : & - 2\mathfrak{d} \mathsf{A} u + 2 + \mathfrak{d} ( 1-2\eta ) \mathsf{A} u - 2 ( 1 + 2\mathrm{i}\omega r_- ) + 2\mathrm{i}\omega r_- - \lambda \\
+          & \qquad = - \mathfrak{d} ( 1+2\eta ) \mathsf{A} u - 2\mathrm{i}\omega r_- - \lambda .
+    \end{array}
+\]
+The left-hand side is $\mathsf{k}$ times $u ( u-\mathfrak{d} ) \mathsf{A}^2 y^2 + [ - 2\mathrm{i}\omega u^2 + 2 ( 1-2\mathrm{i}\omega r_- ) u - \mathfrak{d} ] \mathsf{A} y - [ 2\mathrm{i}\omega ( 1+2\eta ) u + 2\mathrm{i}\omega r_- + \lambda ]$. The two polynomials coincide, by virtue of
+\[
+    \mathsf{A} \, \mathfrak{d} = 2\mathrm{i}\omega ,
+\]
+which gives $- \mathfrak{d} \mathsf{A}^2 u = - 2\mathrm{i}\omega \mathsf{A} u$ in the coefficient of $y^2$, $- 2\mathrm{i}\omega u^2 \mathsf{A} = - \mathfrak{d} \mathsf{A}^2 u^2$ and $- \mathfrak{d} \mathsf{A} = - 2\mathrm{i}\omega$ in that of $y$, and $- \mathfrak{d} ( 1+2\eta ) \mathsf{A} u = - 2\mathrm{i}\omega ( 1+2\eta ) u$ in the last one. This is the reason for the choice of the constant $\mathsf{A}$ in the kernel.
+
+Let us now integrate by parts, for $\mathfrak{d} < y_1 < y_2$ (the primes denoting derivatives with respect to $y$),
+\[
+    \begin{split}
+    \int_{y_1}^{y_2} \left[ ( P_2 \mathsf{k} )'' - ( P_1 \mathsf{k} )' + P_0 \mathsf{k} \right] g \, \D y = \ & \int_{y_1}^{y_2} \mathsf{k} \left( P_2 g'' + P_1 g' + P_0 g \right) \D y \\
+    & + \left[ ( P_2 \mathsf{k} )' g - P_2 \, \mathsf{k} \, g' - P_1 \, \mathsf{k} \, g \right] _{y_1}^{y_2}
+    \end{split}
+\]
+[indeed $\int ( P_2 \mathsf{k} )'' g = [ ( P_2 \mathsf{k} )' g - P_2 \mathsf{k} g' ] + \int P_2 \mathsf{k} g''$ and $- \int ( P_1 \mathsf{k} )' g = - [ P_1 \mathsf{k} g ] + \int P_1 \mathsf{k} g'$]. The integral on the right-hand side vanishes by Lemma~\ref{p:sup:eq_g}. When $y_1\to\mathfrak{d}$, the boundary term tends to zero: $P_2 = O( y-\mathfrak{d} )$, $g\to 0$ and $P_2 \, g' = O( ( y-\mathfrak{d} )^{2\,\mathrm{Re}\,\xi} ) \to 0$ by (\ref{e:sup:g_ends}), $\mathsf{k}$ and its derivative being bounded.
+When $y_2\to+\infty$, it tends to zero as well, since $\mathsf{k}$ and $\partial_y \mathsf{k}$ decay as $\mathrm{e}^{-\beta y}$ while $P_1$, $P_2$, $P_2'$, $g$ and $g'$ grow at most polynomially. Hence $\mathsf{M}_u \tilde{g} = 0$.
+
+\emph{3.} We have
+\[
+    \begin{split}
+    & |\tilde{g}(u)| \leq \| g \|_\infty \int_{\mathfrak{d}}^{+\infty} \mathrm{e}^{-\beta y} \, \D y = \| g \|_\infty \; \frac{\mathrm{e}^{-\beta\mathfrak{d}}}{\beta} , \\
+    & |\tilde{g}'(u)| \leq |\mathsf{A}| \, \| g \|_\infty \int_{\mathfrak{d}}^{+\infty} y \, \mathrm{e}^{-\beta y} \, \D y = |\mathsf{A}| \, \| g \|_\infty \; \mathrm{e}^{-\beta\mathfrak{d}} \left( \frac{\mathfrak{d}}{\beta} + \frac{1}{\beta^2} \right) ,
+    \end{split}
+\]
+with $\mathrm{e}^{-\beta\mathfrak{d}} = \mathrm{e}^{-2 ( \mathrm{Im}\,\omega ) u}$, and $\beta\geq 2 ( \mathrm{Im}\,\omega ) \, u_0/\mathfrak{d}$ for $u\geq u_0$.
+\end{proof}
+
+The transformed equation (\ref{e:sup:eq_gtilde}) has the same structure as the equation $P_2 g'' + P_1 g' + P_0 g = 0$: its leading coefficient $u ( u-\mathfrak{d} )$ is again the function $\Delta$, if we write
+\be \label{e:sup:def_x}
+    u =: x - r_- ,
+\ee
+with a new radial variable $x$. The singular points $u=0$ and $u=\mathfrak{d}$ correspond to $x=r_-$ and $x=r_+$, and we shall consider $\tilde{g}$ for $x>r_+$ only, although it is defined and smooth for $x>r_-$ --- a fact that will be essential. In terms of $x$, $u ( u-\mathfrak{d} ) = ( x-r_- )( x-r_+ ) = \Delta(x)$.
+
+\begin{tlemma}{third step: the function $h$}{sup:eq_h}
+Let $\tilde{g}$ be a solution of (\ref{e:sup:eq_gtilde}) on $u>\mathfrak{d}$, considered as a function of $x = u + r_- > r_+$. The function
+\be \label{e:sup:def_h}
+    \encadre{ h(x) := \mathrm{e}^{-\mathrm{i}\omega x} \, ( x-r_+ )^{-2\mathrm{i}m\omega} \; \tilde{g}( x-r_- ) }
+\ee
+obeys
+\be \label{e:sup:eq_h}
+    \encadre{ \derd{}{x} \left( \Delta(x) \derd{h}{x} \right) + \mathcal{U}(x) \, h = 0 } , \qquad \mathcal{U}(x) := \omega^2 \, \mathfrak{w}(x) - \frac{4a\mm\omega}{\mathfrak{d}} \, ( x-r_- ) - \lambda ,
+\ee
+where $\Delta(x) = ( x-r_+ )( x-r_- )$ and
+\be \label{e:sup:def_w}
+    \encadre{ \mathfrak{w}(x) := ( x-r_- ) \left[ \frac{( x+r_- )^2}{x-r_+} + \frac{8mr_-}{r_+-r_-} \right] } .
+\ee
+\end{tlemma}
+\begin{proof}
+Let $F := \mathrm{e}^{\mathrm{i}\omega x} ( x-r_+ )^{2\mathrm{i}m\omega}$, so that $\tilde{g} = F h$, and $\Lambda := F'/F = \mathrm{i}\omega + 2\mathrm{i}m\omega/( x-r_+ ) = \mathrm{i}\omega \, ( x - r_+ + 2m )/( x-r_+ ) = \mathrm{i}\omega \, ( x+r_- )/( x-r_+ )$. Hence
+\be \label{e:sup:Delta_Lambda}
+    \Delta \Lambda = \mathrm{i}\omega \, ( x-r_- )( x+r_- ) .
+\ee
+Let us write (\ref{e:sup:eq_gtilde}) as $\Delta \tilde{g}'' + Q_1 \tilde{g}' + Q_0 \tilde{g} = 0$. Since $\Delta' = 2u - \mathfrak{d}$ and $u ( u + 2r_- ) = ( x-r_- )( x+r_- )$, the coefficient $Q_1 = - 2\mathrm{i}\omega u^2 + 2 ( 1-2\mathrm{i}\omega r_- ) u - \mathfrak{d} = \Delta' - 2\mathrm{i}\omega \, u ( u+2r_- )$ is
+\[
+    Q_1 = \Delta' - 2 \Delta \Lambda .
+\]
+Substituting $\tilde{g}' = F ( h' + \Lambda h )$ and $\tilde{g}'' = F [ h'' + 2\Lambda h' + ( \Lambda' + \Lambda^2 ) h ]$, we get $F$ times
+\[
+    \begin{split}
+    & \Delta h'' + \left( 2\Delta\Lambda + \Delta' - 2\Delta\Lambda \right) h' + \left[ \Delta\Lambda' + \Delta\Lambda^2 + ( \Delta' - 2\Delta\Lambda ) \Lambda + Q_0 \right] h \\
+    & \qquad = ( \Delta h' )' + \left[ ( \Delta\Lambda )' - \Delta\Lambda^2 + Q_0 \right] h .
+    \end{split}
+\]
+Thus (\ref{e:sup:eq_h}) holds with $\mathcal{U} = ( \Delta\Lambda )' - ( \Delta\Lambda )^2/\Delta + Q_0$. By (\ref{e:sup:Delta_Lambda}), $( \Delta\Lambda )' = 2\mathrm{i}\omega x$ and $- ( \Delta\Lambda )^2/\Delta = \omega^2 ( x-r_- )( x+r_- )^2/( x-r_+ )$; moreover $Q_0 = - 2\mathrm{i}\omega ( 1+2\eta )( x-r_- ) - 2\mathrm{i}\omega r_- - \lambda$. The terms proportional to $\mathrm{i}\omega$ add up to
+\[
+    \begin{split}
+    2\mathrm{i}\omega x - 2\mathrm{i}\omega ( x-r_- ) - 2\mathrm{i}\omega r_- - 4\mathrm{i}\omega\eta \, ( x-r_- ) & = - 4\mathrm{i}\omega\eta \, ( x-r_- ) = \frac{4\omega K_-}{\mathfrak{d}} \, ( x-r_- ) \\
+    & = \frac{8mr_-\omega^2 - 4a\mm\omega}{\mathfrak{d}} \, ( x-r_- ) ,
+    \end{split}
+\]
+by the definition (\ref{e:sup:def_d_xi_eta}) of $\eta$ and of $K_-$. Collecting the terms in $\omega^2$ gives (\ref{e:sup:def_w}).
+\end{proof}
+
+Equation (\ref{e:sup:eq_h}) is of the same form as the original radial equation (\ref{e:sup:radial_scalar}), with the same function $\Delta$, the function $K^2/\Delta - \lambda$ being replaced by $\mathcal{U}$. The crucial difference lies in the way the azimuthal number enters: \emph{in $\mathcal{U}$, the term that contains $\mm$ is linear in $\omega$}, and there is no term in $\mm^2$.
+For $a=0$, we have $r_- = 0$ and $\mathfrak{w} = x^3/( x-2m ) = x^4/\Delta$: $\mathcal{U} = \omega^2 x^4/\Delta - \lambda$ is exactly the coefficient of the original equation. Whiting's transformation thus maps the solutions of the radial equation of the Schwarzschild black hole for which the integral converges to solutions of the same equation; it is only for $a\neq 0$ that it produces something new.
+
+\begin{tlemma}{behaviour of $h$ at the two ends}{sup:h_ends}
+Let $\mathrm{Im}\,\omega>0$, let $\tilde{g}$ be given by Lemma~\ref{p:sup:transform} and $h$ by (\ref{e:sup:def_h}). Then $h$ is smooth on $(r_+,+\infty)$ and there exists a constant $C$ such that
+\begin{align}
+    & |h(x)| \leq C \, ( x-r_+ )^{2m \, \mathrm{Im}\,\omega} , \qquad |h'(x)| \leq C \, ( x-r_+ )^{2m \, \mathrm{Im}\,\omega - 1} \qquad ( r_+ < x \leq r_+ + \mathfrak{d} ) , \label{e:sup:h_hor} \\
+    & |h(x)| + |h'(x)| \leq C \, x^{2m \, \mathrm{Im}\,\omega} \; \mathrm{e}^{-( \mathrm{Im}\,\omega ) x} \qquad ( x\geq r_+ + \mathfrak{d} ) . \label{e:sup:h_inf}
+\end{align}
+\end{tlemma}
+\begin{proof}
+For $x>r_+$, $| ( x-r_+ )^{-2\mathrm{i}m\omega} | = \exp[ \mathrm{Re} ( -2\mathrm{i}m\omega ) \ln( x-r_+ ) ] = ( x-r_+ )^{2m \, \mathrm{Im}\,\omega}$ and $| \mathrm{e}^{-\mathrm{i}\omega x} | = \mathrm{e}^{( \mathrm{Im}\,\omega ) x}$. Moreover
+\[
+    h' = \left[ - \mathrm{i}\omega - \frac{2\mathrm{i}m\omega}{x-r_+} \right] h + \mathrm{e}^{-\mathrm{i}\omega x} ( x-r_+ )^{-2\mathrm{i}m\omega} \, \tilde{g}'( x-r_- ) .
+\]
+\emph{Near $r_+$.} The point $x = r_+$ corresponds to $u = \mathfrak{d} > 0$, in the vicinity of which $\tilde{g}$ and $\tilde{g}'$ are continuous, hence bounded (Lemma~\ref{p:sup:transform}, point~1). This gives (\ref{e:sup:h_hor}).
+
+\emph{At infinity.} By point~3 of Lemma~\ref{p:sup:transform} with $u_0 = \mathfrak{d}$, the functions $\tilde{g}( x-r_- )$ and $\tilde{g}'( x-r_- )$ are bounded by a constant times $\mathrm{e}^{-2 ( \mathrm{Im}\,\omega )( x-r_- )}$ for $x\geq r_+$; multiplying by $\mathrm{e}^{( \mathrm{Im}\,\omega ) x} ( x-r_+ )^{2m \, \mathrm{Im}\,\omega}$ gives (\ref{e:sup:h_inf}), the factor $1/( x-r_+ )$ of $h'$ being bounded for $x\geq r_+ + \mathfrak{d}$.
+\end{proof}
+
+The mechanism is worth noting. The function $\tilde{g}$ is perfectly regular at $x = r_+$, because the integral (\ref{e:sup:def_gtilde}) converges for all $u>0$, i.e. down to $x = r_-$: the decay of $h$ at $r_+$ comes entirely from the prefactor $( x-r_+ )^{-2\mathrm{i}m\omega}$.
+At infinity, on the contrary, the decay of $\tilde{g}$ as $\mathrm{e}^{2\mathrm{i}\omega u}$, which is governed by the lower end $y = \mathfrak{d}$ of the domain of integration, i.e. by the \emph{horizon}, overcomes the growth of $\mathrm{e}^{-\mathrm{i}\omega x}$. The transformation exchanges, in a sense, the roles of the horizon and of infinity.
+
+\subsection{Proof of Whiting's theorem} \label{s:sup:Whiting_proof}
+
+Let $\omega$, $A$, $\lambda$ and $R$ be as in Property~\ref{p:sup:Whiting}, and let $g$, $\tilde{g}$ and $h$ be the functions constructed in Lemmas~\ref{p:sup:eq_g}, \ref{p:sup:transform} and \ref{p:sup:eq_h}; the hypotheses of Lemmas~\ref{p:sup:g_ends}, \ref{p:sup:transform} and \ref{p:sup:h_ends} are fulfilled.
+
+\paragraph{Step 1: the energy identity.} Let us multiply (\ref{e:sup:eq_h}) by $\bar\omega\bar{h}$ and integrate over $[x_1,x_2]$, with $r_+<x_1<x_2$:
+\[
+    \left[ \bar\omega \, \Delta \, h' \, \bar{h} \right] _{x_1}^{x_2} - \bar\omega \int_{x_1}^{x_2} \Delta \, |h'|^2 \, \D x + \int_{x_1}^{x_2} \bar\omega \, \mathcal{U} \, |h|^2 \, \D x = 0 .
+\]
+By (\ref{e:sup:h_hor}), $| \Delta h' \bar{h} | \leq C^2 ( x-r_- )( x-r_+ )^{4m \, \mathrm{Im}\,\omega} \to 0$ when $x\to r_+$, and by (\ref{e:sup:h_inf}), $\Delta h' \bar{h}\to 0$ when $x\to+\infty$. The same bounds show that $\Delta |h'|^2$ and $\mathcal{U} |h|^2$ are integrable on $(r_+,+\infty)$:
+near $r_+$, $\Delta |h'|^2 = O( ( x-r_+ )^{4m \, \mathrm{Im}\,\omega - 1} )$ and, $\mathcal{U}$ having a simple pole at $r_+$ by (\ref{e:sup:def_w}), $\mathcal{U} |h|^2 = O( ( x-r_+ )^{4m \, \mathrm{Im}\,\omega - 1} )$ as well, the exponent being larger than $-1$; at infinity, $\mathcal{U}$ grows polynomially and $h$, $h'$ decay exponentially.
+Letting $x_1\to r_+$ and $x_2\to+\infty$ and taking the imaginary part, with $\mathrm{Im}\,\bar\omega = -\mathrm{Im}\,\omega$, we obtain
+\be \label{e:sup:Whiting_identity}
+    \mathrm{Im}\,\omega \int_{r_+}^{+\infty} \Delta \, |h'|^2 \, \D x + \int_{r_+}^{+\infty} \mathrm{Im} ( \bar\omega \, \mathcal{U} ) \, |h|^2 \, \D x = 0 .
+\ee
+
+\paragraph{Step 2: positivity.} In the expression (\ref{e:sup:eq_h}) of $\mathcal{U}$, $\mathfrak{w}(x)$ and $4a\mm ( x-r_- )/\mathfrak{d}$ are real. Since $\mathrm{Im} ( \bar\omega\omega^2 ) = |\omega|^2 \, \mathrm{Im}\,\omega$ and $\bar\omega\omega = |\omega|^2$ is real,
+\[
+    \mathrm{Im} ( \bar\omega \, \mathcal{U} ) = |\omega|^2 \, \mathrm{Im}\,\omega \; \mathfrak{w}(x) - \mathrm{Im} ( \bar\omega\lambda ) :
+\]
+the term that contains $\mm$ has disappeared. By (\ref{e:sup:radial_scalar}), $\mathrm{Im} ( \bar\omega\lambda ) = \mathrm{Im} ( A\bar\omega ) + a^2 |\omega|^2 \, \mathrm{Im}\,\omega$, so that
+\be \label{e:sup:Im_U}
+    \encadre{ \mathrm{Im} ( \bar\omega \, \mathcal{U} ) = |\omega|^2 \, \mathrm{Im}\,\omega \left[ \mathfrak{w}(x) - a^2 \right] - \mathrm{Im} ( A\bar\omega ) } .
+\ee
+Now, for $x>r_+$, we have $( x-r_- )/( x-r_+ ) > 1$ and $x + r_- > r_+ + r_- = 2m$, so that, by (\ref{e:sup:def_w}), in which the second term of the bracket is non-negative,
+\be \label{e:sup:w_bound}
+    \mathfrak{w}(x) \geq \frac{x-r_-}{x-r_+} \, ( x+r_- )^2 > 4m^2 > a^2 \qquad ( x>r_+ ) .
+\ee
+Moreover, $- \mathrm{Im} ( A\bar\omega ) \geq 0$ by Lemma~\ref{p:sup:angular_im}. Hence $\mathrm{Im} ( \bar\omega \, \mathcal{U} ) > 0$ on $(r_+,+\infty)$: the two terms of (\ref{e:sup:Whiting_identity}) are non-negative, and the second one vanishes only if $h = 0$. Therefore
+\[
+    h(x) = 0 \quad\mbox{for all}\quad x>r_+ , \qquad\mbox{i.e.}\qquad \tilde{g}(u) = 0 \quad\mbox{for all}\quad u>\mathfrak{d} .
+\]
+
+\paragraph{Step 3: injectivity of the transformation.} It remains to show that $\tilde{g} = 0$ on $(\mathfrak{d},+\infty)$ implies $g = 0$. For $\zeta\in\mathbb{C}$ with $\mathrm{Im}\,\zeta>0$, let
+\[
+    \mathcal{G}(\zeta) := \int_{\mathfrak{d}}^{+\infty} \mathrm{e}^{\mathrm{i}\zeta y} \, g(y) \, \D y .
+\]
+Since $g$ is bounded, this integral converges absolutely, and $\mathcal{G}$ is a holomorphic function on the upper half-plane (differentiation under the integral sign, the integrand being dominated by $\| g \|_\infty \, y \, \mathrm{e}^{-b y}$ on $\mathrm{Im}\,\zeta\geq b>0$).
+By (\ref{e:sup:def_gtilde}), $\tilde{g}(u) = \mathcal{G}( 2\omega u/\mathfrak{d} )$: the function $\mathcal{G}$ vanishes on the half-line $\{ 2\omega u/\mathfrak{d}, \ u>\mathfrak{d} \}$, which lies in the upper half-plane since $\mathrm{Im}\,\omega>0$. Its zeros having accumulation points in its domain, $\mathcal{G}$ vanishes identically.
+Let us fix $b>0$. For all $\tau\in\mathbb{R}$, $\mathcal{G}(\tau+\mathrm{i}b) = \int_{\mathbb{R}} \mathrm{e}^{\mathrm{i}\tau y} \, g_b(y) \, \D y = 0$, where $g_b(y) := \mathrm{e}^{-b y} g(y)$ for $y>\mathfrak{d}$ and $g_b(y) := 0$ for $y\leq\mathfrak{d}$: the Fourier transform of the integrable function $g_b$ vanishes identically, so that $g_b$ vanishes almost everywhere, hence everywhere on $(\mathfrak{d},+\infty)$, where it is continuous.
+Thus $g = 0$ and, by (\ref{e:sup:def_g}), $R = 0$. This completes the proof of Property~\ref{p:sup:Whiting}. \hfill $\square$
+
+\begin{remark}
+The comparison of (\ref{e:sup:Whiting_identity})-(\ref{e:sup:Im_U}) with the identity (\ref{e:sup:direct_energy}) shows what the transformation has achieved. In both cases, the coefficient of $|\omega|^2 \, \mathrm{Im}\,\omega$ is positive [$( (r^2+a^2)^2 - a^2\Delta )/\Delta$ in one case, $\mathfrak{w} - a^2$ in the other] and the angular term $-\mathrm{Im} ( A\bar\omega )$ is the same.
+But the negative term $- a^2\mm^2 \, \mathrm{Im}\,\omega/\Delta$ of (\ref{e:sup:direct_energy}), which originates from the term $a^2\mm^2/\Delta$ of $K^2/\Delta$, has no counterpart in (\ref{e:sup:Im_U}), the dependence of $\mathcal{U}$ on $\mm$ being linear in $\omega$.
+Whiting has shown that this property has a counterpart in the time domain: the functions $\mathrm{e}^{-\mathrm{i}\omega t} \mathrm{e}^{\mathrm{i}\mm\ph} h S$ are solutions of a wave equation, different from that of the Kerr spacetime, which possesses a conserved energy with a non-negative density\stated\ \cite{Whiti89}.
+\end{remark}
+
+\begin{remark}
+The hypothesis $a<m$ has been used through $\mathfrak{d} = r_+-r_->0$, which appears in the kernel of the transformation. The extremal case $a=m$ requires a different transformation; mode stability has been established in that case as well\stated\ \cite{Teixe20} (for $\mathrm{Im}\,\omega>0$, and for the real frequencies other than $0$ and $\mm\Omega_{\Hor} = \mm/(2m)$).
+\end{remark}
+
+\subsection{Extension to the spin weights $s=\pm 1$ and $s=\pm 2$} \label{s:sup:Whiting_spin}
+
+The above proof extends, with few changes, to the Teukolsky equation for the non-positive integer spin weights, i.e. to the master fields $\psi^{[-2]} = \spr^{-4}\Psi_4^{(1)}$ of the gravitational perturbations and $\psi^{[-1]} = \spr^{-2}\phi_2$ of the electromagnetic ones (Sec.~\ref{s:teu:master}).
+In this subsection, unless otherwise stated, $s$ is an integer with $s\leq 0$; for $s=0$, everything reduces to what precedes.
+A \emph{mode} is a non-zero function $\psi^{[s]} = \mathrm{e}^{-\mathrm{i}\omega t} \mathrm{e}^{\mathrm{i}\mm\ph} R(r) S(\th)$, where $S$ is an eigenfunction of the angular equation (\ref{e:teu:angular_x}), in the sense of Definition~\ref{d:teu:eigenvalue}, for an eigenvalue $A\in\mathbb{C}$, and $R$ is a solution of the radial equation (\ref{e:teu:radial}) with $\lambda = A + a^2\omega^2 - 2a\mm\omega$.
+
+\begin{tlemma}{imaginary part of the angular eigenvalue for a spin weight $s$}{sup:angular_im_s}
+Let $s\in\mathbb{Z}$, $\mm\in\mathbb{Z}$, $\omega\in\mathbb{C}$, and let $S$ be an eigenfunction of the angular equation for the eigenvalue $A\in\mathbb{C}$ (Definition~\ref{d:teu:eigenvalue}, with $c = a\omega$). Let
+\[
+    \begin{split}
+    & J_0 := \int_0^\pi |S|^2 \sin\th \, \D\th , \qquad J_2 := \int_0^\pi \cos^2\th \, |S|^2 \sin\th \, \D\th , \\
+    & J_1 := \int_0^\pi \left[ \left| \derd{S}{\th} \right| ^2 + \frac{( \mm + s\cos\th )^2}{\sin^2\th} \, |S|^2 \right] \sin\th \, \D\th .
+    \end{split}
+\]
+Then
+\be \label{e:sup:angular_im_s}
+    \mathrm{Im} ( A\bar\omega ) \, J_0 = - \, \mathrm{Im}\,\omega \left[ J_1 - s J_0 + a^2 |\omega|^2 J_2 \right] \qand J_1 \pm s J_0 \geq 0 .
+\ee
+Consequently, if $\mathrm{Im}\,\omega\geq 0$, then $\mathrm{Im} ( A\bar\omega )\leq 0$ for all $s$ and, if moreover $s\leq 0$,
+\be \label{e:sup:angular_bound_s}
+    \encadre{ - \mathrm{Im} ( A\bar\omega ) \geq 2 |s| \; \mathrm{Im}\,\omega } .
+\ee
+\end{tlemma}
+\begin{proof}
+By (\ref{e:teu:eigenfunction_form}), $S = (1-x)^{k_+} (1+x)^{k_-} h(x)$ with $x = \cos\th$, $k_\pm = |\mm\pm s|/2$ and $h$ analytic on $[-1,1]$. Since $1-x = 2\sin^2(\th/2)$ and $1+x = 2\cos^2(\th/2)$, $S$ is a smooth function of $\th\in[0,\pi]$, which vanishes at $\th=0$ as $\th^{|\mm+s|}$ and at $\th=\pi$ as $(\pi-\th)^{|\mm-s|}$.
+Let $f(\th) := ( \mm + s\cos\th )/\sin\th$. Near $\th=0$: if $\mm+s\neq 0$, then $S = O(\th)$ and $f S$ is bounded; if $\mm+s = 0$, then $\mm+s\cos\th = -s ( 1-\cos\th ) = O(\th^2)$ and $f = O(\th)$. In both cases, $f S$ is bounded, and likewise near $\th=\pi$. Hence the three integrals converge.
+
+\emph{Identity.} In terms of $\th$, the angular equation is $\mathcal{S}_s S = 0$ with the operator (\ref{e:teu:angular_op}). Multiplying it by $\bar{S}\sin\th$ and integrating over $(0,\pi)$, with an integration by parts whose boundary term $[ \sin\th \, S' \bar{S} ]_0^\pi$ vanishes, we get
+\[
+    - J_1 + a^2\omega^2 J_2 - 2a\omega s \int_0^\pi \cos\th \, |S|^2 \sin\th \, \D\th + ( s + A ) \, J_0 = 0 .
+\]
+Let us multiply by $\bar\omega$ and take the imaginary part. The third term, which is the one that has no counterpart for $s=0$, becomes $- 2a |\omega|^2 s \int \cos\th \, |S|^2 \sin\th \, \D\th$, which is real, and disappears; $\mathrm{Im} ( \bar\omega s ) = - s \, \mathrm{Im}\,\omega$, and the other terms are treated as in Lemma~\ref{p:sup:angular_im}. This gives the first relation (\ref{e:sup:angular_im_s}).
+
+\emph{Inequality.} Since $f S$ and $S'$ are bounded, the integral $\int_0^\pi | S' + f S |^2 \sin\th \, \D\th$ converges; it is non-negative and equal to
+\[
+    \begin{split}
+    & \int_0^\pi \left[ |S'|^2 + f^2 |S|^2 \right] \sin\th \, \D\th + \int_0^\pi ( \mm + s\cos\th ) \, \derd{|S|^2}{\th} \, \D\th \\
+    & \qquad = J_1 + \left[ ( \mm + s\cos\th ) \, |S|^2 \right] _0^\pi + s \int_0^\pi \sin\th \, |S|^2 \, \D\th ,
+    \end{split}
+\]
+where we have used $f \sin\th \, ( S' \bar{S} + \bar{S}' S ) = ( \mm + s\cos\th ) \, \D|S|^2/\D\th$ and integrated by parts. The boundary term is $( \mm-s ) |S(\pi)|^2 - ( \mm+s ) |S(0)|^2 = 0$, since $S(0) = 0$ unless $\mm+s = 0$ and $S(\pi) = 0$ unless $\mm-s = 0$. Hence $J_1 + s J_0\geq 0$. The same computation with $S' - fS$ in place of $S' + fS$ changes the sign of the last two terms and gives $J_1 - sJ_0\geq 0$.
+
+\emph{Consequence.} Since $J_1 - sJ_0\geq 0$ and $J_2\geq 0$, the first relation (\ref{e:sup:angular_im_s}) gives $\mathrm{Im} ( A\bar\omega )\leq 0$ for $\mathrm{Im}\,\omega\geq 0$, $J_0$ being positive. For $s\leq 0$, $J_1 - s J_0 = ( J_1 + s J_0 ) - 2s J_0 \geq - 2s J_0 = 2|s| J_0$, and (\ref{e:sup:angular_bound_s}) follows.
+\end{proof}
+
+The quantities $J_1 - s J_0$ and $J_1 + s J_0$, which do not involve $a\omega$, are the quadratic forms of the operators $-\ethS'\ethS$ and $-\ethS\ethS'$ of App.~\ref{s:swh}, evaluated on $S(\th) \, \mathrm{e}^{\mathrm{i}\mm\ph}$; the eigenvalues of these operators are $(\ell-s)(\ell+s+1)$ and $(\ell+s)(\ell-s+1)$ [Eq.~(\ref{e:swh:ethp_eth_sYlm})], with $\ell\geq\max(|\mm|,|s|)$, and the inequality $J_1 - sJ_0\geq 2|s| J_0$ for $s\leq 0$ expresses that the smallest possible value of the former, obtained for $\ell = |s|$, is $2|s|$.
+
+\begin{tprop}{mode stability for the spin weights $s\leq 0$}{sup:Whiting_spin}
+Let $0\leq a<m$, $s\in\mathbb{Z}$ with $s\leq 0$, $\mm\in\mathbb{Z}$ and $\omega\in\mathbb{C}$ with $\mathrm{Im}\,\omega>0$. Let $A$ be an eigenvalue of the angular equation and $\lambda = A + a^2\omega^2 - 2a\mm\omega$. If a solution $R$ of the radial Teukolsky equation (\ref{e:teu:radial}) is both a multiple of
+\be \label{e:sup:R_H_in_s}
+    R^{\Hor,{\rm in}} = ( r-r_+ )^{-s-\mathrm{i}q} \, h_1(r) \qquad ( \mbox{$h_1$ analytic at $r_+$, $h_1(r_+) = 1$} )
+\ee
+and bounded when $r\to+\infty$, then $R = 0$. In other words, the Teukolsky equation for $s\in\{-1,-2\}$ has no mode with $\mathrm{Im}\,\omega>0$ that is regular on the future event horizon, in the sense of (\ref{e:teu:regularity_H}), and bounded at infinity.
+\end{tprop}
+\begin{proof}
+We follow the proof of Property~\ref{p:sup:Whiting} step by step and indicate the modifications.
+
+\emph{Boundary conditions.} The exponents at $r_+$ are $-s-\mathrm{i}q$ and $\mathrm{i}q$ (Property~\ref{p:teu:radial_H}), of real parts $-s + \mathrm{Im}\,q$ and $-\mathrm{Im}\,q$; for $s\leq 0$, the first one is the largest, so that the solution (\ref{e:sup:R_H_in_s}) exists.
+As in the proof of Property~\ref{p:teu:radial_H}, $\Delta^s \psi^{[s]}$ is $\mathrm{e}^{-\mathrm{i}\omega v} \mathrm{e}^{\mathrm{i}\mm\tph} S$ times a function analytic and non-vanishing at $r_+$ times $( r-r_+ )^{s+\mathrm{i}q} R$, and the argument of Lemma~\ref{p:sup:mode_bc} shows that the condition (\ref{e:teu:regularity_H}) holds iff $R$ is a multiple of $R^{\Hor,{\rm in}}$:
+a second solution gives either $( r-r_+ )^{s+2\mathrm{i}q} h_2$, with $\mathrm{Re} ( s+2\mathrm{i}q ) = s - 2 \, \mathrm{Im}\,q < 0$, or, if $-s-2\mathrm{i}q$ is a positive integer $n$, $( r-r_+ )^{-n} h_2 + C h_1 \ln( r-r_+ )$, both unbounded.
+At infinity, by Property~\ref{p:teu:radial_inf}, $|R^{\infty,{\rm out}}| \sim \mathrm{e}^{-( \mathrm{Im}\,\omega ) r_*} r^{-2s-1}\to 0$ and $|R^{\infty,{\rm in}}| \sim \mathrm{e}^{( \mathrm{Im}\,\omega ) r_*} r^{-1}\to+\infty$: $R$ is bounded iff it is a multiple of $R^{\infty,{\rm out}}$, and then
+\be \label{e:sup:R_inf_s}
+    R = c_\infty \, \mathrm{e}^{\mathrm{i}\omega r} \, r^{2\mathrm{i}m\omega - 2s - 1} \left[ 1 + O\left( \frac{1}{r} \right) \right] , \qquad \frac{R'}{R} = \mathrm{i}\omega + \frac{2\mathrm{i}m\omega - 2s - 1}{r} + O\left( \frac{1}{r^2} \right) .
+\ee
+
+\emph{The function $g$.} We keep the definition (\ref{e:sup:def_g}), i.e. $R = E g$ with $\Delta E'/E = \mathrm{i}K$ [Eq.~(\ref{e:sup:L_K})]. After expansion of the derivative and with $2(r-m) = \Delta'$, the radial equation (\ref{e:teu:radial}) is $\Delta R'' + (s+1) \Delta' R' + [ ( K^2 - \mathrm{i}s\Delta' K )/\Delta + 4\mathrm{i}s\omega r - \lambda ] R = 0$.
+With $L = E'/E = \mathrm{i}K/\Delta$, we have $R' = E ( g' + L g )$ and $R'' = E [ g'' + 2L g' + ( L' + L^2 ) g ]$, where $\Delta L' = ( \Delta L )' - \Delta' L = \mathrm{i}K' - \mathrm{i}K\Delta'/\Delta$ and $\Delta L^2 = - K^2/\Delta$. The equation becomes $E$ times
+\[
+    \Delta g'' + \left[ 2\mathrm{i}K + (s+1) \Delta' \right] g' + \left[ \mathrm{i}K' + \left( -1 + (s+1) - s \right) \frac{\mathrm{i}K\Delta'}{\Delta} + \frac{- K^2 + K^2}{\Delta} + 4\mathrm{i}s\omega r - \lambda \right] g ,
+\]
+i.e., since $K' = 2\omega r$,
+\be \label{e:sup:eq_g_s}
+    \Delta g'' + \left[ (s+1) \Delta' + 2\mathrm{i}K \right] g' + \left[ 2\mathrm{i}\omega ( 1+2s ) \, r - \lambda \right] g = 0 .
+\ee
+This is $P_2 g'' + P_1^{(s)} g' + P_0^{(s)} g = 0$ with $P_1^{(s)} := P_1 + s ( 2y - \mathfrak{d} )$ and $P_0^{(s)} := 2\mathrm{i}\omega ( 1+2s )( y + r_- ) - \lambda$, in the notations (\ref{e:sup:P_g}).
+
+\emph{Behaviour of $g$.} At the horizon, $R = c \, ( y-\mathfrak{d} )^{\xi-s} h_1$ gives $g = ( y-\mathfrak{d} )^{2\xi-s} G$ with $G$ analytic: $g = O( ( y-\mathfrak{d} )^{2\,\mathrm{Re}\,\xi - s} )$ and $g' = O( ( y-\mathfrak{d} )^{2\,\mathrm{Re}\,\xi - s - 1} )$, so that $g\to 0$ and $P_2 \, g'\to 0$, since $s\leq 0$.
+At infinity, (\ref{e:sup:R_inf_s}) and the computation of Lemma~\ref{p:sup:g_ends} give $g = c_\infty r^{-2s-1} [ 1 + O(1/r) ]$ and $g'/g = - (2s+1)/r + O(1/r^2)$. The function $g$ is no longer bounded for $s<0$, but it grows at most polynomially: there exists a constant $C_g$ such that
+\[
+    |g(y)| \leq C_g \left( \frac{y}{\mathfrak{d}} \right) ^{2|s|} \quad ( y>\mathfrak{d} ) , \qquad |g'(y)| \leq C_g \left( \frac{y}{\mathfrak{d}} \right) ^{2|s|} \quad ( y\geq 2\mathfrak{d} ) .
+\]
+
+\emph{The integral transformation.} We keep the definition (\ref{e:sup:def_gtilde}). Point~1 of Lemma~\ref{p:sup:transform} holds, the integrand of $\tilde{g}^{(n)}$ being dominated by $|\mathsf{A}|^n C_g \, ( y/\mathfrak{d} )^{2|s|} \, y^n \, \mathrm{e}^{-2 ( \mathrm{Im}\,\omega ) u_0 y/\mathfrak{d}}$.
+The differential equation obeyed by $\tilde{g}$ is $\mathsf{M}_u^{(s)} \tilde{g} = 0$, with
+\be \label{e:sup:M_s}
+    \mathsf{M}_u^{(s)} := \mathsf{M}_u - 2s \, ( u-\mathfrak{d} ) \, \derd{}{u} + 2s \left( \mathrm{i}\omega u - 1 + 2\mathrm{i}\omega r_- \right) .
+\ee
+Indeed, with respect to the case $s=0$, the right-hand side of the kernel identity (\ref{e:sup:kernel_identity}), written for $P_1^{(s)}$ and $P_0^{(s)}$, contains the additional terms $- s ( 2y-\mathfrak{d} ) \mathsf{A}u - 2s + 4\mathrm{i}s\omega ( y + r_- )$ times $\mathsf{k}$,
+and its left-hand side the additional terms $- 2s ( u-\mathfrak{d} ) \mathsf{A} y + 2s ( \mathrm{i}\omega u - 1 + 2\mathrm{i}\omega r_- )$ times $\mathsf{k}$. The coefficients of $y$ are $- 2s\mathsf{A}u + 4\mathrm{i}s\omega$ and $- 2s\mathsf{A}u + 2s\mathfrak{d}\mathsf{A}$, and the terms independent of $y$ are $s\mathfrak{d}\mathsf{A}u - 2s + 4\mathrm{i}s\omega r_-$ and $2\mathrm{i}s\omega u - 2s + 4\mathrm{i}s\omega r_-$; they coincide by virtue of $\mathsf{A}\mathfrak{d} = 2\mathrm{i}\omega$.
+The integration by parts is unchanged, and the boundary terms $[ ( P_2 \mathsf{k} )' g - P_2 \mathsf{k} g' - P_1^{(s)} \mathsf{k} g ]$ vanish at $y\to\mathfrak{d}$, since $g\to 0$ and $P_2 g'\to 0$, and at $y\to+\infty$, by the exponential decay of $\mathsf{k}$.
+Finally, since $\int_{\mathfrak{d}}^{+\infty} y^N \mathrm{e}^{-\beta y} \D y = \mathrm{e}^{-\beta\mathfrak{d}} \sum_{j=0}^{N} \frac{N!}{(N-j)!} \, \mathfrak{d}^{N-j} \beta^{-j-1}$ for $N\in\mathbb{N}$, point~3 of Lemma~\ref{p:sup:transform} holds as well: $|\tilde{g}(u)| + |\tilde{g}'(u)| \leq C \, \mathrm{e}^{-2 ( \mathrm{Im}\,\omega ) u}$ for $u\geq u_0>0$.
+
+\emph{The function $h$.} We set
+\be \label{e:sup:def_h_s}
+    h(x) := \mathrm{e}^{-\mathrm{i}\omega x} \, ( x-r_+ )^{-2\mathrm{i}m\omega} \, ( x-r_- )^{-s} \; \tilde{g}( x-r_- ) ,
+\ee
+i.e. $\tilde{g} = F_s h$ with $F_s := F \, ( x-r_- )^{s}$ and $\Lambda_s := F_s'/F_s = \Lambda + s/( x-r_- )$, so that $\Delta\Lambda_s = \Delta\Lambda + s ( x-r_+ )$. The equation $\mathsf{M}_u^{(s)}\tilde{g} = 0$ is $\Delta\tilde{g}'' + Q_1^{(s)} \tilde{g}' + Q_0^{(s)} \tilde{g} = 0$ with, by (\ref{e:sup:M_s}) and $u - \mathfrak{d} = x - r_+$, $u + 2r_- = x + r_-$,
+\[
+    Q_1^{(s)} = Q_1 - 2s ( x-r_+ ) = \Delta' - 2\Delta\Lambda_s , \qquad Q_0^{(s)} = Q_0 + 2\mathrm{i}s\omega ( x+r_- ) - 2s .
+\]
+The computation of Lemma~\ref{p:sup:eq_h} applies with $\Lambda_s$ in place of $\Lambda$ and gives $( \Delta h' )' + \mathcal{U}_s h = 0$ with $\mathcal{U}_s = ( \Delta\Lambda_s )' - ( \Delta\Lambda_s )^2/\Delta + Q_0^{(s)}$. Now $( \Delta\Lambda_s )' = ( \Delta\Lambda )' + s$ and, since $\Delta\Lambda \, ( x-r_+ )/\Delta = \Lambda \, ( x-r_+ ) = \mathrm{i}\omega ( x+r_- )$,
+\[
+    \frac{( \Delta\Lambda_s )^2}{\Delta} = \frac{( \Delta\Lambda )^2}{\Delta} + 2\mathrm{i}s\omega ( x+r_- ) + s^2 \, \frac{x-r_+}{x-r_-} .
+\]
+The terms $\mp 2\mathrm{i}s\omega ( x+r_- )$ cancel and there remains
+\be \label{e:sup:U_s}
+    \encadre{ \derd{}{x} \left( \Delta \derd{h}{x} \right) + \mathcal{U}_s \, h = 0 , \qquad \mathcal{U}_s := \mathcal{U} - s - s^2 \, \frac{x-r_+}{x-r_-} } ,
+\ee
+where $\mathcal{U}$ is the function (\ref{e:sup:eq_h}), with the constant $\lambda$ relative to the spin weight $s$. The factor $( x-r_- )^{-s}$ is smooth and positive for $x\geq r_+$ and grows polynomially, so that the bounds (\ref{e:sup:h_hor}) hold, as well as (\ref{e:sup:h_inf}) with $x^{2m\,\mathrm{Im}\,\omega}$ replaced by $x^{2m\,\mathrm{Im}\,\omega + |s|}$.
+
+\emph{Energy identity and positivity.} $\mathcal{U}_s - \mathcal{U}$ is bounded on $(r_+,+\infty)$, so that Step~1 is unchanged and (\ref{e:sup:Whiting_identity}) holds with $\mathcal{U}_s$. Since $s$ and $s^2 ( x-r_+ )/( x-r_- )$ are real and $\mathrm{Im} ( \bar\omega \, \varsigma ) = - \varsigma \, \mathrm{Im}\,\omega$ for a real $\varsigma$, (\ref{e:sup:Im_U}) becomes
+\[
+    \mathrm{Im} ( \bar\omega \, \mathcal{U}_s ) = |\omega|^2 \, \mathrm{Im}\,\omega \left[ \mathfrak{w}(x) - a^2 \right] - \mathrm{Im} ( A\bar\omega ) + \left[ s + s^2 \, \frac{x-r_+}{x-r_-} \right] \mathrm{Im}\,\omega .
+\]
+By (\ref{e:sup:angular_bound_s}), $- \mathrm{Im} ( A\bar\omega ) + s \, \mathrm{Im}\,\omega \geq ( 2|s| - |s| ) \, \mathrm{Im}\,\omega \geq 0$; the last term is non-negative and the first one is positive by (\ref{e:sup:w_bound}). Hence $\mathrm{Im} ( \bar\omega \, \mathcal{U}_s ) > 0$ and $h = 0$, i.e. $\tilde{g} = 0$ on $(\mathfrak{d},+\infty)$.
+
+\emph{Injectivity.} Step~3 applies to a function $g$ of polynomial growth: $\mathcal{G}$ is holomorphic on the upper half-plane and $g_b$ is integrable. Hence $g = 0$ and $R = 0$.
+\end{proof}
+
+For the gravitational perturbations, Property~\ref{p:sup:Whiting_spin} with $s=-2$ shows that $\Psi_4^{(1)} = \spr^4 \psi^{[-2]}$ has no exponentially growing mode that is regular on the future horizon and does not grow exponentially at infinity (a solution of the radial equation that is not a multiple of $R^{\infty,{\rm out}}$ grows as $\mathrm{e}^{( \mathrm{Im}\,\omega ) r_*}$, whatever the power of $r$ in front).
+For $s=\pm 1$, the results of this subsection concern the Teukolsky equation; their application to the Maxwell field rests on the fact, which we have only quoted (Sec.~\ref{s:teu:master}), that $\phi_0$ and $\spr^{-2}\phi_2$ obey this equation.
+
+\paragraph{Positive spin weights.} Where has the hypothesis $s\leq 0$ been used? Not in the positivity: for $s>0$, the term $[ s + s^2 ( x-r_+ )/( x-r_- ) ] \, \mathrm{Im}\,\omega$ is positive and $-\mathrm{Im} ( A\bar\omega )\geq 0$ suffices. The obstruction lies in the behaviour of $g$ at the horizon, $g = ( y-\mathfrak{d} )^{2\xi-s} G$: for $s>0$, $g$ need not tend to zero, and it is in general not integrable when $2 \, \mathrm{Re}\,\xi\leq s-1$, so that the transformation (\ref{e:sup:def_gtilde}) is not defined.
+For $s=1$, this never happens, since $\mathrm{Re}\,\xi>0$, and the proof goes through with minor changes (Property~\ref{p:sup:Whiting_plus1}). For $s=2$, the direct proof fails when $2 \, \mathrm{Re}\,\xi\leq 1$, i.e. when $\mathrm{Im}\,\omega\leq\kappa$ [by (\ref{e:sup:xi_plus_eta}) and $\kappa = \mathfrak{d}/(4mr_+)$], but the result follows from the case $s=-2$ and from the Teukolsky-Starobinsky identities (Property~\ref{p:sup:Whiting_plus2}).
+
+\begin{tprop}{mode stability for the spin weight $s=1$}{sup:Whiting_plus1}
+The statement of Property~\ref{p:sup:Whiting_spin} holds for $s=1$.
+\end{tprop}
+\begin{proof}
+We indicate the changes with respect to the proof of Property~\ref{p:sup:Whiting_spin}; let $\rho := 2\xi - 1$, with $\mathrm{Re}\,\rho > -1$.
+
+\emph{Boundary conditions.} The function $( r-r_+ )^{1+\mathrm{i}q} R$, whose smoothness expresses (\ref{e:teu:regularity_H}), has the exponents $0$ and $N := 1+2\mathrm{i}q$ at $r_+$, with $\mathrm{Re}\,N = 1 - 2 \, \mathrm{Im}\,q < 1$.
+If $N\not\in\mathbb{Z}$, the two Frobenius solutions exist and only the one of exponent $0$ is smooth (Property~\ref{p:teu:radial_H}). If $N\in\mathbb{Z}$, then $N\leq 0$; the exponent $0$ is the largest one, the corresponding solution exists, and a second solution contains $( r-r_+ )^N$ (if $N<0$) or $\ln( r-r_+ )$ (if $N=0$), hence is unbounded.
+In all cases, the regular solutions are the multiples of $R^{\Hor,{\rm in}} = ( r-r_+ )^{-1-\mathrm{i}q} h_1$. At infinity, nothing changes: $R = c_\infty \, \mathrm{e}^{\mathrm{i}\omega r} r^{2\mathrm{i}m\omega-3} [ 1 + O(1/r) ]$.
+
+\emph{The function $g$.} Equation (\ref{e:sup:eq_g_s}) holds for $s=1$. Now $g = ( y-\mathfrak{d} )^{\rho} G$ with $G$ analytic at $\mathfrak{d}$: $g$ is integrable at $y=\mathfrak{d}$, but it is unbounded there if $\mathrm{Re}\,\rho<0$; at infinity, $g = O( y^{-3} )$. Hence $|g(y)| \leq C_g \, ( y-\mathfrak{d} )^{\mathrm{Re}\,\rho}$ for $\mathfrak{d}<y\leq 2\mathfrak{d}$ and $|g(y)|\leq C_g$ for $y\geq 2\mathfrak{d}$.
+
+\emph{The integral transformation.} The integrals that define $\tilde{g}$ and its derivatives are dominated, for $u\geq u_0>0$, by integrable functions independent of $u$, so that point~1 of Lemma~\ref{p:sup:transform} holds. The kernel identity for $\mathsf{M}_u^{(1)}$ is algebraic. In the integration by parts, the boundary term at $y\to+\infty$ vanishes as before. At $y\to\mathfrak{d}$, the three terms of $( P_2 \mathsf{k} )' g - P_2 \mathsf{k} g' - P_1^{(1)} \mathsf{k} g$ no longer vanish separately, but their sum does:
+since $( P_2\mathsf{k} )' = \mathfrak{d} \, \mathsf{k} + O( y-\mathfrak{d} )$, $P_2 \, g' = \mathfrak{d} \, \rho \, g + O( ( y-\mathfrak{d} )^{\mathrm{Re}\,\rho+1} )$ and $P_1^{(1)} = P_1(\mathfrak{d}) + \mathfrak{d} + O( y-\mathfrak{d} ) = \mathfrak{d} ( 1-2\xi ) + \mathfrak{d} + O( y-\mathfrak{d} ) = \mathfrak{d} ( 1-\rho ) + O( y-\mathfrak{d} )$, this sum is
+\[
+    \mathsf{k} \, g \left[ \mathfrak{d} - \mathfrak{d}\rho - \mathfrak{d} ( 1-\rho ) \right] + O\left( ( y-\mathfrak{d} )^{\mathrm{Re}\,\rho+1} \right) = O\left( ( y-\mathfrak{d} )^{\mathrm{Re}\,\rho+1} \right) \to 0 .
+\]
+Hence $\mathsf{M}_u^{(1)}\tilde{g} = 0$. For point~3, the contribution of $(\mathfrak{d},2\mathfrak{d}]$ to $|\tilde{g}(u)|$ is bounded by $C_g \int_{\mathfrak{d}}^{+\infty} ( y-\mathfrak{d} )^{\mathrm{Re}\,\rho} \mathrm{e}^{-\beta y} \D y = C_g \, \Gamma( \mathrm{Re}\,\rho+1 ) \, \beta^{-\mathrm{Re}\,\rho-1} \mathrm{e}^{-\beta\mathfrak{d}}$, and similarly for $\tilde{g}'$: the bound $|\tilde{g}| + |\tilde{g}'| \leq C \, \mathrm{e}^{-2 ( \mathrm{Im}\,\omega ) u}$ for $u\geq u_0$ is unchanged.
+
+\emph{End of the proof.} The function $h$ is defined by (\ref{e:sup:def_h_s}) and obeys (\ref{e:sup:U_s}) with $s=1$; its behaviour at the two ends is as before, $\tilde{g}$ being smooth at $u=\mathfrak{d}$. In the energy identity,
+$\mathrm{Im} ( \bar\omega \, \mathcal{U}_1 ) = |\omega|^2 \, \mathrm{Im}\,\omega \, [ \mathfrak{w} - a^2 ] - \mathrm{Im} ( A\bar\omega ) + [ 1 + ( x-r_+ )/( x-r_- ) ] \, \mathrm{Im}\,\omega > 0$, since $\mathrm{Im} ( A\bar\omega )\leq 0$ by Lemma~\ref{p:sup:angular_im_s}. Hence $h = 0$ and $\tilde{g} = 0$ on $(\mathfrak{d},+\infty)$.
+The injectivity argument applies, $g$ being integrable on $(\mathfrak{d},2\mathfrak{d})$ and bounded beyond, so that $\mathcal{G}$ is holomorphic on the upper half-plane and $g_b$ is integrable.
+\end{proof}
+
+\begin{tprop}{mode stability for the spin weight $s=2$}{sup:Whiting_plus2}
+Let $0\leq a<m$, $\mm\in\mathbb{Z}$ and $\omega\in\mathbb{C}$ with $\mathrm{Im}\,\omega>0$. Let $A$ be an eigenvalue of the angular equation for $s=2$ and $\lambda = A + a^2\omega^2 - 2a\mm\omega$. If a solution $R$ of the radial Teukolsky equation (\ref{e:teu:radial}) for $s=2$ is of the form $( r-r_+ )^{-2-\mathrm{i}q} \times$ (function analytic at $r_+$) and is bounded when $r\to+\infty$, then $R = 0$.
+\end{tprop}
+\begin{proof}
+Let $\varpi(r) := \omega r_* - a\mm \, r_\sharp$, so that $\varpi' = K/\Delta$ by (\ref{e:teu:dr_star}), and $P := \Delta^2 R$. The operator $\mathcal{D}_0^- = \D/\D r + \mathrm{i}K/\Delta$ of (\ref{e:teu:DL_modes}) is $\mathcal{D}_0^- = \mathrm{e}^{-\mathrm{i}\varpi} \, ( \D/\D r ) \, \mathrm{e}^{\mathrm{i}\varpi}$, hence
+\[
+    \tilde{R} := \Delta^2 \left( \mathcal{D}_0^- \right) ^4 P = \Delta^2 \, \mathrm{e}^{-\mathrm{i}\varpi} \, \frac{\D^4}{\D r^4} \left( \mathrm{e}^{\mathrm{i}\varpi} \, \Delta^2 R \right) .
+\]
+\emph{(i)} By Property~\ref{p:teu:TS_radial} (point~1), which holds for complex $\omega$ and $\lambda$, $\tilde{R}$ is a solution of the radial equation for $s=-2$, with the separation constant $\lambda + 4 = ( A+4 ) + a^2\omega^2 - 2a\mm\omega$. Moreover, $A+4$ is an eigenvalue of the angular equation for $s=-2$:
+the equation (\ref{e:teu:angular_x}) for $(-s, A+2s)$ is deduced from that for $(s,A)$ by the change $x\mapsto -x$, which preserves the boundedness of the solutions.
+
+\emph{(ii) Behaviour at the horizon.} By (\ref{e:teu:phase_H}), $\mathrm{e}^{\mathrm{i}\varpi} = ( r-r_+ )^{\mathrm{i}q} \, \mathfrak{g}(r)$ with $\mathfrak{g}$ analytic and non-vanishing at $r_+$. By hypothesis, $\Delta^2 R = ( r-r_+ )^{-\mathrm{i}q} \times$ (analytic function), so that $\mathrm{e}^{\mathrm{i}\varpi} \Delta^2 R$ is analytic at $r_+$, as well as its fourth derivative.
+Hence $\tilde{R} = ( r-r_+ )^{2-\mathrm{i}q} \times$ (analytic function). A solution of the equation for $s=-2$ of this form is a multiple of the solution (\ref{e:sup:R_H_in_s}) for $s=-2$: writing it as $b_1 R^{\Hor,{\rm in}} + b_2 R_2$, where $R_2$ is a second solution, $( r-r_+ )^{-2+\mathrm{i}q} \, b_2 R_2$ must be analytic, which requires $b_2 = 0$ by the argument given in the proof of Property~\ref{p:sup:Whiting_spin}.
+
+\emph{(iii) Behaviour at infinity.} Being bounded, $R$ is a multiple of $R^{\infty,{\rm out}}$ (the other solutions grow exponentially), and Property~\ref{p:teu:radial_inf} gives $\Delta^2 R = \mathrm{e}^{\mathrm{i}\omega r} \, r^{2\mathrm{i}m\omega - 1} \, [ b_0 + O(1/r) ]$, with an asymptotic expansion that can be differentiated term by term, to any order (the derivatives of order higher than one being expressed in terms of $R$ and $R'$ by means of the radial equation).
+By (\ref{e:teu:tortoise}), $\varpi = \omega r + 2m\omega \ln r + \varpi_0 + O(1/r)$, where $\varpi_0$ is a constant and the remainder is a convergent series in powers of $1/r$. Therefore $\mathrm{e}^{\mathrm{i}\varpi} \Delta^2 R = \mathrm{e}^{2\mathrm{i}\omega r} \, r^{4\mathrm{i}m\omega - 1} \, [ b_0' + O(1/r) ]$, each derivative multiplies the leading term by $2\mathrm{i}\omega$, and
+\[
+    \tilde{R} = \mathrm{e}^{\mathrm{i}\omega r} \, r^{2\mathrm{i}m\omega + 3} \left[ b_0'' + O\left( \frac{1}{r} \right) \right] ,
+\]
+which tends to zero exponentially: $\tilde{R}$ is bounded.
+
+\emph{(iv)} By Property~\ref{p:sup:Whiting_spin} with $s=-2$, $\tilde{R} = 0$, i.e. $( \D/\D r )^4 ( \mathrm{e}^{\mathrm{i}\varpi} \Delta^2 R ) = 0$: there exists a polynomial $p$ of degree at most three such that $\Delta^2 R = \mathrm{e}^{-\mathrm{i}\varpi} \, p(r)$. Now $| \mathrm{e}^{-\mathrm{i}\varpi} | = \mathrm{e}^{\mathrm{Im}\,\varpi}$ grows as $\mathrm{e}^{( \mathrm{Im}\,\omega ) r}$ at infinity, up to a power of $r$, whereas $\Delta^2 R$ decays exponentially. Hence $p = 0$ and $R = 0$.
+\end{proof}
+
+Note that this argument does not require the Starobinsky constant $\mathfrak{C}$ to be non-zero.
+The hypothesis on the behaviour of $R$ at the horizon is equivalent to the regularity condition (\ref{e:teu:regularity_H}), i.e. to the smoothness of $( r-r_+ )^{2+\mathrm{i}q} R$ at $r_+$. Indeed, the exponents of this function at $r_+$ are $0$ and $N := 2+2\mathrm{i}q$, with $\mathrm{Re}\,N<2$. If $N\not\in\mathbb{Z}$, this is Property~\ref{p:teu:radial_H}.
+If $N$ is an integer and $N\leq 0$, a second solution contains $( r-r_+ )^N$ or $\ln( r-r_+ )$ and is unbounded. If $N=1$, the solutions are spanned by $( r-r_+ ) h_2$ and $h_1 + C \, ( r-r_+ ) h_2 \ln( r-r_+ )$, where $h_1$ and $h_2$ are analytic; the latter is smooth iff $C=0$, in which case it is analytic.
+We have stated the hypothesis in this form because, in the last case, which occurs for $\omega = \mm\Omega_{\Hor} + \mathrm{i}\kappa$, the solution regular on the horizon is not the one whose leading exponent is $-2-\mathrm{i}q$.
+
+Properties~\ref{p:sup:Whiting_spin}, \ref{p:sup:Whiting_plus1} and \ref{p:sup:Whiting_plus2} together show that the Teukolsky equation has no exponentially growing mode with these boundary conditions for $s\in\{0,\pm 1,\pm 2\}$; in particular, neither $\Psi_4^{(1)}$ nor $\Psi_0^{(1)}$ admits such a mode.
+These results concern the separated modes of each master field; their relation to the metric perturbation itself is the subject of Sec.~\ref{s:teu:invariance}.
+
+\subsection{Real frequencies} \label{s:sup:real_modes}
+
+Whiting's theorem excludes the exponentially growing modes. It does not exclude the existence of a mode of \emph{real} frequency $\omega\neq 0$ that would be regular on the future horizon and purely outgoing at infinity, i.e. of a real frequency for which the solutions $R^{\rm in}$ and $R^{\rm up}$ of Sec.~\ref{s:teu:radial} are proportional: $B^{\rm inc} = 0$.
+Such a mode would not grow, but it would not decay either, and its existence would have severe consequences: the reflection and amplification coefficients would be infinite at that frequency, and the resolvent of the problem would be singular on the real axis.
+Let us take stock of what we know for the scalar field, for $\omega$ real and non-zero and $\lambda = {}_{0}\lambda_{\ell\mm}(a\omega)$:
+\begin{itemize}
+\item if $\omega k>0$ (no superradiance), $B^{\rm inc}\neq 0$ follows from the conservation relation (\ref{e:teu:cons_scalar}), i.e. from the positivity of the energy flux through the horizon (Sec.~\ref{s:sup:scalar});
+\item if $k = 0$ (threshold), $B^{\rm inc}\neq 0$ by Property~\ref{p:teu:threshold};
+\item if $\omega k<0$ (superradiant modes), the conservation relation only gives $B^{\rm ref}\neq 0$, and the example of Sec.~\ref{s:sup:model} shows that this is not a mere technical limitation.
+\end{itemize}
+The missing case is settled by the following result.
+
+\begin{tprop}{mode stability on the real axis (Shlapentokh-Rothman's theorem)}{sup:real_axis}
+Let $0\leq a<m$, $\mm\in\mathbb{Z}$, $\ell\geq|\mm|$, $\omega\in\mathbb{R}\setminus\{0\}$ and $\lambda = {}_{0}\lambda_{\ell\mm}(a\omega)$. A solution of the radial equation (\ref{e:sup:radial_scalar}) that is both a multiple of $R^{\rm in}$ and a multiple of $R^{\rm up}$ vanishes identically\stated\ (for $\omega = \mm\Omega_{\Hor}$, $R^{\rm in}$ stands for the solution $R_0^{\rm th}$ of Sec.~\ref{s:teu:static}, whose incident amplitude is defined by (\ref{e:teu:B_threshold})). Equivalently, for the massless scalar field on the Kerr spacetime,
+\be \label{e:sup:B_inc_nonzero}
+    \encadre{ B_0^{\rm inc} \neq 0 \qquad\mbox{for all real $\omega\neq 0$, all $\mm$ and all $\ell\geq|\mm|$} } .
+\ee
+\end{tprop}
+
+We do not reproduce the proof, for which we refer to Ref.~\cite{Shlap15}; but the tools of Sec.~\ref{s:sup:Whiting_transf} allow us to explain how it works. It uses the same transformation, the algebra of Lemmas~\ref{p:sup:eq_g}, \ref{p:sup:transform} and \ref{p:sup:eq_h} being valid for any $\omega$; what changes is the analysis of the integral and of the boundary terms.
+\begin{itemize}
+\item For a real $\omega$, $\xi$ and $\eta$ are imaginary. If $R$ is ingoing at the horizon and outgoing at infinity, the function $g$ of (\ref{e:sup:def_g}) is of modulus $|c| \, ( 1+o(1) )$ at the horizon, where it oscillates as $( y-\mathfrak{d} )^{2\xi}$, and it still decays as $1/y$ at infinity.
+The kernel $\mathrm{e}^{2\mathrm{i}\omega u y/\mathfrak{d}}$ is now of modulus one, and the integral (\ref{e:sup:def_gtilde}) converges only as an oscillatory integral, for $u\neq 0$; it has to be shown that $\tilde{g}$ is still a solution of (\ref{e:sup:eq_gtilde}), smooth for $u>0$. Note that $g$ no longer vanishes at $y=\mathfrak{d}$, so that the boundary term of the integration by parts of Lemma~\ref{p:sup:transform} does not vanish term by term there; it vanishes by a cancellation: with $g\sim c' ( y-\mathfrak{d} )^{2\xi}$, $P_2'(\mathfrak{d}) = \mathfrak{d}$ and $P_1(\mathfrak{d}) = \mathfrak{d} ( 1-2\xi )$, it is proportional to $\mathfrak{d} - 2\xi\mathfrak{d} - \mathfrak{d} ( 1-2\xi ) = 0$. The boundary term at infinity does not vanish either in the naive sense (the kernel is of modulus one and $g\sim c_\infty/y$), and the integral has to be regularized, for instance by giving $u$ a small imaginary part.
+\item The point $u = \mathfrak{d}$ is a regular singular point of (\ref{e:sup:eq_gtilde}), of indicial polynomial $\mathfrak{d} \, \alpha ( \alpha-1 ) + \mathfrak{d} \, ( 1 - 4\mathrm{i}m\omega ) \, \alpha$ [the coefficient of $\tilde{g}'$ at $u=\mathfrak{d}$ is $-2\mathrm{i}\omega\mathfrak{d}^2 + 2 ( 1-2\mathrm{i}\omega r_- ) \mathfrak{d} - \mathfrak{d} = \mathfrak{d} ( 1 - 4\mathrm{i}m\omega )$]: the exponents are $0$ and $4\mathrm{i}m\omega$.
+Since $\tilde{g}$ is smooth at $u=\mathfrak{d}$, it is the solution of exponent $0$, and $h = \mathrm{e}^{-\mathrm{i}\omega x} ( x-r_+ )^{-2\mathrm{i}m\omega} \tilde{g}$ behaves as $c_0 \, ( x-r_+ )^{-2\mathrm{i}m\omega}$ when $x\to r_+$, with $c_0 = \mathrm{e}^{-\mathrm{i}\omega r_+} \tilde{g}(\mathfrak{d})$. This single behaviour, which replaces the two possible ones $( x-r_+ )^{\pm 2\mathrm{i}m\omega}$ of a generic solution of (\ref{e:sup:eq_h}), is the key of the proof.
+\item When $u\to+\infty$, the integral (\ref{e:sup:def_gtilde}) is dominated by the contribution of the end point $y = \mathfrak{d}$, where $g\sim c \, \mathfrak{d}^{\eta} \mathrm{e}^{-\mathrm{i}\omega r_+} ( y-\mathfrak{d} )^{2\xi}$; this gives $\tilde{g}(u) \sim C_1 \, \mathrm{e}^{2\mathrm{i}\omega u} \, u^{-2\xi-1}$, where $C_1$ is a non-zero multiple of $c$, hence $h\sim C_2 \, \mathrm{e}^{\mathrm{i}\omega x} x^{-1-2\xi-2\mathrm{i}m\omega}$, of modulus $|C_2|/x$: $h$ is purely outgoing at infinity.
+\item For real $\omega$ and $\lambda$, $\mathcal{U}$ is real and (\ref{e:sup:eq_h}) implies that $\Delta \, \mathrm{Im} ( \bar{h} h' )$ is constant. Its value at $x\to+\infty$ is $\omega |C_2|^2$, while its value at $x\to r_+$ is $- 2m\omega \, \mathfrak{d} \, |c_0|^2$ [since $h'\sim - 2\mathrm{i}m\omega \, h/( x-r_+ )$ and $\Delta\sim\mathfrak{d} \, ( x-r_+ )$].
+These two numbers have opposite signs, whatever the sign of $\omega$ and \emph{whatever the sign of $k$}; hence $C_2 = 0$, i.e. $c = 0$ and $R = 0$.
+\end{itemize}
+In the original variables, the same argument fails in the superradiant case because the conserved quantity $\Delta \, \mathrm{Im} ( \bar{R} R' )$ takes the values $\omega |B^{\rm ref}|^2$ at infinity and $- 2mr_+ k$ at the horizon (for $R = R^{\rm in}$ with $B^{\rm inc} = 0$), which have the same sign when $\omega k<0$. After the transformation, the behaviour $( x-r_+ )^{-2\mathrm{i}m\omega}$ at the horizon is that of an ingoing wave whose frequency relative to the horizon is a positive multiple of $\omega$ [compare with $\mathrm{e}^{-\mathrm{i}kr_*}\propto( r-r_+ )^{-2\mathrm{i}mr_+k/\mathfrak{d}}$], instead of $k$: the transformed problem is never superradiant.
+The rigorous justification of the first three points, for which we refer to Ref.~\cite{Shlap15}, is the delicate part; the theorem proved there is moreover \emph{quantitative}: it provides a lower bound on $|B_0^{\rm inc}|$, explicit in principle, which is uniform when $\omega$ stays in a compact subset of $\mathbb{R}\setminus\{0\}$ and $\mm$ and $\ell$ are bounded; this is what the study of the Cauchy problem requires (Sec.~\ref{s:sup:going_on}).
+
+Properties~\ref{p:sup:Whiting} and \ref{p:sup:real_axis} have the following consequences for the massless scalar field on a subextremal Kerr spacetime:
+\begin{itemize}
+\item the amplification factor $Z_{0\ell\mm}(\omega)$ is well defined for all real $\omega\neq 0$, which removes the hypothesis $B^{\rm inc}\neq 0$ of Secs.~\ref{s:sup:scalar} and \ref{s:sup:numerical};
+\item there is no quasinormal frequency in the closed upper half-plane $\mathrm{Im}\,\omega\geq 0$, the origin being set apart: all the quasinormal modes (Sec.~\ref{s:teu:radial}) are damped.
+\end{itemize}
+One should however keep in mind that mode stability is weaker than stability: it does not imply by itself that the solutions of the Cauchy problem with regular initial data remain bounded, let alone decay. A general solution is not a finite sum of modes, and the passage from the modes to the general solution requires a quantitative control of the dependence on $\omega$, $\ell$ and $\mm$. We shall come back to this point in Sec.~\ref{s:sup:going_on}.
+
+\subsection{Other spins: state of the art} \label{s:sup:other_spins}
+
+Whiting's original theorem \cite{Whiti89} covers all the spin weights at once\stated:
+\begin{quote}
+\emph{Let $0\leq a<m$ and $s\in\{ 0, \pm\frac{1}{2}, \pm 1, \pm 2 \}$. The Teukolsky equation has no non-zero separated solution, of time dependence $\mathrm{e}^{-\mathrm{i}\omega t}$ with $\mathrm{Im}\,\omega>0$ and whose angular function is regular on the axis (i.e. is an eigenfunction in the sense of Definition~\ref{d:teu:eigenvalue}, extended to the half-integer values of $s$ and $\mm$), that is regular on the future event horizon, in the sense of (\ref{e:teu:regularity_H}), and outgoing (hence exponentially decaying) at infinity.}
+\end{quote}
+Properties~\ref{p:sup:Whiting}, \ref{p:sup:Whiting_spin}, \ref{p:sup:Whiting_plus1} and \ref{p:sup:Whiting_plus2} prove this statement for the integer spin weights $s\in\{0,\pm 1,\pm 2\}$. Whiting's proof involves, in addition to the integral transformation of the radial function, a differential transformation of the angular function; the argument given above, in which the angular equation enters only through Lemma~\ref{p:sup:angular_im_s} (and, for $s=2$, through its symmetry under $x\mapsto -x$), shows that the latter can be dispensed with for these spin weights (see also Refs.~\cite{Shlap15,Teixe20}).
+
+The extension to the real frequencies for the electromagnetic and gravitational perturbations, i.e. the statement
+\[
+    B_s^{\rm inc} \neq 0 \qquad\mbox{for all real $\omega\neq 0$} , \qquad s\in\{ \pm 1, \pm 2 \}
+\]
+(with the convention of Property~\ref{p:sup:real_axis} at the threshold frequency), has been proved by Andersson, Ma, Paganini and Whiting \cite{AnderMPW17}\stated, and the extremal case $a=m$ has been treated by Teixeira da Costa \cite{Teixe20}\stated, for $\mathrm{Im}\,\omega>0$ and for the real frequencies other than $0$ and $\mm\Omega_{\Hor}$.
+As for the scalar field, these results guarantee that, for $a<m$, the reflection coefficients $\mathsf{R}_1$ and $\mathsf{R}$ of Sec.~\ref{s:sup:numerical} are finite at all non-zero real frequencies, and that the quasinormal modes of the Kerr black hole are damped.
+
+\begin{notation}
+In this section, $\xi$ and $\eta$ denote the complex numbers (\ref{e:sup:def_d_xi_eta}), not the Killing vectors $\w{\xi}$ and $\w{\eta}$; $g$, $\tilde{g}$ and $h$ are the functions (\ref{e:sup:def_g}), (\ref{e:sup:def_gtilde}) and (\ref{e:sup:def_h}) [or (\ref{e:sup:def_h_s}) for a spin weight $s$], not to be confused with the metric and its perturbation; $q = K_+/\mathfrak{d}$ and $k = \omega - \mm\Omega_{\Hor}$ are those of Chap.~\ref{s:teu} ($q$ is complex for a complex $\omega$), while $\mathsf{k}$ is the kernel of the integral transformation; $y = r-r_-$, $u = x-r_-$, and $x$ is the radial variable of the transformed equation (it was a rescaled radial coordinate in Sec.~\ref{s:sup:low} and $\cos\th$ in Chap.~\ref{s:teu}).
+The letters $E$, $L$, $F$, $\Lambda$, $P_j$, $Q_j$, $\mathsf{A}$ (not to be confused with the angular eigenvalue $A$), $\beta$, $\mathsf{M}_u$, $\mathcal{G}$, $J_j$, $f$, $F_s$, $\Lambda_s$, $\rho$, $N$, $\varpi$, $\tilde{R}$ are used locally in the proofs.
+\end{notation}
+
 \section{Outline of the rest of the chapter} \label{s:sup:going_on}
 
-\emph{This chapter is being written; the present section is a placeholder that lists the sections to come.} They will treat successively: the mode stability of the Kerr black hole (Whiting's theorem and its extension to real frequencies); the superradiant instabilities of massive fields and of a black hole surrounded by a mirror (the ``black-hole bomb''); the ergoregion instability of horizonless objects; the state of the art on the linear and nonlinear stability of the Kerr black hole; the extremal case and the Aretakis instability.
+\emph{This chapter is being written; the present section is a placeholder that lists the sections to come.} They will treat successively: the superradiant instabilities of massive fields and of a black hole surrounded by a mirror (the ``black-hole bomb''); the ergoregion instability of horizonless objects; the state of the art on the linear and nonlinear stability of the Kerr black hole; the extremal case and the Aretakis instability.
 
 \section{Computer algebra checks} \label{s:sup:computer}
 
@@ -919,4 +1536,12 @@ It checks that $Z_{1\ell\mm}$ approaches Starobinsky's formula with $s=1$ for $m
 It then computes the maxima of Table~\ref{t:sup:Z_spins}, as well as that of $Z_{222}$ for $a = 0.99999\,m$: for each case, $Z_{s\ell\mm}$ is first evaluated on a grid of fourteen frequencies between $0.5$ and $0.9999$ times $\mm\Omega_{\Hor}$, on which it is checked to have a single maximum, and the maximum is then refined by a golden-section search between the neighbouring points of the grid.
 It evaluates the quantities quoted in Sec.~\ref{s:sup:num_results}: the value of $Z_{222}$ at $\omega = 0.995 \, \mm\Omega_{\Hor}$ for $a = 0.9999\,m$, the largest values of $Z_{232}$ and $Z_{221}$ for $a = 0.99\,m$ on a grid of nine frequencies, the ratios of the exact amplification factors to Starobinsky's formula at $\omega = 0.1$ and $0.9$ times $\mm\Omega_{\Hor}$, and the numbers $\delta^2$ of (\ref{e:sup:delta_extremal}).
 Finally, it produces the data of Fig.~\ref{f:sup:Z_spins}. All the maxima of Table~\ref{t:sup:Z_spins} have been recomputed by an independent code (double precision, different integration method), with which they agree to the digits given.
+
+The script \texttt{sup\_check5.py} (SymPy, mpmath, NumPy) is devoted to Sec.~\ref{s:sup:mode_stability}. With symbolic parameters, it checks Lemma~\ref{p:sup:eq_g} [equation (\ref{e:sup:eq_g}) and the polynomials (\ref{e:sup:P_g})], the relations (\ref{e:sup:xi_plus_eta}) and those used in Lemma~\ref{p:sup:g_ends}, the kernel identity (\ref{e:sup:kernel_identity}), Lemma~\ref{p:sup:eq_h} with the expression (\ref{e:sup:def_w}) of $\mathfrak{w}$, the value $\mathfrak{w} = x^4/\Delta$ for $a=0$,
+the imaginary parts that enter (\ref{e:sup:direct_energy}) and (\ref{e:sup:Im_U}).
+It then tests Lemma~\ref{p:sup:transform} numerically, with thirty digits, for six sets of parameters with $\mathrm{Im}\,\omega>0$ (three with $s=0$, among which $a=0$ and $a = 0.95\,m$, one with $s=-1$, one with $s=-2$ and one with $s=1$, for which $g$ has an integrable singularity at the horizon) and an arbitrary value of $\lambda$ (complex in five cases): the solution $g$ of (\ref{e:sup:eq_g_s}) of exponent $2\xi-s$ at the horizon is computed by its Frobenius series and by Taylor expansions around successive points,
+the integral (\ref{e:sup:def_gtilde}) and those that give $\tilde{g}'$ and $\tilde{g}''$ are evaluated by numerical quadrature for two or three values of $u\geq 2.5 \, \mathfrak{d}$, and the left-hand sides of $\mathsf{M}_u^{(s)}\tilde{g} = 0$ and of (\ref{e:sup:U_s}) are found to vanish to a relative accuracy of $10^{-28}$ ($10^{-22}$ for $s=1$) (this test does not probe the regularity of $\tilde{g}$ at $u=\mathfrak{d}$, which is established analytically).
+[Such a solution $g$ is not bounded at infinity, where it grows as $\mathrm{e}^{2 ( \mathrm{Im}\,\omega ) y}$; the integral nevertheless converges for $u>\mathfrak{d}$, and the proof of point~2 of Lemma~\ref{p:sup:transform} applies to it for these values of $u$. This is what makes a numerical test possible, in spite of the fact that the functions to which the lemma is applied in the proof of Property~\ref{p:sup:Whiting} do not exist.]
+The script also checks symbolically, for a symbolic $s$, the equation (\ref{e:sup:eq_g_s}), the kernel identity for the operator (\ref{e:sup:M_s}) and the equation (\ref{e:sup:U_s}).
+Finally, it checks the identity (\ref{e:sup:angular_im}) for four complex values of $a\omega$, the angular equation being solved by a spectral method on the basis of the associated Legendre functions, and, for four cases with $s=-1$ or $s=-2$ (spectral method on Jacobi polynomials, the integrals $J_0$, $J_1$ and $J_2$ being then computed from their definitions by Gauss-Legendre quadrature), the two relations (\ref{e:sup:angular_im_s}) and the bound (\ref{e:sup:angular_bound_s}).
 
