@@ -158,6 +158,17 @@ Entre parenthèses : trigramme du fichier, taille cible en milliers de mots LaTe
 7. Black-hole spectroscopy as a test of the no-hair theorem (Vol. 1 Sec. 5.6): principle, Fisher estimates, observational status (GW150914, GW190521, GW250114)
 8. Going further (Kerr–Newman, Kerr–de Sitter, strong cosmic censorship and QNMs)
 
+> **Mise à jour du 23 déc. 2026 (décision de l'auteur).** La taille allouée au chapitre `rin` (chapitre 9 du volume) est **doublée : ≈ 30k mots** au lieu de 15k, ce chiffre restant un minimum indicatif (« le chiffre actuel me semble insuffisant pour un contenu aussi ambitieux »). Plan détaillé retenu (tailles indicatives en milliers de mots ; [N] = résultats numériques propres, [E] = théorèmes énoncés) :
+> 1. Introduction (1)
+> 2. Definition and general properties (8) — solution sortante pour ω complexe construite comme solution récessive le long de demi-droites complexes (preuve complète : existence, unicité, développement asymptotique, holomorphie ; démontre au passage les propriétés admises aux chap. 4 et 7), régularité sur l'horizon et fréquences exceptionnelles, définition des modes quasi-normaux de Kerr, localisation, symétrie miroir, s ↔ −s par Teukolsky–Starobinsky, limite de Schwarzschild, décomposition « Zeeman » à rotation lente [N]
+> 3. Leaver's method for Kerr (6) — série radiale et récurrence à trois termes (dérivation complète), comportement des coefficients, critère de Leaver (sens direct démontré, réciproque [E]), fractions continues couplées, algorithme, tables et figures du spectre pour s = 0, ±1, ±2 [N], ajustements (f, τ) ↔ (M, a), harmoniques supérieurs et comportements singuliers
+> 4. Eikonal limit (5) — WKB couplé angulaire/radial, orbites sphériques de photons (Vol. 1, chap. 12), fréquences orbitale et de précession, exposant de Lyapunov, comparaison numérique [N]
+> 5. Near-extremal Kerr (4) — modes à amortissement nul par développements raccordés, lien avec δ² du chap. 8 et avec NHEK, modes amortis, comparaison numérique [N]
+> 6. Excitation and content of a ringdown (6) — fonction de Green de Kerr, facteurs d'excitation, forme bilinéaire, mélange sphérique/sphéroïdal, modes miroirs, harmoniques supérieurs (débat sur les « overtones »), expérience numérique [N]
+> 7. Nonlinear effects (3) — modes quadratiques, excitation par absorption, queues non linéaires [E]
+> 8. Black-hole spectroscopy (4) — principe, inversion (f, τ) → (M, a), estimations de Fisher, état observationnel (GW150914, GW190521, GW250114)
+> 9. Computer algebra checks ; Going further ; note historique (2)
+
 **Ch. 9 — Sourced perturbations, metric reconstruction and tidal response** (`rec`, 20k)
 1. Introduction
 2. Wald's adjoint method; Hertz potentials; ingoing and outgoing radiation gauges (Chrzanowski–Cohen–Kegeles)
