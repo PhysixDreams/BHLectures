@@ -24,7 +24,7 @@ Section~\ref{s:sup:mode_stability} deals with the stability of the modes: we pro
 Section~\ref{s:sup:bomb} treats the instabilities triggered by a mirror (the ``black-hole bomb'') or by a mass term: we prove that the unstable modes of a confined scalar field are necessarily superradiant, and we compute their growth rates.
 Section~\ref{s:sup:ergoregion} is devoted to the ergoregion instability of the objects that have an ergoregion but no horizon, analysed on the model of a Kerr exterior limited by a reflecting surface.
 Section~\ref{s:sup:stability} explains what separates the stability of the modes from the stability of the black hole, proves two elementary results that locate the difficulty (the energy has no sign, but the superradiant frequencies are not trapped), and states the theorems on the linear and nonlinear stability of the Kerr black hole.
-The last section, announced in Sec.~\ref{s:sup:going_on}, will deal with the extremal case.
+Finally, Sec.~\ref{s:sup:extremal} deals with the extremal Kerr black hole: the radial equation at $a=m$, the identities obeyed on the horizon by the transverse derivatives of the field, which express the red-shift effect for $a<m$ and become conservation laws for $a=m$, and the resulting horizon instability discovered by Aretakis, illustrated by a numerical experiment.
 
 We use the notations of Chap.~\ref{s:teu}: $m$ and $a$ are the mass and spin parameters of the Kerr black hole, with $0\leq a<m$ unless otherwise stated, $\Delta = r^2 - 2mr + a^2 = (r-r_+)(r-r_-)$, $\rho^2 = r^2 + a^2\cos^2\th$, $\w{\xi} = \wpar_t$ and $\w{\eta} = \wpar_\ph$ are the Killing vectors,
 \be \label{e:sup:OmegaH_kappa}
@@ -886,7 +886,7 @@ $( K^2 - 2\mathrm{i}s(r-m)K )/\Delta + 4\mathrm{i}s\omega r - \lambda \to \mm^2 
     \alpha = - \left( s + \frac{1}{2} \right) \pm \mathrm{i} \, \delta , \qquad \delta^2 := \mm^2 - \lambda - \left( s + \frac{1}{2} \right) ^2 , \qquad \lambda = {}_{s}\lambda_{\ell\mm}\left( \frac{\mm}{2} \right) .
 \ee
 The discontinuity occurs for the modes such that $\delta^2>0$, for which the solutions oscillate at the horizon\stated; one finds numerically $\delta^2 = 4.21$ for $s=2$, $\ell=\mm=2$ and $\delta^2 = 0.147$ for $s=1$, $\ell=\mm=1$, but $\delta^2 = -0.450$ for $s=0$, $\ell=\mm=1$ and $\delta^2 = -3.68$ for $s=2$, $\ell=2$, $\mm=1$.
-We shall come back to the extremal Kerr black hole in Sec.~\ref{s:sup:going_on}.
+We shall come back to the extremal Kerr black hole in Sec.~\ref{s:sup:extremal}.
 
 \paragraph{How efficient is superradiance?} The above figures should not be misinterpreted. An amplification of $138\%$ concerns a single mode $(\ell,\mm)$ of gravitational waves, of a well-tuned frequency, sent onto an almost extremal black hole.
 A realistic incident wave --- for instance a plane wave --- is a superposition of many modes. For a scalar plane wave, the absorbed modes dominate and the net effect is an absorption\stated\ \cite{BritoCP20}.
@@ -2483,7 +2483,7 @@ A direct computation gives
     \derd{}{r_0} \left( \frac{L}{E} \right) = - \frac{2 \left[ (r_0-m)^3 + m ( m^2-a^2 ) \right] }{a \, (r_0-m)^2} < 0 :
 \]
 $L/E$ decreases when $r_0$ increases, so that the smallest value of $E/L$ among the spherical photon orbits with $L>0$ is reached at the smallest radius, i.e. by the prograde circular orbit in the equatorial plane [\ISec{s:gik:circular_orbits}; by \IEq{e:gik:spher_orb_range}, the radii of the spherical photon orbits of the exterior fill the interval between the radii of the prograde and retrograde circular ones]. It is $1.377 \, \Omega_{\Hor}$ for $a = 0.7\,m$, $1.122 \, \Omega_{\Hor}$ for $a = 0.9\,m$, $1.024 \, \Omega_{\Hor}$ for $a = 0.99\,m$ and $1.006 \, \Omega_{\Hor}$ for $a = 0.999\,m$ (Sec.~\ref{s:sup:computer}).
-The gap between the trapped frequencies and the superradiant ones closes when $a\to m$: in this limit, the radius of the prograde circular photon orbit tends to $m$ and its ratio $L/E$ to $2m = 1/\Omega_{\Hor}$, and trapping meets superradiance. This is one of the reasons why the extremal case is much harder (Sec.~\ref{s:sup:going_on}).
+The gap between the trapped frequencies and the superradiant ones closes when $a\to m$: in this limit, the radius of the prograde circular photon orbit tends to $m$ and its ratio $L/E$ to $2m = 1/\Omega_{\Hor}$, and trapping meets superradiance. This is one of the reasons why the extremal case is much harder (Sec.~\ref{s:sup:extremal}).
 \end{enumerate}
 \end{remark}
 
@@ -2546,9 +2546,396 @@ For the Schwarzschild solution itself, we refer to Sec.~\ref{s:stb:theorems}.
 
 What remains open in any case is the extremal black hole, $|a| = m$, where the red-shift effect disappears, where trapping meets superradiance (Remark~\ref{r:sup:not_trapped}), and where a genuinely new phenomenon occurs already at the linear level. We now turn to it.
 
-\section{Outline of the rest of the chapter} \label{s:sup:going_on}
+\section{The extremal Kerr black hole} \label{s:sup:extremal}
 
-\emph{This chapter is being written; the present section is a placeholder for the last section to come,} which will treat the extremal Kerr black hole and the Aretakis instability, and will be followed by the concluding sections of the chapter.
+All the results of this chapter that go beyond the mere existence of superradiance --- the Frobenius analysis at the horizon, Whiting's theorem, the theorems of Sec.~\ref{s:sup:stability} --- have been stated for $a<m$. This last section is devoted to the limiting case $a=m$, the extremal Kerr black hole of \IChap{s:exk}.
+We first list what changes at $a=m$ and analyse the radial equation, whose singularity at the horizon is of a different nature (Sec.~\ref{s:sup:ext_changes}). We then derive a hierarchy of identities obeyed, on the event horizon of any Kerr black hole, by the derivatives of a scalar field transverse to the horizon (Sec.~\ref{s:sup:horizon_identities}):
+for $a<m$ they express the red-shift effect, and for $a=m$ they degenerate into conservation laws, from which follows the \emph{Aretakis instability}: generically, the first transverse derivative of an axisymmetric solution of the wave equation does not decay along the horizon, and the second one grows without bound (Sec.~\ref{s:sup:Aretakis}), although the field itself decays.
+We illustrate these results by a numerical experiment, and we close with the non-axisymmetric and gravitational perturbations and with the open problems (Sec.~\ref{s:sup:ext_status}).
+
+\subsection{What changes at $a=m$} \label{s:sup:ext_changes}
+
+For $a=m$, the two roots of $\Delta$ merge: $r_+ = r_- = m$ and $\Delta = (r-m)^2$. The event horizon $\Hor$ is the hypersurface $r=m$; it is a \emph{degenerate} Killing horizon: its angular velocity is $\Omega_{\Hor} = 1/(2m)$ and its surface gravity vanishes, $\kappa = 0$ (\ISec{s:exk:horizon}), as the limit $a\to m$ of (\ref{e:sup:OmegaH_kappa}) shows.
+The advanced Kerr coordinates $(v,r,\th,\tph)$ are still regular across $\Hor$, and they are related to the Boyer-Lindquist ones by $v = t + r_*$ and $\tph = \ph + a \, r_\sharp$ as in (\ref{e:teu:Kerr_coord}), with $\D r_*/\D r = (r^2+m^2)/(r-m)^2$ and $\D ( a \, r_\sharp )/\D r = m/(r-m)^2$, i.e., instead of (\ref{e:teu:tortoise}),
+\be \label{e:sup:tortoise_ext}
+    \encadre{ r_* = r + 2m \ln\left( \frac{r-m}{m} \right) - \frac{2m^2}{r-m} , \qquad a \, r_\sharp = - \frac{m}{r-m} } \qquad (a = m)
+\ee
+[cf. \IEq{e:exk:def_v} and \IEq{e:exk:3p1_Kerr_to_BL_ph}; the additive constants are a matter of convention]. The tortoise coordinate now diverges at the horizon as $-2m^2/(r-m)$, instead of logarithmically.
+On a hypersurface $\Sigma_t$, the proper distance to the horizon, $\int \rho \, \D r/(r-m)$, is infinite: the black hole exterior ends in an infinite ``throat'' (\ISec{s:exk:throat}).
+Three features of the subextremal case, on which the stability results rest, are lost.
+\begin{itemize}
+\item \emph{There is no red-shift effect.} The factor $\mathrm{e}^{-\kappa(v_2-v_1)}$ by which the frequency of a signal emitted along the horizon is reduced (Sec.~\ref{s:stb:redshift}) is equal to one. We shall see in Sec.~\ref{s:sup:horizon_identities} what this means for the fields.
+\item \emph{Trapping meets superradiance.} The gap between the frequencies of the trapped null geodesics and the superradiant range closes (Remark~\ref{r:sup:not_trapped}): the dichotomy on which the proofs of Sec.~\ref{s:sup:thm_scalar} are built is no longer available for $\mm\neq 0$.
+\item \emph{The horizon is an irregular singular point of the radial equation}, as we now show.
+\end{itemize}
+
+\paragraph{The radial equation.} Let us consider the radial equation (\ref{e:sup:radial_scalar}) of the scalar field, $( \Delta R' )' + ( K^2/\Delta - \lambda ) R = 0$ with $K = (r^2+a^2) \, \omega - a\mm$, for $a=m$. We set
+\be \label{e:sup:def_x_zeta}
+    x := r - m \qand \zeta := \frac{1}{x} = \frac{1}{r-m} ,
+\ee
+so that the horizon corresponds to $\zeta\to+\infty$ and infinity to $\zeta\to 0$, and we still denote by $k = \omega - \mm\Omega_{\Hor} = \omega - \mm/(2m)$ the frequency relative to the horizon.
+
+\begin{tprop}{radial equation of the extremal Kerr black hole}{sup:radial_ext}
+Let $a=m$, $\mm\in\mathbb{Z}$, $\omega\in\mathbb{R}$ and $\lambda\in\mathbb{R}$.
+\begin{enumerate}
+\item One has $K = 2m^2 k + 2m\omega \, x + \omega \, x^2$, and the radial equation (\ref{e:sup:radial_scalar}) is equivalent to
+\be \label{e:sup:radial_zeta}
+    \encadre{ \dderd{R}{\zeta} + \left[ K^2 - \frac{\lambda}{\zeta^2} \right] R = 0 , \qquad K = 2m^2 k + \frac{2m\omega}{\zeta} + \frac{\omega}{\zeta^2} } .
+\ee
+\item The phase function $\vartheta := - ( \omega r_* - a\mm \, r_\sharp )$ obeys $\D\vartheta/\D\zeta = K$, and
+\be \label{e:sup:phase_ext}
+    \vartheta = 2m^2 k \, \zeta + 2m\omega \ln( m\zeta ) - \omega r .
+\ee
+\item If $k\neq 0$, Eq.~(\ref{e:sup:radial_zeta}) has a unique solution $R^{\rm in}$ such that
+\be \label{e:sup:R_in_ext}
+    \encadre{ \begin{split}
+    R^{\rm in} & = \mathrm{e}^{-\mathrm{i} ( \omega r_* - a\mm \, r_\sharp )} \left( 1 + o(1) \right) , \\
+    \derd{R^{\rm in}}{\zeta} & = \mathrm{i} K \, \mathrm{e}^{-\mathrm{i} ( \omega r_* - a\mm \, r_\sharp )} \left( 1 + o(1) \right)
+    \end{split} } \qquad ( r\to m ) ,
+\ee
+and a unique solution $R^{\rm out}$ with the complex-conjugate behaviour; they are linearly independent.
+\item For any solution $R$, the quantity $\Delta \, \mathrm{Im} ( \bar{R} \, \D R/\D r ) = - \mathrm{Im} ( \bar{R} \, \D R/\D\zeta )$ does not depend on $r$, and
+\be \label{e:sup:current_ext}
+    \Delta \, \mathrm{Im}\left( \overline{R^{\rm in}} \, \derd{R^{\rm in}}{r} \right) = - 2m^2 k .
+\ee
+\item If $k = 0$, i.e. $\omega = \mm/(2m)$, the point $\zeta = \infty$ is a regular singular point of (\ref{e:sup:radial_zeta}): the solutions behave as $(r-m)^{-1/2\pm\mathrm{i}\delta}$, with $\delta^2 = \mm^2 - \lambda - 1/4$ (assumed to be non-zero), in agreement with (\ref{e:sup:delta_extremal}).
+\end{enumerate}
+\end{tprop}
+\begin{proof}
+\emph{1.} With $r = m+x$ and $a=m$, $r^2 + a^2 = x^2 + 2mx + 2m^2$, hence $K = \omega x^2 + 2m\omega x + 2m^2\omega - m\mm = \omega x^2 + 2m\omega x + 2m^2 k$.
+The equation reads $x^2 R'' + 2x R' + ( K^2/x^2 - \lambda ) R = 0$, a prime denoting the derivative with respect to $x$. With $\zeta = 1/x$, $R' = - \zeta^2 R_\zeta$ and $R'' = \zeta^4 R_{\zeta\zeta} + 2\zeta^3 R_\zeta$, so that $x^2 R'' + 2xR' = \zeta^2 R_{\zeta\zeta} + 2\zeta R_\zeta - 2\zeta R_\zeta = \zeta^2 R_{\zeta\zeta}$; dividing by $\zeta^2$, we get (\ref{e:sup:radial_zeta}).
+
+\emph{2.} By (\ref{e:sup:tortoise_ext}), $\D ( \omega r_* - a\mm \, r_\sharp )/\D r = [ \omega (r^2+m^2) - m\mm ]/\Delta = K \zeta^2$, and $\D r = - \D\zeta/\zeta^2$, whence $\D\vartheta/\D\zeta = K$.
+Explicitly, $\omega r_* - a\mm \, r_\sharp = \omega r + 2m\omega \ln(x/m) - ( 2m^2\omega - m\mm )/x = \omega r - 2m\omega \ln(m\zeta) - 2m^2 k \, \zeta$.
+
+\emph{3.} Since $K\to 2m^2 k\neq 0$ when $\zeta\to+\infty$, there exists $\zeta_1>0$ such that $K$ does not vanish and has the sign of $k$ on $[\zeta_1,+\infty)$; on this interval, $\vartheta$ is a monotonic function of $\zeta$, which tends to $\pm\infty$ with the sign of $k$.
+Let us perform a Liouville transformation: we take $\vartheta$ as the independent variable and set $W := |K|^{1/2} R$. From $R = |K|^{-1/2} W$, we get $R_\zeta = ( |K|^{-1/2} )_\zeta W + |K|^{-1/2} K \, W_\vartheta$ and
+\begin{align*}
+    R_{\zeta\zeta} & = ( |K|^{-1/2} )_{\zeta\zeta} W + \left[ 2 ( |K|^{-1/2} )_\zeta K + |K|^{-1/2} K_\zeta \right] W_\vartheta + |K|^{-1/2} K^2 \, W_{\vartheta\vartheta} \\
+    & = ( |K|^{-1/2} )_{\zeta\zeta} W + |K|^{3/2} \, W_{\vartheta\vartheta} ,
+\end{align*}
+the bracket being zero because $( |K|^{-1/2} )_\zeta = - \frac{1}{2} |K|^{-1/2} K_\zeta/K$. Equation~(\ref{e:sup:radial_zeta}) thus becomes
+\be \label{e:sup:Liouville_ext}
+    \dderd{W}{\vartheta} + \left( 1 - \tilde{V} \right) W = 0 , \qquad \tilde{V} := \frac{\lambda}{\zeta^2 K^2} - |K|^{-3/2} \, ( |K|^{-1/2} )_{\zeta\zeta} .
+\ee
+Now $K_\zeta = O( \zeta^{-2} )$ and $K_{\zeta\zeta} = O( \zeta^{-3} )$, so that $\tilde{V} = O( \zeta^{-2} )$; since $\D\vartheta = K \, \D\zeta$ with $K$ bounded, $\tilde{V}$ is integrable with respect to $\vartheta$ at the end $\zeta = +\infty$.
+Equation~(\ref{e:sup:Liouville_ext}) is of the type (\ref{e:ode:Schrodinger}), with the frequency $1$, the variable $\vartheta$ and the real potential $\tilde{V}$ (extended to a continuous function on $\R$, which does not affect the solutions on the interval considered).
+If $k>0$, we apply Property~\ref{p:ode:Jost} with the variable $-\vartheta$, which tends to $-\infty$ at the horizon: there is a unique solution such that $W \mathrm{e}^{-\mathrm{i}\vartheta}\to 1$ and $W_\vartheta \, \mathrm{e}^{-\mathrm{i}\vartheta}\to\mathrm{i}$; its complex conjugate is a solution as well, $\tilde{V}$ being real, and it is the unique solution with the conjugate behaviour.
+If $k<0$, we apply Property~\ref{p:ode:Jost} with the variable $\vartheta$ itself, which gives the solution behaving as $\mathrm{e}^{-\mathrm{i}\vartheta}$, and the solution behaving as $\mathrm{e}^{\mathrm{i}\vartheta}$ is its complex conjugate.
+Coming back to $R = |K|^{-1/2} W$ and multiplying by the constant $| 2m^2 k |^{1/2}$, we obtain (\ref{e:sup:R_in_ext}): $R_\zeta = |K|^{-1/2} K \, W_\vartheta + O( \zeta^{-2} ) W$.
+The two solutions are independent since $R^{\rm in}/R^{\rm out}\sim\mathrm{e}^{2\mathrm{i}\vartheta}$ has no limit.
+
+\emph{4.} For real $\omega$ and $\lambda$, the coefficient of $R$ in (\ref{e:sup:radial_zeta}) is real, hence $( \bar{R} R_\zeta - R \bar{R}_\zeta )_\zeta = 0$; and $\Delta \, \D/\D r = x^2 \, \D/\D x = - \D/\D\zeta$. By (\ref{e:sup:R_in_ext}), $\mathrm{Im} ( \overline{R^{\rm in}} R^{\rm in}_\zeta ) \to \lim K = 2m^2 k$.
+
+\emph{5.} For $k = 0$, $K = \omega ( 2m/\zeta + 1/\zeta^2 )$ and $K^2 - \lambda/\zeta^2 = ( 4m^2\omega^2 - \lambda )/\zeta^2 + O( \zeta^{-3} )$, with $4m^2\omega^2 = \mm^2$: the equation is of the Fuchsian type at $\zeta = \infty$ (Sec.~\ref{s:ode:Frobenius}), and a solution $\zeta^\beta ( 1 + \cdots )$ requires $\beta ( \beta-1 ) + \mm^2 - \lambda = 0$, i.e. $\beta = \frac{1}{2}\pm\mathrm{i}\delta$; and $\zeta^\beta = (r-m)^{-\beta}$.
+\end{proof}
+
+Let us comment on these results.
+\begin{itemize}
+\item \emph{The phase.} The function $\mathrm{e}^{-\mathrm{i} ( \omega r_* - a\mm \, r_\sharp )}$ is the factor that relates the mode $\mathrm{e}^{-\mathrm{i}\omega t} \mathrm{e}^{\mathrm{i}\mm\ph} R$ to its expression $\mathrm{e}^{-\mathrm{i}\omega v} \mathrm{e}^{\mathrm{i}\mm\tph} f$ in the Kerr coordinates, with
+\be \label{e:sup:def_f_ext}
+    f := \mathrm{e}^{\mathrm{i} ( \omega r_* - a\mm \, r_\sharp )} R .
+\ee
+For $a<m$, this factor is a constant times $\mathrm{e}^{-\mathrm{i}kr_*}$ [cf. (\ref{e:teu:mode_Kerr})]; for $a=m$, this is no longer the case, since, by (\ref{e:sup:tortoise_ext}), $- ( \omega r_* - a\mm \, r_\sharp ) + k r_* = - \mm \, [ \ln( (r-m)/m ) + r/(2m) ]$: \emph{the ingoing solution is not asymptotic to $\mathrm{e}^{-\mathrm{i}kr_*}$}, but to $\mathrm{e}^{-\mathrm{i}kr_*} (r-m)^{-\mathrm{i}\mm}$ up to a constant factor.
+This reflects the fact that, for $\mm\neq 0$ and in terms of $r_*$, the potential of the radial equation tends to its limit as $1/r_*$ only, instead of exponentially.
+\item \emph{The irregular singular point.} Substituting (\ref{e:sup:def_f_ext}) into the radial equation, one finds that $f$ obeys
+\be \label{e:sup:f_eq_ext}
+    x^2 \dderd{f}{x} + \left( 2x - 2\mathrm{i}K \right) \derd{f}{x} - \left( 2\mathrm{i}\omega r + \lambda \right) f = 0 ,
+\ee
+which is the radial part of the wave equation in the Kerr coordinates [cf. (\ref{e:sup:box_Kerr}) below]. For $k\neq 0$, the coefficient of $\D f/\D x$ divided by $x^2$ has a double pole at $x=0$: the horizon is an irregular singular point, resulting from the confluence of the two regular singular points $r_+$ and $r_-$.
+The function $f^{\rm in} := \mathrm{e}^{\mathrm{i} ( \omega r_* - a\mm \, r_\sharp )} R^{\rm in}$ tends to $1$ at the horizon. Eq.~(\ref{e:sup:f_eq_ext}) has a formal solution $\sum_n c_n x^n$, with $c_0 = 1$ and
+\be \label{e:sup:rec_ext}
+    4\mathrm{i}m^2 k \, (n+1) \, c_{n+1} = \left[ n(n+1) - 2\mathrm{i}m\omega \, (2n+1) - \lambda \right] c_n - 2\mathrm{i}\omega \, n \, c_{n-1} ,
+\ee
+but this series is in general divergent for all $x\neq 0$. Indeed, the ratios $\varrho_n := c_{n+1}/c_n$ obey, by (\ref{e:sup:rec_ext}), $\varrho_n = n/( 4\mathrm{i}m^2 k ) + O(1) - \omega n/[ 2m^2 k \, (n+1) \, \varrho_{n-1} ]$;
+hence there is an integer $N$ such that $|\varrho_{n-1}|\geq 1$ and $n\geq N$ imply $|\varrho_n|\geq 1$, and then, by induction, $\varrho_n = n/( 4\mathrm{i}m^2 k ) + O(1)$ for all the subsequent values of $n$: the coefficients grow factorially.
+The only alternative is that $|c_{n+1}|<|c_n|$ for all large $n$, which requires a special relation between $\omega$, $\lambda$ and $\mm$ (in the example of Sec.~\ref{s:sup:computer}, the first behaviour is observed).
+By the general theorem quoted in Sec.~\ref{s:ode:irregular}\stated, which applies to (\ref{e:sup:radial_zeta}) at $\zeta\to+\infty$ (there $p = 0$, $q_0 = 4m^4k^2\neq 0$ and the exponents (\ref{e:ode:char_irregular}) are $\pm 2\mathrm{i}m^2k$ and $\pm 2\mathrm{i}m\omega$, in agreement with (\ref{e:sup:phase_ext})), the formal series is nevertheless the asymptotic expansion, to all orders, of $\mathrm{e}^{-\mathrm{i}\vartheta}$ times a solution, which can only be $R^{\rm in}$ by the uniqueness stated in point~3; in other words, it is the asymptotic expansion of $f^{\rm in}$ at $x\to 0^+$.
+This expansion can moreover be differentiated term by term any number of times\stated\ \cite{Olver74}, so that all the derivatives of $f^{\rm in}$ have limits at $x\to 0^+$: the corresponding mode, $\mathrm{e}^{-\mathrm{i}\omega v} \mathrm{e}^{\mathrm{i}\mm\tph} f^{\rm in}(r) S(\th)$, is smooth up to the horizon, where the other solution oscillates infinitely rapidly, as $\mathrm{e}^{-4\mathrm{i}m^2 k/(r-m)}$.
+In the subextremal case, the same expansion is the convergent Frobenius series of Property~\ref{p:teu:radial_H}, whose radius of convergence, in general $r_+-r_-$, shrinks to zero when $a\to m$, while the exponent $2\mathrm{i}q = \mathrm{i}k/\kappa$ of the other solution of the equation for $f$ (i.e. $\mathrm{i}q$ for $R$) diverges.
+\item \emph{Superradiance persists.} Since the equation at infinity is unchanged, $R^{\rm in}$ is still a combination $B^{\rm inc} R^{\infty,{\rm in}} + B^{\rm ref} R^{\infty,{\rm out}}$ of the two solutions of Property~\ref{p:teu:radial_inf}, and (\ref{e:sup:current_ext}) is the value $-2mr_+k$ of the subextremal case with $r_+ = m$.
+The conservation relation and the definition of the amplification factor (Sec.~\ref{s:sup:scalar}) are therefore unchanged: $Z_{\ell\mm} = - 2m^2 k/( \omega |B^{\rm inc}|^2 )$, positive iff $0<\omega<\mm/(2m)$.
+Numerically (Sec.~\ref{s:sup:computer}), for $a=m$ and $\ell=\mm=1$, $Z_{11} = 0.291\%$, $0.342\%$ and $0.248\%$ at $m\omega = 0.30$, $0.40$ and $0.45$, and for $\ell=\mm=2$, $Z_{22} = 0.177\%$ and $0.188\%$ at $m\omega = 0.80$ and $0.95$. At a fixed frequency below the threshold, the values for $a<m$ tend to these ones when $a\to m$: for instance, $Z_{11}(0.40/m) = 0.3442\%$ for $a = 0.999\,m$, $0.34174\%$ for $a = 0.99999\,m$ and $0.34172\%$ for $a=m$ (compare also with the maxima of Table~\ref{t:sup:Z_scalar}).
+\item \emph{The threshold.} At $\omega = \mm/(2m)$ the nature of the singular point changes (point~5), and the sign of $\delta^2$ decides whether the solutions oscillate. For the scalar field, with $\lambda = {}_{0}\lambda_{\ell\mm}(\mm/2)$, one finds numerically $\delta^2 = -0.450$ for $\ell=\mm=1$, but $\delta^2 = 0.895$, $3.755$ and $8.123$ for $\ell=\mm = 2$, $3$ and $4$, while $\delta^2 = -4.393$ for $(\ell,\mm) = (2,1)$ and $-4.914$ for $(3,2)$:
+the modes $\ell=\mm = 2$, $3$, $4$ oscillate at the threshold. That $\delta^2>0$ for all $\ell = |\mm|\geq 2$, and $\delta^2<0$ for $|\mm| = 1$, has been proved by Gajic \cite{Gajic23}\stated; for $\ell>|\mm|$, both signs occur: $\delta^2<0$ for $(\ell,\mm) = (4,3)$ and $(5,4)$, but $\delta^2 = 2.78$ for $(6,5)$. In the frequency domain, the threshold is a branch point of the solutions, at which the amplification factor is discontinuous when $\delta^2>0$ (Sec.~\ref{s:sup:num_results}); we shall see in Sec.~\ref{s:sup:ext_status} its counterpart in the time domain.
+\item \emph{Mode stability} holds for $a=m$ as well\stated: there is no mode with $\mathrm{Im}\,\omega>0$, nor with a real frequency other than $0$ and $\mm/(2m)$ \cite{Teixe20}.
+\end{itemize}
+
+\subsection{Transverse derivatives on the horizon: red shift versus conservation} \label{s:sup:horizon_identities}
+
+We now return to an arbitrary Kerr black hole, $0\leq a\leq m$, and to the wave equation in the advanced Kerr coordinates $(v,r,\th,\tph)$.
+
+\begin{tlemma}{wave operator in the advanced Kerr coordinates}{sup:box_Kerr}
+For any smooth function $\Phi$,
+\be \label{e:sup:box_Kerr}
+    \begin{split}
+    \rho^2 \, \Box_{\w{g}}\Phi = & \; \der{}{r} \left( \Delta \der{\Phi}{r} \right) + 2 (r^2+a^2) \, \frac{\partial^2\Phi}{\partial v \, \partial r} + 2r \, \der{\Phi}{v} + 2a \, \frac{\partial^2\Phi}{\partial r \, \partial\tph} \\
+    & + a^2\sin^2\th \, \dder{\Phi}{v} + 2a \, \frac{\partial^2\Phi}{\partial v \, \partial\tph} + \frac{1}{\sin^2\th} \dder{\Phi}{\tph} + \frac{1}{\sin\th} \der{}{\th} \left( \sin\th \, \der{\Phi}{\th} \right) .
+    \end{split}
+\ee
+\end{tlemma}
+\begin{proof}
+Since $\sqrt{-g} = \rho^2\sin\th$ (Lemma~\ref{p:sup:inverse_metric}), $\rho^2 \, \Box_{\w{g}}\Phi = (\sin\th)^{-1} \partial_\mu ( \sin\th \, \rho^2 g^{\mu\nu} \partial_\nu\Phi )$, and by (\ref{e:sup:inverse_metric}) the vector of components $\rho^2 g^{\mu\nu} \partial_\nu\Phi$ is
+$( \Delta \, \partial_r\Phi + \w{\mathcal{K}}(\Phi) ) \, \wpar_r + \partial_r\Phi \; \w{\mathcal{K}} + \partial_\th\Phi \; \wpar_\th + \w{\tilde{\mathcal{Q}}}(\Phi) \, \w{\tilde{\mathcal{Q}}}$.
+The components of $\w{\mathcal{K}}$ depend only on $r$ and those of $\w{\tilde{\mathcal{Q}}}$ only on $\th$, these two vectors having no component along $\wpar_r$ and $\wpar_\th$; hence
+\[
+    \rho^2 \, \Box_{\w{g}}\Phi = \partial_r ( \Delta \, \partial_r\Phi ) + \partial_r ( \w{\mathcal{K}}(\Phi) ) + \w{\mathcal{K}}( \partial_r\Phi ) + \frac{\partial_\th ( \sin\th \, \partial_\th\Phi )}{\sin\th} + \w{\tilde{\mathcal{Q}}} ( \w{\tilde{\mathcal{Q}}}(\Phi) ) .
+\]
+With $\w{\mathcal{K}}(\Phi) = (r^2+a^2) \, \partial_v\Phi + a \, \partial_{\tph}\Phi$, $\partial_r ( \w{\mathcal{K}}(\Phi) ) = \w{\mathcal{K}}( \partial_r\Phi ) + 2r \, \partial_v\Phi$, and $\w{\tilde{\mathcal{Q}}} ( \w{\tilde{\mathcal{Q}}}(\Phi) ) = a^2\sin^2\th \, \partial_v^2\Phi + 2a \, \partial_v\partial_{\tph}\Phi + (\sin\th)^{-2} \partial_{\tph}^2\Phi$, which gives (\ref{e:sup:box_Kerr}).
+\end{proof}
+
+The vector field $\w{Y} := \wpar_r$ of the advanced Kerr coordinates is transverse to the horizon; it is the opposite of the tangent vector $\w{k}$ to the ingoing principal null geodesics, along which $v$, $\th$ and $\tph$ are constant and $-r$ is an affine parameter (\ISec{s:ker:principal_geod}).
+For a function $\Phi$, we denote by
+\be \label{e:sup:def_Phi_n}
+    \Phi^{(n)} := \w{Y}^n(\Phi) = \left. \frac{\partial^n\Phi}{\partial r^n} \right| _{v,\th,\tph}
+\ee
+its \defin{transverse derivatives}\index{transverse derivative}. It should be stressed that these are derivatives with respect to a regular vector field, taken along geodesics that cross the horizon: their behaviour on $\Hor$ is not a coordinate effect.
+
+\begin{tlemma}{equations obeyed by the transverse derivatives}{sup:commut}
+For any smooth function $\Phi$ and any integer $n\geq 0$ (with $\Phi^{(-1)} := 0$),
+\be \label{e:sup:level_n}
+    \w{Y}^n \left( \rho^2 \, \Box_{\w{g}}\Phi \right) = \rho^2 \, \Box_{\w{g}}\Phi^{(n)} + n \, \Delta' \, \Phi^{(n+1)} + n(n+1) \, \Phi^{(n)} + 4nr \, \der{\Phi^{(n)}}{v} + 2n^2 \, \der{\Phi^{(n-1)}}{v} ,
+\ee
+where $\Delta' = 2(r-m)$.
+\end{tlemma}
+\begin{proof}
+The vector $\w{Y}$ commutes with $\partial_v$, $\partial_\th$ and $\partial_{\tph}$, and the only coefficients of (\ref{e:sup:box_Kerr}) that depend on $r$ are $\Delta$, $2(r^2+a^2)$ and $2r$. Hence, for any $F$,
+\begin{align*}
+    \w{Y} ( \rho^2 \, \Box_{\w{g}} F ) - \rho^2 \, \Box_{\w{g}} ( \w{Y}F ) & = \der{}{r} \left( \Delta' \, \der{F}{r} \right) + 4r \, \frac{\partial^2 F}{\partial v \, \partial r} + 2 \, \der{F}{v} \\
+    & = \Delta' \, \w{Y}^2 F + 2 \, \w{Y}F + 4r \, \der{}{v} \w{Y}F + 2 \, \der{F}{v} ,
+\end{align*}
+since $\Delta'' = 2$. This is (\ref{e:sup:level_n}) for $n=1$. Assume (\ref{e:sup:level_n}) for some $n\geq 1$ and apply $\w{Y}$ to both sides. By the formula just obtained with $F = \Phi^{(n)}$,
+$\w{Y} ( \rho^2 \, \Box_{\w{g}}\Phi^{(n)} ) = \rho^2 \, \Box_{\w{g}}\Phi^{(n+1)} + \Delta' \, \Phi^{(n+2)} + 2 \, \Phi^{(n+1)} + 4r \, \partial_v\Phi^{(n+1)} + 2 \, \partial_v\Phi^{(n)}$;
+moreover $\w{Y} ( n\Delta' \Phi^{(n+1)} ) = n\Delta' \Phi^{(n+2)} + 2n \, \Phi^{(n+1)}$ and $\w{Y} ( 4nr \, \partial_v\Phi^{(n)} ) = 4nr \, \partial_v\Phi^{(n+1)} + 4n \, \partial_v\Phi^{(n)}$.
+Adding up, the coefficient of $\Delta' \Phi^{(n+2)}$ is $n+1$, that of $\Phi^{(n+1)}$ is $2 + 2n + n(n+1) = (n+1)(n+2)$, that of $r \, \partial_v\Phi^{(n+1)}$ is $4(n+1)$ and that of $\partial_v\Phi^{(n)}$ is $2 + 4n + 2n^2 = 2(n+1)^2$: this is (\ref{e:sup:level_n}) at the order $n+1$.
+\end{proof}
+
+Evaluating (\ref{e:sup:level_n}) on the horizon, where $\Delta = 0$, we obtain equations that involve only derivatives tangent to $\Hor$ of the functions $\Phi^{(n)}$.
+
+\begin{tprop}{horizon identities}{sup:horizon_id}
+Let $0\leq a\leq m$ and let $\Phi$ be a smooth solution of $\Box_{\w{g}}\Phi = 0$ in a neighbourhood of the event horizon. Then, for every $n\geq 0$, on $\Hor$ (off the rotation axis, where the terms in $1/\sin\th$ are singular individually, their sum being regular),
+\be \label{e:sup:horizon_id}
+    \encadre{ \begin{split}
+    & 4mr_+ \left[ \w{\chi}\big( \Phi^{(n+1)} \big) + (n+1) \, \kappa \, \Phi^{(n+1)} \right] + (4n+2) \, r_+ \, \der{\Phi^{(n)}}{v} + n(n+1) \, \Phi^{(n)} \\
+    & \quad + \; 2n^2 \, \der{\Phi^{(n-1)}}{v} + a^2\sin^2\th \, \dder{\Phi^{(n)}}{v} + 2a \, \frac{\partial^2\Phi^{(n)}}{\partial v \, \partial\tph} + \frac{1}{\sin^2\th} \dder{\Phi^{(n)}}{\tph} \\
+    & \quad + \; \frac{1}{\sin\th} \der{}{\th} \left( \sin\th \, \der{\Phi^{(n)}}{\th} \right) = 0 ,
+    \end{split} }
+\ee
+where $\w{\chi} = \wpar_v + \Omega_{\Hor}\wpar_{\tph}$ is the Killing vector tangent to the generators of $\Hor$ and $\kappa$ is the surface gravity.
+If $\Phi$ is axisymmetric, the functions of $v$
+\be \label{e:sup:def_A_B}
+    A_n(v) := \int_0^\pi \left. \Phi^{(n)} \right| _{\Hor} \sin\th \, \D\th \qand B_n(v) := \int_0^\pi \left. \Phi^{(n)} \right| _{\Hor} \sin^3\th \, \D\th
+\ee
+obey
+\be \label{e:sup:horizon_means}
+    \encadre{ \begin{split}
+    & 4mr_+ \left[ \derd{A_{n+1}}{v} + (n+1) \, \kappa \, A_{n+1} \right] + (4n+2) \, r_+ \, \derd{A_n}{v} + n(n+1) \, A_n \\
+    & \quad + \; 2n^2 \, \derd{A_{n-1}}{v} + a^2 \, \dderd{B_n}{v} = 0 .
+    \end{split} }
+\ee
+\end{tprop}
+\begin{proof}
+By Lemma~\ref{p:sup:commut}, the right-hand side of (\ref{e:sup:level_n}) vanishes. At $r = r_+$, $\Delta = 0$ and $\Delta' = r_+-r_-$, so that, by (\ref{e:sup:box_Kerr}),
+$\rho^2 \, \Box_{\w{g}}\Phi^{(n)} = (r_+-r_-) \, \Phi^{(n+1)} + 2(r_+^2+a^2) \, \partial_v\Phi^{(n+1)} + 2a \, \partial_{\tph}\Phi^{(n+1)} + 2r_+ \, \partial_v\Phi^{(n)} + \cdots$, the dots standing for the last four terms of (\ref{e:sup:horizon_id}).
+Now $r_+^2+a^2 = 2mr_+$ and $a = 2mr_+\Omega_{\Hor}$, hence $2(r_+^2+a^2) \, \partial_v\Phi^{(n+1)} + 2a \, \partial_{\tph}\Phi^{(n+1)} = 4mr_+ \, \w{\chi}( \Phi^{(n+1)} )$; and $r_+-r_- = 4mr_+\kappa$ by (\ref{e:sup:OmegaH_kappa}), so that the terms in $\Phi^{(n+1)}$ are $(r_+-r_-) ( 1+n ) \Phi^{(n+1)} = 4mr_+ (n+1) \kappa \, \Phi^{(n+1)}$.
+The terms in $\partial_v\Phi^{(n)}$ are $2r_+ + 4nr_+$. This proves (\ref{e:sup:horizon_id}).
+For an axisymmetric field, the terms in $\partial_{\tph}$ vanish and $\w{\chi}( \Phi^{(n+1)} ) = \partial_v\Phi^{(n+1)}$; multiplying by $\sin\th$ and integrating over $(0,\pi)$, the last term gives $[ \sin\th \, \partial_\th\Phi^{(n)} ]_0^\pi = 0$, and we get (\ref{e:sup:horizon_means}).
+\end{proof}
+
+The identity (\ref{e:sup:horizon_id}) is a transport equation along the generators of the horizon for the transverse derivative of order $n+1$, with a source built from the derivatives of orders $n$ and $n-1$:
+\be \label{e:sup:transport}
+    \w{\chi}\big( \Phi^{(n+1)} \big) + (n+1) \, \kappa \, \Phi^{(n+1)} = - \frac{\mathcal{S}_n}{4mr_+} ,
+\ee
+where $\mathcal{S}_n$ denotes the sum of all the other terms of (\ref{e:sup:horizon_id}). Let us parametrize each generator by $v$; integrating (\ref{e:sup:transport}), we get
+\be \label{e:sup:Duhamel}
+    \Phi^{(n+1)}(v) = \mathrm{e}^{-(n+1)\kappa(v-v_0)} \, \Phi^{(n+1)}(v_0) - \frac{1}{4mr_+} \int_{v_0}^v \mathrm{e}^{-(n+1)\kappa(v-v')} \, \mathcal{S}_n(v') \, \D v' .
+\ee
+\begin{itemize}
+\item \emph{For $a<m$, this is the red-shift effect}, in its most elementary form: the transverse derivative of order $n+1$ is damped along the horizon at the rate $(n+1)\kappa$.
+If the source $\mathcal{S}_n$ tends to zero when $v\to+\infty$, uniformly on the cross-sections of $\Hor$, so does $\Phi^{(n+1)}$ [for any $\varepsilon>0$, choose $v_1$ such that $|\mathcal{S}_n|\leq\varepsilon$ for $v\geq v_1$; the integral over $(v_1,v)$ is bounded by $\varepsilon/( (n+1)\kappa )$, and the remaining terms decay exponentially].
+By induction on $n$, if $\Phi$ and all its derivatives tangent to the horizon (with respect to $\wpar_v$ and to vector fields that are regular on the cross-sections) tend to zero uniformly along $\Hor$, so do all its transverse derivatives, and the same holds for boundedness: \emph{on a non-degenerate horizon, the behaviour of the field along the horizon controls all its transverse derivatives}.
+[The induction hypothesis must bear on the functions $\Phi^{(j)}$, $j\leq n$, and on all their tangential derivatives; the tangential derivatives of $\Phi^{(n+1)}$ obey the equations obtained by differentiating (\ref{e:sup:transport}) along $\Hor$, the Killing vector $\w{\chi}$ commuting with $\wpar_v$, $\wpar_{\tph}$ and with the derivatives along the cross-sections, and the same argument applies to them.]
+The initial values $\Phi^{(n+1)}(v_0)$, which can be prescribed freely, are forgotten exponentially fast.
+\item \emph{For $a=m$, the damping disappears.} The transverse derivative $\Phi^{(n+1)}(v)$ is the sum of its initial value and of the integral of the source: nothing forces it to decay, and it remembers its initial value for ever unless the integral compensates it.
+\end{itemize}
+
+\subsection{The Aretakis instability} \label{s:sup:Aretakis}
+
+For $a=m$ and for an axisymmetric field, the identity (\ref{e:sup:horizon_means}) with $n=0$ is an exact conservation law, and the following ones show that the transverse derivatives cannot all remain bounded.
+
+\begin{tprop}{conserved charge and growth of the transverse derivatives on the extremal horizon}{sup:Aretakis}
+Let $a=m$ and let $\Phi$ be a smooth axisymmetric solution of $\Box_{\w{g}}\Phi = 0$ in a neighbourhood of the part $v\geq v_0$ of the event horizon $\Hor$. With the notations (\ref{e:sup:def_A_B}):
+\begin{enumerate}
+\item The quantity
+\be \label{e:sup:Aretakis_charge}
+    \encadre{ \begin{split}
+    \mathsf{H}_0[\Phi] & := 4m \, A_1 + 2 \, A_0 + m \, \derd{B_0}{v} \\
+    & \; = \int_0^\pi \left[ 4m \, \der{\Phi}{r} + 2 \, \Phi + m\sin^2\th \, \der{\Phi}{v} \right] _{r=m} \sin\th \, \D\th
+    \end{split} }
+\ee
+does not depend on $v$.
+\item If $\Phi$ and $\partial\Phi/\partial v$ tend to zero on $\Hor$ when $v\to+\infty$, uniformly in $\th$, then
+\be \label{e:sup:A1_limit}
+    \encadre{ \lim_{v\to+\infty} \int_0^\pi \left. \der{\Phi}{r} \right| _{\Hor} \sin\th \, \D\th = \frac{\mathsf{H}_0[\Phi]}{4m} } .
+\ee
+In particular, if $\mathsf{H}_0[\Phi]\neq 0$, the transverse derivative $\partial\Phi/\partial r$ does not tend to zero along $\Hor$.
+\item If, in addition, $\partial\Phi/\partial r$ is bounded on $\Hor$ or, more generally, $\sup_\th | \partial\Phi/\partial r | = o(v^2)$ on $\Hor$ when $v\to+\infty$, then
+\be \label{e:sup:A2_growth}
+    \encadre{ \frac{1}{v} \int_v^{2v} A_2(v') \, \D v' = - \frac{3 \, \mathsf{H}_0[\Phi]}{16 \, m^3} \, v + o(v) \qquad ( v\to+\infty ) } ,
+\ee
+so that, if $\mathsf{H}_0[\Phi]\neq 0$, the second transverse derivative is unbounded: the supremum of $| \partial^2\Phi/\partial r^2 |$ over the part of $\Hor$ comprised between the advanced times $v$ and $2v$ is larger than $( 3 |\mathsf{H}_0[\Phi]|/(32 m^3) ) \, v \, ( 1 + o(1) )$.
+\end{enumerate}
+\end{tprop}
+\begin{proof}
+\emph{1.} For $a=m$, $r_+ = m$ and $\kappa = 0$; (\ref{e:sup:horizon_means}) with $n=0$ reads $4m^2 A_1' + 2m A_0' + m^2 B_0'' = 0$, i.e. $m \, \D\mathsf{H}_0/\D v = 0$.
+
+\emph{2.} Since $|A_0|\leq 2\sup_\th|\Phi|$ and $|B_0'|\leq\frac{4}{3}\sup_\th|\partial_v\Phi|$, the hypotheses imply $A_0\to 0$ and $B_0'\to 0$, and $4m A_1 = \mathsf{H}_0 - 2A_0 - m B_0' \to \mathsf{H}_0$.
+
+\emph{3.} Set $h := \mathsf{H}_0/(4m)$. For $n=1$, (\ref{e:sup:horizon_means}) reads $( 4m^2 A_2 + 6m A_1 + 2 A_0 + m^2 B_1' )' = - 2 A_1$. Integrating from $v_0$ to $v$,
+\[
+    4m^2 A_2(v) + m^2 B_1'(v) = C - 6m A_1(v) - 2 A_0(v) - 2 \int_{v_0}^v A_1(v') \, \D v' = - 2h \, v + o(v) ,
+\]
+where $C$ is a constant: indeed $A_0$ and $A_1$ are bounded, and $\int_{v_0}^v A_1 = h v + o(v)$ since $A_1\to h$. Integrating once more, from $v$ to $2v$,
+\[
+    4m^2 \int_v^{2v} A_2(v') \, \D v' + m^2 \left[ B_1(2v) - B_1(v) \right] = - 3h \, v^2 + o(v^2) .
+\]
+Now $|B_1|\leq\frac{4}{3}\sup_\th|\partial_r\Phi| = o(v^2)$ by hypothesis, whence $\int_v^{2v} A_2 = - 3h \, v^2/(4m^2) + o(v^2)$, which is (\ref{e:sup:A2_growth}). Finally $|A_2(v')|\leq 2\sup_\th|\partial_r^2\Phi|$, and a function whose mean value over $(v,2v)$ is $\mu$ takes values of modulus at least $|\mu|$ on this interval.
+\end{proof}
+
+\begin{remark} \label{r:sup:Aretakis}
+\begin{enumerate}
+\item The hypotheses of points~2 and 3 are not gratuitous: Aretakis has proved that the axisymmetric solutions arising from regular initial data on a hypersurface that crosses the horizon are bounded and decay, up to and including $\Hor$ \cite{Areta12}\stated\ (applied to $\w{\xi}(\Phi) = \partial\Phi/\partial v$, which is also a solution, this result gives the decay of $\partial\Phi/\partial v$), and their first derivatives are bounded (see Theorem~A of Ref.~\cite{Gajic23}, which summarizes the results of Refs.~\cite{Areta12,Areta15,Areta13a})\stated.
+Granted these stability results, Property~\ref{p:sup:Aretakis} shows that the solutions with $\mathsf{H}_0\neq 0$ have a transverse derivative that does not decay and a second transverse derivative that blows up, at least linearly in $v$, along the horizon. This is the \defin{Aretakis instability}\index{Aretakis instability} \cite{Areta15}.
+More generally, Aretakis proves that the transverse derivative of order $n\geq 2$ grows at least as $v^{n-1}$\stated\ \cite{Areta15,Areta18}: each further derivative gains one power of $v$. This can be read on (\ref{e:sup:horizon_means}): the source $-n(n+1) A_n$ of the equation for $A_{n+1}$ grows as $v^{n-1}$ if $A_n$ does.
+\item The charge is $\mathsf{H}_0 = 0$ for the solutions whose initial data vanish in a neighbourhood of the horizon, but it is non-zero for generic data: $\mathsf{H}_0\neq 0$ as soon as the initial data on a hypersurface crossing $\Hor$ at $v=v_0$ have, e.g., $\Phi = 0$ and $\partial_v\Phi = 0$ on the horizon and $\int \partial_r\Phi \sin\th \, \D\th \neq 0$ there.
+\item If $\mathsf{H}_0 = 0$, the mean value $A_1$ of the first transverse derivative tends to zero (under the hypotheses of point~2), but the instability is only postponed by one order: for the solutions arising from data supported away from the horizon, it is generically the second transverse derivative that does not decay and the third one that blows up\stated\ \cite{Areta13a}.
+This can be read on the identities (\ref{e:sup:horizon_means}). Suppose that $\Phi$ vanishes in a neighbourhood of the cross-section $v=v_0$ of $\Hor$. Then $\mathsf{H}_0 = 0$, i.e. $-2A_1 = A_0/m + B_0'/2$, and the identity with $n=1$ becomes $( 4m^2 A_2 + 6m A_1 + 2 A_0 + m^2 B_1' )' = A_0/m + B_0'/2$; integrating from $v_0$, where all these functions vanish,
+\be \label{e:sup:A2_far}
+    4m^2 A_2(v) + 6m A_1(v) + 2 A_0(v) + m^2 B_1'(v) = \frac{1}{m} \int_{v_0}^v A_0(v') \, \D v' + \frac{1}{2} B_0(v) .
+\ee
+If $\Phi$, $\partial_r\Phi$ and $\partial_v\partial_r\Phi$ tend to zero on $\Hor$ and if $A_0$ is integrable, it follows that $A_2(v)\to ( 4m^3 )^{-1} \int_{v_0}^{+\infty} A_0 \, \D v$: \emph{the second transverse derivative remembers the time integral of the field on the horizon}. That this integral does not vanish for generic data is part of the theorem of Ref.~\cite{Areta13a}.
+\item The modes carry no charge: for the axisymmetric mode $\mathrm{e}^{-\mathrm{i}\omega v} f^{\rm in}(r) S(\th)$ with $\omega\neq 0$, $\mathsf{H}_0$ is proportional to $\mathrm{e}^{-\mathrm{i}\omega v}$ and constant, hence zero. [This can be checked directly: at $x=0$, (\ref{e:sup:f_eq_ext}) gives $4\mathrm{i}m^2\omega f'(m) = - ( 2\mathrm{i}m\omega + \lambda ) f(m)$, so that $\mathsf{H}_0\propto\lambda \int S \sin\th \, \D\th - m^2\omega^2 \int S \sin^3\th \, \D\th$, which vanishes by integration over $(0,\pi)$ of the angular equation (\ref{e:teu:radial_angular}), multiplied by $\sin\th$, with $s=0$, $\mm=0$ and $A = \lambda - m^2\omega^2$.]
+The Aretakis instability is not a property of any mode: in the frequency domain, it comes from the singularity at $\omega = 0$.
+\item What is unstable? Along an ingoing principal null geodesic that crosses the horizon at a late advanced time $v$, affinely parametrized by $-r$, the derivative $\w{k}(\Phi) = - \partial\Phi/\partial r$ of the field and the component $\w{T}(\w{k},\w{k}) = ( \partial\Phi/\partial r )^2$ of its energy-momentum tensor do not decay when $v\to+\infty$ (at some points of each cross-section at least); an observer falling into the black hole, whose 4-velocity has a component along $\w{k}$, measures them.
+Outside the horizon, at any fixed $r>m$, the field decays \cite{Areta12}.
+The region where the transverse derivatives are large is thinner and thinner: its width is of the order of $m^2/v$ [see (\ref{e:sup:similarity}) below].
+\end{enumerate}
+\end{remark}
+
+\paragraph{A numerical experiment.} Let us illustrate these results by solving numerically the axisymmetric wave equation on Kerr backgrounds with $a = m$, $a = 0.999\,m$ and $a = 0.9\,m$. We use the coordinates $(\ti,r,\th)$, where $\ti := v - r$ is the Kerr time coordinate of \ISec{s:ker:3p1_Kerr_coord}, whose level sets are spacelike hypersurfaces that cross the horizon.
+Substituting $\partial_v\to\partial_{\ti}$ and $\partial_r\to\partial_r - \partial_{\ti}$ into (\ref{e:sup:box_Kerr}), the wave equation becomes, for an axisymmetric field,
+\be \label{e:sup:wave_KS}
+    \left( r^2 + 2mr + a^2\cos^2\th \right) \dder{\Phi}{\ti} - 4mr \, \frac{\partial^2\Phi}{\partial\ti \, \partial r} - 2m \, \der{\Phi}{\ti} = \der{}{r} \left( \Delta \der{\Phi}{r} \right) + \frac{1}{\sin\th} \der{}{\th} \left( \sin\th \, \der{\Phi}{\th} \right) .
+\ee
+At $r=r_+$, the two characteristic speeds $\D r/\D\ti$ of this equation are $\leq 0$: the horizon can be taken as the inner boundary of the computational domain, without any boundary condition.
+The field is expanded on the Legendre polynomials $P_\ell(\cos\th)$ with even $\ell\leq 8$, which are coupled by the term $a^2\cos^2\th$; the radial grid is uniform in a variable $s$ such that $\D s/\D r = 1/(\varepsilon + r - r_+) + 1/L$ (here $\varepsilon = 2\times 10^{-3}\,m$ and $L = 5\,m$), i.e. logarithmic near the horizon, down to a spacing $2\times 10^{-5}\,m$, and uniform far from it; the time integration is performed by the Crank-Nicolson scheme.
+In order to obtain the transverse derivatives on the horizon without differentiating the numerical solution twice, we evolve $\Phi^{(1)}$ together with $\Phi$, by means of the equation (\ref{e:sup:level_n}) with $n=1$ written in the same coordinates: $A_0$ and $A_1$ are then values of the evolved fields, and $A_2$ a first derivative.
+The initial data are $\Phi = \mathrm{e}^{-(r-r_{\rm c})^2/w^2} [ 1 + \frac{1}{2} P_2(\cos\th) ]$ and $\partial\Phi/\partial\ti = 0$ at $\ti = 0$, with $w = 1.5\,m$ and either $r_{\rm c} = 2\,m$ (data that do not vanish on the horizon, with $\mathsf{H}_0 = 7.124$ for $a=m$, the amplitude of the data being the unit of $\Phi$) or $r_{\rm c} = 12\,m$ (data that are zero on the horizon to machine accuracy).
+Details and tests are given in Sec.~\ref{s:sup:computer}; let us only mention here that the identities (\ref{e:sup:horizon_means}) with $n=0$ and $n=1$, which the numerical scheme does not enforce, are satisfied to about $10^{-3}$ in relative value ($8\times 10^{-3}$ for the data centred at $12\,m$, whose pulse is sharper when it reaches the horizon), with second-order convergence.
+
+\begin{figure}
+\centerline{\begin{tikzpicture}
+\draw (0,0) rectangle (6.4,5);
+\draw (8.2,0) rectangle (14.6,5);
+\foreach \x in {0,50,100,150,200,250,300} { \draw ({6.4*\x/300},0) -- ++(0,0.1); \node[below] at ({6.4*\x/300},0) {\footnotesize $\x$}; \draw ({8.2+6.4*\x/300},0) -- ++(0,0.1); \node[below] at ({8.2+6.4*\x/300},0) {\footnotesize $\x$}; }
+\foreach \y in {0,0.5,1.0,1.5,2.0,2.5} { \draw (0,{5*\y/2.5}) -- ++(0.1,0); \node[left] at (0,{5*\y/2.5}) {\footnotesize $\y$}; }
+\foreach \y in {-4,-3,-2,-1,0,1,2,3} { \draw (8.2,{5*(\y+4)/7}) -- ++(0.1,0); \node[left] at (8.2,{5*(\y+4)/7}) {\footnotesize $10^{\y}$}; }
+\node at (3.2,-0.75) {$v/m$};
+\node at (11.4,-0.75) {$v/m$};
+\node at (3.2,5.35) {$m \, A_1$};
+\node at (11.4,5.35) {$m^2 \, |A_2|$};
+\begin{scope}
+\clip (0,0) rectangle (14.6,5);
+\input{gen/sup_aretakis_fig}
+\draw[thin, dashed] (0,{5*1.78106/2.5}) -- (6.4,{5*1.78106/2.5});
+\end{scope}
+\node at (5.0,4.0) {\footnotesize $a = m$};
+\node[blue] at (2.75,1.55) {\footnotesize $a = 0.999\,m$};
+\node[red] at (1.55,0.2) {\footnotesize $a = 0.9\,m$};
+\node at (9.9,4.65) {\footnotesize $a = m$};
+\node[blue] at (13.2,3.25) {\footnotesize $a = 0.999\,m$};
+\node[red] at (10.9,1.1) {\footnotesize $a = 0.9\,m$};
+\end{tikzpicture}}
+\caption[]{\label{f:sup:Aretakis} \footnotesize
+Transverse derivatives on the event horizon of an axisymmetric solution of the wave equation, as functions of the advanced time $v$, for the same initial data (Gaussian centred at $r_{\rm c} = 2\,m$, see the text) and three values of $a$.
+\emph{Left:} $A_1 = \int \partial_r\Phi \sin\th \, \D\th$; the dashed line is the limit $\mathsf{H}_0/(4m)$ predicted by (\ref{e:sup:A1_limit}) for $a=m$.
+\emph{Right:} modulus of $A_2 = \int \partial_r^2\Phi \sin\th \, \D\th$, on a logarithmic scale (the dips are changes of sign).
+For $a=m$, $A_1$ tends to a non-zero constant and $A_2$ grows linearly; for $a = 0.999\,m$ ($\kappa = 0.0214/m$), they decay exponentially, at a rate close to $\kappa$, after a transient growth of $A_2$; for $a = 0.9\,m$ ($\kappa = 0.152/m$), they decay rapidly towards a power-law tail.}
+\end{figure}
+
+\begin{table}
+\centerline{\begin{tabular}{rrrrr|rr}
+\hline
+ & \multicolumn{4}{c|}{$r_{\rm c} = 2\,m$} & \multicolumn{2}{c}{$r_{\rm c} = 12\,m$} \\
+$v/m$ & $A_0$ & $m \, A_1$ & $m^2 A_2$ & $\mathsf{H}_0$ & $m \, A_1$ & $m^2 A_2$ \\
+\hline
+\input{gen/sup_aretakis_table}
+\end{tabular}}
+\caption[]{\label{t:sup:Aretakis} \footnotesize
+Extremal Kerr black hole ($a=m$): sphere integrals (\ref{e:sup:def_A_B}) of the field and of its first two transverse derivatives on the horizon, and charge (\ref{e:sup:Aretakis_charge}), for the two sets of initial data described in the text.
+For $r_{\rm c} = 12\,m$, $\mathsf{H}_0 = 0$; the accuracy of this run is lower (about $2\times 10^{-4}$ on $m A_1$ and $5\times 10^{-3}$ on $m^2 A_2$ at late times), and the values of $A_1$ at $v\geq 200\,m$ are below the numerical error.}
+\end{table}
+
+The results are displayed in Fig.~\ref{f:sup:Aretakis} and Table~\ref{t:sup:Aretakis}.
+\begin{itemize}
+\item \emph{$a=m$, $\mathsf{H}_0\neq 0$.} The charge is conserved by the numerical solution to $4\times 10^{-4}$ in relative value over $300\,m$. The field decays on the horizon, as $1/v$: the product $v A_0(v)$ is equal to $-m\mathsf{H}_0$ within $1\%$ for $100\leq v/m\leq 300$.
+The first transverse derivative does not decay: $m A_1 = 1.792$ at $v = 300\,m$, which differs from the limit $\mathsf{H}_0/4 = 1.781$ by $-A_0/2$, in accordance with (\ref{e:sup:Aretakis_charge}).
+The second one grows linearly: between $v = 200\,m$ and $300\,m$, $m^3 \, \D A_2/\D v = -0.897$, to be compared with the asymptotic slope $-2h/(4m^2) = -\mathsf{H}_0/(8m^3)$, i.e. $-0.891$, that follows from the proof of point~3 when $B_1'\to 0$.
+\item \emph{$a=m$, $\mathsf{H}_0 = 0$.} The first transverse derivative now decays, and the second one tends to a non-zero constant, $m^2 A_2\simeq -0.29$: this is the situation of point~3 of Remark~\ref{r:sup:Aretakis}, and the value agrees with (\ref{e:sup:A2_far}), the integral of $A_0$ up to $v = 300\,m$ being $-1.166\,m$, to which the tail adds about $+0.01\,m$ (the two sides of (\ref{e:sup:A2_far}) agree to $7\times 10^{-4}$ at $v = 100\,m$ and to $2\times 10^{-2}$ at $v = 300\,m$, the difference being due to the accumulation of the numerical error on $\mathsf{H}_0$, which limits the accuracy of $A_2$ to two digits in this run).
+\item \emph{$a = 0.999\,m$} ($1/\kappa\simeq 47\,m$). The solution follows that of the extremal case during the first few $m$ only: the values of $A_1$ differ by $9\%$ at $v = 6\,m$ and by $32\%$ at $v = 20\,m$, the damping factor $\mathrm{e}^{-\kappa v}$ of (\ref{e:sup:Duhamel}) acting from the start, and $A_1$ has no plateau.
+Nevertheless $|A_2|$ first grows, up to $11.0/m^2$ at $v\simeq 28\,m$ (against $28.3/m^2$ at the same time for $a=m$), before decaying. At later times, $A_1$ and $A_2$ both decay exponentially, at the same rate, measured as $0.0225/m$ between $v = 100\,m$ and $200\,m$, which is close to $\kappa = 0.0214/m$ but does not coincide with it over the duration of the run.
+The instability of the extremal black hole thus leaves an imprint on the near-extremal ones, in the form of a transient growth of the higher transverse derivatives, of duration $\sim 1/\kappa$.
+\item \emph{$a = 0.9\,m$.} After a short rise ($A_1$ increases up to $v\simeq 5\,m$), the transverse derivatives decay; at $v = 100\,m$, $m A_1$ and $m^2 A_2$ are of the order of $10^{-4}$.
+\end{itemize}
+
+\paragraph{Late-time profile near the horizon.} The numerical solution for $a=m$ shows more: at late times and close to the horizon, the mean value of the field over the sphere, $\bar\Phi(v,r) := \frac{1}{2} \int_0^\pi \Phi \sin\th \, \D\th$, depends on $r$ and $v$ through the combination
+\be \label{e:sup:def_varsigma}
+    \varsigma := \frac{(r-m) \, v}{m^2}
+\ee
+only, up to a factor $1/v$. This can be understood by the following formal argument. Integrating (\ref{e:sup:box_Kerr}) over the sphere, we get, for $a=m$ and an axisymmetric solution,
+$\partial_r ( \Delta \, \partial_r\bar\Phi ) + 2(r^2+m^2) \, \partial_v\partial_r\bar\Phi + 2r \, \partial_v\bar\Phi + \frac{1}{2} m^2 \, \partial_v^2 \int_0^\pi \Phi \sin^3\th \, \D\th = 0$.
+Let us look for a solution of the form $\bar\Phi = F(\varsigma)/v$ in the regime $v\to+\infty$ at fixed $\varsigma$, i.e. $r-m = O(m^2/v)$. Then $\partial_r = (v/m^2) \, \D/\D\varsigma$ and $\partial_v = O(1/v)$, so that the first term and the part $4m^2 \, \partial_v\partial_r\bar\Phi$ of the second one are of order $1/v$,
+namely $[ ( \varsigma^2 F' )' + 4\varsigma F'' ]/v$, while the remainder $2(r^2-m^2) \, \partial_v\partial_r\bar\Phi$ and the third term are of order $1/v^2$, and the last term of order $1/v^3$ (assuming that the integral has the same scaling as $\bar\Phi$). At leading order, $( \varsigma + 4 ) F'' + 2F' = 0$, whose solutions are $F = - c/( \varsigma+4 ) + c'$.
+We assume $c' = 0$, which means that the field decays faster than $1/v$ at fixed $r>m$, in accordance with the numerical solution; and $c$ is fixed by (\ref{e:sup:A1_limit}): $A_1 = 2 \, \partial_r\bar\Phi |_{\Hor} = 2F'(0)/m^2 = c/(8m^2)$ must be equal to $\mathsf{H}_0/(4m)$. Hence
+\be \label{e:sup:similarity}
+    \encadre{ \bar\Phi(v,r) \simeq - \frac{2m^3 \, \mathsf{H}_0}{v \left[ 4m^2 + (r-m) \, v \right] } } \qquad ( v\to+\infty , \ (r-m) \, v = O(m^2) ) .
+\ee
+This formula summarizes the whole phenomenon. On the horizon, $\bar\Phi = - m\mathsf{H}_0/(2v)$ decays as $1/v$; for $m^2/v\ll r-m\ll m$, $\bar\Phi\simeq - 2m^3\mathsf{H}_0/[ (r-m) \, v^2 ]$ decays as $1/v^2$; and, differentiating $n$ times with respect to $r$ at $r=m$,
+\be \label{e:sup:A_n_asympt}
+    A_n(v) \simeq (-1)^{n+1} \, n! \; \frac{\mathsf{H}_0}{4^n \, m^{2n-1}} \; v^{n-1} ,
+\ee
+i.e. $A_0\simeq - m\mathsf{H}_0/v$, $A_1\simeq\mathsf{H}_0/(4m)$, $A_2\simeq - \mathsf{H}_0 v/(8m^3)$: each transverse derivative gains one power of $v$, the transition between the two decay rates taking place in a layer of width $4m^2/v$. One checks that (\ref{e:sup:A_n_asympt}) obeys (\ref{e:sup:horizon_means}) at leading order, $4m^2 A_{n+1}' = - n(n+1) A_n$.
+We stress that (\ref{e:sup:similarity}) results from an ansatz, not from a proof; but it agrees with the three behaviours found above, and the numerical values of $v\bar\Phi$ at $v = 100\,m$ and $v = 200\,m$ agree with $-2m\mathsf{H}_0/(\varsigma+4)$ within $0.8\%$ for $0\leq\varsigma\leq 8$ (Sec.~\ref{s:sup:computer}).
+The convergence is slow, and presumably not monotonic: the ratio $v A_0/( -m\mathsf{H}_0 )$ is $0.9987$, $0.9953$ and $0.9945$ at $v/m = 100$, $200$ and $300$, which suggests logarithmic corrections.
+Such a self-similar behaviour near an extremal horizon was identified by Gralla and Zimmerman \cite{GrallZ18}; for the extremal Reissner-Nordstr\"om black hole, the analogue of (\ref{e:sup:similarity}), with the rates $1/v$ on the horizon and $1/v^2$ away from it and a relative correction of order $(\ln v)/v$, is a theorem of Angelopoulos, Aretakis and Gajic \cite{AngelAG20}\stated, whose extension to the axisymmetric solutions on extremal Kerr is expected \cite{Gajic23}.
+
+\subsection{Beyond axisymmetry; status of the stability problem} \label{s:sup:ext_status}
+
+We conclude with a brief account of what is known beyond the above setting\stated.
+
+\paragraph{Non-axisymmetric scalar fields.} For a field of azimuthal number $\mm\neq 0$, the operator acting on $\Phi^{(n+1)}$ in (\ref{e:sup:horizon_id}) is $\w{\chi}$ instead of $\partial_v$, the terms in $\partial_{\tph}$ do not drop, and the integration over the sphere no longer yields a conservation law.
+Casals, Gralla and Zimmerman \cite{CasalGZ16} have studied the solutions arising from initial data supported away from the horizon, by a (formal) asymptotic analysis of the Green function in the frequency domain. They find that the late-time behaviour on the horizon is governed by the branch point at the threshold frequency $\omega = \mm\Omega_{\Hor}$ identified in Sec.~\ref{s:sup:ext_changes}:
+the transverse derivative of order $n$ of the mode $(\ell,\mm)$ behaves as $v^{n-\mathrm{Re}\,h}$ (times an oscillating factor), where $h := \frac{1}{2} + \mathrm{i}\delta$ if $\delta^2>0$ and $h := \frac{1}{2} + ( -\delta^2 )^{1/2}$ if $\delta^2<0$.
+For the modes that oscillate at the threshold ($\delta^2>0$), the field thus decays on the horizon as $v^{-1/2}$ only and the first transverse derivative already grows, as $v^{1/2}$; for $\ell=\mm=1$, $h = 1.17$: the first derivative decays and the second one grows.
+For data supported away from the horizon, these modes are thus more singular than the axisymmetric ones, for which the exponent is $n-2$ (Remark~\ref{r:sup:Aretakis}).
+A rigorous analysis of the solutions supported on a bounded set of azimuthal numbers has been given by Gajic \cite{Gajic23}. For $|\mm|\geq 2$, and provided that the solution satisfies a qualitative condition of integrability in time, the field decays as $v^{-1/2}$ along the horizon and as $t^{-1}$ away from it, these rates being sharp;
+without this condition, the theorem states that, generically, either the first transverse derivative grows at least as $v^{1/2}$ along a sequence of times, or the integrability fails.
+Gralla and Zimmerman \cite{GrallZ18} have related the exponents $h$ to the scaling symmetry of the near-horizon geometry (\ISec{s:exk:NHEK}), the late-time fields being self-similar near the horizon, as in (\ref{e:sup:similarity}).
+
+\paragraph{Electromagnetic and gravitational perturbations.} Lucietti and Reall \cite{LucieR12} have extended the conservation laws to the Teukolsky equation on the extremal Kerr spacetime, for axisymmetric perturbations: the horizon instability affects the electromagnetic and gravitational perturbations as well.
+
+\paragraph{Stability and decay.} Away from the horizon, and for the field itself, the available results are stability results: for the axisymmetric solutions, boundedness, decay and integrated local energy decay \cite{Areta12,GiorgW24}; for all the modes, mode stability \cite{Teixe20}; for the solutions of fixed $\mm$, the conditional statements of Ref.~\cite{Gajic23}.
+For general solutions, trapping and superradiance are no longer separated (Remark~\ref{r:sup:not_trapped}) and, to our knowledge, no proof has been published, at the time of writing, that all the solutions of the wave equation on the extremal Kerr spacetime arising from regular, localized initial data remain bounded.
+The first boundedness and decay theorem without any symmetry assumption on a rotating extremal black hole has been announced in 2026 by Fang, Giorgi and Wan \cite{FangGW26}, for the extremal Kerr-Newman black holes with a small angular momentum, i.e. a large electric charge, a regime in which the two phenomena are separated again; the Aretakis instability is established there as well.
+
+\paragraph{Nonlinear problem.} For the extremal Kerr black hole, the nonlinear problem is open. It cannot be posed as for $a<m$: a generic perturbation of an extremal black hole is expected to lead either to a subextremal black hole or to no black hole at all, so that convergence to an extremal black hole can be expected only for a set of initial data of positive codimension;
+and the horizon instability suggests that, even then, the transverse derivatives of sufficiently high order do not converge on the horizon.
+This picture has been proved in a model problem, the Einstein-Maxwell-scalar field system in spherical symmetry, by Angelopoulos, Kehle and Unger \cite{AngelKU26}: the extremal Reissner-Nordstr\"om black hole is nonlinearly asymptotically stable for a set of data of codimension one, up to and including the horizon, while non-decay and growth of the Aretakis type occur along the horizon;
+the same authors have described the neighbouring solutions, among which the black holes close to the threshold undergo a transient horizon instability on the time scale $1/\kappa$ \cite{AngelKU26b}.
+For nonlinear wave equations on a fixed extremal background, Aretakis has shown that the horizon instability can lead to a blow-up in finite time \cite{Areta13b}.
+
+\paragraph{Near-extremal black holes.} An astrophysical black hole is not exactly extremal: for a black hole spun up by a thin accretion disk, the limiting value is $a\simeq 0.998\,m$ \cite{Thorn74}, for which $1/\kappa\simeq 34\,m$. Formula (\ref{e:sup:Duhamel}) and the numerical experiment above show what becomes of the horizon instability in that case:
+a transient growth of the higher transverse derivatives, during a time of the order of $1/\kappa$, followed by an exponential decay, at a rate close to $\kappa$ for all of them (the source of (\ref{e:sup:transport}) transmits the slowest rate to the higher orders), and finally by the power-law tail of the subextremal case. The limits $a\to m$ and $v\to+\infty$ do not commute.
 
 \section{Computer algebra checks} \label{s:sup:computer}
 
@@ -2607,3 +2994,19 @@ A scan of the real axis can only reveal the modes that are close to it, and the 
 The script \texttt{sup\_check8.py} (SymPy, mpmath) is devoted to Secs.~\ref{s:sup:energy_BL} and \ref{s:sup:not_trapped}. It checks symbolically the form (\ref{e:sup:box_BL}) of the wave operator, from the Boyer-Lindquist components of the metric, the identity (\ref{e:sup:energy_identity_BL}), the relation $\mathfrak{E} = \sqrt{-g} \, P^t$, the expression of the coefficient of $( \partial\Phi/\partial\ph )^2$ in terms of $g_{tt}$, the relation $\mathcal{W} = \rho^2/N^2$ and the limit (\ref{e:sup:flux_BL_H}), for a generic function of the Kerr coordinates;
 the identities of the proof of Property~\ref{p:sup:not_trapped} [expression of $\mathfrak{h}$, values of $\tilde{\mathfrak{c}}$ and $\tilde{\mathfrak{c}}'$ at $r_+$] and the derivative of $L/E$ along the family of spherical photon orbits.
 Numerically, it verifies on 800 random values of $(a, E/L, \mathscr{K})$ in the range (\ref{e:sup:geod_band}), half of them with $E<0$, that the polynomial (\ref{e:sup:R_Carter}) has exactly two roots outside the horizon, on either side of $r_{\mathcal{P}}$, and that the region allowed to a future-directed geodesic is $r\geq r_2$ for $E>0$ and $r\leq r_1$ for $E<0$; it scans the spherical photon orbits with $L>0$ for six values of $a$ and checks that $E/L>\Omega_{\Hor}$ for all of them; and it computes the values quoted in Remark~\ref{r:sup:not_trapped}.
+
+The script \texttt{sup\_check9.py} (SymPy, mpmath, NumPy, SciPy) is devoted to Sec.~\ref{s:sup:extremal}. Symbolically, it checks the expression (\ref{e:sup:box_Kerr}) of the wave operator, from the components of the metric in the advanced Kerr coordinates; the commutation formula (\ref{e:sup:level_n}) for $n = 1, 2, 3$ and the horizon identities (\ref{e:sup:horizon_id}) for $n\leq 3$, on a generic function (without symmetry);
+the form (\ref{e:sup:wave_KS}) of the wave equation; for $a=m$, the functions (\ref{e:sup:tortoise_ext}), the equations (\ref{e:sup:radial_zeta}) and (\ref{e:sup:f_eq_ext}), the recurrence (\ref{e:sup:rec_ext}) and the exponents at the threshold; the integrals of $P_\ell$ and $P_\ell\sin^2\th$ over the sphere.
+Numerically, it checks that the axisymmetric modes carry no charge (identity of Remark~\ref{r:sup:Aretakis}, on nine cases); it computes the values of $\delta^2$ quoted in Sec.~\ref{s:sup:ext_changes}; it verifies the behaviour $c_{n+1}/c_n\simeq n/(4\mathrm{i}m^2k)$ of the coefficients of the formal series (ratio $0.9999$ at $n = 119$, on one example);
+and it computes $R^{\rm in}$ for $a=m$ with forty digits, starting from the formal series truncated at its smallest term at $x = \min( 0.02, |k|/10 )$ (truncation error below $10^{-16}$), from which it obtains the amplitudes at infinity with the routines of \texttt{kg\_radial.py}; the conservation relation between (\ref{e:sup:current_ext}) and the fluxes at infinity is satisfied to $10^{-16}$ on seven modes, and $Z>0$ iff $0<\omega<\mm/(2m)$.
+
+The numerical experiment of Sec.~\ref{s:sup:Aretakis} is performed by the module \texttt{kerr\_axi\_wave.py}, which implements the scheme described there (unknowns $\Phi$, $\partial_{\ti}\Phi$, $\Phi^{(1)}$, $\partial_{\ti}\Phi^{(1)}$; second-order finite differences in the variable $s$, one-sided at the horizon; five Legendre polynomials; Crank-Nicolson scheme with the time step $0.02\,m$; the constant matrices are factorized once).
+The initial data of $\Phi^{(1)}$ are computed analytically from those of $\Phi$. The outer boundary, where the fields are set to zero, is at $r = r_+ + 210\,m$ and the evolution is stopped at $\ti = 300\,m$, before any signal reflected there can reach the horizon.
+The script \texttt{sup\_check9.py} runs five evolutions (the four cases of Sec.~\ref{s:sup:Aretakis} and one with a grid twice as coarse) and tests the following points, none of which is enforced by the scheme:
+the two functions of $v$ that must be constant by (\ref{e:sup:horizon_means}) with $n=0$ and $n=1$, namely $4mr_+A_1 + 2r_+A_0 + a^2B_0' + (r_+-r_-) \int A_1$ and $4mr_+A_2 + 6r_+A_1 + 2A_0 + a^2B_1' + \int [ 2(r_+-r_-) A_2 + 2A_1 ]$,
+vary by less than $1.2\times 10^{-3}$ of their largest term over the whole evolution for the data centred at $2\,m$ (less than $8\times 10^{-3}$ for the sharper pulse of the data centred at $12\,m$), and four times more on the coarse grid, as expected for a second-order scheme;
+the value of the evolved field $\Phi^{(1)}$ on the horizon agrees with the derivative $\partial_r\Phi - \partial_{\ti}\Phi$ of the numerical solution to $3\times 10^{-4}/m$ in absolute value ($10^{-2}/m$ for the data centred at $12\,m$, for which the mean value of the field over the sphere reaches $2.9$ on the horizon); the coefficient of $P_8$ remains below $4\times 10^{-5}$; the coarse and fine grids give values of $A_1$ and $A_2$ at $v = 300\,m$ that differ by $0.1\%$.
+It then checks the statements of Sec.~\ref{s:sup:Aretakis} and produces Fig.~\ref{f:sup:Aretakis} and Table~\ref{t:sup:Aretakis}.
+As regards the similarity solution (\ref{e:sup:similarity}), the script checks symbolically that $F = -c/(\varsigma+4)$ solves the leading-order equation, that the neglected terms $2r \, \partial_v\bar\Phi$ and $2(r^2-m^2) \, \partial_v\partial_r\bar\Phi$ are of order $1/v^2$ at fixed $\varsigma$, and the formula (\ref{e:sup:A_n_asympt}) with its consistency relation for $n\leq 4$;
+numerically, it compares $v\bar\Phi$ with $-2m\mathsf{H}_0/(\varsigma+4)$ at seven values of $\varsigma\in[0,8]$ and two times (on the coarse grid); it also checks the identity (\ref{e:sup:A2_far}) on the run with the data centred at $12\,m$, and the continuity of $Z_{11}$ at $a=m$ quoted in Sec.~\ref{s:sup:ext_changes}.
+We also tried to evolve $\Phi^{(2)}$ in the same way: the corresponding equation (\ref{e:sup:level_n}) amplifies the truncation errors exponentially and the result is reliable only for $v\lesssim 20\,m$; it is not used.
