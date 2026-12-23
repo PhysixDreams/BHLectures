@@ -14,14 +14,15 @@ where $\Omega_{\Hor}$ is the rotation velocity of the black hole. We have met th
 The present chapter is devoted to a systematic study of superradiance and of its consequences.
 
 The existence of superradiant modes raises at once the question of \emph{stability}. For a non-rotating black hole, the stability of the perturbations follows from the existence of a conserved energy that is positive (Chap.~\ref{s:stb}). For a rotating black hole, the conserved energy associated with the stationarity is no longer positive: this is precisely what makes the extraction of energy possible.
-An amplified wave that would be sent back onto the black hole, again and again, would grow without bound; this actually happens if the black hole is surrounded by a mirror, or if the field has a mass, which acts as a mirror at low frequencies\stated\ (Sec.~\ref{s:sup:going_on}). That nothing of the kind occurs for the massless fields on the Kerr spacetime itself is a remarkable fact, which requires a proof.
+An amplified wave that would be sent back onto the black hole, again and again, would grow without bound; this actually happens if the black hole is surrounded by a mirror, or if the field has a mass, which acts as a mirror at low frequencies (Sec.~\ref{s:sup:bomb}). That nothing of the kind occurs for the massless fields on the Kerr spacetime itself is a remarkable fact, which requires a proof.
 
 The chapter is organized as follows. In Sec.~\ref{s:sup:mechanism}, we analyse the mechanism of the extraction of energy by waves in a way that does not depend on the nature of the field: the energy and angular momentum that cross the event horizon are constrained by the null energy condition, exactly as those of the particles in the Penrose process, and the superradiance condition follows.
 We then illustrate the role of the boundary condition at the horizon on a one-dimensional model.
 Section~\ref{s:sup:scalar} is devoted to the superradiant scattering of the scalar field (amplification factor, wave packets), and Sec.~\ref{s:sup:low} to the amplification factors of the scalar and gravitational waves at low frequency, by matched asymptotic expansions.
 Numerical values for the scalar, electromagnetic and gravitational waves are presented in Sec.~\ref{s:sup:numerical}.
 Section~\ref{s:sup:mode_stability} deals with the stability of the modes: we prove Whiting's theorem for the scalar field and for the spin weights $s=\pm 1$ and $s=\pm 2$, and we state its extensions.
-The subsequent sections, announced in Sec.~\ref{s:sup:going_on}, will deal with the instabilities triggered by a mass term or by a mirror, with the state of the art regarding the linear and nonlinear stability of the Kerr black hole, and with the extremal case.
+Section~\ref{s:sup:bomb} treats the instabilities triggered by a mirror (the ``black-hole bomb'') or by a mass term: we prove that the unstable modes of a confined scalar field are necessarily superradiant, and we compute their growth rates.
+The subsequent sections, announced in Sec.~\ref{s:sup:going_on}, will deal with the ergoregion instability, with the state of the art regarding the linear and nonlinear stability of the Kerr black hole, and with the extremal case.
 
 We use the notations of Chap.~\ref{s:teu}: $m$ and $a$ are the mass and spin parameters of the Kerr black hole, with $0\leq a<m$ unless otherwise stated, $\Delta = r^2 - 2mr + a^2 = (r-r_+)(r-r_-)$, $\rho^2 = r^2 + a^2\cos^2\th$, $\w{\xi} = \wpar_t$ and $\w{\eta} = \wpar_\ph$ are the Killing vectors,
 \be \label{e:sup:OmegaH_kappa}
@@ -1508,9 +1509,580 @@ In this section, $\xi$ and $\eta$ denote the complex numbers (\ref{e:sup:def_d_x
 The letters $E$, $L$, $F$, $\Lambda$, $P_j$, $Q_j$, $\mathsf{A}$ (not to be confused with the angular eigenvalue $A$), $\beta$, $\mathsf{M}_u$, $\mathcal{G}$, $J_j$, $f$, $F_s$, $\Lambda_s$, $\rho$, $N$, $\varpi$, $\tilde{R}$ are used locally in the proofs.
 \end{notation}
 
+\section[Confinement and instability: the black-hole bomb and the massive fields]{Confinement and instability:\\ the black-hole bomb and the massive fields} \label{s:sup:bomb}
+
+The amplification of a wave by a single scattering off a Kerr black hole is modest: at most $0.4\,\%$ for the scalar field and $4.4\,\%$ for the electromagnetic field (Sec.~\ref{s:sup:numerical}). The situation changes completely if the amplified wave is sent back onto the black hole, again and again: each reflection multiplies the energy of the wave by $1+Z$ and the field grows exponentially.
+This idea is due to Press and Teukolsky \cite{PressT72}, who imagined a spherical mirror surrounding the black hole and coined the name \defin{black-hole bomb}\index{black-hole bomb} for the resulting device.
+A mirror is an artefact, but Nature provides one for free: a field of mass parameter $\mu_{\rm s}>0$ cannot propagate to infinity at the frequencies $|\omega|<\mu_{\rm s}$, and the gravitational attraction of the black hole can then bind it, as the Coulomb attraction of the proton binds the electron of the hydrogen atom.
+That the Klein-Gordon field on the Kerr spacetime possesses, for this reason, modes that grow exponentially in time was recognized by Damour, Deruelle and Ruffini \cite{DamouDR76}; the growth rate was computed by Zouros and Eardley \cite{ZouroE79} for $m\mu_{\rm s}\gg 1$ and by Detweiler \cite{Detwe80} for $m\mu_{\rm s}\ll 1$.
+This \defin{superradiant instability}\index{superradiant!instability}\index{instability!superradiant} affects the Kerr black hole itself, in any theory that contains a massive bosonic field of suitable mass; it does not contradict the mode stability theorems of Sec.~\ref{s:sup:mode_stability}, which concern the massless fields.
+
+In this section, we first establish, by elementary means, two exact results on the modes of a confined scalar field: every unstable mode has its frequency in the superradiant band (Property~\ref{p:sup:confined}) and its growth rate obeys an exact balance law (Property~\ref{p:sup:balance}).
+We then derive, by formal asymptotic arguments that we confront with a numerical integration of the radial equation, the growth rate of the black-hole bomb (Sec.~\ref{s:sup:mirror}) and that of the bound states of a massive scalar field (Sec.~\ref{s:sup:quasibound}). Throughout, $0\leq a<m$.
+
+\subsection{Confined modes of a scalar field} \label{s:sup:confined}
+
+\paragraph{Separation of the Klein-Gordon equation.} Let $\mu_{\rm s}\geq 0$. By the third identity (\ref{e:teu:O_T}), $\rho^2 \, \Box_{\w{g}} = - \mathcal{T}_0$, the Klein-Gordon equation (\ref{e:lin:Klein_Gordon}) on the Kerr spacetime is equivalent to $\mathcal{T}_0 \Phi + \mu_{\rm s}^2 \rho^2 \, \Phi = 0$, with $\rho^2 = r^2 + a^2\cos^2\th$.
+The additional term is the sum of a function of $r$ and a function of $\th$: the separability is preserved. Precisely, by (\ref{e:teu:separation}) with $s=0$, for $\Phi = \mathrm{e}^{-\mathrm{i}\omega t} \mathrm{e}^{\mathrm{i}\mm\ph} R(r) S(\th)$ with $\omega\in\mathbb{C}$ and $\mm\in\mathbb{Z}$,
+\[
+    \mathcal{T}_0 \Phi + \mu_{\rm s}^2 \rho^2 \, \Phi = - \mathrm{e}^{-\mathrm{i}\omega t} \mathrm{e}^{\mathrm{i}\mm\ph} \left[ S \left( \mathcal{R}_0 R - \mu_{\rm s}^2 r^2 R \right) + R \left( \mathcal{S}_0 S - \mu_{\rm s}^2 a^2 \cos^2\th \, S \right) \right] ,
+\]
+and the argument given at the beginning of Sec.~\ref{s:sup:complex_modes} shows that a non-zero function $\Phi$ of this form is a solution of the Klein-Gordon equation iff there exists a constant $A\in\mathbb{C}$ such that
+\be \label{e:sup:angular_massive}
+    \frac{1}{\sin\th} \derd{}{\th} \left( \sin\th \derd{S}{\th} \right) + \left[ a^2 ( \omega^2 - \mu_{\rm s}^2 ) \cos^2\th - \frac{\mm^2}{\sin^2\th} + A \right] S = 0
+\ee
+and
+\be \label{e:sup:radial_massive}
+    \encadre{ \derd{}{r} \left( \Delta \derd{R}{r} \right) + \left( \frac{K^2}{\Delta} - \lambda - \mu_{\rm s}^2 r^2 \right) R = 0 } , \qquad \lambda = A + a^2\omega^2 - 2a\mm\omega ,
+\ee
+with $K = (r^2+a^2) \, \omega - a\mm$ as before. The angular equation is that of the massless field, (\ref{e:sup:angular_theta}), with $a^2\omega^2$ replaced by $a^2 ( \omega^2 - \mu_{\rm s}^2 )$ in the coefficient of $\cos^2\th$; the radial equation contains the additional term $- \mu_{\rm s}^2 r^2 R$.
+As in Sec.~\ref{s:sup:complex_modes}, we shall need only two pieces of information about the angular functions. For a non-zero solution $S$ of (\ref{e:sup:angular_massive}) such that $S(\th) \, \mathrm{e}^{\mathrm{i}\mm\ph}$ is smooth on the sphere and for a continuous function $f$ on $[0,\pi]$, let us denote by
+\be \label{e:sup:mean_S}
+    \langle f \rangle := \frac{\int_0^\pi f(\th) \, |S(\th)|^2 \sin\th \, \D\th}{\int_0^\pi |S(\th)|^2 \sin\th \, \D\th}
+\ee
+the mean value of $f$ with the weight $|S|^2$.
+
+\begin{tlemma}{angular identities for the massive field}{sup:angular_massive}
+Let $\mu_{\rm s}\geq 0$, $\omega\in\mathbb{C}$, $\mm\in\mathbb{Z}$ and $A\in\mathbb{C}$, and let $S$ be a non-zero solution of (\ref{e:sup:angular_massive}) on $(0,\pi)$ such that $S(\th) \, \mathrm{e}^{\mathrm{i}\mm\ph}$ is a smooth function on the sphere. Then
+\be \label{e:sup:Im_A}
+    \encadre{ \mathrm{Im}\, A = - 2 a^2 \; \mathrm{Re}\,\omega \; \mathrm{Im}\,\omega \; \langle \cos^2\th \rangle }
+\ee
+and
+\be \label{e:sup:angular_im_massive}
+    \begin{split}
+    & - \mathrm{Im} ( A \bar\omega ) \int_0^\pi |S|^2 \sin\th \, \D\th \\
+    & \quad = \mathrm{Im}\,\omega \int_0^\pi \left[ \left| \derd{S}{\th} \right| ^2 + \frac{\mm^2}{\sin^2\th} \, |S|^2 + a^2 \left( |\omega|^2 + \mu_{\rm s}^2 \right) \cos^2\th \, |S|^2 \right] \sin\th \, \D\th .
+    \end{split}
+\ee
+In particular, $A$ is real if $\omega$ is real, and $- \mathrm{Im} ( A\bar\omega ) \geq 0$ if $\mathrm{Im}\,\omega\geq 0$.
+\end{tlemma}
+\begin{proof}
+As in the proof of Lemma~\ref{p:sup:angular_im}, all the integrals converge and, multiplying (\ref{e:sup:angular_massive}) by $\bar{S}\sin\th$ and integrating by parts over $(0,\pi)$, we get
+\[
+    \begin{split}
+    & - \int_0^\pi \left| \derd{S}{\th} \right| ^2 \sin\th \, \D\th + a^2 ( \omega^2 - \mu_{\rm s}^2 ) \int_0^\pi \cos^2\th \, |S|^2 \sin\th \, \D\th \\
+    & \qquad - \mm^2 \int_0^\pi \frac{|S|^2}{\sin\th} \, \D\th + A \int_0^\pi |S|^2 \sin\th \, \D\th = 0 .
+    \end{split}
+\]
+The imaginary part of this relation is $a^2 \, \mathrm{Im} ( \omega^2 ) \int_0^\pi \cos^2\th \, |S|^2 \sin\th \, \D\th + \mathrm{Im}\,A \int_0^\pi |S|^2 \sin\th \, \D\th = 0$, which is (\ref{e:sup:Im_A}), since $\mathrm{Im} ( \omega^2 ) = 2 \, \mathrm{Re}\,\omega \; \mathrm{Im}\,\omega$.
+Multiplying the relation by $\bar\omega$ before taking the imaginary part, with $\mathrm{Im}\,\bar\omega = - \mathrm{Im}\,\omega$, $\mathrm{Im} ( \bar\omega\omega^2 ) = |\omega|^2 \, \mathrm{Im}\,\omega$ and $\mathrm{Im} ( - \bar\omega \mu_{\rm s}^2 ) = \mu_{\rm s}^2 \, \mathrm{Im}\,\omega$, we get (\ref{e:sup:angular_im_massive}).
+\end{proof}
+
+\paragraph{Behaviour at the horizon.} The term $- \mu_{\rm s}^2 r^2 R$ is regular at $r=r_+$: after division of (\ref{e:sup:radial_massive}) by $\Delta$, it contributes to the coefficient of $R$ a simple pole only, which does not enter the indicial equation (Property~\ref{p:ode:Frobenius}).
+The exponents at $r_+$ are therefore those of the massless field, $- \mathrm{i}q$ and $\mathrm{i}q$ with $q = K_+/(r_+-r_-)$, and there exists a solution
+\be \label{e:sup:R_H_in_massive}
+    R^{\Hor,{\rm in}}(r) = ( r-r_+ )^{-\mathrm{i}q} \, h_1(r) , \qquad h_1(r_+) = 1 ,
+\ee
+with $h_1$ analytic in the disc $|r-r_+|<r_+-r_-$, provided that $2\mathrm{i}q$ is not a positive integer, which is the case if $\mathrm{Im}\,\omega\geq 0$, by (\ref{e:sup:Im_q}).
+Likewise, the relation between the Boyer-Lindquist and Kerr coordinates being independent of the field, the proof of point~1 of Lemma~\ref{p:sup:mode_bc} applies without change: for $\mathrm{Im}\,\omega>0$, the mode is smooth on the future event horizon $\Hor$ iff $R$ is a multiple of $R^{\Hor,{\rm in}}$.
+The same holds for a real $\omega\neq\mm\Omega_{\Hor}$: $q$ is then real and non-zero, the second solution is $R^{\Hor,{\rm out}} = ( r-r_+ )^{\mathrm{i}q} h_2$ (Property~\ref{p:teu:radial_H}, whose proof is not affected by the mass term either) and $( r-r_+ )^{\mathrm{i}q} R^{\Hor,{\rm out}} = ( r-r_+ )^{2\mathrm{i}q} h_2$ has no limit when $r\to r_+$.
+For $\omega = \mm\Omega_{\Hor}$, i.e. $q=0$, the two exponents coincide; $R^{\Hor,{\rm in}} = h_1$ is analytic at $r_+$ and, by Property~\ref{p:ode:Frobenius}, any solution that is not a multiple of it contains a term $h_1 \ln( r-r_+ )$, hence is unbounded at $r_+$.
+In all these cases, we shall say that \emph{the mode is regular on the future horizon} iff $R$ is a multiple of $R^{\Hor,{\rm in}}$, and we adopt this as a definition for $\mathrm{Im}\,\omega<0$ as well, as long as $2\mathrm{i}q$ is not a positive integer.
+
+\paragraph{Behaviour at infinity.} Dividing (\ref{e:sup:radial_massive}) by $\Delta$, we get an equation $R'' + p \, R' + \mathsf{q} \, R = 0$ with $p = \Delta'/\Delta = 2/r + O(r^{-2})$ and, since $(r^2+a^2)/\Delta = 1 + 2m/r + O(r^{-2})$ and $r^2/\Delta = 1 + 2m/r + O(r^{-2})$,
+\[
+    \mathsf{q} = \frac{K^2}{\Delta^2} - \frac{\lambda + \mu_{\rm s}^2 r^2}{\Delta} = \omega^2 - \mu_{\rm s}^2 + \frac{2m ( 2\omega^2 - \mu_{\rm s}^2 )}{r} + O\left( \frac{1}{r^2} \right) .
+\]
+For $\omega^2\neq\mu_{\rm s}^2$, the point at infinity is an irregular singular point of rank one, of the type studied in Sec.~\ref{s:ode:irregular}, with $p_0 = 0$, $p_1 = 2$, $q_0 = \omega^2 - \mu_{\rm s}^2$ and $q_1 = 2m ( 2\omega^2 - \mu_{\rm s}^2 )$.
+Let us assume that $\mu_{\rm s}^2 - \omega^2$ is not a real number $\leq 0$ and set
+\be \label{e:sup:def_varkappa}
+    \encadre{ \varkappa := \sqrt{ \mu_{\rm s}^2 - \omega^2 } \quad ( \mathrm{Re}\,\varkappa>0 ) , \qquad \nu := \frac{m ( 2\omega^2 - \mu_{\rm s}^2 )}{\varkappa} } .
+\ee
+The characteristic equations (\ref{e:ode:char_irregular}) give the two formal solutions $\mathrm{e}^{-\varkappa r} r^{-1+\nu} ( 1 + \cdots )$ and $\mathrm{e}^{\varkappa r} r^{-1-\nu} ( 1 + \cdots )$ [the first equation reads $\lambda^2 = \varkappa^2$ and the second one $2\lambda\mu = - ( 2\lambda + q_1 )$, i.e. $\mu = -1 - q_1/(2\lambda)$, $\lambda$ and $\mu$ denoting here the quantities of Sec.~\ref{s:ode:irregular}], and, by the general theory quoted there\stated, there exist two solutions with these asymptotic behaviours:
+\be \label{e:sup:R_inf_massive}
+    R^{\infty,{\rm dec}} \sim \mathrm{e}^{-\varkappa r} \, r^{-1+\nu} , \qquad R^{\infty,{\rm gr}} \sim \mathrm{e}^{\varkappa r} \, r^{-1-\nu} \qquad ( r\to+\infty ) ,
+\ee
+the asymptotic expansions being differentiable term by term. Since $\mathrm{Re}\,\varkappa>0$, $R^{\infty,{\rm dec}}$ and its derivative decay exponentially, while $|R^{\infty,{\rm gr}}|\to+\infty$: \emph{a solution of the radial equation is bounded at infinity iff it is a multiple of $R^{\infty,{\rm dec}}$, and it then decays exponentially}.
+The hypothesis on $\mu_{\rm s}^2 - \omega^2$ holds in two cases:
+\begin{itemize}
+\item $\mathrm{Im}\,\omega>0$: indeed $\mathrm{Im} ( \mu_{\rm s}^2 - \omega^2 ) = - 2 \, \mathrm{Re}\,\omega \; \mathrm{Im}\,\omega$ vanishes only if $\mathrm{Re}\,\omega = 0$, in which case $\mu_{\rm s}^2 - \omega^2 = \mu_{\rm s}^2 + ( \mathrm{Im}\,\omega )^2 > 0$.
+For $\mu_{\rm s} = 0$, $\varkappa = - \mathrm{i}\omega$ and $\nu = 2\mathrm{i}m\omega$, so that $R^{\infty,{\rm dec}}$ is, up to a constant factor, the solution $R^{\infty,{\rm out}}$ of Lemma~\ref{p:sup:mode_bc};
+\item $\omega$ real and $|\omega|<\mu_{\rm s}$: then $\varkappa$ and $\nu$ are real. This is the essential novelty brought by the mass: \emph{at the real frequencies below $\mu_{\rm s}$, there is no wave at infinity}, but an exponentially decaying solution and an exponentially growing one, as for the bound states of quantum mechanics.
+For real frequencies $|\omega|>\mu_{\rm s}$, on the contrary, the two solutions are oscillating, as for the massless field, with the wave number $( \omega^2 - \mu_{\rm s}^2 )^{1/2}$.
+\end{itemize}
+More generally, the hypothesis holds for every non-real $\omega$ [if $\mathrm{Re}\,\omega\neq 0$, then $\mathrm{Im} ( \mu_{\rm s}^2 - \omega^2 ) \neq 0$; if $\mathrm{Re}\,\omega = 0$, then $\mu_{\rm s}^2 - \omega^2 = \mu_{\rm s}^2 + ( \mathrm{Im}\,\omega )^2 > 0$]; this includes the frequencies with $\mathrm{Im}\,\omega<0$.
+One should however be aware of the nature of the decaying solution in that case. Since $\mathrm{Im} ( \varkappa^2 ) = - 2 \, \mathrm{Re}\,\omega \; \mathrm{Im}\,\omega$ and $\mathrm{Re}\,\varkappa>0$, $\mathrm{Im}\,\varkappa$ has the sign of $- \mathrm{Re}\,\omega \; \mathrm{Im}\,\omega$: for $\mathrm{Im}\,\omega>0$, $\mathrm{e}^{-\mathrm{i}\omega t} R^{\infty,{\rm dec}}$ has the phase of an outgoing wave, but for $\mathrm{Im}\,\omega<0$ it has the phase of an \emph{ingoing} wave.
+The quasinormal modes of Chap.~\ref{s:qnm}, on the contrary, are outgoing and grow at infinity: for $\mu_{\rm s} = 0$ and $\mathrm{Im}\,\omega<0$, the solutions that decay at infinity are not the quasinormal modes. For $\mathrm{Im}\,\omega<0$, the condition of decay at infinity is of interest when $|\mathrm{Re}\,\omega|<\mu_{\rm s}$, where it continues the condition that defines the bound states.
+At the excluded real frequencies, $|\omega|\geq\mu_{\rm s}$, there is no exponentially decaying solution: for $|\omega|>\mu_{\rm s}$, all the solutions oscillate, with an amplitude of the order of $1/r$.
+
+\paragraph{Confined modes.} We can now define the objects of this section.
+\begin{tdef}{confined mode}{sup:confined}
+Let $\mu_{\rm s}\geq 0$, $\mm\in\mathbb{Z}$ and $\omega\in\mathbb{C}\setminus\{0\}$ such that $2\mathrm{i}q$ is not a positive integer. A \defin{confined mode}\index{confined mode}\index{mode!confined} of the scalar field of mass parameter $\mu_{\rm s}$ is a non-zero solution of the Klein-Gordon equation of the form $\Phi = \mathrm{e}^{-\mathrm{i}\omega t} \mathrm{e}^{\mathrm{i}\mm\ph} R(r) S(\th)$, where $S(\th) \, \mathrm{e}^{\mathrm{i}\mm\ph}$ is smooth on the sphere, that is regular on the future horizon, i.e. such that $R$ is a multiple of the solution $R^{\Hor,{\rm in}}$ of the radial equation (\ref{e:sup:radial_massive}), and that fulfils one of the following conditions:
+\begin{itemize}
+\item[(a)] \emph{(confinement at infinity)} $\Phi$ is defined on the whole exterior $r>r_+$, $\mu_{\rm s}^2 - \omega^2$ is not a real number $\leq 0$, and $R$ is bounded when $r\to+\infty$; equivalently, by the above discussion, $R$ is a multiple of $R^{\infty,{\rm dec}}$;
+\item[(b)] \emph{(mirror)} $\Phi$ is defined for $r_+<r\leq r_0$, for some $r_0>r_+$, and either $R(r_0) = 0$ (Dirichlet condition: $\Phi = 0$ on the mirror $r=r_0$) or $R'(r_0) = 0$ (Neumann condition: $\partial_r\Phi = 0$ on the mirror).
+\end{itemize}
+We denote by $(r_+,r_{\rm max})$ the interval on which $R$ is defined: $r_{\rm max} = +\infty$ in case (a) and $r_{\rm max} = r_0$ in case (b). A confined mode with $\mathrm{Im}\,\omega>0$ is said to be \emph{unstable}; a confined mode of type (a) with $\mu_{\rm s}>0$ is called a \defin{quasi-bound state}\index{quasi-bound state}.
+\end{tdef}
+For $\mu_{\rm s} = 0$, the unstable confined modes of type (a) are the modes excluded by Whiting's theorem (Property~\ref{p:sup:Whiting}). The name ``quasi-bound'' recalls that, contrary to the bound states of quantum mechanics, these modes are not stationary: part of the field leaks through the horizon and, as we shall see, their frequency is never real, except at the threshold of superradiance.
+In all cases, a confined mode is defined by a homogeneous boundary condition at each end of the interval: confined modes exist only for particular values of $\omega$, which form the spectrum that we want to study.
+
+\begin{tprop}{frequencies of the confined modes}{sup:confined}
+Let $0\leq a<m$ and let $\Phi = \mathrm{e}^{-\mathrm{i}\omega t} \mathrm{e}^{\mathrm{i}\mm\ph} R(r) S(\th)$ be a confined mode, of type (a) or (b), of the scalar field of mass parameter $\mu_{\rm s}\geq 0$ on the Kerr spacetime.
+\begin{enumerate}
+\item If the mode is unstable ($\mathrm{Im}\,\omega>0$), then $a\mm\neq 0$,
+\be \label{e:sup:confined_band}
+    \encadre{ 0 < \frac{\mathrm{Re}\,\omega}{\mm} < \Omega_{\Hor} } \qand \encadre{ |\omega| < |\mm| \, \Omega_{\Hor} } .
+\ee
+In particular, the real part of the frequency of an unstable confined mode lies in the superradiant band: \emph{the only instabilities that a mirror or a mass can trigger are superradiant instabilities}.
+\item If $\omega$ is real, then $\omega = \mm\Omega_{\Hor}$ (and $a\mm\neq 0$, since $\omega\neq 0$).
+\end{enumerate}
+Consequently, the Schwarzschild black hole has no confined mode with $\mathrm{Im}\,\omega\geq 0$, and neither have the axisymmetric perturbations ($\mm=0$) of the Kerr black hole;
+for $a\mm\neq 0$, every confined mode whose frequency obeys $\mathrm{Re}\,\omega/\mm\leq 0$ or $\mathrm{Re}\,\omega/\mm>\Omega_{\Hor}$ is damped ($\mathrm{Im}\,\omega<0$).
+\end{tprop}
+\begin{proof}
+Let us set $\omega = \omega_{\rm R} + \mathrm{i}\omega_{\rm I}$ and $R = c_{\Hor} R^{\Hor,{\rm in}}$ with $c_{\Hor}\neq 0$, and let us introduce the polynomial
+\be \label{e:sup:def_Xi}
+    \Xi(r) := (r^2+a^2)^2 - a^2\Delta = r^4 + a^2 r^2 + 2ma^2 r ,
+\ee
+which is increasing for $r>0$ and takes the value $\Xi(r_+) = (r_+^2+a^2)^2 = (2mr_+)^2$ at the horizon.
+
+\emph{1. Boundary terms.} Let $\omega_{\rm I}>0$. By (\ref{e:sup:R_H_in_massive}) and (\ref{e:sup:Im_q}), $|R|^2 = |c_{\Hor}|^2 ( r-r_+ )^{2\,\mathrm{Im}\,q} |h_1|^2$ with $\mathrm{Im}\,q>0$, and $R' = O( ( r-r_+ )^{\mathrm{Im}\,q-1} )$: hence $R\to 0$ and $\Delta \bar{R} R'\to 0$ when $r\to r_+$, while $|R|^2/\Delta$ and $\Delta |R'|^2$ are $O( ( r-r_+ )^{2\,\mathrm{Im}\,q-1} )$, hence integrable at $r_+$.
+At the other end, $\Delta\bar{R}R'$ tends to zero in case (a), by the exponential decay of $R$ and $R'$, and it vanishes at $r_0$ in case (b). All the integrals below converge and the integrations by parts produce no boundary term.
+
+\emph{First identity.} Multiplying (\ref{e:sup:radial_massive}) by $\bar\omega\bar{R}$ and integrating by parts over $(r_+,r_{\rm max})$, we get
+\[
+    - \bar\omega \int_{r_+}^{r_{\rm max}} \Delta \, |R'|^2 \, \D r + \int_{r_+}^{r_{\rm max}} \bar\omega \left( \frac{K^2}{\Delta} - \lambda - \mu_{\rm s}^2 r^2 \right) |R|^2 \, \D r = 0 .
+\]
+The imaginary part is evaluated as in Sec.~\ref{s:sup:direct_energy}: $\mathrm{Im} ( \bar\omega K^2 ) = [ (r^2+a^2)^2 |\omega|^2 - a^2\mm^2 ] \, \omega_{\rm I}$, $\mathrm{Im} ( \bar\omega\lambda ) = \mathrm{Im} ( A\bar\omega ) + a^2|\omega|^2 \omega_{\rm I}$ and $\mathrm{Im} ( - \bar\omega\mu_{\rm s}^2 r^2 ) = \mu_{\rm s}^2 r^2 \omega_{\rm I}$. Hence
+\be \label{e:sup:confined_I1}
+    \begin{split}
+    & \omega_{\rm I} \int_{r_+}^{r_{\rm max}} \left\{ \Delta \, |R'|^2 + \left[ \frac{\Xi(r) \, |\omega|^2 - a^2\mm^2}{\Delta} + \mu_{\rm s}^2 r^2 \right] |R|^2 \right\} \D r \\
+    & \qquad - \mathrm{Im} ( A\bar\omega ) \int_{r_+}^{r_{\rm max}} |R|^2 \, \D r = 0 .
+    \end{split}
+\ee
+This is the identity (\ref{e:sup:direct_energy}), on the interval $(r_+,r_{\rm max})$ and with the additional term $\mu_{\rm s}^2 r^2$, which is non-negative. By Lemma~\ref{p:sup:angular_massive}, $- \mathrm{Im} ( A\bar\omega ) \geq 0$.
+Suppose that $|\omega|\geq|\mm|\Omega_{\Hor}$. Then, for $r>r_+$, $\Xi(r) |\omega|^2 - a^2\mm^2 > (2mr_+)^2 |\omega|^2 - a^2\mm^2 = (2mr_+)^2 ( |\omega|^2 - \mm^2\Omega_{\Hor}^2 ) \geq 0$, so that all the terms of (\ref{e:sup:confined_I1}) are non-negative; they must vanish and, in particular, $R' = 0$ on $(r_+,r_{\rm max})$.
+$R$ is then a constant, which is zero since $R\to 0$ at $r_+$: a contradiction. Therefore $|\omega|<|\mm|\Omega_{\Hor}$, which requires $a\mm\neq 0$.
+
+\emph{Second identity.} Let us now multiply (\ref{e:sup:radial_massive}) by $\bar{R}$ alone. The integration by parts gives $- \int \Delta |R'|^2 \, \D r + \int ( K^2/\Delta - \lambda - \mu_{\rm s}^2 r^2 ) |R|^2 \, \D r = 0$, whose imaginary part is
+\be \label{e:sup:confined_I2_raw}
+    \int_{r_+}^{r_{\rm max}} \left( \frac{\mathrm{Im} ( K^2 )}{\Delta} - \mathrm{Im}\,\lambda \right) |R|^2 \, \D r = 0 .
+\ee
+Now $\mathrm{Im} ( K^2 ) = 2 \, \mathrm{Re}\,K \; \mathrm{Im}\,K = 2 \omega_{\rm I} \, (r^2+a^2) \, [ (r^2+a^2) \, \omega_{\rm R} - a\mm ]$ and, by (\ref{e:sup:Im_A}) and $\langle\cos^2\th\rangle = 1 - \langle\sin^2\th\rangle$,
+\[
+    \mathrm{Im}\,\lambda = \mathrm{Im}\,A + 2a^2 \omega_{\rm R}\omega_{\rm I} - 2a\mm \, \omega_{\rm I} = 2\omega_{\rm I} \left[ a^2 \omega_{\rm R} \, \langle\sin^2\th\rangle - a\mm \right] .
+\]
+Therefore
+\be \label{e:sup:Im_potential}
+    \mathrm{Im} \left( \frac{K^2}{\Delta} - \lambda - \mu_{\rm s}^2 r^2 \right) = 2 \, \omega_{\rm I} \; \mathfrak{e}(r) , \qquad \encadre{ \mathfrak{e}(r) := \omega_{\rm R} \left[ \frac{(r^2+a^2)^2}{\Delta} - a^2 \langle\sin^2\th\rangle \right] - \frac{2m a\mm \, r}{\Delta} } ,
+\ee
+where we have used $(r^2+a^2)/\Delta - 1 = 2mr/\Delta$. Since $\omega_{\rm I}\neq 0$, (\ref{e:sup:confined_I2_raw}) is equivalent to $\int \mathfrak{e} \, |R|^2 \, \D r = 0$, i.e. to
+\be \label{e:sup:confined_I2}
+    \encadre{ \omega_{\rm R} \int_{r_+}^{r_{\rm max}} \left[ \frac{(r^2+a^2)^2}{\Delta} - a^2 \langle\sin^2\th\rangle \right] |R|^2 \, \D r = a\mm \int_{r_+}^{r_{\rm max}} \frac{2mr}{\Delta} \, |R|^2 \, \D r } .
+\ee
+Since $\langle\sin^2\th\rangle\leq 1$, the bracket of the left-hand side is not smaller than $\Xi(r)/\Delta$, which is positive: the two integrals of (\ref{e:sup:confined_I2}) are positive. As $a\mm\neq 0$, we conclude that $\omega_{\rm R}\neq 0$, that $\omega_{\rm R}$ has the sign of $\mm$ (recall that $a>0$) and that
+\[
+    \frac{\omega_{\rm R}}{\mm} \leq a \, \frac{\int_{r_+}^{r_{\rm max}} ( 2mr/\Delta ) \, |R|^2 \, \D r}{\int_{r_+}^{r_{\rm max}} ( \Xi(r)/\Delta ) \, |R|^2 \, \D r} .
+\]
+Finally, $2mr/\Delta = ( 2mr/\Xi ) \times ( \Xi/\Delta )$ and, by (\ref{e:sup:def_Xi}), $2mr/\Xi(r) = 2m/( r^3 + a^2 r + 2ma^2 )$ is a decreasing function of $r$, equal to $2mr_+/(2mr_+)^2 = 1/(2mr_+)$ at $r_+$.
+Hence $2mr/\Delta < ( 2mr_+ )^{-1} \, \Xi/\Delta$ for $r>r_+$ and $\omega_{\rm R}/\mm < a/(2mr_+) = \Omega_{\Hor}$.
+
+\emph{2.} Let $\omega$ be real. Then $A$ and $\lambda$ are real (Lemma~\ref{p:sup:angular_massive}), the coefficient of $R$ in (\ref{e:sup:radial_massive}) is real and
+\be \label{e:sup:current}
+    \derd{}{r} \left[ \Delta \; \mathrm{Im} \left( \bar{R} \, \derd{R}{r} \right) \right] = \mathrm{Im} \left[ \bar{R} \, \derd{}{r} \left( \Delta \derd{R}{r} \right) \right] = - \, \mathrm{Im} \left( \frac{K^2}{\Delta} - \lambda - \mu_{\rm s}^2 r^2 \right) |R|^2 = 0 :
+\ee
+$\Delta \, \mathrm{Im} ( \bar{R} R' )$ is a constant on $(r_+,r_{\rm max})$. This constant is zero, since $\Delta\bar{R}R'\to 0$ at $r_{\rm max}$ [in case (a), $|\omega|<\mu_{\rm s}$ and $R$, $R'$ decay exponentially; in case (b), $\bar{R}R'$ vanishes at $r_0$].
+On the other hand, suppose that $\omega\neq\mm\Omega_{\Hor}$, i.e. that $q$ is real and non-zero. By (\ref{e:sup:R_H_in_massive}), $R' = [ - \mathrm{i}q/( r-r_+ ) + h_1'/h_1 ] R$ and $|R|^2 = |c_{\Hor}|^2 |h_1|^2$, so that, when $r\to r_+$,
+\be \label{e:sup:current_H}
+    \Delta \; \mathrm{Im} \left( \bar{R} \, \derd{R}{r} \right) \longrightarrow - ( r_+-r_- ) \, q \, |c_{\Hor}|^2 = - K_+ |c_{\Hor}|^2 = - 2mr_+ \, k \, |c_{\Hor}|^2 ,
+\ee
+with $k = \omega - \mm\Omega_{\Hor}$ [Eqs.~(\ref{e:teu:def_k})-(\ref{e:teu:q_k})]. The constant being zero, $k \, |c_{\Hor}|^2 = 0$, which contradicts $k\neq 0$ and $c_{\Hor}\neq 0$. Hence $\omega = \mm\Omega_{\Hor}$.
+
+The last statements follow: for $a\mm = 0$, points 1 and 2 exclude $\mathrm{Im}\,\omega>0$ and $\mathrm{Im}\,\omega = 0$ respectively; for $a\mm\neq 0$, a confined mode with $\mathrm{Im}\,\omega\geq 0$ has $0<\mathrm{Re}\,\omega/\mm\leq\Omega_{\Hor}$.
+\end{proof}
+
+\begin{remark} \label{r:sup:confined}
+\begin{enumerate}
+\item Point~2 expresses that a mode of real frequency that is confined at the outer end has no flux of energy through the spheres $r = {\rm const}$ [the quantity $\Delta \, \mathrm{Im} ( \bar{R} R' )$ is, up to the factor $\pi\omega$, the energy flux (\ref{e:teu:flux_scalar})], while a mode regular on the horizon has a non-zero flux into the black hole, of the sign of $\omega k$ [Eq.~(\ref{e:teu:P_hole_scalar})], unless $k=0$.
+The modes of real frequency $\omega = \mm\Omega_{\Hor}$, which are not excluded, do exist for particular values of the parameters: they sit at the boundary between the stable and the unstable modes, and we shall meet them in Secs.~\ref{s:sup:mirror} and \ref{s:sup:bomb_discussion}.
+\item The second inequality (\ref{e:sup:confined_band}) is the result obtained in Sec.~\ref{s:sup:direct_energy} for the massless field without mirror, for which it was superseded by Whiting's theorem. The first one is new here and more precise in one respect: it locates $\mathrm{Re}\,\omega$ exactly in the band where the scattering is superradiant.
+\item Whiting's theorem has no analogue for the confined modes, and it could not have any: we shall see that unstable confined modes do exist, with a mirror as well as with a mass. Property~\ref{p:sup:confined} confines their frequencies to the region where the energy argument of Sec.~\ref{s:sup:direct_energy} was inconclusive.
+\item The proof of point~1 uses the hypothesis $\mathrm{Im}\,\omega>0$ in an essential way: for $\mathrm{Im}\,\omega<0$, $|R|^2/\Delta$ is not integrable at the horizon. Hence Property~\ref{p:sup:confined} does \emph{not} assert that the confined modes with $0<\mathrm{Re}\,\omega/\mm<\Omega_{\Hor}$ are unstable. This converse is suggested by the balance law of the next subsection and it is verified in all the examples that we shall compute, but we shall not prove it.
+\end{enumerate}
+\end{remark}
+
+\subsection{The growth rate from a balance law} \label{s:sup:balance}
+
+The computation of the second identity can be localized: instead of integrating up to the horizon, let us stop at an arbitrary radius.
+
+\begin{tprop}{balance law for a confined mode}{sup:balance}
+Let $\Phi$ be a confined mode of frequency $\omega = \omega_{\rm R} + \mathrm{i}\omega_{\rm I}$, with $\omega_{\rm I}$ of any sign, and let $\mathfrak{e}$ be the function (\ref{e:sup:Im_potential}). For every $r_1\in(r_+,r_{\rm max})$,
+\be \label{e:sup:balance}
+    \encadre{ 2 \, \omega_{\rm I} \int_{r_1}^{r_{\rm max}} \mathfrak{e}(r) \, |R(r)|^2 \, \D r = \left. \Delta \; \mathrm{Im} \left( \bar{R} \, \derd{R}{r} \right) \right| _{r=r_1} } .
+\ee
+\end{tprop}
+\begin{proof}
+For a complex $\omega$, the first two equalities of (\ref{e:sup:current}) still hold, and (\ref{e:sup:Im_potential}), which relies only on (\ref{e:sup:Im_A}), gives $( \Delta \, \mathrm{Im} ( \bar{R}R' ) )' = - 2\omega_{\rm I} \, \mathfrak{e} \, |R|^2$.
+Integrating between $r_1$ and $r_{\rm max}$, where $\Delta\bar{R}R'$ vanishes or tends to zero [in case (a), because $\mathrm{Re}\,\varkappa>0$, whatever the sign of $\omega_{\rm I}$], we get (\ref{e:sup:balance}).
+\end{proof}
+
+Eq.~(\ref{e:sup:balance}) has a transparent meaning. The complex field $\psi := \mathrm{e}^{-\mathrm{i}\omega t} \mathrm{e}^{\mathrm{i}\mm\ph} R S$ obeys the Klein-Gordon equation, as well as $\bar\psi$, so that the current $j^\alpha := \mathrm{Im} ( \bar\psi \, \nabla^\alpha\psi )$ is conserved: $\nabla_\alpha j^\alpha = \mathrm{Im} ( \bar\psi \, \Box_{\w{g}}\psi ) = \mu_{\rm s}^2 \, \mathrm{Im} ( |\psi|^2 ) = 0$.
+This is the current of the ``number of quanta'' of the field, or \emph{wave action}, which we met in Sec.~\ref{s:sup:condition}: the flux of $j$ through the sphere of radius $r$ is proportional to $\Delta \, \mathrm{Im} ( \bar{R}R' )$ and, for a real frequency, the latter quantity is the flux of energy (\ref{e:teu:flux_scalar}), counted positively outwards, divided by $\pi\omega$.
+Eq.~(\ref{e:sup:balance}) is the balance of this conserved quantity for a mode whose amplitude varies as $\mathrm{e}^{\omega_{\rm I}t}$: the amount contained between $r_1$ and $r_{\rm max}$, which is proportional to $\int_{r_1}^{r_{\rm max}} \mathfrak{e} \, |R|^2 \, \D r$ [the function $\mathfrak{e}$ is the average over the sphere, with the weight $|S|^2$, of $\rho^2 ( - g^{tt} \omega_{\rm R} + g^{t\ph} \mm )$, where $- \rho^2 g^{tt} = (r^2+a^2)^2/\Delta - a^2\sin^2\th$ and $\rho^2 g^{t\ph} = - 2mar/\Delta$ are the components of the inverse metric with respect to the Boyer-Lindquist coordinates, and $j^t = ( - g^{tt} \omega_{\rm R} + g^{t\ph} \mm ) \, |\psi|^2$], varies as $\mathrm{e}^{2\omega_{\rm I}t}$, and this variation is balanced by the flux through the sphere $r=r_1$, nothing crossing the outer boundary.
+
+It is not, strictly speaking, the balance of the energy. For $\omega_{\rm I}\neq 0$, the flux of energy of the real field $\mathrm{Re}\,\psi$ through the sphere of radius $r$ is proportional to $\mathrm{Im} ( \bar\omega \, \Delta \bar{R}R' )$ [for $\mm\neq 0$, the terms in $\psi^2$ and $\bar\psi^2$ of the energy-momentum tensor, proportional to $\mathrm{e}^{\pm 2\mathrm{i}\mm\ph}$, integrate to zero over the sphere, so that no average over time is needed], and the balance of energy is the identity obtained by integrating the first identity of the above proof over $(r_1,r_{\rm max})$:
+\be \label{e:sup:balance_energy}
+    \begin{split}
+    & \omega_{\rm I} \int_{r_1}^{r_{\rm max}} \left\{ \Delta \, |R'|^2 + \left[ \frac{\Xi \, |\omega|^2 - a^2\mm^2}{\Delta} + \mu_{\rm s}^2 r^2 \right] |R|^2 \right\} \D r \\
+    & \qquad - \mathrm{Im} ( A\bar\omega ) \int_{r_1}^{r_{\rm max}} |R|^2 \, \D r = \left. \mathrm{Im} \left( \bar\omega \, \Delta \, \bar{R} \, \derd{R}{r} \right) \right| _{r=r_1} .
+    \end{split}
+\ee
+Since $\mathrm{Im} ( \bar\omega \, \Delta\bar{R}R' ) = \omega_{\rm R} \, \Delta \, \mathrm{Im} ( \bar{R}R' ) - \omega_{\rm I} \, \Delta \, \mathrm{Re} ( \bar{R}R' )$, the comparison of (\ref{e:sup:balance}) and (\ref{e:sup:balance_energy}) shows that the left-hand side of (\ref{e:sup:balance_energy}) is equal to
+\be \label{e:sup:energy_action}
+    \omega_{\rm I} \left[ 2 \, \omega_{\rm R} \int_{r_1}^{r_{\rm max}} \mathfrak{e} \, |R|^2 \, \D r - \left. \Delta \; \mathrm{Re} \left( \bar{R} \, \derd{R}{r} \right) \right| _{r=r_1} \right] :
+\ee
+the energy contained between $r_1$ and $r_{\rm max}$ differs from $\omega_{\rm R}$ times the wave action by a boundary term, the two densities differing by a total derivative. This boundary term is not small in general, even for $\omega_{\rm I}\to 0$;
+but it tends to zero with $\omega_{\rm I}$ when $r_1$ approaches the horizon, where $\Delta\bar{R}R'\simeq - \mathrm{i} ( r_+-r_- ) \, q \, |c_{\Hor}|^2$ and $\mathrm{Im}\,q$ is proportional to $\omega_{\rm I}$. For a weakly unstable mode and for $r_1$ close to the horizon, which is the situation considered below, the two balances thus coincide; the first one, (\ref{e:sup:balance}), is the simplest to use.
+Note that, far from the black hole, $\mathfrak{e}\sim\omega_{\rm R} r^2$, so that $\omega_{\rm R} \, \mathfrak{e}$ is positive there, while $\mathfrak{e}\sim 2mr_+ ( 2mr_+\omega_{\rm R} - a\mm )/\Delta$ near the horizon, where $\omega_{\rm R} \, \mathfrak{e}$ is negative for a frequency in the superradiant band: we recover the negative energy density of the superradiant modes in the vicinity of the horizon (Sec.~\ref{s:sup:condition}).
+
+The balance law yields the growth rate of the modes that are \emph{weakly} unstable or damped, which is the case of all the unstable modes that we shall meet, as follows.
+Suppose that $|\omega_{\rm I}|\ll|\omega_{\rm R}|$ and choose $r_1$ close to the horizon, but not exponentially close: $|\omega_{\rm I}| \, |\ln [ ( r_1-r_+ )/m ]| \ll \kappa$, where $\kappa = (r_+-r_-)/(4mr_+)$ is the surface gravity. Then $| ( r_1-r_+ )^{2\,\mathrm{Im}\,q} - 1 | \ll 1$ and the right-hand side of (\ref{e:sup:balance}) is given, up to small relative corrections, by the limit (\ref{e:sup:current_H}) evaluated at the real frequency $\omega_{\rm R}$:
+\be \label{e:sup:balance_approx}
+    \encadre{ \omega_{\rm I} \simeq - \, \frac{m r_+ \, k \; |c_{\Hor}|^2}{\int_{r_1}^{r_{\rm max}} \mathfrak{e}(r) \, |R(r)|^2 \, \D r} } , \qquad k = \omega_{\rm R} - \mm\Omega_{\Hor} ,
+\ee
+where $c_{\Hor}$ is the amplitude of $R$ at the horizon: $R = c_{\Hor} R^{\Hor,{\rm in}}$. This relation is not rigorous as it stands (we have not controlled the corrections), but it reduces the computation of $\omega_{\rm I}$ to that of two quantities that can be evaluated on the solution of real frequency $\omega_{\rm R}$: the amplitude at the horizon and the integral of $\mathfrak{e} \, |R|^2$, which is dominated by the region where the mode is concentrated.
+Whenever this region is far from the black hole, the integral has the sign of $\omega_{\rm R}$ and
+\be \label{e:sup:sign_rule}
+    \mbox{$\omega_{\rm I}$ has the sign of $- \, \omega_{\rm R} \, k$} :
+\ee
+\emph{the mode grows iff its frequency lies in the superradiant band}. We now apply (\ref{e:sup:balance_approx}) to the two classical examples of confinement.
+
+\subsection{The black-hole bomb} \label{s:sup:mirror}
+
+Let us surround the Kerr black hole by a spherical mirror $r = r_0$, on which the massless scalar field ($\mu_{\rm s} = 0$) is required to vanish, and let us assume that the mirror is far from the black hole: $r_0\gg m$. We consider a mode $(\ell,\mm)$ with $a\mm\neq 0$ and look for the confined modes, of type (b), of frequency $\omega = \omega_{\rm R} + \mathrm{i}\omega_{\rm I}$ with $\omega_{\rm R} r_0\gg 1$ and $|\omega_{\rm I}|\ll|\omega_{\rm R}|$.
+
+\paragraph{Heuristic derivation.} For a real frequency, the solution regular on the horizon is $R_0^{\rm in}$, which behaves at large distances as $B^{\rm inc} \, \mathrm{e}^{-\mathrm{i}\omega r_*}/r + B^{\rm ref} \, \mathrm{e}^{\mathrm{i}\omega r_*}/r$ [Eq.~(\ref{e:teu:R_in}); we write $B^{\rm inc}$ and $B^{\rm ref}$ for $B_0^{\rm inc}$ and $B_0^{\rm ref}$].
+Let us assume that $B^{\rm inc}$ and $B^{\rm ref}$ extend to analytic functions of $\omega$ in a neighbourhood of the real axis and that this asymptotic form remains valid there\stated. The Dirichlet condition $R(r_0) = 0$ then reads, up to corrections of relative order $1/(\omega r_0)$,
+\be \label{e:sup:bomb_condition}
+    \mathrm{e}^{2\mathrm{i}\omega r_{0*}} = - \, \frac{B^{\rm inc}(\omega)}{B^{\rm ref}(\omega)} , \qquad r_{0*} := r_*(r_0) .
+\ee
+The modulus of the left-hand side is $\mathrm{e}^{-2\omega_{\rm I} r_{0*}}$. If $\omega_{\rm I}$ is small enough for the right-hand side to be evaluated at the real frequency $\omega_{\rm R}$, its modulus is $( 1 + Z_{\ell\mm}(\omega_{\rm R}) )^{-1/2}$, by the definition (\ref{e:sup:def_Z}) of the amplification factor. Hence
+\be \label{e:sup:bomb_rate}
+    \encadre{ \omega_{\rm I} \simeq \frac{\ln \left[ 1 + Z_{\ell\mm}(\omega_{\rm R}) \right]}{4 \, r_{0*}} } ,
+\ee
+while the argument of (\ref{e:sup:bomb_condition}) determines the real parts: $2\omega_{\rm R} r_{0*} = \arg ( - B^{\rm inc}/B^{\rm ref} ) + 2\pi N$ with $N\in\mathbb{Z}$, so that the frequencies of the successive modes are separated by approximately $\pi/r_{0*}$, as those of any cavity of length $r_{0*}$.
+The interpretation of (\ref{e:sup:bomb_rate}) is the one given by Press and Teukolsky: a wave packet takes the time $\Delta t = 2r_{0*}$ to travel from the mirror to the black hole and back, since the radial null geodesics obey $\D r_*/\D t = \pm 1$ at large distances;
+at each scattering off the black hole, its energy is multiplied by $1+Z_{\ell\mm}$ (Sec.~\ref{s:sup:packets}), i.e. its amplitude by $( 1+Z_{\ell\mm} )^{1/2}$, and the mirror reflects it without loss. The amplitude thus grows as $\mathrm{e}^{\omega_{\rm I}t}$ with $\mathrm{e}^{2\omega_{\rm I}r_{0*}} = ( 1+Z_{\ell\mm} )^{1/2}$.
+In particular, \emph{the mode is unstable iff $Z_{\ell\mm}(\omega_{\rm R})>0$, i.e. iff $0<\omega_{\rm R}/\mm<\Omega_{\Hor}$} (Property~\ref{p:sup:Z_properties}), in agreement with Property~\ref{p:sup:confined} (necessary condition) and with the rule (\ref{e:sup:sign_rule}).
+
+\paragraph{Comparison with the balance law.} Let us evaluate (\ref{e:sup:balance_approx}) for $R = R_0^{\rm in}$ at the real frequency $\omega_{\rm R}$, for which $|c_{\Hor}| = 1$ [by (\ref{e:teu:R_in}), $R_0^{\rm in}\sim\mathrm{e}^{-\mathrm{i}kr_*}$ at the horizon, which is $R^{\Hor,{\rm in}}$ up to a factor of modulus one].
+For $r\gg m$, since $\D r_*/\D r = (r^2+a^2)/\Delta$,
+\begin{align*}
+    \mathfrak{e} & \simeq \omega_{\rm R} \, \frac{(r^2+a^2)^2}{\Delta} = \omega_{\rm R} \, (r^2+a^2) \, \derd{r_*}{r} \simeq \omega_{\rm R} \, r^2 \, \derd{r_*}{r} , \\
+    r^2 |R|^2 & \simeq |B^{\rm inc}|^2 + |B^{\rm ref}|^2 + 2 \, \mathrm{Re} \left( B^{\rm inc} \, \overline{B^{\rm ref}} \, \mathrm{e}^{-2\mathrm{i}\omega_{\rm R}r_*} \right) ;
+\end{align*}
+the last term oscillates and its integral with respect to $r_*$ remains bounded when $r_0\to+\infty$, so that
+$\int_{r_1}^{r_0} \mathfrak{e} \, |R|^2 \, \D r \simeq \omega_{\rm R} \, ( |B^{\rm inc}|^2 + |B^{\rm ref}|^2 ) \, r_{0*}$, up to terms that remain bounded when $r_0\to+\infty$. Now $|B^{\rm ref}|^2 = ( 1+Z_{\ell\mm} ) |B^{\rm inc}|^2$ and, by (\ref{e:sup:Z_Binc}), $- mr_+ k/\omega_{\rm R} = \frac{1}{2} Z_{\ell\mm} |B^{\rm inc}|^2$. Therefore (\ref{e:sup:balance_approx}) gives
+\be \label{e:sup:bomb_rate_balance}
+    \omega_{\rm I} \simeq \frac{Z_{\ell\mm}}{2 ( 2 + Z_{\ell\mm} ) \, r_{0*}} = \frac{1}{4r_{0*}} \left( Z_{\ell\mm} - \frac{Z_{\ell\mm}^2}{2} + \frac{Z_{\ell\mm}^3}{4} - \cdots \right) ,
+\ee
+which coincides with (\ref{e:sup:bomb_rate}), $\ln(1+Z) = Z - Z^2/2 + Z^3/3 - \cdots$, up to terms of relative order $Z_{\ell\mm}^2$.
+The two derivations, of quite different natures, are thus consistent at the order at which each of them is valid, the amplification factors of the scalar field being at most of a few thousandths.
+
+\paragraph{Numerical results.} The exact condition $R^{\Hor,{\rm in}}(r_0) = 0$ is an equation for the complex number $\omega$, which is easily solved numerically: for each $\omega$, the solution regular on the horizon is computed by the Frobenius series, continued up to $r_0$ by Taylor expansions, and the zeros are located by the secant method (Sec.~\ref{s:sup:computer}).
+We have searched in this way all the modes $\ell=\mm=1$ with $0.05\leq m\,\omega_{\rm R}\leq 0.486$ for $a = 0.99\,m$ and three positions of the mirror, $r_0/m\in\{20,40,80\}$; Table~\ref{t:sup:bomb} gives the unstable ones for the first two.
+\emph{The twenty confined modes that we have found with $\omega_{\rm R}<\Omega_{\Hor}$ are all unstable and the three ones with $\omega_{\rm R}>\Omega_{\Hor}$ are damped}; the frequencies of successive modes are separated by approximately $\pi/r_{0*}$, as expected.
+The formula (\ref{e:sup:bomb_rate}) reproduces the growth rates to within $25\,\%$ for $r_0 = 20\,m$, $17\,\%$ for $r_0 = 40\,m$ and $9\,\%$ for $r_0 = 80\,m$ (eleven unstable modes, not listed in the table), in agreement with the fact that the neglected corrections are of relative order $m/r_0$ and $1/(\omega r_0)$.
+For each $r_0$, the ratio of the exact rate to the formula decreases along the band, from a value slightly above $1$ for the modes of lowest frequency to its minimum for the mode closest to the threshold, where $Z_{11}$ varies rapidly with the frequency.
+The largest growth rates are obtained for the modes whose frequency is close to that of the maximum of $Z_{11}$, located at $m\omega\simeq 0.38$ for this value of $a$ (Table~\ref{t:sup:Z_scalar}).
+In order of magnitude, $\omega_{\rm I}\sim 10^{-3}/r_0$: the amplitude is multiplied by $\mathrm{e}$ after $2/\ln(1+Z_{11})$ round trips, i.e. several hundred of them at best. In terms of the light-crossing time of the cavity, this is slow; but the growth is exponential, and for a mirror at $r_0 = 20\,m$ around a black hole of ten solar masses, for which $m = 4.9\times 10^{-5}\;{\rm s}$, the $\mathrm{e}$-folding time $1/\omega_{\rm I}$ is of a couple of seconds only. Hence the name of the device.
+
+\begin{table}
+\centerline{\begin{tabular}{ccccc}
+\hline
+$r_0/m$ & $m \, \omega_{\rm R}$ & $Z_{11}(\omega_{\rm R})$ (\%) & $m \, \omega_{\rm I}$ & ratio \\
+\hline
+\input{gen/sup_bomb_table}
+\end{tabular}}
+\caption[]{\label{t:sup:bomb} \footnotesize
+Unstable modes $\ell=\mm=1$ of the massless scalar field around a Kerr black hole with $a = 0.99\,m$ ($m\Omega_{\Hor} = 0.4338$) enclosed in a spherical mirror of radius $r_0$, with the Dirichlet condition (these are all the unstable modes $\ell=\mm=1$ for these two radii: the first line of each block is the fundamental mode of the cavity). The fourth column is the result of the numerical solution of $R^{\Hor,{\rm in}}(r_0) = 0$; the third one is the amplification factor at the real frequency $\omega_{\rm R}$, computed as in Sec.~\ref{s:sup:scalar};
+the last column is the ratio of $\omega_{\rm I}$ to the prediction (\ref{e:sup:bomb_rate}).}
+\end{table}
+
+\paragraph{Critical radii.} The frequencies of the confined modes, being the zeros of a function of $\omega$ that is analytic in a neighbourhood of the closed upper half-plane (see below), depend continuously on $r_0$. By Property~\ref{p:sup:confined}, a mode can therefore pass from the damped side to the unstable side, when $r_0$ varies, only through a real frequency, which is necessarily the threshold frequency $\omega_{\rm th} := \mm\Omega_{\Hor}$.
+[The frequency $\omega = 0$, which is excluded from Definition~\ref{d:sup:confined}, cannot be crossed either: for $\omega = 0$ and $a\mm\neq 0$, $q = - a\mm/(r_+-r_-)$ is real and non-zero, and the argument of point~2 of Property~\ref{p:sup:confined} applies without change.]
+At this frequency, $q = 0$ and $R^{\Hor,{\rm in}} = h_1$ is a real analytic function of $r$ (the radial equation and the normalization $h_1(r_+) = 1$ being real), which we denote by $R_{\rm th}$; a confined mode of frequency $\omega_{\rm th}$ exists, for the Dirichlet condition, iff $r_0$ is one of the zeros of $R_{\rm th}$. What happens at such a zero can be analysed completely.
+
+\begin{tprop}{crossing of the threshold}{sup:crossing}
+Let $0<a<m$, $\mm\neq 0$, $\ell\geq|\mm|$ and $\mu_{\rm s} = 0$, and let $r_{\rm c}>r_+$ be a zero of $R_{\rm th}$, the solution regular on the horizon of the radial equation for $\omega = \omega_{\rm th} = \mm\Omega_{\Hor}$ and $A = {}_{0}A_{\ell\mm}(a\omega_{\rm th})$.
+Then, for $r_0$ in a neighbourhood of $r_{\rm c}$, the scalar field enclosed in a mirror of radius $r_0$ with the Dirichlet condition has a confined mode $(\ell,\mm)$ whose frequency $\omega(r_0)$ is a differentiable function of $r_0$ with $\omega(r_{\rm c}) = \omega_{\rm th}$, this mode being the only one in a neighbourhood of $\omega_{\rm th}$, and
+\be \label{e:sup:crossing}
+    \encadre{ \left. \derd{\omega}{r_0} \right| _{r_0 = r_{\rm c}} = - \, \frac{\Delta(r_{\rm c}) \, [ R_{\rm th}'(r_{\rm c}) ]^2}{\mathcal{J} + 2\mathrm{i} m r_+} } , \qquad \mathcal{J} := 2 \int_{r_+}^{r_{\rm c}} \mathfrak{e}_{\rm th}(r) \, [ R_{\rm th}(r) ]^2 \, \D r ,
+\ee
+where $\mathfrak{e}_{\rm th}$ is the function (\ref{e:sup:Im_potential}) for $\omega = \omega_{\rm th}$:
+\be \label{e:sup:e_th}
+    \mathfrak{e}_{\rm th}(r) = \omega_{\rm th} \left[ \frac{(r+r_+)(r^2+a^2)}{r-r_-} + 2mr_+ - a^2 \langle\sin^2\th\rangle \right] .
+\ee
+The bracket is positive, so that $\mathcal{J}$ has the sign of $\mm$ and
+\be \label{e:sup:crossing_sign}
+    \encadre{ \mathrm{Im} \left. \derd{\omega}{r_0} \right| _{r_{\rm c}} > 0 } \qand \left. \derd{}{r_0} \left( \frac{\mathrm{Re}\,\omega}{\mm} \right) \right| _{r_{\rm c}} < 0 :
+\ee
+when $r_0$ increases through $r_{\rm c}$, the mode passes from damped, with $\mathrm{Re}\,\omega/\mm>\Omega_{\Hor}$, to unstable, with $\mathrm{Re}\,\omega/\mm<\Omega_{\Hor}$.
+\end{tprop}
+\begin{proof}
+We use two facts: (i) the eigenvalue ${}_{0}A_{\ell\mm}(a\omega)$ of the angular equation extends to an analytic function of $\omega$ in a neighbourhood of the real axis (Sec.~\ref{s:teu:spheroidal}: it is a real analytic function of the real variable $c = a\omega$\stated), with, by (\ref{e:teu:dA_dc}) for $s=0$, $\D A/\D\omega = - 2a^2\omega \, \langle\cos^2\th\rangle$ for real $\omega$;
+(ii) for this choice of $A$ and for each $r>r_+$, the solution $R^{\Hor,{\rm in}}(r;\omega) = ( r-r_+ )^{-\mathrm{i}q} h_1(r;\omega)$ and its derivative with respect to $r$ are analytic functions of $\omega$ in a neighbourhood of the real axis.
+Indeed, for $|r-r_+|<r_+-r_-$, this is Lemma~\ref{p:ode:Frobenius_param}, whose hypothesis reads here $n ( n - 2\mathrm{i}q ) \neq 0$ for all integers $n\geq 1$ and holds as long as $2\mathrm{i}q$ is not a positive integer;
+the property then extends to all $r>r_+$, the radial equation being regular there, with coefficients analytic in $\omega$ (analytic dependence of the solutions of a linear equation on a parameter, Sec.~\ref{s:ode:basics}).
+We denote by a dot the derivative with respect to $\omega$ and we write $R$ for $R^{\Hor,{\rm in}}$ and $U := K^2/\Delta - \lambda$ for the coefficient of the radial equation, $( \Delta R' )' + U R = 0$.
+
+\emph{Derivative of the potential.} By (i), $\dot\lambda = \dot{A} + 2a^2\omega - 2a\mm = 2a^2\omega \, \langle\sin^2\th\rangle - 2a\mm$ for real $\omega$, so that $\dot{U} = 2K (r^2+a^2)/\Delta - \dot\lambda = 2 \, \mathfrak{e}$, where $\mathfrak{e}$ is the function (\ref{e:sup:Im_potential}) with $\omega_{\rm R} = \omega$.
+At $\omega = \omega_{\rm th}$, we have $a\mm = 2mr_+\omega_{\rm th}$ and $2mr_+ = r_+^2+a^2$, hence $K = \omega_{\rm th} ( r^2 - r_+^2 )$, $K (r^2+a^2)/\Delta = \omega_{\rm th} (r+r_+)(r^2+a^2)/(r-r_-)$ and $\dot\lambda = 2\omega_{\rm th} ( a^2 \langle\sin^2\th\rangle - 2mr_+ )$: this gives (\ref{e:sup:e_th}).
+The bracket of (\ref{e:sup:e_th}) is positive for $r>r_+$, since its first term is positive and $2mr_+ = r_+^2+a^2 > a^2 \geq a^2 \langle\sin^2\th\rangle$; moreover, $\mathfrak{e}_{\rm th}$ is bounded at $r_+$.
+
+\emph{An identity.} Differentiating the radial equation with respect to $\omega$, we get $( \Delta\dot{R}' )' + U\dot{R} + \dot{U}R = 0$. Hence
+\[
+    \derd{}{r} \left[ \Delta \left( R \, \dot{R}' - \dot{R} \, R' \right) \right] = R \, ( \Delta\dot{R}' )' - \dot{R} \, ( \Delta R' )' = - \dot{U} \, R^2 .
+\]
+Let us integrate this relation between $r_+$ and $r_{\rm c}$, at $\omega = \omega_{\rm th}$, where $R = R_{\rm th}$. At $r_{\rm c}$, $R = 0$ and the bracket is $- \Delta(r_{\rm c}) \, \dot{R}(r_{\rm c}) \, R_{\rm th}'(r_{\rm c})$.
+Near $r_+$, $\dot{R} = - \mathrm{i}\dot{q} \, \ln( r-r_+ ) \, R + ( r-r_+ )^{-\mathrm{i}q} \dot{h}_1$ with $\dot{q} = 2mr_+/(r_+-r_-)$; at $\omega_{\rm th}$, where $q=0$ and $R = h_1$, this gives $\dot{R}' = - \mathrm{i}\dot{q} \, h_1/( r-r_+ ) + O( \ln( r-r_+ ) )$ and $\dot{R} = O( \ln( r-r_+ ) )$, so that, since $\Delta\sim ( r_+-r_- )( r-r_+ )$ and $h_1(r_+) = 1$,
+\[
+    \Delta \left( R \, \dot{R}' - \dot{R} \, R' \right) \longrightarrow - \mathrm{i} \, ( r_+-r_- ) \, \dot{q} = - 2\mathrm{i}mr_+ \qquad ( r\to r_+ ) .
+\]
+Therefore $- \Delta(r_{\rm c}) \, \dot{R}(r_{\rm c}) \, R_{\rm th}'(r_{\rm c}) + 2\mathrm{i}mr_+ = - \int_{r_+}^{r_{\rm c}} \dot{U} R_{\rm th}^2 \, \D r = - \mathcal{J}$, i.e.
+\be \label{e:sup:dR_domega}
+    \Delta(r_{\rm c}) \; R_{\rm th}'(r_{\rm c}) \; \dot{R}(r_{\rm c};\omega_{\rm th}) = \mathcal{J} + 2\mathrm{i}mr_+ .
+\ee
+\emph{Conclusion.} The frequencies of the confined modes $(\ell,\mm)$ for the Dirichlet condition at $r_0$ are the solutions of $F(r_0,\omega) := R(r_0;\omega) = 0$, and $F(r_{\rm c},\omega_{\rm th}) = 0$.
+The function $R_{\rm th}$ is real, hence $\mathcal{J}$ is real and the right-hand side of (\ref{e:sup:dR_domega}) does not vanish: $\partial F/\partial\omega = \dot{R}(r_{\rm c};\omega_{\rm th}) \neq 0$ [and $R_{\rm th}'(r_{\rm c}) \neq 0$, as for any zero of a non-zero solution of a linear equation of second order].
+By the implicit function theorem for a function analytic in $\omega$, the equation $F(r_0,\omega) = 0$ has, for $r_0$ close to $r_{\rm c}$, a unique solution $\omega(r_0)$ close to $\omega_{\rm th}$; it is differentiable and $\D\omega/\D r_0 = - ( \partial F/\partial r_0 )/( \partial F/\partial\omega ) = - R_{\rm th}'(r_{\rm c})/\dot{R}(r_{\rm c};\omega_{\rm th})$, which is (\ref{e:sup:crossing}) by (\ref{e:sup:dR_domega}).
+Finally, since $\mathcal{J}$ is real,
+\[
+    \left. \derd{\omega}{r_0} \right| _{r_{\rm c}} = - \, \frac{\Delta(r_{\rm c}) \, [ R_{\rm th}'(r_{\rm c}) ]^2 \, ( \mathcal{J} - 2\mathrm{i}mr_+ )}{\mathcal{J}^2 + 4m^2r_+^2} :
+\]
+the imaginary part is positive, and the real part has the sign of $-\mathcal{J}$, i.e. of $-\omega_{\rm th}$, i.e. of $-\mm$.
+\end{proof}
+
+The point of this result is that the direction of the crossing is universal: \emph{each time the radius of the mirror increases through a zero of $R_{\rm th}$, one more mode $(\ell,\mm)$ becomes unstable, and no mode can become stable again}, a real frequency being possible only at such a zero. Together with Property~\ref{p:sup:confined}, it leads to a complete count of the unstable modes.
+
+\begin{tprop}{number of unstable modes of the black-hole bomb}{sup:count}
+Let $0<a<m$, $\mm\neq 0$, $\ell\geq|\mm|$ and $\mu_{\rm s} = 0$, and assume that the angular eigenvalue ${}_{0}A_{\ell\mm}(a\omega)$ extends to an analytic function of $\omega$ in a neighbourhood of the closed half-disc $\mathsf{D} := \{ \omega\in\mathbb{C} , \ \mathrm{Im}\,\omega\geq 0 , \ |\omega|\leq|\mm|\Omega_{\Hor} \}$.
+Then, for every $r_0>r_+$ that is not a zero of $R_{\rm th}$, the number of unstable confined modes $(\ell,\mm)$ of the massless scalar field enclosed in a mirror of radius $r_0$ with the Dirichlet condition, counted with their multiplicities as zeros of $\omega\mapsto R^{\Hor,{\rm in}}(r_0;\omega)$, is equal to the number of zeros of $R_{\rm th}$ in the interval $(r_+,r_0)$.
+In particular, there is no unstable mode $(\ell,\mm)$ iff $r_0$ is smaller than the first zero $r_{\rm c}^{(1)}$ of $R_{\rm th}$.
+\end{tprop}
+\begin{proof}
+Let $F(r_0,\omega) := R^{\Hor,{\rm in}}(r_0;\omega)$, the separation constant being computed with the analytic continuation of ${}_{0}A_{\ell\mm}$. On $\mathsf{D}$, $\mathrm{Im}\,q\geq 0$, so that $2\mathrm{i}q$ is never a positive integer: as in point (ii) of the preceding proof, $F$ is an analytic function of $\omega$ in a neighbourhood of $\mathsf{D}$, continuous in $(r_0,\omega)$; moreover, by analytic continuation, the corresponding solution of the angular equation remains regular on the sphere.
+By point~1 of Property~\ref{p:sup:confined}, all the zeros of $F(r_0,\cdot)$ with $\mathrm{Im}\,\omega>0$ lie in the interior of $\mathsf{D}$, and none on the arc $|\omega| = |\mm|\Omega_{\Hor}$; by point~2, and by the above remark on $\omega = 0$, the only possible zero on the real axis is $\omega_{\rm th}$, and it is a zero iff $R_{\rm th}(r_0) = 0$.
+Let $N(r_0)$ be the number of zeros of $F(r_0,\cdot)$ in the interior of $\mathsf{D}$, counted with multiplicities: it is the number of unstable modes, and, when $r_0$ is not a zero of $R_{\rm th}$, it is given by the argument principle,
+\[
+    N(r_0) = \frac{1}{2\mathrm{i}\pi} \oint_{\partial\mathsf{D}} \frac{\partial F/\partial\omega}{F} \, \D\omega ,
+\]
+since $F$ does not vanish on the boundary $\partial\mathsf{D}$. The integrand being continuous in $r_0$ ($\partial F/\partial\omega$ is continuous in $(r_0,\omega)$, by Cauchy's formula), $N$ is a continuous function with integer values, hence a constant, on each interval that contains no zero of $R_{\rm th}$.
+\begin{itemize}
+\item \emph{Near the horizon.} By Lemma~\ref{p:ode:Frobenius_param}, $h_1(r;\omega)$ is continuous in $(r,\omega)$ for $|r-r_+|<r_+-r_-$ and $\omega$ in a neighbourhood of $\mathsf{D}$, with $h_1(r_+;\omega) = 1$. The set $\mathsf{D}$ being compact, there exists $\delta>0$ such that $|h_1(r;\omega) - 1|<1/2$ for $r_+<r<r_++\delta$ and $\omega\in\mathsf{D}$: for these values of $r_0$, $F = ( r_0-r_+ )^{-\mathrm{i}q} h_1$ has no zero in $\mathsf{D}$, i.e. $N = 0$. Hence $N = 0$ on $( r_+, r_{\rm c}^{(1)} )$.
+\item \emph{At a zero $r_{\rm c}$ of $R_{\rm th}$.} The zeros of $R_{\rm th}$ are isolated. For $r_0$ close to $r_{\rm c}$, the zeros of $F(r_0,\cdot)$ in $\mathsf{D}$ that are not close to $\omega_{\rm th}$ remain in the interior of $\mathsf{D}$ and their number does not change (argument principle on the boundary of $\mathsf{D}$ deprived of a small disc centred at $\omega_{\rm th}$).
+By Property~\ref{p:sup:crossing}, $F(r_0,\cdot)$ has exactly one zero in this small disc; it lies in the half-plane $\mathrm{Im}\,\omega<0$ for $r_0<r_{\rm c}$ and in the half-plane $\mathrm{Im}\,\omega>0$, hence in the interior of $\mathsf{D}$, for $r_0>r_{\rm c}$. Therefore $N$ increases by exactly one unit when $r_0$ crosses $r_{\rm c}$.
+\end{itemize}
+The two points give the result.
+\end{proof}
+The hypothesis on the angular eigenvalue is a statement about the absence of branch points of ${}_{0}A_{\ell\mm}$ in the disc $|c|\leq|\mm| \, a\,\Omega_{\Hor} < |\mm|/2$ of the complex plane of $c = a\omega$. It is expected to hold for the moderate values of $|\mm|$, the perturbation $c^2\cos^2\th$ of the angular operator being then small compared with the distance, $4\ell+6$ at $c=0$, between ${}_{0}A_{\ell\mm}$ and the nearest eigenvalue of the same parity\stated; we have not tried to determine its exact range of validity.
+
+For $a = 0.99\,m$ and $\ell=\mm=1$, the first zeros of $R_{\rm th}$ are, numerically,
+\be \label{e:sup:critical_radius}
+    r_{\rm c}^{(1)} = 6.561 \, m , \qquad r_{\rm c}^{(2)} = 12.63 \, m , \qquad r_{\rm c}^{(3)} = 19.10 \, m ,
+\ee
+and $R_{\rm th}$ has $3$, $6$ and $11$ zeros smaller than $20\,m$, $40\,m$ and $80\,m$ respectively: these are precisely the numbers of unstable modes that we have found for these three positions of the mirror, as it should.
+At the three radii (\ref{e:sup:critical_radius}), the formula (\ref{e:sup:crossing}) gives $m^2 \, \D\omega/\D r_0 = -0.03225 + 1.619\times 10^{-4}\,\mathrm{i}$, $-0.01986 + 6.748\times 10^{-5}\,\mathrm{i}$ and $-0.01464 + 3.822\times 10^{-5}\,\mathrm{i}$, in agreement with the centred finite differences of the numerically computed frequencies, to a relative accuracy better than $10^{-8}$; we have also checked that the fundamental mode of the cavity is damped for $r_0 = 6.2\,m$ and unstable for $r_0 = 6.9\,m$.
+Thus \emph{the mirror must be placed beyond a critical radius}, $r_{\rm c}^{(1)}$, for the mode $(\ell,\mm)$ to be unstable.
+This is natural: the lowest frequency of a cavity is inversely proportional to its size, and it must be smaller than $\mm\Omega_{\Hor}$. Accordingly, the first critical radius increases when the rotation slows down, $r_{\rm c}^{(1)}/m = 5.257$, $6.561$, $10.98$ and $18.89$ for $a/m = 0.999$, $0.99$, $0.9$ and $0.7$ respectively ($\ell=\mm=1$), and, in the example that we have computed, it decreases when $\mm$ increases: $r_{\rm c}^{(1)} = 3.325\,m$ for $\ell=\mm=2$ and $a = 0.99\,m$.
+
+All our numerical examples use the Dirichlet condition. For the Neumann condition, Property~\ref{p:sup:confined} applies as well; the analogue of Property~\ref{p:sup:crossing} is obtained in the same way at a zero $r_{\rm c}$ of $R_{\rm th}'$: the identity of the above proof gives $\Delta(r_{\rm c}) \, R_{\rm th}(r_{\rm c}) \, \dot{R}'(r_{\rm c}) = - ( \mathcal{J} + 2\mathrm{i}mr_+ )$, the radial equation gives $R_{\rm th}''(r_{\rm c}) = - U(r_{\rm c}) R_{\rm th}(r_{\rm c})/\Delta(r_{\rm c})$, and $\D\omega/\D r_0 = - R_{\rm th}''/\dot{R}' = - U(r_{\rm c}) \, [ R_{\rm th}(r_{\rm c}) ]^2/( \mathcal{J} + 2\mathrm{i}mr_+ )$.
+The crossing then goes from damped to unstable, when $r_0$ increases, iff $U(r_{\rm c})>0$; we have not explored this case numerically.
+
+\paragraph{Fate of the bomb.} The exponential growth cannot last: the energy and the angular momentum of the field are taken from the black hole, in the ratio $\delta J/\delta M = \mm/\omega_{\rm R} =: 1/\Omega$ [Eq.~(\ref{e:teu:flux_scalar})], with $0<\Omega<\Omega_{\Hor}$.
+Let us admit that the black hole evolves through a sequence of Kerr solutions, of mass $m + \delta M$ and angular momentum $J + \delta J$, with $J = am$\stated. Writing $\Omega_{\Hor} = J/[ 2m^3 ( 1 + \mathsf{s} ) ]$ with $\mathsf{s} := ( 1 - J^2/m^4 )^{1/2} = ( 1 - a^2/m^2 )^{1/2}$, an elementary computation gives
+\be \label{e:sup:spin_down}
+    \frac{\delta\Omega_{\Hor}}{\Omega_{\Hor}} = \frac{1}{\mathsf{s}} \left[ \frac{\delta J}{J} - ( 2+\mathsf{s} ) \, \frac{\delta M}{m} \right] = \frac{1}{\mathsf{s}} \left[ \frac{m}{\Omega J} - 2 - \mathsf{s} \right] \frac{\delta M}{m} ,
+\ee
+and $m/(\Omega J) > m/(\Omega_{\Hor} J) = 2 ( 1+\mathsf{s} ) \, m^2/a^2 \geq 2 ( 1+\mathsf{s} ) > 2 + \mathsf{s}$: since $\delta M<0$, $\Omega_{\Hor}$ decreases, although the mass decreases too.
+The black hole is spun down, and the growth of the mode under consideration stops when $\Omega_{\Hor}$ reaches $\omega_{\rm R}/\mm$: the mode is then a confined mode of real frequency, of the kind allowed by point~2 of Property~\ref{p:sup:confined}.
+This is not necessarily the end of the story, since modes of larger $\mm$, whose threshold frequency $\mm\Omega_{\Hor}$ is higher, may still be unstable, with much smaller growth rates.
+Describing this evolution is a nonlinear problem, beyond the scope of the perturbation theory; the linear analysis only tells us that the black hole enclosed in a mirror is unstable and suggests the nature of the long-lived configurations that the instability of a given mode leads to.
+The same mechanism operates whenever the waves are prevented from escaping to infinity, for instance for a small rotating black hole in an asymptotically anti-de Sitter spacetime, whose timelike conformal boundary acts as a mirror \stated\ (the non-rotating case has been treated in Sec.~\ref{s:cst:AdS}); we refer to Ref.~\cite{BritoCP20} for a review, and turn to the most important case, that of a massive field.
+
+\subsection{Quasi-bound states of a massive scalar field} \label{s:sup:quasibound}
+
+Let now $\mu_{\rm s}>0$, without any mirror. If $\Phi$ is a confined mode of frequency $\omega$ and azimuthal number $\mm$, its complex conjugate is a confined mode of frequency $-\bar\omega$ and azimuthal number $-\mm$, with the same growth rate $\mathrm{Im} ( -\bar\omega ) = \mathrm{Im}\,\omega$; we may therefore restrict ourselves to $\mathrm{Re}\,\omega\geq 0$, and we shall consider only the modes with $\mathrm{Re}\,\omega>0$; those with $\mm>0$ are then co-rotating with the black hole.
+We look for the quasi-bound states (Definition~\ref{d:sup:confined}) in the regime
+\be \label{e:sup:small_mass}
+    m \mu_{\rm s} \ll 1 ,
+\ee
+in which the Compton wavelength $1/\mu_{\rm s}$ of the field is much larger than the black hole; for a field describing particles of mass $m_{\rm p}$, $m\mu_{\rm s} = G M m_{\rm p}/(\hbar c)$ in conventional units, $M$ being the mass of the black hole. The method is the matching of Sec.~\ref{s:sup:low}, with a far region of a different nature.
+
+\paragraph{Far region: the gravitational atom.} Let us push one order further the expansion of the coefficients of the radial equation performed in Sec.~\ref{s:sup:confined}. From $(r^2+a^2)^2/\Delta^2 = 1 + 4m/r + 12m^2/r^2 + O(r^{-3})$, $(r^2+a^2)/\Delta^2 = 1/r^2 + O(r^{-3})$ and $r^2/\Delta = 1 + 2m/r + (4m^2-a^2)/r^2 + O(r^{-3})$, we get
+\be \label{e:sup:q_expansion}
+    \mathsf{q} = - \varkappa^2 + \frac{2\nu\varkappa}{r} - \frac{A - 4m^2 ( 3\omega^2 - \mu_{\rm s}^2 ) - a^2\varkappa^2}{r^2} + O\left( \frac{1}{r^3} \right) , \qquad p = \frac{2}{r} + \frac{2m}{r^2} + O\left( \frac{1}{r^3} \right) ,
+\ee
+where $\varkappa$ and $\nu$ are given by (\ref{e:sup:def_varkappa}). Note that the term $- 2a\mm\omega/r^2$ of $K^2/\Delta^2$ is cancelled by the term $+ 2a\mm\omega/r^2$ of $- \lambda/\Delta$, so that it is $A = \lambda + 2a\mm\omega - a^2\omega^2$, and not $\lambda$, that appears in the centrifugal term: the dragging of inertial frames manifests itself only at the order $r^{-3}$.
+For $r\gg m$ and $m\mu_{\rm s}\ll 1$, with $|\omega|$ of the order of $\mu_{\rm s}$, we neglect $2m/r^2$ in $p$ and the terms $4m^2 ( 3\omega^2 - \mu_{\rm s}^2 )$ and $a^2\varkappa^2$, which are at most of the order of $( m\mu_{\rm s} )^2$, and we replace $A$ by its value $\ell(\ell+1)$ for a vanishing spheroidicity parameter [here $a^2 ( \omega^2 - \mu_{\rm s}^2 ) = - a^2\varkappa^2$; cf. (\ref{e:teu:A_small_c})]. This leads to the \emph{far equation}
+\be \label{e:sup:far_massive}
+    \encadre{ \dderd{R}{r} + \frac{2}{r} \derd{R}{r} + \left[ - \varkappa^2 + \frac{2\nu\varkappa}{r} - \frac{\ell(\ell+1)}{r^2} \right] R = 0 } ,
+\ee
+the neglected terms being smaller than those that have been kept by a factor of the order of $m/r$ or of $( m\mu_{\rm s} )^2$.
+Eq.~(\ref{e:sup:far_massive}) is nothing but the radial Schr\"odinger equation of the hydrogen atom, $R'' + (2/r) R' + [ 2 m_{\rm e} E/\hbar^2 + 2/( a_{\rm B} r ) - \ell(\ell+1)/r^2 ] R = 0$, for the energy $E = - \hbar^2\varkappa^2/(2m_{\rm e})$ and the Bohr radius $a_{\rm B} = 1/(\nu\varkappa)$ ($m_{\rm e}$ being the mass of the electron): the term $2\nu\varkappa/r = 2m ( 2\omega^2 - \mu_{\rm s}^2 )/r$, which is $\simeq 2m\mu_{\rm s}^2/r$ for $\omega\simeq\mu_{\rm s}$, is the Newtonian potential of the black hole.
+From the elementary theory of the hydrogen atom, we know that (\ref{e:sup:far_massive}) has a solution that decays at infinity and is regular at $r=0$ iff
+\be \label{e:sup:nu_n}
+    \nu = n , \qquad n\in\{ \ell+1, \ell+2, \ldots \} ,
+\ee
+($E = - \hbar^2/(2m_{\rm e} a_{\rm B}^2 n^2)$, i.e. $\varkappa = 1/(n a_{\rm B}) = \nu\varkappa/n$), and that this solution is then, up to a constant factor,
+\be \label{e:sup:R_nl}
+    R_{n\ell}(r) := \frac{2}{n^2 r_{\rm B}^{3/2}} \sqrt{ \frac{(n-\ell-1)!}{(n+\ell)!} } \; \varrho^\ell \, \mathrm{e}^{-\varrho/2} \, L_{n-\ell-1}^{2\ell+1}(\varrho) , \qquad \varrho := \frac{2r}{n \, r_{\rm B}} , \quad r_{\rm B} := \frac{1}{n\varkappa} ,
+\ee
+where $L_p^{\alpha}$ is the generalized Laguerre polynomial of degree $p$ [$L_p^\alpha(\varrho) = \sum_{i=0}^p (-1)^i \binom{p+\alpha}{p-i} \varrho^i/i!$]. It is real, normalized by $\int_0^{+\infty} R_{n\ell}^2 \, r^2 \, \D r = 1$, and it behaves at small $r$ as
+\be \label{e:sup:N_nl}
+    R_{n\ell}(r) \sim N_{n\ell} \, r^\ell , \qquad N_{n\ell}^2 = \frac{4}{n^4 \, r_{\rm B}^3} \left( \frac{2}{n \, r_{\rm B}} \right) ^{2\ell} \frac{(n+\ell)!}{(n-\ell-1)! \; [ (2\ell+1)! ]^2}
+\ee
+[use $L_p^\alpha(0) = \binom{p+\alpha}{p}$]. The condition (\ref{e:sup:nu_n}) is $m ( 2\omega^2 - \mu_{\rm s}^2 ) = n\varkappa$; at the leading order in $m\mu_{\rm s}$, for which $\omega\simeq\mu_{\rm s}$, it gives $\varkappa\simeq m\mu_{\rm s}^2/n$, i.e.
+\be \label{e:sup:hydrogenic}
+    \encadre{ \omega_{\rm R} \simeq \mu_{\rm s} \left[ 1 - \frac{( m\mu_{\rm s} )^2}{2n^2} \right] } , \qquad r_{\rm B} \simeq \frac{1}{m\mu_{\rm s}^2} = \frac{m}{( m\mu_{\rm s} )^2} .
+\ee
+The frequencies of the quasi-bound states are those of the levels of a hydrogen atom of ``fine-structure constant'' $m\mu_{\rm s}$: the binding energy is the fraction $( m\mu_{\rm s} )^2/(2n^2)$ of the rest energy.
+The mode is concentrated at distances of the order of $n^2 r_{\rm B}$, much larger than the Compton wavelength $1/\mu_{\rm s}$, itself much larger than $m$: this justifies a posteriori the use of the far equation and the name of \defin{gravitational atom}\index{gravitational atom} given to this configuration.
+Only the first two terms of the expansion of $\omega_{\rm R}$ are meaningful, the terms neglected in (\ref{e:sup:far_massive}) contributing at the relative order $( m\mu_{\rm s} )^4$.
+
+Why should the far solution be regular at $r=0$, a point that does not belong to the far region? The answer lies in the matching with the near region. As in Sec.~\ref{s:sup:low}, the two expansions have a common domain of validity, here $m\ll r\ll 1/\mu_{\rm s}$ (note that $1/\mu_{\rm s}\ll r_{\rm B}$), in which the terms $-\varkappa^2$ and $2\nu\varkappa/r$ of (\ref{e:sup:far_massive}) are negligible with respect to the centrifugal term, so that a solution is a combination of $r^\ell$ and $r^{-\ell-1}$, at the leading order.
+We shall see that the solution regular on the horizon behaves there as $r^\ell$, the admixture of $r^{-\ell-1}$ being of the relative order $( m/r )^{2\ell+1}$; at the distances $r\sim r_{\rm B}$ where the far solution is concentrated, this is a correction of the order of $( m\mu_{\rm s} )^{2(2\ell+1)}$.
+At the leading order, the far solution is therefore the regular one and $\nu = n$; the tiny admixture of the singular solution shifts $\nu$ by a complex amount of that order, and this is the origin of the imaginary part of the frequency.
+Detweiler \cite{Detwe80} computed $\omega_{\rm I}$ in this way. We shall instead rely on the balance law, which requires only the leading-order solution.
+
+\paragraph{Near region.} In terms of the variable $x = (r-r_+)/(r_+-r_-)$ of Sec.~\ref{s:sup:low}, the radial equation (\ref{e:sup:radial_massive}) is the equation (\ref{e:sup:radial_x}) for $s=0$ with the additional term $- \mu_{\rm s}^2 r^2 R$ in the bracket, which is negligible with respect to the centrifugal term $\ell(\ell+1) R$ as long as $\mu_{\rm s} r\ll 1$ (we assume $\ell\geq 1$).
+Since $\omega\simeq\mu_{\rm s}$, the analysis of Sec.~\ref{s:sup:near} applies: for $r-r_+\ll 1/\mu_{\rm s}$, and provided that $m\mu_{\rm s} ( 1+|q| ) \ll 1$, the radial equation reduces to the near equation (\ref{e:sup:near_eq}) with $s=0$, whose solution regular on the horizon is $R^{\rm near}$ (Lemma~\ref{p:sup:near}).
+With the normalization $R = c_{\Hor} R^{\Hor,{\rm in}}$ and $r_+-r_- =: \mathfrak{d}$, we have $R\simeq c_{\Hor} \, \mathfrak{d}^{-\mathrm{i}q} R^{\rm near}$ in the near region [by (\ref{e:sup:R_near_asympt}), $R^{\rm near}\sim x^{-\mathrm{i}q} = \mathfrak{d}^{\mathrm{i}q} ( r-r_+ )^{-\mathrm{i}q}$ at the horizon] and, for $x\gg 1$, by (\ref{e:sup:R_near_asympt}) and (\ref{e:sup:n_modulus}),
+\be \label{e:sup:near_massive}
+    |R| \simeq |c_{\Hor}| \, |\mathfrak{n}| \left( \frac{r}{\mathfrak{d}} \right) ^\ell , \qquad |\mathfrak{n}|^2 = \left[ \frac{(2\ell)!}{\ell!} \right] ^2 \prod_{j=1}^{\ell} \frac{1}{j^2 + 4q^2} ,
+\ee
+where $q = ( 2mr_+\omega_{\rm R} - a\mm )/\mathfrak{d}$. More precisely, $R^{\rm near}$ is the product of $( 1 + 1/x )^{\mathrm{i}q}$ by a polynomial of degree $\ell$ in $x$: its expansion in powers of $1/x$ contains the terms $x^{\ell-1}$, $x^{\ell-2}$, \ldots, which correspond to the corrections of relative order $m/r$ neglected in the far equation, down to $x^{-\ell-1}$, with coefficients of order unity; this is the admixture mentioned above.
+
+\paragraph{Matching and growth rate.} In the common domain $m\ll r\ll 1/\mu_{\rm s}$, the far solution $R\simeq R_{n\ell}\simeq N_{n\ell} r^\ell$ must coincide with (\ref{e:sup:near_massive}), up to a phase factor. Hence
+\be \label{e:sup:c_H_massive}
+    |c_{\Hor}|^2 = \frac{N_{n\ell}^2 \; \mathfrak{d}^{2\ell}}{|\mathfrak{n}|^2} .
+\ee
+The integral of the balance law (\ref{e:sup:balance_approx}) is dominated by the far region, where $\mathfrak{e}\simeq\omega_{\rm R} r^2$ and $|R|\simeq R_{n\ell}$: $\int_{r_1}^{+\infty} \mathfrak{e} \, |R|^2 \, \D r \simeq \omega_{\rm R} \int_0^{+\infty} R_{n\ell}^2 \, r^2 \, \D r = \omega_{\rm R} \simeq \mu_{\rm s}$
+[the relative corrections are of the order of $2m \langle 1/r \rangle = 2 ( m\mu_{\rm s} )^2/n^2$ for the far region, where $\mathfrak{e} = \omega_{\rm R} r^2 ( 1 + 2m/r + \cdots )$ and $\langle 1/r \rangle := \int_0^{+\infty} R_{n\ell}^2 \, r \, \D r = 1/(n^2 r_{\rm B})$, and of the order of $|c_{\Hor}|^2 m^2/\mu_{\rm s} \sim ( m\mu_{\rm s} )^{4\ell+5}$ for the near region, where $\mathfrak{e} = O(m)$]. Therefore, since $mr_+ k = \mathfrak{d} \, q/2$ by (\ref{e:teu:q_k}),
+\[
+    \omega_{\rm I} \simeq - \, \frac{m r_+ k}{\mu_{\rm s}} \, |c_{\Hor}|^2 = - \, \frac{q}{2\mu_{\rm s}} \; \mathfrak{d}^{2\ell+1} \, N_{n\ell}^2 \left[ \frac{\ell!}{(2\ell)!} \right] ^2 \prod_{j=1}^{\ell} \left( j^2 + 4q^2 \right) .
+\]
+Inserting (\ref{e:sup:N_nl}) with $r_{\rm B} = 1/(m\mu_{\rm s}^2)$, i.e. $N_{n\ell}^2 = 2^{2\ell+2} ( m\mu_{\rm s}^2 )^{2\ell+3} (n+\ell)! / \{ n^{2\ell+4} (n-\ell-1)! \, [ (2\ell+1)! ]^2 \}$, we obtain the following result.
+
+\begin{tprop}{quasi-bound states of a scalar field of small mass}{sup:quasibound}
+Let $0\leq a<m$, $\ell\geq 1$, $|\mm|\leq\ell$ and $n\geq\ell+1$. For $m\mu_{\rm s}\to 0$, the scalar field of mass parameter $\mu_{\rm s}$ on the Kerr spacetime has a quasi-bound state $(n,\ell,\mm)$ whose frequency $\omega = \omega_{\rm R} + \mathrm{i}\omega_{\rm I}$ is given by (\ref{e:sup:hydrogenic}) and\stated
+\be \label{e:sup:growth_rate}
+    \encadre{ \omega_{\rm I} \simeq - \, q \; \mu_{\rm s} \; C_{n\ell} \, ( m\mu_{\rm s} )^{2\ell+3} \left[ \mu_{\rm s} ( r_+-r_- ) \right] ^{2\ell+1} \prod_{j=1}^{\ell} \left( j^2 + 4q^2 \right) } ,
+\ee
+with
+\be \label{e:sup:def_C_nl}
+    q = \frac{2mr_+\omega_{\rm R} - a\mm}{r_+-r_-} , \qquad C_{n\ell} := \frac{2^{2\ell+1} \, (n+\ell)!}{n^{2\ell+4} \, (n-\ell-1)!} \left[ \frac{\ell!}{(2\ell)! \; (2\ell+1)!} \right] ^2 .
+\ee
+According to this formula, the state is unstable iff $q<0$, i.e. iff $\omega_{\rm R}<\mm\Omega_{\Hor}$.
+\end{tprop}
+The above derivation is formal, in the same sense as that of Starobinsky's formula (Property~\ref{p:sup:Starobinsky}): the errors of the matching procedure have not been bounded.
+Note the similarity between (\ref{e:sup:growth_rate}) and (\ref{e:sup:Starobinsky}): the factor $- q \prod ( j^2 + 4q^2 ) \, ( r_+-r_- )^{2\ell+1}$, which comes from the near region, is the same; it expresses the absorption, or the amplification, of a wave of low frequency by the horizon.
+At the leading order in $m\mu_{\rm s}$, one may replace $\omega_{\rm R}$ by $\mu_{\rm s}$ in $q$, or even $q$ by $- a\mm/(r_+-r_-)$ if $a\mm\neq 0$; keeping $q$ as it stands makes the formula change sign at the threshold $\omega_{\rm R} = \mm\Omega_{\Hor}$, as the exact $\omega_{\rm I}$ does in all our computations [and as it must do if it changes sign at all, by Property~\ref{p:sup:confined}], and extends it to $a\mm = 0$.
+Since $2mr_+ k = ( r_+-r_- ) \, q$ and $( r_+-r_- )^2 = 4 ( m^2-a^2 )$, (\ref{e:sup:growth_rate}) can be rewritten as
+\be \label{e:sup:growth_rate_Detweiler}
+    \omega_{\rm I} \simeq \mu_{\rm s} \, ( m\mu_{\rm s} )^{4\ell+4} \left( \frac{a\mm}{m} - 2 r_+\omega_{\rm R} \right) 4^\ell \, C_{n\ell} \prod_{j=1}^{\ell} \left[ j^2 \left( 1 - \frac{a^2}{m^2} \right) + \left( \frac{a\mm}{m} - 2 r_+\omega_{\rm R} \right) ^2 \right] ,
+\ee
+which is the form given by Detweiler \cite{Detwe80}, with the numerical factor $4^\ell C_{n\ell}$ equal to one half of his: the growth rate of Ref.~\cite{Detwe80} is too large by a factor $2$, as noticed by Pani \emph{et al.} \cite{PaniCGBI12} and confirmed by Bao, Xu and Zhang \cite{BaoXZ22}; our numerical results below agree with (\ref{e:sup:growth_rate}).
+
+\begin{texample}{the most unstable level}{sup:2p}
+The growth rate (\ref{e:sup:growth_rate}) is proportional to $( m\mu_{\rm s} )^{4\ell+5}/m$: for $m\mu_{\rm s}\ll 1$, the fastest instability is that of the smallest possible value of $\ell$, namely $\ell = \mm = 1$, and of the lowest level $n=2$, the analogue of the $2p$ state of the hydrogen atom. Since $C_{21} = 1/192$,
+\[
+    \omega_{\rm I} \simeq - \, \frac{q \, ( 1 + 4q^2 )}{192} \; \mu_{\rm s} \, ( m\mu_{\rm s} )^5 \left[ \mu_{\rm s} ( r_+-r_- ) \right] ^3 , \qquad q = \frac{2mr_+\omega_{\rm R} - a}{r_+-r_-} .
+\]
+For $m\mu_{\rm s}\to 0$ at fixed $a$, $q\to - a/(r_+-r_-)$ and $( r_+-r_- )^2 ( 1 + 4q^2 ) \to 4 ( m^2-a^2 ) + 4a^2 = 4m^2$: the growth rate takes the remarkably simple form
+\be \label{e:sup:rate_2p}
+    \encadre{ \omega_{\rm I} \simeq \frac{a}{48 \, m^2} \, ( m\mu_{\rm s} )^9 } \qquad ( \ell = \mm = 1 , \ n = 2 , \ m\mu_{\rm s}\to 0 ) .
+\ee
+The strong dependence on $m\mu_{\rm s}$ reflects the smallness of the field at the horizon: the black hole occupies a tiny region at the centre of the ``atom'', where the wave function of a $p$ state is small.
+\end{texample}
+
+\paragraph{Numerical results.} For a given $\omega$, the solution $R^{\Hor,{\rm in}}$ is computed as in Sec.~\ref{s:sup:mirror} and the solution $R^{\infty,{\rm dec}}$ is obtained from its asymptotic expansion at a large radius, then continued inwards; the quasi-bound frequencies are the zeros of the analytic function $( R^{\Hor,{\rm in}} )'/R^{\Hor,{\rm in}} - ( R^{\infty,{\rm dec}} )'/R^{\infty,{\rm dec}}$, evaluated at an intermediate radius, and they are found by the secant method, starting from the hydrogenic value (\ref{e:sup:hydrogenic}).
+The separation constant is computed, for the complex value $a^2 ( \omega^2 - \mu_{\rm s}^2 )$ of the spheroidicity parameter, by the spectral method of Sec.~\ref{s:teu:spheroidal}. Since $|\omega_{\rm I}/\omega_{\rm R}|$ is as small as $10^{-17}$ in some of the cases considered, the computation is performed with $28$ to $40$ significant digits (Sec.~\ref{s:sup:computer}).
+The results are displayed in Table~\ref{t:sup:bound} and Fig.~\ref{f:sup:bound}. They call for the following comments.
+\begin{itemize}
+\item The real parts follow the hydrogenic formula (\ref{e:sup:hydrogenic}): for the level $n=2$, $\ell=\mm=1$ and $a = 0.9\,m$, the ratio of $1 - \omega_{\rm R}/\mu_{\rm s}$ to $( m\mu_{\rm s} )^2/(2n^2)$ is $1.0103$, $1.0026$ and $1.0007$ for $m\mu_{\rm s} = 0.1$, $0.05$ and $0.025$: the deviation is proportional to $( m\mu_{\rm s} )^2$, as it should.
+\item \emph{The sign of $\omega_{\rm I}$ is in all cases that of $\mm\Omega_{\Hor} - \omega_{\rm R}$}, in agreement with Property~\ref{p:sup:confined} and with the rule (\ref{e:sup:sign_rule}): the co-rotating states ($\mm>0$) of frequency below $\mm\Omega_{\Hor}$ grow; the counter-rotating states, the states of the Schwarzschild black hole and the states with $\omega_{\rm R}>\mm\Omega_{\Hor}$ decay.
+\item The ratio of $\omega_{\rm I}$ to (\ref{e:sup:growth_rate}), in which $q$ is evaluated with the numerical value of $\omega_{\rm R}$, tends to $1$ when $m\mu_{\rm s}\to 0$, slowly: for the level $n=2$, $\ell=\mm=1$ and $a = 0.9\,m$, it is $0.951$, $0.910$, $0.935$ and $0.961$ for $m\mu_{\rm s} = 0.1$, $0.05$, $0.025$ and $0.0125$. This excludes the value $1/2$ that would correspond to the original coefficient of Ref.~\cite{Detwe80}.
+For larger masses, the formula underestimates the growth rate: by a factor $1.5$ at $m\mu_{\rm s} = 0.2$ for $a = 0.9\,m$, by a factor $3.4$ at the maximum of the growth rate for $a = 0.9\,m$ and by a factor $13$ at the maximum for $a = 0.99\,m$ (see below);
+it reproduces however the qualitative behaviour of the growth rate (Fig.~\ref{f:sup:bound}).
+\item At fixed $a$, the growth rate of the level $n=2$, $\ell=\mm=1$ increases steeply with $m\mu_{\rm s}$, reaches a maximum shortly before the threshold and falls to zero at the value of $\mu_{\rm s}$ for which $\omega_{\rm R} = \Omega_{\Hor}$, beyond which the state is damped. On the grids of Fig.~\ref{f:sup:bound}, the largest values are
+\be \label{e:sup:max_rates}
+    \begin{array}{lll}
+    a = 0.7\,m : & m \, \omega_{\rm I} = 3.28\times 10^{-10} & \mbox{at}\ \ m\mu_{\rm s} = 0.19 ; \\
+    a = 0.9\,m : & m \, \omega_{\rm I} = 1.54\times 10^{-8} & \mbox{at}\ \ m\mu_{\rm s} = 0.29 ; \\
+    a = 0.99\,m : & m \, \omega_{\rm I} = 1.50\times 10^{-7} & \mbox{at}\ \ m\mu_{\rm s} = 0.42 .
+    \end{array}
+\ee
+The last value agrees with the result of Dolan \cite{Dolan07}, who found, by a continued-fraction method, a maximal growth rate of $1.5\times 10^{-7}/m$ at $m\mu_{\rm s}\approx 0.42$ for $a = 0.99\,m$.
+\end{itemize}
+
+\begin{table}
+\centerline{\begin{tabular}{cccccccc}
+\hline
+$a/m$ & $\ell$ & $\mm$ & $n$ & $m\mu_{\rm s}$ & $m \, \omega_{\rm R}$ & $m \, \omega_{\rm I}$ & ratio \\
+\hline
+\input{gen/sup_bound_table}
+\end{tabular}}
+\caption[]{\label{t:sup:bound} \footnotesize
+Frequencies $\omega = \omega_{\rm R} + \mathrm{i}\omega_{\rm I}$ of some quasi-bound states of a scalar field of mass parameter $\mu_{\rm s}$ on the Kerr spacetime, obtained by numerical integration of the radial equation (\ref{e:sup:radial_massive}). The last column is the ratio of $\omega_{\rm I}$ to the low-mass formula (\ref{e:sup:growth_rate}).}
+\end{table}
+
+\begin{figure}
+\centerline{\begin{tikzpicture}
+\draw (0,0) rectangle (11,6.5);
+\foreach \x/\lab in {0.05/0.05, 0.10/0.10, 0.15/0.15, 0.20/0.20, 0.25/0.25, 0.30/0.30, 0.35/0.35, 0.40/0.40, 0.45/0.45} { \draw ({11*(\x-0.05)/0.42},0) -- ++(0,0.1); \node[below] at ({11*(\x-0.05)/0.42},0) {\footnotesize $\lab$}; }
+\foreach \y in {-12,-11,-10,-9,-8,-7,-6} { \draw (0,{6.5*(\y+12)/6}) -- ++(0.1,0); \node[left] at (0,{6.5*(\y+12)/6}) {\footnotesize $10^{\y}$}; }
+\node at (5.5,-0.75) {$m\mu_{\rm s}$};
+\node[rotate=90] at (-1.25,3.25) {$m \, \omega_{\rm I}$};
+\begin{scope}
+\clip (0,0) rectangle (11,6.5);
+\input{gen/sup_bound_fig}
+\end{scope}
+\node at (9.6,6.05) {\footnotesize $a = 0.99\,m$};
+\node[blue] at (6.15,5.05) {\footnotesize $a = 0.9\,m$};
+\node[red] at (3.35,3.9) {\footnotesize $a = 0.7\,m$};
+\end{tikzpicture}}
+\caption[]{\label{f:sup:bound} \footnotesize
+Growth rate of the quasi-bound state $n=2$, $\ell=\mm=1$ of a massive scalar field on the Kerr spacetime, as a function of the mass parameter, for three values of $a$ (logarithmic scale). Dots joined by thick lines: numerical solution; the curves end at the last computed value below the threshold $\omega_{\rm R} = \Omega_{\Hor}$, beyond which the state is damped. Thin dashed lines: the low-mass formula (\ref{e:sup:growth_rate}), with $\omega_{\rm R}$ given by (\ref{e:sup:hydrogenic}).}
+\end{figure}
+
+\subsection{Discussion} \label{s:sup:bomb_discussion}
+
+\paragraph{Which black holes are unstable?} A level $(n,\ell,\mm)$ can be unstable only if $\omega_{\rm R}<\mm\Omega_{\Hor}$ (Property~\ref{p:sup:confined}), and all the above results indicate that it is then indeed unstable. Since $\Omega_{\Hor} = a/(2mr_+)$ with $r_+^2 - 2mr_+ + a^2 = 0$, the equation $\Omega_{\Hor} = \Omega$ is solved by $r_+ = 2m/( 1 + 4m^2\Omega^2 )$ and $a = 2mr_+\Omega$; $\Omega_{\Hor}$ being an increasing function of $a$, the condition reads
+\be \label{e:sup:a_crit}
+    \encadre{ \frac{a}{m} > \frac{4 m\Omega}{1 + 4m^2\Omega^2} } , \qquad \Omega := \frac{\omega_{\rm R}}{\mm} \simeq \frac{\mu_{\rm s}}{\mm} , \qquad 2m\Omega < 1 .
+\ee
+For a given field, the instability affects the black holes that rotate fast enough and whose mass is small enough: $m\mu_{\rm s} \lesssim \mm/2$, the levels of large $\mm$ being unstable for larger masses but with growth rates that decrease very rapidly with $\ell\geq\mm$.
+As an unstable level extracts angular momentum, the black hole is driven towards the equality in (\ref{e:sup:a_crit}) [cf. (\ref{e:sup:spin_down})], at which this level becomes a confined mode of real frequency $\mm\Omega_{\Hor}$, a stationary ``cloud'' in corotation with the horizon; such modes were studied by Hod \cite{Hod12}, and they are the linear germs of the Kerr black holes with scalar hair constructed by Herdeiro and Radu for a complex scalar field \cite{HerdeR14}\stated.
+The levels of larger $\mm$ are then still unstable, but on much longer time scales: for instance, for $a = 0.7\,m$ and $m\mu_{\rm s} = 0.21$, the level $(2,1,1)$ is damped ($m\,\omega_{\rm I} = -2.9\times 10^{-10}$) while the level $(3,2,2)$ grows, with $m\,\omega_{\rm I} = 1.5\times 10^{-14}$.
+
+\paragraph{Orders of magnitude.} In conventional units, $m = GM/c^3 = 4.93\times 10^{-6}\;{\rm s}\times ( M/M_\odot )$ and
+\[
+    m\mu_{\rm s} = \frac{G M m_{\rm p}}{\hbar c} = 7.5\times 10^{9} \; \frac{M}{M_\odot} \; \frac{m_{\rm p} c^2}{1\;{\rm eV}} .
+\]
+The largest growth rate found above, $1.5\times 10^{-7}/m$, corresponds to the $\mathrm{e}$-folding time $1/\omega_{\rm I} = 6.6\times 10^6 \, m \simeq 33\;{\rm s}\times ( M/M_\odot )$: half a minute for $M = M_\odot$, five minutes for $M = 10\,M_\odot$, a thousand years for $M = 10^9\,M_\odot$. This is very long compared with the dynamical time $m$, but extremely short on astrophysical scales.
+It requires however $m\mu_{\rm s}\simeq 0.4$, i.e. a particle of mass $m_{\rm p}c^2 \simeq 5.6\times 10^{-11}\;{\rm eV}\times ( M_\odot/M )$.
+For the known massive bosons, the situation is the opposite one: for the neutral pion, $m_{\rm p} c^2 = 135\;{\rm MeV}$ and $m\mu_{\rm s}\sim 10^{18} \, M/M_\odot$. In the regime $m\mu_{\rm s}\gg 1$, the unstable modes are confined in a potential well close to the black hole and must tunnel through a barrier to reach the horizon;
+the WKB analysis of Zouros and Eardley \cite{ZouroE79} gives a growth time of the order of $10^7 \, \mathrm{e}^{1.84\,m\mu_{\rm s}} \, m$\stated, which is absurdly long for any astrophysical black hole. The instability could affect only black holes of very small mass, $M\lesssim 10^{12}\;{\rm kg}$ for the pion, which could only be of primordial origin.
+
+The interest of the subject has been renewed by the hypothetical ultralight bosons (axion-like particles, with $m_{\rm p}c^2$ between, say, $10^{-21}$ and $10^{-10}\;{\rm eV}$) considered in particle physics and cosmology, for which $m\mu_{\rm s}\sim 1$ precisely for the astrophysical black holes, from the stellar to the supermassive ones \cite{ArvanD11}.
+If such a particle exists, the rapidly rotating black holes in the corresponding range of masses lose their angular momentum to a cloud of bosons within an astronomically short time, down to the limit (\ref{e:sup:a_crit}); the observation of black holes with large spins then excludes ranges of $m_{\rm p}$, and the cloud is itself a source of nearly monochromatic gravitational waves.
+Rotating black holes thus act as detectors of particles that interact only gravitationally. We refer to Ref.~\cite{BritoCP20} for a review of this field of research.
+
+\paragraph{Mathematical status.} Property~\ref{p:sup:confined} and the balance law (\ref{e:sup:balance}) are theorems; the formulas (\ref{e:sup:bomb_rate}), (\ref{e:sup:hydrogenic}) and (\ref{e:sup:growth_rate}) are formal asymptotic results, supported by the numerical computations.
+The existence of unstable quasi-bound states has been rigorously established by Shlapentokh-Rothman \cite{Shlap14}\stated: for every $0<a<m$, there exists an open family of values of $\mu_{\rm s}$ for which the Klein-Gordon equation on the Kerr spacetime admits smooth solutions of finite energy that grow exponentially in time; for any $\mm\neq 0$, such a solution can be found with $\mu_{\rm s}$ arbitrarily close to $|\mm|\Omega_{\Hor}$.
+The proof first constructs modes of real frequency $\mm\Omega_{\Hor}$, then obtains the growing modes by perturbing them.
+Hence \emph{the Kerr black hole is linearly unstable with respect to massive scalar fields}, for suitable values of the mass parameter. The same holds for massive vector fields, for which the equations do not separate in the same simple way and the instability is much faster than for the scalar field, and for massive tensor fields \cite{BritoCP20}\stated; the nonlinear development of the instability of a complex vector field has been followed numerically by East and Pretorius \cite{EastP17}, who found that more than $9\,\%$ of the mass of the black hole can be transferred to the field and that the growth saturates smoothly when the angular velocity of the horizon has decreased down to that of the cloud\stated.
+
+\begin{notation}
+In this section, $\varkappa$ is the constant (\ref{e:sup:def_varkappa}), not to be confused with the surface gravity $\kappa$; $\nu$, $\varrho$, $r_{\rm B}$, $N_{n\ell}$, $C_{n\ell}$, $\Xi$, $\mathfrak{e}$ and $c_{\Hor}$ are defined by (\ref{e:sup:def_varkappa}), (\ref{e:sup:R_nl}), (\ref{e:sup:N_nl}), (\ref{e:sup:def_C_nl}), (\ref{e:sup:def_Xi}), (\ref{e:sup:Im_potential}) and $R = c_{\Hor} R^{\Hor,{\rm in}}$; $n$ is the principal quantum number of the hydrogenic levels;
+$\mathsf{q}$ is the coefficient of the radial equation divided by $\Delta$, not to be confused with $q = K_+/(r_+-r_-)$; $\mathfrak{d} = r_+-r_-$ as in Sec.~\ref{s:sup:mode_stability}; $\langle\cdot\rangle$ is the angular mean value (\ref{e:sup:mean_S}), whereas it denoted a time average in Chap.~\ref{s:teu} [except in $\langle 1/r \rangle$, which is a radial mean value]; $\psi$ and $j^\alpha$ are the complex mode and its conserved current (Sec.~\ref{s:sup:balance}); $R_{\rm th}$, $\omega_{\rm th}$, $\mathfrak{e}_{\rm th}$ and $\mathcal{J}$ refer to the threshold frequency (Property~\ref{p:sup:crossing}), a dot denoting there the derivative with respect to $\omega$ and $U$ the coefficient of the radial equation; $\mathsf{D}$ is the half-disc of Property~\ref{p:sup:count}, $F(r_0,\omega) = R^{\Hor,{\rm in}}(r_0;\omega)$ and $N(r_0)$ the number of unstable modes; $\mathsf{s} = ( 1 - a^2/m^2 )^{1/2}$ in (\ref{e:sup:spin_down}), not to be confused with the spin weight; $\Omega := \omega_{\rm R}/\mm$.
+\end{notation}
+
 \section{Outline of the rest of the chapter} \label{s:sup:going_on}
 
-\emph{This chapter is being written; the present section is a placeholder that lists the sections to come.} They will treat successively: the superradiant instabilities of massive fields and of a black hole surrounded by a mirror (the ``black-hole bomb''); the ergoregion instability of horizonless objects; the state of the art on the linear and nonlinear stability of the Kerr black hole; the extremal case and the Aretakis instability.
+\emph{This chapter is being written; the present section is a placeholder that lists the sections to come.} They will treat successively: the ergoregion instability of horizonless objects; the state of the art on the linear and nonlinear stability of the Kerr black hole; the extremal case and the Aretakis instability.
 
 \section{Computer algebra checks} \label{s:sup:computer}
 
@@ -1545,3 +2117,16 @@ the integral (\ref{e:sup:def_gtilde}) and those that give $\tilde{g}'$ and $\til
 The script also checks symbolically, for a symbolic $s$, the equation (\ref{e:sup:eq_g_s}), the kernel identity for the operator (\ref{e:sup:M_s}) and the equation (\ref{e:sup:U_s}).
 Finally, it checks the identity (\ref{e:sup:angular_im}) for four complex values of $a\omega$, the angular equation being solved by a spectral method on the basis of the associated Legendre functions, and, for four cases with $s=-1$ or $s=-2$ (spectral method on Jacobi polynomials, the integrals $J_0$, $J_1$ and $J_2$ being then computed from their definitions by Gauss-Legendre quadrature), the two relations (\ref{e:sup:angular_im_s}) and the bound (\ref{e:sup:angular_bound_s}).
 
+
+The script \texttt{sup\_check6.py} (SymPy, mpmath) is devoted to Sec.~\ref{s:sup:bomb}; it relies on the module \texttt{kg\_radial.py}, which integrates the radial equation (\ref{e:sup:radial_massive}) for complex frequencies with a working precision of $28$ to $40$ digits:
+the solution regular on the horizon is given by its Frobenius series and continued by Taylor expansions around successive points; the solution $R^{\infty,{\rm dec}}$ is obtained from the asymptotic expansion (\ref{e:sup:R_inf_massive}), summed up to its smallest term at a large radius, and continued inwards in the same way;
+the separation constant is the eigenvalue of the matrix of the angular operator on the basis of the first sixteen associated Legendre functions of order $\mm$, for the complex parameter $a^2 ( \omega^2 - \mu_{\rm s}^2 )$, and the mean value $\langle\cos^2\th\rangle$ is computed from the corresponding eigenvector.
+With symbolic parameters, the script checks the expression (\ref{e:sup:def_Xi}) of $\Xi$, its value at $r_+$, the monotonicity of $2mr/\Xi$, the imaginary part (\ref{e:sup:Im_potential}), the expansion (\ref{e:sup:q_expansion}) and the relation (\ref{e:sup:spin_down}); for six pairs $(n,\ell)$, that the function (\ref{e:sup:R_nl}) solves the far equation (\ref{e:sup:far_massive}) with $\nu = n$, its normalization and the constant (\ref{e:sup:N_nl});
+the simplification of the matched expression into (\ref{e:sup:growth_rate}), with the value $C_{21} = 1/192$ and the limit (\ref{e:sup:rate_2p}) (the test of the coefficient itself is the numerical comparison below).
+Numerically, it checks the exponent $\nu$ of (\ref{e:sup:R_inf_massive}) and computes the quasi-bound frequencies of Table~\ref{t:sup:bound} and of Fig.~\ref{f:sup:bound} (one of them with two different matching radii and step sizes: the results differ by $5\times 10^{-28}$, the script requiring $10^{-17}$);
+it verifies that $\omega_{\rm I}>0$ iff $\omega_{\rm R}<\mm\Omega_{\Hor}$ on the fifty distinct states computed, the convergence of $\omega_{\rm R}$ to (\ref{e:sup:hydrogenic}), that of the ratio of $\omega_{\rm I}$ to (\ref{e:sup:growth_rate}) towards $1$ (to within $5\,\%$ at $m\mu_{\rm s} = 0.0125$), the values of this ratio at the maxima of the three curves of Fig.~\ref{f:sup:bound}, the value (\ref{e:sup:max_rates}) for $a = 0.99\,m$ and the example of the level $(3,2,2)$ quoted in Sec.~\ref{s:sup:bomb_discussion}.
+In the continuation with respect to $\mu_{\rm s}$, each level is identified by the proximity of its frequency to a guess extrapolated from the previous values, with a tolerance of a quarter of the hydrogenic spacing between the levels $n$ and $n+1$.
+For the black-hole bomb, the script locates the zeros of $\omega\mapsto R^{\Hor,{\rm in}}(r_0)$ by a scan of the real axis followed by secant iterations in the complex plane, computes $Z_{11}(\omega_{\rm R})$ with the routines of \texttt{teu\_radial.py} and compares with (\ref{e:sup:bomb_rate}); it checks that the unstable modes are exactly those with $\omega_{\rm R}<\Omega_{\Hor}$, the critical radii (\ref{e:sup:critical_radius}) and the following ones, the number of zeros of $R_{\rm th}$ below each $r_0$ (Property~\ref{p:sup:count}), the crossing of the threshold by the fundamental mode between $r_0 = 6.2\,m$ and $r_0 = 6.9\,m$, and the formula (\ref{e:sup:crossing}) against centred finite differences of the mode frequencies ($\delta r_0 = \pm 10^{-4}\,m$) at the three radii (\ref{e:sup:critical_radius}), $\mathcal{J}$ being computed by Gauss-Legendre quadrature.
+Finally, the balance law (\ref{e:sup:balance}) and the energy balance (\ref{e:sup:balance_energy}) are verified on two computed modes, a quasi-bound state ($a = 0.9\,m$, $m\mu_{\rm s} = 0.2$) and a mode of the cavity $r_0 = 20\,m$ ($a = 0.99\,m$):
+the integrals are evaluated by Gauss-Legendre quadrature on the numerical solution, and the two sides agree to a relative accuracy of $10^{-16}$ (the script requires $10^{-9}$), although each of them is smaller than the individual terms by the factor $\omega_{\rm I}/\omega_{\rm R}\sim 10^{-8}$ or $10^{-4}$; on the same modes, the current $\Delta \, \mathrm{Im} ( \bar{R}R' )$ at $r_1$ (taken at a distance of $m$ and $0.46\,m$ from the horizon, respectively) differs from the value $- 2mr_+ k |c_{\Hor}|^2$ used in (\ref{e:sup:balance_approx}) by the relative amounts $6\times 10^{-8}$ and $10^{-3}$.
+Property~\ref{p:sup:confined} itself is a statement about all conceivable modes and cannot be tested numerically, beyond these verifications of the identities on which its proof relies and of its consequences on the computed spectra.
