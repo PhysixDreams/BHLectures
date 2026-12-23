@@ -23,7 +23,8 @@ Numerical values for the scalar, electromagnetic and gravitational waves are pre
 Section~\ref{s:sup:mode_stability} deals with the stability of the modes: we prove Whiting's theorem for the scalar field and for the spin weights $s=\pm 1$ and $s=\pm 2$, and we state its extensions.
 Section~\ref{s:sup:bomb} treats the instabilities triggered by a mirror (the ``black-hole bomb'') or by a mass term: we prove that the unstable modes of a confined scalar field are necessarily superradiant, and we compute their growth rates.
 Section~\ref{s:sup:ergoregion} is devoted to the ergoregion instability of the objects that have an ergoregion but no horizon, analysed on the model of a Kerr exterior limited by a reflecting surface.
-The subsequent sections, announced in Sec.~\ref{s:sup:going_on}, will deal with the state of the art regarding the linear and nonlinear stability of the Kerr black hole, and with the extremal case.
+Section~\ref{s:sup:stability} explains what separates the stability of the modes from the stability of the black hole, proves two elementary results that locate the difficulty (the energy has no sign, but the superradiant frequencies are not trapped), and states the theorems on the linear and nonlinear stability of the Kerr black hole.
+The last section, announced in Sec.~\ref{s:sup:going_on}, will deal with the extremal case.
 
 We use the notations of Chap.~\ref{s:teu}: $m$ and $a$ are the mass and spin parameters of the Kerr black hole, with $0\leq a<m$ unless otherwise stated, $\Delta = r^2 - 2mr + a^2 = (r-r_+)(r-r_-)$, $\rho^2 = r^2 + a^2\cos^2\th$, $\w{\xi} = \wpar_t$ and $\w{\eta} = \wpar_\ph$ are the Killing vectors,
 \be \label{e:sup:OmegaH_kappa}
@@ -1481,14 +1482,14 @@ Since $\tilde{g}$ is smooth at $u=\mathfrak{d}$, it is the solution of exponent 
 These two numbers have opposite signs, whatever the sign of $\omega$ and \emph{whatever the sign of $k$}; hence $C_2 = 0$, i.e. $c = 0$ and $R = 0$.
 \end{itemize}
 In the original variables, the same argument fails in the superradiant case because the conserved quantity $\Delta \, \mathrm{Im} ( \bar{R} R' )$ takes the values $\omega |B^{\rm ref}|^2$ at infinity and $- 2mr_+ k$ at the horizon (for $R = R^{\rm in}$ with $B^{\rm inc} = 0$), which have the same sign when $\omega k<0$. After the transformation, the behaviour $( x-r_+ )^{-2\mathrm{i}m\omega}$ at the horizon is that of an ingoing wave whose frequency relative to the horizon is a positive multiple of $\omega$ [compare with $\mathrm{e}^{-\mathrm{i}kr_*}\propto( r-r_+ )^{-2\mathrm{i}mr_+k/\mathfrak{d}}$], instead of $k$: the transformed problem is never superradiant.
-The rigorous justification of the first three points, for which we refer to Ref.~\cite{Shlap15}, is the delicate part; the theorem proved there is moreover \emph{quantitative}: it provides a lower bound on $|B_0^{\rm inc}|$, explicit in principle, which is uniform when $\omega$ stays in a compact subset of $\mathbb{R}\setminus\{0\}$ and $\mm$ and $\ell$ are bounded; this is what the study of the Cauchy problem requires (Sec.~\ref{s:sup:going_on}).
+The rigorous justification of the first three points, for which we refer to Ref.~\cite{Shlap15}, is the delicate part; the theorem proved there is moreover \emph{quantitative}: it provides a lower bound on $|B_0^{\rm inc}|$, explicit in principle, which is uniform when $\omega$ stays in a compact subset of $\mathbb{R}\setminus\{0\}$ and $\mm$ and $\ell$ are bounded; this is what the study of the Cauchy problem requires (Sec.~\ref{s:sup:thm_scalar}).
 
 Properties~\ref{p:sup:Whiting} and \ref{p:sup:real_axis} have the following consequences for the massless scalar field on a subextremal Kerr spacetime:
 \begin{itemize}
 \item the amplification factor $Z_{0\ell\mm}(\omega)$ is well defined for all real $\omega\neq 0$, which removes the hypothesis $B^{\rm inc}\neq 0$ of Secs.~\ref{s:sup:scalar} and \ref{s:sup:numerical};
 \item there is no quasinormal frequency in the closed upper half-plane $\mathrm{Im}\,\omega\geq 0$, the origin being set apart: all the quasinormal modes (Sec.~\ref{s:teu:radial}) are damped.
 \end{itemize}
-One should however keep in mind that mode stability is weaker than stability: it does not imply by itself that the solutions of the Cauchy problem with regular initial data remain bounded, let alone decay. A general solution is not a finite sum of modes, and the passage from the modes to the general solution requires a quantitative control of the dependence on $\omega$, $\ell$ and $\mm$. We shall come back to this point in Sec.~\ref{s:sup:going_on}.
+One should however keep in mind that mode stability is weaker than stability: it does not imply by itself that the solutions of the Cauchy problem with regular initial data remain bounded, let alone decay. A general solution is not a finite sum of modes, and the passage from the modes to the general solution requires a quantitative control of the dependence on $\omega$, $\ell$ and $\mm$. We shall come back to this point in Sec.~\ref{s:sup:stability}.
 
 \subsection{Other spins: state of the art} \label{s:sup:other_spins}
 
@@ -2315,9 +2316,239 @@ The argument has a loophole: the instability is quenched if the object absorbs a
 In this section, $r_{\rm i}$ is the radius of the reflecting surface and $r_{{\rm i}*} = r_*(r_{\rm i})$; $\Omega_{\rm Z}$ is defined by (\ref{e:sup:def_Omega_Z}); $q_0 = - a\mm/(r_+-r_-)$ is the value of $q$ for $\omega = 0$, as in Sec.~\ref{s:teu:static} (not the coefficient $q_0$ of Secs.~\ref{s:ode:irregular} and \ref{s:sup:confined}); $\phi$ is the phase of $- C^{\rm ref}/C^{\rm up}$ and $\alpha$ an absorption coefficient; $R_{\rm stat}$ is the stationary solution (\ref{e:sup:R_stat}) and $r_{\rm s}^{(j)}$ its zeros; $( \mathsf{a}, \mathsf{b}, \mathsf{c} )$ are the parameters of a hypergeometric equation; $E$ is the energy of the field.
 \end{notation}
 
+\section{From mode stability to stability: the state of the art} \label{s:sup:stability}
+
+We have shown that the Kerr black hole has no exponentially growing mode of the massless fields (Sec.~\ref{s:sup:mode_stability}), and we have seen on two examples how such modes appear as soon as the waves are confined (Secs.~\ref{s:sup:bomb} and \ref{s:sup:ergoregion}).
+Is the Kerr black hole \emph{stable}? As for the Schwarzschild black hole (Chap.~\ref{s:stb}), the absence of unstable modes is only the first step towards an answer, and the question has three levels: the scalar wave equation on the Kerr background, the linearized Einstein equation, and the Einstein equation itself.
+In this section, we explain what remains to be proved once mode stability is known (Sec.~\ref{s:sup:beyond_modes}), we establish two elementary results that show, respectively, the nature of the difficulty and the reason why it can be overcome (Secs.~\ref{s:sup:energy_BL} and \ref{s:sup:not_trapped}), and we state the theorems that settle the first two levels in the whole subextremal range, as well as the present status of the third one: a theorem for slow rotation, and recent proofs, still in the form of preprints, for the whole subextremal range (Secs.~\ref{s:sup:thm_scalar} to \ref{s:sup:thm_nonlinear}).
+This completes the discussion of Sec.~\ref{s:stb:theorems}, where the stability of the slowly rotating Kerr black holes was announced as the natural framework for that of the Schwarzschild solution. The extremal case $a=m$ is deferred to the next section.
+
+\subsection{What mode stability does not say} \label{s:sup:beyond_modes}
+
+The problem is the following. Let $\Sigma_0$ be a spacelike hypersurface of the Kerr spacetime that crosses the future event horizon $\Hor$ and extends to spatial infinity, and let smooth initial data $( \Phi, \w{n}(\Phi) )$ be given on $\Sigma_0$, with compact support (or sufficient decay at infinity).
+One wants to show that the solution $\Phi$ of $\Box_{\w{g}}\Phi = 0$ is \emph{bounded} in the part of the black hole exterior that lies to the future of $\Sigma_0$, up to and including the horizon, by a constant times a norm of the initial data, and that it \emph{decays} at late times, at a rate to be determined.
+Mode stability falls short of this in several respects.
+\begin{itemize}
+\item \emph{A general solution is not a finite sum of modes.} It is a superposition over a continuum of real frequencies $\omega$ and over all the values of $\ell$ and $\mm$; to bound it, one needs estimates for each $(\omega,\ell,\mm)$ that are \emph{quantitative} and \emph{uniform} in these parameters.
+Mode stability in the upper half-plane (Property~\ref{p:sup:Whiting}) is a qualitative statement; its extension to the real axis (Property~\ref{p:sup:real_axis}), which states that the amplitude $B^{\rm inc}$ does not vanish, must be supplemented by a lower bound on $|B^{\rm inc}|$, and this bound must be controlled in the regimes where uniformity is at stake: $\omega\to 0$ and $|\omega|$, $\ell\to\infty$ (at fixed $a<m$ and bounded $\ell$ and $\mm$, the threshold $\omega = \mm\Omega_{\Hor}$ is not a separate difficulty, cf. Sec.~\ref{s:sup:real_modes}; it becomes one when $a\to m$).
+\item \emph{The Fourier transform in time presupposes what one wants to prove.} To write a solution as a superposition of modes of real frequency, with usable estimates, one must already know that it is, e.g., square-integrable in time, or cut it off in time and control the error terms.
+\item \emph{The energy is not positive.} For the Schwarzschild black hole, the conserved energy bounds the solution without any decomposition (Sec.~\ref{s:stb:bounded}); for the Kerr black hole, the energy associated with $\w{\xi}$ has no sign and gives by itself no bound at all (Sec.~\ref{s:sup:energy_BL}).
+\item \emph{The high frequencies are trapped.} As in the Schwarzschild case (Sec.~\ref{s:stb:trapping}), the null geodesics that neither fall into the black hole nor escape to infinity, namely the spherical photon orbits of \ISec{s:gik:spherical_orbits} and the geodesics that spiral towards them, are an obstruction to the decay of the local energy, which can be overcome only at the price of a loss of derivatives.
+In the Kerr spacetime, these orbits fill a whole range of radii instead of the single photon sphere $r=3m$, and the trapping cannot be described in terms of the coordinates of spacetime alone: it depends on the frequency of the wave through the ratio $\mm/\omega$.
+\item \emph{The horizon.} The energy associated with any Killing vector degenerates on $\Hor$; the control of the solution and of its derivatives up to the horizon rests on the red-shift effect (Sec.~\ref{s:stb:redshift}), which requires a positive surface gravity.
+\end{itemize}
+
+\subsection{The energy and its sign} \label{s:sup:energy_BL}
+
+Let us first make the third point explicit. By (\ref{e:teu:O_T}) and (\ref{e:teu:def_T}), the wave operator reads, in terms of the Boyer-Lindquist coordinates,
+\be \label{e:sup:box_BL}
+    \begin{split}
+    \rho^2 \, \Box_{\w{g}}\Phi = & \; - \mathcal{W} \, \dder{\Phi}{t} - \frac{4mar}{\Delta} \, \frac{\partial^2\Phi}{\partial t \, \partial\ph} + \left( \frac{1}{\sin^2\th} - \frac{a^2}{\Delta} \right) \dder{\Phi}{\ph} \\
+    & + \der{}{r} \left( \Delta \der{\Phi}{r} \right) + \frac{1}{\sin\th} \der{}{\th} \left( \sin\th \, \der{\Phi}{\th} \right) , \qquad \mathcal{W} := \frac{(r^2+a^2)^2}{\Delta} - a^2\sin^2\th .
+    \end{split}
+\ee
+Note that $\mathcal{W} = - \rho^2 g^{tt} = \rho^2/N^2 > 0$, where $N$ is the lapse function \IEq{e:ker:lapse_ZAMO} of the foliation by the hypersurfaces $\Sigma_t$ of constant $t$.
+
+\begin{tprop}{energy of a scalar field on the hypersurfaces $t = {\rm const}$}{sup:energy_BL}
+Let $0\leq a<m$ and let $\Phi$ be a smooth real function on the black hole exterior. Set
+\be \label{e:sup:energy_density_BL}
+    \encadre{ \mathfrak{E} := \frac{1}{2} \left[ \mathcal{W} \left( \der{\Phi}{t} \right) ^2 + \Delta \left( \der{\Phi}{r} \right) ^2 + \left( \der{\Phi}{\th} \right) ^2 + \frac{\Delta - a^2\sin^2\th}{\Delta \, \sin^2\th} \left( \der{\Phi}{\ph} \right) ^2 \right] \sin\th } .
+\ee
+\begin{enumerate}
+\item The following identity holds:
+\be \label{e:sup:energy_identity_BL}
+    \begin{split}
+    \sin\th \; \der{\Phi}{t} \; \rho^2 \, \Box_{\w{g}}\Phi = & \; - \der{\mathfrak{E}}{t} + \der{}{r} \left( \Delta \, \der{\Phi}{t} \der{\Phi}{r} \, \sin\th \right) + \der{}{\th} \left( \der{\Phi}{t} \der{\Phi}{\th} \, \sin\th \right) \\
+    & + \der{}{\ph} \left\{ \left[ \frac{\Delta - a^2\sin^2\th}{\Delta \, \sin^2\th} \, \der{\Phi}{t} \der{\Phi}{\ph} - \frac{2mar}{\Delta} \left( \der{\Phi}{t} \right) ^2 \right] \sin\th \right\} .
+    \end{split}
+\ee
+\item $\mathfrak{E} = \sqrt{-g} \; P^t$, where $P^\alpha = - T^\alpha_{\ \, \mu} \xi^\mu$ is the energy current (\ref{e:sup:currents}) of the scalar field and $\sqrt{-g} = \rho^2\sin\th$.
+Consequently, if $\Phi$ is a solution of $\Box_{\w{g}}\Phi = 0$ whose restriction to each hypersurface $\Sigma_t$ has a compact support in $r\in(r_+,+\infty)$, the energy
+\be \label{e:sup:energy_BL}
+    E[\Phi] := \int_{\Sigma_t} \mathfrak{E} \; \D r \, \D\th \, \D\ph
+\ee
+does not depend on $t$.
+\item The coefficient of $( \partial\Phi/\partial\ph )^2$ in $\mathfrak{E}$ is equal to $- g_{tt} \, \rho^2/( \Delta\sin^2\th )$: it is negative in the ergoregion, zero on its boundary (the ergosphere) and positive elsewhere in the black hole exterior; the other three coefficients are positive.
+\item If $\Phi$ is a smooth function $F$ of the advanced Kerr coordinates $(v,r,\th,\tph)$ in the vicinity of $\Hor$, the radial flux that appears in (\ref{e:sup:energy_identity_BL}) has the limit
+\be \label{e:sup:flux_BL_H}
+    \Delta \, \der{\Phi}{t} \der{\Phi}{r} \longrightarrow 2mr_+ \, \der{F}{v} \left( \der{F}{v} + \Omega_{\Hor} \der{F}{\tph} \right) \qquad ( r\to r_+ \ \mbox{at fixed}\ v, \th, \tph ) .
+\ee
+\item If $\Phi$ is axisymmetric, $\partial\Phi/\partial\ph = 0$, then $\mathfrak{E}\geq 0$ everywhere and the limit (\ref{e:sup:flux_BL_H}) is $2mr_+ ( \partial F/\partial v )^2 \geq 0$.
+\end{enumerate}
+\end{tprop}
+\begin{proof}
+\emph{1.} Let us multiply (\ref{e:sup:box_BL}) by $\Phi_t \sin\th$, with the notation $\Phi_t := \partial\Phi/\partial t$, etc. The coefficients do not depend on $t$ nor on $\ph$, so that $\mathcal{W} \, \Phi_t \Phi_{tt} = \partial_t ( \frac{1}{2} \mathcal{W} \Phi_t^2 )$, $\Phi_t \Phi_{t\ph} = \partial_\ph ( \frac{1}{2} \Phi_t^2 )$ and
+$\Phi_t \Phi_{\ph\ph} = \partial_\ph ( \Phi_t \Phi_\ph ) - \partial_t ( \frac{1}{2} \Phi_\ph^2 )$; similarly, $\Phi_t \, \partial_r ( \Delta\Phi_r ) = \partial_r ( \Delta\Phi_t\Phi_r ) - \partial_t ( \frac{1}{2} \Delta\Phi_r^2 )$ and $\Phi_t \, \partial_\th ( \sin\th \, \Phi_\th ) = \partial_\th ( \sin\th \, \Phi_t\Phi_\th ) - \partial_t ( \frac{1}{2} \sin\th \, \Phi_\th^2 )$.
+Collecting the terms, with $1/\sin^2\th - a^2/\Delta = ( \Delta - a^2\sin^2\th )/( \Delta\sin^2\th )$, we get (\ref{e:sup:energy_identity_BL}).
+
+\emph{2.} By (\ref{e:lin:T_scalar}) with $\mu_{\rm s} = 0$, $P^t = - T^t_{\ \, t} = - \nabla^t\Phi \, \Phi_t + \frac{1}{2} \nabla_\mu\Phi \nabla^\mu\Phi$. With the components of the inverse metric read on (\ref{e:sup:box_BL}), namely $\rho^2 g^{tt} = -\mathcal{W}$, $\rho^2 g^{t\ph} = - 2mar/\Delta$, $\rho^2 g^{\ph\ph} = 1/\sin^2\th - a^2/\Delta$, $\rho^2 g^{rr} = \Delta$ and $\rho^2 g^{\th\th} = 1$,
+we have $\rho^2 \nabla^t\Phi \, \Phi_t = - \mathcal{W} \Phi_t^2 - ( 2mar/\Delta ) \Phi_t \Phi_\ph$ and $\rho^2 \nabla_\mu\Phi \nabla^\mu\Phi = - \mathcal{W} \Phi_t^2 - ( 4mar/\Delta ) \Phi_t\Phi_\ph + ( 1/\sin^2\th - a^2/\Delta ) \Phi_\ph^2 + \Delta\Phi_r^2 + \Phi_\th^2$; the cross terms cancel in $\rho^2 P^t$ and we obtain $\rho^2\sin\th \, P^t = \mathfrak{E}$.
+For a solution, (\ref{e:sup:energy_identity_BL}) reduces to $\partial_t\mathfrak{E} = \partial_r ( \cdots ) + \partial_\th ( \cdots ) + \partial_\ph ( \cdots )$. Integrating over $r\in(r_+,+\infty)$, $\th\in(0,\pi)$ and $\ph\in(0,2\pi)$, the three terms of the right-hand side give no contribution: the first one because of the compact support in $r$, the second one because of the factor $\sin\th$ (the derivatives of $\Phi$ with respect to $t$ and $\th$ being bounded), the third one by periodicity.
+All the integrands are bounded near the rotation axis: $\Phi$ being a smooth function on spacetime, $\partial\Phi/\partial\ph = \w{\eta}(\Phi)$ is a smooth function that vanishes on the axis, where $\w{\eta} = 0$, so that $\partial\Phi/\partial\ph = O(\sin\th)$; hence $( \partial\Phi/\partial\ph )^2/\sin\th$ and $\Phi_t \Phi_\ph/\sin\th$, which appear in $\mathfrak{E}$ and in the last term of (\ref{e:sup:energy_identity_BL}), are bounded.
+[The differentiation under the integral is legitimate, the support being contained in a fixed compact set for $t$ in a bounded interval, by the finite speed of propagation.]
+
+\emph{3.} We have $g_{tt} = - ( 1 - 2mr/\rho^2 ) = - ( \Delta - a^2\sin^2\th )/\rho^2$, and the ergoregion is the region where $g_{tt}>0$ (\ISec{s:ker:ergoregion}).
+
+\emph{4.} By (\ref{e:teu:Kerr_coord}), $v = t + r_*$ and $\tph = \ph + a \, r_\sharp$, with $\D r_*/\D r = (r^2+a^2)/\Delta$ and $\D ( a \, r_\sharp )/\D r = a/\Delta$. For $\Phi(t,r,\th,\ph) = F(v,r,\th,\tph)$, the chain rule gives $\partial\Phi/\partial t = \partial F/\partial v$, $\partial\Phi/\partial\ph = \partial F/\partial\tph$ and
+\[
+    \left. \der{\Phi}{r} \right| _{t,\th,\ph} = \der{F}{r} + \frac{r^2+a^2}{\Delta} \, \der{F}{v} + \frac{a}{\Delta} \, \der{F}{\tph} ,
+\]
+hence
+\[
+    \Delta \, \der{\Phi}{t} \der{\Phi}{r} = (r^2+a^2) \left( \der{F}{v} \right) ^2 + a \, \der{F}{v} \der{F}{\tph} + \Delta \, \der{F}{v} \der{F}{r} .
+\]
+The derivatives of $F$ being bounded near $\Hor$, the last term tends to zero with $\Delta$ and the first two tend to $2mr_+ ( \partial_v F )^2 + a \, \partial_v F \, \partial_{\tph} F = 2mr_+ \, \partial_v F \, ( \partial_v F + \Omega_{\Hor} \partial_{\tph} F )$, since $r_+^2+a^2 = 2mr_+$ and $a = 2mr_+\Omega_{\Hor}$.
+
+\emph{5.} If $\partial\Phi/\partial\ph = 0$, the only term of $\mathfrak{E}$ that can be negative is absent; and $\partial F/\partial\tph = 0$ in (\ref{e:sup:flux_BL_H}).
+\end{proof}
+
+\begin{remark} \label{r:sup:energy_BL}
+\begin{enumerate}
+\item In point~2, it suffices that the initial data have a compact support in $r\in(r_+,+\infty)$ on one hypersurface $\Sigma_{t_0}$: by the finite speed of propagation, the same is then true on every $\Sigma_t$, since the event horizon and the bifurcation sphere, where all the hypersurfaces $\Sigma_t$ meet, are at an infinite value of $r_*$ and cannot be reached in a finite time $t$.
+\item The limit (\ref{e:sup:flux_BL_H}) is, up to the factor $\sin\th$, the density of the energy flux through the horizon per unit of the advanced time $v$, and it is the scalar-field case of Property~\ref{p:sup:flux_horizon}: with $\w{\chi} = \wpar_v + \Omega_{\Hor}\wpar_{\tph}$ on $\Hor$, the same computation applied to the angular momentum gives the flux density $- 2mr_+ \, \partial_{\tph} F \, ( \partial_v F + \Omega_{\Hor} \partial_{\tph} F )$, so that $\mathcal{F}_E^{\Hor} - \Omega_{\Hor}\mathcal{F}_L^{\Hor}$ is the integral of $2mr_+ ( \w{\chi}(F) )^2\geq 0$.
+For a mode, $\partial_v F = -\mathrm{i}\omega F$ and $\partial_v F + \Omega_{\Hor}\partial_{\tph} F = -\mathrm{i} k F$: after taking the real parts and averaging over time, the flux has the sign of $\omega k$, and we recover the superradiance condition.
+\end{enumerate}
+\end{remark}
+
+The identity (\ref{e:sup:energy_identity_BL}) contains, in a few lines, the whole difference between the Schwarzschild and Kerr black holes as regards stability.
+\begin{itemize}
+\item For $a=0$, $\mathfrak{E}$ is positive: this is the energy on which Chap.~\ref{s:stb} was built.
+\item For $a\neq 0$ and for axisymmetric solutions, the energy is still positive, and the flux through the horizon is non-negative: the black hole can only absorb energy. \emph{There is no superradiance of the axisymmetric scalar perturbations}, in agreement with the condition $0<\omega<\mm\Omega_{\Hor}$ and with Sec.~\ref{s:sup:direct_energy}, and the conserved energy bounds the first derivatives of the field in the mean, away from the horizon, for all times.
+The pointwise boundedness up to the horizon then follows by the methods of Chap.~\ref{s:stb} (red-shift effect and commutations), for all $a<m$ \cite{DaferR13}; we shall not reproduce the argument.
+The geometrical reason is that, for an axisymmetric field, the density $M^t = T^t_{\ \, \mu}\eta^\mu = \nabla^t\Phi \; \partial\Phi/\partial\ph$ of angular momentum on $\Sigma_t$ vanishes identically, so that the energy with respect to $\w{\xi}$ coincides with the energy with respect to the vector $\w{\xi} + \omega_{\rm Z}\w{\eta} = N\w{n}$ tangent to the worldlines of the ZAMOs [\IEq{e:ker:xi_3p1_ZAMO}; $\omega_{\rm Z}$ denotes here the angular velocity \IEq{e:ker:omega_ZAMO}], which is timelike in the whole exterior.
+\item For non-axisymmetric solutions, the term in $( \partial\Phi/\partial\ph )^2$ is negative in the ergoregion and $E[\Phi]$ has no sign: initial data supported in the ergoregion, with $\partial\Phi/\partial t = 0$ and a sufficiently rapid variation in $\ph$, have a negative energy.
+For a complex field of azimuthal number $\mm$ (the squares being replaced by squared moduli in $\mathfrak{E}$), this term is $\mm^2 ( \Delta - a^2\sin^2\th )/( \Delta\sin^2\th )$ times the square of the modulus of the field, and it is the term $-a^2\mm^2/\Delta$ that defeated the energy argument in (\ref{e:sup:direct_energy}).
+A bound on $E[\Phi]$ then gives no bound on the field, and \emph{the conservation of the energy is compatible with the growth of the field}: this is exactly what happens in the instabilities of Secs.~\ref{s:sup:bomb} and \ref{s:sup:ergoregion}. For the black-hole bomb and the massive field, the energy (\ref{e:sup:energy_BL}), computed on the hypersurfaces $\Sigma_t$, which do not cross the future event horizon, remains constant while a negative energy accumulates near the horizon and a positive one grows outside (on hypersurfaces that cross $\Hor$, the negative energy falls into the black hole); for the ergoregion instability, the negative energy accumulates in the ergoregion while a positive energy is radiated to infinity.
+\end{itemize}
+
+\subsection{Superradiant geodesics are not trapped} \label{s:sup:not_trapped}
+
+The proofs of stability must therefore deal with two difficulties at the same time: superradiance, i.e. the lack of a positive energy for the frequencies $0<\omega/\mm<\Omega_{\Hor}$, and trapping.
+What makes the problem tractable is that the two phenomena concern \emph{different frequencies}. In the limit of high frequencies, a wave packet of frequency $\omega$ and azimuthal number $\mm$ follows a null geodesic whose conserved energy $E = - \w{\xi}\cdot\w{p}$ and angular momentum $L = \w{\eta}\cdot\w{p}$ are $(E,L) = \pm(\omega,\mm)$, up to a positive factor
+[geometric-optics limit: the gradient $\w{k}$ of the phase of $\mathrm{e}^{-\mathrm{i}\omega t + \mathrm{i}\mm\ph}\times\cdots$ has $k_t = -\omega$ and $k_\ph = \mm$, and the 4-momentum $\w{p}$ of the geodesic is the one of the two vectors $\pm\w{k}$ that is future-directed], and trapping is a property of the null geodesics. The statement can thus be tested on the latter, with the results of \IChap{s:gek}.
+We recall that a null geodesic of the Kerr spacetime, of conserved energy $E$, angular momentum $L$ and Carter constant $\mathscr{K}\geq 0$, obeys $\rho^4 ( p^r )^2 = \mathcal{R}(r)$ with [\IEq{e:gek:def_R}, where this polynomial is denoted by $R$, a letter that we keep for the radial functions]
+\be \label{e:sup:R_Carter}
+    \mathcal{R}(r) = \mathcal{P}(r)^2 - \Delta \, \mathscr{K} , \qquad \mathcal{P}(r) := (r^2+a^2) \, E - aL ,
+\ee
+that the motion is restricted to the region $\mathcal{R}(r)\geq 0$, and that a future-directed geodesic in the black hole exterior has $\mathcal{P}(r)>0$ [\IEq{e:gek:future_directed_Carter}].
+
+\begin{tprop}{null geodesics in the superradiant range}{sup:not_trapped}
+Let $0<a<m$ and let $\Li$ be an inextendible future-directed null geodesic of the exterior of the Kerr black hole, whose conserved energy and angular momentum obey
+\be \label{e:sup:geod_band}
+    0 < \frac{E}{L} < \Omega_{\Hor} .
+\ee
+Then $\mathcal{R}$ has exactly two zeros $r_1<r_2$ in $(r_+,+\infty)$, both simple, and:
+\begin{enumerate}
+\item if $E>0$ (and $L>0$), $r\geq r_2$ along $\Li$: the geodesic comes from infinity, has a single radial turning point, at $r = r_2$, and returns to infinity;
+\item if $E<0$ (and $L<0$), $r\leq r_1$ along $\Li$: the geodesic has a single radial turning point, at $r = r_1$, and $r\to r_+$ at both of its ends; towards the future, it crosses the event horizon $\Hor$.
+\end{enumerate}
+In particular, $\Li$ does not remain in a compact subset of the exterior: \emph{there is no spherical photon orbit, and more generally no trapped null geodesic, with $0<E/L<\Omega_{\Hor}$}.
+\end{tprop}
+\begin{proof}
+Carter's polynomial (\ref{e:sup:R_Carter}) and the function $\Theta$ of \IEq{e:gek:def_Theta} are invariant under $(E,L)\mapsto(-E,-L)$, while $\mathcal{P}$ changes sign. We first study $\mathcal{R}$ assuming $E>0$, hence $L>0$.
+
+\emph{Sign of $\mathcal{P}$.} (\ref{e:sup:geod_band}) gives $aL > aE/\Omega_{\Hor} = 2mr_+ E$ [recall that $\Omega_{\Hor} = a/(2mr_+)$ and $2mr_+ = r_+^2+a^2$]. Hence $\mathcal{P}(r_+) = 2mr_+ E - aL < 0$; $\mathcal{P}$ being increasing, it vanishes at a single point $r_{\mathcal{P}} := ( aL/E - a^2 )^{1/2} > r_+$, with $\mathcal{P}<0$ on $(r_+,r_{\mathcal{P}})$ and $\mathcal{P}>0$ on $(r_{\mathcal{P}},+\infty)$.
+
+\emph{The Carter constant is positive.} By \IEq{e:gek:def_Theta}, the latitudinal motion requires $\Theta(\th) = \mathscr{K} - ( L/\sin\th - aE\sin\th )^2 \geq 0$ along the geodesic (which cannot reach the rotation axis, since $L\neq 0$). If $\mathscr{K} = 0$, then $L = aE\sin^2\th$, hence $E/L\geq 1/a > a/(2mr_+) = \Omega_{\Hor}$ (since $2mr_+>a^2$), which contradicts (\ref{e:sup:geod_band}). Therefore $\mathscr{K}>0$.
+
+\emph{Monotonicity.} On $(r_+,+\infty)$, $\mathcal{R} = \Delta \, ( \mathfrak{g} - \mathscr{K} )$ with $\mathfrak{g} := \mathcal{P}^2/\Delta$, and
+\[
+    \derd{\mathfrak{g}}{r} = \frac{\mathcal{P} \, \mathfrak{h}}{\Delta^2} , \qquad \mathfrak{h} := 2\mathcal{P}'\Delta - \mathcal{P}\Delta' = 4rE\Delta - 2(r-m) \, \mathcal{P} = 2E \, \mathfrak{c}(r) + 2aL \, (r-m) ,
+\]
+where $\mathfrak{c}(r) := r^3 - 3mr^2 + a^2 r + ma^2$. For $r>r_+>m$, $aL>2mr_+E$ yields
+\[
+    \mathfrak{h}(r) > 2E \, \tilde{\mathfrak{c}}(r) , \qquad \tilde{\mathfrak{c}}(r) := \mathfrak{c}(r) + 2mr_+ ( r-m ) = r^3 - 3mr^2 + ( a^2 + 2mr_+ ) \, r + ma^2 - 2m^2r_+ .
+\]
+Using $a^2 = 2mr_+ - r_+^2$, one finds $\tilde{\mathfrak{c}}(r_+) = 0$ and $\tilde{\mathfrak{c}}'(r_+) = 3r_+^2 - 4mr_+ + a^2 = 2r_+ ( r_+-m ) > 0$, while $\tilde{\mathfrak{c}}''(r) = 6(r-m) > 0$ for $r>m$: $\tilde{\mathfrak{c}}'$ is increasing, hence positive, on $[r_+,+\infty)$ and $\tilde{\mathfrak{c}}>0$ on $(r_+,+\infty)$.
+Therefore $\mathfrak{h}>0$ on $(r_+,+\infty)$, and $\D\mathfrak{g}/\D r$ has the sign of $\mathcal{P}$: $\mathfrak{g}$ decreases from $+\infty$ (at $r_+$, where $\Delta\to 0$ and $\mathcal{P}\neq 0$) to $0$ (at $r_{\mathcal{P}}$), then increases to $+\infty$ (as $E^2r^2$).
+
+\emph{Zeros of $\mathcal{R}$.} Since $\mathscr{K}>0$, the equation $\mathfrak{g} = \mathscr{K}$ has exactly two solutions, $r_1\in(r_+,r_{\mathcal{P}})$ and $r_2\in(r_{\mathcal{P}},+\infty)$, at which $\D\mathfrak{g}/\D r\neq 0$: these are the zeros of $\mathcal{R}$ in $(r_+,+\infty)$, and they are simple. On $(r_+,+\infty)$, $\mathcal{R}\geq 0$ iff $r\leq r_1$ or $r\geq r_2$. By the invariance noted above, all this holds for $E<0$, $L<0$ as well, with the same $r_{\mathcal{P}}$, $r_1$ and $r_2$.
+
+\emph{Case $E>0$.} The geodesic being future-directed, $\mathcal{P}>0$ along it, i.e. $r>r_{\mathcal{P}}$, which leaves $r\geq r_2$. In this domain, the radial motion, governed by $\rho^4 ( p^r )^2 = \mathcal{R}(r)$, has the simple turning point $r_2$ and no other one: $r$ decreases from $+\infty$ to $r_2$ and increases back to $+\infty$ [a geodesic cannot stay at $r = r_2$ nor tend to it asymptotically, since $\mathcal{R}'(r_2)\neq 0$, cf. \ISec{s:gik:radial_motion}].
+
+\emph{Case $E<0$.} Now $\mathcal{P}$ is the opposite of the function studied above: it is positive on $(r_+,r_{\mathcal{P}})$ and negative beyond, so that $\mathcal{P}>0$ and $\mathcal{R}\geq 0$ leave $r_+<r\leq r_1$. The only turning point is $r_1$, which is simple: $r$ increases up to $r_1$ and then decreases; at both ends, $r\to r_+$, which is reached for a finite value of the affine parameter since $\mathcal{R}(r_+) = \mathcal{P}(r_+)^2 > 0$.
+Towards the future, a causal geodesic can leave the exterior at $r = r_+$ only through $\Hor$ (towards the past, it does so through the past horizon of the extended Kerr spacetime, \ISec{s:ker:max_extension}).
+\end{proof}
+
+\begin{remark} \label{r:sup:not_trapped}
+\begin{enumerate}
+\item Both cases are relevant to a superradiant wave of frequency $\omega>0$ and azimuthal number $\mm>0$. The geodesics of case~1, with $(E,L)\propto(\omega,\mm)$, describe the incident and reflected wave packets: that they cannot cross the horizon is the particle version of the superradiance condition, a particle that enters the black hole having $E - \Omega_{\Hor} L \geq 0$ (Sec.~\ref{s:sup:Penrose}).
+The geodesics of case~2, with $(E,L)\propto(-\omega,-\mm)$, describe the part of the wave that lies close to the horizon and falls into the black hole, with a negative energy; they do satisfy $E - \Omega_{\Hor}L = |L| \, ( \Omega_{\Hor} - E/L ) > 0$.
+For particles, the two families are disconnected. Waves differ from particles in that the wave tunnels through the forbidden region $r_1<r<r_2$, which is how an incident wave of positive energy feeds a flux of negative energy into the black hole;
+but in the limit $\ell$, $\mm\to\infty$ at fixed $a<m$ and fixed ratios $\omega/\mm$ and $\lambda/\mm^2$, the transmitted part is exponentially small (WKB tunnelling through the barrier)\stated, and \emph{the superradiant waves of high frequency are simply reflected}.
+This is in line with the decrease of the amplification factors with $\ell$ (Table~\ref{t:sup:Z_scalar}), which is all the slower as $a$ is closer to $m$, the forbidden region becoming thinner at the upper end of the superradiant band (see point~2).
+\item The spherical photon orbits of the Kerr black hole exterior (\ISec{s:gik:spherical_orbits}) thus all lie outside the range (\ref{e:sup:geod_band}). Let us make this quantitative. A spherical photon orbit of radius $r_0>r_+$ has $\mathcal{R}(r_0) = 0$ and $\mathcal{R}'(r_0) = 0$, i.e. $\mathfrak{g}(r_0) = \mathscr{K}$ and $\mathfrak{g}'(r_0) = 0$, hence $\mathfrak{h}(r_0) = 0$ (since $\mathcal{P}>0$). By the second expression of $\mathfrak{h}$, this reads $\mathcal{P}(r_0) = 2r_0 E \, \Delta(r_0)/(r_0-m)$, so that $E>0$; by the third one, $L/E = - \mathfrak{c}(r_0)/[ a(r_0-m) ]$, in agreement with \ISec{s:gik:spher_existence}.
+A direct computation gives
+\[
+    \derd{}{r_0} \left( \frac{L}{E} \right) = - \frac{2 \left[ (r_0-m)^3 + m ( m^2-a^2 ) \right] }{a \, (r_0-m)^2} < 0 :
+\]
+$L/E$ decreases when $r_0$ increases, so that the smallest value of $E/L$ among the spherical photon orbits with $L>0$ is reached at the smallest radius, i.e. by the prograde circular orbit in the equatorial plane [\ISec{s:gik:circular_orbits}; by \IEq{e:gik:spher_orb_range}, the radii of the spherical photon orbits of the exterior fill the interval between the radii of the prograde and retrograde circular ones]. It is $1.377 \, \Omega_{\Hor}$ for $a = 0.7\,m$, $1.122 \, \Omega_{\Hor}$ for $a = 0.9\,m$, $1.024 \, \Omega_{\Hor}$ for $a = 0.99\,m$ and $1.006 \, \Omega_{\Hor}$ for $a = 0.999\,m$ (Sec.~\ref{s:sup:computer}).
+The gap between the trapped frequencies and the superradiant ones closes when $a\to m$: in this limit, the radius of the prograde circular photon orbit tends to $m$ and its ratio $L/E$ to $2m = 1/\Omega_{\Hor}$, and trapping meets superradiance. This is one of the reasons why the extremal case is much harder (Sec.~\ref{s:sup:going_on}).
+\end{enumerate}
+\end{remark}
+
+\subsection{Scalar waves: boundedness and decay} \label{s:sup:thm_scalar}
+
+We now state the results, without proof\stated. For the scalar wave equation, the problem formulated in Sec.~\ref{s:sup:beyond_modes} is completely solved in the subextremal range.
+
+\paragraph{Theorem (Dafermos, Rodnianski and Shlapentokh-Rothman \cite{DaferRS16}).} \emph{Let $0\leq a<m$. The solutions of the wave equation $\Box_{\w{g}}\Phi = 0$ on the exterior of the Kerr black hole arising from smooth, compactly supported initial data on a hypersurface $\Sigma_0$ as above are uniformly bounded, up to and including the event horizon, in terms of a (higher-order, weighted) energy of the initial data; their non-degenerate energy through a suitable foliation decays, as well as the field itself, at an inverse polynomial rate; and the local energy integrated over time is finite, with a degeneration at the trapped set that is removed by the loss of one derivative.}
+
+\medskip
+The proof combines the ingredients that we have met.
+\begin{itemize}
+\item The solution is cut off in the past and decomposed on the modes $\mathrm{e}^{-\mathrm{i}\omega t} \mathrm{e}^{\mathrm{i}\mm\ph} S_{\ell\mm}^{a\omega}(\th) R(r)$ with real $\omega$, by means of the separation of variables of Carter and Teukolsky (Chap.~\ref{s:teu}), and each radial function is estimated by integrating identities of the type of those of Secs.~\ref{s:sup:direct_energy} and \ref{s:sup:confined} (``multiplier estimates''), with multipliers adapted to each range of the parameters $(\omega,\mm,\ell)$.
+\item For the high frequencies, the estimates rest on the fact that the superradiant frequencies are not trapped (Property~\ref{p:sup:not_trapped} is its geodesic version): in the trapped range, the energy of the mode is positive and a Morawetz-type estimate degenerating at the trapping radius can be used, as in Sec.~\ref{s:stb:Morawetz}; in the superradiant range, there is no trapping and a non-degenerate estimate is available, which is strong enough to control the flux of the wrong sign through the horizon.
+\item For the bounded frequencies, suitable multipliers are still available for $\omega$ close to zero and outside the superradiant band. For the superradiant frequencies that are neither small nor large, they leave a boundary term of the wrong sign at the horizon, which is controlled by the \emph{quantitative} mode stability on the real axis of Shlapentokh-Rothman \cite{Shlap15} (Sec.~\ref{s:sup:real_modes}), itself an extension of Whiting's transformation.
+\item Near the horizon, the red-shift effect (Sec.~\ref{s:stb:redshift}) gives the control of the non-degenerate energy; far from the black hole, the hierarchy of weighted estimates of Ref.~\cite{DaferR10} (Sec.~\ref{s:stb:rates}) converts the integrated decay of the local energy into decay in time.
+\item That the solution, cut off in the past only, is sufficiently integrable towards the future for its Fourier transform in time to make sense is proved, for each azimuthal number $\mm$, by a continuity argument in the parameter $a$, starting from the Schwarzschild case.
+\end{itemize}
+This theorem was preceded by several results that it encompasses.
+The decay of the solutions (without a rate), for initial data supported away from the horizon and for each azimuthal number $\mm$, was obtained by Finster, Kamran, Smoller and Yau \cite{FinstKSY06}, by means of an integral representation built on the separated equations; this approach uses Whiting's theorem, and it does not provide bounds that are uniform in $\mm$.
+For slowly rotating black holes, $a\ll m$, superradiance can be treated as a perturbation of the Schwarzschild case: the boundedness was established by Dafermos and Rodnianski \cite{DaferR11}, and the integrated decay of the local energy by Tataru and Tohaneanu \cite{TatarT11}, by Andersson and Blue \cite{AnderB15} and by Dafermos and Rodnianski (see Ref.~\cite{DaferRS16} for the references).
+The work of Andersson and Blue deserves a special mention in the context of this volume: it avoids the separation of variables by using, as a symmetry operator, the Carter operator $\mathfrak{K}_0$ of Sec.~\ref{s:teu:Carter}, the ``hidden symmetry'' of the Kerr spacetime, which plays for the trapping in Kerr the role played by the angular Laplacian in Schwarzschild.
+As regards the sharp decay rates (Price's law, Sec.~\ref{s:qnm:tails}): the upper bound $t^{-3}$ at fixed $r$ was established by Tataru \cite{Tatar13}, given uniform bounds on the energy and the integrated decay of the local energy; the asymptotic behaviour $c \, t^{-3}$ itself, with a coefficient $c$ that is non-zero for generic data, was obtained on the subextremal Kerr spacetimes by Hintz \cite{Hintz22} and by Angelopoulos, Aretakis and Gajic \cite{AngelAG23}.
+In Kerr, the spherical harmonics of different $\ell$ are coupled, and the tails of the higher harmonics differ from those of the Schwarzschild case \cite{AngelAG23}.
+Finally, the theorem provides the foundations of the scattering theory of Ref.~\cite{DaferRS18}, on which rests the interpretation of the quantities $E_{\rm in}$ and $E_{\rm out}$ of Sec.~\ref{s:sup:packets} as energies at past and future null infinity: in particular, the energy radiated to infinity is bounded by a constant times the incoming energy, \emph{superradiance is a bounded amplification}.
+
+\subsection{Electromagnetic and gravitational perturbations} \label{s:sup:thm_linear}
+
+For the fields of spin $1$ and $2$, the starting point is the Teukolsky equation (Chap.~\ref{s:teu}). Compared with the scalar case, two new difficulties arise.
+First, the Teukolsky equation for $s\neq 0$ does not derive from a real Lagrangian and has no conserved energy, even for $a=0$; the remedy is to transform its solutions into solutions of an equation of the Regge-Wheeler type, by a physical-space version of the Chandrasekhar and Sasaki-Nakamura transformations of Secs.~\ref{s:psc:Chandra} and \ref{s:teu:SN}, at the price of a coupling with the original unknown when $a\neq 0$.
+Second, the Teukolsky scalars do not determine the metric perturbation: one must still reconstruct the latter in a suitable gauge and identify the non-decaying part, a perturbation towards a Kerr solution of slightly different mass and angular momentum (Sec.~\ref{s:teu:static} and Chap.~\fwdref{s:rec}{10}).
+
+\paragraph{The Teukolsky equation.} Boundedness and inverse polynomial decay of the solutions of the Teukolsky equation of spin $\pm 2$ arising from regular initial data were proved for $a\ll m$ by Dafermos, Holzegel and Rodnianski \cite{DaferHR19b}; independently, Ma obtained a uniform energy bound and an integrated local energy decay (Morawetz) estimate for the spins $\pm 1$ \cite{Ma20a} and $\pm 2$ \cite{Ma20b}, also for $a\ll m$.
+The extension of the boundedness and decay statements to the full subextremal range $a<m$, for the spins $\pm 1$ and $\pm 2$, is due to Shlapentokh-Rothman and Teixeira da Costa \cite{ShlapT26,ShlapT23}; as in the scalar case, it relies on the mode stability results for $s\neq 0$, i.e. on Whiting's theorem (Sec.~\ref{s:sup:Whiting_spin}) and on its extension to the real axis \cite{AnderMPW17,Teixe20}.
+
+\paragraph{Linearized gravity.} For the linearized Einstein equation around a slowly rotating Kerr black hole, two proofs of linear stability have been given, by different methods and with statements of different forms.
+H\"afner, Hintz and Vasy \cite{HafneHV21} work in a generalized harmonic gauge, with spectral (resolvent) methods; they obtain a statement of the same form as for the Schwarzschild black hole (Sec.~\ref{s:stb:theorems}): \emph{a solution arising from regular initial data decays, at an inverse polynomial rate, to the sum of a pure-gauge solution and of a linearized Kerr solution}.
+Andersson, B\"ackdahl, Blue and Ma \cite{AnderBBM25} work in an outgoing radiation gauge (Chap.~\fwdref{s:rec}{10}), for initial data that decay fast enough at infinity for the perturbations of the mass and of the angular momentum to vanish; the perturbation then decays to zero.
+Their result is valid in the whole subextremal range provided that an integrated energy decay estimate holds for the Teukolsky equation, which, for slow rotation, is the estimate of Ref.~\cite{Ma20b}.
+
+The linear stability of the Kerr black hole in the whole subextremal range $a<m$ has been proved by H\"afner, Hintz and Vasy \cite{HafneHV25}, by the method of Ref.~\cite{HafneHV21}; at the time of writing, this work is available as a preprint.
+One of its inputs is a mode stability statement for the linearized Einstein equation itself, in the gauge used, which was established for all $a<m$ by Andersson, H\"afner and Whiting \cite{AnderHW26}: this is the direct continuation of the subject of Sec.~\ref{s:sup:mode_stability}, since the proof relies on the absence of modes of the Teukolsky equation, i.e. on Whiting's theorem and on its extension to the real axis \cite{AnderMPW17}. See also Ref.~\cite{Hafne26}.
+
+\subsection{Nonlinear stability} \label{s:sup:thm_nonlinear}
+
+The ultimate statement concerns the vacuum Einstein equation: \emph{is the exterior of a Kerr black hole stable as a solution of the vacuum Einstein equation?} The expected answer, known as the \defin{Kerr stability conjecture}\index{Kerr!stability conjecture}, is that the maximal development of any initial data set sufficiently close to the initial data of a subextremal Kerr solution of parameters $(m_0,a_0)$
+has a complete future null infinity and a domain of outer communications that converges, at late times, to that of another Kerr solution, of parameters $(m_{\rm f},a_{\rm f})$ close to $(m_0,a_0)$.
+The final parameters cannot be read on the initial data: they result from the evolution, the perturbation carrying mass and angular momentum into the black hole and to infinity; and the Kerr solution towards which the spacetime converges is in general in motion with respect to the initial one (a gravitational recoil, Chap.~\fwdref{s:mer}{15}). This is a statement of \emph{asymptotic stability of the Kerr family}, not of each of its members.
+
+\paragraph{Slow rotation.} For slowly rotating black holes, the conjecture is a theorem\stated: \emph{for $|a_0|/m_0$ sufficiently small, the above statement holds}. It is the outcome of a series of works by Klainerman and Szeftel \cite{KlainS23,KlainS22a,KlainS22b}, completed by a joint work with Giorgi \cite{GiorgKS24} for the estimates of the wave equations and by a work of Shen \cite{Shen23}; the complete proof runs over about two thousand pages.
+It builds on a tensorial analogue of the formalism of Chap.~\ref{s:npf}, adapted to the fact that the planes orthogonal to the principal null directions of a Kerr spacetime are not tangent to any family of 2-surfaces, on a nonlinear version of the Chandrasekhar transformation, and on a gauge defined from the future, by ``general covariant modulated'' (GCM) spheres and hypersurfaces \cite{KlainS22a,KlainS22b,Shen23}, which captures the final mass, angular momentum and centre of mass.
+Earlier, the nonlinear stability of the slowly rotating Kerr-de Sitter black holes, for a positive cosmological constant, had been proved by Hintz and Vasy \cite{HintzV18}; the decay of the perturbations is then exponential, which makes the nonlinear analysis considerably simpler than in the asymptotically flat case, where the decay is only polynomial.
+For the Schwarzschild solution itself, we refer to Sec.~\ref{s:stb:theorems}.
+
+\paragraph{The whole subextremal range.} For $|a_0|<m_0$, two proofs of the Kerr stability conjecture have been made public in 2026, by entirely different methods. At the time of writing (December 2026), both are available as long preprints only, and we report their statements as such\stated.
+\begin{itemize}
+\item Hintz \cite{Hintz26} solves the Einstein equation in a generalized wave-map gauge, by a Nash-Moser iteration in which the final black hole parameters are among the unknowns, for initial data that differ from Kerr data by a finite sum of terms $r^{-z} ( \ln r )^k$, with $\mathrm{Re}\,z>1$, plus a remainder decaying faster than $r^{-3}$; the spacetime converges to the final Kerr solution faster than $t^{-2}$ in the spatially compact regions. The Einstein equation is treated as a tensorial equation, the Teukolsky equation being used only to establish the mode stability of the linearized problem.
+\item Szeftel \cite{Szeft26} extends the proof of the slowly rotating case to $|a_0|<m_0$, for initial data that approach the Kerr data as $O( r^{-3/2-\delta} )$, $\delta>0$. The restriction on $a_0$ entered that proof only through the estimates of the wave equations; it is removed by means of energy and Morawetz estimates for the scalar wave equation and for the Teukolsky equations on perturbations of subextremal Kerr spacetimes, due to Ma and Szeftel \cite{MaS24,MaS26}.
+\end{itemize}
+
+What remains open in any case is the extremal black hole, $|a| = m$, where the red-shift effect disappears, where trapping meets superradiance (Remark~\ref{r:sup:not_trapped}), and where a genuinely new phenomenon occurs already at the linear level. We now turn to it.
+
 \section{Outline of the rest of the chapter} \label{s:sup:going_on}
 
-\emph{This chapter is being written; the present section is a placeholder that lists the sections to come.} They will treat successively: the state of the art on the linear and nonlinear stability of the Kerr black hole; the extremal case and the Aretakis instability.
+\emph{This chapter is being written; the present section is a placeholder for the last section to come,} which will treat the extremal Kerr black hole and the Aretakis instability, and will be followed by the concluding sections of the chapter.
 
 \section{Computer algebra checks} \label{s:sup:computer}
 
@@ -2371,3 +2602,8 @@ numerically (thirty digits), for six sets of parameters, that the function (\ref
 The modes are the zeros of $\omega\mapsto R^{\infty,{\rm out}}(r_{\rm i};\omega)$, this solution being computed by the routines of \texttt{kg\_radial.py} (asymptotic expansion at $r\geq 36/|\omega|$, then Taylor expansions inwards, with $28$ digits); they are located by a scan of $|R^{\infty,{\rm out}}(r_{\rm i};\omega)|$ on a grid of real frequencies, from $0.004/m$ or $0.006/m$ up to $0.45/m$ (up to $\Omega_{\Hor}$ for the two surfaces closest to the horizon), followed by secant iterations.
 For the six positions of the surface quoted in Sec.~\ref{s:sup:zero_modes}, the script checks that the number of unstable modes found is equal to the number of zeros of $R_{\rm stat}$ beyond $r_{\rm i}$ ($0$, $1$, $1$, $2$, $8$, $13$) and that all of them obey (\ref{e:sup:ergo_band}); it compares the growth rates with (\ref{e:sup:ergo_rate}) and with (\ref{e:sup:ergo_rate_corr}), $Z_{11}$ and the phases of $B^{\rm inc}$ and $B^{\rm ref}$ being computed with \texttt{teu\_radial.py} (the derivative $\phi'$ by centred finite differences), and follows the first mode through $\omega = 0$.
 A scan of the real axis can only reveal the modes that are close to it, and the modes with $|\omega|<0.004/m$ are not searched: the statement that no unstable mode has been missed relies on the fact that all the growth rates found are very small compared with the spacing of the modes, and it is not a proof.
+
+
+The script \texttt{sup\_check8.py} (SymPy, mpmath) is devoted to Secs.~\ref{s:sup:energy_BL} and \ref{s:sup:not_trapped}. It checks symbolically the form (\ref{e:sup:box_BL}) of the wave operator, from the Boyer-Lindquist components of the metric, the identity (\ref{e:sup:energy_identity_BL}), the relation $\mathfrak{E} = \sqrt{-g} \, P^t$, the expression of the coefficient of $( \partial\Phi/\partial\ph )^2$ in terms of $g_{tt}$, the relation $\mathcal{W} = \rho^2/N^2$ and the limit (\ref{e:sup:flux_BL_H}), for a generic function of the Kerr coordinates;
+the identities of the proof of Property~\ref{p:sup:not_trapped} [expression of $\mathfrak{h}$, values of $\tilde{\mathfrak{c}}$ and $\tilde{\mathfrak{c}}'$ at $r_+$] and the derivative of $L/E$ along the family of spherical photon orbits.
+Numerically, it verifies on 800 random values of $(a, E/L, \mathscr{K})$ in the range (\ref{e:sup:geod_band}), half of them with $E<0$, that the polynomial (\ref{e:sup:R_Carter}) has exactly two roots outside the horizon, on either side of $r_{\mathcal{P}}$, and that the region allowed to a future-directed geodesic is $r\geq r_2$ for $E>0$ and $r\leq r_1$ for $E<0$; it scans the spherical photon orbits with $L>0$ for six values of $a$ and checks that $E/L>\Omega_{\Hor}$ for all of them; and it computes the values quoted in Remark~\ref{r:sup:not_trapped}.
