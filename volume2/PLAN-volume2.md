@@ -143,6 +143,8 @@ Entre parenthèses : trigramme du fichier, taille cible en milliers de mots LaTe
 > 9. Linear and nonlinear stability of Kerr: state of the art (2) [E]
 > 10. Extremal Kerr: Aretakis instability (3)
 > 11. Computer checks; Going further; historical note (1)
+>
+> **État au 23 déc. 2026 : chapitre terminé.** Taille finale ≈ 63 500 mots de source LaTeX (116 pages, pp. 295–410), 12 sections (8.11 Computer algebra checks, 8.12 Going further avec la note historique) ; conformément à la décision du 23 déc. 2026, les tailles du plan sont des minima.
 
 > **Mise à jour du 23 déc. 2026 (décision de l'auteur).** « Il ne faut pas hésiter à augmenter le nombre de pages, qui n'est qu'une indication basse » : toutes les tailles de ce plan (chapitres et sections) sont désormais des **minima indicatifs** ; le détail des calculs et la rigueur des démonstrations priment. État du chapitre 8 au 23 déc. : ≈ 46k mots après la section 8.8 (budget initial doublé : 34k).
 
