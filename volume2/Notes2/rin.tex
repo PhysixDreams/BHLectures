@@ -22,7 +22,8 @@ the measurement of one complex frequency determines the mass and the spin of the
 The chapter is organized as follows. In Sec.~\ref{s:rin:def}, we define the quasinormal modes of the Kerr black hole. This requires the solution of the radial Teukolsky equation that is purely outgoing at infinity to be defined for complex frequencies with a negative imaginary part, for which it grows exponentially at infinity; we construct it as the solution that decays along suitable half-lines of the complex $r$-plane, and we prove the properties that were admitted in Chaps.~\ref{s:qnm} and \ref{s:teu}.
 We then establish the first properties of the spectrum: its location, its symmetries, the fact that the spin weights $s$ and $-s$ have the same quasinormal frequencies, the Schwarzschild limit and the splitting of the frequencies at slow rotation.
 Section~\ref{s:rin:Leaver} presents Leaver's method: the series expansion of the horizon-regular solution, the three-term recurrence relation obeyed by its coefficients, the criterion that characterizes the quasinormal frequencies --- which we prove thanks to the results of Sec.~\ref{s:rin:def}, up to a classical theorem on the asymptotic behaviour of the solutions of recurrence relations ---, and the spectrum so obtained, for the gravitational, electromagnetic and scalar perturbations.
-The following sections, which are being written, will deal with the eikonal and near-extremal limits of the spectrum, with the excitation of the modes and the content of a ringdown signal, with the nonlinear effects, and with black-hole spectroscopy.
+Section~\ref{s:rin:eikonal} is devoted to the eikonal limit $\ell\to+\infty$, in which the quasinormal frequencies are determined by the spherical photon orbits of the Kerr spacetime: their real parts by the frequencies of the latitudinal oscillations and of the precession of these orbits, their imaginary parts by the Lyapunov exponent that measures their instability.
+The following sections, which are being written, will deal with the near-extremal limit of the spectrum, with the excitation of the modes and the content of a ringdown signal, with the nonlinear effects, and with black-hole spectroscopy.
 
 \begin{notation}
 We use the notations of Chap.~\ref{s:teu}. The Kerr black hole has the mass parameter $m$ and the spin parameter $a$, with $0\leq a<m$; $\Delta = r^2 - 2mr + a^2 = (r-r_+)(r-r_-)$, $r_\pm = m\pm ( m^2-a^2 )^{1/2}$; $\Omega_{\Hor} = a/(2mr_+)$ and $\kappa = (r_+-r_-)/(4mr_+)$ are the angular velocity and the surface gravity of the event horizon $\Hor$.
@@ -1194,6 +1195,513 @@ in the proof of Property~\ref{p:rin:Leaver}, $C_{\rm up}$ is the factor between 
 $N$ is the index at which the continued fraction is truncated; $f$ and $\tau$ are the frequency and the damping time of a mode of a black hole of mass $M$ (in the lemma, $\tau$ is the abscissa along a ray).
 \end{notation}
 
+\section{The eikonal limit} \label{s:rin:eikonal}
+
+We have seen in Sec.~\ref{s:qnm:eikonal} that, in the limit $\ell\to+\infty$ at fixed overtone number, the quasinormal frequencies of the Schwarzschild black hole are governed by the circular photon orbit: $\omega\simeq(\ell+1/2)\,\Omega_{\rm c} - \mathrm{i}(n+1/2)\,\lambda_{\rm c}$, where $\Omega_{\rm c}$ is the angular velocity of the orbit and $\lambda_{\rm c}$ its Lyapunov exponent.
+For the Kerr black hole, the circular photon orbit is replaced by the one-parameter family of \emph{spherical photon orbits} studied in \ISec{s:gik:spherical_orbits}, and the quasinormal modes with a given ratio $\mm/(\ell+1/2)$ are associated with one of them.
+Three frequencies of the orbit then enter: the frequency $\Omega_\th$ of its oscillations in latitude, the frequency $\Omega_{\rm prec}$ at which it precesses around the rotation axis, and the rate $\gamma_{\rm L}$ at which neighbouring null geodesics depart from it:
+\be \label{e:rin:eik_preview}
+    \omega_{\ell\mm n} \simeq \left( \ell + \frac{1}{2} \right) \Omega_\th + \mm \, \Omega_{\rm prec} - \mathrm{i} \left( n + \frac{1}{2} \right) \gamma_{\rm L} \qquad ( \ell\to+\infty ) .
+\ee
+The link between the quasinormal modes of a rotating black hole and its unstable photon orbits goes back to Ferrari and Mashhoon\index[pers]{Ferrari, V.}\index[pers]{Mashhoon, B.}, who treated the slowly rotating black hole \cite{FerraM84}, and to Mashhoon \cite{Masho85}, who related the modes of large $\ell$ of the (charged) rotating black hole that are concentrated near the equatorial plane to the circular null orbits of this plane.
+WKB computations of the frequencies of the Kerr black hole were performed by Seidel and Iyer \cite{SeideI90} and by Kokkotas \cite{Kokko91}, the angular eigenvalue being expanded in powers of $a\omega$, which limits their accuracy at large spin; Dolan\index[pers]{Dolan, S.R.} \cite{Dolan10} obtained expansions in inverse powers of the multipole number, for the modes $\mm = \pm\ell$ and $\mm = 0$ and for all $a$, by a method that does not rely on the WKB approximation.
+The general correspondence, for all $\mm$ and all $a$, is due to Yang \emph{et al.}\index[pers]{Yang, H.} \cite{YangNZZZC12}.
+
+The status of the results of this section must be stated clearly. As in Chap.~\ref{s:qnm}, the approximation rests on the replacement of the radial potential by its osculating parabola and on the Bohr-Sommerfeld quantization of the angular equation: it is a formal leading-order WKB approximation, which we do not justify rigorously\stated; the only statement that we admit explicitly is the accuracy of the Bohr-Sommerfeld condition for the angular eigenvalue, for real frequencies and for frequencies with a bounded imaginary part (Sec.~\ref{s:rin:eik_WKB}), which we test numerically.
+(A quantization condition of this type has been proved for slowly rotating Kerr-de Sitter black holes \cite{Dyatl12}, and the role of the trapped null geodesics in the decay of waves on rotating black holes is analysed rigorously in Refs.~\cite{DyatlZ13,Dyatl15}.)
+On the other hand, the identification of the resulting formulas with the frequencies of the photon orbits (Lemma~\ref{p:rin:action} and Property~\ref{p:rin:eikonal}) is an exact statement about the null geodesics, which we prove, and the accuracy of the approximation is assessed by comparison with the frequencies computed by Leaver's method (Sec.~\ref{s:rin:eik_numerics}).
+
+\subsection{The separated equations at large $\ell$} \label{s:rin:eik_potentials}
+
+As in Chap.~\ref{s:qnm}, let $\tilde\ell := \ell + 1/2$. We consider sequences of modes $(\ell,\mm,n)$ such that $\ell\to+\infty$, the overtone number $n$ being fixed and the ratio
+\be \label{e:rin:def_mu_ratio}
+    \encadre{ \mu := \frac{\mm}{\tilde\ell} = \frac{\mm}{\ell+1/2} } \ \in(-1,1)
+\ee
+being fixed or having a limit in $[-1,1]$. We restrict ourselves to the frequencies with $\mathrm{Re}\,\omega>0$ (Sec.~\ref{s:rin:properties}) and we expect, by analogy with the case $a=0$, that $\mathrm{Re}\,\omega$ is of order $\tilde\ell$, $\mathrm{Im}\,\omega$ of order one and $A$ of order $\tilde\ell^2$.
+
+\paragraph{Radial equation.} By Property~\ref{p:teu:Schrodinger}, the function $Y = \Delta^{s/2} ( r^2+a^2 )^{1/2} R$ obeys $\D^2 Y/\D r_*^2 + V Y = 0$, and the potential (\ref{e:teu:Schrodinger}) can be written
+\be \label{e:rin:eik_V}
+    V = U + \mathrm{i} \, s \, \frac{X}{( r^2+a^2 )^2} + V_{\!0} , \qquad \encadre{ U := \frac{\mathscr{R}}{( r^2+a^2 )^2} , \quad \mathscr{R}(r) := K^2 - \lambda \, \Delta } ,
+\ee
+with
+\be \label{e:rin:eik_X}
+    X := 4\omega r \Delta - 2 (r-m) K , \qquad V_{\!0} := - G^2 - \derd{G}{r_*} .
+\ee
+For real $\omega$ and $\lambda$ of orders $\tilde\ell$ and $\tilde\ell^2$, the three terms of (\ref{e:rin:eik_V}) are respectively of order $\tilde\ell^2$, of order $\tilde\ell$ and of order one: $V_{\!0}$ depends neither on $\omega$, nor on $\mm$, nor on $\lambda$, and it is a bounded function of $r\in(r_+,+\infty)$, as well as its derivatives with respect to $r_*$.
+The spin weight enters only the last two terms.
+
+\paragraph{Angular equation.} With $x = \cos\th$, the operator $\D/\D x \, [ (1-x^2) \, \D/\D x ]$ of the angular equation (\ref{e:teu:angular_x}) is $(\sin\th)^{-1} \, \D/\D\th \, ( \sin\th \; \D/\D\th )$. Setting $S =: (\sin\th)^{-1/2} f$ removes the first-order term: since $( \sin^{-1/2}\th )'' + \cot\th \, ( \sin^{-1/2}\th )' = \sin^{-1/2}\th \, [ 1/4 + 1/( 4\sin^2\th ) ]$ and $2 ( \sin^{-1/2}\th )' + \cot\th \, \sin^{-1/2}\th = 0$, the angular equation becomes
+\be \label{e:rin:eik_angular}
+    \dderd{f}{\th} + \left[ \Theta(\th) + \mathfrak{o}(\th) + \mathfrak{p}(\th) \right] f = 0 ,
+\ee
+with, $c = a\omega$ being as in Chap.~\ref{s:teu},
+\be \label{e:rin:eik_Theta}
+    \encadre{ \Theta(\th) := A + a^2\omega^2\cos^2\th - \frac{\mm^2}{\sin^2\th} } ,
+\ee
+\be \label{e:rin:eik_o_p}
+    \mathfrak{o}(\th) := - 2s\cos\th \left( a\omega + \frac{\mm}{\sin^2\th} \right) , \qquad \mathfrak{p}(\th) := s - s^2\cot^2\th + \frac{1}{4} + \frac{1}{4\sin^2\th} .
+\ee
+Here again, the three terms are respectively of order $\tilde\ell^2$, $\tilde\ell$ and one (away from the poles), and the spin weight enters only the last two. Note that $\Theta$ is invariant under the reflection $\th\mapsto\pi-\th$, whereas $\mathfrak{o}$ is odd.
+
+\paragraph{Geodesic potentials.} The leading terms are familiar. Let us recall from \ISec{s:gek:first_order_system} that a null geodesic of the Kerr spacetime, of conserved energy $E$, angular momentum $L$ about the rotation axis and Carter constant $\mathscr{K}$, obeys $\rho^4 (p^r)^2 = R(r)$ and $\rho^4 (p^\th)^2 = \Theta(\th)$, with [\IEq{e:gek:def_R} and \IEq{e:gek:def_Theta} for a vanishing mass]
+\be \label{e:rin:Carter_potentials}
+    R(r) = \left[ ( r^2+a^2 ) E - aL \right] ^2 - \mathscr{K} \, \Delta , \qquad \Theta(\th) = \mathscr{K} - \left( \frac{L}{\sin\th} - aE\sin\th \right) ^2 .
+\ee
+Since $\lambda = A - 2a\mm\omega + a^2\omega^2$, we have $\lambda - ( \mm/\sin\th - a\omega\sin\th )^2 = A + a^2\omega^2\cos^2\th - \mm^2/\sin^2\th$. Hence:
+\be \label{e:rin:dictionary}
+    \encadre{ \mbox{$\mathscr{R}$ and $\Theta$ are the potentials (\ref{e:rin:Carter_potentials}) for} \quad E = \omega , \quad L = \mm , \quad \mathscr{K} = \lambda } ,
+\ee
+i.e., in terms of the Carter constant $Q = \mathscr{K} - ( L - aE )^2$ [\IEq{e:gek:def_Q}], $A = Q + L^2$. This is the correspondence found in Sec.~\ref{s:teu:Carter} from the Killing tensor of the Kerr spacetime, and it is the starting point of the geometric interpretation of the eikonal limit.
+To avoid any confusion with the radial functions, we keep the notation $\mathscr{R}$ for the polynomial denoted by $R$ in \VolI.
+
+\subsection{The eikonal approximation} \label{s:rin:eik_WKB}
+
+\paragraph{Radial condition.} Suppose that $V$, considered as a function of $x = r_*$, has a stationary point $x_{\rm s}$, with the values $V_{\rm s}$ and $V_{\rm s}''$ of the function and of its second derivative there. Replacing $V$ by $V_{\rm s} + \frac{1}{2} V_{\rm s}'' ( x-x_{\rm s} )^2$ and applying Property~\ref{p:qnm:IHO} with $\varepsilon = V_{\rm s}$ and $\mathsf{a}^2 = V_{\rm s}''/2$, as in Sec.~\ref{s:qnm:WKB}, we obtain the condition
+\be \label{e:rin:eik_SW}
+    V_{\rm s} = - \mathrm{i} \left( n + \frac{1}{2} \right) \sqrt{ 2 V_{\rm s}'' } \qquad ( \mathrm{Re}\,\omega > 0 ) ,
+\ee
+which generalizes the Schutz-Will formula (\ref{e:qnm:Schutz_Will}), to which it reduces for $V = \omega^2 - V^{(s)}_\ell$.
+Property~\ref{p:qnm:IHO} is stated for $\mathsf{a}>0$, whereas $V_{\rm s}''$ is here a complex number (for $s\neq 0$ or for a complex $\omega$); but its proof is purely algebraic --- the equation $P'' + 2\mathrm{i}\mathsf{a} x P' + ( \mathrm{i}\mathsf{a} + \varepsilon ) P = 0$ has a polynomial solution of degree $n$ iff $\varepsilon = - \mathrm{i}\mathsf{a}(2n+1)$ --- and holds for any complex $\mathsf{a}\neq 0$. We take for $\mathsf{a} = ( V_{\rm s}''/2 )^{1/2}$ the square root with a positive real part, which is meaningful since, as we shall see, $V_{\rm s}''$ is real and positive at leading order.
+The corresponding solution is $\mathrm{e}^{\mathrm{i}\mathsf{a} ( x-x_{\rm s} )^2/2}$ times a polynomial of degree $n$: its local wave number $\mathsf{a} ( x-x_{\rm s} )$ has the sign of $x-x_{\rm s}$, so that it matches the outgoing wave $\mathrm{e}^{\mathrm{i}\omega r_*}$ at infinity and the wave $\mathrm{e}^{-\mathrm{i}k r_*}$, $k = \omega - \mm\Omega_{\Hor}$, at the horizon, provided that $\mathrm{Re}\,k>0$, which holds at leading order for $a<m$ [Eq.~(\ref{e:rin:eik_not_superradiant}) below].
+Let us write
+\[
+    \omega = \omega_{\rm R} + \delta\omega , \qquad \lambda = \lambda_{\rm R} + \delta\lambda ,
+\]
+where $\omega_{\rm R}$ and $\lambda_{\rm R}$ are real, of orders $\tilde\ell$ and $\tilde\ell^2$, and $\delta\omega$ and $\delta\lambda$ are corrections of relative order $1/\tilde\ell$, i.e. of orders one and $\tilde\ell$. The right-hand side of (\ref{e:rin:eik_SW}) is of order $\tilde\ell$. We solve (\ref{e:rin:eik_SW}) order by order.
+\begin{itemize}
+\item \emph{Order $\tilde\ell^2$.} At this order, (\ref{e:rin:eik_SW}) requires that $U$, evaluated for $(\omega_{\rm R},\lambda_{\rm R})$, vanishes at a point $r_0$ where its derivative vanishes: \emph{the polynomial $\mathscr{R}$ has a double zero},
+\be \label{e:rin:eik_double}
+    \encadre{ \mathscr{R}(r_0) = 0 , \qquad \mathscr{R}'(r_0) = 0 } \qquad \mbox{for} \quad (\omega,\lambda) = (\omega_{\rm R},\lambda_{\rm R}) .
+\ee
+By the dictionary (\ref{e:rin:dictionary}), these are the equations of a null geodesic that stays at $r=r_0$: a spherical photon orbit [\IEq{e:gik:R_Rp_r0_zero}].
+\item \emph{Order $\tilde\ell$.} The stationary point $x_{\rm s}$ of $V$ differs from that of $U$ by a quantity of order $1/\tilde\ell$, since the derivative of $V-U$ is of order $\tilde\ell$ and $U''$ of order $\tilde\ell^2$; as $U' = 0$ at $r_0$, this displacement changes the value of $V$ by a quantity of order one only. Hence, up to terms of order one,
+\[
+    V_{\rm s} = \der{U}{\omega} \, \delta\omega + \der{U}{\lambda} \, \delta\lambda + \mathrm{i} \, s \, \frac{X}{( r_0^2+a^2 )^2} , \qquad \sqrt{2V_{\rm s}''} = \sqrt{2U''} ,
+\]
+all the quantities being evaluated at $r_0$ and for $(\omega_{\rm R},\lambda_{\rm R})$, the primes denoting derivatives with respect to $r_*$. Now $\mathscr{R}' = 4\omega r K - 2(r-m)\lambda$, so that, eliminating $\lambda$ by means of $\mathscr{R} = 0$, i.e. $\lambda = K^2/\Delta$,
+\be \label{e:rin:eik_X_zero}
+    \Delta \, \mathscr{R}' = K \left[ 4\omega r \Delta - 2(r-m) K \right] = K X \qquad \mbox{when} \quad \mathscr{R} = 0 .
+\ee
+Now $\lambda_{\rm R}>0$: indeed, the angular condition below requires that $\Theta$ be positive somewhere, and $\Theta = \lambda - ( \mm/\sin\th - a\omega\sin\th )^2\leq\lambda$. Hence $\mathscr{R}(r_0) = 0$ implies $K(r_0)^2 = \lambda_{\rm R} \, \Delta(r_0)\neq 0$, and (\ref{e:rin:eik_double}) then implies $X(r_0) = 0$: \emph{the term of order $\tilde\ell$ that depends on the spin weight vanishes on the spherical photon orbit}. We are left with
+\be \label{e:rin:eik_order1}
+    \der{U}{\omega} \, \delta\omega + \der{U}{\lambda} \, \delta\lambda = - \mathrm{i} \left( n + \frac{1}{2} \right) \sqrt{ 2 U'' } .
+\ee
+\end{itemize}
+
+\paragraph{Angular condition.} For real $\omega$ and $A$, the equation $f'' + \Theta f = 0$ has two turning points $\th_-<\th_+ = \pi-\th_-$, the zeros of $\Theta$, between which $\Theta>0$ (for $\mm = 0$, $\Theta>0$ on the whole interval $[0,\pi]$; we then set $\th_- = 0$ and understand the condition below as the limit $\mm\to 0$).
+The solution that decays for $\th<\th_-$ is, by the connection formula (\ref{e:ode:connection_WKB}), approximated between the turning points by $2\Theta^{-1/4} \cos( \int_{\th_-}^\th \Theta^{1/2} \, \D\th' - \pi/4 )$, and the solution that decays for $\th>\th_+$ by $2\Theta^{-1/4} \cos( \int_\th^{\th_+} \Theta^{1/2} \, \D\th' - \pi/4 )$.
+The two functions are proportional iff the sum of the arguments of the two cosines, $\int_{\th_-}^{\th_+} \Theta^{1/2} \, \D\th - \pi/2$, is a multiple $N\pi$ of $\pi$, the integer $N\geq 0$ being the number of zeros of the function between the turning points. This is the \defin{Bohr-Sommerfeld condition}\index{Bohr-Sommerfeld condition}. The eigenfunction of index $\ell$ has $\ell - \max( |\mm|, |s| )$ zeros in $(0,\pi)$; we take $N = \ell - |\mm|$ and write the condition as
+\be \label{e:rin:BS}
+    \encadre{ \frac{1}{2\pi} \oint \sqrt{\Theta(\th)} \; \D\th = \tilde\ell - |\mm| } , \qquad \oint \sqrt{\Theta} \; \D\th := 2 \int_{\th_-}^{\th_+} \sqrt{\Theta(\th)} \; \D\th .
+\ee
+For $a=0$, $\Theta = A - \mm^2/\sin^2\th$ and the integral is elementary, $\int_{\th_-}^{\th_+} ( A - \mm^2/\sin^2\th )^{1/2} \, \D\th = \pi ( \sqrt{A} - |\mm| )$, so that (\ref{e:rin:BS}) gives $A = \tilde\ell^2$, to be compared with the exact value $A = \ell(\ell+1) - s(s+1) = \tilde\ell^2 - 1/4 - s(s+1)$:
+the error is of order one, i.e. of relative order $1/\tilde\ell^2$ (this would not be the case with $\ell$ in place of $\tilde\ell$ in the right-hand side).
+
+Three comments are in order about this derivation, which supposes that the turning points are simple, far from each other and far from the poles, and that $\mathfrak{o}$ and $\mathfrak{p}$ are small with respect to $\Theta$.
+\begin{itemize}
+\item \emph{Turning points close to the poles.} When $\mm$ is of order one, $\th_-$ and $\pi-\th_+$ are of order $1/\tilde\ell$, and the terms $\mathfrak{o}$ and $\mathfrak{p}$ are not negligible there: by (\ref{e:rin:eik_o_p}), $\Theta + \mathfrak{o} + \mathfrak{p}\simeq\mathfrak{k}^2 - [ ( \mm+s )^2 - 1/4 ]/\th^2$ for $\th\to 0$, with $\mathfrak{k}^2 := A + a^2\omega^2$, and the same expression with $( \mm-s )^2$ and $\pi-\th$ near the other pole.
+The regular solution is then $f\simeq\th^{1/2} J_{|\mm+s|}(\mathfrak{k}\th)$, in terms of the Bessel function, which behaves as $\cos( \mathfrak{k}\th - |\mm+s|\pi/2 - \pi/4 )$ for $\mathfrak{k}\th\gg 1$, whereas $\int_{\th_-}^\th \Theta^{1/2} \, \D\th' \simeq \mathfrak{k}\th - |\mm|\pi/2$ in the same region.
+With respect to the connection formula, the phase is thus shifted by $( |\mm+s| - |\mm| )\pi/2$ at one pole and by $( |\mm-s| - |\mm| )\pi/2$ at the other, i.e. by $[ \max( |\mm|,|s| ) - |\mm| ] \, \pi$ in total. For $|\mm|\geq|s|$, there is no total shift.
+For $|\mm|<|s|$, the shift compensates exactly the difference between the number $\ell-|s|$ of zeros of the eigenfunction and the integer $N = \ell-|\mm|$ that we have used: the condition (\ref{e:rin:BS}) is unchanged, as the case $a=0$ has shown. For $\mm = 0$, there is no turning point, and the condition is $\int_0^\pi \Theta^{1/2} \, \D\th = \pi\tilde\ell$.
+\item \emph{Turning points close to each other.} When $\ell-|\mm|$ is of order one, the two turning points are close to the equator, where $\Theta\simeq\Theta(\pi/2) - \mathfrak{w}^2 ( \th-\pi/2 )^2$, with $\mathfrak{w}^2 := \mm^2 - a^2\omega^2$, supposed positive: the equation is that of a harmonic oscillator, whose exact quantization condition, $\Theta(\pi/2) = (2N+1) \, \mathfrak{w}$, coincides with (\ref{e:rin:BS}), since $\int ( \Theta(\pi/2) - \mathfrak{w}^2 y^2 )^{1/2} \, \D y = \pi \, \Theta(\pi/2)/( 2\mathfrak{w} )$ between the two zeros of the integrand.
+\item \emph{The term $\mathfrak{o}$} of (\ref{e:rin:eik_o_p}), which is of order $\tilde\ell$, has no effect at this order: its first-order contribution to the left-hand side of (\ref{e:rin:BS}) is $(1/2\pi) \oint \mathfrak{o} \, \D\th/( 2\sqrt{\Theta} )$, which vanishes since $\mathfrak{o}$ is odd and $\Theta$ even under the reflection $\th\mapsto\pi-\th$.
+At second order, on the other hand, it contributes to $A$ a term of order one. This is easily seen for the modes concentrated near the equator, where $\mathfrak{o}\simeq 2s ( \mm+c ) ( \th-\pi/2 )$ and $\mathfrak{p}\simeq s+1/2$: completing the square in $- \mathfrak{w}^2 ( \th-\pi/2 )^2 + 2s ( \mm+c ) ( \th-\pi/2 )$ adds the constant $s^2 ( \mm+c )^2/\mathfrak{w}^2 = s^2 ( \mm+c )/( \mm-c )$ to $\Theta(\pi/2)$,
+so that the eigenvalue for the spin weight $s$ differs from that for $s=0$ by $- s - s^2 ( \mm+c )/( \mm-c )$, up to terms that tend to zero. This constant becomes large when $|c|$ approaches $|\mm|$, which is one of the reasons for the second condition (\ref{e:rin:BS_validity}) below.
+\end{itemize}
+These arguments are heuristic. We shall admit that the result found for $a=0$ holds for $a\neq 0$, in the following sense\stated. Consider a sequence of indices $(\ell,\mm)$ and of real values of $c = a\omega$, with $\ell\to+\infty$, such that $\mm/\tilde\ell$ and $c/\tilde\ell$ have limits, and suppose that (\ref{e:rin:BS}) has a solution $A_{\rm BS}>\mm^2$;
+it is then the only one in this range, the left-hand side of (\ref{e:rin:BS}) being an increasing function of $A$ [its derivative is $(1/4\pi) \oint \Theta^{-1/2} \, \D\th$, cf. (\ref{e:rin:dJ}) below]. If there exists $\epsilon>0$, independent of $\ell$, such that
+\be \label{e:rin:BS_validity}
+    A_{\rm BS} - \mm^2 \geq \epsilon \, \tilde\ell^2 \qquad\mbox{or}\qquad |c| \leq ( 1-\epsilon ) \, |\mm| ,
+\ee
+\emph{then the eigenvalue $A$ of index $\ell$ of the angular equation is given by (\ref{e:rin:BS}) up to an error of order one}: $A - A_{\rm BS}$ is bounded.
+Some restriction of the type (\ref{e:rin:BS_validity}) is necessary: when $A - \mm^2$ is small with respect to $\tilde\ell^2$ and $|c|>|\mm|$, the function $-\Theta\simeq - ( A-\mm^2 ) - ( c^2-\mm^2 ) ( \th-\pi/2 )^2$ has a local maximum at the equator, between two wells, and the condition (\ref{e:rin:BS}), which describes a single well, does not apply.
+We shall see that (\ref{e:rin:BS_validity}) is satisfied in the application to the quasinormal modes (Remark~\ref{r:rin:eikonal}).
+The statement is tested numerically in Sec.~\ref{s:rin:computer}: for $c = \ell/4$ and $\ell$ up to $64$, the difference between the exact eigenvalue and the solution of (\ref{e:rin:BS}) tends to a constant, which depends on $s$ and on $\mm/\ell$: it lies between $-0.22$ and $-0.26$ for $s=0$ (it is $-1/4$ for $a=0$) and varies from about $-0.6$, for $\mm = -\ell$, to about $-4.9$, for $\mm = \ell$, when $s=-2$ [the differences with the values for $s=0$ agree with the constant $- s - s^2 ( \mm+c )/( \mm-c )$ found above, which is $-0.4$ and $-4.67$ in these two cases];
+on the contrary, for $s=0$, $\mm=\ell$ and $c = \tilde\ell$, which violates (\ref{e:rin:BS_validity}), the difference grows with $\ell$ ($1.0$, $1.8$ and $3.0$ for $\ell = 16$, $32$ and $64$).
+
+For a complex frequency, we need more. In terms of $\lambda = A - 2a\mm\omega + a^2\omega^2$, the condition (\ref{e:rin:BS}) defines, for given $\mm$ and $\tilde\ell$, a real-analytic function $\lambda = \mathfrak{L}(\omega)$ of the real variable $\omega$, which extends to complex values of $\omega$ close to the real axis.
+\emph{We shall also admit\stated\ that, under the condition (\ref{e:rin:BS_validity}), the estimate $A = A_{\rm BS} + O(1)$, i.e. $\lambda = \mathfrak{L}(\omega) + O(1)$, remains valid for the complex frequencies whose imaginary part stays bounded when $\ell\to+\infty$}, the eigenvalue being continued analytically from the real axis (Lemma~\ref{p:rin:angular_c}).
+This second statement does not follow from the first one; it is also tested in Sec.~\ref{s:rin:computer} (for $c = \ell/4 - 0.2\,\mathrm{i}$, the difference $A - A_{\rm BS}$ is the same as for $c = \ell/4$ up to terms that decrease with $\ell$, and $\D A/\D c - \D A_{\rm BS}/\D c$ tends to zero as $1/\ell$).
+Now $\mathfrak{L}$ is homogeneous of degree two in $(\omega,\mm,\tilde\ell)$, so that its second derivative with respect to $\omega$ is of order one: for $\delta\omega$ of order one, $\mathfrak{L}(\omega_{\rm R}+\delta\omega) = \mathfrak{L}(\omega_{\rm R}) + \mathfrak{L}'(\omega_{\rm R}) \, \delta\omega + O(1)$. Hence, at the order considered,
+\be \label{e:rin:eik_dlambda}
+    \lambda_{\rm R} = \mathfrak{L}(\omega_{\rm R}) , \qquad \delta\lambda = \mathfrak{L}'(\omega_{\rm R}) \, \delta\omega .
+\ee
+
+\paragraph{Summary.} Inserting (\ref{e:rin:eik_dlambda}) into (\ref{e:rin:eik_order1}), we see that $\delta\omega$ is purely imaginary: $\delta\omega = - \mathrm{i}\omega_{\rm I}$. The eikonal approximation thus consists of the following equations.
+\begin{itemize}
+\item \emph{Real parts}: the three real equations (\ref{e:rin:eik_double}) and (\ref{e:rin:BS}) for the three real unknowns $\omega_{\rm R}$, $\lambda_{\rm R}$ (or $A_{\rm R}$) and $r_0$.
+\item \emph{Damping rate}:
+\be \label{e:rin:eik_damping}
+    \encadre{ \omega_{\rm I} = \left( n + \frac{1}{2} \right) \frac{\sqrt{2U''}}{\D U/\D\omega} } , \qquad \derd{U}{\omega} := \der{U}{\omega} + \der{U}{\lambda} \, \mathfrak{L}'(\omega_{\rm R}) ,
+\ee
+where $U'' = \D^2 U/\D r_*^2$ and the derivatives of $U$ are evaluated at $r_0$, for $(\omega_{\rm R},\lambda_{\rm R})$; $\D U/\D\omega$ is the derivative of $U$ with respect to the frequency at fixed $\mm$ and at fixed value of the integral (\ref{e:rin:BS}).
+\end{itemize}
+The quasinormal frequency is $\omega\simeq\omega_{\rm R} - \mathrm{i}\omega_{\rm I}$, with an error that we expect, and shall observe, to be of order $1/\tilde\ell$, and the angular eigenvalue is $A\simeq A_{\rm R}$, with an error of order $\tilde\ell$ on its imaginary part and of order one on its real part. At this order, the result does not depend on the spin weight.
+All these equations are homogeneous: if $(\tilde\ell,\mm)$ is multiplied by a factor, so are $\omega_{\rm R}$, $\lambda_{\rm R}^{1/2}$, whereas $r_0$ and $\omega_{\rm I}$ are unchanged. Hence $\omega_{\rm R}/\tilde\ell$, $A_{\rm R}/\tilde\ell^2$, $r_0$ and $\omega_{\rm I}/(n+1/2)$ are functions of $\mu$ and of the black hole parameters only.
+
+\subsection{Spherical photon orbits and their frequencies} \label{s:rin:eik_orbits}
+
+\paragraph{Reminders.} Let us recall the results of \VolI\ that we need. In terms of the Mino parameter [\ISec{s:gek:Mino_time}], which we denote here by $\varsigma$ ($\D\varsigma = \D\lambda_{\rm aff}/\rho^2$, where $\lambda_{\rm aff}$ is the affine parameter associated with the 4-momentum), the equations of the null geodesics read [\IEq{e:gek:eom_Mino}]
+\be \label{e:rin:Mino}
+    \left( \derd{r}{\varsigma} \right) ^2 = \mathscr{R}(r) , \qquad \left( \derd{\th}{\varsigma} \right) ^2 = \Theta(\th) , \qquad \derd{t}{\varsigma} = T_r(r) + T_\th(\th) , \qquad \derd{\ph}{\varsigma} = \Phi_r(r) + \Phi_\th(\th) ,
+\ee
+where $\mathscr{R}$ and $\Theta$ are the functions (\ref{e:rin:Carter_potentials}) and
+\be \label{e:rin:T_Phi}
+    T_r := \frac{( r^2+a^2 ) P}{\Delta} , \quad T_\th := a \left( L - aE\sin^2\th \right) , \quad \Phi_r := \frac{aP}{\Delta} , \quad \Phi_\th := \frac{L}{\sin^2\th} - aE ,
+\ee
+with $P := ( r^2+a^2 ) E - aL$ [the right-hand sides of \IEq{e:gek:dtdl_Mino} and \IEq{e:gek:dphdl_Mino} are indeed $T_r + T_\th$ and $\Phi_r + \Phi_\th$]. The radial and latitudinal motions are decoupled.
+The \emph{spherical photon orbits}\index{spherical photon orbit} are the null geodesics with $r = r_0$ constant, i.e. such that $\mathscr{R}(r_0) = \mathscr{R}'(r_0) = 0$. In the black hole exterior and for $E>0$, they form a one-parameter family, up to the rescaling of the affine parameter, labelled by the radius [\IEq{e:gik:spher_orb_range}, \IEq{e:gik:rph_pm}]
+\be \label{e:rin:r0_range}
+    r_0 \in [ r_{\rm ph}^+, r_{\rm ph}^- ] , \qquad r_{\rm ph}^\pm = 4m\cos^2\left[ \frac{1}{3} \arccos\left( \mp\frac{a}{m} \right) \right] ,
+\ee
+the reduced constants of motion being [\IEq{e:gik:spher_ell_r0}, \IEq{e:gik:spher_q_r0}]
+\be \label{e:rin:b_q}
+    \encadre{ b := \frac{L}{E} = \frac{r_0^2 ( 3m-r_0 ) - a^2 ( r_0+m )}{a ( r_0-m )} , \qquad \mathfrak{q} := \frac{Q}{E^2} = \frac{r_0^3 \left[ 4a^2 m - r_0 ( r_0-3m )^2 \right]}{a^2 ( r_0-m )^2} }
+\ee
+($b$ is denoted by $\ell$ and $\mathfrak{q}$ by $q$ in \VolI). The radii $r_{\rm ph}^+$ and $r_{\rm ph}^-$, where $\mathfrak{q} = 0$, are those of the prograde and retrograde circular photon orbits of the equatorial plane; in between, $\mathfrak{q}>0$ and the orbit oscillates between the latitudes $\th_-$ and $\th_+ = \pi-\th_-$ where $\Theta$ vanishes, $b$ decreasing from positive to negative values and vanishing for the \emph{polar orbit}, which passes over the poles, at $r_0 = r_{\rm ph}^{\rm pol}$ [\IEq{e:gik:rph_pol}].
+All these orbits are unstable [\IEq{e:gik:R_second_der}]:
+\be \label{e:rin:R_second}
+    \mathscr{R}''(r_0) = \frac{8 r_0 E^2}{( r_0-m )^2} \left[ ( r_0-m )^3 + m ( m^2-a^2 ) \right] > 0 .
+\ee
+We shall also need the following consequences of (\ref{e:rin:b_q}), in which $\Delta_0 := \Delta(r_0)$. Since $( r_0-m ) ( r_0^2+a^2-ab ) = ( r_0^2+a^2 ) ( r_0-m ) - r_0^2 ( 3m-r_0 ) + a^2 ( r_0+m ) = 2r_0 ( r_0^2 - 2mr_0 + a^2 )$, and since $\mathscr{R}(r_0) = 0$ reads $\mathscr{K} = P(r_0)^2/\Delta_0$,
+\be \label{e:rin:P_r0}
+    P(r_0) = \frac{2 r_0 \Delta_0}{r_0-m} \, E , \qquad \mathscr{K} = \frac{4 r_0^2 \Delta_0}{( r_0-m )^2} \, E^2 .
+\ee
+Then $( r_0-m ) [ T_r(r_0) + T_\th(\th) ]/E = 2r_0 ( r_0^2+a^2 ) + r_0^2 ( 3m-r_0 ) - a^2 ( r_0+m ) - a^2 ( r_0-m ) \sin^2\th$, i.e.
+\be \label{e:rin:dt_positive}
+    \derd{t}{\varsigma} = T_r(r_0) + T_\th(\th) = \frac{E}{r_0-m} \left[ r_0^3 + 3m r_0^2 + a^2 ( r_0-m ) \cos^2\th \right] > 0 :
+\ee
+the coordinate $t$ increases along these orbits, as it must along any future-directed causal curve of the black hole exterior.
+
+\paragraph{Frequencies of a spherical photon orbit.} Along a spherical photon orbit, $\th$ is a periodic function of $\varsigma$, of period
+\be \label{e:rin:Lambda_th}
+    \Lambda_\th := \oint \frac{\D\th}{\sqrt{\Theta(\th)}} = 2 \int_{\th_-}^{\th_+} \frac{\D\th}{\sqrt{\Theta(\th)}} ,
+\ee
+and, by (\ref{e:rin:Mino}), the coordinates $t$ and $\ph$ increase during one period by
+\be \label{e:rin:Dt_Dphi}
+    \Delta t = \Lambda_\th \, T_r(r_0) + \oint \frac{T_\th(\th)}{\sqrt{\Theta(\th)}} \; \D\th , \qquad \Delta\ph = \Lambda_\th \, \Phi_r(r_0) + \oint \frac{\Phi_\th(\th)}{\sqrt{\Theta(\th)}} \; \D\th .
+\ee
+We define the \defin{latitudinal frequency}\index{latitudinal frequency}, the \defin{azimuthal frequency} and the \defin{precession frequency}\index{precession frequency} of the orbit by
+\be \label{e:rin:def_freq}
+    \encadre{ \Omega_\th := \frac{2\pi}{\Delta t} , \qquad \Omega_\ph := \frac{\Delta\ph}{\Delta t} , \qquad \Omega_{\rm prec} := \Omega_\ph - \mathrm{sgn}(L) \, \Omega_\th = \frac{\Delta\ph - 2\pi \, \mathrm{sgn}(L)}{\Delta t} } .
+\ee
+They are frequencies with respect to the coordinate time $t$, i.e. as measured by a static observer at infinity; they do not depend on $E$, but only on $r_0$.
+The meaning of $\Omega_{\rm prec}$ is the following. For $a=0$, the orbit is a great circle of the sphere $r=3m$, described with $\Delta\ph = 2\pi \, \mathrm{sgn}(L)$ per latitudinal period: $\Omega_{\rm prec} = 0$. For $a\neq 0$, the orbit is not closed in general (cf. the figures of \ISec{s:gik:spher_latitudinal}): after one oscillation in latitude, it has turned around the axis by $2\pi \, \mathrm{sgn}(L)$ plus the angle $\Omega_{\rm prec} \, \Delta t$.
+It can be pictured as a great circle whose plane precesses around the rotation axis at the angular velocity $\Omega_{\rm prec}$; this is a manifestation of the Lense-Thirring effect [\ISec{s:gek:Lense-Thirring}]. When $L\to 0$, the part $L \oint \D\th/( \sin^2\th \sqrt{\Theta} )$ of $\Delta\ph$, which comes from the term $L/\sin^2\th$ of $\Phi_\th$, tends to $2\pi \, \mathrm{sgn}(L)$ --- it accounts for the passage of the orbit near the two poles ---, so that $\Omega_{\rm prec}$ has a limit, which is the same on both sides; we take it as the definition of $\Omega_{\rm prec}$ for the polar orbit: $\Omega_{\rm prec} := \Lambda_\th \, [ \Phi_r(r_0) - aE ]/\Delta t$ for $L=0$.
+
+As for the instability, a geodesic with the same $E$ and $L$ and a slightly different Carter constant has, near $r_0$ and to leading order, $( \D r/\D\varsigma )^2 = \frac{1}{2} \mathscr{R}''(r_0) \, [ ( r-r_0 )^2 \mp \delta^2 ]$, where $\delta$ is a constant and the upper (resp. lower) sign corresponds to a larger (resp. smaller) value of $\mathscr{K}$, since $\partial\mathscr{R}/\partial\mathscr{K} = -\Delta<0$.
+Hence $r - r_0 = \pm\delta\cosh[ ( \mathscr{R}''(r_0)/2 )^{1/2} ( \varsigma-\varsigma_0 ) ]$ in the first case (the geodesic has a radial turning point) and $r - r_0 = \delta\sinh[ ( \mathscr{R}''(r_0)/2 )^{1/2} ( \varsigma-\varsigma_0 ) ]$ in the second one (it crosses the sphere $r=r_0$): in both cases, the distance to the spherical orbit grows exponentially with $\varsigma$.
+Since $t$ increases by $\Delta t$ when $\varsigma$ increases by $\Lambda_\th$, the growth rate with respect to $t$, averaged over the latitudinal oscillations, is the \defin{Lyapunov exponent}\index{Lyapunov exponent}
+\be \label{e:rin:def_gamma}
+    \encadre{ \gamma_{\rm L} := \sqrt{ \frac{\mathscr{R}''(r_0)}{2} } \; \frac{\Lambda_\th}{\Delta t} } ,
+\ee
+which generalizes the quantity $\lambda_{\rm c}$ of Sec.~\ref{s:qnm:eikonal}. Finally, we introduce the \defin{action} of the latitudinal motion,
+\be \label{e:rin:def_J}
+    \encadre{ J_\th := \frac{1}{2\pi} \oint \sqrt{\Theta(\th)} \; \D\th } \ = \frac{1}{2\pi} \oint p_\th \, \D\th ,
+\ee
+the second form following from $p_\th = \rho^2 p^\th$ and $\rho^2 p^\th = \D\th/\D\varsigma$. The left-hand side of the Bohr-Sommerfeld condition (\ref{e:rin:BS}) is thus the action $J_\th$ of the geodesics associated with the mode by the dictionary (\ref{e:rin:dictionary}).
+
+\begin{tlemma}{variation of the latitudinal action}{rin:action}
+\begin{enumerate}
+\item For the null geodesics with $E>0$, $L\neq 0$ and $Q>0$, $J_\th$ is a smooth function of $(E,L,\mathscr{K})$, with
+\be \label{e:rin:dJ}
+    \der{J_\th}{\mathscr{K}} = \frac{\Lambda_\th}{4\pi} , \qquad \der{J_\th}{E} = \frac{1}{2\pi} \oint \frac{T_\th}{\sqrt{\Theta}} \; \D\th , \qquad \der{J_\th}{L} = - \frac{1}{2\pi} \oint \frac{\Phi_\th}{\sqrt{\Theta}} \; \D\th .
+\ee
+\item Along the family of spherical photon orbits, the variations of $E$, $L$ and $J_\th$ are related by
+\be \label{e:rin:first_law}
+    \encadre{ 2\pi \, \delta J_\th = \Delta t \; \delta E - \Delta\ph \; \delta L } .
+\ee
+\item Let $0<a<m$, and let $b(r_0)$ and $j(r_0)$ be the values of $L$ and $J_\th$ for the spherical photon orbit of radius $r_0$ and of energy $E=1$ [$b$ is given by (\ref{e:rin:b_q})]. For the orbits with $b\neq 0$ and $\mathfrak{q}>0$,
+\be \label{e:rin:Euler}
+    \encadre{ 2\pi j = \Delta t - b \, \Delta\ph } , \qquad\mbox{i.e.}\qquad E = J_\th \, \Omega_\th + L \, \Omega_\ph \quad \mbox{for any } E>0 ,
+\ee
+and
+\be \label{e:rin:dmu}
+    \encadre{ \derd{}{r_0} \left( \frac{b}{j+|b|} \right) = \frac{b'(r_0) \, \Delta t}{2\pi \, ( j+|b| )^2} < 0 } , \quad b'(r_0) = - \frac{2 \left[ ( r_0-m )^3 + m ( m^2-a^2 ) \right]}{a \, ( r_0-m )^2} .
+\ee
+Consequently, $r_0\mapsto b/( j+|b| )$ is a continuous and strictly decreasing bijection from $[ r_{\rm ph}^+, r_{\rm ph}^- ]$ onto $[-1,1]$.
+\end{enumerate}
+\end{tlemma}
+\begin{proof}
+\emph{1.} From (\ref{e:rin:Carter_potentials}) and (\ref{e:rin:T_Phi}),
+\be \label{e:rin:dTheta}
+    \begin{split}
+    & \der{\Theta}{\mathscr{K}} = 1 , \qquad \der{\Theta}{E} = 2a\sin\th \left( \frac{L}{\sin\th} - aE\sin\th \right) = 2 T_\th , \\
+    & \der{\Theta}{L} = - \frac{2}{\sin\th} \left( \frac{L}{\sin\th} - aE\sin\th \right) = - 2\Phi_\th .
+    \end{split}
+\ee
+The formulas (\ref{e:rin:dJ}) follow by differentiating $2\pi J_\th = 2 \int_{\th_-}^{\th_+} \Theta^{1/2} \, \D\th$ under the integral sign, the derivative of $\Theta^{1/2}$ being $( \partial\Theta )/( 2\Theta^{1/2} )$; the end points depend on the parameters, but the integrand vanishes there.
+This formal computation is justified by the change of variable $\cos\th = u_0\sin\chi$ of Sec.~\ref{s:rin:eik_explicit}, where $\pm u_0$ are the values of $\cos\th$ at the turning points: it turns $J_\th$, $\Lambda_\th$ and the two integrals of (\ref{e:rin:dJ}) into integrals over the fixed interval $\chi\in[-\pi/2,\pi/2]$ of functions that are smooth in $\chi$ and in the parameters, to which the differentiation under the integral sign applies [Eqs.~(\ref{e:rin:P_u})-(\ref{e:rin:chi})].
+
+\emph{2.} Similarly,
+\be \label{e:rin:dR}
+    \der{\mathscr{R}}{\mathscr{K}} = - \Delta , \qquad \der{\mathscr{R}}{E} = 2 ( r^2+a^2 ) P = 2\Delta \, T_r , \qquad \der{\mathscr{R}}{L} = - 2aP = - 2\Delta \, \Phi_r .
+\ee
+Consider two neighbouring spherical photon orbits, of radii $r_0$ and $r_0+\delta r_0$ and of constants $(E,L,\mathscr{K})$ and $(E+\delta E, L+\delta L, \mathscr{K}+\delta\mathscr{K})$. Differentiating $\mathscr{R}(r_0;E,L,\mathscr{K}) = 0$ and using $\mathscr{R}'(r_0) = 0$, we get $\partial_E\mathscr{R} \, \delta E + \partial_L\mathscr{R} \, \delta L + \partial_{\mathscr{K}}\mathscr{R} \, \delta\mathscr{K} = 0$ at $r_0$, i.e., by (\ref{e:rin:dR}),
+\be \label{e:rin:dK}
+    \delta\mathscr{K} = 2 T_r(r_0) \, \delta E - 2\Phi_r(r_0) \, \delta L .
+\ee
+Then, by (\ref{e:rin:dJ}),
+\begin{align*}
+    2\pi \, \delta J_\th & = \oint \frac{T_\th}{\sqrt{\Theta}} \, \D\th \; \delta E - \oint \frac{\Phi_\th}{\sqrt{\Theta}} \, \D\th \; \delta L + \frac{\Lambda_\th}{2} \, \delta\mathscr{K} \\
+    & = \left[ \Lambda_\th T_r(r_0) + \oint \frac{T_\th}{\sqrt{\Theta}} \, \D\th \right] \delta E - \left[ \Lambda_\th \Phi_r(r_0) + \oint \frac{\Phi_\th}{\sqrt{\Theta}} \, \D\th \right] \delta L ,
+\end{align*}
+which is (\ref{e:rin:first_law}) by (\ref{e:rin:Dt_Dphi}).
+
+\emph{3.} The spherical photon orbits with $E>0$ form a two-parameter family, with parameters $(r_0,E)$. When $E$ is multiplied by $\varkappa>0$ at fixed $r_0$, so are $L$, $P$, $T_r$, $T_\th$, $\Phi_r$, $\Phi_\th$ and $J_\th$, whereas $\mathscr{K}$ and $\Theta$ are multiplied by $\varkappa^2$ and $\Lambda_\th$ by $\varkappa^{-1}$: $\Delta t$ and $\Delta\ph$ are unchanged. Thus $L = E \, b(r_0)$ and $J_\th = E \, j(r_0)$, $\Delta t$ and $\Delta\ph$ being functions of $r_0$ only.
+Let us apply (\ref{e:rin:first_law}) to a variation of $E$ at fixed $r_0$: $\delta L = b \, \delta E$ and $\delta J_\th = j \, \delta E$ give $2\pi j = \Delta t - b \, \Delta\ph$. Multiplying by $E/\Delta t$, we get $2\pi J_\th/\Delta t = E - L \, \Delta\ph/\Delta t$, which is the second form of (\ref{e:rin:Euler}), by the definitions (\ref{e:rin:def_freq}).
+Let us now apply (\ref{e:rin:first_law}) to a variation of $r_0$ at fixed $E=1$: $2\pi j' = - \Delta\ph \; b'$, the prime denoting the derivative with respect to $r_0$ [$j$ is a smooth function of $r_0$ by point~1, as long as $b\neq 0$ and $\mathfrak{q}>0$]. On each of the two intervals where $b$ has a constant sign, $|b|' = \mathrm{sgn}(b) \, b'$ and
+\begin{align*}
+    \derd{}{r_0} \left( \frac{b}{j+|b|} \right) & = \frac{b' ( j+|b| ) - b \left[ j' + \mathrm{sgn}(b) \, b' \right]}{( j+|b| )^2} = \frac{b' j - b j'}{( j+|b| )^2} \\
+    & = \frac{b' \left( 2\pi j + b \, \Delta\ph \right)}{2\pi \, ( j+|b| )^2} = \frac{b' \, \Delta t}{2\pi \, ( j+|b| )^2} ,
+\end{align*}
+the last equality being (\ref{e:rin:Euler}). The expression of $b'$ follows from (\ref{e:rin:b_q}) by a direct computation [it is equivalent to $\mathscr{R}''(r_0) = - 4a r_0 E^2 \, b'(r_0)$, by (\ref{e:rin:R_second})], and $b'<0$ since $r_0>m$ and $a<m$; moreover $\Delta t>0$ by (\ref{e:rin:dt_positive}). This proves (\ref{e:rin:dmu}).
+Finally, $b$ and $j$ are continuous functions of $r_0$ on the whole interval $[ r_{\rm ph}^+, r_{\rm ph}^- ]$ [for $j$, write $2\pi j = 2\int_0^\pi \max( \Theta, 0 )^{1/2} \, \D\th$ with $\Theta = \mathfrak{q} + \cos^2\th \, ( a^2 - b^2/\sin^2\th )$ for $E=1$: the integrand depends continuously on $r_0$ and is bounded by $( \mathfrak{q} + a^2 )^{1/2}$, so that the theorem of dominated convergence applies],
+with $j = 0$ at both ends, where $\mathfrak{q} = 0$ and $|b|>a$ [the circular orbits have $b = \pm( r_0^{3/2}/\sqrt{m} \pm a )$ at $r_0 = r_{\rm ph}^\pm$, cf. (\ref{e:rin:eik_circular}) below, and $r_{\rm ph}^-\geq 3m$], so that $\Theta\leq 0$, and $b>0$ at $r_{\rm ph}^+$, $b<0$ at $r_{\rm ph}^-$: the ratio $b/( j+|b| )$ takes the values $1$ and $-1$ at the ends. Being continuous on the interval and strictly decreasing on each side of the radius $r_{\rm ph}^{\rm pol}$ of the polar orbit, where it vanishes, it is strictly decreasing on the whole interval.
+\end{proof}
+
+The relation (\ref{e:rin:first_law}) is an instance of a general property of integrable Hamiltonian systems: when the energy is expressed in terms of the action variables, here $J_\th$ and $J_\ph = L$ (the radial action vanishes for the spherical orbits), its partial derivatives are the frequencies of the motion.
+In the present case, this can be made precise as follows. By point~3 of Lemma~\ref{p:rin:action}, the map $(r_0,E)\mapsto(L,J_\th) = ( E \, b(r_0), E \, j(r_0) )$ is injective [$L/( J_\th+|L| )$ determines $r_0$, and $J_\th+|L|$ then determines $E$] and, in each of the regions $L>0$ and $L<0$, its Jacobian determinant $E \, ( b' j - b j' ) = E \, b' \, \Delta t/(2\pi)$ does not vanish.
+The energy of the spherical photon orbits can thus be considered as a smooth function of the actions in each of these regions,
+\be \label{e:rin:E_actions}
+    E = \mathcal{E}(L,J_\th) , \qquad \der{\mathcal{E}}{J_\th} = \frac{2\pi}{\Delta t} = \Omega_\th , \qquad \der{\mathcal{E}}{L} = \frac{\Delta\ph}{\Delta t} = \Omega_\ph ,
+\ee
+the values of the derivatives being read on (\ref{e:rin:first_law}). The function $\mathcal{E}$ is homogeneous of degree one, and the second form of (\ref{e:rin:Euler}) is nothing but Euler's identity $\mathcal{E} = J_\th \, \partial\mathcal{E}/\partial J_\th + L \, \partial\mathcal{E}/\partial L$.
+
+\begin{tprop}{geometric form of the eikonal approximation}{rin:eikonal}
+Let $0<a<m$. For $\mu\in(-1,1)$, let $\Omega_\th(\mu)$, $\Omega_{\rm prec}(\mu)$ and $\gamma_{\rm L}(\mu)$ be the frequencies (\ref{e:rin:def_freq}) and the Lyapunov exponent (\ref{e:rin:def_gamma}) of the spherical photon orbit such that
+\be \label{e:rin:mu_orbit}
+    \frac{L}{J_\th + |L|} = \mu ,
+\ee
+which exists and whose radius is unique by Lemma~\ref{p:rin:action}.
+Then the solution of the equations (\ref{e:rin:eik_double}), (\ref{e:rin:BS}) and (\ref{e:rin:eik_damping}) of the eikonal approximation is
+\be \label{e:rin:eikonal}
+    \encadre{ \omega_{\rm R} = \tilde\ell \; \Omega_{\rm R}(\mu) , \qquad \Omega_{\rm R} := \Omega_\th + \mu \, \Omega_{\rm prec} , \qquad \omega_{\rm I} = \left( n + \frac{1}{2} \right) \gamma_{\rm L}(\mu) , \qquad \mu = \frac{\mm}{\tilde\ell} } ,
+\ee
+\be \label{e:rin:eik_A}
+    A_{\rm R} = ( \mathfrak{q} + b^2 ) \, \omega_{\rm R}^2 ,
+\ee
+$r_0$ being the radius of this orbit and $b$, $\mathfrak{q}$ its reduced constants (\ref{e:rin:b_q}). In other words, the eikonal approximation of the quasinormal frequencies with a positive real part is
+\be \label{e:rin:eikonal_final}
+    \encadre{ \omega_{\ell\mm n} \simeq \left( \ell + \frac{1}{2} \right) \Omega_\th + \mm \, \Omega_{\rm prec} - \mathrm{i} \left( n + \frac{1}{2} \right) \gamma_{\rm L} } .
+\ee
+\end{tprop}
+\begin{proof}
+\emph{Real parts.} By the dictionary (\ref{e:rin:dictionary}), the equations (\ref{e:rin:eik_double}) express that the null geodesics of constants $E = \omega_{\rm R}$, $L = \mm$, $\mathscr{K} = \lambda_{\rm R}$ include a spherical photon orbit of radius $r_0$, and (\ref{e:rin:BS}) that its action is $J_\th = \tilde\ell - |\mm|$; we have $E>0$ because $\mathrm{Re}\,\omega>0$.
+Hence $L/( J_\th + |L| ) = \mm/\tilde\ell = \mu$: by point~3 of Lemma~\ref{p:rin:action}, this determines $r_0$, and $E$ is then fixed by $J_\th + |L| = \tilde\ell$, i.e. $E = \tilde\ell/( j+|b| )$. The relation $A_{\rm R} = Q + L^2$ gives (\ref{e:rin:eik_A}).
+It remains to express $E$ in terms of the frequencies of the orbit. For $\mm\neq 0$, the second form of (\ref{e:rin:Euler}) gives
+\[
+    E = J_\th \, \Omega_\th + L \, \Omega_\ph = ( J_\th + |L| ) \, \Omega_\th + L \left[ \Omega_\ph - \mathrm{sgn}(L) \, \Omega_\th \right] ,
+\]
+which, with $J_\th + |L| = \tilde\ell$, $L = \mm$ and (\ref{e:rin:def_freq}), is $\omega_{\rm R} = \tilde\ell \, \Omega_\th + \mm \, \Omega_{\rm prec}$. For $\mm = 0$ (polar orbit), $\Theta = \mathscr{K} - a^2 E^2\sin^2\th$ is positive on $[0,\pi]$, $\oint$ means $2\int_0^\pi$, and the first two formulas (\ref{e:rin:dJ}) and the relation (\ref{e:rin:dK}) with $\delta L = 0$ still hold, so that $2\pi \, \delta J_\th = \Delta t \, \delta E$ for a variation of $E$ at fixed $r_0$ and $L=0$; since $J_\th$ is proportional to $E$ at fixed $r_0$, $2\pi J_\th = \Delta t \, E$, i.e. $E = J_\th \, \Omega_\th = \tilde\ell \, \Omega_\th$.
+
+\emph{Damping rate.} Since $U = \mathscr{R}/( r^2+a^2 )^2$ and $\mathscr{R}(r_0) = \mathscr{R}'(r_0) = 0$, we have, with $\D/\D r_* = [ \Delta/( r^2+a^2 ) ] \, \D/\D r$,
+\[
+    U'' = \frac{\Delta_0^2 \, \mathscr{R}''(r_0)}{( r_0^2+a^2 )^4} , \qquad \derd{U}{\omega} = \frac{1}{( r_0^2+a^2 )^2} \left[ \der{\mathscr{R}}{E} + \der{\mathscr{R}}{\mathscr{K}} \, \mathfrak{L}'(\omega_{\rm R}) \right] ,
+\]
+at $r=r_0$. By definition, $\mathfrak{L}'$ is the derivative of $\mathscr{K}$ with respect to $E$ at fixed $L$ and $J_\th$; by (\ref{e:rin:dJ}), $0 = 2\pi \, \delta J_\th = \oint T_\th \, \D\th/\sqrt{\Theta} \; \delta E + ( \Lambda_\th/2 ) \, \delta\mathscr{K}$, whence $\mathfrak{L}' = - ( 2/\Lambda_\th ) \oint T_\th \, \D\th/\sqrt{\Theta}$. With (\ref{e:rin:dR}) and (\ref{e:rin:Dt_Dphi}),
+\[
+    \der{\mathscr{R}}{E} + \der{\mathscr{R}}{\mathscr{K}} \, \mathfrak{L}' = 2\Delta_0 \left[ T_r(r_0) + \frac{1}{\Lambda_\th} \oint \frac{T_\th}{\sqrt{\Theta}} \, \D\th \right] = \frac{2\Delta_0 \, \Delta t}{\Lambda_\th} .
+\]
+Therefore (\ref{e:rin:eik_damping}) gives
+\[
+    \frac{\omega_{\rm I}}{n+1/2} = \sqrt{ \frac{2\Delta_0^2 \, \mathscr{R}''(r_0)}{( r_0^2+a^2 )^4} } \; \frac{( r_0^2+a^2 )^2 \, \Lambda_\th}{2\Delta_0 \, \Delta t} = \sqrt{ \frac{\mathscr{R}''(r_0)}{2} } \; \frac{\Lambda_\th}{\Delta t} = \gamma_{\rm L} .
+\]
+\end{proof}
+
+\begin{remark} \label{r:rin:eikonal}
+\begin{enumerate}
+\item \emph{Validity of the Bohr-Sommerfeld condition.} By the dictionary (\ref{e:rin:dictionary}), the quantities that enter the condition (\ref{e:rin:BS_validity}) are, for the solution of Property~\ref{p:rin:eikonal}, $( A_{\rm R} - \mm^2 )/\tilde\ell^2 = \mathfrak{q} \, \Omega_{\rm R}^2$ and $|c/\mm| = a/|b|$.
+The first one vanishes only at the ends $r_{\rm ph}^\pm$ of the interval of $r_0$, i.e. for the circular orbits, and there $|b| = r_0^{3/2}/\sqrt{m} \pm a > a$ [for the lower sign, $r_0 = r_{\rm ph}^-\geq 3m$, so that $r_0^{3/2}/\sqrt{m} - a\geq 3\sqrt{3}\,m - a > a$].
+By continuity, for a given $a\in(0,m)$, there exists $\epsilon>0$ such that each spherical photon orbit has $\mathfrak{q} \, \Omega_{\rm R}^2\geq\epsilon$ or $a/|b|\leq 1-\epsilon$: one of the two conditions (\ref{e:rin:BS_validity}) is always satisfied, and the admitted statement of Sec.~\ref{s:rin:eik_WKB} applies to all the modes considered here.
+\item \emph{Interpretation.} In the eikonal limit, a quasinormal mode can be pictured as a wave packet that follows a spherical photon orbit: it oscillates in latitude at the frequency $\Omega_\th$, its orbital plane precesses at the frequency $\Omega_{\rm prec}$, and it leaks towards the horizon and towards infinity at the rate fixed by the instability of the orbit.
+The number $\tilde\ell - |\mm|$ of latitudinal oscillations, the azimuthal number $\mm$ and the frequency are the wave counterparts of the action $J_\th$, of the angular momentum $L$ and of the energy $E$. The orbit associated with a mode depends only on $\mu = \mm/\tilde\ell$: $\mu\to\pm 1$ corresponds to the circular orbits of the equatorial plane, $\mu = 0$ to the polar orbit, and $\th_-$ is the smallest colatitude reached by the wave packet, the angular function being exponentially small for $\th<\th_-$ and $\th>\pi-\th_-$.
+\item \emph{Spacings.} Since $\omega_{\rm R} = \mathcal{E}( \mm, \tilde\ell-|\mm| )$, the relations (\ref{e:rin:E_actions}) give $\partial\omega_{\rm R}/\partial\tilde\ell = \Omega_\th$ at fixed $\mm$ and $\partial\omega_{\rm R}/\partial\mm = \Omega_\ph - \mathrm{sgn}(\mm) \, \Omega_\th = \Omega_{\rm prec}$ at fixed $\tilde\ell$, $\tilde\ell$ and $\mm$ being treated as continuous variables: $\Omega_\th$ is the spacing of the frequencies of two consecutive values of $\ell$, and $\Omega_{\rm prec}$ that of two consecutive values of $\mm$.
+The second statement generalizes the splitting found at slow rotation in Sec.~\ref{s:rin:slow}. When $\Omega_\th/\Omega_{\rm prec}$ is a rational number $p/p'$, i.e. when the spherical photon orbit is closed ($\Delta\ph/2\pi$ is then rational), the modes $(\ell+zp',\mm-zp)$, where $z$ is a fixed integer, have the same frequency at this order of approximation \cite{YangNZZZC12}: since the second derivatives of $\omega_{\rm R}$, a homogeneous function of degree one of $(\tilde\ell,\mm)$, are of order $1/\tilde\ell$, their frequencies differ by terms of order $z^2/\tilde\ell$ only.
+\item \emph{The eikonal modes are not superradiant.} By the dictionary, the function $K(r) = ( r^2+a^2 ) \, \omega_{\rm R} - a\mm$ is the function $P$ of the orbit associated with the mode, and $K(r_+) = 2mr_+ ( \omega_{\rm R} - \mm\Omega_{\Hor} )$.
+By (\ref{e:rin:P_r0}), $K(r_+) = K(r_0) - \omega_{\rm R} ( r_0^2 - r_+^2 ) = \omega_{\rm R} \, ( r_0-r_+ ) \, [ 2r_0 ( r_0-r_- ) - ( r_0+r_+ ) ( r_0-m ) ]/( r_0-m )$, i.e., since $r_+ + r_- = 2m$,
+\be \label{e:rin:K_horizon}
+    K(r_+) = \omega_{\rm R} \, \frac{r_0-r_+}{r_0-m} \left[ r_0^2 - ( m+r_- ) \, r_0 + m r_+ \right] .
+\ee
+The trinomial between square brackets takes the value $r_+ ( r_+-r_- )$ for $r_0 = r_+$ and is an increasing function of $r_0\geq r_+$, its derivative being $2r_0 - m - r_-\geq ( r_+-m ) + ( r_+-r_- )$. For $a<m$, it is therefore positive for all $r_0>r_+$, and so is $K(r_+)$:
+\be \label{e:rin:eik_not_superradiant}
+    \omega_{\rm R} > \mm \, \Omega_{\Hor} , \qquad\mbox{i.e.}\qquad \Omega_{\rm R}(\mu) > \mu \, \Omega_{\Hor} \qquad ( a<m ) .
+\ee
+Since $K'(r) = 2r\omega_{\rm R}>0$, we even have $K(r)>0$ for all $r\geq r_+$. This justifies the matching at the horizon made after (\ref{e:rin:eik_SW}), and it is consistent with the fact that the quasinormal frequencies cannot lie in the superradiant band of the real axis (Sec.~\ref{s:rin:properties}).
+For $a=m$, (\ref{e:rin:K_horizon}) reduces to $K(r_+) = \omega_{\rm R} ( r_0-m )^2$, which vanishes when $r_0\to m$: the inequality becomes an equality only in the extremal limit, for the orbits that tend to the horizon (see below).
+\end{enumerate}
+\end{remark}
+
+\subsection{Explicit expressions and limiting cases} \label{s:rin:eik_explicit}
+
+\paragraph{Parametrization by the radius.} The quantities that enter (\ref{e:rin:eikonal}) are most easily computed as functions of $r_0$. We take $E = 1$, so that $L = b$ and $Q = \mathfrak{q}$ are given by (\ref{e:rin:b_q}), and we set $u := \cos\th$. From $\Theta = \mathfrak{q} + \cos^2\th \, ( a^2 - b^2/\sin^2\th )$ [\IEq{e:gek:Theta_Q}],
+\be \label{e:rin:P_u}
+    \Theta = \frac{\mathscr{P}(u)}{1-u^2} , \qquad \mathscr{P}(u) := \mathfrak{q} - ( \mathfrak{q} + b^2 - a^2 ) \, u^2 - a^2 u^4 = a^2 ( u_0^2 - u^2 ) ( u^2 + u_1^2 ) ,
+\ee
+where, with $\mathfrak{B} := \mathfrak{q} + b^2 - a^2$ and $\mathfrak{D} := ( \mathfrak{B}^2 + 4a^2\mathfrak{q} )^{1/2}$,
+\be \label{e:rin:u0_u1}
+    u_0^2 := \frac{2\mathfrak{q}}{\mathfrak{B} + \mathfrak{D}} , \qquad u_1^2 := \frac{\mathfrak{B} + \mathfrak{D}}{2a^2}
+\ee
+[$u_0^2$ and $-u_1^2$ are the roots of the trinomial $a^2 w^2 + \mathfrak{B} w - \mathfrak{q}$ in $w = u^2$, which have opposite signs for $\mathfrak{q}>0$; moreover $u_0\leq 1$, since $\mathscr{P}(0) = \mathfrak{q} > 0$ and $\mathscr{P}(1) = -b^2\leq 0$]. The turning points are $\cos\th_\mp = \pm u_0$. Since $\D\th = - \D u/( 1-u^2 )^{1/2}$,
+\be \label{e:rin:chi}
+    \frac{\D\th}{\sqrt{\Theta}} = - \frac{\D u}{\sqrt{\mathscr{P}(u)}} = - \frac{\D\chi}{a \, ( u_0^2\sin^2\chi + u_1^2 )^{1/2}} , \qquad \sqrt{\Theta} \; \D\th = - \frac{\sqrt{\mathscr{P}(u)}}{1-u^2} \; \D u , \quad u = u_0\sin\chi ,
+\ee
+and a complete latitudinal oscillation corresponds to an interval of length $2\pi$ of the variable $\chi$. All the integrals that we need are thus complete elliptic integrals. With
+\be \label{e:rin:elliptic}
+    \begin{split}
+    & \mathsf{K}(\mathsf{k}) := \int_0^{\pi/2} \frac{\D\chi}{( 1 - \mathsf{k}^2\sin^2\chi )^{1/2}} , \qquad \mathsf{E}(\mathsf{k}) := \int_0^{\pi/2} ( 1 - \mathsf{k}^2\sin^2\chi )^{1/2} \, \D\chi , \\
+    & \Pi(\mathsf{n},\mathsf{k}) := \int_0^{\pi/2} \frac{\D\chi}{( 1 - \mathsf{n}\sin^2\chi ) ( 1 - \mathsf{k}^2\sin^2\chi )^{1/2}} ,
+    \end{split}
+\ee
+and $\mathsf{k}^2 := u_0^2/( u_0^2 + u_1^2 )$, the replacement of $\chi$ by $\pi/2-\chi$ in (\ref{e:rin:chi}) gives
+\be \label{e:rin:eik_integrals}
+    \begin{array}{l}
+    \displaystyle \Lambda_\th = \frac{4 \, \mathsf{K}(\mathsf{k})}{a \, ( u_0^2+u_1^2 )^{1/2}} , \qquad
+    I_2 := \oint \frac{\cos^2\th}{\sqrt{\Theta}} \; \D\th = \frac{4}{a} \left[ ( u_0^2+u_1^2 )^{1/2} \, \mathsf{E}(\mathsf{k}) - \frac{u_1^2 \, \mathsf{K}(\mathsf{k})}{( u_0^2+u_1^2 )^{1/2}} \right] , \\[3ex]
+    \displaystyle I_{-2} := \oint \frac{\D\th}{\sin^2\th \, \sqrt{\Theta}} = \frac{4}{a \, ( u_0^2+u_1^2 )^{1/2} \, ( 1-u_0^2 )} \; \Pi\left( - \frac{u_0^2}{1-u_0^2} , \mathsf{k} \right) .
+    \end{array}
+\ee
+Indeed, after this replacement, $u_0^2\sin^2\chi + u_1^2$ becomes $( u_0^2+u_1^2 ) ( 1 - \mathsf{k}^2\sin^2\chi )$, $u^2 = u_0^2\cos^2\chi$ becomes $u_0^2 - u_0^2\sin^2\chi = - u_1^2 + ( u_0^2+u_1^2 ) ( 1 - \mathsf{k}^2\sin^2\chi )$, and $1-u^2$ becomes $( 1-u_0^2 ) [ 1 + u_0^2\sin^2\chi/( 1-u_0^2 ) ]$.
+Since $\mathscr{P}(u)/( 1-u^2 ) = a^2 u^2 + \mathfrak{q} + b^2 - b^2/( 1-u^2 )$, i.e. $\Theta = \mathfrak{q} + b^2 + a^2\cos^2\th - b^2/\sin^2\th$, and by (\ref{e:rin:T_Phi}) and (\ref{e:rin:Dt_Dphi}), with $T_\th = ab - a^2 + a^2\cos^2\th$ and $\Phi_\th = b/\sin^2\th - a$ for $E=1$,
+\be \label{e:rin:eik_explicit}
+    \encadre{ \begin{array}{l}
+    \displaystyle 2\pi J_\th = ( \mathfrak{q} + b^2 ) \, \Lambda_\th + a^2 I_2 - b^2 I_{-2} , \\[2ex]
+    \displaystyle \Delta t = \Lambda_\th \left[ \frac{( r_0^2+a^2 ) ( r_0^2+a^2-ab )}{\Delta_0} + ab - a^2 \right] + a^2 I_2 , \\[3ex]
+    \displaystyle \Delta\ph = \Lambda_\th \left[ \frac{a ( r_0^2+a^2-ab )}{\Delta_0} - a \right] + b \, I_{-2} .
+    \end{array} }
+\ee
+Together with (\ref{e:rin:R_second}), these formulas give $\Omega_\th$, $\Omega_\ph$, $\Omega_{\rm prec}$ and $\gamma_{\rm L}$ as functions of $r_0$, as well as
+\be \label{e:rin:mu_r0}
+    \mu = \frac{b}{J_\th + |b|} , \qquad \Omega_{\rm R} = \frac{1}{J_\th + |b|} , \qquad \frac{A_{\rm R}}{\tilde\ell^2} = \frac{\mathfrak{q} + b^2}{( J_\th + |b| )^2}
+\ee
+[$J_\th$ denoting here the value for $E=1$; the second relation is $E/( J_\th + |L| ) = \omega_{\rm R}/\tilde\ell$, and it coincides with $\Omega_\th + \mu\,\Omega_{\rm prec}$ by (\ref{e:rin:Euler}), an identity that provides a check of the formulas]. For a given $\mu$, the radius $r_0$ is obtained by solving the first equation (\ref{e:rin:mu_r0}) numerically.
+Table~\ref{t:rin:eik_orbits} gives some values, and the functions $\Omega_{\rm R}(\mu)$ and $\gamma_{\rm L}(\mu)$ are shown in Fig.~\ref{f:rin:eikonal}.
+
+\begin{table}
+\centerline{\small\begin{tabular}{|c|r|c|c|c|c|c|c|}
+\hline
+$a/m$ & $\mu$\ \ & $r_0/m$ & $m\,\Omega_{\rm R}$ & $m\,\Omega_\th$ & $m\,\Omega_{\rm prec}$ & $m\,\gamma_{\rm L}$ & $A_{\rm R}/\tilde\ell^2$ \\
+\hline
+\tabinput{gen/rin_eik_orbits.tex}\end{tabular}}
+\caption[]{\label{t:rin:eik_orbits} \small
+Spherical photon orbits of the Kerr black hole associated with the quasinormal modes of ratio $\mu = \mm/(\ell+1/2)$: radius, frequencies and Lyapunov exponent. The eikonal approximation of the quasinormal frequencies is $\omega\simeq(\ell+1/2)\,\Omega_{\rm R} - \mathrm{i}(n+1/2)\,\gamma_{\rm L}$, with $\Omega_{\rm R} = \Omega_\th + \mu\,\Omega_{\rm prec}$.
+The lines $\mu = \pm 1$ correspond to the circular photon orbits of the equatorial plane, the lines $\mu = 0$ to the polar orbit.}
+\end{table}
+
+\paragraph{Schwarzschild limit and slow rotation.} For $a\to 0$, all the orbits tend to the photon sphere $r_0 = 3m$, and $\Omega_\th\to\Omega_{\rm c}$, $\gamma_{\rm L}\to\lambda_{\rm c}$, $A_{\rm R}\to\tilde\ell^2$, with $\Omega_{\rm c} = \lambda_{\rm c} = 1/(3\sqrt{3}\,m)$: we recover (\ref{e:qnm:eikonal_geom}). The first-order correction in $a$ follows directly from the equations of the eikonal approximation.
+The parameter $a$ enters (\ref{e:rin:BS}) through $a^2\omega^2$ only, so that $A_{\rm R} = \tilde\ell^2 + O(a^2)$, $\lambda_{\rm R} = \tilde\ell^2 - 2a\mm\omega_{\rm R} + O(a^2)$ and, since $K^2 = r^4\omega^2 - 2a\mm\omega r^2 + O(a^2)$,
+\[
+    \mathscr{R}(r) = r^4\omega_{\rm R}^2 - \tilde\ell^2 ( r^2 - 2mr ) - 4am \, \mm \, \omega_{\rm R} \, r + O(a^2) .
+\]
+For $a=0$, the double zero is at $r_0 = 3m$, with $\omega_{\rm R} = \tilde\ell/(3\sqrt{3}\,m)$. As $\mathscr{R}'(r_0) = 0$, the displacement of $r_0$ does not change $\mathscr{R}(r_0)$ at first order, and the variation of $\mathscr{R}(3m) = 0$ gives $2 ( 3m )^4 \omega_{\rm R} \, \delta\omega_{\rm R} - 12 a m^2 \mm \, \omega_{\rm R} = 0$, i.e.
+\be \label{e:rin:eik_slow_R}
+    \omega_{\rm R} = \frac{\tilde\ell}{3\sqrt{3}\,m} + \frac{2 \, \mm \, a}{27 m^2} + O(a^2) .
+\ee
+By point~3 of Remark~\ref{r:rin:eikonal}, the derivatives of this expression with respect to $\tilde\ell$ and to $\mm$ are $\Omega_\th$ and $\Omega_{\rm prec}$ [the system formed by (\ref{e:rin:eik_double}) and (\ref{e:rin:BS}) depends smoothly on $a$ near $a=0$ for $0<|\mm|<\tilde\ell$, and so does its solution, by the implicit function theorem; the remainder of (\ref{e:rin:eik_slow_R}) can thus be differentiated]. Hence, for $\mu\neq 0$, $\Omega_\th$ is unchanged at first order --- so is $\gamma_{\rm L}$, as one checks numerically (Sec.~\ref{s:rin:computer}) --- and
+\be \label{e:rin:eik_slow}
+    \Omega_{\rm prec} = \frac{2a}{27 m^2} + O(a^2) , \qquad\mbox{i.e.}\qquad \omega \simeq \frac{\ell + 1/2 - \mathrm{i} ( n+1/2 )}{3\sqrt{3}\,m} + \frac{2 \, \mm \, a}{27 m^2} ,
+\ee
+whatever $\mu\neq 0$ (for $\mu = 0$, (\ref{e:rin:eik_slow_R}) is $\omega_{\rm R} = \tilde\ell \, \Omega_\th$ and still shows that $\Omega_\th$ is unchanged at first order; the value of $\Omega_{\rm prec}$ is then checked numerically): the precession frequency is the angular velocity $2J/r^3$ of the dragging of inertial frames at $r = 3m$, $J = am$ being the angular momentum of the black hole [\ISec{s:gek:Lense-Thirring}].
+The coefficient $\omega^{(1)}$ of the slow-rotation expansion (\ref{e:rin:slow}) must therefore tend to $2/(27m^2) = 0.07407/m^2$ when $\ell\to+\infty$; for the gravitational modes $\mm=\ell$, $n=0$, we find indeed $m^2\,\mathrm{Re}\,\omega^{(1)} = 0.0629$, $0.0698$, $0.0728$, $0.0737$ and $0.0740$ for $\ell = 2$, $4$, $8$, $16$ and $32$.
+
+\paragraph{Circular orbits.} For $\mu\to\pm 1$, $J_\th/|L|\to 0$: the orbit tends to the prograde ($+$) or retrograde ($-$) circular photon orbit of the equatorial plane, of radius $r_{\rm ph}^\pm$, and the frequencies have closed forms, which we have checked by computer algebra. With $r_0 = r_{\rm ph}^\pm$ and $\Delta_0 = \Delta(r_0)$,
+\be \label{e:rin:eik_circular}
+    \encadre{ b = \frac{1}{\Omega_{\rm c}^\pm} , \qquad \Omega_{\rm c}^\pm := \pm \frac{\sqrt{m}}{r_0^{3/2} \pm a\sqrt{m}} , \qquad \Omega_\th = \gamma_{\rm L} = | \Omega_{\rm c}^\pm | \, \frac{\sqrt{3\Delta_0}}{r_0} , \qquad \Omega_{\rm prec} = \Omega_{\rm c}^\pm \mp \Omega_\th } ,
+\ee
+$\Omega_{\rm c}^\pm$ being the angular velocity $\D\ph/\D t$ of the circular orbit and $\Omega_\th$ the frequency of the small oscillations about the equatorial plane [for which $\Lambda_\th = 2\pi/( b^2-a^2 )^{1/2}$, by (\ref{e:rin:P_u}) with $\mathfrak{q}\to 0$].
+The equality of the latitudinal frequency and of the Lyapunov exponent of the circular photon orbits, which holds for all $a$, generalizes the coincidence $\Omega_{\rm c} = \lambda_{\rm c}$ of the Schwarzschild case.
+The value $\mu = \pm 1$ is not reached by any mode, since $|\mm|\leq\ell<\tilde\ell$: the modes $\mm = \pm\ell$ have $J_\th = 1/2$, the zero-point value of the latitudinal action, and $\mu = \pm( 1 - 1/(2\tilde\ell) )$. By homogeneity, $\omega_{\rm R} = \mathcal{E}( \pm\ell, 1/2 ) = \ell \, \mathcal{E}( \pm 1, 1/(2\ell) )$, and, since $\partial\mathcal{E}/\partial J_\th = \Omega_\th$ has a limit when $J_\th/|L|\to 0$, $\mathcal{E}( \pm 1, \varepsilon ) = | \Omega_{\rm c}^\pm | + \varepsilon \, \Omega_\th + o(\varepsilon)$ for $\varepsilon\to 0$, with the value (\ref{e:rin:eik_circular}) of $\Omega_\th$. Up to terms that tend to zero when $\ell\to+\infty$, we get for them
+\be \label{e:rin:eik_m_eq_l}
+    \encadre{ \omega_{\ell,\pm\ell,n} \simeq \ell \, | \Omega_{\rm c}^\pm | + \left[ \frac{1}{2} - \mathrm{i} \left( n + \frac{1}{2} \right) \right] \gamma_{\rm L} } ,
+\ee
+where $\gamma_{\rm L}$ is given by (\ref{e:rin:eik_circular}). The real part is not $( \ell+1/2 ) \, | \Omega_{\rm c}^\pm |$, as a naive transposition of the Schwarzschild formula would suggest, but differs from it by $\mp\Omega_{\rm prec}/2$, which is of the same order as the damping rate.
+For instance, for $a = 0.7\,m$, $\ell=\mm=32$ and $n=0$, the exact value is $m\,\mathrm{Re}\,\omega = 9.0737$, (\ref{e:rin:eik_m_eq_l}) gives $9.0839$ and $( \ell+1/2 ) \, m\,\Omega_{\rm c}^+ = 9.1375$.
+
+\paragraph{Polar orbit.} For $\mu = 0$, $b = 0$ and $u_0 = 1$: the orbit passes over the poles, at the radius $r_{\rm ph}^{\rm pol}$, and $\omega_{\ell 0 n}\simeq\tilde\ell\,\Omega_\th - \mathrm{i}(n+1/2)\,\gamma_{\rm L}$. In (\ref{e:rin:eik_explicit}), the term $b \, I_{-2}$, which tends to $2\pi\,\mathrm{sgn}(b)$, is then omitted in $\Delta\ph$, in accordance with (\ref{e:rin:def_freq}), and $b^2 I_{-2} = 0$.
+
+\paragraph{Extremal limit.} When $a\to m$, the prograde circular orbit tends to the horizon, $r_{\rm ph}^+\to m$, and so does a whole interval of spherical photon orbits: for $a=m$, there are spherical photon orbits at $r_0 = m$ (in terms of the Boyer-Lindquist coordinate $r$, which is singular there), which have $b = 2m$ and an arbitrary $\mathfrak{q}\geq 0$ [\IEq{e:gik:spher_orb_r0_eq_m}]; those from the vicinity of which a null geodesic can reach the asymptotic region have $0\leq\mathfrak{q}\leq 3m^2$ [\IEq{e:gik:critical_from_NHEK}], and they are the ones that matter here
+[for $a=m$, (\ref{e:rin:b_q}) gives $\mathfrak{q} = r_0^3 ( 4m-r_0 )/m^2$, which tends to $3m^2$ when $r_0\to m$: the family of the orbits with $r_0>m$ ends at $\mathfrak{q} = 3m^2$].
+By (\ref{e:rin:mu_r0}), they correspond to the values of $\mu$ between $1$ ($\mathfrak{q} = 0$) and
+\be \label{e:rin:mu_c}
+    \encadre{ \mu_{\rm c} := \frac{2m}{J_\th + 2m} \bigg| _{a=m, \ b=2m, \ \mathfrak{q}=3m^2} = 0.743980 } ,
+\ee
+the action being computed from (\ref{e:rin:eik_explicit}) ($J_\th = 0.688243\,m$). For these orbits, $E/L = 1/(2m) = \Omega_{\Hor}$: (\ref{e:rin:eik_not_superradiant}) becomes an equality. Moreover, for $\mu>\mu_{\rm c}$ and $a\to m$, the Lyapunov exponent tends to zero as the surface gravity $\kappa$ of the black hole.
+Indeed, let $r_0 - m =: \xi \, ( r_+-m )$, with $r_+ - m = ( m^2-a^2 )^{1/2}$ and $\xi>1$ fixed. When $a\to m$, the formulas (\ref{e:rin:b_q}), (\ref{e:rin:R_second}) and (\ref{e:rin:dt_positive}) give
+\[
+    b\to 2m , \qquad \mathfrak{q}\to m^2 \left( 3 - \frac{4}{\xi^2} \right) , \qquad \sqrt{ \frac{\mathscr{R}''(r_0)}{2} } \to \frac{2mE}{\xi} , \qquad \derd{t}{\varsigma} \simeq \frac{4m^3 E}{\xi \, ( r_+-m )} ,
+\]
+the last expression being independent of $\th$ at leading order.
+The orbits of the extremal black hole with $0\leq\mathfrak{q}<3m^2$ are thus the limits of orbits whose distance to $r=m$ is $\xi = 2m/( 3m^2 - \mathfrak{q} )^{1/2}$ times that of the horizon, and, since $\Delta t\simeq\Lambda_\th \, 4m^3E/[ \xi ( r_+-m ) ]$, the definition (\ref{e:rin:def_gamma}) gives $\gamma_{\rm L}\simeq( r_+-m )/( 2m^2 )$, whereas $\kappa = ( r_+-m )/( 2mr_+ )$: $\gamma_{\rm L}/\kappa\to 1$
+(numerically, for $1-a/m = 10^{-6}$, $\gamma_{\rm L}/\kappa = 0.9998$ for $\mu = 0.9$ and $1.0023$ for $\mu = 0.8$). Hence, for $\mu>\mu_{\rm c}$,
+\be \label{e:rin:eik_ZDM}
+    \omega_{\ell\mm n} \simeq \mm \, \Omega_{\Hor} - \mathrm{i} \left( n + \frac{1}{2} \right) \kappa \qquad ( a\to m ) :
+\ee
+these are the zero-damped modes of Sec.~\ref{s:rin:spectrum}, with the damping rates $\kappa/2$, $3\kappa/2$, $5\kappa/2$, \ldots\ observed there. For $\mu<\mu_{\rm c}$, on the contrary, $r_0$ and $\gamma_{\rm L}$ have limits different from $m$ and from zero (for $\mu = 0.7$, $r_0\to 1.1004\,m$ and $m\,\gamma_{\rm L}\to 0.0134$): the eikonal approximation describes damped modes.
+The value (\ref{e:rin:mu_c}) is the critical ratio $\mu_{\rm c}\simeq 0.74$ obtained in the eikonal limit by Yang \emph{et al.} \cite{YangZZNBC13} and quoted in Sec.~\ref{s:rin:spectrum}. It can be expressed in terms of the quantity $\delta^2 = \mm^2 - \lambda - ( s+1/2 )^2$ of Sec.~\ref{s:sup:numerical} [Eq.~(\ref{e:sup:delta_extremal})], which governs the behaviour of the solutions of the radial equation at the horizon of the extremal black hole at the threshold frequency:
+by the dictionary (\ref{e:rin:dictionary}), $\lambda/\mm^2 = \mathscr{K}/L^2 = [ \mathfrak{q} + ( b-a )^2 ]/b^2 = ( \mathfrak{q} + m^2 )/( 4m^2 )$ for these orbits, so that $\lambda<\mm^2$, i.e. $\delta^2>0$ at leading order, iff $\mathfrak{q}<3m^2$, i.e. iff $\mu>\mu_{\rm c}$.
+The zero-damped modes with $\mu<\mu_{\rm c}$ found in Sec.~\ref{s:rin:spectrum}, which coexist with the damped ones, are not described by the present approximation, which is based on the maximum of the potential; the near-extremal regime is the subject of Sec.~\fwdref{s:rin:extremal}{9.5}.
+
+\subsection{Comparison with the exact frequencies} \label{s:rin:eik_numerics}
+
+\begin{table}
+\centerline{\small\begin{tabular}{|r|r|c|c|c|c|c|}
+\hline
+$\ell$ & $\mm$\ & $\mu$ & $m\,\omega$ (exact) & $m\,\omega$ (eikonal) & $\tilde\ell \, m \, \delta_{\rm R}$ & $\tilde\ell^2 m \, \delta_{\rm I}$ \\
+\hline
+\tabinput{gen/rin_eik_table.tex}\end{tabular}}
+\caption[]{\label{t:rin:eikonal} \small
+Quasinormal frequencies of the gravitational perturbations ($s=-2$, $n=0$) of the Kerr black hole with $a = 0.7\,m$: values computed by Leaver's method and eikonal approximation (\ref{e:rin:eikonal_final}). The last two columns give the differences $\delta_{\rm R}$ and $\delta_{\rm I}$ between the exact and approximate values of $\mathrm{Re}\,\omega$ and $\mathrm{Im}\,\omega$, multiplied by $\tilde\ell = \ell+1/2$ and by $\tilde\ell^2$ respectively.}
+\end{table}
+
+\begin{figure}
+\centerline{
+\begin{tikzpicture}[xscale=2.9, yscale=17]
+\draw[->] (-1.08,0.12) -- (1.14,0.12) node[right] {$\mu$};
+\draw[->] (-1.05,0.115) -- (-1.05,0.475) node[above] {$m\,\Omega_{\rm R}$};
+\foreach \x in {-1,-0.5,0,0.5,1} {\draw (\x,0.12) -- (\x,0.115) node[below] {\small $\x$};}
+\foreach \y in {0.15,0.20,0.25,0.30,0.35,0.40,0.45} {\draw (-1.05,\y) -- (-1.08,\y) node[left] {\small $\y$};}
+\input{gen/rin_eik_figR}
+\node[blue] at (0.86,0.218) {\small $0.5$};
+\node[red] at (0.97,0.300) {\small $0.9$};
+\node[green!55!black] at (0.45,0.395) {\small $a/m = 0.99$};
+\end{tikzpicture}
+\hspace{2mm}
+\begin{tikzpicture}[xscale=2.9, yscale=38]
+\draw[->] (-1.08,0.04) -- (1.14,0.04) node[right] {$\mu$};
+\draw[->] (-1.05,0.0375) -- (-1.05,0.203) node[above] {$m\,\gamma_{\rm L}$};
+\foreach \x in {-1,-0.5,0,0.5,1} {\draw (\x,0.04) -- (\x,0.0375) node[below] {\small $\x$};}
+\foreach \y in {0.05,0.10,0.15,0.20} {\draw (-1.05,\y) -- (-1.08,\y) node[left] {\small $\y$};}
+\input{gen/rin_eik_figG}
+\node[blue] at (0.55,0.196) {\small $0.5$};
+\node[red] at (0.62,0.128) {\small $0.9$};
+\node[green!55!black] at (0.35,0.095) {\small $0.99$};
+\end{tikzpicture}}
+\caption[]{\label{f:rin:eikonal} \small
+Eikonal limit of the quasinormal frequencies of the Kerr black hole, as a function of $\mu = \mm/(\ell+1/2)$, for $a/m = 0.5$, $0.9$ and $0.99$. \emph{Left:} $\Omega_{\rm R} = \Omega_\th + \mu\,\Omega_{\rm prec}$. \emph{Right:} Lyapunov exponent $\gamma_{\rm L}$.
+The dots are the exact values of $\mathrm{Re}\,\omega/(\ell+1/2)$ (left) and of $-2\,\mathrm{Im}\,\omega$ (right) for the gravitational modes $n=0$ of the black hole with $a = 0.9\,m$, for $\ell=3$ (open dots) and $\ell=8$ (filled dots), $\mm = -\ell,\ldots,\ell$; they are to be compared with the red curves.}
+\end{figure}
+
+Table~\ref{t:rin:eikonal} compares the eikonal approximation with the frequencies of the gravitational perturbations computed by Leaver's method, for $a = 0.7\,m$ and $\ell$ up to $32$, and Fig.~\ref{f:rin:eikonal} shows the same comparison for $a = 0.9\,m$ and all the values of $\mm$. The following facts emerge.
+\begin{itemize}
+\item \emph{The differences decrease with $\ell$.} The error on $\mathrm{Re}\,\omega$ is of order $1/\tilde\ell$, as expected, and that on $\mathrm{Im}\,\omega$ is observed to be of order $1/\tilde\ell^2$, which is better than the order $1/\tilde\ell$ that the argument of Sec.~\ref{s:rin:eik_WKB} suggests: multiplied by $\tilde\ell$ and $\tilde\ell^2$, they tend to constants, which depend on $\mu$ (last columns of Table~\ref{t:rin:eikonal}).
+The relative errors thus decrease as $1/\tilde\ell^2$: for $\mm=\ell$, that on $\mathrm{Re}\,\omega$ is $22\%$ for $\ell=2$, $1.7\%$ for $\ell=8$ and $0.11\%$ for $\ell=32$, and that on the damping rate is $8\%$ for $\ell=2$, $1.0\%$ for $\ell=8$ and $0.07\%$ for $\ell=32$ (errors relative to the exact values).
+\item \emph{The approximation overestimates} the frequency and the damping rate in all the cases of Table~\ref{t:rin:eikonal}. This is not a general property: for the scalar mode $(\ell,\mm,n) = (16,8,0)$, the eikonal value $m\,\omega_{\rm R} = 3.84409$ is smaller than the exact one, $m\,\mathrm{Re}\,\omega = 3.84464$.
+\item \emph{The angular eigenvalue} is reproduced with an error of order one: for the modes of Table~\ref{t:rin:eikonal}, $\mathrm{Re}\,A - A_{\rm R}$ is $-4.16$, $-2.15$ and $-1.47$ for $\ell = 64$ and $\mm = \ell$, $0$ and $-\ell$ respectively (the first value still varies slowly with $\ell$: it is $-4.07$ for $\ell=16$ and $-4.13$ for $\ell=32$, and tends to about $-4.2$).
+\item \emph{Overtones.} For $(\ell,\mm) = (16,8)$, $m\,\omega = 3.8276 - 0.0885\,\mathrm{i}$, $3.8258 - 0.2654\,\mathrm{i}$ and $3.8221 - 0.4426\,\mathrm{i}$ for $n = 0$, $1$ and $2$: the damping rates are $0.998$, $0.998$ and $0.999$ times $(n+1/2)\,\gamma_{\rm L}$, and the real parts are almost independent of $n$, as predicted.
+\item \emph{Spin weight.} For the same $(\ell,\mm)$ and $n=0$, the scalar and electromagnetic modes have $m\,\omega = 3.8446 - 0.0886\,\mathrm{i}$ and $3.8404 - 0.0886\,\mathrm{i}$: the dependence on $s$ is of the order of the error of the approximation, i.e. of order $1/\tilde\ell$.
+\item \emph{Spacings.} For $(\ell,\mm) = (16,8)$, $\omega_{17,8,0} - \omega_{16,8,0}$ and $\omega_{16,9,0} - \omega_{16,8,0}$ have real parts $0.1955/m$ and $0.0814/m$, to be compared with $\Omega_\th = 0.1941/m$ and $\Omega_{\rm prec} = 0.0802/m$ for the corresponding orbit ($\mu = 0.485$).
+\end{itemize}
+Even for the lowest multipoles, the eikonal formula captures the trends of the spectrum described in Sec.~\ref{s:rin:spectrum} (Fig.~\ref{f:rin:eikonal}): the increase of the frequency with $\mm$ at fixed $\ell$, at a rate which is the precession frequency $\Omega_{\rm prec}$ of the associated orbit (point~3 of Remark~\ref{r:rin:eikonal}; $\Omega_{\rm prec}>0$ for all the orbits of Table~\ref{t:rin:eik_orbits}), the two ends of the multiplet being governed by the angular velocities of the retrograde and prograde circular photon orbits;
+the weak dependence of the damping rate on $\mm$ for moderate spins; its decrease for the co-rotating modes of a rapidly rotating black hole, whose photon orbits approach the horizon, where their instability, measured with respect to the time $t$, is slowed down.
+
+\begin{notation}
+In this section, $\tilde\ell = \ell+1/2$ and $\mu = \mm/\tilde\ell$ (not the mass of a particle, nor the quantity $\mu_\vartheta$ of Sec.~\ref{s:rin:recessive}); $\omega_{\rm R}$, $\lambda_{\rm R}$, $A_{\rm R}$ are the real quantities of the leading order, $\omega_{\rm I}>0$ the damping rate, $\delta\omega$, $\delta\lambda$ the corrections;
+$U$, $X$, $V_{\!0}$ are the three parts (\ref{e:rin:eik_V})-(\ref{e:rin:eik_X}) of the radial potential $V$, $x_{\rm s}$ its stationary point as a function of $x = r_*$, $V_{\rm s}$ and $V_{\rm s}''$ its value and its second derivative there, $\mathsf{a} = ( V_{\rm s}''/2 )^{1/2}$ the parameter of Property~\ref{p:qnm:IHO}, $k = \omega - \mm\Omega_{\Hor}$ (not to be confused with the modulus $\mathsf{k}$ of the elliptic integrals); $\mathscr{R}(r) = K^2 - \lambda\Delta$ is the radial polynomial of the null geodesics (denoted by $R$ in \VolI), $\Theta(\th)$ the latitudinal potential, $\mathfrak{o}$ and $\mathfrak{p}$ the subleading terms of the angular equation, $f = (\sin\th)^{1/2} S$ (in the angular equation, $x = \cos\th$); $\mathfrak{L}(\omega)$ is the function defined by the Bohr-Sommerfeld condition, $A_{\rm BS}$ its solution for a real $c$, $N$ a number of zeros, $\mathfrak{k}^2 = A + a^2\omega^2$ and $\mathfrak{w}^2 = \mm^2 - a^2\omega^2$ the constants of the local forms of $\Theta$ near the poles and near the equator, $\epsilon$ the constant of (\ref{e:rin:BS_validity});
+$E$, $L$, $\mathscr{K}$, $Q$ are the constants of motion of a null geodesic (in this section, $L$ is not an operator and $Q$ is not the function of Sec.~\ref{s:rin:recessive}), $b = L/E$ and $\mathfrak{q} = Q/E^2$ the reduced ones ($b$ is not an exponent as in Sec.~\ref{s:rin:criterion}), $\mathcal{E}(L,J_\th)$ the energy of the spherical orbits as a function of the actions, $b(r_0)$ and $j(r_0)$ the angular momentum and the action for $E=1$ (a prime denotes their derivative with respect to $r_0$), $\varkappa$ a scaling factor (in the proof of Lemma~\ref{p:rin:action}); $\varsigma$ is the Mino parameter and $\lambda_{\rm aff}$ the affine parameter, $P = ( r^2+a^2 ) E - aL$ (which is $K$ under the dictionary (\ref{e:rin:dictionary}), and is distinct from the polynomial $\mathscr{P}$),
+$T_r$, $T_\th$, $\Phi_r$, $\Phi_\th$ the functions (\ref{e:rin:T_Phi}); $r_0$ is the radius of a spherical photon orbit, $\Delta_0 = \Delta(r_0)$, $\th_\pm$ the turning points in latitude, $u = \cos\th$, $u_0$, $u_1$, $\mathfrak{B}$, $\mathfrak{D}$, $\chi$, $\mathscr{P}(u)$ as in (\ref{e:rin:P_u})-(\ref{e:rin:chi}) (in this section, $u$ is not Leaver's variable);
+$\Lambda_\th$, $\Delta t$, $\Delta\ph$ are the increments of $\varsigma$, $t$, $\ph$ over a latitudinal period, $J_\th$ the latitudinal action, $I_2$ and $I_{-2}$ the integrals (\ref{e:rin:eik_integrals}); $\mathsf{K}$, $\mathsf{E}$, $\Pi$ are the complete elliptic integrals, of modulus $\mathsf{k}$ and characteristic $\mathsf{n}$; $p/p'$ is the ratio $\Omega_\th/\Omega_{\rm prec}$ of a closed orbit and $z$ an integer; $\xi = ( r_0-m )/( r_+-m )$ in the near-extremal limit; $\Omega_\th$, $\Omega_\ph$, $\Omega_{\rm prec}$, $\Omega_{\rm R}$ are the frequencies (\ref{e:rin:def_freq}) and (\ref{e:rin:eikonal}), $\gamma_{\rm L}$ the Lyapunov exponent (denoted by $\lambda_{\rm c}$ in Chap.~\ref{s:qnm} for $a=0$), $\Omega_{\rm c}^\pm$ the angular velocities of the circular photon orbits, $\mu_{\rm c}$ the critical ratio (\ref{e:rin:mu_c}); $\delta_{\rm R}$, $\delta_{\rm I}$ are the errors of the eikonal approximation ($\delta$ alone is the constant of the perturbed orbit, $\delta^2$ the quantity (\ref{e:sup:delta_extremal}), and $\delta E$, $\delta L$, $\delta\mathscr{K}$, $\delta J_\th$ are variations).
+\end{notation}
+
 \section{Computer algebra checks} \label{s:rin:computer}
 
 The computations of this chapter are checked by the following scripts, which are available in the directory \texttt{sage} of the repository of this book.
@@ -1234,6 +1742,20 @@ the values of $( \omega - \mm\Omega_{\Hor} )/\kappa$ for $1-a/m = 10^{-5}$ and $
 The package was used without its precomputed tables, the frequencies being then computed on the fly, by continuation in $a$. All the digits agree for $173$ entries. The two others are the overtones $n=1$ and $n=2$ of the mode $\ell=\mm=2$ at $a = 0.999\,m$,
 for which the package, used in this way, returns the frequencies that we find for $n=2$ and $n=3$: its continuation skips one overtone between $a = 0.995\,m$ and $a = 0.999\,m$, where the overtones are separated by $\kappa = 0.021/m$ only. A continuation by steps of $10^{-5}\,m$ confirms the values of Table~\ref{t:rin:22n}, for which $-\mathrm{Im}\,\omega/\kappa = 0.49$, $1.48$ and $2.46$ for $n = 0$, $1$ and $2$.
 This illustrates the care required by the labelling of the modes near the extremal limit.
+
+\paragraph{Section~\ref{s:rin:eikonal}.} The script \texttt{rin\_check3.py} (about two and a half minutes), with the module \texttt{kerr\_eikonal.py}, checks the results of Sec.~\ref{s:rin:eikonal} and produces its tables and its figure.
+\emph{Symbolic part:} the dictionary (\ref{e:rin:dictionary}); the derivatives (\ref{e:rin:dTheta}) and (\ref{e:rin:dR}) and the decomposition (\ref{e:rin:Mino})-(\ref{e:rin:T_Phi}) of the right-hand sides of the equations of \VolI; the splitting (\ref{e:rin:eik_V}) of the potential and the identity (\ref{e:rin:eik_X_zero}); the expression of $U''$ at a double zero of $\mathscr{R}$;
+the constants (\ref{e:rin:b_q}), the second derivative (\ref{e:rin:R_second}), the derivative $b'(r_0)$ of (\ref{e:rin:dmu}) and the relation $\mathscr{R}''(r_0) = -4ar_0E^2 \, b'(r_0)$; the formulas (\ref{e:rin:P_r0}), (\ref{e:rin:dt_positive}) and (\ref{e:rin:K_horizon}); the first-order expansion in $a$ that leads to (\ref{e:rin:eik_slow_R}); the near-extremal limits of $b$, $\mathfrak{q}$, $\mathscr{R}''(r_0)$ and $\D t/\D\varsigma$ used in Sec.~\ref{s:rin:eik_explicit}; the identities (\ref{e:rin:P_u}); the closed forms (\ref{e:rin:eik_circular}) for the circular orbits, including the equality $\Omega_\th = \gamma_{\rm L}$ (with $r_0 = m x^2$ and $a$ eliminated by means of the equation $\mathfrak{q} = 0$ of these orbits).
+\emph{Numerical part} (25 digits):
+\begin{itemize}
+\item the closed forms (\ref{e:rin:eik_integrals}) against quadratures and the direct evaluation of $J_\th$ (15 orbits; $10^{-21}$), and the identity $1/( J_\th + |b| ) = \Omega_\th + \mu\,\Omega_{\rm prec}$ (to $10^{-18}$);
+\item Lemma~\ref{p:rin:action}: $\partial\mathcal{E}/\partial J_\th = \Omega_\th$ and $\partial\mathcal{E}/\partial L = \Omega_\ph$, the derivatives being computed by finite differences along the family of orbits; the relation $2\pi j = \Delta t - b \, \Delta\ph$ (to $10^{-18}$), $2\pi j' = -\Delta\ph \; b'$ and the derivative (\ref{e:rin:dmu}) (finite differences, $10^{-10}$; four orbits);
+\item an independent integration of the geodesics, by Hamilton's equations for $H = \frac{1}{2} g^{\mu\nu} p_\mu p_\nu$ in Boyer-Lindquist coordinates (no use of the Carter constant nor of the Mino parameter): for three spherical photon orbits, the period in $t$ of the latitudinal motion and the increase of $\ph$ over it give $\Omega_\th$ and $\Omega_\ph$ to $10^{-14}$, and the growth of $r-r_0$ for a geodesic started at $r_0 + 10^{-9}\,m$ gives $\gamma_{\rm L}$ to $3\times 10^{-5}$;
+\item the damping rate: the right-hand side of (\ref{e:rin:eik_damping}), evaluated by finite differences, the function $\mathfrak{L}$ being obtained by solving the Bohr-Sommerfeld condition numerically, equals $(n+1/2)\,\gamma_{\rm L}$ ($10^{-10}$, four orbits);
+\item the limits of Sec.~\ref{s:rin:eik_explicit}: $a\to 0$ [(\ref{e:rin:eik_slow}), for five values of $\mu$, including $\mu = 0$]; circular orbits; continuity at the polar orbit; $\mu_{\rm c}$ and the behaviour of $r_0$, $\Omega_{\rm R}$ and $\gamma_{\rm L}$ for $1-a/m = 10^{-6}$; the monotonicity of $b/( j+|b| )$, evaluated on a grid of $59$ radii for $a/m = 0.05$, $0.5$, $0.9$, $0.99$ and $0.9999$, and the inequality (\ref{e:rin:eik_not_superradiant}) ($a/m = 0.5$, $0.9$, $0.99$; $79$ values of $\mu$);
+\item the Bohr-Sommerfeld condition (\ref{e:rin:BS}) against the exact angular eigenvalues for real $c = \ell/4$ ($s=0$ and $s=-2$; $\ell = 16$, $32$, $64$; $\mm/\ell = 1$, $3/4$, $1/2$, $0$, $-1/2$, $-1$): the differences converge, to values between $-0.23$ and $-0.26$ for $s=0$ and between $-0.64$ and $-4.83$ for $s=-2$ at $\ell=64$; the constant $- s - s^2 ( \mm+c )/( \mm-c )$ for $\mm = \pm\ell$; the derivative $\D A/\D c$ and the values at $c = \ell/4 - 0.2\,\mathrm{i}$ against those deduced from (\ref{e:rin:BS}) ($s=-2$; $\mm/\ell = 1$, $1/2$, $-1$); and the counterexample $s=0$, $\mm=\ell$, $c = \tilde\ell$ quoted in Sec.~\ref{s:rin:eik_WKB};
+\item the comparison with the frequencies computed by Leaver's method (the modes are followed from $a=0$ by steps in $a$ small enough not to jump from one overtone to another, which is checked on the damping rates): Table~\ref{t:rin:eikonal} and the convergence of the scaled differences (with the modes $\ell = 64$, $\mm = 64$, $0$, $-64$ for the angular eigenvalue), the statements on the overtones, on the spin weights, on the spacings, on the modes $\mm = \pm\ell$ and on the slow-rotation coefficient made in Secs.~\ref{s:rin:eik_explicit} and \ref{s:rin:eik_numerics}.
+\end{itemize}
 
 \section{Going further}
 

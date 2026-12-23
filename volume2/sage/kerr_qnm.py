@@ -71,7 +71,7 @@ def angular_cf(s, mz, c, A, ninv=0, depth=300):
     return head - tail
 
 
-def angular_eig(s, l, mz, c, guess=None, refine=True):
+def angular_eig(s, l, mz, c, guess=None, refine=True, nb=40):
     """Eigenvalue _sA_{l m}(c) for complex c: nearest Galerkin eigenvalue to `guess` (default: followed from c = 0 by continuity),
     refined with the continued fraction."""
     lmin = max(abs(mz), abs(s))
@@ -80,10 +80,10 @@ def angular_eig(s, l, mz, c, guess=None, refine=True):
         cc = complex(c)
         nstep = max(1, int(abs(cc) / 0.05))
         for i_ in range(1, nstep + 1):
-            ev = angular_spectrum(s, mz, cc * i_ / nstep)
+            ev = angular_spectrum(s, mz, cc * i_ / nstep, nb)
             guess = ev[np.argmin(abs(ev - guess))]
     else:
-        ev = angular_spectrum(s, mz, c)
+        ev = angular_spectrum(s, mz, c, nb)
         guess = ev[np.argmin(abs(ev - complex(guess)))]
     if not refine or c == 0:
         return mp.mpc(guess)
@@ -280,11 +280,12 @@ def leaver_qnm(s, l, mz, a, w0, n=0, A0=None, depth=2000, m=1, tol=1e-13, maxit=
     the angular eigenvalue being the Galerkin eigenvalue nearest to A0 (default: followed from c = 0)."""
     a = float(complex(a).real) if complex(a).imag == 0 else complex(a)
     st = {'A': complex(A0) if A0 is not None else None}
+    nb = max(40, l - max(abs(mz), abs(s)) + 25)         # size of the Galerkin basis of the angular problem
 
     def f(w):
         if st['A'] is None:
-            st['A'] = complex(angular_eig(s, l, mz, a * w, refine=False))
-        ev = angular_spectrum(s, mz, a * w)
+            st['A'] = complex(angular_eig(s, l, mz, a * w, refine=False, nb=nb))
+        ev = angular_spectrum(s, mz, a * w, nb)
         A = ev[np.argmin(abs(ev - st['A']))]
         st['A'] = A
         return leaver_radial(s, mz, a, w, A - 2 * a * mz * w + (a * w)**2, ninv=n, depth=depth, m=m, adaptive=adaptive)
