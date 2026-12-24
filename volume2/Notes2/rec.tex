@@ -1,0 +1,571 @@
+\chapter{Sourced perturbations, metric reconstruction and tidal response}
+\label{s:rec}
+
+\minitoc
+
+\section{Introduction}
+
+In Chaps.~\ref{s:teu} to \ref{s:rin}, the perturbations of the Kerr black hole have been studied through the Teukolsky equation in vacuum: free waves scattered, amplified or absorbed by the black hole, and its quasinormal modes.
+The present chapter deals with the perturbations that are \emph{produced} by something --- a body in orbit, an infalling shell, a distant companion that raises a tide --- and with the response of the black hole itself, and not only of the fields at infinity, to these agents.
+Three questions run through it. How are the Teukolsky equations modified by an energy-momentum tensor, and how does one solve them?
+How does one recover the metric perturbation from the Weyl scalars $\Psi_0^{(1)}$ and $\Psi_4^{(1)}$, which are sufficient to compute the radiation but not, for instance, the motion of a test body or the second-order perturbations?
+And how does the horizon react: how much energy and angular momentum does it absorb, how is it deformed by a tidal field, and does the black hole acquire an induced multipole moment, as a star would?
+
+The first step, which is the subject of Sec.~\ref{s:rec:sources}, is to redo the derivation of Chap.~\ref{s:teu} in the presence of matter. The outcome is not only a source term on the right-hand side of the Teukolsky equation.
+Read properly, the computation yields an identity between differential operators, valid for \emph{all} symmetric tensor fields and not only for the solutions of the linearized Einstein equation, which is the key to the reconstruction of the metric perturbation in the subsequent sections.
+
+\emph{This introduction is provisional: it will be completed when the chapter is finished.}
+
+\section{The Teukolsky equations with sources} \label{s:rec:sources}
+
+\subsection{Newman-Penrose equations in the presence of matter} \label{s:rec:NP_matter}
+
+The decoupled equation (\ref{e:teu:Psi0}) for $\Psi_0^{(1)}$ has been derived from three Newman-Penrose equations: the Bianchi identities (\ref{e:npf:Bianchi_1}) and (\ref{e:npf:Bianchi_5}), which we have established for a vanishing Ricci tensor only, and the field equation (\ref{e:npf:NP_b}), which contains no Ricci term.
+To include sources, we need the first two for an arbitrary metric. We have announced them in Chap.~\ref{s:npf}; let us derive them.
+
+According to the decomposition (\ref{e:npf:Riemann_Weyl_Ricci}), the tetrad components of the Riemann tensor of any four-dimensional metric are $R_{abcd} = C_{abcd} + R^{\rm Ric}_{abcd}$, where the \emph{Ricci part} is
+\be \label{e:rec:Ricci_part}
+    R^{\rm Ric}_{abcd} := \frac{1}{2} \left( \eta_{ac} R_{bd} - \eta_{ad} R_{bc} - \eta_{bc} R_{ad} + \eta_{bd} R_{ac} \right) - \frac{R}{6} \left( \eta_{ac} \eta_{bd} - \eta_{ad} \eta_{bc} \right) .
+\ee
+For a null tetrad $(\w{e}_0,\w{e}_1,\w{e}_2,\w{e}_3) = (\wl,\w{k},\w{m},\bar{\w{m}})$, the only non-vanishing components of $\eta_{ab}$ are $\eta_{01} = \eta_{10} = -1$ and $\eta_{23} = \eta_{32} = 1$, and the definitions (\ref{e:npf:def_Ricci_scalars}) of the Ricci scalars read
+\be \label{e:rec:Ricci_components}
+    \begin{array}{l}
+    R_{00} = 2\Phi_{00} , \quad R_{02} = 2\Phi_{01} , \quad R_{03} = 2\Phi_{10} , \quad R_{22} = 2\Phi_{02} , \quad R_{12} = 2\Phi_{12} , \quad R_{11} = 2\Phi_{22} , \\[1ex]
+    \displaystyle R_{01} = 2\Phi_{11} - \frac{R}{4} , \qquad R_{23} = 2\Phi_{11} + \frac{R}{4} ,
+    \end{array}
+\ee
+the last two relations following from $\Phi_{11} = ( R_{01} + R_{23} )/4$ and $R = \eta^{ab} R_{ab} = - 2R_{01} + 2R_{23}$.
+
+\begin{tlemma}{Ricci part of some tetrad components of the Riemann tensor}{rec:Ricci_part}
+With respect to any null tetrad, the Ricci part (\ref{e:rec:Ricci_part}) of the Riemann tensor has the following components:
+\be \label{e:rec:Ricci_part_list}
+    \begin{array}{l}
+    R^{\rm Ric}_{0202} = 0 , \qquad R^{\rm Ric}_{0302} = \Phi_{00} , \qquad R^{\rm Ric}_{0102} = R^{\rm Ric}_{2302} = \Phi_{01} , \qquad R^{\rm Ric}_{2102} = \Phi_{02} , \\[1ex]
+    R^{\rm Ric}_{0301} = R^{\rm Ric}_{0332} = \Phi_{10} , \qquad R^{\rm Ric}_{2101} = R^{\rm Ric}_{2132} = \Phi_{12} , \\[1ex]
+    \displaystyle R^{\rm Ric}_{0101} = 2\Phi_{11} - \frac{R}{12} , \qquad R^{\rm Ric}_{2332} = 2\Phi_{11} + \frac{R}{12} , \qquad R^{\rm Ric}_{3102} = \frac{R}{12} .
+    \end{array}
+\ee
+\end{tlemma}
+\begin{proof}
+Each component is obtained by inserting the values of $\eta_{ab}$ and (\ref{e:rec:Ricci_components}) into (\ref{e:rec:Ricci_part}). In $R^{\rm Ric}_{0202}$, all the factors $\eta_{00}$, $\eta_{02}$, $\eta_{22}$ vanish.
+For the components with a single $\eta$ different from zero in the first bracket, and none in the second one:
+$R^{\rm Ric}_{0302} = \frac{1}{2} \eta_{32} R_{00} = \Phi_{00}$, $R^{\rm Ric}_{0102} = - \frac{1}{2} \eta_{10} R_{02} = \Phi_{01}$, $R^{\rm Ric}_{2302} = \frac{1}{2} \eta_{32} R_{20} = \Phi_{01}$, $R^{\rm Ric}_{2102} = - \frac{1}{2} \eta_{10} R_{22} = \Phi_{02}$,
+$R^{\rm Ric}_{0301} = - \frac{1}{2} \eta_{01} R_{30} = \Phi_{10}$, $R^{\rm Ric}_{0332} = \frac{1}{2} \eta_{32} R_{03} = \Phi_{10}$, $R^{\rm Ric}_{2101} = - \frac{1}{2} \eta_{10} R_{21} = \Phi_{12}$ and $R^{\rm Ric}_{2132} = \frac{1}{2} \eta_{23} R_{12} = \Phi_{12}$.
+For the last three,
+\begin{align*}
+    R^{\rm Ric}_{0101} & = \frac{1}{2} \left( - \eta_{01} R_{10} - \eta_{10} R_{01} \right) - \frac{R}{6} \left( - \eta_{01} \eta_{10} \right) = R_{01} + \frac{R}{6} = 2\Phi_{11} - \frac{R}{12} , \\
+    R^{\rm Ric}_{2332} & = \frac{1}{2} \left( \eta_{23} R_{32} + \eta_{32} R_{23} \right) - \frac{R}{6} \, \eta_{23} \eta_{32} = R_{23} - \frac{R}{6} = 2\Phi_{11} + \frac{R}{12} , \\
+    R^{\rm Ric}_{3102} & = \frac{1}{2} \left( - \eta_{32} R_{10} - \eta_{10} R_{32} \right) - \frac{R}{6} \left( - \eta_{32} \eta_{10} \right) = \frac{1}{2} \left( R_{23} - R_{01} \right) - \frac{R}{6} = \frac{R}{12} .
+\end{align*}
+\end{proof}
+The components that differ from those of the list (\ref{e:rec:Ricci_part_list}) by an exchange of the two indices of a pair, or of the two pairs, follow from the symmetries of the Riemann tensor, which the Ricci part shares: for instance $R^{\rm Ric}_{3002} = - \Phi_{00}$, $R^{\rm Ric}_{1002} = R^{\rm Ric}_{3202} = R^{\rm Ric}_{0232} = - \Phi_{01}$ and $R^{\rm Ric}_{1302} = - R/12$.
+
+\begin{tprop}{two Bianchi identities for an arbitrary metric}{rec:Bianchi_matter}
+For any four-dimensional metric and any null tetrad field, the Weyl and Ricci scalars obey
+\begin{subequations}
+\label{e:rec:Bianchi_matter}
+\begin{align}
+    D \Psi_1 - \bar\delta \Psi_0 = \; & -3\spk\,\Psi_2 + (2\varepsilon + 4\spr)\,\Psi_1 - (4\alpha - \pi)\,\Psi_0 \nonumber \\
+    & + \left( D - 2\varepsilon - 2\bar\spr \right) \Phi_{01} - \left( \delta + \bar\pi - 2\bar\alpha - 2\beta \right) \Phi_{00} \nonumber \\
+    & + \bar\spk \, \Phi_{02} - 2\sigma \, \Phi_{10} + 2\spk \, \Phi_{11} , \label{e:rec:Bianchi_1} \\
+    \Dk \Psi_0 - \delta \Psi_1 = \; & (4\gamma - \mu)\,\Psi_0 - (4\tau + 2\beta)\,\Psi_1 + 3\sigma\,\Psi_2 \nonumber \\
+    & + \left( \delta + 2\bar\pi - 2\beta \right) \Phi_{01} - \left( D - 2\varepsilon + 2\bar\varepsilon - \bar\spr \right) \Phi_{02} \nonumber \\
+    & - \bar\lambda \, \Phi_{00} + 2\sigma \, \Phi_{11} - 2\spk \, \Phi_{12} . \label{e:rec:Bianchi_5}
+\end{align}
+\end{subequations}
+In each identity, the first line is the right-hand side of the vacuum identity, (\ref{e:npf:Bianchi_1}) or (\ref{e:npf:Bianchi_5}); the next two lines are the matter terms. Neither identity involves the Ricci scalar $R$.
+\end{tprop}
+\begin{proof}
+We proceed as in the proof of Property~\ref{p:npf:Bianchi}: (\ref{e:rec:Bianchi_1}) and (\ref{e:rec:Bianchi_5}) are the cyclic identities $\nabla_f R_{abcd} + \nabla_a R_{bfcd} + \nabla_b R_{facd} = 0$ for $(f,a,b,c,d) = (0,2,3,0,2)$ and $(0,1,2,0,2)$ respectively, the covariant derivative being given by (\ref{e:npf:nabla_Riem_tetrad}).
+The expression (\ref{e:npf:nabla_Riem_tetrad}) is linear in the components $R_{abcd}$, the connection coefficients being those of the metric considered, whatever its Ricci tensor.
+The cyclic sum is therefore the sum of the same expression formed with the Weyl part $C_{abcd}$, which has been computed in Chap.~\ref{s:npf}, and of the expression formed with the Ricci part, which we now compute.
+We use Lemma~\ref{p:rec:Ricci_part}, the connection coefficients $\Gamma^g_{\ \, af}$, obtained from Table~\ref{t:npf:spin_coef} by raising the first index with (\ref{e:npf:raising_lowering}) (i.e. $\Gamma^0_{\ \, af} = - \Gamma_{1af}$, $\Gamma^1_{\ \, af} = - \Gamma_{0af}$, $\Gamma^2_{\ \, af} = \Gamma_{3af}$, $\Gamma^3_{\ \, af} = \Gamma_{2af}$),
+and the fact that, in each of the four sums over $g$ of (\ref{e:npf:nabla_Riem_tetrad}), only the terms for which both $\Gamma^g_{\ \, af}$ and the corresponding component of the Ricci part are different from zero contribute.
+
+\emph{First identity: $\nabla_0 R_{2302} + \nabla_2 R_{3002} + \nabla_3 R_{0202} = 0$.} The Ricci parts of the three components are $\Phi_{01}$, $-\Phi_{00}$ and $0$. For the first term, the connection coefficients involved are
+$\Gamma^0_{\ \, 20} = \bar\pi$, $\Gamma^1_{\ \, 20} = - \spk$, $\Gamma^2_{\ \, 20} = \varepsilon - \bar\varepsilon$, $\Gamma^1_{\ \, 30} = - \bar\spk$, $\Gamma^3_{\ \, 30} = - ( \varepsilon - \bar\varepsilon )$, $\Gamma^0_{\ \, 00} = \varepsilon + \bar\varepsilon$ and $\Gamma^3_{\ \, 00} = - \spk$, and
+\begin{align*}
+    \left( \nabla_0 R_{2302} \right) ^{\rm Ric} = \; & D \Phi_{01} - \left( \Gamma^0_{\ \, 20} R^{\rm Ric}_{0302} + \Gamma^1_{\ \, 20} R^{\rm Ric}_{1302} + \Gamma^2_{\ \, 20} R^{\rm Ric}_{2302} \right) - \left( \Gamma^1_{\ \, 30} R^{\rm Ric}_{2102} + \Gamma^3_{\ \, 30} R^{\rm Ric}_{2302} \right) \\
+    & - \left( \Gamma^0_{\ \, 00} R^{\rm Ric}_{2302} + \Gamma^3_{\ \, 00} R^{\rm Ric}_{2332} \right) - \Gamma^2_{\ \, 20} R^{\rm Ric}_{2302} \\
+    = \; & D \Phi_{01} - \bar\pi \, \Phi_{00} - \spk \, \frac{R}{12} - ( \varepsilon - \bar\varepsilon ) \Phi_{01} + \bar\spk \, \Phi_{02} + ( \varepsilon - \bar\varepsilon ) \Phi_{01} \\
+    & - ( \varepsilon + \bar\varepsilon ) \Phi_{01} + \spk \left( 2\Phi_{11} + \frac{R}{12} \right) - ( \varepsilon - \bar\varepsilon ) \Phi_{01} \\
+    = \; & D \Phi_{01} - \bar\pi \, \Phi_{00} - 2\varepsilon \, \Phi_{01} + \bar\spk \, \Phi_{02} + 2\spk \, \Phi_{11} .
+\end{align*}
+The four groups correspond to the four index positions of (\ref{e:npf:nabla_Riem_tetrad}); note that the terms in $R$ cancel.
+For the second term, with $\Gamma^1_{\ \, 32} = - \bar\spr$, $\Gamma^3_{\ \, 32} = \bar\alpha - \beta$, $\Gamma^0_{\ \, 02} = \bar\alpha + \beta$, $\Gamma^2_{\ \, 02} = - \bar\spr$, $\Gamma^3_{\ \, 02} = - \sigma$, $\Gamma^1_{\ \, 22} = - \sigma$ and $\Gamma^2_{\ \, 22} = \beta - \bar\alpha$,
+\begin{align*}
+    \left( \nabla_2 R_{3002} \right) ^{\rm Ric} = \; & - \delta \Phi_{00} - \left( \Gamma^1_{\ \, 32} R^{\rm Ric}_{1002} + \Gamma^3_{\ \, 32} R^{\rm Ric}_{3002} \right) - \left( \Gamma^0_{\ \, 02} R^{\rm Ric}_{3002} + \Gamma^2_{\ \, 02} R^{\rm Ric}_{3202} \right) \\
+    & - \left( \Gamma^0_{\ \, 02} R^{\rm Ric}_{3002} + \Gamma^3_{\ \, 02} R^{\rm Ric}_{3032} \right) - \left( \Gamma^1_{\ \, 22} R^{\rm Ric}_{3001} + \Gamma^2_{\ \, 22} R^{\rm Ric}_{3002} \right) \\
+    = \; & - \delta \Phi_{00} - \bar\spr \, \Phi_{01} + ( \bar\alpha - \beta ) \Phi_{00} + ( \bar\alpha + \beta ) \Phi_{00} - \bar\spr \, \Phi_{01} \\
+    & + ( \bar\alpha + \beta ) \Phi_{00} - \sigma \, \Phi_{10} - \sigma \, \Phi_{10} + ( \beta - \bar\alpha ) \Phi_{00} \\
+    = \; & - \delta \Phi_{00} + 2 ( \bar\alpha + \beta ) \Phi_{00} - 2\bar\spr \, \Phi_{01} - 2\sigma \, \Phi_{10} ,
+\end{align*}
+where we have used $R^{\rm Ric}_{3032} = R^{\rm Ric}_{3001} = - \Phi_{10}$.
+For the third term, $R^{\rm Ric}_{0202} = 0$ and, with $\Gamma^3_{\ \, 03} = \Gamma^1_{\ \, 23} = - \spr$,
+\begin{align*}
+    \left( \nabla_3 R_{0202} \right) ^{\rm Ric} & = - \Gamma^3_{\ \, 03} R^{\rm Ric}_{3202} - \Gamma^1_{\ \, 23} R^{\rm Ric}_{0102} - \Gamma^3_{\ \, 03} R^{\rm Ric}_{0232} - \Gamma^1_{\ \, 23} R^{\rm Ric}_{0201} \\
+    & = \spr \left( - \Phi_{01} + \Phi_{01} - \Phi_{01} + \Phi_{01} \right) = 0 .
+\end{align*}
+Adding the three results to the Weyl part of the cyclic sum, which is $- D\Psi_1 + \bar\delta\Psi_0 - 3\spk \Psi_2 + (2\varepsilon + 4\spr) \Psi_1 - (4\alpha - \pi) \Psi_0$ by the proof of Property~\ref{p:npf:Bianchi}, and solving for $D\Psi_1 - \bar\delta\Psi_0$, we get (\ref{e:rec:Bianchi_1}),
+the terms in $\Phi_{01}$ and in $\Phi_{00}$ being grouped as $( D - 2\varepsilon - 2\bar\spr ) \Phi_{01}$ and $- ( \delta + \bar\pi - 2\bar\alpha - 2\beta ) \Phi_{00}$.
+
+\emph{Second identity: $\nabla_0 R_{1202} + \nabla_1 R_{2002} + \nabla_2 R_{0102} = 0$.} The Ricci parts of the three components are $- \Phi_{02}$, $0$ and $\Phi_{01}$. With $\Gamma^1_{\ \, 10} = - ( \varepsilon + \bar\varepsilon )$, $\Gamma^3_{\ \, 10} = \bar\pi$ and the coefficients already listed,
+\begin{align*}
+    \left( \nabla_0 R_{1202} \right) ^{\rm Ric} = \; & - D \Phi_{02} - \left( \Gamma^1_{\ \, 10} R^{\rm Ric}_{1202} + \Gamma^3_{\ \, 10} R^{\rm Ric}_{3202} \right) - \left( \Gamma^0_{\ \, 20} R^{\rm Ric}_{1002} + \Gamma^2_{\ \, 20} R^{\rm Ric}_{1202} \right) \\
+    & - \left( \Gamma^0_{\ \, 00} R^{\rm Ric}_{1202} + \Gamma^3_{\ \, 00} R^{\rm Ric}_{1232} \right) - \left( \Gamma^1_{\ \, 20} R^{\rm Ric}_{1201} + \Gamma^2_{\ \, 20} R^{\rm Ric}_{1202} \right) \\
+    = \; & - D \Phi_{02} - ( \varepsilon + \bar\varepsilon ) \Phi_{02} + \bar\pi \, \Phi_{01} + \bar\pi \, \Phi_{01} + ( \varepsilon - \bar\varepsilon ) \Phi_{02} \\
+    & + ( \varepsilon + \bar\varepsilon ) \Phi_{02} - \spk \, \Phi_{12} - \spk \, \Phi_{12} + ( \varepsilon - \bar\varepsilon ) \Phi_{02} \\
+    = \; & - D \Phi_{02} + 2\bar\pi \, \Phi_{01} + 2 ( \varepsilon - \bar\varepsilon ) \Phi_{02} - 2\spk \, \Phi_{12} ,
+\end{align*}
+where $R^{\rm Ric}_{1232} = R^{\rm Ric}_{1201} = - \Phi_{12}$. Next, $R^{\rm Ric}_{2002} = 0$ and, with $\Gamma^1_{\ \, 21} = \Gamma^3_{\ \, 01} = - \tau$,
+\begin{align*}
+    \left( \nabla_1 R_{2002} \right) ^{\rm Ric} & = - \Gamma^1_{\ \, 21} R^{\rm Ric}_{1002} - \Gamma^3_{\ \, 01} R^{\rm Ric}_{2302} - \Gamma^3_{\ \, 01} R^{\rm Ric}_{2032} - \Gamma^1_{\ \, 21} R^{\rm Ric}_{2001} \\
+    & = \tau \left( - \Phi_{01} + \Phi_{01} + \Phi_{01} - \Phi_{01} \right) = 0 .
+\end{align*}
+Finally, with $\Gamma^1_{\ \, 12} = - ( \bar\alpha + \beta )$ and $\Gamma^3_{\ \, 12} = \bar\lambda$,
+\begin{align*}
+    \left( \nabla_2 R_{0102} \right) ^{\rm Ric} = \; & \delta \Phi_{01} - \left( \Gamma^0_{\ \, 02} R^{\rm Ric}_{0102} + \Gamma^2_{\ \, 02} R^{\rm Ric}_{2102} + \Gamma^3_{\ \, 02} R^{\rm Ric}_{3102} \right) - \left( \Gamma^1_{\ \, 12} R^{\rm Ric}_{0102} + \Gamma^3_{\ \, 12} R^{\rm Ric}_{0302} \right) \\
+    & - \Gamma^0_{\ \, 02} R^{\rm Ric}_{0102} - \left( \Gamma^1_{\ \, 22} R^{\rm Ric}_{0101} + \Gamma^2_{\ \, 22} R^{\rm Ric}_{0102} \right) \\
+    = \; & \delta \Phi_{01} - ( \bar\alpha + \beta ) \Phi_{01} + \bar\spr \, \Phi_{02} + \sigma \, \frac{R}{12} + ( \bar\alpha + \beta ) \Phi_{01} - \bar\lambda \, \Phi_{00} \\
+    & - ( \bar\alpha + \beta ) \Phi_{01} + \sigma \left( 2\Phi_{11} - \frac{R}{12} \right) - ( \beta - \bar\alpha ) \Phi_{01} \\
+    = \; & \delta \Phi_{01} - \bar\lambda \, \Phi_{00} - 2\beta \, \Phi_{01} + \bar\spr \, \Phi_{02} + 2\sigma \, \Phi_{11} .
+\end{align*}
+The Weyl part of this cyclic sum is $- \Dk\Psi_0 + \delta\Psi_1 + (4\gamma - \mu) \Psi_0 - (4\tau + 2\beta) \Psi_1 + 3\sigma \Psi_2$ (Property~\ref{p:npf:Bianchi}, the fifth identity being obtained with the opposite sign, as the first one). Adding the three Ricci contributions and solving for $\Dk\Psi_0 - \delta\Psi_1$ gives (\ref{e:rec:Bianchi_5}).
+\end{proof}
+
+For each of the six covariant derivatives, the list of the non-vanishing terms ($8$, $8$, $4$, $8$, $4$ and $8$ terms respectively) and the result have been checked by computer algebra, with formal symbols for the spin coefficients, as well as the two identities themselves (Sec.~\ref{s:rec:computer}).
+With the identification of the conventions made in Chap.~\ref{s:npf}, the identities (\ref{e:rec:Bianchi_matter}) are Eqs.~(2.2) and (2.3) of Teukolsky's article \cite{Teuko73}; the complete list of the Bianchi identities with Ricci terms, in other conventions, can be found in Refs.~\cite{Chand83,StephKMHH03}.
+The primed identities will be needed for $\Psi_4$. The prime operation of Remark~\ref{r:npf:prime} exchanges (\ref{e:npf:Bianchi_1}) with (\ref{e:npf:Bianchi_8}) and (\ref{e:npf:Bianchi_5}) with (\ref{e:npf:Bianchi_4}); it acts on the spin coefficients by (\ref{e:npf:prime_spin_coef}) and on the Ricci scalars by
+$\Phi'_{00} = \Phi_{22}$, $\Phi'_{01} = \Phi_{21}$, $\Phi'_{02} = \Phi_{20}$, $\Phi'_{10} = \Phi_{12}$, $\Phi'_{11} = \Phi_{11}$, $\Phi'_{12} = \Phi_{10}$. Since the cyclic identities form a set that is invariant under the exchange of the tetrad vectors, the primes of (\ref{e:rec:Bianchi_matter}) hold as well:
+\begin{subequations}
+\label{e:rec:Bianchi_matter_prime}
+\begin{align}
+    \Dk \Psi_3 - \delta \Psi_4 = \; & 3\nu\,\Psi_2 - (2\gamma + 4\mu)\,\Psi_3 + (4\beta - \tau)\,\Psi_4 \nonumber \\
+    & + \left( \Dk + 2\gamma + 2\bar\mu \right) \Phi_{21} - \left( \bar\delta - \bar\tau + 2\bar\beta + 2\alpha \right) \Phi_{22} \nonumber \\
+    & - \bar\nu \, \Phi_{20} + 2\lambda \, \Phi_{12} - 2\nu \, \Phi_{11} , \label{e:rec:Bianchi_8} \\
+    D \Psi_4 - \bar\delta \Psi_3 = \; & -(4\varepsilon - \spr)\,\Psi_4 + (4\pi + 2\alpha)\,\Psi_3 - 3\lambda\,\Psi_2 \nonumber \\
+    & + \left( \bar\delta - 2\bar\tau + 2\alpha \right) \Phi_{21} - \left( \Dk + 2\gamma - 2\bar\gamma + \bar\mu \right) \Phi_{20} \nonumber \\
+    & + \bar\sigma \, \Phi_{22} - 2\lambda \, \Phi_{11} + 2\nu \, \Phi_{10} . \label{e:rec:Bianchi_4}
+\end{align}
+\end{subequations}
+For instance, the prime of $( D - 2\varepsilon - 2\bar\spr ) \Phi_{01}$ is $( \Dk + 2\gamma + 2\bar\mu ) \Phi_{21}$ and that of $- ( \delta + \bar\pi - 2\bar\alpha - 2\beta ) \Phi_{00}$ is $- ( \bar\delta - \bar\tau + 2\bar\beta + 2\alpha ) \Phi_{22}$, the prime operation commuting with the complex conjugation.
+These two identities have also been checked directly by computer algebra, as components of the cyclic identity.
+
+\subsection{Linearization about a vacuum background of type D} \label{s:rec:lin_sources}
+
+Let $(\M,\w{g})$ be a vacuum spacetime of type~D, with a null tetrad $(\wl,\w{k},\w{m},\bar{\w{m}})$ adapted to its repeated principal null directions, as in Sec.~\ref{s:teu:decoupling}, and let $\w{g}(\eps)$ be a smooth one-parameter family of metrics on $\M$ with $\w{g}(0) = \w{g}$.
+\emph{We no longer assume that $\w{g}(\eps)$ is a solution of the vacuum Einstein equation for $\eps\neq 0$.} As before, $( \wl_\eps, \w{k}_\eps, \w{m}_\eps, \bar{\w{m}}_\eps )$ denotes a null tetrad field of $\w{g}(\eps)$ that depends smoothly on $\eps$ and reduces to the adapted tetrad for $\eps = 0$,
+and the Newman-Penrose quantities are expanded according to (\ref{e:teu:expansion}). The background values (\ref{e:teu:background}) are now supplemented by
+\be \label{e:rec:background}
+    \Phi_{ij} = 0 \qand R = 0 ,
+\ee
+so that the linearization rules of Lemma~\ref{p:teu:rules} apply to the Ricci scalars as well: \emph{in any product, a Ricci scalar may be replaced by its first-order part and the other factor by its background value, and the first-order part of a tetrad derivative of a Ricci scalar is the background derivative of its first-order part.}
+
+The first-order Ricci scalars depend only on the metric perturbation $\w{h} = \D\w{g}/\D\eps|_{\eps=0}$, and not on the perturbation of the tetrad. Indeed, $\Phi_{00}(\eps) = \frac{1}{2} \w{R}(\eps)(\wl_\eps,\wl_\eps)$ with $\w{R}(0) = 0$, hence
+$\Phi_{00}^{(1)} = \frac{1}{2} \, \delta\w{R}(\wl,\wl)$, where $\delta\w{R}$ is the first-order perturbation (\ref{e:lin:delta_Ricci}) of the Ricci tensor, a linear differential operator of second order acting on $\w{h}$. In the same way,
+\be \label{e:rec:Phi_first}
+    \Phi_{00}^{(1)} = \frac{1}{2} \, \delta\w{R}(\wl,\wl) , \qquad \Phi_{01}^{(1)} = \frac{1}{2} \, \delta\w{R}(\wl,\w{m}) , \qquad \Phi_{02}^{(1)} = \frac{1}{2} \, \delta\w{R}(\w{m},\w{m}) ,
+\ee
+\be \label{e:rec:Phi_first_prime}
+    \Phi_{22}^{(1)} = \frac{1}{2} \, \delta\w{R}(\w{k},\w{k}) , \qquad \Phi_{21}^{(1)} = \frac{1}{2} \, \delta\w{R}(\w{k},\bar{\w{m}}) , \qquad \Phi_{20}^{(1)} = \frac{1}{2} \, \delta\w{R}(\bar{\w{m}},\bar{\w{m}}) .
+\ee
+Moreover, since the background is Ricci-flat, the perturbation of the Einstein tensor is $\delta G_{\alpha\beta} = \delta R_{\alpha\beta} - \frac{1}{2} \, g_{\alpha\beta} \, \delta R$ [Eq.~(\ref{e:lin:delta_G})], and $\w{g}(\wl,\wl) = \w{g}(\wl,\w{m}) = \w{g}(\w{m},\w{m}) = \w{g}(\w{k},\w{k}) = \w{g}(\w{k},\bar{\w{m}}) = \w{g}(\bar{\w{m}},\bar{\w{m}}) = 0$:
+\emph{in (\ref{e:rec:Phi_first}) and (\ref{e:rec:Phi_first_prime}), $\delta\w{R}$ can be replaced by $\delta\w{G}$.}
+In particular, if $\w{g}(\eps)$ obeys the Einstein equation with an energy-momentum tensor $\w{T}(\eps)$ that vanishes for $\eps = 0$, then, denoting by $\w{T}$ its first-order part (there is no risk of confusion, the background being empty), the linearized Einstein equation (\ref{e:lin:lin_Einstein}) reads $\delta\w{G} = 8\pi \w{T}$ and
+\be \label{e:rec:Phi_T}
+    \encadre{ \Phi_{00}^{(1)} = 4\pi \, \w{T}(\wl,\wl) , \qquad \Phi_{01}^{(1)} = 4\pi \, \w{T}(\wl,\w{m}) , \qquad \Phi_{02}^{(1)} = 4\pi \, \w{T}(\w{m},\w{m}) } ,
+\ee
+and similarly $\Phi_{22}^{(1)} = 4\pi \, \w{T}(\w{k},\w{k})$, $\Phi_{21}^{(1)} = 4\pi \, \w{T}(\w{k},\bar{\w{m}})$ and $\Phi_{20}^{(1)} = 4\pi \, \w{T}(\bar{\w{m}},\bar{\w{m}})$.
+We shall use the abbreviations
+\be \label{e:rec:T_components}
+    \begin{array}{lll}
+    T_{\el\el} := \w{T}(\wl,\wl) , & \quad T_{\el m} := \w{T}(\wl,\w{m}) , & \quad T_{mm} := \w{T}(\w{m},\w{m}) , \\[1ex]
+    T_{kk} := \w{T}(\w{k},\w{k}) , & \quad T_{k\bar{m}} := \w{T}(\w{k},\bar{\w{m}}) , & \quad T_{\bar{m}\bar{m}} := \w{T}(\bar{\w{m}},\bar{\w{m}}) .
+    \end{array}
+\ee
+Recall that such a tensor field is necessarily divergence-free with respect to the background metric [Eq.~(\ref{e:lin:div_delta_T})].
+
+\subsection{The decoupled equations with sources} \label{s:rec:Psi0_source}
+
+\begin{tprop}{decoupled equations for $\Psi_0^{(1)}$ and $\Psi_4^{(1)}$ in the presence of sources}{rec:sourced}
+With the hypotheses and notations of Sec.~\ref{s:rec:lin_sources}, and without any assumption on the Ricci tensor of $\w{g}(\eps)$ for $\eps\neq 0$,
+\begin{subequations}
+\label{e:rec:sourced_Phi}
+\begin{align}
+    \mathcal{O}_0 \, \Psi_0^{(1)} = \; & \left( D - 3\varepsilon + \bar\varepsilon - 4\spr - \bar\spr \right) \Big[ \left( \delta + 2\bar\pi - 2\beta \right) \Phi_{01}^{(1)} - \left( D - 2\varepsilon + 2\bar\varepsilon - \bar\spr \right) \Phi_{02}^{(1)} \Big] \nonumber \\
+    & - \left( \delta + \bar\pi - \bar\alpha - 3\beta - 4\tau \right) \Big[ \left( \delta + \bar\pi - 2\bar\alpha - 2\beta \right) \Phi_{00}^{(1)} - \left( D - 2\varepsilon - 2\bar\spr \right) \Phi_{01}^{(1)} \Big] , \label{e:rec:sourced_Phi_0} \\
+    \mathcal{O}_4 \, \Psi_4^{(1)} = \; & \left( \Dk + 3\gamma - \bar\gamma + 4\mu + \bar\mu \right) \Big[ \left( \bar\delta - 2\bar\tau + 2\alpha \right) \Phi_{21}^{(1)} - \left( \Dk + 2\gamma - 2\bar\gamma + \bar\mu \right) \Phi_{20}^{(1)} \Big] \nonumber \\
+    & - \left( \bar\delta - \bar\tau + \bar\beta + 3\alpha + 4\pi \right) \Big[ \left( \bar\delta - \bar\tau + 2\bar\beta + 2\alpha \right) \Phi_{22}^{(1)} - \left( \Dk + 2\gamma + 2\bar\mu \right) \Phi_{21}^{(1)} \Big] , \label{e:rec:sourced_Phi_4}
+\end{align}
+\end{subequations}
+where $\mathcal{O}_0$ and $\mathcal{O}_4$ are the operators of the left-hand sides of (\ref{e:teu:Psi0}) and (\ref{e:teu:Psi4}),
+\begin{align}
+    \mathcal{O}_0 := \; & \left( D - 3\varepsilon + \bar\varepsilon - 4\spr - \bar\spr \right) \left( \Dk - 4\gamma + \mu \right) \nonumber \\
+    & - \left( \delta + \bar\pi - \bar\alpha - 3\beta - 4\tau \right) \left( \bar\delta + \pi - 4\alpha \right) - 3 \Psi_2 , \label{e:rec:def_O0} \\
+    \mathcal{O}_4 := \; & \left( \Dk + 3\gamma - \bar\gamma + 4\mu + \bar\mu \right) \left( D + 4\varepsilon - \spr \right) \nonumber \\
+    & - \left( \bar\delta - \bar\tau + \bar\beta + 3\alpha + 4\pi \right) \left( \delta - \tau + 4\beta \right) - 3 \Psi_2 , \label{e:rec:def_O4}
+\end{align}
+all the operators and coefficients being those of the background.
+Consequently, if $\w{g}(\eps)$ obeys the Einstein equation with an energy-momentum tensor of first-order part $\w{T}$,
+\be \label{e:rec:sourced}
+    \encadre{ \mathcal{O}_0 \, \Psi_0^{(1)} = 8\pi \, \mathscr{S}_0 \w{T} \qand \mathcal{O}_4 \, \Psi_4^{(1)} = 8\pi \, \mathscr{S}_4 \w{T} } ,
+\ee
+where $\mathscr{S}_0$ and $\mathscr{S}_4$ are the linear differential operators of second order that map a symmetric tensor field $\w{T}$ to the scalar fields
+\begin{subequations}
+\label{e:rec:def_S}
+\begin{align}
+    \mathscr{S}_0 \w{T} := \; & \frac{1}{2} \left( D - 3\varepsilon + \bar\varepsilon - 4\spr - \bar\spr \right) \left[ \left( \delta + 2\bar\pi - 2\beta \right) T_{\el m} - \left( D - 2\varepsilon + 2\bar\varepsilon - \bar\spr \right) T_{mm} \right] \nonumber \\
+    & - \frac{1}{2} \left( \delta + \bar\pi - \bar\alpha - 3\beta - 4\tau \right) \left[ \left( \delta + \bar\pi - 2\bar\alpha - 2\beta \right) T_{\el\el} - \left( D - 2\varepsilon - 2\bar\spr \right) T_{\el m} \right] , \label{e:rec:def_S0} \\
+    \mathscr{S}_4 \w{T} := \; & \frac{1}{2} \left( \Dk + 3\gamma - \bar\gamma + 4\mu + \bar\mu \right) \left[ \left( \bar\delta - 2\bar\tau + 2\alpha \right) T_{k\bar{m}} - \left( \Dk + 2\gamma - 2\bar\gamma + \bar\mu \right) T_{\bar{m}\bar{m}} \right] \nonumber \\
+    & - \frac{1}{2} \left( \bar\delta - \bar\tau + \bar\beta + 3\alpha + 4\pi \right) \left[ \left( \bar\delta - \bar\tau + 2\bar\beta + 2\alpha \right) T_{kk} - \left( \Dk + 2\gamma + 2\bar\mu \right) T_{k\bar{m}} \right] . \label{e:rec:def_S4}
+\end{align}
+\end{subequations}
+\end{tprop}
+\begin{proof}
+\emph{Step 1: three linearized equations.} The Bianchi identities (\ref{e:rec:Bianchi_1}) and (\ref{e:rec:Bianchi_5}) and the field equation (\ref{e:npf:NP_b}) hold for the metric $\w{g}(\eps)$ and its tetrad, for each $\eps$.
+In each of them, every term contains exactly one of the quantities $\Psi_0$, $\Psi_1$, $\spk$, $\sigma$, $\lambda$, $\Phi_{00}$, $\Phi_{01}$, $\Phi_{02}$, $\Phi_{10}$, $\Phi_{11}$, $\Phi_{12}$, which vanish on the background,
+except the terms $\bar\spk \, \Phi_{02}$, $\sigma \, \Phi_{10}$, $\spk \, \Phi_{11}$, $\bar\lambda \, \Phi_{00}$, $\sigma \, \Phi_{11}$ and $\spk \, \Phi_{12}$, which contain two of them and have no first-order part (Lemma~\ref{p:teu:rules}).
+Note the term $\bar\lambda \, \Phi_{00}$: unlike in vacuum, where the equation for $\Psi_0^{(1)}$ required only that $\wl$ be tangent to a repeated principal null direction (Sec.~\ref{s:teu:decoupling}), the condition $\lambda = 0$ is now used, i.e. the fact that the background is of type~D and that $\w{k}$ is adapted as well
+(the condition $\nu = 0$ is still not used; for $\Psi_4^{(1)}$ the roles are exchanged, $\sigma = 0$ entering through the term $\bar\sigma \, \Phi_{22}$).
+The first-order parts of the three equations are therefore
+\begin{align}
+    & \left( \bar\delta - 4\alpha + \pi \right) \Psi_0^{(1)} - \left( D - 2\varepsilon - 4\spr \right) \Psi_1^{(1)} - 3 \, \Psi_2 \, \spk^{(1)} \nonumber \\
+    & \qquad\qquad = \left( \delta + \bar\pi - 2\bar\alpha - 2\beta \right) \Phi_{00}^{(1)} - \left( D - 2\varepsilon - 2\bar\spr \right) \Phi_{01}^{(1)} , \label{e:rec:lin_B1} \\
+    & \left( \Dk - 4\gamma + \mu \right) \Psi_0^{(1)} - \left( \delta - 2\beta - 4\tau \right) \Psi_1^{(1)} - 3 \, \Psi_2 \, \sigma^{(1)} \nonumber \\
+    & \qquad\qquad = \left( \delta + 2\bar\pi - 2\beta \right) \Phi_{01}^{(1)} - \left( D - 2\varepsilon + 2\bar\varepsilon - \bar\spr \right) \Phi_{02}^{(1)} , \label{e:rec:lin_B5} \\
+    & \left( D - 3\varepsilon + \bar\varepsilon - \spr - \bar\spr \right) \sigma^{(1)} - \left( \delta - \tau + \bar\pi - \bar\alpha - 3\beta \right) \spk^{(1)} = \Psi_0^{(1)} . \label{e:rec:lin_NPb}
+\end{align}
+They differ from (\ref{e:teu:lin_B1})-(\ref{e:teu:lin_NPb}) by the right-hand sides of the first two only.
+
+\emph{Step 2: elimination of $\Psi_1^{(1)}$.} As in the proof of Property~\ref{p:teu:Psi0}, we apply the operator $( D - 3\varepsilon + \bar\varepsilon - 4\spr - \bar\spr )$ to (\ref{e:rec:lin_B5}) and the operator $( \delta + \bar\pi - \bar\alpha - 3\beta - 4\tau )$ to (\ref{e:rec:lin_B1}), and subtract the second result from the first one.
+The operators acting on $\Psi_1^{(1)}$ are the same as in vacuum, and so is the background: by Lemma~\ref{p:teu:commutator} with $p=2$ and $q=-4$, the terms in $\Psi_1^{(1)}$ cancel. Hence
+\begin{align}
+    & \left[ \left( D - 3\varepsilon + \bar\varepsilon - 4\spr - \bar\spr \right) \left( \Dk - 4\gamma + \mu \right) - \left( \delta + \bar\pi - \bar\alpha - 3\beta - 4\tau \right) \left( \bar\delta + \pi - 4\alpha \right) \right] \Psi_0^{(1)} \nonumber \\
+    & \qquad - 3 \left( D - 3\varepsilon + \bar\varepsilon - 4\spr - \bar\spr \right) \big( \Psi_2 \, \sigma^{(1)} \big) + 3 \left( \delta + \bar\pi - \bar\alpha - 3\beta - 4\tau \right) \big( \Psi_2 \, \spk^{(1)} \big) = \mathfrak{S} , \label{e:rec:step2}
+\end{align}
+where $\mathfrak{S}$ stands for the right-hand side of (\ref{e:rec:sourced_Phi_0}).
+
+\emph{Step 3: elimination of $\sigma^{(1)}$ and $\spk^{(1)}$.} This step involves the background and (\ref{e:rec:lin_NPb}) only, and is unchanged: by (\ref{e:npf:type_D_Bianchi}), the second line of (\ref{e:rec:step2}) is
+$- 3 \Psi_2 [ ( D - 3\varepsilon + \bar\varepsilon - \spr - \bar\spr ) \sigma^{(1)} - ( \delta + \bar\pi - \bar\alpha - 3\beta - \tau ) \spk^{(1)} ] = - 3 \Psi_2 \, \Psi_0^{(1)}$. This proves (\ref{e:rec:sourced_Phi_0}).
+
+\emph{Equation for $\Psi_4^{(1)}$.} All the ingredients are invariant under the prime operation: the field equations, the Bianchi identities (\ref{e:rec:Bianchi_matter}) and (\ref{e:rec:Bianchi_matter_prime}), the conditions (\ref{e:teu:background}) and (\ref{e:rec:background}) and the relations (\ref{e:npf:type_D_Bianchi}).
+The primed version of the above proof, which starts from (\ref{e:rec:Bianchi_8}), (\ref{e:rec:Bianchi_4}) and (\ref{e:npf:NP_j}), yields the prime of (\ref{e:rec:sourced_Phi_0}), i.e. (\ref{e:rec:sourced_Phi_4}):
+on the left-hand side, $\mathcal{O}_0$ becomes $\mathcal{O}_4$ and $\Psi_0^{(1)}$ becomes $\Psi_4^{(1)}$, as in Property~\ref{p:teu:Psi4}; on the right-hand side, $D\mapsto\Dk$, $\delta\mapsto\bar\delta$, $\Phi_{00}^{(1)}\mapsto\Phi_{22}^{(1)}$, $\Phi_{01}^{(1)}\mapsto\Phi_{21}^{(1)}$, $\Phi_{02}^{(1)}\mapsto\Phi_{20}^{(1)}$ and, by (\ref{e:npf:prime_spin_coef}) and its complex conjugate,
+$- 3\varepsilon + \bar\varepsilon - 4\spr - \bar\spr \mapsto 3\gamma - \bar\gamma + 4\mu + \bar\mu$, $2\bar\pi - 2\beta \mapsto - 2\bar\tau + 2\alpha$, $- 2\varepsilon + 2\bar\varepsilon - \bar\spr \mapsto 2\gamma - 2\bar\gamma + \bar\mu$,
+$\bar\pi - \bar\alpha - 3\beta - 4\tau \mapsto - \bar\tau + \bar\beta + 3\alpha + 4\pi$, $\bar\pi - 2\bar\alpha - 2\beta \mapsto - \bar\tau + 2\bar\beta + 2\alpha$ and $- 2\varepsilon - 2\bar\spr \mapsto 2\gamma + 2\bar\mu$.
+
+\emph{Einstein equation.} Inserting (\ref{e:rec:Phi_T}) and the analogous relations for $\Phi_{22}^{(1)}$, $\Phi_{21}^{(1)}$, $\Phi_{20}^{(1)}$ into (\ref{e:rec:sourced_Phi}) gives (\ref{e:rec:sourced}) with the definitions (\ref{e:rec:def_S}), the factor $4\pi$ being written as $8\pi\times\frac{1}{2}$.
+\end{proof}
+
+Up to the conventions, (\ref{e:rec:sourced}) are Eqs.~(2.12)-(2.15) of Teukolsky's article \cite{Teuko73}, whose source functions are $T_0 = 2 \, \mathscr{S}_0\w{T}$ and $T_4 = 2 \, \mathscr{S}_4\w{T}$. Let us comment on this result.
+\begin{itemize}
+\item \emph{Which components of the source matter.} The source of the equation for $\Psi_0^{(1)}$ involves only the three components $T_{\el\el}$, $T_{\el m}$ and $T_{mm}$ of the energy-momentum tensor, i.e. the components of spin weights $0$, $1$ and $2$ and of boost weight $2$, $1$, $0$ along the principal null direction $\wl$
+(for a rotation of class~III, Eq.~(\ref{e:npf:class_III}), they are multiplied by $A^2$, $A \mathrm{e}^{\mathrm{i}\chi}$ and $\mathrm{e}^{2\mathrm{i}\chi}$);
+each of them is acted upon by two of the operators $D$ and $\delta$, completed by the appropriate spin coefficients, which bring its boost and spin weights to those of $\Psi_0$, namely $2$ and $2$. The source of the equation for $\Psi_4^{(1)}$ involves $T_{kk}$, $T_{k\bar{m}}$ and $T_{\bar{m}\bar{m}}$ in the same way. Since $T_{\el\bar{m}}$ and $T_{km}$ are the complex conjugates of $T_{\el m}$ and $T_{k\bar{m}}$ for a real tensor $\w{T}$, the only independent components that enter neither equation are $T_{\el k}$ and $T_{m\bar{m}}$; each equation involves five of the ten independent real components of $\w{T}$, in the form of one real and two complex components.
+\item \emph{Order.} The Weyl scalars are second derivatives of the metric and the energy-momentum tensor is the source of second derivatives of the metric: accordingly, the source is a second-order differential expression in $\w{T}$.
+For a point particle, whose energy-momentum tensor is a Dirac distribution supported by its worldline, the source contains the second derivatives of this distribution (Sec.~\fwdref{s:rec:particle}{10.8}).
+\item \emph{Conservation of the source.} The proof does not use the conservation law $\nabla^\mu T_{\mu\alpha} = 0$. This does not mean that (\ref{e:rec:sourced}) makes sense for a non-conserved source: if $\w{T}$ is not divergence-free, there is no metric perturbation $\w{h}$ at all (Property~\ref{p:lin:lin_Bianchi}), and nothing guarantees that the solutions of the two equations (\ref{e:rec:sourced}) are the Weyl scalars of anything.
+This remark will take its full meaning with the operator identity of the next section.
+\item \emph{What is not determined.} As in vacuum, $\Psi_0^{(1)}$ and $\Psi_4^{(1)}$ do not contain the whole perturbation (Sec.~\ref{s:teu:invariance}): the changes of the mass and of the angular momentum of the black hole caused by the matter, in particular, must be found by other means. This is the completion problem, treated in Secs.~\fwdref{s:rec:gauges}{10.5} and \fwdref{s:rec:cures}{10.7}.
+\end{itemize}
+
+\subsection{An identity between operators} \label{s:rec:SEOT}
+
+The hypotheses of Property~\ref{p:rec:sourced} are remarkably weak: the family $\w{g}(\eps)$ is arbitrary. This allows us to restate (\ref{e:rec:sourced_Phi}) as a relation between four linear differential operators on the background, in which no perturbed spacetime appears any more. Besides the source operators (\ref{e:rec:def_S}) and the decoupled operators (\ref{e:rec:def_O0})-(\ref{e:rec:def_O4}), let us introduce:
+\begin{itemize}
+\item the \defin{linearized Einstein operator}\index{linearized!Einstein operator} $\mathscr{E}$, which maps a symmetric tensor field $\w{h}$ to the symmetric tensor field $\mathscr{E}\w{h} := \delta\w{G}[\w{h}]$ given by (\ref{e:lin:delta_G}), i.e., the background being Ricci-flat,
+\be \label{e:rec:def_E}
+    \begin{array}{l}
+    \displaystyle ( \mathscr{E}\w{h} )_{\alpha\beta} = \delta R_{\alpha\beta} - \frac{1}{2} \, g_{\alpha\beta} \, g^{\mu\nu} \delta R_{\mu\nu} , \\[2ex]
+    \displaystyle \delta R_{\alpha\beta} = \frac{1}{2} \left( \nabla^\mu \nabla_\alpha h_{\beta\mu} + \nabla^\mu \nabla_\beta h_{\alpha\mu} - \Box h_{\alpha\beta} - \nabla_\alpha\nabla_\beta h \right) ,
+    \end{array}
+\ee
+so that the linearized Einstein equation is $\mathscr{E}\w{h} = 8\pi \w{T}$;
+\item the operators $\mathscr{P}_0$ and $\mathscr{P}_4$, which map $\w{h}$ to the scalar fields
+\be \label{e:rec:def_P}
+    \mathscr{P}_0 \w{h} := \delta\mathrm{\bf Riem}[\w{h}] ( \wl, \w{m}, \wl, \w{m} ) , \qquad \mathscr{P}_4 \w{h} := \delta\mathrm{\bf Riem}[\w{h}] ( \w{k}, \bar{\w{m}}, \w{k}, \bar{\w{m}} ) ,
+\ee
+where $\delta\mathrm{\bf Riem}[\w{h}]$ is the first-order perturbation of the Riemann tensor of type $(0,4)$: $\delta R_{\rho\sigma\mu\nu} = g_{\rho\lambda} \, \delta R^\lambda_{\ \, \sigma\mu\nu} + h_{\rho\lambda} R^\lambda_{\ \, \sigma\mu\nu}$, with $\delta R^\lambda_{\ \, \sigma\mu\nu} = \nabla_\mu \delta\Gamma^\lambda_{\ \, \nu\sigma} - \nabla_\nu \delta\Gamma^\lambda_{\ \, \mu\sigma}$
+and $\delta\Gamma^\lambda_{\ \, \mu\nu} = \frac{1}{2} ( \nabla_\mu h^\lambda_{\ \, \nu} + \nabla_\nu h^\lambda_{\ \, \mu} - \nabla^\lambda h_{\mu\nu} )$ [Eqs.~(\ref{e:lin:delta_Riemann}) and (\ref{e:lin:delta_Gamma})].
+\end{itemize}
+All these operators are defined by the background metric and the background tetrad alone; $\mathscr{E}$ and $\mathscr{P}_{0,4}$ are of second order.
+
+\begin{tlemma}{the operators $\mathscr{P}_0$ and $\mathscr{P}_4$ give the perturbed Weyl scalars}{rec:P_Psi}
+Let $\w{g}(\eps)$ be a smooth one-parameter family of metrics on $\M$, with $\w{g}(0) = \w{g}$ a vacuum metric of type~D and $\w{h} = \D\w{g}/\D\eps|_{\eps=0}$, and let $( \wl_\eps, \w{k}_\eps, \w{m}_\eps, \bar{\w{m}}_\eps )$ be a smooth family of null tetrads of $\w{g}(\eps)$ that is adapted to the repeated principal null directions for $\eps=0$.
+Then, whatever the Ricci tensor of $\w{g}(\eps)$,
+\be \label{e:rec:P_Psi}
+    \Psi_0^{(1)} = \mathscr{P}_0 \w{h} \qand \Psi_4^{(1)} = \mathscr{P}_4 \w{h} .
+\ee
+Moreover, in the definitions (\ref{e:rec:def_P}), the term $h_{\rho\lambda} R^\lambda_{\ \, \sigma\mu\nu}$ does not contribute: $\mathscr{P}_0 \w{h} = \ell^\rho m^\sigma \ell^\mu m^\nu \, g_{\rho\lambda} \, \delta R^\lambda_{\ \, \sigma\mu\nu}$, and similarly for $\mathscr{P}_4$.
+\end{tlemma}
+\begin{proof}
+By definition, $\Psi_0(\eps) = \w{C}(\eps)( \wl_\eps, \w{m}_\eps, \wl_\eps, \w{m}_\eps )$. By (\ref{e:npf:Riemann_Weyl_Ricci}), the difference between the Riemann and the Weyl tensors of $\w{g}(\eps)$, evaluated on four vectors $(\w{u}_1,\w{u}_2,\w{u}_3,\w{u}_4)$, is a sum of terms each of which contains a factor $\w{g}(\eps)(\w{u}_i,\w{u}_j)$ with $i\in\{1,2\}$ and $j\in\{3,4\}$.
+When the four vectors are $( \wl_\eps, \w{m}_\eps, \wl_\eps, \w{m}_\eps )$, these factors are the scalar products $\w{g}(\eps)(\wl_\eps,\wl_\eps)$, $\w{g}(\eps)(\wl_\eps,\w{m}_\eps)$ and $\w{g}(\eps)(\w{m}_\eps,\w{m}_\eps)$, which vanish identically. Hence, for all $\eps$,
+$\Psi_0(\eps) = \mathrm{\bf Riem}(\eps)( \wl_\eps, \w{m}_\eps, \wl_\eps, \w{m}_\eps )$, and, differentiating at $\eps=0$,
+\[
+    \Psi_0^{(1)} = \delta\mathrm{\bf Riem}[\w{h}] ( \wl, \w{m}, \wl, \w{m} ) + 2 \, \mathrm{\bf Riem} ( \wl^{(1)}, \w{m}, \wl, \w{m} ) + 2 \, \mathrm{\bf Riem} ( \wl, \w{m}^{(1)}, \wl, \w{m} ) ,
+\]
+where we have used the pair symmetry of the Riemann tensor. The background being a vacuum spacetime of type~D, its Riemann tensor is its Weyl tensor, and the last two terms vanish, as shown in the proof of Property~\ref{p:teu:invariance} (point~2): the components $\w{C}(\w{e},\w{m},\wl,\w{m})$ and $\w{C}(\wl,\w{e},\wl,\w{m})$ are $0$, $\pm\Psi_0$ or $\pm\Psi_1$ for any vector $\w{e}$ of the tetrad.
+The same components appear in $h_{\rho\lambda} R^\lambda_{\ \, \sigma\mu\nu} \ell^\rho m^\sigma \ell^\mu m^\nu = \w{C}( \w{e}, \w{m}, \wl, \w{m} )$ with $e^\lambda := h_\rho^{\ \,\lambda} \ell^\rho$, which proves the last assertion. The proof for $\Psi_4$ is the primed one.
+\end{proof}
+This lemma restates point~2 of Property~\ref{p:teu:invariance}, whose proof did not use the field equations for $\eps\neq 0$, and makes it explicit: on the arguments $( \wl, \w{m}, \wl, \w{m} )$ and $( \w{k}, \bar{\w{m}}, \w{k}, \bar{\w{m}} )$, the perturbations of the Weyl and of the Riemann tensors coincide for any $\w{h}$, the background being Ricci-flat, and are given by the formulas of Chap.~\ref{s:lin}.
+Note that the first-order perturbations of the two Weyl scalars depend on the family $\w{g}(\eps)$ through $\w{h}$ only.
+
+\begin{tprop}{operator identities for the gravitational perturbations of a type D vacuum spacetime}{rec:SEOT}
+On a vacuum spacetime of type~D, with a null tetrad adapted to the repeated principal null directions, the operators defined by (\ref{e:rec:def_S}), (\ref{e:rec:def_E}), (\ref{e:rec:def_O0}), (\ref{e:rec:def_O4}) and (\ref{e:rec:def_P}) obey
+\be \label{e:rec:SEOT}
+    \encadre{ \mathscr{S}_0 \, \mathscr{E} = \mathcal{O}_0 \, \mathscr{P}_0 \qand \mathscr{S}_4 \, \mathscr{E} = \mathcal{O}_4 \, \mathscr{P}_4 } ,
+\ee
+i.e. $\mathscr{S}_0 ( \mathscr{E}\w{h} ) = \mathcal{O}_0 ( \mathscr{P}_0\w{h} )$ and $\mathscr{S}_4 ( \mathscr{E}\w{h} ) = \mathcal{O}_4 ( \mathscr{P}_4\w{h} )$ \emph{for every smooth symmetric tensor field $\w{h}$}, solution of the linearized Einstein equation or not.
+\end{tprop}
+\begin{proof}
+Both sides of each identity are linear differential operators with smooth coefficients (of order four) applied to $\w{h}$: it suffices to prove the identities at an arbitrary point $p\in\M$, for an arbitrary $\w{h}$. Let $U$ be an open neighbourhood of $p$ with compact closure. We set $\w{g}(\eps) := \w{g} + \eps \, \w{h}$.
+
+\emph{A family of metrics.} Let $\w{H}$ be the field of endomorphisms of the tangent spaces defined by $H^\alpha_{\ \, \beta} := g^{\alpha\mu} h_{\mu\beta}$, so that $\w{g}(\eps)(\w{u},\w{v}) = \w{g}( ( \mathrm{Id} + \eps\w{H} ) \w{u}, \w{v} )$, and let $\| \cdot \|$ be the operator norm associated with some Riemannian metric on $\M$.
+On $U$, $\| \w{H} \|$ is bounded by a constant $c>0$; for $| \eps | < 1/c$, $\mathrm{Id} + \eps\w{H}$ is invertible at each point of $U$, so that $\w{g}(\eps)$ is a non-degenerate symmetric bilinear form, which has the same signature as $\w{g}$ by continuity: $\w{g}(\eps)$ is a smooth family of Lorentzian metrics on $U$, with $\D\w{g}/\D\eps = \w{h}$.
+
+\emph{A family of null tetrads.} For $| \eps | < 1/c$, the binomial series
+\[
+    \w{A}_\eps := ( \mathrm{Id} + \eps\w{H} )^{-1/2} = \sum_{n=0}^{\infty} \binom{-1/2}{n} \, \eps^n \, \w{H}^n
+\]
+converges on $U$, together with all its derivatives with respect to $\eps$ and to the coordinates of a chart, uniformly for $\eps$ in the compact subsets of $(-1/c,1/c)$ and for the point in the compact subsets of $U$ (there, the derivatives of order $j$ of $\w{H}^n$ are bounded by a constant times $n^j c^{n-j}$ for $n\geq j$), and defines a smooth field of endomorphisms, depending smoothly on $\eps$, with $\w{A}_0 = \mathrm{Id}$ and $\w{A}_\eps^2 ( \mathrm{Id} + \eps\w{H} ) = \mathrm{Id}$.
+Since $\w{H}$ is self-adjoint with respect to $\w{g}$ [$\w{g}(\w{H}\w{u},\w{v}) = \w{h}(\w{u},\w{v}) = \w{g}(\w{u},\w{H}\w{v})$], so is $\w{A}_\eps$, which moreover commutes with $\w{H}$. Therefore
+\[
+    \w{g}(\eps)( \w{A}_\eps\w{u}, \w{A}_\eps\w{v} ) = \w{g}\big( ( \mathrm{Id} + \eps\w{H} ) \w{A}_\eps\w{u}, \w{A}_\eps\w{v} \big) = \w{g}\big( \w{A}_\eps ( \mathrm{Id} + \eps\w{H} ) \w{A}_\eps\w{u}, \w{v} \big) = \w{g}(\w{u},\w{v}) :
+\]
+$\w{A}_\eps$ maps any $\w{g}$-orthonormal basis to a $\w{g}(\eps)$-orthonormal basis. Extended by linearity to the complexified tangent spaces, it maps the null tetrad $(\wl,\w{k},\w{m},\bar{\w{m}})$ of $\w{g}$ to a null tetrad
+$( \wl_\eps, \w{k}_\eps, \w{m}_\eps, \bar{\w{m}}_\eps ) := ( \w{A}_\eps\wl, \w{A}_\eps\w{k}, \w{A}_\eps\w{m}, \w{A}_\eps\bar{\w{m}} )$ of $\w{g}(\eps)$ ($\w{A}_\eps$ being real, $\w{A}_\eps\bar{\w{m}}$ is the complex conjugate of $\w{A}_\eps\w{m}$), which depends smoothly on $\eps$ and reduces to the adapted tetrad for $\eps = 0$.
+
+\emph{Conclusion.} The hypotheses of Sec.~\ref{s:rec:lin_sources} are fulfilled on $U$. By Property~\ref{p:rec:sourced}, (\ref{e:rec:sourced_Phi}) holds. In these relations, $\Psi_0^{(1)} = \mathscr{P}_0\w{h}$ and $\Psi_4^{(1)} = \mathscr{P}_4\w{h}$ by Lemma~\ref{p:rec:P_Psi},
+and, by (\ref{e:rec:Phi_first})-(\ref{e:rec:Phi_first_prime}) and the remark that follows them, $\Phi_{00}^{(1)} = \frac{1}{2} ( \mathscr{E}\w{h} )(\wl,\wl)$, $\Phi_{01}^{(1)} = \frac{1}{2} ( \mathscr{E}\w{h} )(\wl,\w{m})$, etc.
+Comparing with the definitions (\ref{e:rec:def_S}), in which the factor $\frac{1}{2}$ has been included, the right-hand sides of (\ref{e:rec:sourced_Phi}) are $\mathscr{S}_0 ( \mathscr{E}\w{h} )$ and $\mathscr{S}_4 ( \mathscr{E}\w{h} )$. This is (\ref{e:rec:SEOT}) on $U$, hence at $p$.
+In this argument, $\w{h}$ is real, as a metric perturbation must be. But the four operators are linear over $\mathbb{C}$ when they are extended to complex symmetric tensor fields, the vectors $\w{m}$ and $\bar{\w{m}}$ entering them only as fixed arguments: applying the identities to the real and imaginary parts, we conclude that \emph{they hold for complex $\w{h}$ as well}.
+\end{proof}
+
+The identities (\ref{e:rec:SEOT}) are due to Wald \cite{Wald78}, who wrote them in the form $\mathcal{S}\mathcal{E} = \mathcal{O}\mathcal{T}$ and recognized their significance; the above proof shows that they are nothing but Teukolsky's derivation, read as a statement about operators. They have several consequences.
+\begin{itemize}
+\item \emph{The decoupled equations.} If $\mathscr{E}\w{h} = 8\pi\w{T}$, then $\mathcal{O}_0 ( \mathscr{P}_0\w{h} ) = 8\pi \, \mathscr{S}_0\w{T}$: one recovers (\ref{e:rec:sourced}), and, for $\w{T} = 0$, the vacuum equations of Chap.~\ref{s:teu}.
+\item \emph{Pure-gauge perturbations.} For $\w{h} = \Lie{\xi}\w{g}$, both sides vanish separately: $\mathscr{E}\w{h} = 0$ by (\ref{e:lin:delta_Ricci_pure_gauge}), the background being Ricci-flat, and $\mathscr{P}_0\w{h} = \mathscr{P}_4\w{h} = 0$,
+since $\Lie{\xi}\w{g}$ is the first-order part of the family obtained by pulling back $\w{g}$ and the adapted tetrad by the flow of $\w{\xi}$, for which $\Psi_0(\eps) = \Psi_4(\eps) = 0$ (cf. Property~\ref{p:teu:invariance}), and Lemma~\ref{p:rec:P_Psi} applies.
+\item \emph{Sources that are not conserved.} For any $\w{h}$, $\mathscr{E}\w{h}$ is divergence-free (Property~\ref{p:lin:lin_Bianchi}). The identity says nothing about $\mathscr{S}_0\w{T}$ when $\w{T}$ is not of the form $\mathscr{E}\w{h}$, in agreement with the third remark of Sec.~\ref{s:rec:Psi0_source}.
+\item \emph{Solutions from solutions.} Taking the formal adjoint of (\ref{e:rec:SEOT}) and using the fact that $\mathscr{E}$ is formally self-adjoint, one finds that the adjoint of $\mathscr{S}_0$ maps the solutions of the adjoint of the Teukolsky equation to solutions of the linearized Einstein equation.
+This observation of Wald is the modern route to the reconstruction of the metric perturbation; it is the subject of Sec.~\fwdref{s:rec:Hertz}{10.4}.
+\end{itemize}
+On the Kerr spacetime, we have verified (\ref{e:rec:SEOT}) directly, without any Newman-Penrose equation: starting from an explicit symmetric tensor field $\w{h}$ whose ten Boyer-Lindquist components are unrelated functions, we have computed $\delta\mathrm{\bf Riem}[\w{h}]$ and $\delta\w{R}[\w{h}]$ from their definitions, then the two sides of each identity; they agree to the accuracy of the computation, about fifty digits (Sec.~\ref{s:rec:computer}).
+
+\subsection{The electromagnetic analogue} \label{s:rec:em}
+
+The same structure exists for the test electromagnetic field, in a simpler form: there is no perturbed tetrad, the field being already of first order, and every step can be followed by hand. This case is not only a warm-up: it will provide, in Sec.~\fwdref{s:rec:Hertz}{10.4}, the model of the reconstruction procedure.
+It also gives us the opportunity to prove that the Maxwell scalars obey the Teukolsky equation of spin weight $\pm 1$, a fact that we have only stated in Sec.~\ref{s:teu:master}.
+
+Let $\w{F}$ be a 2-form on a vacuum spacetime of type~D, with Maxwell scalars $\phi_0 = \w{F}(\wl,\w{m})$, $\phi_1$ and $\phi_2 = \w{F}(\bar{\w{m}},\w{k})$ with respect to an adapted null tetrad [Eq.~(\ref{e:lin:def_Maxwell_scalars})], and let $\w{j}$ be the electric current, with the abbreviations
+\be \label{e:rec:j_components}
+    j_\el := \w{j}\cdot\wl , \qquad j_k := \w{j}\cdot\w{k} , \qquad j_m := \w{j}\cdot\w{m} , \qquad j_{\bar{m}} := \w{j}\cdot\bar{\w{m}} .
+\ee
+
+\begin{tprop}{decoupled equations for the Maxwell scalars $\phi_0$ and $\phi_2$}{rec:em}
+On a vacuum spacetime of type~D, with a null tetrad adapted to the repeated principal null directions, every solution of the Maxwell equations $\dd\w{F} = 0$, $\nabla_\mu F^{\alpha\mu} = \mu_0 \, j^\alpha$ obeys
+\begin{subequations}
+\label{e:rec:em}
+\begin{align}
+    & \left[ \left( D - \varepsilon + \bar\varepsilon - 2\spr - \bar\spr \right) \left( \Dk + \mu - 2\gamma \right) - \left( \delta - \beta - \bar\alpha - 2\tau + \bar\pi \right) \left( \bar\delta + \pi - 2\alpha \right) \right] \phi_0 \nonumber \\
+    & \qquad = \frac{\mu_0}{2} \left[ \left( D - \varepsilon + \bar\varepsilon - 2\spr - \bar\spr \right) j_m - \left( \delta - \beta - \bar\alpha - 2\tau + \bar\pi \right) j_\el \right] , \label{e:rec:em_0} \\
+    & \left[ \left( \Dk + \gamma - \bar\gamma + 2\mu + \bar\mu \right) \left( D - \spr + 2\varepsilon \right) - \left( \bar\delta + \alpha + \bar\beta + 2\pi - \bar\tau \right) \left( \delta - \tau + 2\beta \right) \right] \phi_2 \nonumber \\
+    & \qquad = - \frac{\mu_0}{2} \left[ \left( \Dk + \gamma - \bar\gamma + 2\mu + \bar\mu \right) j_{\bar{m}} - \left( \bar\delta + \alpha + \bar\beta + 2\pi - \bar\tau \right) j_k \right] . \label{e:rec:em_2}
+\end{align}
+\end{subequations}
+\end{tprop}
+\begin{proof}
+On the background, $\spk = \sigma = 0$, and the Maxwell equations (\ref{e:lin:Maxwell_NP_1}) and (\ref{e:lin:Maxwell_NP_3}) read
+\begin{align}
+    \left( D - 2\spr \right) \phi_1 - \left( \bar\delta + \pi - 2\alpha \right) \phi_0 & = - \frac{\mu_0}{2} \, j_\el , \label{e:rec:Max_1} \\
+    \left( \delta - 2\tau \right) \phi_1 - \left( \Dk + \mu - 2\gamma \right) \phi_0 & = - \frac{\mu_0}{2} \, j_m . \label{e:rec:Max_3}
+\end{align}
+Let us apply $( D - \varepsilon + \bar\varepsilon - 2\spr - \bar\spr )$ to (\ref{e:rec:Max_3}) and $( \delta - \beta - \bar\alpha - 2\tau + \bar\pi )$ to (\ref{e:rec:Max_1}), and subtract. The terms in $\phi_1$ are
+\[
+    \left[ \left( D - \varepsilon + \bar\varepsilon - 2\spr - \bar\spr \right) \left( \delta - 2\tau \right) - \left( \delta - \beta - \bar\alpha + \bar\pi - 2\tau \right) \left( D - 2\spr \right) \right] \phi_1 = 0
+\]
+by Lemma~\ref{p:teu:commutator} with $p = 0$ and $q = -2$. What remains is
+\begin{align*}
+    & - \left( D - \varepsilon + \bar\varepsilon - 2\spr - \bar\spr \right) \left( \Dk + \mu - 2\gamma \right) \phi_0 + \left( \delta - \beta - \bar\alpha - 2\tau + \bar\pi \right) \left( \bar\delta + \pi - 2\alpha \right) \phi_0 \\
+    & \qquad = - \frac{\mu_0}{2} \left[ \left( D - \varepsilon + \bar\varepsilon - 2\spr - \bar\spr \right) j_m - \left( \delta - \beta - \bar\alpha - 2\tau + \bar\pi \right) j_\el \right] ,
+\end{align*}
+which is (\ref{e:rec:em_0}). The second equation is its prime: by the remark that follows Property~\ref{p:lin:Maxwell_NP}, the prime operation leaves the system (\ref{e:lin:Maxwell_NP}) invariant and maps $\phi_0$ to $-\phi_2$; it maps $j_\el$ to $j_k$ and $j_m$ to $j_{\bar{m}}$, and the spin coefficients according to (\ref{e:npf:prime_spin_coef}):
+$- \varepsilon + \bar\varepsilon - 2\spr - \bar\spr \mapsto \gamma - \bar\gamma + 2\mu + \bar\mu$, $\mu - 2\gamma \mapsto - \spr + 2\varepsilon$, $- \beta - \bar\alpha - 2\tau + \bar\pi \mapsto \alpha + \bar\beta + 2\pi - \bar\tau$ and $\pi - 2\alpha \mapsto - \tau + 2\beta$.
+The prime of (\ref{e:rec:em_0}) is thus the equation $\mathcal{O}_{\phi_2} ( - \phi_2 ) = \frac{\mu_0}{2} [ ( \Dk + \gamma - \bar\gamma + 2\mu + \bar\mu ) j_{\bar{m}} - ( \bar\delta + \alpha + \bar\beta + 2\pi - \bar\tau ) j_k ]$, where $\mathcal{O}_{\phi_2}$ is the operator of the left-hand side of (\ref{e:rec:em_2}): this is (\ref{e:rec:em_2}).
+\end{proof}
+No linearization is involved here: (\ref{e:rec:em}) are exact consequences of the Maxwell equations on the fixed background. The only properties of the latter that have been used are, for $\phi_0$, $\spk = \sigma = 0$ and the commutation lemma, i.e., in addition, $\Psi_1 = 0$; and, for $\phi_2$, the primed conditions $\nu = \lambda = 0$ and $\Psi_3 = 0$.
+In the conventions of Teukolsky \cite{Teuko73}, whose signature is $(+,-,-,-)$ and whose units are Gaussian ($\mu_0 = 4\pi$), the scalar products $\w{j}\cdot\wl$, etc., have the opposite sign and (\ref{e:rec:em}) are his Eqs.~(3.5)-(3.8).
+
+As in the gravitational case, the proposition hides an operator identity. Let $\mathcal{O}_{\phi_0}$ and $\mathcal{O}_{\phi_2}$ denote the operators in the left-hand sides of (\ref{e:rec:em_0}) and (\ref{e:rec:em_2}), and let us define, for a 1-form $\w{A}$ and a vector field $\w{j}$,
+\be \label{e:rec:def_em_ops}
+    \begin{array}{l}
+    \displaystyle ( \mathscr{E}_{\rm em}\w{A} )^\alpha := \nabla_\mu \left( \nabla^\alpha A^\mu - \nabla^\mu A^\alpha \right) , \qquad \mathscr{P}_{\phi_0}\w{A} := \dd\w{A}(\wl,\w{m}) , \qquad \mathscr{P}_{\phi_2}\w{A} := \dd\w{A}(\bar{\w{m}},\w{k}) , \\[2ex]
+    \displaystyle \mathscr{S}_{\phi_0}\w{j} := \frac{1}{2} \left[ \left( D - \varepsilon + \bar\varepsilon - 2\spr - \bar\spr \right) j_m - \left( \delta - \beta - \bar\alpha - 2\tau + \bar\pi \right) j_\el \right] , \\[2ex]
+    \displaystyle \mathscr{S}_{\phi_2}\w{j} := - \frac{1}{2} \left[ \left( \Dk + \gamma - \bar\gamma + 2\mu + \bar\mu \right) j_{\bar{m}} - \left( \bar\delta + \alpha + \bar\beta + 2\pi - \bar\tau \right) j_k \right] .
+    \end{array}
+\ee
+If $\w{F} = \dd\w{A}$, i.e. $F_{\alpha\beta} = \nabla_\alpha A_\beta - \nabla_\beta A_\alpha$, the first Maxwell equation holds identically and the second one is $\mathscr{E}_{\rm em}\w{A} = \mu_0 \, \w{j}$. Now let $\w{A}$ be an \emph{arbitrary} smooth 1-form and \emph{define} $\w{j} := \mu_0^{-1} \mathscr{E}_{\rm em}\w{A}$: the field $\w{F} = \dd\w{A}$ is a solution of the Maxwell equations with this current, and Property~\ref{p:rec:em} yields
+\be \label{e:rec:SEOT_em}
+    \encadre{ \mathscr{S}_{\phi_0} \, \mathscr{E}_{\rm em} = \mathcal{O}_{\phi_0} \, \mathscr{P}_{\phi_0} \qand \mathscr{S}_{\phi_2} \, \mathscr{E}_{\rm em} = \mathcal{O}_{\phi_2} \, \mathscr{P}_{\phi_2} } ,
+\ee
+as identities between differential operators of order three acting on 1-forms. (The current so defined is automatically conserved, $\nabla_\alpha \nabla_\mu F^{\alpha\mu} = 0$ for any 2-form, which is the analogue of the linearized Bianchi identity.)
+We have checked (\ref{e:rec:SEOT_em}) on the Kerr spacetime, for a 1-form with four unrelated components (Sec.~\ref{s:rec:computer}).
+
+\subsection{Kerr spacetime: the master equation with sources} \label{s:rec:Kerr_sources}
+
+Let us return to the Kerr spacetime, with the Kinnersley tetrad and the notations of Sec.~\ref{s:teu:master}: $\rho^2 = r^2 + a^2\cos^2\th$, $\zeta = r - \mathrm{i}a\cos\th$, $\spr = -1/\zeta$, and the Teukolsky operator $\mathcal{T}_s$ of Definition~\ref{d:teu:operator}.
+
+\begin{tprop}{Teukolsky master equation with sources}{rec:master}
+On the Kerr spacetime, with the Kinnersley tetrad,
+\begin{enumerate}
+\item the operators $\mathcal{O}_{\phi_0}$ and $\mathcal{O}_{\phi_2}$ of the left-hand sides of (\ref{e:rec:em}) are related to the Teukolsky operators of spin weight $\pm 1$ by
+\be \label{e:rec:O_T_em}
+    2\rho^2 \, \mathcal{O}_{\phi_0} = \mathcal{T}_{1} , \qquad 2\rho^2 \, \spr^{-2} \, \mathcal{O}_{\phi_2} \, \spr^{2} = \mathcal{T}_{-1} ;
+\ee
+\item the Maxwell scalars of an electromagnetic field of current $\w{j}$ and the perturbed Weyl scalars of a metric perturbation generated by an energy-momentum tensor $\w{T}$ obey
+\be \label{e:rec:master}
+    \encadre{ \mathcal{T}_s \, \psi^{[s]} = 4\pi \rho^2 \, T^{[s]} } ,
+\ee
+with $\psi^{[1]} := \phi_0$, $\psi^{[-1]} := \spr^{-2} \phi_2$, $\psi^{[2]} := \Psi_0^{(1)}$, $\psi^{[-2]} := \spr^{-4} \Psi_4^{(1)}$ and the sources
+\be \label{e:rec:def_T_s}
+    \begin{array}{ll}
+    \displaystyle T^{[1]} := \frac{\mu_0}{2\pi} \, \mathscr{S}_{\phi_0}\w{j} , & \displaystyle \qquad T^{[-1]} := \frac{\mu_0}{2\pi} \, \spr^{-2} \mathscr{S}_{\phi_2}\w{j} , \\[2ex]
+    T^{[2]} := 4 \, \mathscr{S}_0\w{T} , & \qquad T^{[-2]} := 4 \, \spr^{-4} \mathscr{S}_4\w{T} .
+    \end{array}
+\ee
+\end{enumerate}
+\end{tprop}
+\begin{proof}
+\emph{Point 2 follows from point 1 and from (\ref{e:teu:O_T}).} Multiplying (\ref{e:rec:em_0}), i.e. $\mathcal{O}_{\phi_0}\phi_0 = \mu_0 \, \mathscr{S}_{\phi_0}\w{j}$, by $2\rho^2$ gives $\mathcal{T}_1\phi_0 = 2\rho^2 \mu_0 \, \mathscr{S}_{\phi_0}\w{j} = 4\pi\rho^2 \, T^{[1]}$.
+Similarly, $\mathcal{T}_{-1} ( \spr^{-2}\phi_2 ) = 2\rho^2 \spr^{-2} \mathcal{O}_{\phi_2}\phi_2 = 2\rho^2 \spr^{-2} \mu_0 \, \mathscr{S}_{\phi_2}\w{j}$; by (\ref{e:teu:O_T}) and (\ref{e:rec:sourced}), $\mathcal{T}_2 \Psi_0^{(1)} = 2\rho^2 \, \mathcal{O}_0 \Psi_0^{(1)} = 16\pi\rho^2 \, \mathscr{S}_0\w{T}$
+and $\mathcal{T}_{-2} ( \spr^{-4} \Psi_4^{(1)} ) = 2\rho^2 \spr^{-4} \mathcal{O}_4 \Psi_4^{(1)} = 16\pi\rho^2 \spr^{-4} \mathscr{S}_4\w{T}$.
+
+\emph{Point 1, reduced forms.} We use the notations and the formulas (\ref{e:teu:def_zeta})-(\ref{e:teu:spin_zeta}) of Sec.~\ref{s:teu:proof_master}, and proceed as in the proof of Lemma~\ref{p:teu:reduced}. Let us show that
+\begin{align}
+    2\rho^2 \, \mathcal{O}_{\phi_0} & = - \mathcal{D}_0^+ \, \Delta \, \mathcal{D}_1^- - \mathcal{L}_{0}^+ \mathcal{L}_1^- + 2 \bar\zeta \, \der{}{t} , \label{e:rec:O1_reduced} \\
+    2\rho^2 \, \spr^{-2} \, \mathcal{O}_{\phi_2} \, \spr^{2} & = - \Delta \, \mathcal{D}_{0}^- \mathcal{D}_0^+ - \mathcal{L}_{0}^- \mathcal{L}_1^+ - 2 \bar\zeta \, \der{}{t} . \label{e:rec:Om1_reduced}
+\end{align}
+For $\mathcal{O}_{\phi_0}$: by (\ref{e:teu:spin_zeta}), $\varepsilon = 0$ and $\mu - 2\gamma = - \mu - \Delta'/(2\rho^2) = \Delta/(2\rho^2\zeta) - \Delta'/(2\rho^2)$, hence, with (\ref{e:teu:tetrad_ops}),
+\[
+    \Dk + \mu - 2\gamma = - \frac{\Delta}{2\rho^2} \left( \mathcal{D}_0^- + \frac{\Delta'}{\Delta} - \frac{1}{\zeta} \right) = - \frac{\Delta}{2\rho^2} \left( \mathcal{D}_1^- - \frac{1}{\zeta} \right) , \qquad
+    D - 2\spr - \bar\spr = \mathcal{D}_0^+ + \frac{2}{\zeta} + \frac{1}{\bar\zeta} .
+\]
+Since $\partial_r ( 1/\rho^2 ) = - ( 1/\zeta + 1/\bar\zeta )/\rho^2$, $( \mathcal{D}_0^+ + 2/\zeta + 1/\bar\zeta ) ( G/\rho^2 ) = \rho^{-2} ( \mathcal{D}_0^+ + 1/\zeta ) G$ for any function $G$, so that
+\[
+    \left( D - \varepsilon + \bar\varepsilon - 2\spr - \bar\spr \right) \left( \Dk + \mu - 2\gamma \right) \psi = - \frac{1}{2\rho^2} \left( \mathcal{D}_0^+ + \frac{1}{\zeta} \right) \left[ \Delta \left( \mathcal{D}_1^- - \frac{1}{\zeta} \right) \psi \right] .
+\]
+By (\ref{e:teu:Leibniz}), $\mathcal{D}_0^+ ( \Delta\psi/\zeta ) = ( \Delta/\zeta ) \, \mathcal{D}_0^+\psi + ( \Delta'/\zeta - \Delta/\zeta^2 ) \psi$, and, since $\mathcal{D}_1^- - \mathcal{D}_0^+ = - 2\mathcal{K}/\Delta + \Delta'/\Delta$,
+\begin{align*}
+    \left( \mathcal{D}_0^+ + \frac{1}{\zeta} \right) \left[ \Delta \left( \mathcal{D}_1^- - \frac{1}{\zeta} \right) \psi \right]
+    & = \mathcal{D}_0^+ \Delta \, \mathcal{D}_1^- \psi - \frac{\Delta}{\zeta} \, \mathcal{D}_0^+\psi - \frac{\Delta'}{\zeta} \, \psi + \frac{\Delta}{\zeta^2} \, \psi + \frac{\Delta}{\zeta} \, \mathcal{D}_1^-\psi - \frac{\Delta}{\zeta^2} \, \psi \\
+    & = \mathcal{D}_0^+ \Delta \, \mathcal{D}_1^- \psi - \frac{2}{\zeta} \, \mathcal{K}\psi .
+\end{align*}
+For the angular part, $\alpha = \pi - \bar\beta$ gives $\pi - 2\alpha = - \pi + 2\bar\beta = ( \cot\th - \mathrm{i}a\sin\th/\zeta )/( \sqrt{2} \, \zeta )$, and $\bar\alpha = \bar\pi - \beta$ gives $- \beta - \bar\alpha + \bar\pi - 2\tau = - 2\tau = 2\mathrm{i}a\sin\th/( \sqrt{2} \, \rho^2 )$. Hence
+\[
+    \bar\delta + \pi - 2\alpha = \frac{1}{\sqrt{2} \, \zeta} \left( \mathcal{L}_1^- - \frac{\mathrm{i}a\sin\th}{\zeta} \right) , \qquad
+    \delta - \beta - \bar\alpha - 2\tau + \bar\pi = \frac{1}{\sqrt{2} \, \bar\zeta} \left( \mathcal{L}_0^+ + \frac{2\mathrm{i}a\sin\th}{\zeta} \right) ,
+\]
+and, since $\partial_\th ( 1/\zeta ) = - \mathrm{i}a\sin\th/\zeta^2$, $( \mathcal{L}_0^+ + 2\mathrm{i}a\sin\th/\zeta ) ( H/\zeta ) = \zeta^{-1} ( \mathcal{L}_0^+ + \mathrm{i}a\sin\th/\zeta ) H$ for any function $H$. Therefore
+\[
+    \left( \delta - \beta - \bar\alpha - 2\tau + \bar\pi \right) \left( \bar\delta + \pi - 2\alpha \right) \psi = \frac{1}{2\rho^2} \left( \mathcal{L}_0^+ + \frac{\mathrm{i}a\sin\th}{\zeta} \right) \left( \mathcal{L}_1^- - \frac{\mathrm{i}a\sin\th}{\zeta} \right) \psi .
+\]
+With $\partial_\th ( \mathrm{i}a\sin\th/\zeta ) = \mathrm{i}a\cos\th/\zeta + a^2\sin^2\th/\zeta^2$ and $\mathcal{L}_1^- - \mathcal{L}_0^+ = - 2\mathcal{Q} + \cot\th$,
+\begin{align*}
+    \left( \mathcal{L}_0^+ + \frac{\mathrm{i}a\sin\th}{\zeta} \right) \left( \mathcal{L}_1^- - \frac{\mathrm{i}a\sin\th}{\zeta} \right) \psi
+    = \; & \mathcal{L}_0^+ \mathcal{L}_1^- \psi - \frac{\mathrm{i}a\sin\th}{\zeta} \, \mathcal{L}_0^+\psi - \left( \frac{\mathrm{i}a\cos\th}{\zeta} + \frac{a^2\sin^2\th}{\zeta^2} \right) \psi \\
+    & + \frac{\mathrm{i}a\sin\th}{\zeta} \, \mathcal{L}_1^-\psi + \frac{a^2\sin^2\th}{\zeta^2} \, \psi \\
+    = \; & \mathcal{L}_0^+ \mathcal{L}_1^- \psi - \frac{2\mathrm{i}a\sin\th}{\zeta} \, \mathcal{Q}\psi ,
+\end{align*}
+the terms in $\mathrm{i}a\cos\th/\zeta$ cancelling because $\sin\th\cot\th = \cos\th$. Subtracting the angular block from the radial one and multiplying by $2\rho^2$,
+\[
+    2\rho^2 \, \mathcal{O}_{\phi_0}\psi = - \mathcal{D}_0^+ \Delta \, \mathcal{D}_1^- \psi - \mathcal{L}_0^+ \mathcal{L}_1^- \psi + \frac{2}{\zeta} \left( \mathcal{K} + \mathrm{i}a\sin\th \, \mathcal{Q} \right) \psi ,
+\]
+which is (\ref{e:rec:O1_reduced}) by (\ref{e:teu:K_Q}), since $\rho^2/\zeta = \bar\zeta$. Unlike in the gravitational case, there is no term of order zero to cancel, in agreement with the absence of $\Psi_2$ in $\mathcal{O}_{\phi_0}$.
+
+For $\mathcal{O}_{\phi_2}$, acting on $\spr^2\psi = \psi/\zeta^2$: by (\ref{e:teu:Leibniz}), $( D - \spr ) ( \psi/\zeta^2 ) = ( \mathcal{D}_0^+ + 1/\zeta ) ( \psi/\zeta^2 ) = \zeta^{-2} ( \mathcal{D}_0^+ - 1/\zeta ) \psi$; moreover $\gamma - \bar\gamma = \mu - \bar\mu$, so that
+$\Dk + \gamma - \bar\gamma + 2\mu + \bar\mu = \Dk + 3\mu = - ( \Delta/2\rho^2 ) ( \mathcal{D}_0^- + 3/\zeta )$, and $( \mathcal{D}_0^- + 3/\zeta ) ( G/\zeta^2 ) = \zeta^{-2} ( \mathcal{D}_0^- + 1/\zeta ) G$. Hence
+\begin{align*}
+    \left( \Dk + \gamma - \bar\gamma + 2\mu + \bar\mu \right) \left( D - \spr + 2\varepsilon \right) \frac{\psi}{\zeta^2} & = - \frac{\Delta}{2\rho^2\zeta^2} \left( \mathcal{D}_0^- + \frac{1}{\zeta} \right) \left( \mathcal{D}_0^+ - \frac{1}{\zeta} \right) \psi \\
+    & = - \frac{1}{2\rho^2\zeta^2} \left( \Delta \, \mathcal{D}_0^- \mathcal{D}_0^+ \psi + \frac{2}{\zeta} \, \mathcal{K}\psi \right) ,
+\end{align*}
+the terms $\pm\psi/\zeta^2$ cancelling and $\mathcal{D}_0^+ - \mathcal{D}_0^- = 2\mathcal{K}/\Delta$. For the angular part, $- \tau + 2\beta = ( \cot\th + \mathrm{i}a\sin\th/\zeta )/( \sqrt{2} \, \bar\zeta )$ and $\partial_\th ( 1/\zeta^2 ) = - 2\mathrm{i}a\sin\th/\zeta^3$ give
+$( \delta - \tau + 2\beta ) ( \psi/\zeta^2 ) = ( \sqrt{2} \, \bar\zeta \zeta^2 )^{-1} ( \mathcal{L}_1^+ - \mathrm{i}a\sin\th/\zeta ) \psi$; and $\alpha + \bar\beta + 2\pi - \bar\tau = 3\pi - \bar\tau = \mathrm{i}a\sin\th \, ( 3/\zeta - 1/\bar\zeta )/( \sqrt{2} \, \zeta )$, with $\partial_\th ( 1/\bar\zeta ) = \mathrm{i}a\sin\th/\bar\zeta^2$, gives,
+for any function $H$, $( \bar\delta + 3\pi - \bar\tau ) [ H/( \bar\zeta\zeta^2 ) ] = ( \sqrt{2} \, \zeta \bar\zeta \zeta^2 )^{-1} ( \mathcal{L}_0^- + \mathrm{i}a\sin\th/\zeta ) H$. Therefore
+\begin{align*}
+    \left( \bar\delta + \alpha + \bar\beta + 2\pi - \bar\tau \right) \left( \delta - \tau + 2\beta \right) \frac{\psi}{\zeta^2} & = \frac{1}{2\rho^2\zeta^2} \left( \mathcal{L}_0^- + \frac{\mathrm{i}a\sin\th}{\zeta} \right) \left( \mathcal{L}_1^+ - \frac{\mathrm{i}a\sin\th}{\zeta} \right) \psi \\
+    & = \frac{1}{2\rho^2\zeta^2} \left( \mathcal{L}_0^- \mathcal{L}_1^+ \psi + \frac{2\mathrm{i}a\sin\th}{\zeta} \, \mathcal{Q}\psi \right) ,
+\end{align*}
+by the same expansion as above, with $\mathcal{L}_1^+ - \mathcal{L}_0^- = 2\mathcal{Q} + \cot\th$. Subtracting, multiplying by $2\rho^2\zeta^2 = 2\rho^2\spr^{-2}$ and using (\ref{e:teu:K_Q}) again, we obtain (\ref{e:rec:Om1_reduced}).
+
+\emph{Point 1, expansion.} Since $\Delta \, \mathcal{D}_1^-\psi = \Delta \, \partial_r\psi - \mathcal{K}\psi + \Delta'\psi$ and $\Delta'' = 2$, (\ref{e:teu:comm_K}) gives
+\begin{align*}
+    \mathcal{D}_0^+ \Delta \, \mathcal{D}_1^- \psi & = \der{}{r} \left( \Delta \der{\psi}{r} \right) - \mathcal{K} \der{\psi}{r} - 2r \der{\psi}{t} + \Delta' \der{\psi}{r} + 2\psi \\
+    & \quad + \mathcal{K} \der{\psi}{r} - \frac{\mathcal{K}^2\psi}{\Delta} + \frac{\Delta'}{\Delta} \, \mathcal{K}\psi \\
+    & = \Delta^{-1} \der{}{r} \left( \Delta^2 \der{\psi}{r} \right) - \frac{\mathcal{K}^2\psi}{\Delta} + \frac{2(r-m)}{\Delta} \, \mathcal{K}\psi - 2r \der{\psi}{t} + 2\psi ,
+\end{align*}
+and, since $\mathcal{L}_1^-\psi = \partial_\th\psi - \mathcal{Q}\psi + \cot\th \, \psi$,
+\begin{align*}
+    \mathcal{L}_0^+ \mathcal{L}_1^- \psi & = \dder{\psi}{\th} - \mathcal{Q} \der{\psi}{\th} - \mathrm{i}a\cos\th \der{\psi}{t} + \frac{\mathrm{i}\cos\th}{\sin^2\th} \der{\psi}{\ph} + \cot\th \der{\psi}{\th} - \frac{\psi}{\sin^2\th} \\
+    & \quad + \mathcal{Q} \der{\psi}{\th} - \mathcal{Q}^2\psi + \cot\th \, \mathcal{Q}\psi \\
+    & = \frac{1}{\sin\th} \der{}{\th} \left( \sin\th \der{\psi}{\th} \right) - \mathcal{Q}^2\psi + \frac{2\mathrm{i}\cos\th}{\sin^2\th} \der{\psi}{\ph} - \frac{\psi}{\sin^2\th} ,
+\end{align*}
+where we have used $\cot\th \, \mathcal{Q} = \mathrm{i}a\cos\th \, \partial_t + \mathrm{i} ( \cos\th/\sin^2\th ) \, \partial_\ph$. Inserting these expressions and (\ref{e:teu:K2_Q2}) into (\ref{e:rec:O1_reduced}),
+\begin{align*}
+    2\rho^2 \, \mathcal{O}_{\phi_0}\psi = \; & \left( \frac{\mathcal{K}^2}{\Delta} + \mathcal{Q}^2 \right) \psi - \Delta^{-1} \der{}{r} \left( \Delta^2 \der{\psi}{r} \right) - \frac{1}{\sin\th} \der{}{\th} \left( \sin\th \der{\psi}{\th} \right) \\
+    & - 2 \left[ \frac{a(r-m)}{\Delta} + \frac{\mathrm{i}\cos\th}{\sin^2\th} \right] \der{\psi}{\ph} + \left( \frac{1}{\sin^2\th} - 2 \right) \psi \\
+    & + \left[ - \frac{2(r-m)(r^2+a^2)}{\Delta} + 4r + 2\mathrm{i}a\cos\th \right] \der{\psi}{t} ,
+\end{align*}
+the coefficient of $\partial_t\psi$ resulting from the term in $\mathcal{K}$, from $2r$ and from $2\bar\zeta = 2r + 2\mathrm{i}a\cos\th$. By (\ref{e:teu:identity_r}), this coefficient is $- 2 [ m(r^2-a^2)/\Delta - r - \mathrm{i}a\cos\th ]$, and $1/\sin^2\th - 2 = \cot^2\th - 1$: the right-hand side is $\mathcal{T}_1\psi$ [Eq.~(\ref{e:teu:def_T}) with $s=1$].
+For $s=-1$, as in (\ref{e:teu:DD_minus}),
+\[
+    \Delta \, \mathcal{D}_0^- \mathcal{D}_0^+ \psi = \Delta \left( \der{}{r} - \frac{\mathcal{K}}{\Delta} \right) \left( \der{\psi}{r} + \frac{\mathcal{K}\psi}{\Delta} \right) = \Delta \dder{\psi}{r} - \frac{\mathcal{K}^2\psi}{\Delta} - \frac{2(r-m)}{\Delta} \, \mathcal{K}\psi + 2r \der{\psi}{t} ,
+\]
+and $\mathcal{L}_0^- \mathcal{L}_1^+\psi$ is given by the above expression of $\mathcal{L}_0^+ \mathcal{L}_1^-\psi$ with $\mathcal{Q}$ changed into $-\mathcal{Q}$, i.e. with the opposite sign for the term in $\partial_\ph\psi$. Inserting into (\ref{e:rec:Om1_reduced}),
+\begin{align*}
+    2\rho^2 \, \spr^{-2} \mathcal{O}_{\phi_2} ( \spr^{2}\psi ) = \; & \left( \frac{\mathcal{K}^2}{\Delta} + \mathcal{Q}^2 \right) \psi - \Delta \dder{\psi}{r} - \frac{1}{\sin\th} \der{}{\th} \left( \sin\th \der{\psi}{\th} \right) \\
+    & + 2 \left[ \frac{a(r-m)}{\Delta} + \frac{\mathrm{i}\cos\th}{\sin^2\th} \right] \der{\psi}{\ph} + \frac{\psi}{\sin^2\th} \\
+    & + \left[ \frac{2(r-m)(r^2+a^2)}{\Delta} - 4r - 2\mathrm{i}a\cos\th \right] \der{\psi}{t} ,
+\end{align*}
+which is $\mathcal{T}_{-1}\psi$, since $\Delta^{-s} \partial_r ( \Delta^{s+1} \partial_r\psi ) = \Delta \, \partial_r^2\psi$ for $s=-1$ and $1/\sin^2\th = \cot^2\th + 1 = s^2\cot^2\th - s$.
+\end{proof}
+
+The four cases $s\in\{ \pm 1, \pm 2 \}$ are thus governed by one and the same equation (\ref{e:rec:master}), which is Eq.~(4.7) of Ref.~\cite{Teuko73}; the sources (\ref{e:rec:def_T_s}) are those of Table~I of that reference, whose entries for $s=2$ and $s=-2$ are $2T_0$ and $2\spr^{-4}T_4$ in Teukolsky's notations, i.e. $4 \, \mathscr{S}_0\w{T}$ and $4 \, \spr^{-4} \mathscr{S}_4\w{T}$ in ours (and $\mu_0 = 4\pi$ for $s = \pm 1$).
+For the scalar field, the corresponding statement is immediate: by (\ref{e:teu:O_T}), the equation $\Box_{\w{g}}\Phi = - 4\pi \, \mathsf{q}$, where $\mathsf{q}$ is a scalar charge density, reads $\mathcal{T}_0\Phi = 4\pi\rho^2 \, \mathsf{q}$, i.e. (\ref{e:rec:master}) with $\psi^{[0]} = \Phi$ and $T^{[0]} = \mathsf{q}$.
+In particular, the assertion of Sec.~\ref{s:teu:master} on the electromagnetic field is now proved:
+\begin{tprop}{Teukolsky equation for the electromagnetic field}{rec:em_Teukolsky}
+In a region of the Kerr spacetime where the current vanishes, the Maxwell scalars $\phi_0$ and $\phi_2$ of a test electromagnetic field with respect to the Kinnersley tetrad obey $\mathcal{T}_1 \phi_0 = 0$ and $\mathcal{T}_{-1} ( \spr^{-2}\phi_2 ) = 0$.
+\end{tprop}
+
+The explicit form of the sources (\ref{e:rec:def_T_s}) in Boyer-Lindquist coordinates, their decomposition into modes and the solution of (\ref{e:rec:master}) by means of the Green function of the radial equation are the subject of the next section.
+
+\begin{notation}
+In this section, $R^{\rm Ric}_{abcd}$ is the Ricci part (\ref{e:rec:Ricci_part}) of the Riemann tensor and $( \nabla_f R_{abcd} )^{\rm Ric}$ the expression (\ref{e:npf:nabla_Riem_tetrad}) formed with it; $R$ is the Ricci scalar (not a radial function);
+$\w{T}$ is the first-order energy-momentum tensor and $T_{\el\el}$, $T_{\el m}$, \ldots\ its tetrad components (\ref{e:rec:T_components}); $\mathcal{O}_0$, $\mathcal{O}_4$ are the decoupled operators (\ref{e:rec:def_O0})-(\ref{e:rec:def_O4}), $\mathscr{S}_0$, $\mathscr{S}_4$ the source operators (\ref{e:rec:def_S}),
+$\mathscr{E}$ the linearized Einstein operator (\ref{e:rec:def_E}) (not the canonical energy $\mathcal{E}_\Sigma$ of Chap.~\ref{s:lin}), $\mathscr{P}_0$, $\mathscr{P}_4$ the operators (\ref{e:rec:def_P}); $\mathfrak{S}$ is the right-hand side of (\ref{e:rec:sourced_Phi_0});
+$\w{H}$ and $\w{A}_\eps$ are the endomorphisms of the proof of Property~\ref{p:rec:SEOT}. For the electromagnetic field, $\w{A}$ is the potential 1-form, $\w{j}$ the current, $j_\el$, \ldots\ its components (\ref{e:rec:j_components}), $\mathcal{O}_{\phi_0}$, $\mathcal{O}_{\phi_2}$ the decoupled operators of (\ref{e:rec:em}) and
+$\mathscr{E}_{\rm em}$, $\mathscr{P}_{\phi_0}$, $\mathscr{P}_{\phi_2}$, $\mathscr{S}_{\phi_0}$, $\mathscr{S}_{\phi_2}$ the operators (\ref{e:rec:def_em_ops}). $T^{[s]}$ is the source of the master equation (\ref{e:rec:master}) and $\mathsf{q}$ a scalar charge density.
+As in Chap.~\ref{s:teu}, $\rho^2 = r^2 + a^2\cos^2\th$ must not be confused with the spin coefficient $\spr$, nor the function $\Delta = r^2 - 2mr + a^2$ with the derivative $\Dk$ along $\w{k}$.
+The letter $\delta$ has two meanings: alone or followed by a Newman-Penrose scalar, it is the derivative along $\w{m}$; in $\delta\w{R}$, $\delta R_{\alpha\beta}$, $\delta R$ (perturbation of the Ricci scalar), $\delta\w{G}$, $\delta\Gamma$ and $\delta\mathrm{\bf Riem}$, it denotes a first-order perturbation, as in Chap.~\ref{s:lin}.
+Finally, $\w{j}$ is here the electric current, not the second-order metric perturbation of Chap.~\ref{s:lin}, and the letters $\mathscr{S}$, $\mathscr{P}$ and $\mathfrak{S}$ have other meanings in Chaps.~\ref{s:stb}, \ref{s:sup} and \ref{s:rin}.
+\end{notation}
+
+\section{Computer algebra checks} \label{s:rec:computer}
+
+The computations of this chapter are checked by the following scripts, which are available in the directory \texttt{sage} of the repository of this book.
+
+\paragraph{Section~\ref{s:rec:sources}.} The script \texttt{rec\_check1.py} (SymPy, mpmath; about seven minutes) has three parts.
+\begin{itemize}
+\item \emph{Formal part.} With the script \texttt{npf\_abstract.py} of Chap.~\ref{s:npf}, in which the spin coefficients, the Weyl and Ricci scalars and their tetrad derivatives are formal symbols and the Riemann tensor is given by (\ref{e:npf:Riemann_Weyl_Ricci}), it checks the $22$ components of the Ricci part used in the proof of Property~\ref{p:rec:Bianchi_matter};
+for each of the six covariant derivatives computed there, the list of the non-vanishing terms (index position and value of the summation index) and the result; the identities (\ref{e:rec:Bianchi_matter}) as components of the cyclic identity; and the identities (\ref{e:rec:Bianchi_matter_prime}), both as primes of the former and as components of the cyclic identity.
+\item \emph{Electromagnetic field on the Kerr spacetime.} With the Boyer-Lindquist form of the metric, for $m=1$, $a = 3/5$ and a 1-form $\w{A}$ whose four components are $\mathrm{e}^{-\mathrm{i}\omega t + \mathrm{i}\mm\ph}$ times unrelated complex functions of $(r,\th)$ ($\omega = 7/10$, $\mm = 2$), the script forms $\w{F} = \dd\w{A}$ and the current $j^\alpha = \nabla_\mu F^{\alpha\mu}$ in coordinates,
+and checks the two Maxwell equations (\ref{e:rec:Max_1})-(\ref{e:rec:Max_3}) (in their general form, with $\varepsilon$) and the decoupled equations (\ref{e:rec:em}), i.e. the identities (\ref{e:rec:SEOT_em}), for two tetrads: the Kinnersley tetrad, and the tetrad deduced from it by a rotation of class~III whose parameters $A$ and $\chi$ are functions of $(r,\th)$,
+with the spin coefficients given by the transformation laws (\ref{e:npf:spin_class_III}). For the second tetrad $\varepsilon\neq 0$, so that all the coefficients of the operators are tested.
+With the Kinnersley tetrad, it checks the reduced forms (\ref{e:rec:O1_reduced})-(\ref{e:rec:Om1_reduced}), the relations (\ref{e:rec:O_T_em}) and eleven intermediate formulas of the proof of Property~\ref{p:rec:master} (radial and angular blocks and expansions, for $s=1$ and $s=-1$).
+All the expressions are symbolic; they are evaluated with $40$ digits at three points, and the relative residuals are below $10^{-28}$.
+\item \emph{Gravitational case on the Kerr spacetime.} For a symmetric tensor $\w{h}$ whose ten components are $\mathrm{e}^{-\mathrm{i}\omega t + \mathrm{i}\mm\ph}$ times unrelated complex functions of $(r,\th)$, the script computes symbolically $\delta\Gamma$, $\delta\mathrm{\bf Riem}$ and $\delta\w{R}$ from (\ref{e:lin:delta_Gamma}) and (\ref{e:lin:delta_Riemann}), with the Christoffel symbols of the Kerr metric,
+then $\mathscr{P}_0\w{h}$, $\mathscr{P}_4\w{h}$ and the six first-order Ricci scalars (\ref{e:rec:Phi_first})-(\ref{e:rec:Phi_first_prime}); the second-order operators of the two sides of (\ref{e:rec:sourced_Phi}) are then applied by numerical differentiation with $50$ digits, for the same two tetrads as above.
+At two points, the two sides of each of the identities (\ref{e:rec:SEOT}) agree with a relative difference below $10^{-49}$; their moduli are between $0.38$ and $2.2$ for the first identity and between $4\times 10^{-3}$ and $2\times 10^{-2}$ for the second one. No Newman-Penrose equation is used in this part, apart from the values of the Kerr spin coefficients and their transformation laws.
+The script also checks that $\mathscr{P}_0 ( \Lie{\xi}\w{g} )$ and $\mathscr{P}_4 ( \Lie{\xi}\w{g} )$, computed without the term $h_{\rho\lambda} R^\lambda_{\ \, \sigma\mu\nu}$ as allowed by Lemma~\ref{p:rec:P_Psi}, and $\delta\w{R} [ \Lie{\xi}\w{g} ]$ vanish for a vector field $\w{\xi}$ with four unrelated components.
+\end{itemize}
+The limitations of these tests are the following: $\w{h}$ and $\w{A}$ depend on $t$ and $\ph$ through a single mode, which is not a restriction since the coefficients of the operators do not depend on these coordinates, and they are complex, which is legitimate by linearity; the identities are tested on the Kerr metric only, whereas the proofs hold on any vacuum background of type~D.
