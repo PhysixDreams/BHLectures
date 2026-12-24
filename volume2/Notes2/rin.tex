@@ -24,7 +24,7 @@ We then establish the first properties of the spectrum: its location, its symmet
 Section~\ref{s:rin:Leaver} presents Leaver's method: the series expansion of the horizon-regular solution, the three-term recurrence relation obeyed by its coefficients, the criterion that characterizes the quasinormal frequencies --- which we prove thanks to the results of Sec.~\ref{s:rin:def}, up to a classical theorem on the asymptotic behaviour of the solutions of recurrence relations ---, and the spectrum so obtained, for the gravitational, electromagnetic and scalar perturbations.
 Section~\ref{s:rin:eikonal} is devoted to the eikonal limit $\ell\to+\infty$, in which the quasinormal frequencies are determined by the spherical photon orbits of the Kerr spacetime: their real parts by the frequencies of the latitudinal oscillations and of the precession of these orbits, their imaginary parts by the Lyapunov exponent that measures their instability.
 Section~\ref{s:rin:extremal} deals with the limit $a\to m$, in which an infinite number of quasinormal frequencies accumulate at the threshold frequency of superradiance: the frequencies of these zero-damped modes are obtained by matching, in the radial equation, a near-horizon region and a far region.
-Section~\ref{s:rin:excitation} deals with the excitation of the modes: the Green function of the Teukolsky equation, the excitation factors and their expression as the inverse of a regularized norm of the modes, the mirror modes, the mixing of the spherical harmonics and the role of the overtones, with a numerical experiment in which the amplitudes of the modes are predicted from the initial data. The following sections, which are being written, will deal with the nonlinear effects and with black-hole spectroscopy.
+Section~\ref{s:rin:excitation} deals with the excitation of the modes: the Green function of the Teukolsky equation, the excitation factors and their expression as the inverse of a regularized norm of the modes, the mirror modes, the mixing of the spherical harmonics and the role of the overtones, with a numerical experiment in which the amplitudes of the modes are predicted from the initial data. Section~\ref{s:rin:nonlinear} is devoted to the nonlinear effects: the quadratic quasinormal modes, which are defined and computed in a scalar model with a quadratic nonlinearity and tested on a numerical solution, the gravitational results being stated; the absorption of the perturbation by the black hole and its consequences; and the nonlinear tails. The last section, which is being written, will deal with black-hole spectroscopy.
 
 \begin{notation}
 We use the notations of Chap.~\ref{s:teu}. The Kerr black hole has the mass parameter $m$ and the spin parameter $a$, with $0\leq a<m$; $\Delta = r^2 - 2mr + a^2 = (r-r_+)(r-r_-)$, $r_\pm = m\pm ( m^2-a^2 )^{1/2}$; $\Omega_{\Hor} = a/(2mr_+)$ and $\kappa = (r_+-r_-)/(4mr_+)$ are the angular velocity and the surface gravity of the event horizon $\Hor$.
@@ -2839,6 +2839,633 @@ A few letters have a local meaning, different from the one they have elsewhere i
 $K$ is the number of overtones in the fits of Sec.~\ref{s:rin:exc_overtones} [and the function $(r^2+a^2)\omega - a\mm$ in (\ref{e:rin:radial_Pi})]; $c$ is the abscissa of the contour of the inverse Laplace transform in (\ref{e:rin:psi_Green}) and the parameter $a\omega$ of the angular equation otherwise; $X$ is the bound of the support of the initial data in $r_*$ (and the Sasaki-Nakamura function in the paragraph devoted to it).
 \end{notation}
 
+\section{Nonlinear effects} \label{s:rin:nonlinear}
+
+All the results obtained so far in this chapter belong to the linear theory: the quasinormal modes are solutions of the linearized equations, and their amplitudes in a ringdown are linear functionals of the initial data (Sec.~\ref{s:rin:excitation}).
+Yet general relativity is a nonlinear theory, and the black hole formed by the merger of two black holes of comparable masses is at first strongly distorted: the perturbation is not infinitesimal. This section is devoted to the leading effects of the nonlinearity on a ringdown. We shall meet three of them:
+\begin{itemize}
+\item at second order in the amplitude of the perturbation, two quasinormal modes combine to drive an oscillation at the sum of their frequencies, a \emph{quadratic quasinormal mode} (Secs.~\ref{s:rin:nl_quadratic} to \ref{s:rin:nl_gravity});
+\item part of the perturbation is absorbed by the black hole, whose mass and angular momentum change, and the spectrum drifts accordingly; this is a third-order effect, but a cumulative one (Sec.~\ref{s:rin:nl_absorption});
+\item the nonlinear terms also act as a source that extends to large distances and generates power-law tails, which decay more slowly than those of Price's law (Sec.~\ref{s:rin:nl_tails}).
+\end{itemize}
+For the gravitational field, a quantitative treatment requires the second-order perturbation theory of the Kerr black hole, whose source terms involve the first-order metric perturbation itself. The reconstruction of the latter from the Weyl scalars is the subject of Chap.~\fwdref{s:rec}{10}, and the second-order formalism is beyond the scope of these lectures.
+We therefore proceed as follows: the gravitational results are stated, with references, and the mechanisms are worked out in detail on a model that has the same structure --- a scalar field with a quadratic nonlinearity on the Kerr spacetime ---, for which every statement can be derived from the results of Sec.~\ref{s:rin:excitation} and tested on a numerical solution.
+
+\subsection{Perturbation theory beyond the linear order} \label{s:rin:nl_orders}
+
+\paragraph{The hierarchy of the perturbation equations.}
+Let us return to the setting of Chap.~\ref{s:lin}: a one-parameter family $\w{g}(\eps) = \w{g} + \eps \, \w{h} + \frac{1}{2} \eps^2 \, \w{j} + \bigO(\eps^3)$ of solutions of the vacuum Einstein equation, $\w{g}$ being here the Kerr metric. The first-order perturbation $\w{h}$ obeys the linearized Einstein equation and, by (\ref{e:lin:second_order_Einstein}), the second-order perturbation $\w{j}$ obeys
+\[
+    \delta R_{\alpha\beta}\lld\w{j}\rld = - 2 R^{(2)}_{\alpha\beta}\lld\w{h}\rld ,
+\]
+where $R^{(2)}_{\alpha\beta}\lld\w{h}\rld$ is the quadratic expression (\ref{e:lin:R2}). Three features of this equation, which persist at all orders, shape the whole section:
+\begin{itemize}
+\item the operator in the left-hand side is the \emph{same} as at first order. Consequently, the Green function, and in particular its poles --- the quasinormal frequencies --- are those of the linear theory;
+\item the right-hand side is a \emph{source}, which is known once the first-order problem has been solved, and which is quadratic in $\w{h}$: if $\w{h}$ is multiplied by a constant $c$, the part of $\w{j}$ that it generates is multiplied by $c^2$;
+\item the problem is solved order by order: at the order $n$, the source is a polynomial in the perturbations of the orders lower than $n$.
+\end{itemize}
+The parameter $\eps$ measures the amplitude of the first-order perturbation. The second-order terms are smaller than the first-order ones by a factor of order $\eps$, with a coefficient that is fixed by the theory: determining this coefficient, for the various contributions to a ringdown, is the object of what follows.
+
+\paragraph{Second-order Teukolsky equation.}
+The decoupling that led to the Teukolsky equation in Chap.~\ref{s:teu} extends to the second order\stated: Campanelli and Lousto \cite{CampaL99} showed that the second-order perturbation $\Psi_4^{(2)}$ of the Weyl scalar $\Psi_4$ obeys a single wave equation, of the form
+\be \label{e:rin:nl_Teuk2}
+    \mathcal{T}_{-2} \left( \spr^{-4} \, \Psi_4^{(2)} \right) = \mathscr{S}\lld\w{h},\w{h}\rld ,
+\ee
+with the same operator $\mathcal{T}_{-2}$ as in (\ref{e:teu:master}) and a source $\mathscr{S}$ that is quadratic in the first-order perturbations of the tetrad, of the spin coefficients and of the Weyl scalars. Two difficulties, absent at first order, arise.
+First, the source cannot be expressed in terms of $\Psi_4^{(1)}$ alone: one needs the first-order metric perturbation $\w{h}$ in some gauge, i.e. the reconstruction procedure of Chap.~\fwdref{s:rec}{10}.
+Second, $\Psi_4^{(2)}$ is not gauge-invariant. At first order, the invariance of $\Psi_4^{(1)}$ under the gauge transformations and under the infinitesimal changes of tetrad resulted from the vanishing of $\Psi_4$ on the background (Stewart-Walker lemma, Property~\ref{p:lin:Stewart_Walker}, and Sec.~\ref{s:teu:invariance});
+at second order, the same argument would require the vanishing of $\Psi_4^{(1)}$, which is precisely the quantity of interest \cite{BruniMMS97}. Campanelli and Lousto constructed a quantity that is invariant under both types of transformations at first and second order, by adding to $\Psi_4^{(2)}$ a suitable expression quadratic in the first-order perturbations, and which behaves appropriately in an asymptotically flat gauge \cite{CampaL99}.
+For the Schwarzschild black hole, the second-order extension of the Regge-Wheeler-Zerilli formalism of Chap.~\ref{s:psc} was initiated by Gleiser, Nicasio, Price and Pullin \cite{GleisNPP96}, and a complete gauge-invariant formalism was given by Brizuela, Mart\'{\i}n-Garc\'{\i}a and Tiglio \cite{BrizuMT09}; for the Kerr black hole, a numerical implementation of the second-order Teukolsky equation, including the reconstruction of the first-order metric, was achieved by Loutrel, Ripley, Giorgi and Pretorius \cite{LoutrRGP21,RipleLGP21}.
+
+\paragraph{A model: the scalar field with a cubic self-interaction.}
+Let $\Phi$ be a real scalar field on the Kerr spacetime, with the Lagrangian density $- \frac{1}{2} \nabla_\mu\Phi \nabla^\mu\Phi - \frac{1}{3} \, \mathfrak{g} \, \Phi^3$, where $\mathfrak{g}$ is a coupling constant (of the dimension of an inverse squared length, $\Phi$ being dimensionless). The field equation is
+\be \label{e:rin:nl_model}
+    \encadre{ \Box\Phi = \mathfrak{g} \, \Phi^2 } .
+\ee
+We treat $\Phi$ as a test field: its action on the metric is ignored (we shall return to it in Sec.~\ref{s:rin:nl_absorption}). We make no claim on the solutions of (\ref{e:rin:nl_model}) themselves --- the potential $\mathfrak{g}\Phi^3/3$ is unbounded below, and the existence of global solutions is not guaranteed, even for small data ---: we consider this equation only perturbatively, as a generator of a hierarchy of linear equations, for a field of small amplitude:
+\be \label{e:rin:nl_expansion}
+    \Phi = \eps \, \Phi_1 + \eps^2 \, \mathfrak{g} \, \Phi_2 + \bigO(\eps^3) .
+\ee
+Inserting into (\ref{e:rin:nl_model}) and identifying the terms in $\eps$ and $\eps^2$, we get $\Box\Phi_1 = 0$ and $\Box\Phi_2 = \Phi_1^2$, i.e., by the last relation (\ref{e:teu:O_T}), $\rho^2 \, \Box = - \mathcal{T}_0$,
+\be \label{e:rin:nl_hierarchy}
+    \encadre{ \mathcal{T}_0 \, \Phi_1 = 0 , \qquad \mathcal{T}_0 \, \Phi_2 = - \rho^2 \, \Phi_1^2 } .
+\ee
+We put the whole initial data in the first-order field: $\Phi_2$ and $\partial_t\Phi_2$ vanish at $t=0$. All the statements made below about late times concern the fields $\Phi_1$ and $\Phi_2$, which obey linear equations, not the convergence of the expansion (\ref{e:rin:nl_expansion}), which is not uniform in time. This is the announced structure: \emph{the second-order field obeys the linear equation, with a source quadratic in the first-order field}.
+Let us take a first-order field with a single pair of azimuthal numbers $\pm\mm$, $\mm\neq 0$: $\Phi_1 = \psi_1(t,r,\th) \, \mathrm{e}^{\mathrm{i}\mm\ph} + \mbox{c.c.}$, where c.c. stands for the complex conjugate. Then $\Phi_1^2 = \psi_1^2 \, \mathrm{e}^{2\mathrm{i}\mm\ph} + \mbox{c.c.} + 2 | \psi_1 |^2$ and, the equation being linear in $\Phi_2$,
+\be \label{e:rin:nl_channels}
+    \Phi_2 = \psi_2 \, \mathrm{e}^{2\mathrm{i}\mm\ph} + \mbox{c.c.} + \psi_2^{0} , \qquad \mathcal{T}_0 \left( \psi_2 \, \mathrm{e}^{2\mathrm{i}\mm\ph} \right) = - \rho^2 \, \psi_1^2 \, \mathrm{e}^{2\mathrm{i}\mm\ph} , \qquad \mathcal{T}_0 \, \psi_2^{0} = - 2 \rho^2 \, | \psi_1 |^2 :
+\ee
+the azimuthal numbers add up, a perturbation $\mm$ generating at second order the azimuthal numbers $2\mm$ and $0$. We shall mostly study the first channel, with $\mm=2$: the second-order field then has the azimuthal number $4$.
+
+How faithful is this model? It shares with gravity the operator --- the Teukolsky operator of the Kerr spacetime, here for the spin weight $0$ ---, hence the Green function and the quasinormal modes of each azimuthal sector, as well as the quadratic nature of the source and the selection rule on $\mm$. It differs from gravity on three points, which should be kept in mind.
+\begin{itemize}
+\item There is no gauge freedom: $\Phi_2$ is defined without ambiguity.
+\item The source contains no derivative, whereas $R^{(2)}_{\alpha\beta}$ is the sum of terms of the types $\partial h \, \partial h$ and $h \, \partial\partial h$ [Eq.~(\ref{e:lin:R2})]: the relative weights of the various pairs of modes, and the behaviour of the source at large distance, are different.
+\item A scalar field has one degree of freedom per mode, whereas the gravitational perturbations have two, of opposite parities for the Schwarzschild black hole (Chap.~\ref{s:psc}).
+\end{itemize}
+The model thus exhibits the mechanisms and the structure of the results, not the numerical values that are relevant to gravitational-wave observations; the latter are quoted in Sec.~\ref{s:rin:nl_gravity}.
+
+\subsection{Quadratic quasinormal modes} \label{s:rin:nl_quadratic}
+
+\paragraph{Heuristics.}
+At late times, the first-order field is a sum of quasinormal modes (Property~\ref{p:rin:QNM_sum}), $\psi_1\simeq\sum_n C_n \, \mathrm{e}^{-\mathrm{i}\omega_n t} R^{\rm up}_n S_n$, so that the source of (\ref{e:rin:nl_channels}) is a sum of terms
+\[
+    - \rho^2 \; C_a C_b \; \mathrm{e}^{-\mathrm{i}( \omega_a+\omega_b ) t} \; R^{\rm up}_a R^{\rm up}_b \; S_a S_b ,
+\]
+one for each pair $(a,b)$ of modes. The second-order field is thus the response of a linear system --- the black hole, in the sector of azimuthal number $2\mm$ --- to a driving force that oscillates at the complex frequencies
+\be \label{e:rin:nl_omega_ab}
+    \encadre{ \omega_{ab} := \omega_a + \omega_b } .
+\ee
+As for a damped harmonic oscillator driven by an external force, one expects the response to be the sum of a \emph{forced} oscillation, at the frequency of the driving term and with an amplitude proportional to it, and of \emph{free} oscillations, at the proper frequencies of the system, with amplitudes that depend on the way the force was switched on.
+Here the free oscillations are the quasinormal modes of the sector $2\mm$, and the forced ones are new terms in the ringdown: they oscillate at the sum $\mathrm{Re}\,\omega_a + \mathrm{Re}\,\omega_b$ of the frequencies of the two parent modes and decay at the sum $| \mathrm{Im}\,\omega_a | + | \mathrm{Im}\,\omega_b |$ of their damping rates, and their amplitudes are proportional to $C_a C_b$, with a coefficient that depends only on the black hole.
+They are called \defin{quadratic quasinormal modes}\index{quadratic quasinormal modes}\index{quasinormal modes!quadratic}. In the axisymmetric channel of (\ref{e:rin:nl_channels}), the same reasoning gives the frequencies $\omega_a - \overline{\omega_b}$; at the order $n$, sums of $n$ frequencies (or of their opposite conjugates) appear.
+The analogy with the anharmonic oscillator, whose motion contains the combination frequencies of its normal modes, was put forward by Ioka and Nakano \cite{IokaN07}, who proposed to search for these modes in the gravitational-wave signals.
+
+\paragraph{Definition.}
+Let us make this precise. We consider two quasinormal modes $a$ and $b$ of the scalar field ($s=0$) with the same azimuthal number $\mm$, of frequencies $\omega_a$, $\omega_b$, radial functions $R^{\rm up}_a$, $R^{\rm up}_b$ and angular functions $S_a$, $S_b$, satisfying the hypotheses (\ref{e:rin:hyp_simple}); the two modes may coincide.
+All the quantities relative to the second-order field are those of the scalar equation for the azimuthal number $2\mm$ and the frequency $\omega_{ab}$; in particular
+\[
+    k_{ab} := \omega_{ab} - 2\mm\Omega_{\Hor} = k_a + k_b \qand q_{ab} := \frac{k_{ab}}{2\kappa} = q_a + q_b ,
+\]
+which, like the tortoise coordinate in the phases $\mathrm{e}^{\mathrm{i}\omega r_*}$, are additive.
+
+\begin{tdef}{quadratic quasinormal modes of the model}{rin:quadratic}
+A \defin{quadratic quasinormal mode} generated by the modes $a$ and $b$ is a solution of $\mathcal{T}_0\psi = - \rho^2 \, ( \mathrm{e}^{-\mathrm{i}\omega_a t} \mathrm{e}^{\mathrm{i}\mm\ph} R^{\rm up}_a S_a ) ( \mathrm{e}^{-\mathrm{i}\omega_b t} \mathrm{e}^{\mathrm{i}\mm\ph} R^{\rm up}_b S_b )$ of the form
+$\psi = \mathrm{e}^{-\mathrm{i}\omega_{ab} t} \, \mathrm{e}^{2\mathrm{i}\mm\ph} \, Z_{ab}(r,\th)$, i.e. a solution of
+\be \label{e:rin:nl_Z_eq}
+    \encadre{ \left( \mathcal{R}_0 + \mathcal{S}_0 \right) Z_{ab} = \rho^2 \; R^{\rm up}_a R^{\rm up}_b \; S_a S_b } \qquad ( \mbox{frequency } \omega_{ab} , \ \mbox{azimuthal number } 2\mm ) ,
+\ee
+such that:
+\begin{enumerate}
+\item for each $r>r_+$, $Z_{ab}(r,\cdot) \, \mathrm{e}^{2\mathrm{i}\mm\ph}$ is a smooth function on the sphere;
+\item \emph{regularity on the future horizon}: $( r-r_+ )^{\mathrm{i}q_{ab}} \, Z_{ab}(r,\th)$ extends to a smooth function of $(r,\th)$ in a neighbourhood of $r = r_+$, analytic in $r$;
+\item \emph{outgoing behaviour at infinity}: for each $\th$, $Z_{ab}(\cdot,\th)$ extends to a holomorphic function on the domain $\mathscr{O}$ of (\ref{e:rin:def_O}) and $\mathrm{e}^{-\mathrm{i}\omega_{ab} r} \, r^{-2\mathrm{i}m\omega_{ab}} \, Z_{ab}$ grows at most as a power of $|r|$ along the rays $r = \tau \mathrm{e}^{\mathrm{i}\vartheta_0}$, $\tau\to+\infty$, for a direction $\vartheta_0\in\mathsf{I}(\omega_{ab})$ along which the two parent modes have their outgoing behaviour (\ref{e:rin:R_up}) [hypothesis (iii) of Property~\ref{p:rin:quadratic} below].
+\end{enumerate}
+\end{tdef}
+Equation~(\ref{e:rin:nl_Z_eq}) follows from the identity established in the proof of Property~\ref{p:rin:Laplace}: on the functions $\mathrm{e}^{-\mathrm{i}\omega t} \mathrm{e}^{\mathrm{i}\mm'\ph} f(r,\th)$, $\mathcal{T}_0$ acts as $- ( \mathcal{R}_0 + \mathcal{S}_0 )$, the operators being taken for the frequency $\omega$ and the azimuthal number $\mm'$.
+The conditions 2 and 3 are those that define the quasinormal modes themselves (Definition~\ref{d:rin:QNM}), in the forms given in Definition~\ref{d:rin:hor_regular} and in Property~\ref{p:rin:up} (point~1): the mode $\psi$ is smooth across the future event horizon in the Kerr coordinates, and it contains no wave coming from infinity.
+They are consistent with the source, which has the same two properties: at the horizon, $R^{\rm up}_a = R^{\rm in}_a/B^{\rm ref}_a$ is $( r-r_+ )^{-\mathrm{i}q_a}$ times an analytic function (Lemma~\ref{p:rin:hor_regular}), so that the right-hand side of (\ref{e:rin:nl_Z_eq}) is $( r-r_+ )^{-\mathrm{i}q_{ab}}$ times an analytic function; at infinity, it behaves as $\mathrm{e}^{\mathrm{i}\omega_{ab} r_*}$.
+
+\paragraph{Angular decomposition.}
+Let us assume that $a\omega_{ab}$ is not an exceptional point of the angular problem, $a\omega_{ab}\not\in\mathsf{X}_{0,2\mm}$, and let $(A_j,S_j)$ be the eigenvalues and eigenfunctions of the angular equation for $s=0$, the azimuthal number $2\mm$ and $c = a\omega_{ab}$, normalized by (\ref{e:rin:norm_S_b}), with $\lambda_j = A_j - 4a\mm\omega_{ab} + a^2\omega_{ab}^2$.
+The function $\rho^2 S_a S_b = ( r^2 + a^2\cos^2\th ) \, S_a S_b$ is, for each $r$, of the type required in point~1, and its expansion (\ref{e:rin:expansion_b}) reads
+\be \label{e:rin:nl_g_j}
+    \rho^2 \, S_a S_b = \sum_j \left( \mathsf{g}^{(0)}_j \, r^2 + \mathsf{g}^{(2)}_j \, a^2 \right) S_j , \qquad \encadre{ \mathsf{g}^{(0)}_j := \langle S_j , S_a S_b \rangle_{\rm b} , \quad \mathsf{g}^{(2)}_j := \langle S_j , \cos^2\th \; S_a S_b \rangle_{\rm b} } .
+\ee
+Seeking $Z_{ab} = \sum_j Z_j(r) \, S_j(\th)$ and proceeding as in the proof of Property~\ref{p:rin:Green}, we get, for each $j$, a radial equation with a source: in the form (\ref{e:rin:radial_Pi}),
+\be \label{e:rin:nl_Z_j_eq}
+    \derd{}{r} \left( \Delta \, \derd{Z_j}{r} \right) + \Pi \, Z_j = \sigma_j , \qquad \encadre{ \sigma_j(r) := \left( \mathsf{g}^{(0)}_j \, r^2 + \mathsf{g}^{(2)}_j \, a^2 \right) R^{\rm up}_a(r) \, R^{\rm up}_b(r) } ,
+\ee
+where $\Pi = \Pi( \omega_{ab}, \lambda_j; r )$ is the potential for $s=0$ and the azimuthal number $2\mm$.
+
+\begin{texample}{Schwarzschild black hole}{rin:nl_Schw}
+For $a=0$, the angular functions are the functions $S^0_\ell$ of (\ref{e:rin:def_S0}), whatever the frequency, and the coefficients $\mathsf{g}^{(0)}_j$ are integrals of three spherical harmonics. For two modes $\ell=\mm=2$, $S_a = S_b = ( 15/16 )^{1/2} \sin^2\th$, whereas the function $S^0_4$ of the azimuthal number $4$ is $( 315/256 )^{1/2} \sin^4\th$ [Eqs.~(\ref{e:swh:def_Ylm}) and (\ref{e:rin:def_S0}); the normalization is $\int_0^\pi ( S^0_\ell )^2 \sin\th \, \D\th = 1$]. Hence
+\be \label{e:rin:nl_Gaunt}
+    S_a S_b = \frac{15}{16} \, \sin^4\th = \sqrt{\frac{5}{7}} \; S^0_4 :
+\ee
+\emph{the product of two modes $\ell=\mm=2$ is a pure harmonic $\ell=\mm=4$}, the sum over $j$ reduces to one term, with $\mathsf{g}^{(0)} = \sqrt{5/7}\simeq 0.845$, and the quadratic mode has the angular dependence of $Y_{44}$.
+In general, for $a=0$, the product of two modes $(\ell_a,\mm)$ and $(\ell_b,\mm)$ contains the harmonics $\ell$ such that $\max( | \ell_a-\ell_b | , 2|\mm| ) \leq\ell\leq\ell_a+\ell_b$, with $\ell_a+\ell_b-\ell$ even (rules of addition of angular momenta and parity). For $a\neq 0$, all the indices $j$ of the same parity contribute, but the sum is dominated by the terms allowed for $a=0$ (Sec.~\ref{s:rin:computer}).
+\end{texample}
+
+\begin{tprop}{radial functions of a quadratic quasinormal mode}{rin:quadratic}
+Let $a$ and $b$ be two quasinormal modes of the scalar field with the azimuthal number $\mm$, satisfying (\ref{e:rin:hyp_simple}), and let $j$ be an index of the angular problem for $( 2\mm, \, a\omega_{ab} )$. Assume that
+\begin{enumerate}
+\item[(i)] $\omega_{ab}$ belongs to $\mathscr{D}$ and is not an exceptional frequency of the horizon: $\omega_{ab}\not\in\mathsf{E}_{0,2\mm}$, i.e. $2\mathrm{i}q_{ab}\not\in\{1,2,3,\ldots\}$;
+\item[(ii)] $a\omega_{ab}\not\in\mathsf{X}_{0,2\mm}$ and $\omega_{ab}$ is not a zero of the function $\mathscr{W}_j$ of (\ref{e:rin:def_W_j}): it is not a quasinormal frequency of the sector $2\mm$ for the index $j$;
+\item[(iii)] there is a direction $\vartheta_0\in\mathsf{I}(\omega_{ab})$ at an angular distance less than $\pi/2$ from $\mathsf{I}(\omega_a)$ and from $\mathsf{I}(\omega_b)$.
+\end{enumerate}
+Then the equation (\ref{e:rin:nl_Z_j_eq}) has a unique solution $Z_j$ on $(r_+,+\infty)$ such that $( r-r_+ )^{\mathrm{i}q_{ab}} Z_j$ is analytic at $r_+$ and $\mathrm{e}^{-\mathrm{i}\omega_{ab} r} r^{-2\mathrm{i}m\omega_{ab}} Z_j$ grows at most as a power of $|r|$ along the rays of direction $\vartheta_0$. It is given by
+\be \label{e:rin:nl_Z_j}
+    \encadre{ Z_j(r) = \frac{1}{\mathscr{W}_j(\omega_{ab})} \left[ R^{\rm up}_{\omega_{ab}}(r) \;\; \mathrm{f.p.}\!\!\int_{r_+}^{r} R^{\rm in}_{\omega_{ab}} \, \sigma_j \, \D r' + R^{\rm in}_{\omega_{ab}}(r) \int_{r}^{\infty \mathrm{e}^{\mathrm{i}\vartheta_0}} R^{\rm up}_{\omega_{ab}} \, \sigma_j \, \D r' \right] } ,
+\ee
+where $R^{\rm in}_{\omega_{ab}}$ and $R^{\rm up}_{\omega_{ab}}$ are the radial functions for $( \omega_{ab}, \lambda_j )$ and the azimuthal number $2\mm$, the first integral is the finite part (\ref{e:rin:def_fp}) at the horizon, for the exponent $\beta = - 2\mathrm{i}q_{ab}$, continued by an ordinary integral, and the second one is taken along a path of $\mathscr{O}$ that ends with a half-line of direction $\vartheta_0$. In other words,
+\be \label{e:rin:nl_Z_reg}
+    Z_j(r) = \mathrm{reg}\!\!\int_{r_+}^{\infty} G_j( \omega_{ab}; r, r' ) \, \sigma_j(r') \, \D r' ,
+\ee
+with the Green function (\ref{e:rin:Green}) and the regularized integral (\ref{e:rin:def_reg}). Moreover, when $r\to\infty$ along the rays of direction $\vartheta_0$,
+\be \label{e:rin:nl_log}
+    \encadre{ Z_j(r) = \frac{\mathrm{e}^{\mathrm{i}\omega_{ab} r_*}}{r} \left[ \frac{\mathsf{g}^{(0)}_j}{2\mathrm{i}\omega_{ab}} \, \ln r + \mathfrak{z}_j + o(1) \right] } ,
+\ee
+where $\mathfrak{z}_j$ is a constant.
+\end{tprop}
+\begin{proof}
+We drop the indices $ab$ and $j$ of $\omega_{ab}$, $q_{ab}$, $\sigma_j$, $\mathscr{W}_j(\omega_{ab})$, and we denote by $z := r-r_+$ the distance to the horizon and by $P' = \D P/\D r$ the derivative of a function of $r$.
+
+\emph{Step 1: the two primitives at the horizon.} Since $2\mathrm{i}q$ has the positive real part $- \mathrm{Im}\,\omega/\kappa$ and is not a positive integer, it is not an integer, and the radial equation has the two Frobenius solutions $R^{\rm in}_\omega = \mathfrak{n}_\omega \, z^{-\mathrm{i}q} h_1$ and $R^{\Hor,{\rm out}} = z^{\mathrm{i}q} h_2$ of Lemma~\ref{p:rin:hor_regular}, $h_1$ and $h_2$ being analytic for $|z|<r_+-r_-$.
+By the same lemma, applied to the modes $a$ and $b$ [which are not exceptional, by (\ref{e:rin:hyp_simple})], $R^{\rm up}_a R^{\rm up}_b = R^{\rm in}_a R^{\rm in}_b/( B^{\rm ref}_a B^{\rm ref}_b )$ is $z^{-\mathrm{i}( q_a+q_b )}$ times an analytic function, so that
+\[
+    \sigma = z^{-\mathrm{i}q} F , \qquad R^{\rm in}_\omega \, \sigma = z^{-2\mathrm{i}q} \; \mathfrak{n}_\omega h_1 F , \qquad R^{\Hor,{\rm out}} \, \sigma = h_2 F ,
+\]
+with $F$ analytic in the same disc. The exponent $\beta = -2\mathrm{i}q$ is not a negative integer; by the second property of the finite part listed in Sec.~\ref{s:rin:exc_norm},
+\[
+    P_{\rm in}(r) := \mathrm{f.p.}\!\!\int_{r_+}^{r} R^{\rm in}_\omega \, \sigma \, \D r' = z^{1-2\mathrm{i}q} \, \mathfrak{p}_1(z)
+\]
+is the unique primitive of $R^{\rm in}_\omega \sigma$ of this form, with $\mathfrak{p}_1$ analytic; it extends to a primitive on $\mathscr{O}$. On the other hand, $P_{\rm out}(r) := \int_{r_+}^r R^{\Hor,{\rm out}} \, \sigma \, \D r' = z \, \mathfrak{p}_2(z)$, with $\mathfrak{p}_2$ analytic, is an ordinary integral.
+
+\emph{Step 2: bounds at infinity.} Let $\Gamma$ be a ray of direction $\vartheta_0$ and $\mu := \mathrm{Im} ( \omega \mathrm{e}^{\mathrm{i}\vartheta_0} ) > 0$. By (iii) and Property~\ref{p:rin:up}, applied with sectors $\mathsf{S}_{\vartheta,\delta}$ that contain $\Gamma$, the expansions (\ref{e:rin:R_up}) of $R^{\rm up}_a$, $R^{\rm up}_b$ and $R^{\rm up}_\omega$ hold on $\Gamma$; with (\ref{e:rin:tortoise_inf}), this gives
+\be \label{e:rin:nl_sigma_inf}
+    \sigma = \mathrm{e}^{\mathrm{i}\omega r_*} \left[ \mathsf{g}^{(0)} + O\left( \frac{1}{r} \right) \right] , \qquad R^{\rm up}_\omega \, \sigma = \frac{\mathrm{e}^{2\mathrm{i}\omega r_*}}{r} \left[ \mathsf{g}^{(0)} + O\left( \frac{1}{r} \right) \right] \qquad ( r\in\Gamma ) ,
+\ee
+where $| \mathrm{e}^{\mathrm{i}\omega r_*} |$ decays as $\mathrm{e}^{-\mu |r|}$ times a power of $|r|$. Hence $I_\infty(r) := \int_r^{\infty \mathrm{e}^{\mathrm{i}\vartheta_0}} R^{\rm up}_\omega \sigma \, \D r'$ converges, is a primitive of $- R^{\rm up}_\omega \sigma$ on $\mathscr{O}$, does not depend on the path (Cauchy's theorem, the integrand decaying exponentially in the half-strip between two half-lines of direction $\vartheta_0$) and is $O( \mathrm{e}^{2\mathrm{i}\omega r_*}/r )$ on $\Gamma$.
+As for $R^{\rm in}_\omega$, like any solution, it is bounded on $\Gamma$ by $\mathrm{e}^{\mu |r|}$ times a power of $|r|$ (Lemma~\ref{p:rin:apriori}, applied to $W = \Delta^{1/2} R$).
+More precisely, let $R^{\rm dn}_\omega$ be the solution that behaves as $\mathrm{e}^{-\mathrm{i}\omega r_*}/r$: it is the function $R^{\rm up}$ of the radial equation for $(-\omega,-2\mm)$, which is the same equation since, for $s=0$, the latter involves $\omega$ and the azimuthal number only through $K^2$ and $\lambda$; its expansion holds on $\Gamma$, because $\vartheta_0$ is at an angular distance less than $\pi/2$ from $\mathsf{I}(-\omega)$, the complement of the closure of $\mathsf{I}(\omega)$ in $(-\pi/2,\pi/2)$ [which is not empty: $\mathrm{Im}\,\omega<0$].
+The two solutions $R^{\rm dn}_\omega$ and $R^{\rm up}_\omega$ are independent, with $\Delta ( R^{\rm dn}_\omega {R^{\rm up}_\omega}' - R^{\rm up}_\omega {R^{\rm dn}_\omega}' ) = 2\mathrm{i}\omega$ (evaluate this constant on $\Gamma$ at infinity), so that
+\be \label{e:rin:nl_Binc}
+    R^{\rm in}_\omega = B^{\rm inc} R^{\rm dn}_\omega + B^{\rm ref} R^{\rm up}_\omega \qand \mathscr{W} = 2\mathrm{i}\omega \, B^{\rm inc}
+\ee
+for some constants $B^{\rm inc}$ and $B^{\rm ref}$, which are the continuations of those of (\ref{e:rin:W_Binc}); $B^{\rm inc}\neq 0$ by (ii).
+
+\emph{Step 3: the function (\ref{e:rin:nl_Z_j}) is a solution with the required properties.} Let $Z := \mathscr{W}^{-1} ( R^{\rm up}_\omega P_{\rm in} + R^{\rm in}_\omega I_\infty )$. Since $P_{\rm in}' = R^{\rm in}_\omega \sigma$ and $I_\infty' = - R^{\rm up}_\omega \sigma$, the terms that contain $\sigma$ cancel in $Z'$, and the computation made in the proof of Property~\ref{p:rin:Green} gives
+$( \Delta Z' )' + \Pi Z = \mathscr{W}^{-1} \Delta ( R^{\rm in}_\omega {R^{\rm up}_\omega}' - R^{\rm up}_\omega {R^{\rm in}_\omega}' ) \, \sigma = \sigma$: $Z$ is a solution of (\ref{e:rin:nl_Z_j_eq}).
+\emph{At the horizon}, write $R^{\rm up}_\omega = c_1 R^{\rm in}_\omega + c_2 R^{\Hor,{\rm out}}$. The function $- c_1 P_{\rm in} - c_2 P_{\rm out}$ has the same derivative as $I_\infty$, hence $I_\infty = \mathsf{K} - c_1 P_{\rm in} - c_2 P_{\rm out}$ for some constant $\mathsf{K}$, and
+\begin{align*}
+    \mathscr{W} Z & = \left( c_1 R^{\rm in}_\omega + c_2 R^{\Hor,{\rm out}} \right) P_{\rm in} + R^{\rm in}_\omega \left( \mathsf{K} - c_1 P_{\rm in} - c_2 P_{\rm out} \right) \\
+    & = \mathsf{K} \, R^{\rm in}_\omega + c_2 \left( R^{\Hor,{\rm out}} P_{\rm in} - R^{\rm in}_\omega P_{\rm out} \right) .
+\end{align*}
+The terms in $c_1$, which are of the order of $z^{1-3\mathrm{i}q}$ and would spoil the regularity, have cancelled, and what remains is
+\[
+    \mathscr{W} Z = z^{-\mathrm{i}q} \left[ \mathsf{K} \, \mathfrak{n}_\omega h_1 + c_2 \, z \left( h_2 \, \mathfrak{p}_1 - \mathfrak{n}_\omega h_1 \, \mathfrak{p}_2 \right) \right] :
+\]
+$z^{\mathrm{i}q} Z$ is analytic at $z=0$. \emph{At infinity}, on $\Gamma$: by Step~2, $R^{\rm in}_\omega \sigma$ is bounded by a power of $|r|$, hence so is $P_{\rm in}$, and $R^{\rm up}_\omega P_{\rm in}$ is $\mathrm{e}^{\mathrm{i}\omega r_*}$ times a function bounded by a power of $|r|$; $R^{\rm in}_\omega I_\infty$ is bounded by $\mathrm{e}^{\mu|r|} | \mathrm{e}^{2\mathrm{i}\omega r_*} |$ times a power of $|r|$, i.e. by $| \mathrm{e}^{\mathrm{i}\omega r_*} |$ times a power of $|r|$.
+Since $\mathrm{e}^{\mathrm{i}\omega r_*} = ( 2m )^{-2\mathrm{i}m\omega} \mathrm{e}^{\mathrm{i}\omega r} r^{2\mathrm{i}m\omega} ( 1 + O(1/r) )$, the function $\mathrm{e}^{-\mathrm{i}\omega r} r^{-2\mathrm{i}m\omega} Z$ grows at most as a power of $|r|$ on $\Gamma$.
+
+\emph{Step 4: uniqueness.} The difference $D$ of two solutions with these properties is a solution of the homogeneous radial equation. Being horizon-regular, it is a multiple of $R^{\rm in}_\omega$ (Lemma~\ref{p:rin:hor_regular}, point~1); by the last statement of point~1 of Property~\ref{p:rin:up}, it is also a multiple of $R^{\rm up}_\omega$. Since $\mathscr{W}\neq 0$, $D = 0$.
+
+\emph{Step 5: the logarithm.} By (\ref{e:rin:nl_Binc}) and (\ref{e:rin:nl_sigma_inf}), on $\Gamma$,
+\[
+    R^{\rm in}_\omega \, \sigma = B^{\rm inc} \left[ \frac{\mathsf{g}^{(0)}}{r} + O\left( \frac{1}{r^2} \right) \right] + B^{\rm ref} \, R^{\rm up}_\omega \, \sigma ,
+\]
+whose second term decays exponentially. Integrating along $\Gamma$, $P_{\rm in}(r) = B^{\rm inc} \, \mathsf{g}^{(0)} \ln r + \mathsf{c} + o(1)$ for some constant $\mathsf{c}$: the incident part of $R^{\rm in}_\omega$ and the source oscillate in opposite ways, their product decays only as $1/r$, and the integral diverges logarithmically.
+On the other hand, $R^{\rm in}_\omega I_\infty = O( \mathrm{e}^{\mathrm{i}\omega r_*}/r^2 )$. Therefore
+\[
+    Z = \frac{R^{\rm up}_\omega}{2\mathrm{i}\omega \, B^{\rm inc}} \left[ B^{\rm inc} \, \mathsf{g}^{(0)} \ln r + \mathsf{c} + o(1) \right] + O\left( \frac{\mathrm{e}^{\mathrm{i}\omega r_*}}{r^2} \right) ,
+\]
+which is (\ref{e:rin:nl_log}), with $\mathfrak{z} = \mathsf{c}/( 2\mathrm{i}\omega B^{\rm inc} )$.
+Finally, (\ref{e:rin:nl_Z_reg}) is a rewriting of (\ref{e:rin:nl_Z_j}): $G_j( \omega; r, r' ) \, \sigma(r')$ is $R^{\rm up}_\omega(r) R^{\rm in}_\omega(r') \sigma(r')/\mathscr{W}$ for $r'<r$ and $R^{\rm in}_\omega(r) R^{\rm up}_\omega(r') \sigma(r')/\mathscr{W}$ for $r'>r$, and the definition (\ref{e:rin:def_reg}) can be used with $r_1\geq r$.
+\end{proof}
+
+Let us comment on this result.
+\begin{itemize}
+\item \emph{The quadratic mode is the Green function applied to the product of the two modes}, as the heuristic argument suggested, but with integrals that must be regularized at both ends. On the real axis, the source $\sigma_j$ diverges at infinity, as $\mathrm{e}^{| \mathrm{Im}\,\omega_{ab} | r_*}$, and so does the integrand $R^{\rm up}_{\omega_{ab}} \sigma_j$, as the square of this factor;
+at the horizon, $| R^{\rm in}_{\omega_{ab}} \sigma_j |$ behaves as $( r-r_+ )^{-| \mathrm{Im}\,\omega_{ab} |/\kappa}$, which is not integrable when $| \mathrm{Im}\,\omega_{ab} | \geq \kappa$. These divergences are those of the quasinormal modes themselves, and we cure them by the tools introduced in Sec.~\ref{s:rin:exc_norm} for the norm of a mode: the rotation of the contour at infinity and the finite part at the horizon.
+Property~\ref{p:rin:quadratic} shows that these prescriptions are not conventions: they are imposed by the regularity on the future horizon and by the absence of incoming radiation.
+\item \emph{Hypothesis (iii)} ensures, through Property~\ref{p:rin:up}, that the two parent modes have their outgoing behaviour along the rays that are used; it is sufficient, not necessary, the expansion of an outgoing solution remaining valid in a wider range of directions than the one covered by that property. If $\mathrm{Re}\,\omega_a$ and $\mathrm{Re}\,\omega_b$ have the same sign, it is always satisfied: $\mathsf{I}(\omega_a)\cap\mathsf{I}(\omega_b)$ is then a non-empty interval, contained in $\mathsf{I}(\omega_{ab})$ [if $\mathrm{Im} ( \omega_a \mathrm{e}^{\mathrm{i}\vartheta} )$ and $\mathrm{Im} ( \omega_b \mathrm{e}^{\mathrm{i}\vartheta} )$ are positive, so is their sum].
+For a prograde mode $a$ and a mirror mode $b$, writing $\omega_b = - | \omega_b | \, \mathrm{e}^{\mathrm{i}\delta_b}$ and $\omega_{ab} = | \omega_{ab} | \, \mathrm{e}^{-\mathrm{i}\delta_{ab}}$, with $\delta_b$ and $\delta_{ab}$ in $(0,\pi/2)$ if $\mathrm{Re}\,\omega_{ab}>0$, one has $\mathsf{I}(\omega_{ab}) = ( \delta_{ab}, \pi/2 )$ and $\mathsf{I}(\omega_b) = ( -\pi/2, -\delta_b )$, and (iii) holds iff $\delta_{ab} + \delta_b < \pi/2$; this is the case in the examples below.
+\item \emph{The whole mode.} The quadratic mode is $Z_{ab} = \sum_j Z_j S_j$. We shall not examine the convergence of this sum\stated; in the examples below, its terms decrease rapidly (Sec.~\ref{s:rin:computer}), and for $a=0$ it is finite (Example~\ref{x:rin:nl_Schw}).
+\item \emph{Resonances.} If $\omega_{ab}$ were a quasinormal frequency of the sector $2\mm$, the forced oscillation would be resonant and a secular term in $t \, \mathrm{e}^{-\mathrm{i}\omega_{ab} t}$ would appear; hypothesis (ii) excludes this case, which does not occur for the modes considered here.
+\item \emph{The logarithm.} By (\ref{e:rin:nl_log}), the quadratic mode is not exactly of the form $\mathrm{e}^{-\mathrm{i}\omega_{ab} ( t-r_* )}/r$ at large distance: with respect to an outgoing wave, it grows as $\ln r$. This is a peculiarity of the model, due to the slow decay of its source: $\Phi_1^2$ decays as $1/r^2$, so that the equation for $r\Phi_2$ has a source in $1/r$ along the outgoing rays, whose integral over $r$ diverges logarithmically.
+As a consequence, the ratio of the amplitude of the quadratic mode to the product of the amplitudes of its parents, which is the quantity of interest, has no limit at infinity in this model: we shall evaluate it at a finite radius.
+Similar difficulties arise for the second-order gravitational perturbations, whose equations must be regularized at infinity and at the horizon; this is achieved by a suitable choice of the second-order variables, which differ from the naive ones by terms quadratic in the first-order perturbations \cite{CampaL99,IokaN07,BucciJKT24}, after which the amplitudes at infinity are well defined.
+\end{itemize}
+
+\begin{remark} \label{r:rin:nl_cut}
+For the Schwarzschild black hole, the prograde and mirror modes have the frequencies $\omega_a$ and $- \overline{\omega_a}$, and their combination has the purely imaginary frequency $\omega_{ab} = 2\mathrm{i} \, \mathrm{Im}\,\omega_a$, which lies on the cut: $\mathsf{I}(\omega_{ab})$ is empty and $R^{\rm up}_{\omega_{ab}}$ is not defined (Sec.~\ref{s:qnm:continuation}).
+The corresponding term of the source, $2 | C_a |^2 \mathrm{e}^{2 ( \mathrm{Im}\,\omega_a ) t} | R^{\rm up}_a |^2 S_a^2$ for real initial data of the form considered in Sec.~\ref{s:rin:exc_experiment}, does not oscillate. One may still define two functions $Z_j^{\pm}$ by (\ref{e:rin:nl_Z_j}), with the rotated half-lines of directions $\pm\vartheta_0$, $\pi/2<\vartheta_0<\pi$, along which the continuations of $R^{\rm up}$ from the two sides of the cut are recessive
+(this goes beyond Property~\ref{p:rin:up}, which is restricted to the directions of the right half-plane; see the paragraph on the cut that follows it).
+The equation being real for $a=0$ and a purely imaginary frequency, the two determinations are complex conjugate of each other on the real axis.
+Which combination appears in the field is suggested by the formal derivation given below: when the contour of the inverse Laplace transform is pushed down, it runs along the two sides of the cut, and the pole $\mathrm{i}/( \omega - \omega_{ab} )$ of the source lies \emph{on} the cut; each side passes it by a half-circle and contributes half a residue, with its own determination of the Green function.
+The sum is the half-sum $\frac{1}{2} ( Z_j^+ + Z_j^- ) = \mathrm{Re}\,Z_j^{\pm}$, the remaining principal-value integrals along the cut belonging to the tail: one expects a non-oscillating quadratic mode, which decays as $\mathrm{e}^{-2 | \mathrm{Im}\,\omega_a | t}$, with this real coefficient. We shall compare this prediction with a numerical solution in Sec.~\ref{s:rin:nl_experiment}.
+The same situation occurs, for any $a$, in the axisymmetric channel of (\ref{e:rin:nl_channels}), for the combination of a mode with its own complex conjugate.
+\end{remark}
+
+\paragraph{Quadratic modes and the initial value problem.}
+It remains to relate these special solutions to the second-order field generated by given initial data. Let us apply to the second equation (\ref{e:rin:nl_channels}) the method of Sec.~\ref{s:rin:excitation}. Since $\psi_2$ has vanishing data, point~2 of Remark~\ref{r:rin:Green} of Sec.~\ref{s:rin:exc_Green} gives, for its Laplace transform,
+\[
+    \left( \mathcal{R}_0 + \mathcal{S}_0 \right) \hat\psi_2 = \rho^2 \; \widehat{\psi_1^2} , \qquad \widehat{\psi_1^2}(\omega,r,\th) = \int_0^{+\infty} \mathrm{e}^{\mathrm{i}\omega t} \, \psi_1(t,r,\th)^2 \, \D t .
+\]
+If $\psi_1$ contains the modes $a$ and $b$, with the amplitudes $C_a$ and $C_b$, then $\psi_1^2$ contains the term
+\[
+    ( 2 - \delta_{ab} ) \, C_a C_b \, \mathrm{e}^{-\mathrm{i}\omega_{ab} t} R^{\rm up}_a R^{\rm up}_b S_a S_b , \quad \mbox{of Laplace transform} \quad \frac{\mathrm{i} \, ( 2 - \delta_{ab} ) \, C_a C_b}{\omega - \omega_{ab}} \, R^{\rm up}_a R^{\rm up}_b S_a S_b ,
+\]
+the factor $2$ for $a\neq b$ being that of the double product: the transform of the source has a simple pole at $\omega = \omega_{ab}$.
+When the contour of the inverse transform (\ref{e:rin:psi_Green}) is pushed into the lower half-plane, this pole of the \emph{source} adds its residue to those of the poles of the Green function. Encircled clockwise, it contributes $(-\mathrm{i}) \times \mathrm{i} = 1$ times
+\[
+    ( 2 - \delta_{ab} ) \, C_a C_b \; \mathrm{e}^{-\mathrm{i}\omega_{ab} t} \sum_j S_j(\th) \int G_j( \omega_{ab}; r, r' ) \, \sigma_j(r') \, \D r' ,
+\]
+in which we recognize (\ref{e:rin:nl_Z_reg}), provided that the integral is understood as the regularized one. We are thus led to the following decomposition of the second-order field at late times:
+\be \label{e:rin:nl_psi2}
+    \encadre{ \psi_2 \simeq \sum_{a\leq b} ( 2 - \delta_{ab} ) \; C_a C_b \; \mathrm{e}^{-\mathrm{i}\omega_{ab} t} \, Z_{ab}(r,\th) \; + \; \sum_n C^{(2)}_n \, \mathrm{e}^{-\mathrm{i}\omega_n t} \, R^{\rm up}_n(r) \, S_n(\th) \; + \; \psi_2^{\rm tail} } ,
+\ee
+where the first sum bears on the pairs of modes of the first-order field, the second one on the quasinormal modes of the sector $2\mm$, and the last term is the contribution of the cut.
+This derivation is formal, even more so than that of Sec.~\ref{s:rin:exc_factors}: the expansion of $\psi_1$ in quasinormal modes holds only at late times, in a region that depends on $r$, and the integrals have been regularized by hand. We shall therefore test (\ref{e:rin:nl_psi2}) against a numerical solution. Its content is the following.
+\begin{itemize}
+\item \emph{The amplitude of a quadratic mode is fixed by those of its parents.} The coefficient $( 2 - \delta_{ab} ) Z_{ab}$ depends only on the black hole and on the two modes, not on the initial data: once $C_a$ and $C_b$ have been measured in the first-order signal, the quadratic mode is predicted without any free parameter. For the gravitational field, this makes the quadratic modes a test of the nonlinear structure of general relativity.
+\item \emph{Linear modes are excited at second order.} The amplitudes $C^{(2)}_n$ of the quasinormal modes of the sector $2\mm$ depend on the whole history of the source, including the early times at which $\psi_1$ is not a sum of modes; they are not determined by $C_a$ and $C_b$, although they are quadratic in the initial data.
+In a signal, they add to the amplitudes that the same modes have at first order, when the first-order perturbation has a component of azimuthal number $2\mm$.
+\item \emph{A quadratic mode does not survive long.} Its damping rate is the sum of those of its parents; for $a = b$, it is twice the damping rate of the parent mode, which, in the cases considered here, exceeds the damping rate of the fundamental modes of the sector $2\mm$. For instance, for the scalar field on the Schwarzschild spacetime, $m\,\omega_{220} = 0.4836 - 0.0968\,\mathrm{i}$ gives the quadratic frequency $2 m\,\omega_{220} = 0.9673 - 0.1935\,\mathrm{i}$,
+whereas the fundamental mode $\ell=4$ has $m\,\omega_{440} = 0.8674 - 0.0964\,\mathrm{i}$: the quadratic mode oscillates slightly faster than the linear mode of the same harmonic and decays twice as fast. It can therefore be seen only during a limited time, before the linear modes --- and, as we shall see, the tail --- take over.
+\item \emph{Mirror modes matter.} The first-order field of azimuthal number $\mm$ contains the prograde modes and the mirror modes (Sec.~\ref{s:rin:exc_mirror}); for each pair of values of $\ell$ and of the overtone indices, there are thus four quadratic frequencies, $\omega_a+\omega_b$, $\omega_a+\omega_b'$, $\omega_a'+\omega_b$ and $\omega_a'+\omega_b'$ (three if the two modes coincide).
+\end{itemize}
+
+\subsection{A numerical experiment at second order} \label{s:rin:nl_experiment}
+
+Let us put the decomposition (\ref{e:rin:nl_psi2}) to the test, by extending the experiment of Sec.~\ref{s:rin:exc_experiment} to the second order. The first-order field has the azimuthal number $\mm=2$ and is expanded as in (\ref{e:rin:exp_expansion}), with components $\chi^{(1)}_\ell$; the second-order field of (\ref{e:rin:nl_channels}) has the azimuthal number $4$ and is expanded in the same way,
+\[
+    \psi_2(t,r,\th) = \frac{1}{\sqrt{r^2+a^2}} \sum_{\ell'} \chi^{(2)}_{\ell'}(t,r_*) \, S^0_{\ell'}(\th) , \qquad \ell'\in\{4,6,8,\ldots\} ,
+\]
+on the functions $S^0_{\ell'}$ of the azimuthal number $4$. Multiplying $\mathcal{T}_0 ( \psi_2 \mathrm{e}^{4\mathrm{i}\ph} ) = - \rho^2 \psi_1^2 \, \mathrm{e}^{4\mathrm{i}\ph}$ by $\Delta/(r^2+a^2)^{3/2}$ and projecting on $S^0_{\ell'}$, we obtain the system (\ref{e:rin:exp_system}), written for $\mm=4$, with an additional term in the right-hand side (Sec.~\ref{s:rin:computer}):
+\be \label{e:rin:nl_system}
+    \mathfrak{s}_{\ell'} := - \frac{\Delta}{(r^2+a^2)^{5/2}} \sum_{\ell_1,\ell_2} \left( r^2 \, \mathsf{G}^{(0)}_{\ell'\ell_1\ell_2} + a^2 \, \mathsf{G}^{(2)}_{\ell'\ell_1\ell_2} \right) \chi^{(1)}_{\ell_1} \chi^{(1)}_{\ell_2} ,
+\ee
+where $\mathsf{G}^{(0)}_{\ell'\ell_1\ell_2}$ is the integral over $x = \cos\th\in(-1,1)$ of the product of the function $S^0_{\ell'}$ of the azimuthal number $4$ and of the functions $S^0_{\ell_1}$, $S^0_{\ell_2}$ of the azimuthal number $2$, and $\mathsf{G}^{(2)}_{\ell'\ell_1\ell_2}$ the same integral with the weight $x^2$.
+The two systems are integrated together, by the same method as in Sec.~\ref{s:rin:exc_experiment}; the data are (\ref{e:rin:exp_data}) for $\chi^{(1)}$, and zero for $\chi^{(2)}$. We consider two black holes: $a = 0.9\,m$, with six harmonics for each field and the grid of Sec.~\ref{s:rin:exc_experiment}, and $a=0$.
+For $a=0$, the harmonics decouple, the fields are real, $\chi^{(1)}_2$ is the only non-vanishing first-order component and, by (\ref{e:rin:nl_Gaunt}), it feeds the single second-order component $\chi^{(2)}_4$, with $\mathfrak{s}_4 = - \sqrt{5/7} \, ( 1 - 2m/r ) \, ( \chi^{(1)}_2 )^2/r$; in view of Sec.~\ref{s:rin:nl_tails}, this evolution is carried out up to $t = 560\,m$, on the larger grid $-290\,m\leq r_*\leq 340\,m$.
+
+\paragraph{Prediction.}
+According to (\ref{e:rin:exp_prediction}), a mode $a$ contributes to $\chi^{(1)}_2$ the term $\mathfrak{a}_a(r) \, \mathrm{e}^{-\mathrm{i}\omega_a t}$, with $\mathfrak{a}_a(r) = ( r^2+a^2 )^{1/2} \, C_a \mathsf{Y}_{2a} R^{\rm up}_a(r)$, where $\mathsf{Y}_{2a} = \langle S^0_2 , S_a \rangle_{\rm b}$. By (\ref{e:rin:nl_psi2}), the pair $(a,b)$ then contributes to $\chi^{(2)}_4$ the term
+\be \label{e:rin:nl_N_ab}
+    \encadre{ \mathfrak{N}_{ab}(r) \; \mathfrak{a}_a(r) \, \mathfrak{a}_b(r) \; \mathrm{e}^{-\mathrm{i}\omega_{ab} t} , \qquad \mathfrak{N}_{ab}(r) := \frac{( 2 - \delta_{ab} ) \sum_j \langle S^0_4 , S_j \rangle_{\rm b} \, Z_j(r)}{( r^2+a^2 )^{1/2} \; \mathsf{Y}_{2a} \mathsf{Y}_{2b} \; R^{\rm up}_a(r) \, R^{\rm up}_b(r)} } .
+\ee
+The function $\mathfrak{N}_{ab}$, which has the dimension of a length, is the ratio of the amplitude of the quadratic mode to the product of the amplitudes of its parents, in the components $\chi^{(2)}_4$ and $\chi^{(1)}_2$ recorded at the same radius: it depends only on the black hole and on the two modes.
+We compute it from (\ref{e:rin:nl_Z_j}), the frequencies, the constants $B^{\rm ref}_a$ and the radial functions being obtained as in Sec.~\ref{s:rin:excitation} (Sec.~\ref{s:rin:computer}); the sum over $j$ is restricted to the three eigenfunctions that reduce to $S^0_4$, $S^0_6$ and $S^0_8$ for $a=0$, the third one contributing $10^{-10}$ in relative value.
+By (\ref{e:rin:nl_log}), $\mathfrak{N}_{ab}(r)$ grows logarithmically at large $r$: for the pair of modes $(2,2,0)$ of the Schwarzschild black hole, $\mathfrak{N}_{ab}\simeq ( 2\mathrm{i}\omega_{ab} )^{-1} \sqrt{5/7} \, \ln (r/m) + \mathfrak{z} = ( 0.084 - 0.420\,\mathrm{i} ) \, m \ln (r/m) + ( 0.400 + 0.927\,\mathrm{i} ) \, m$, an expansion that we have checked numerically, on a complex ray and on the real axis (Sec.~\ref{s:rin:computer}).
+
+\paragraph{Comparison.}
+The amplitudes $\mathfrak{a}_a$ of the modes of the first-order signal could be predicted as in Sec.~\ref{s:rin:exc_experiment}; to test the second-order prediction alone, we take here their values fitted on $\chi^{(1)}_2$ at the radius of observation (with the fourteen modes of Sec.~\ref{s:rin:exc_experiment} for $a = 0.9\,m$, and the modes $\ell=2$, $n\leq 2$, for $a=0$).
+We then fit $\chi^{(2)}_4$, at the same radius and on the same time interval, by a sum of terms with known frequencies and free amplitudes: the quadratic modes generated by two fundamental modes $\ell=2$, or by a fundamental mode and a first overtone, prograde or mirror; the prograde and mirror quasinormal modes $\ell=4$, $n\leq 2$, of the sector $\mm=4$ and, for $a = 0.9\,m$, the modes $\ell=6$, $n\leq 1$; and two terms in $t^{-5}$ and $t^{-6}$, which account for the tail (Sec.~\ref{s:rin:nl_tails}).
+The fitted amplitude of each quadratic mode is finally divided by the predicted one, $\mathfrak{N}_{ab} \mathfrak{a}_a \mathfrak{a}_b$. The results are given in Table~\ref{t:rin:quadratic}, for observers located at $r_* = 0$ and $r_* = 5\,m$, close to the black hole. This choice is dictated by the tail, which grows with the radius as $r^5$ and, further out, overwhelms the quadratic modes before they can be isolated; at $r_* = 10\,m$, the same comparison still gives ratios within $0.6\%$ of unity for the oscillating mode of $a=0$ ($4\%$ for the non-oscillating one), and within $1\%$ to $4\%$, depending on the mode, for $a = 0.9\,m$.
+
+\begin{table}
+\centerline{\footnotesize
+\begin{tabular}{|c|c|c|cc|cc|}
+\hline
+ & & & \multicolumn{2}{c|}{$r_* = 0$} & \multicolumn{2}{c|}{$r_* = 5\,m$} \\
+$a/m$ & parent modes & $m\,\omega_{ab}$ & $\mathfrak{N}_{ab}/m$ & fitted/predicted & $\mathfrak{N}_{ab}/m$ & fitted/predicted \\
+\hline
+\tabinput{gen/rin_quad_table.tex}\end{tabular}}
+\caption[]{\label{t:rin:quadratic} \small
+Quadratic quasinormal modes of the model (\ref{e:rin:nl_model}) in the second-order component $\chi^{(2)}_4$ generated by a first-order field of azimuthal number $\mm=2$: parent modes (a prime denotes a mirror mode), frequency (\ref{e:rin:nl_omega_ab}), coefficient $\mathfrak{N}_{ab}$ predicted by (\ref{e:rin:nl_N_ab}) and (\ref{e:rin:nl_Z_j}),
+and ratio of the amplitude fitted on the numerical solution to the predicted one, at two radii. The fits bear on the retarded times $40\,m\leq t-r_*\leq 90\,m$ for $a=0$ and $45\,m\leq t-r_*\leq 110\,m$ for $a = 0.9\,m$. In the second line, the frequency lies on the cut and the prediction is the real part of the two conjugate determinations (Remark~\ref{r:rin:nl_cut}).}
+\end{table}
+
+\begin{figure}
+\centerline{
+\begin{tikzpicture}[xscale=0.034, yscale=0.5]
+\draw[->] (18,-10) -- (208,-10);
+\node at (113,-11.7) {$t/m$};
+\draw[->] (20,-10.1) -- (20,1.0) node[above] {$\log_{10} | \chi |$};
+\foreach \x in {50,100,150,200} {\draw (\x,-10) -- (\x,-10.17) node[below] {\small $\x$};}
+\foreach \y in {-10,-8,-6,-4,-2,0} {\draw (20,\y) -- (17.8,\y) node[left] {\small $\y$};}
+\input{gen/rin_quad_figA}
+\node[gray] at (62,-0.9) {\small $\chi^{(1)}_2$};
+\node at (172,-5.6) {\small $\chi^{(2)}_4$};
+\node[blue] at (62,-8.3) {\small quadratic modes};
+\end{tikzpicture}
+\hspace{1mm}
+\begin{tikzpicture}[xscale=5.6, yscale=0.478]
+\draw[->] (1.66,-11.5) -- (2.80,-11.5);
+\node at (2.24,-13.3) {$t/m$};
+\draw[->] (1.67,-11.6) -- (1.67,0.0) node[above] {$\log_{10} | \chi |$};
+\foreach \x/\lab in {1.699/50,2/100,2.301/200,2.602/400} {\draw (\x,-11.5) -- (\x,-11.68) node[below] {\small $\lab$};}
+\foreach \y in {-10,-8,-6,-4,-2} {\draw (1.67,\y) -- (1.657,\y) node[left] {\small $\y$};}
+\input{gen/rin_quad_figB}
+\node[gray] at (2.42,-9.4) {\small $\chi^{(1)}_2$};
+\node at (2.62,-5.3) {\small $\chi^{(2)}_4$};
+\node[red] at (2.33,-3.4) {\small $\propto t^{-5}$};
+\end{tikzpicture}}
+\caption[]{\label{f:rin:quadratic} \small
+Second-order field of the model (\ref{e:rin:nl_model}) on the Schwarzschild spacetime, for the initial data (\ref{e:rin:exp_data}) of the first-order field: moduli of the second-order component $\chi^{(2)}_4$ (thick black lines) and of the first-order component $\chi^{(1)}_2$ (thin grey lines).
+\emph{Left:} at $r_* = 5\,m$; the dashed blue line is the sum of the three quadratic modes generated by the fundamental mode $(2,2,0)$ and by its mirror mode, with the amplitudes predicted by (\ref{e:rin:nl_N_ab}), and the red line is the numerical solution from which the linear modes of the sector $\mm=4$ and the other fitted terms have been subtracted, on the interval of the fit.
+\emph{Right:} at $r_* = 40\,m$, with a logarithmic scale of time; the dashed red line is the tail (\ref{e:rin:nl_tail_Schw}), which decays as $t^{-5}$.}
+\end{figure}
+
+These results, and Fig.~\ref{f:rin:quadratic}, call for the following comments.
+\begin{itemize}
+\item \emph{The quadratic modes are present, with the predicted amplitudes.} For the Schwarzschild black hole, the amplitude of the mode of frequency $2\omega_{220}$ agrees with the prediction, in modulus and in phase, within $1.2\times 10^{-4}$ at $r_* = 0$ and within $1.5\times 10^{-3}$ at $r_* = 5\,m$, whatever the interval of the fit among the five that we have tried (Sec.~\ref{s:rin:computer}); with the interval of Table~\ref{t:rin:quadratic}, the agreement is $2\times 10^{-4}$ at both radii.
+For $a = 0.9\,m$, the three quadratic modes generated by the prograde mode $(2,2,0)$ and by the mirror mode $(2,-2,0)'$ are found with the predicted amplitudes within $0.7\%$; the fits are less accurate than for $a=0$, because the frequencies to be separated are closer [$m\,\omega_{ab} = 1.563 - 0.139\,\mathrm{i}$ for the pair of prograde modes, against $1.480 - 0.068\,\mathrm{i}$ and $1.478 - 0.205\,\mathrm{i}$ for the linear modes $(4,4,0)$ and $(4,4,1)$], and the results vary by a few thousandths with the interval of the fit (Sec.~\ref{s:rin:computer}).
+\emph{This confirms the definition of the quadratic modes and the regularized formula (\ref{e:rin:nl_Z_j})}: nothing in the numerical solution knows about finite parts or complex contours.
+\item \emph{Mirror modes.} The three combinations have coefficients $\mathfrak{N}_{ab}$ of the same order of magnitude, and very different frequencies: for $a = 0.9\,m$, the mixed combination of a prograde and a mirror mode oscillates at $\mathrm{Re}\,\omega_{ab} = 0.39/m$, four times more slowly than the combination of two prograde modes, at a frequency where the sector $\mm=4$ has no quasinormal mode.
+Which combination dominates depends on the ratio of the amplitudes of the prograde and mirror modes in the first-order signal, i.e. on the initial data; the ratio of a quadratic amplitude to the square of the amplitude of the prograde mode alone is therefore \emph{not} universal, unless the mirror modes are absent.
+\item \emph{The non-oscillating quadratic mode.} For $a=0$, the first-order signal is real and contains the mode $(2,2,0)$ and its mirror with complex conjugate amplitudes; their combination is a purely damped term in $\mathrm{e}^{-2 | \mathrm{Im}\,\omega_{220} | t}$, whose frequency lies on the cut.
+With the interval of Table~\ref{t:rin:quadratic}, the fitted amplitude agrees with the real part of the regularized expression of Remark~\ref{r:rin:nl_cut} within $2\times 10^{-4}$ at $r_* = 0$ and $4\times 10^{-3}$ at $r_* = 5\,m$ (within $1.2\times 10^{-3}$ and $10^{-2}$ for the five intervals).
+This confirms the value $\mathrm{Re}\,Z_j^{\pm}$; it is not, by itself, a sharp test of the half-sum rule of Remark~\ref{r:rin:nl_cut} against another real combination of the two determinations, since their imaginary parts are small ($5\times 10^{-4}$ and $1.2\times 10^{-2}$ times the real part at these two radii).
+\item \emph{The quadratic modes are buried under the linear ones.} In the left panel of Fig.~\ref{f:rin:quadratic}, the second-order signal, after the passage of the prompt response, rings at the frequencies of the quasinormal modes $\ell=4$ of the sector $\mm=4$:
+these are the free oscillations of the heuristic discussion, excited at second order when the first-order pulse crossed the region of the potential barrier. Their damping rate, $| \mathrm{Im}\,\omega_{440} | = 0.0964/m$, is almost the same as that of the first-order signal, $0.0968/m$, and the two curves are parallel; the modulation of the modulus is due to the interference of the mode $(4,4,0)$ with its mirror.
+The quadratic modes, which decay twice as fast, lie far below: extrapolated back to $t=0$, the complex amplitude of the quadratic mode of frequency $2\omega_{220}$ is comparable to that of the linear mode $(4,4,0)$ (moduli $0.78$ and $0.72$ in the units of the figure), but the envelope of the quadratic modes is only $5\%$ of that of the signal at $t = 40\,m$ and $0.7\%$ at $t = 60\,m$.
+They are nevertheless there: once the other terms of the fit are subtracted, what remains coincides with the prediction (red and dashed blue lines; this is a graphical restatement of Table~\ref{t:rin:quadratic}), within $0.1\%$ of its local maximum for $t\leq 85\,m$ and $2\%$ at the end of the interval of the fit, during which it decreases by four orders of magnitude.
+That a component which becomes several hundred times weaker than the signal can be measured to this accuracy relies on the exact knowledge of all the frequencies involved and on the quality of the numerical data; in a noisy signal, the situation would be quite different.
+At this radius, the tail takes over at $t\simeq 235\,m$ (the last change of sign of $\chi^{(2)}_4$ occurs at $t = 230\,m$). At $r_* = 40\,m$ (right panel), it is comparable to the linear modes from the beginning of the ringdown and takes over at $t\simeq 105\,m$; the quadratic modes cannot be isolated there.
+\item \emph{The second-order tail is much stronger than the first-order one}: in the right panel, the first-order signal goes on ringing until $t\simeq 220\,m$, down to the level $3\times 10^{-8}$, where its own tail, which decays as $t^{-7}$ (Sec.~\ref{s:rin:exc_experiment}), appears, whereas the second-order signal leaves the oscillatory regime at the level $5\times 10^{-3}$, five orders of magnitude higher, and then decays as $t^{-5}$ only, although Price's law would give $t^{-11}$ for a harmonic $\ell=4$.
+Of course, the relative normalization of the two curves is arbitrary --- the physical field is (\ref{e:rin:nl_expansion}) ---, but not their slopes. We explain this behaviour in Sec.~\ref{s:rin:nl_tails}.
+\end{itemize}
+
+\subsection{Quadratic modes of the gravitational field} \label{s:rin:nl_gravity}
+
+We now summarize, without proofs\stated, what is known for the gravitational perturbations; the mechanism is the one analysed above, with the second-order equation (\ref{e:rin:nl_Teuk2}) in place of (\ref{e:rin:nl_hierarchy}).
+
+\paragraph{Channels.}
+Two first-order modes $(\ell_1,\mm_1,n_1)$ and $(\ell_2,\mm_2,n_2)$, prograde or mirror, generate quadratic modes of frequency $\omega_{\ell_1\mm_1n_1} + \omega_{\ell_2\mm_2n_2}$ and of azimuthal number $\mm_1+\mm_2$. The most important one, for the ringdown that follows the merger of two black holes on a quasi-circular orbit, is generated by the dominant mode $(2,2,0)$ combined with itself:
+it has the frequency $2\omega_{220}$ and appears in the harmonic $\ell=\mm=4$ of the signal, together with the linear modes $(4,4,n)$. For the Schwarzschild black hole, $2m\,\omega_{220} = 0.7473 - 0.1779\,\mathrm{i}$, to be compared with $m\,\omega_{440} = 0.8092 - 0.0942\,\mathrm{i}$ (gravitational modes, computed as in Chap.~\ref{s:qnm}):
+the quadratic mode has a slightly lower pitch than the fundamental linear mode of the same harmonic (whereas it has a higher one in the scalar model) and, as in the scalar model, it decays about twice as fast.
+A systematic classification of the channels for the Kerr black hole, taking into account the mirror modes and the two parities, has been given by Khera, Ma and Yang \cite{KheraMY25}.
+
+\paragraph{History.}
+The study of the second-order perturbations of the Schwarzschild black hole goes back to Tomita and Tajima \cite{Tomit74,TomitT76}; it was developed in the 1990s by Gleiser, Nicasio, Price and Pullin \cite{GleisNPP96}, and the coupling of modes in the nonlinear response of a black hole was studied numerically by Zlochower et al. \cite{ZlochGHLW03}.
+In 2007, Ioka and Nakano pointed out that the second-order quasinormal modes should be searched for in the gravitational-wave signals of black hole mergers, and computed with Nakano the second-order mode generated by the mode $\ell=\mm=2$ of the Schwarzschild black hole, finding an amplitude that could reach about $10\%$ of that of the first-order mode \cite{IokaN07,NakanI07}.
+Okuzumi, Ioka and Sakagami then analysed a nonlinear scalar model of the same kind as ours, in which they identified both the second-order quasinormal modes and a second-order power-law tail that decays more slowly than the linear ones \cite{OkuzuIS08}.
+London, Shoemaker and Healy devised a method to identify the excitations beyond the fundamental modes in numerical-relativity waveforms, which they applied to $68$ simulations of initially non-spinning binaries with mass ratios from $1$ to $15$, reporting evidence for second-order quasinormal modes \cite{LondoSH14}; the generation of the second-order perturbations by the Green function was analysed for the Schwarzschild black hole by Lagos and Hui \cite{LagosH23}, who stressed that they contain, as in (\ref{e:rin:nl_psi2}), both terms with the quadratic frequencies and terms with the linear frequencies, which renormalize the amplitudes of the linear modes. The decisive evidence came in 2023, when two groups established the presence of quadratic modes in the ringdown of black hole mergers simulated in full general relativity:
+Mitman et al. \cite{MitmaLSMH23}, who analysed the harmonic $(4,4)$ of the strain at future null infinity for seventeen quasi-circular binaries with mass ratios between $1$ and $8$, and Cheung et al. \cite{CheunBBCC23}, who considered both quasi-circular mergers and head-on collisions.
+
+\paragraph{The quadratic ratio.}
+Let $A_{220}$ be the complex amplitude of the mode $(2,2,0)$ in the harmonic $(2,2)$ of the strain at infinity, and $A_{220\times 220}$ that of the quadratic mode in the harmonic $(4,4)$, the strain being measured in units of $m/r$. The analogue of the coefficient (\ref{e:rin:nl_N_ab}) is the dimensionless ratio
+\be \label{e:rin:nl_ratio}
+    \mathcal{R}_{220\times 220} := \frac{A_{220\times 220}}{( A_{220} )^2} ,
+\ee
+which, contrary to that of the scalar model, has a limit at infinity. Its value has been obtained in three independent ways.
+\begin{itemize}
+\item \emph{Numerical relativity.} Mitman et al. found that $| A_{220\times 220} |$ scales as $| A_{220} |^2$ over their set of simulations, with $| \mathcal{R}_{220\times 220} |$ between $0.15$ and $0.20$ depending on the starting time of the fits, for remnants of dimensionless spins close to $0.5$ and $0.7$, and that the quadratic mode is comparable to, or larger than, the linear fundamental mode $(4,4,0)$ in the harmonic $(4,4)$ \cite{MitmaLSMH23}.
+\item \emph{Second-order perturbation theory of the Schwarzschild black hole.} With master variables that are regular at the horizon and at infinity, and a method that extends Leaver's to the equation with a source, Bucciotti, Juliano, Kuntz and Trincherini obtained $\mathcal{R}_{220\times 220}\simeq 0.154 \, \mathrm{e}^{-0.068\,\mathrm{i}}$, in agreement with the fits of numerical-relativity waveforms \cite{BucciJKT24}.
+Bourg et al. showed that the ratio is not a single number: it depends on the relative amplitudes of the even and odd parity parts of the first-order mode --- equivalently, on the content in mirror modes ---, which reflects the degree of symmetry of the progenitor with respect to the equatorial plane \cite{BourgPSLBP25,BucciJKT24b};
+this dependence explains the discrepancies between earlier estimates, some of which assumed that the mirror modes are absent, in which case the ratio is $0.137 \, \mathrm{e}^{-0.083\,\mathrm{i}}$, the value obtained by Ma and Yang \cite{MaY24}.
+\item \emph{Second-order perturbation theory of the Kerr black hole.} The dependence on the spin was computed by Ma and Yang \cite{MaY24}, up to $a = 0.99\,m$: for the channel $(2,2,0)\times(2,2,0)\to(4,4)$, the ratio decreases when the spin increases, without vanishing in the extremal limit. Redondo-Yuste et al. \cite{RedonCRBC24} found that the relative amplitude of the second-order modes depends only mildly on the initial data and decreases strongly at large spins; see also Ref.~\cite{ZhuRPMMOBCD24}.
+Once all the channels allowed in a system with reflection symmetry are taken into account, the perturbative values agree with those extracted from the numerical-relativity waveforms \cite{KheraMY25}.
+\end{itemize}
+The parallel with the model is close: a coefficient fixed by the black hole and the pair of modes; variables that must be chosen with care at infinity and at the horizon (this is the logarithm of Property~\ref{p:rin:quadratic}); and a dependence of the apparent ratio on the mirror modes, which is the gravitational counterpart of the second comment of Sec.~\ref{s:rin:nl_experiment}.
+The magnitude of the effect is remarkable: in the harmonic $(4,4)$ of the ringdown of a comparable-mass merger, the nonlinear mode is not a small correction to the linear ones. Its detectability by the future detectors has been studied in Refs.~\cite{YiKBBC24,LagosARH25,KheraMY25}; we return to the observational aspects in Sec.~\fwdref{s:rin:spectroscopy}{9.8}.
+
+\subsection{Absorption by the black hole} \label{s:rin:nl_absorption}
+
+A quasinormal mode radiates in two directions: towards infinity, where it is observed, and towards the horizon. What falls into the black hole changes its mass and its angular momentum, hence the frequencies of all its modes. Let us first evaluate the energy involved, for the scalar field.
+
+\begin{tprop}{energy carried by a scalar quasinormal mode}{rin:nl_absorbed}
+Let $( \omega, A )$ be a quasinormal pair of the scalar field for the azimuthal number $\mm\neq 0$, with $\omega\not\in\mathsf{E}_{0\mm}$, radial function $R^{\rm up}_\omega = R^{\rm in}_\omega/B^{\rm ref}$ and angular function $S$, and consider the real field
+$\Phi = \mathrm{Re} [ C \, \mathrm{e}^{-\mathrm{i}\omega t} \, \mathrm{e}^{\mathrm{i}\mm\ph} R^{\rm up}_\omega(r) S(\th) ]$, $C\in\mathbb{C}$. Let $\mathcal{N} := \int_0^\pi | S |^2 \sin\th \, \D\th$.
+\begin{enumerate}
+\item The flux of energy through the sphere of radius $r$, as defined in Sec.~\ref{s:teu:flux_scalar}, is
+\be \label{e:rin:nl_flux}
+    \mathcal{F}_E(t,r) = \pi \, | C |^2 \, \mathcal{N} \; \mathrm{e}^{2 ( \mathrm{Im}\,\omega ) t} \; \Delta \; \mathrm{Im} \left( \bar\omega \, \overline{R^{\rm up}_\omega} \, \derd{R^{\rm up}_\omega}{r} \right) .
+\ee
+\item The energy radiated to infinity per unit of the retarded time $u = t-r_*$ and the energy that crosses the event horizon per unit of the advanced time $v = t+r_*$ are respectively
+\be \label{e:rin:nl_P}
+    \encadre{ P_\infty(u) = \pi | \omega |^2 | C |^2 \mathcal{N} \, \mathrm{e}^{2 ( \mathrm{Im}\,\omega ) u} , \quad P_{\Hor}(v) = 2\pi m r_+ \, \mathrm{Re} ( k \bar\omega ) \, \frac{| C |^2 \mathcal{N}}{| B^{\rm ref} |^2} \, \mathrm{e}^{2 ( \mathrm{Im}\,\omega ) v} } ,
+\ee
+with $k = \omega - \mm\Omega_{\Hor}$. Their ratio at equal values of $u$ and $v$ is
+\be \label{e:rin:nl_eta}
+    \encadre{ \eta := \frac{P_{\Hor}(\tau)}{P_\infty(\tau)} = \frac{( r_+^2+a^2 ) \; \mathrm{Re} ( k \bar\omega )}{| \omega |^2 \, | B^{\rm ref} |^2} } .
+\ee
+\end{enumerate}
+\end{tprop}
+\begin{proof}
+\emph{1.} Let $\psi := C \mathrm{e}^{-\mathrm{i}\omega t} \mathrm{e}^{\mathrm{i}\mm\ph} R S$, with $R := R^{\rm up}_\omega$. By (\ref{e:teu:Pr_Mr}), $\mathcal{F}_E$ is $- \Delta$ times the integral of $\partial_r\Phi \, \partial_t\Phi$ over the sphere, and
+\[
+    \partial_r\Phi \, \partial_t\Phi = \mathrm{Re} ( \partial_r\psi ) \, \mathrm{Re} ( \partial_t\psi ) = \frac{1}{2} \, \mathrm{Re} \left( \partial_r\psi \; \overline{\partial_t\psi} \right) + \frac{1}{2} \, \mathrm{Re} \left( \partial_r\psi \; \partial_t\psi \right) .
+\]
+The second term is proportional to $\mathrm{e}^{2\mathrm{i}\mm\ph}$ and its integral over $\ph$ vanishes, since $\mm\neq 0$; this replaces here the average over a period used in Property~\ref{p:teu:flux_scalar}, which is not available for a damped mode.
+With $\overline{\partial_t\psi} = \mathrm{i}\bar\omega \, \bar\psi$ and $| \mathrm{e}^{-\mathrm{i}\omega t} |^2 = \mathrm{e}^{2 ( \mathrm{Im}\,\omega ) t}$, the first term is $\frac{1}{2} | C |^2 \mathrm{e}^{2 ( \mathrm{Im}\,\omega ) t} | S |^2 \, \mathrm{Re} ( \mathrm{i}\bar\omega \bar{R} R' ) = - \frac{1}{2} | C |^2 \mathrm{e}^{2 ( \mathrm{Im}\,\omega ) t} | S |^2 \, \mathrm{Im} ( \bar\omega \bar{R} R' )$. Integrating over the sphere gives (\ref{e:rin:nl_flux}).
+
+\emph{2.} At infinity, $r \, \mathrm{e}^{-\mathrm{i}\omega r_*} R\to 1$ and $\D R/\D r_* \simeq \mathrm{i}\omega R$ on the real axis (Property~\ref{p:rin:up}, whose expansion holds on the real axis and can be differentiated), with $\D r_*/\D r = ( r^2+a^2 )/\Delta$; hence $\Delta \, \mathrm{Im} ( \bar\omega \bar{R} R' ) \simeq ( r^2+a^2 ) | \omega |^2 | R |^2 \to | \omega |^2 \, \mathrm{e}^{-2 ( \mathrm{Im}\,\omega ) r_*}$, and $\mathcal{F}_E\to P_\infty( t-r_* )$.
+At the horizon, $R = R^{\rm in}_\omega/B^{\rm ref}$ with $R^{\rm in}_\omega = \mathrm{e}^{-\mathrm{i}kr_*} \times$(an analytic function of $r$ equal to $1$ at $r_+$), by (\ref{e:rin:R_in}); hence $\Delta R' = - \mathrm{i}k ( r^2+a^2 ) R + O(\Delta) R$ and
+$\Delta \, \mathrm{Im} ( \bar\omega \bar{R} R' ) \to - ( r_+^2+a^2 ) \, \mathrm{Re} ( k\bar\omega ) \, | R |^2$, with $| R |^2\simeq\mathrm{e}^{2 ( \mathrm{Im}\,k ) r_*}/| B^{\rm ref} |^2$ and $\mathrm{Im}\,k = \mathrm{Im}\,\omega$.
+Thus $\mathcal{F}_E \simeq - P_{\Hor}( t+r_* )$ near the horizon, with $P_{\Hor}$ given by (\ref{e:rin:nl_P}) [$r_+^2+a^2 = 2mr_+$]. Since the mode is smooth on the future horizon in the Kerr coordinates, the energy that crosses the horizon per unit of $v$ is the limit of $- \mathcal{F}_E$ at fixed $v$ (Sec.~\ref{s:teu:flux_scalar}), i.e. $P_{\Hor}(v)$.
+\end{proof}
+
+For a real frequency, $P_{\Hor}$ reduces to the absorbed power (\ref{e:teu:P_hole_scalar}), for the solution $R^{\rm in}/B^{\rm ref}$. Three comments are in order.
+\begin{itemize}
+\item \emph{Sign.} $\mathrm{Re} ( k\bar\omega ) = | \omega |^2 - \mm\Omega_{\Hor} \, \mathrm{Re}\,\omega$. For a mirror mode ($\mm \, \mathrm{Re}\,\omega < 0$), it exceeds $| \omega |^2$; for a prograde mode, it is reduced by the rotation of the black hole and would become negative --- the mode would then extract energy from the black hole --- if $\mathrm{Re}\,\omega \, ( \mm\Omega_{\Hor} - \mathrm{Re}\,\omega ) > ( \mathrm{Im}\,\omega )^2$, which is the superradiance condition (\ref{e:teu:superradiant}) corrected for the damping.
+For the mode $(2,2,0)$, it remains positive but decreases from $| \omega |^2$ for $a=0$ to $0.066 \, | \omega |^2$ for $a = 0.99\,m$ (Table~\ref{t:rin:absorption}): the frequency of the mode approaches the threshold $\mm\Omega_{\Hor}$ (Sec.~\ref{s:rin:extremal}).
+\item \emph{Total energies.} If the mode is present at infinity for $u\geq u_0$ and on the horizon for $v\geq v_0$, the energies radiated and absorbed are $E_\infty = P_\infty(u_0)/( 2 | \mathrm{Im}\,\omega | )$ and $E_{\Hor} = P_{\Hor}(v_0)/( 2 | \mathrm{Im}\,\omega | )$, so that
+\be \label{e:rin:nl_E_ratio}
+    \frac{E_{\Hor}}{E_\infty} = \eta \; \mathrm{e}^{-2 | \mathrm{Im}\,\omega | ( v_0-u_0 )} .
+\ee
+Like the excitation factors, $\eta$ depends on the origin of the tortoise coordinate [it is multiplied by $\mathrm{e}^{4\delta | \mathrm{Im}\,\omega |}$ when $r_*$ is replaced by $r_*+\delta$, by the argument that led to (\ref{e:rin:B_shift})], and only the combination (\ref{e:rin:nl_E_ratio}) is meaningful.
+If the mode is emitted, at some time $t_0$, from the region of the peak of the potential barrier, at $r_*\simeq r_*^{\rm pk}$, then $u_0\simeq t_0-r_*^{\rm pk}$ and $v_0\simeq t_0+r_*^{\rm pk}$, so that $v_0-u_0\simeq 2r_*^{\rm pk}$. For the mode $\ell=2$ of the Schwarzschild black hole, $\eta = 4m^2/| B^{\rm ref} |^2 = 0.827$;
+with the tortoise coordinate (\ref{e:teu:tortoise}), the photon sphere, near which the barrier culminates, is at $r_* = ( 3 - 2\ln 2 ) \, m = 1.61\,m$, which gives $E_{\Hor}/E_\infty\simeq 0.827 \times \mathrm{e}^{-0.62}\simeq 0.44$:
+\emph{the black hole absorbs an energy that is a sizeable fraction of the energy radiated to infinity}. For a rotating black hole, the position of the barrier depends strongly on the spin and on the mode, so that $\eta$ alone says nothing of the absorbed fraction: for $a = 0.9\,m$, the prograde and retrograde circular photon orbits of the equatorial plane are at $r_* = -6.75\,m$ and $r_* = 3.95\,m$ respectively, and the same estimate, with these values for the prograde mode and for the mirror mode, gives $E_{\Hor}/E_\infty\simeq 1.5$ and $0.30$ (last column of Table~\ref{t:rin:absorption}): the smaller $\eta$ of the prograde mode is more than compensated by the proximity of its barrier to the horizon. These figures are orders of magnitude only; for a rapidly rotating black hole, they are very sensitive to the position attributed to the barrier.
+\item \emph{Angular momentum.} The same computation, with $M^r$ in place of $P^r$ in (\ref{e:teu:Pr_Mr}), shows that the fluxes of angular momentum are obtained by replacing $\mathrm{Re} ( k\bar\omega )$ by $\mm \, \mathrm{Re}\,k$ in $P_{\Hor}$ and $| \omega |^2$ by $\mm \, \mathrm{Re}\,\omega$ in $P_\infty$.
+\end{itemize}
+
+\begin{table}
+\centerline{\footnotesize
+\begin{tabular}{|c|c|c|c|c|c|cc|}
+\hline
+$a/m$ & mode & $m\,\omega$ & $| B^{\rm ref} |/m$ & $\mathrm{Re} ( k\bar\omega )/| \omega |^2$ & $\eta$ & $r_*^{\rm ph}/m$ & $\eta \, \mathrm{e}^{-4 | \mathrm{Im}\,\omega | r_*^{\rm ph}}$ \\
+\hline
+\tabinput{gen/rin_abs_table.tex}\end{tabular}}
+\caption[]{\label{t:rin:absorption} \small
+Absorption of the fundamental modes $\ell=2$ of the scalar field with $\mm=2$ by the Kerr black hole: frequency, modulus of the constant $B^{\rm ref}$ of (\ref{e:rin:def_Bref_n}), factor $\mathrm{Re} ( k\bar\omega )/| \omega |^2$ and ratio (\ref{e:rin:nl_eta}) of the energy fluxes through the horizon and at infinity, at equal advanced and retarded times, for the tortoise coordinate (\ref{e:teu:tortoise}). A prime denotes a mirror mode. The ratio $\eta$ depends on the origin of $r_*$ and is not the absorbed fraction: the last two columns give the tortoise coordinate $r_*^{\rm ph}$ of the equatorial circular photon orbit (prograde for the mode $(2,2,0)$, retrograde for the mirror mode) and the corresponding estimate (\ref{e:rin:nl_E_ratio}) of $E_{\Hor}/E_\infty$, with $v_0-u_0 = 2r_*^{\rm ph}$, which is an order of magnitude only.}
+\end{table}
+
+\paragraph{A third-order, cumulative effect.}
+In the linear theory, the absorbed energy has no consequence: the background is fixed. To see how it acts back on the field, one must let the perturbation gravitate. For the scalar field coupled to gravity, the energy-momentum tensor (\ref{e:lin:T_scalar}) of a field of amplitude $\eps$ is of order $\eps^2$; it generates a metric perturbation of order $\eps^2$,
+which contains a non-radiative part: the change of the mass and of the angular momentum of the black hole, $\delta M = E_{\Hor}$ and $\delta J$, by the identification admitted in Sec.~\ref{s:teu:flux_scalar}. The field then propagates on a slightly different Kerr spacetime, and its equation is modified at the order $\eps^2 \times \eps = \eps^3$.
+For gravitational perturbations, the counting is the same: the second-order metric perturbation contains the changes $\delta M$ and $\delta J$ due to the absorption of the first-order gravitational waves, and these act on the first-order modes at third order.
+One could think that a third-order effect is negligible with respect to the quadratic modes. It is not, because it is \emph{secular}. The frequencies of the modes scale as the inverse of the mass: for a non-rotating black hole, $\delta\omega_n/\omega_n = - \delta M/M$. A mode that is computed with the wrong mass is dephased by $\mathrm{Re}\,\delta\omega_n \, t$ after a time $t$, so that the relative error on the signal,
+\[
+    \left| \mathrm{e}^{-\mathrm{i}\delta\omega_n t} - 1 \right| \simeq | \omega_n | \, t \; \frac{\delta M}{M} ,
+\]
+grows with time: for $\delta M/M = 1\%$, it reaches $10\%$ as soon as $| \omega_n | t = 10$, i.e. after less than two periods.
+Since $P_{\Hor}(v)$ decays as $\mathrm{e}^{-2 | \mathrm{Im}\,\omega | v}$, the absorption takes place during the first damping times of the ringdown: the mass and the spin of the black hole evolve at the beginning of the ringdown, and so do the frequencies and the damping rates of the modes.
+The stationary description of the previous sections --- constant frequencies, determined by the final mass and spin --- becomes exact only afterwards.
+
+\paragraph{Absorption-induced mode excitation.}
+There is more: the radial and angular functions of the modes depend on the mass and on the spin as well. When the background changes, a mode of the initial black hole is no longer a mode of the final one; it must be decomposed on the modes of the latter, for instance with the bilinear form of Remark~\ref{r:rin:norm} of Sec.~\ref{s:rin:exc_norm}, and it has components on \emph{all} of them.
+The absorption of a mode thus excites the other modes of the same angular sector, in particular the overtones if the mode is the fundamental one, and conversely. This effect, called \defin{absorption-induced mode excitation}\index{absorption-induced mode excitation}, was identified by Sberna, Bosch, East, Green and Lehner \cite{SbernBEGL22}\stated:
+in nonlinear simulations of a spherically symmetric scalar field around a black hole in an asymptotically anti-de Sitter spacetime, they found it to be the dominant nonlinear effect, with amplitudes that scale nonlinearly with the initial data, as expected for a third-order effect; they showed that the mass changes on a time scale short enough for the process to be described by a sudden change of the background, the initial mode being projected on the new ones;
+and they estimated that the effect should play a role in the ringdown of asymptotically flat black holes.
+The ringdown of a black hole whose mass increases was then studied on the Vaidya spacetime, which describes the accretion of null matter, by Redondo-Yuste, Pere\~niguez and Cardoso \cite{RedonPC24}, who showed that the accretion imprints time-dependent frequencies and amplitudes on the signal;
+the effect of the absorption of gravitational waves on the ringdown of a rotating black hole was computed by May, Ma, Ripley and East, starting from data that are exactly a quasinormal mode \cite{MayMRE24}, and Zhu et al. studied, in numerical relativity, black holes whose mass and spin change by about $5\%$ under the impact of gravitational-wave pulses, a magnitude that they consider reasonable for the remnant of a merger: they found significant nonlinear distortions of the amplitudes of the modes and a drift of the frequencies, but also that a model made of linear quasinormal modes still performs quite well from close to the peak of the signal onwards \cite{ZhuPMOCDKO24}.
+The upshot is that these effects, although of higher order than the quadratic modes, are cumulative and can contribute significantly \cite{MayMRE24}, and that they are not described by a sum of quasinormal modes with constant amplitudes: in principle, they limit the time from which such a sum is an accurate model; how much they do so in practice is an open issue, to which we return in Sec.~\fwdref{s:rin:spectroscopy}{9.8}.
+
+\subsection{Nonlinear tails} \label{s:rin:nl_tails}
+
+The last term of (\ref{e:rin:nl_psi2}) dominates the second-order field at late times, and it decays much more slowly than the tails of the linear theory (Fig.~\ref{f:rin:quadratic}). The reason is simple: the tails of Sec.~\ref{s:qnm:tails} are generated by the scattering of the waves on the weak curvature of spacetime at large distance, whereas \emph{the second-order source itself extends to large distances}, since it follows the first-order radiation on its way to infinity.
+To see what such a source produces, it suffices to consider the flat spacetime.
+
+\paragraph{Outgoing sources in Minkowski spacetime.}
+On the Minkowski spacetime, in spherical coordinates $(t,r,\th,\ph)$, let us consider a multipole of order $\ell$ of a scalar field, written as $\Phi = \chi(t,r) \, Y_{\ell\mm}/r$. For a source of the same multipolar type, $F = - \mathfrak{s}(t,r) \, Y_{\ell\mm}/r$, the equation $\Box\Phi = F$ is equivalent to
+\be \label{e:rin:nl_flat_eq}
+    \dder{\chi}{t} - \dder{\chi}{r} + \frac{\ell(\ell+1)}{r^2} \, \chi = \mathfrak{s}(t,r) ,
+\ee
+which is the form taken at large distance by the equations of the components $\chi^{(2)}_{\ell'}$, with the source (\ref{e:rin:nl_system}).
+
+\begin{tlemma}{retarded solution for a multipole in flat spacetime}{rin:nl_flat_Green}
+Let $\mathfrak{s}$ be a function of class $C^2$ on $\R\times[0,+\infty)$ such that $\mathfrak{s}(t,r) = 0$ for $t<0$, for $r<r_0$ and for $r>r_0+t$, with $r_0>0$. The solution of (\ref{e:rin:nl_flat_eq}) that vanishes for $t<0$ and for which $\chi Y_{\ell\mm}/r$ is regular at the origin is
+\be \label{e:rin:nl_flat_Green}
+    \encadre{ \chi(t,r) = \frac{1}{2} \iint_{| r-r' | \, \leq \, t-t' \, \leq \, r+r'} P_\ell(\xi) \; \mathfrak{s}(t',r') \; \D t' \, \D r' , \qquad \xi := \frac{r^2 + r'^2 - (t-t')^2}{2 r r'} } ,
+\ee
+where $P_\ell$ is the Legendre polynomial.
+\end{tlemma}
+\begin{proof}
+The retarded solution of $\Box\Phi = F$ on the Minkowski spacetime, for a source $F(t,\vec{x})$ of class $C^2$ that vanishes for $t<0$ and has a compact support in space at each time, is given by the classical formula of the retarded potentials,
+\[
+    \Phi(t,\vec{x}) = - \frac{1}{4\pi} \int_{\R^3} \frac{F( t - | \vec{x}-\vec{x}' | , \vec{x}' )}{| \vec{x}-\vec{x}' |} \; \D^3 x' .
+\]
+Let $\gamma$ be the angle between $\vec{x}$ and $\vec{x}'$ and $\mathsf{d} := | \vec{x}-\vec{x}' | = ( r^2 + r'^2 - 2rr'\cos\gamma )^{1/2}$. For $F = - \mathfrak{s} \, Y_{\ell\mm}/r$, the integral over the directions of $\vec{x}'$, at fixed $r'$, is the integral over the sphere of $Y_{\ell\mm}(\th',\ph')$ times a function of $\cos\gamma$, namely $g(\cos\gamma) := \mathfrak{s}( t-\mathsf{d}, r' )/\mathsf{d}$.
+Now, for any continuous function $g$ on $[-1,1]$,
+\be \label{e:rin:nl_Funk_Hecke}
+    \int_{\SS^2} g(\cos\gamma) \, Y_{\ell\mm}(\th',\ph') \, \D\Omega' = 2\pi \, Y_{\ell\mm}(\th,\ph) \int_{-1}^1 g(\mu) \, P_\ell(\mu) \, \D\mu .
+\ee
+Indeed, expanding $g = \sum_{k} g_k P_k$ on the Legendre polynomials, with $g_k = ( k + \frac{1}{2} ) \int_{-1}^1 g P_k \, \D\mu$, and using the addition theorem of the spherical harmonics (see e.g. Sec.~14.30 of Ref.~\cite{DLMF}),
+\[
+    P_k(\cos\gamma) = \frac{4\pi}{2k+1} \sum_{\mm'=-k}^{k} Y_{k\mm'}(\th,\ph) \; \overline{Y_{k\mm'}(\th',\ph')} ,
+\]
+the orthonormality (\ref{e:swh:Ylm_ortho}) leaves the term $k=\ell$, $\mm'=\mm$ only, which is $4\pi ( 2\ell+1 )^{-1} g_\ell \, Y_{\ell\mm}(\th,\ph)$
+[it suffices to prove (\ref{e:rin:nl_Funk_Hecke}) for polynomials $g$, which are dense in the continuous functions for the uniform norm].
+In the integral over $\mu = \cos\gamma$, we use $\mathsf{d}$ as the variable: $\mathsf{d} \, \D\mathsf{d} = - rr' \, \D\mu$, and $\mu = ( r^2 + r'^2 - \mathsf{d}^2 )/( 2rr' )$ runs from $1$ to $-1$ when $\mathsf{d}$ runs from $| r-r' |$ to $r+r'$. Therefore
+\begin{align*}
+    \Phi(t,\vec{x}) & = \frac{1}{4\pi} \int_0^{+\infty} \frac{r'^2}{r'} \left[ 2\pi \, Y_{\ell\mm}(\th,\ph) \; \frac{1}{rr'} \int_{| r-r' |}^{r+r'} \mathfrak{s}( t-\mathsf{d}, r' ) \; P_\ell\left( \frac{r^2+r'^2-\mathsf{d}^2}{2rr'} \right) \D\mathsf{d} \right] \D r' \\
+    & = \frac{Y_{\ell\mm}(\th,\ph)}{r} \; \frac{1}{2} \int_0^{+\infty} \!\! \int_{| r-r' |}^{r+r'} \mathfrak{s}( t-\mathsf{d}, r' ) \; P_\ell\left( \frac{r^2+r'^2-\mathsf{d}^2}{2rr'} \right) \D\mathsf{d} \, \D r' ,
+\end{align*}
+i.e. $\Phi = \chi \, Y_{\ell\mm}/r$ with $\chi$ given by (\ref{e:rin:nl_flat_Green}), after the change of variable $t' = t - \mathsf{d}$.
+\end{proof}
+
+The kernel $\frac{1}{2} P_\ell(\xi)$ is the retarded Green function of the operator of (\ref{e:rin:nl_flat_eq}). It is supported in the region $| r-r' | \leq t-t' \leq r+r'$: a source at $(t',r')$ acts on the field at $r$ between the arrival of the direct signal and that of the signal that has gone through the origin, and not afterwards. This is Huygens' principle: in flat spacetime, a source of finite duration and of finite extent produces no tail.
+A tail can nevertheless arise from a source that never stops, such as an outgoing shell that carries a slowly decreasing source to infinity:
+
+\begin{tprop}{tail generated by an outgoing source in flat spacetime}{rin:nl_flat_tail}
+Let $\ell\geq 0$ be an integer, $\beta$ a real number and $s$ a function of class $C^2$ on $\R$, vanishing outside an interval $[0,U]$. Let $\chi$ be the solution of Lemma~\ref{p:rin:nl_flat_Green} for a source that is carried by an outgoing shell, in the sense that $\mathfrak{s}(t,r) = 0$ unless $0\leq t-r\leq U$, and that is equal to
+\be \label{e:rin:nl_out_source}
+    \mathfrak{s}(t,r) = \frac{s( t-r )}{r^\beta} \qquad \mbox{for} \quad r\geq r_1 ,
+\ee
+with $r_1 > r_0$. Then, for $t-r > U + 2r_1$,
+\be \label{e:rin:nl_flat_tail}
+    \encadre{ \chi(t,r) = \int_0^U s(u') \; \mathsf{K}_\beta( t-u', r ) \; \D u' } ,
+\ee
+with the kernel
+\be \label{e:rin:nl_K_beta}
+    \encadre{ \mathsf{K}_\beta(T,r) := \frac{r}{2} \left( \frac{T^2-r^2}{2} \right) ^{1-\beta} \int_{-1}^1 P_\ell(\xi) \, ( T - r\xi )^{\beta-2} \, \D\xi } \qquad ( T>r ) .
+\ee
+Consequently:
+\begin{enumerate}
+\item if $\beta = 1$, then $\mathsf{K}_1(T,r) = Q_\ell(T/r)$, where
+\be \label{e:rin:nl_Q_ell}
+    Q_\ell(z) := \frac{1}{2} \int_{-1}^1 \frac{P_\ell(\xi)}{z-\xi} \, \D\xi = \frac{2^\ell \, ( \ell! )^2}{(2\ell+1)!} \; \frac{1}{z^{\ell+1}} \left[ 1 + O\left( \frac{1}{z^2} \right) \right] \qquad ( z>1 )
+\ee
+is the Legendre function of the second kind, and
+\be \label{e:rin:nl_flat_tail_1}
+    \encadre{ \lim_{t\to+\infty} t^{\ell+1} \, \chi(t,r) = \frac{2^\ell \, ( \ell! )^2}{(2\ell+1)!} \; r^{\ell+1} \int_0^U s(u) \, \D u } \qquad ( \mbox{at fixed } r ) ;
+\ee
+\item if $\beta$ is an integer such that $2\leq\beta\leq\ell+1$, then $\mathsf{K}_\beta = 0$: the field vanishes for $t-r > U+2r_1$, and there is no tail;
+\item in the other cases, $t^{\ell+\beta} \chi(t,r)$ tends to $\varkappa_{\ell\beta} \, r^{\ell+1} \int_0^U s(u) \, \D u$ for $t\to+\infty$ at fixed $r$, with
+\be \label{e:rin:nl_kappa}
+    \varkappa_{\ell\beta} := (-1)^\ell \, 2^{\beta-1} \, \frac{(\beta-2)(\beta-3)\cdots(\beta-\ell-1)}{\ell!} \; \frac{2^\ell \, ( \ell! )^2}{(2\ell+1)!} .
+\ee
+\end{enumerate}
+\end{tprop}
+\begin{proof}
+In (\ref{e:rin:nl_flat_Green}), let us use the variables $(u',r')$, with $u' := t'-r'$; the Jacobian is unity, and the source vanishes unless $0\leq u'\leq U$. Let $T := t-u'$, so that $t-t' = T-r'$. The condition $t-t'\geq | r-r' |$ reads $r'\leq ( T+r )/2$ and $T\geq r$, and the condition $t-t'\leq r+r'$ reads $r'\geq ( T-r )/2$.
+If $t-r > U+2r_1$, then, for all $u'\in[0,U]$, $T > r$ and $( T-r )/2 > r_1$: the domain of integration lies in the region where (\ref{e:rin:nl_out_source}) holds, and the part of the shell located at $r'<r_1$, whatever the source is there, does not contribute. Hence
+\[
+    \chi(t,r) = \int_0^U s(u') \left[ \frac{1}{2} \int_{(T-r)/2}^{(T+r)/2} P_\ell(\xi) \; \frac{\D r'}{r'^\beta} \right] \D u' , \qquad \xi = \frac{r^2 + r'^2 - ( T-r' )^2}{2rr'} .
+\]
+Expanding the square, $\xi = ( r^2 - T^2 + 2Tr' )/( 2rr' )$.
+The relation between $\xi$ and $r'$ is inverted into $r' = ( T^2-r^2 )/[ 2 ( T - r\xi ) ]$, which increases from $( T-r )/2$ to $( T+r )/2$ when $\xi$ increases from $-1$ to $1$, and $\D r' = ( T^2-r^2 ) \, r \, \D\xi/[ 2 ( T-r\xi )^2 ]$. The bracket is thus
+\[
+    \frac{1}{2} \int_{-1}^1 P_\ell(\xi) \left[ \frac{T^2-r^2}{2 ( T-r\xi )} \right] ^{-\beta} \frac{( T^2-r^2 ) \, r}{2 ( T-r\xi )^2} \; \D\xi = \mathsf{K}_\beta(T,r) .
+\]
+\emph{1.} For $\beta = 1$, $\mathsf{K}_1 = \frac{1}{2} \int_{-1}^1 P_\ell(\xi) \, ( T/r - \xi )^{-1} \D\xi = Q_\ell(T/r)$. For $z>1$, $( z-\xi )^{-1} = \sum_{k\geq 0} \xi^k/z^{k+1}$, uniformly in $\xi\in[-1,1]$. Since $P_\ell$ is orthogonal to the polynomials of degree less than $\ell$ and has the parity of $\ell$, $\int_{-1}^1 P_\ell \, \xi^k \, \D\xi$ vanishes for $k<\ell$ and for $k = \ell+1$;
+for $k=\ell$, writing $\xi^\ell = P_\ell(\xi)/p_\ell + ($polynomial of degree less than $\ell)$, where $p_\ell = (2\ell)!/[ 2^\ell ( \ell! )^2 ]$ is the coefficient of $\xi^\ell$ in $P_\ell$, we get $\int_{-1}^1 P_\ell \, \xi^\ell \, \D\xi = 2/[ (2\ell+1) \, p_\ell ] = 2^{\ell+1} ( \ell! )^2/(2\ell+1)!$. This gives the expansion (\ref{e:rin:nl_Q_ell}),
+and (\ref{e:rin:nl_flat_tail_1}) follows, since $t^{\ell+1} Q_\ell( (t-u')/r )$ tends to $2^\ell ( \ell! )^2 r^{\ell+1}/(2\ell+1)!$ uniformly for $u'\in[0,U]$ when $t\to+\infty$.
+
+\emph{2.} If $\beta\in\{2,\ldots,\ell+1\}$, $( T-r\xi )^{\beta-2}$ is a polynomial in $\xi$ of degree $\beta-2\leq\ell-1$, to which $P_\ell$ is orthogonal.
+
+\emph{3.} Otherwise, the binomial series $( T-r\xi )^{\beta-2} = T^{\beta-2} \sum_{k\geq 0} \binom{\beta-2}{k} ( - r\xi/T )^k$ converges uniformly for $\xi\in[-1,1]$, and its first term that is not orthogonal to $P_\ell$ is the one with $k=\ell$, whose coefficient $\binom{\beta-2}{\ell} = (\beta-2)(\beta-3)\cdots(\beta-\ell-1)/\ell!$ does not vanish. Hence, for $T\to+\infty$,
+\[
+    \mathsf{K}_\beta(T,r) \simeq \frac{r}{2} \left( \frac{T^2}{2} \right) ^{1-\beta} T^{\beta-2} \, \binom{\beta-2}{\ell} \left( - \frac{r}{T} \right) ^\ell \frac{2^{\ell+1} ( \ell! )^2}{(2\ell+1)!} = \varkappa_{\ell\beta} \; \frac{r^{\ell+1}}{T^{\ell+\beta}} ,
+\]
+and one concludes as in point~1.
+\end{proof}
+
+This result has a simple interpretation. At the time $t$, the observer at $r$ receives the waves emitted backwards by the part of the outgoing shell that was, at the time of emission, at the distances $r'$ between $(t-r)/2$ and $(t+r)/2$: the further the shell goes, the later its signal arrives, and the field never returns to zero.
+The decay law is fixed by the rate at which the source weakens along the shell, $r'^{-\beta}$ with $r'\simeq t/2$, and by the cancellations in the integral of $P_\ell$, which bring the factor $(r/t)^{\ell}$: the tail of a multipole $\ell$ behaves as $t^{-\ell-\beta}$.
+Its amplitude is proportional to the integral of the profile $s(u)$ over the retarded time, i.e. to the zero-frequency component of the source: a profile that oscillates around zero generates a weaker tail than a profile of constant sign. Finally, the tail has the spatial dependence $r^{\ell+1}$ of the static solution that is regular at the origin.
+
+\paragraph{The tail of the model.}
+For $a=0$, the source of $\chi^{(2)}_4$ is $\mathfrak{s}_4 = - \sqrt{5/7} \, ( 1-2m/r ) \, ( \chi^{(1)}_2 )^2/r$ (Sec.~\ref{s:rin:nl_experiment}). At large distance, the first-order field is an outgoing wave, $\chi^{(1)}_2\simeq\chi^{(1)}_\infty( t-r_* )$, so that the source is of the form (\ref{e:rin:nl_out_source}) with
+\[
+    \beta = 1 \qand s(u) = - \sqrt{\frac{5}{7}} \; \chi^{(1)}_\infty(u)^2 \leq 0 .
+\]
+The profile is the square of the first-order waveform, up to a constant: \emph{it has a constant sign, although the waveform oscillates}, and its integral does not vanish. By (\ref{e:rin:nl_flat_tail_1}), with $\ell = 4$, we expect a second-order tail in $t^{-\ell-1} = t^{-5}$, instead of the $t^{-2\ell-3} = t^{-11}$ of Price's law. This is the slow decay observed in Fig.~\ref{f:rin:quadratic}.
+The flat-spacetime computation cannot give the dependence of the tail on $r$ near the black hole. As for the linear tails (Sec.~\ref{s:qnm:tails}), at late times the field varies slowly and, at distances $r\ll t$, it is nearly a static solution of the equation, regular on the horizon:
+a multiple of the function $R^{\rm in}_0$ of (\ref{e:qnm:static_sol}), which, for the scalar field, is $R^{\rm in}_0 = ( r/2m ) \, P_\ell( r/m - 1 )$ and behaves at large $r$ as $c_{0\ell} \, ( r/2m )^{\ell+1}$, with $c_{0\ell} = (2\ell)!/( \ell! )^2$ (Sec.~\ref{s:rin:computer}).
+Matching with (\ref{e:rin:nl_flat_tail_1}) in the region $m\ll r\ll t$, where both descriptions should hold, i.e. replacing $r^{\ell+1}$ by $( 2m )^{\ell+1} R^{\rm in}_0(r)/c_{0\ell}$, we arrive at the following prediction for the tail of the component $\ell' = 4$ on the Schwarzschild spacetime:
+\be \label{e:rin:nl_tail_Schw}
+    \encadre{ \chi^{(2)}_{\ell'}(t,r) \simeq - \sqrt{\frac{5}{7}} \; \frac{2^{2\ell'+1} \, ( \ell'! )^4}{( 2\ell' )! \, ( 2\ell'+1 )!} \; m^{\ell'+1} \; \frac{R^{\rm in}_0(r)}{t^{\ell'+1}} \int_{-\infty}^{+\infty} \chi^{(1)}_\infty(u)^2 \, \D u } \qquad ( \ell' = 4 , \ t\to+\infty ) .
+\ee
+This formula rests on a matching argument that we have not justified. We test it on the numerical solution of Sec.~\ref{s:rin:nl_experiment}, which extends up to $t = 560\,m$.
+The integral of the squared waveform is obtained from the values $9.5171\,m$, $9.3128\,m$ and $9.2796\,m$ of $\int ( \chi^{(1)}_2 )^2 \, \D t$ at $r_* = 40\,m$, $80\,m$ and $120\,m$, extrapolated linearly in $1/r^2$
+[for an outgoing wave $\chi = F''(u) + 3F'(u)/r + 3F(u)/r^2$ of the flat equation with $\ell=2$, the term in $1/r$ of $\int \chi^2 \, \D u$ is $6\int F''F' \, \D u = 0$; the three pairs of radii give the same limit within $1.4\times 10^{-4}$]: $\int \chi^{(1)}_\infty(u)^2 \, \D u = 9.255\,m$ in the units of (\ref{e:rin:exp_data}).
+The results are given in Table~\ref{t:rin:tail}: at the three radii, the local exponent is $5.11$ to $5.12$ at $t\simeq 520\,m$ and decreases towards $5$, and the ratio of the numerical solution to (\ref{e:rin:nl_tail_Schw}) is the same within $0.7\%$ at $t = 540\,m$ --- the radial dependence is indeed that of the static solution, which differs from its leading term in $r^5$ by $43\%$ at $r = 7.9\,m$ and by $11\%$ at $r = 34.4\,m$ ---; this ratio exceeds unity by $12\%$ to $13\%$ at $t = 540\,m$,
+but it decreases with time: it is well described by $\mathsf{c}_0 + \mathsf{c}_1 m/t$ with $\mathsf{c}_1$ of the order of $60$ to $75$, and its extrapolation to $t = +\infty$ is $\mathsf{c}_0 = 0.99$ to $1.01$ with this form, $1.01$ to $1.04$ if a term in $1/t^2$ or in $( \ln t )/t$ is added: the amplitude agrees with the prediction within a few per cent, the uncertainty being that of the extrapolation.
+The slowly decreasing correction is not surprising: replacing $t$ by $t - t_{\rm d}$ in a law in $t^{-5}$ changes it by $5 \, t_{\rm d}/t$ in relative value, and delays $t_{\rm d}$ of a dozen $m$ are natural here
+(the retarded time of the pulse, and the logarithm of the tortoise coordinate at the distances $r'\simeq t/2$ where the tail originates).
+\emph{The amplitude of the nonlinear tail is thus determined by the first-order waveform at infinity, through the integral of its square.}
+
+\begin{table}
+\centerline{\footnotesize
+\begin{tabular}{|c|c|c|cccc|c|}
+\hline
+ & & local & \multicolumn{4}{c|}{numerical solution / prediction (\ref{e:rin:nl_tail_Schw}), at $t/m = $} & extrapolation \\
+$r_*/m$ & $r/m$ & exponent & $350$ & $400$ & $500$ & $540$ & to $t = +\infty$ \\
+\hline
+\tabinput{gen/rin_tail_table.tex}\end{tabular}}
+\caption[]{\label{t:rin:tail} \small
+Tail of the second-order component $\chi^{(2)}_4$ of the model (\ref{e:rin:nl_model}) on the Schwarzschild spacetime, for the initial data (\ref{e:rin:exp_data}): local exponent $- \D\ln | \chi^{(2)}_4 |/\D\ln t$ between $t = 500\,m$ and $t = 540\,m$, ratio of the numerical solution to the prediction (\ref{e:rin:nl_tail_Schw}) at four times,
+and value $\mathsf{c}_0$ of the fit of this ratio by $\mathsf{c}_0 + \mathsf{c}_1 m/t$ for $350\,m\leq t\leq 540\,m$ (other forms of the correction give values of $\mathsf{c}_0$ up to $1.04$).}
+\end{table}
+
+\paragraph{Nonlinear tails in the literature.}
+Tails of nonlinear origin that decay more slowly than Price's law were found in 2007 by Bizo\'n, Chmaj and Rostworowski for the Yang-Mills field on the Minkowski and Schwarzschild spacetimes, where they decay as $t^{-4}$, whereas the linearized theory on the Schwarzschild spacetime gives $t^{-5}$ \cite{BizonCR07}\stated;
+for a scalar model with a quadratic source, meant to describe the second-order perturbations of a black hole, a second-order tail that decays more slowly than the linear ones was identified by Okuzumi, Ioka and Sakagami \cite{OkuzuIS08}. The subject was revived by Cardoso et al. \cite{CardoCDDK24}, who showed that sources --- pointlike matter or nonlinearities --- generate tails that can dominate over those of Price's law.
+The exponents and the amplitudes of the tails generated by outgoing sources on the Schwarzschild spacetime were derived by Ling, Shah and Wong \cite{LingSW25}: $t^{-\ell-\beta}$ for $\beta\leq 1$, in agreement with Property~\ref{p:rin:nl_flat_tail}, and $t^{-2\ell-2}$ for the integers $\beta$ of point~2 of that property, for which the flat-spacetime kernel vanishes and the tail results from the corrections due to the curvature.
+These authors also studied the very model of this section, $\Box\Phi = \mathfrak{g}\Phi^2$ on the Schwarzschild spacetime, beyond the perturbative regime: in their nonlinear simulations, each harmonic acquires a tail in $t^{-\ell-1}$, in agreement with (\ref{e:rin:nl_flat_tail_1}),
+except the harmonics $\ell=4$, which they find to decay as $t^{-4}$ instead of $t^{-5}$, a deviation that they attribute to another nonlinear effect and which, if so, lies beyond the second order considered here, where the law in $t^{-5}$ is confirmed (Table~\ref{t:rin:tail}).
+
+For the gravitational perturbations of the Schwarzschild black hole, the source of the second-order master equation decays as $1/r^2$, i.e. $\beta = 2$: the flat-spacetime mechanism of Property~\ref{p:rin:nl_flat_tail} is ineffective, the tail owes its existence to the curvature, like the linear ones, and its exponent cannot be read off from (\ref{e:rin:nl_kappa}).
+Cardoso et al. evolved the second-order mode $\ell=4$ generated by a first-order mode $\ell=2$ and found a decay in $t^{-10} = t^{-2\ell-2}$ at a fixed position \cite{CardoCDDK24}, the law expected from the analysis of Ling et al. for $\beta = 2$ \cite{LingSW25}, to be compared with Price's $t^{-2\ell-3} = t^{-11}$.
+Kehagias and Riotto obtained analytically a decay in $t^{-2\ell-1}$ for the second-order even-parity perturbations of multipole $\ell$ \cite{KehagR25}; the exponent depends on the variable that is considered --- it changes by one unit between two master functions related by a time derivative \cite{CardoCDDK24} ---, which should be kept in mind when these results are compared.
+On the numerical side, power-law tails have recently been extracted from simulations of black hole collisions in full general relativity: for head-on collisions \cite{DeAmiRCAM25}, the tails being strongly enhanced by the eccentricity of the orbit, and, with a method that removes the artificial outer boundary, for head-on and quasi-circular configurations, in the latter of which the tail is highly suppressed \cite{MaSMNDKTV25}.
+Whether the nonlinear part of these tails will be observable is an open question; what is established is that the late-time behaviour of a perturbed black hole is not governed by Price's law alone.
+
+\begin{notation}
+In this section, $\eps$ is the parameter of the perturbative expansion, $\w{h}$ and $\w{j}$ the first- and second-order perturbations of the metric, $\mathfrak{g}$ the coupling constant of the model (\ref{e:rin:nl_model}), $\Phi_1$ and $\Phi_2$ the first- and second-order fields, $\psi_1$ and $\psi_2$ their components of azimuthal numbers $\mm$ and $2\mm$;
+$a$ and $b$ label two quasinormal modes of the first-order field (the letter $a$ also denotes, as everywhere, the spin parameter of the black hole, the context making the distinction clear), $\omega_{ab} = \omega_a+\omega_b$, $k_{ab}$, $q_{ab}$ are the corresponding sums, $Z_{ab}$ is the function of the quadratic mode, $Z_j$ its radial components, $\sigma_j$ their sources, $\mathsf{g}^{(0)}_j$, $\mathsf{g}^{(2)}_j$ the angular coefficients (\ref{e:rin:nl_g_j}), $\mathfrak{z}_j$ the constant of (\ref{e:rin:nl_log}); in the proof of Property~\ref{p:rin:quadratic}, $z = r-r_+$, $P_{\rm in}$, $P_{\rm out}$ and $I_\infty$ are primitives, $\mathfrak{p}_1$, $\mathfrak{p}_2$, $F$ analytic functions, $\mathsf{K}$, $\mathsf{c}$, $c_1$, $c_2$ constants, $\mu$ the decay rate along the ray $\Gamma$, and $R^{\rm dn}_\omega$ the solution that behaves as $\mathrm{e}^{-\mathrm{i}\omega r_*}/r$;
+$C^{(2)}_n$ are the amplitudes of the linear modes excited at second order; $\chi^{(1)}_\ell$ and $\chi^{(2)}_{\ell'}$ are the spherical-harmonic components of the first- and second-order fields, $\mathfrak{s}_{\ell'}$ the source (\ref{e:rin:nl_system}), $\mathsf{G}^{(0)}$ and $\mathsf{G}^{(2)}$ its coupling coefficients, $\mathfrak{a}_a$ the amplitude of the mode $a$ in $\chi^{(1)}_2$ and $\mathfrak{N}_{ab}$ the coefficient (\ref{e:rin:nl_N_ab}); $\mathcal{R}_{220\times 220}$ is the quadratic ratio (\ref{e:rin:nl_ratio}) (not a radial operator).
+In Sec.~\ref{s:rin:nl_absorption}, $\mathcal{N}$ is the Hermitian norm of the angular function, $P_\infty$ and $P_{\Hor}$ are the energy fluxes (\ref{e:rin:nl_P}), $\eta$ their ratio, $E_\infty$ and $E_{\Hor}$ the corresponding energies, $u_0$, $v_0$ the retarded and advanced times at which the mode starts, $r_*^{\rm pk}$ the position of the peak of the potential barrier and $r_*^{\rm ph}$ that of the equatorial circular photon orbit.
+In Sec.~\ref{s:rin:nl_tails}, $\chi$ is a multipole of a field on the Minkowski spacetime, $\mathfrak{s}$ its source, $s(u)$ the profile of an outgoing source and $\beta$ its exponent (not an exponent at the horizon), $\xi$ the argument of the Legendre polynomial in the Green function (not the variable of Sec.~\ref{s:rin:eikonal}), $\gamma$ an angle and $\mathsf{d}$ a distance, $T = t-u'$, $\mathsf{K}_\beta$ the kernel (\ref{e:rin:nl_K_beta}), $Q_\ell$ the Legendre function of the second kind, $p_\ell$ the leading coefficient of $P_\ell$, $\varkappa_{\ell\beta}$ the coefficient (\ref{e:rin:nl_kappa}),
+$\chi^{(1)}_\infty$ the first-order waveform at infinity, $R^{\rm in}_0$ and $c_{0\ell}$ the static solution of Chap.~\ref{s:qnm} and its leading coefficient, $\mathsf{c}_0$, $\mathsf{c}_1$ the constants of a fit and $t_{\rm d}$ a delay.
+\end{notation}
+
 \section{Computer algebra checks} \label{s:rin:computer}
 
 The computations of this chapter are checked by the following scripts, which are available in the directory \texttt{sage} of the repository of this book.
@@ -2925,6 +3552,21 @@ Two numerical difficulties deserve to be mentioned, since they affect any comput
 the radius of the circle used in Cauchy's formula is limited to $12\%$ of the distance to the nearest of them, the error being otherwise far larger than the rounding errors.
 Second, for the strongly damped modes, the Wronskian is the small difference of two large terms, and so is the regularized integral (\ref{e:rin:dW_norm}), in which the contributions of the real segment and of the complex half-line nearly cancel (by seven orders of magnitude for the mode just mentioned).
 The script estimates the resulting loss of accuracy and, when necessary --- for the gravitational overtones $n\geq 3$ ---, it refines the quasinormal frequency and repeats the computation with $30$ digits.
+
+\paragraph{Section~\ref{s:rin:nonlinear}.} The statements of Sec.~\ref{s:rin:nonlinear} are checked by the script \texttt{rin\_check6.py} (about 20 minutes on two processors), with the module \texttt{kerr\_quadratic.py} (second-order evolution and quadratic modes), which also produces Tables~\ref{t:rin:quadratic}, \ref{t:rin:absorption} and \ref{t:rin:tail} and the data of Fig.~\ref{f:rin:quadratic}. The checks are:
+\begin{itemize}
+\item the relation $\mathcal{T}_0 = - \rho^2 \, \Box$, from the inverse Kerr metric (SymPy); the reduction of the second-order equation of (\ref{e:rin:nl_channels}) to the system (\ref{e:rin:exp_system}) with the source (\ref{e:rin:nl_system}) (identity evaluated with $30$ digits on test functions); the product (\ref{e:rin:nl_Gaunt}) and the coupling coefficients $\mathsf{G}^{(0)}$, $\mathsf{G}^{(2)}$;
+\item Lemma~\ref{p:rin:nl_flat_Green} in the static limit: for a source independent of time, the integral of $\frac{1}{2} P_\ell(\xi)$ over $t'$ is the static Green function $r_<^{\ell+1} r_>^{-\ell}/(2\ell+1)$ (exact, $\ell\leq 5$); Property~\ref{p:rin:nl_flat_tail}: the change of variable leading to $\mathsf{K}_\beta$, the identity $\mathsf{K}_1 = Q_\ell(T/r)$, the vanishing of $\mathsf{K}_\beta$ for $2\leq\beta\leq\ell+1$ and the coefficient (\ref{e:rin:nl_kappa}), by numerical quadratures with $30$ digits ($\ell\leq 4$; $\beta = 1$, $1/2$, $5/2$, $\ell+2$, $\ell+3$);
+that $Q_\ell(t/r)$ solves the homogeneous equation (\ref{e:rin:nl_flat_eq}) for $t>r$; that $P_\ell( r/m-1 )$ is a static solution of the scalar equation on the Schwarzschild spacetime, with the leading coefficient $(2\ell)!/[ 2^\ell ( \ell! )^2 ]$;
+\item the quadratic modes: the functions $Z_j$ are computed from (\ref{e:rin:nl_Z_j}), the finite part at the horizon being obtained from the Taylor coefficients of the integrand, as for the norm of a mode, and the functions $R^{\rm up}_a$, $R^{\rm up}_b$, $R^{\rm up}_{\omega_{ab}}$ being followed along the complex half-line in their stable directions (inwards from the asymptotic series when they are recessive, outwards from the real axis otherwise).
+The result is independent of the direction of the half-line (to $10^{-14}$, for two directions that differ by $0.17$ radian); for the frequency on the cut, the two determinations obtained with the directions $\pm 2.6$ radians are complex conjugate; for $a = 0.9\,m$, the contributions of the eigenfunctions $j$ that reduce to $S^0_4$, $S^0_6$, $S^0_8$ to the component $\ell'=4$ of the mode generated by two modes $(2,2,0)$ are in the ratios $1 : 8\times 10^{-5} : 2\times 10^{-10}$;
+\item the logarithm (\ref{e:rin:nl_log}): for the pair of modes $(2,2,0)$ of the Schwarzschild black hole, $Z$ is computed at $199$ points of a ray of direction $0.884$ radian, up to $|r| = 404\,m$ (on such a ray all the integrals converge and no cancellation occurs). The function $r \, \mathrm{e}^{-\mathrm{i}\omega_{ab} r_*} Z$ is fitted, for $|r|>20\,m$, by $\mathfrak{a} \ln r + \mathfrak{z} + ( \mathsf{c}_1 \ln r + \mathsf{c}_2 )/r + ( \mathsf{c}_3 \ln r + \mathsf{c}_4 )/r^2$ with $\mathfrak{a}$ fixed to the predicted value $\mathsf{g}^{(0)}/( 2\mathrm{i}\omega_{ab} )$, with a residual of $5\times 10^{-5}$, against $1.2\times 10^{-2}$ if the logarithmic term is omitted;
+if $\mathfrak{a}$ is left free, the fit, restricted to $|r|>40\,m$, returns $0.0845 - 0.4202\,\mathrm{i}$, for a predicted value $0.0840 - 0.4201\,\mathrm{i}$. The same expansion reproduces the value of $Z$ computed on the real axis at $r = 30\,m$ within $4\times 10^{-4}$.
+On the real axis, the two terms of (\ref{e:rin:nl_Z_j}) nearly cancel at large $r$ (they are larger than their sum by a factor of order $\mathrm{e}^{2 | \mathrm{Im}\,\omega_{ab} | r_*}$), so that the direct computation loses accuracy beyond a few tens of $m$;
+\item the numerical experiment of Sec.~\ref{s:rin:nl_experiment}: convergence of the second-order evolution for $a=0$ (between the grid steps $0.1\,m$ and $0.05\,m$, $\chi^{(2)}_4$ changes by less than $4\times 10^{-6}$ of its local maximum for $t\leq 200\,m$, at the four radii tested); the ratios of Table~\ref{t:rin:quadratic} and their variation with the interval of the fit (for $a=0$, the five intervals $u_1\leq t-r_*\leq u_1+50\,m$ with $u_1 = 30\,m$, $35\,m$, \ldots, $50\,m$: the ratio of the mode $2\omega_{220}$ deviates from unity by at most $1.2\times 10^{-4}$, $1.5\times 10^{-3}$ and $1.6\times 10^{-2}$ at $r_* = 0$, $5\,m$ and $10\,m$, that of the non-oscillating mode by at most $1.2\times 10^{-3}$, $1.0\times 10^{-2}$ and $8.6\times 10^{-2}$; for $a = 0.9\,m$, the intervals $45\,m$ to $110\,m$ and $50\,m$ to $120\,m$);
+the figures quoted in the comments of Fig.~\ref{f:rin:quadratic} (ratios of the local maxima, over intervals of $10\,m$, of the quadratic modes and of the signal; times of the last changes of sign of $\chi^{(2)}_4$ and $\chi^{(1)}_2$ and levels reached then); the exponent and the amplitude of the tail (Table~\ref{t:rin:tail}), with three forms of the correction in the extrapolation to $t = +\infty$, and the extrapolation of $\int ( \chi^{(1)}_2 )^2 \D t$ in $1/r^2$ (the three pairs of radii agree within $1.4\times 10^{-4}$, whereas extrapolations in $1/r$ differ by $1\%$);
+\item Property~\ref{p:rin:nl_absorbed}: for the mode $(2,2,0)$ with $a=0$ and $a = 0.9\,m$, the balance $2 \, ( \mathrm{Im}\,\omega ) \, E = \mathcal{F}_E(r_1) - \mathcal{F}_E(r_2)$ between the energy $E$ of the mode contained between two spheres, computed by integrating the density $\rho^2 P^t$, and the fluxes (\ref{e:rin:nl_flux}) through them (to $10^{-13}$), and the two limits of the flux that give (\ref{e:rin:nl_P}); the positions of the photon orbits and the estimates of Table~\ref{t:rin:absorption}; the gravitational frequencies quoted in Sec.~\ref{s:rin:nl_gravity}.
+\end{itemize}
 
 \section{Going further}
 
