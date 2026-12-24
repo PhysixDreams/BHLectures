@@ -24,7 +24,12 @@ We then establish the first properties of the spectrum: its location, its symmet
 Section~\ref{s:rin:Leaver} presents Leaver's method: the series expansion of the horizon-regular solution, the three-term recurrence relation obeyed by its coefficients, the criterion that characterizes the quasinormal frequencies --- which we prove thanks to the results of Sec.~\ref{s:rin:def}, up to a classical theorem on the asymptotic behaviour of the solutions of recurrence relations ---, and the spectrum so obtained, for the gravitational, electromagnetic and scalar perturbations.
 Section~\ref{s:rin:eikonal} is devoted to the eikonal limit $\ell\to+\infty$, in which the quasinormal frequencies are determined by the spherical photon orbits of the Kerr spacetime: their real parts by the frequencies of the latitudinal oscillations and of the precession of these orbits, their imaginary parts by the Lyapunov exponent that measures their instability.
 Section~\ref{s:rin:extremal} deals with the limit $a\to m$, in which an infinite number of quasinormal frequencies accumulate at the threshold frequency of superradiance: the frequencies of these zero-damped modes are obtained by matching, in the radial equation, a near-horizon region and a far region.
-Section~\ref{s:rin:excitation} deals with the excitation of the modes: the Green function of the Teukolsky equation, the excitation factors and their expression as the inverse of a regularized norm of the modes, the mirror modes, the mixing of the spherical harmonics and the role of the overtones, with a numerical experiment in which the amplitudes of the modes are predicted from the initial data. Section~\ref{s:rin:nonlinear} is devoted to the nonlinear effects: the quadratic quasinormal modes, which are defined and computed in a scalar model with a quadratic nonlinearity and tested on a numerical solution, the gravitational results being stated; the absorption of the perturbation by the black hole and its consequences; and the nonlinear tails. Finally, Sec.~\ref{s:rin:spectroscopy} is devoted to black-hole spectroscopy: the determination of the mass and of the spin of a black hole from the frequency and the damping time of one mode, the test of the Kerr hypothesis that a second mode provides, the statistical and systematic errors that limit these measurements --- with a quantitative analysis of the role of the overtones and of the choice of the starting time, illustrated on the numerical black hole of Sec.~\ref{s:rin:excitation} --- and the state of the observations.
+Section~\ref{s:rin:excitation} deals with the excitation of the modes: the Green function of the Teukolsky equation, the excitation factors and their expression as the inverse of a regularized norm of the modes, the mirror modes, the mixing of the spherical harmonics and the role of the overtones, with a numerical experiment in which the amplitudes of the modes are predicted from the initial data. Section~\ref{s:rin:nonlinear} is devoted to the nonlinear effects: the quadratic quasinormal modes, which are defined and computed in a scalar model with a quadratic nonlinearity and tested on a numerical solution, the gravitational results being stated; the absorption of the perturbation by the black hole and its consequences; and the nonlinear tails. Section~\ref{s:rin:spectroscopy} is devoted to black-hole spectroscopy: the determination of the mass and of the spin of a black hole from the frequency and the damping time of one mode, the test of the Kerr hypothesis that a second mode provides, the statistical and systematic errors that limit these measurements --- with a quantitative analysis of the role of the overtones and of the choice of the starting time, illustrated on the numerical black hole of Sec.~\ref{s:rin:excitation} --- and the state of the observations.
+Finally, Sec.~\ref{s:rin:beyond} looks beyond the Kerr black hole of general relativity: the spectra of the charged black holes and of the black holes in de Sitter spacetime, with the modes of de Sitter spacetime itself and the role of the quasinormal modes in the strong cosmic censorship conjecture;
+the shift of the quasinormal frequencies under a perturbation of the equations, which is governed by the excitation factors and which is the basis of the predictions of alternative theories of gravity; and the echoes that would follow the ringdown if the horizon were replaced by a reflecting surface.
+
+The reader interested mainly in the spectrum may read Secs.~\ref{s:rin:def} (without the proofs) and \ref{s:rin:Leaver}, then Secs.~\ref{s:rin:eikonal} and \ref{s:rin:extremal}, which are independent of each other; Secs.~\ref{s:rin:excitation} to \ref{s:rin:spectroscopy} form a sequence devoted to the ringdown signal and to its analysis, and Sec.~\ref{s:rin:beyond} relies on Sec.~\ref{s:rin:def} and, for its fourth part, on Sec.~\ref{s:rin:exc_norm}.
+As in the previous chapters, the statements that are admitted are marked as such, and the numerical results are produced and checked by the scripts described in Sec.~\ref{s:rin:computer}.
 
 \begin{notation}
 We use the notations of Chap.~\ref{s:teu}. The Kerr black hole has the mass parameter $m$ and the spin parameter $a$, with $0\leq a<m$; $\Delta = r^2 - 2mr + a^2 = (r-r_+)(r-r_-)$, $r_\pm = m\pm ( m^2-a^2 )^{1/2}$; $\Omega_{\Hor} = a/(2mr_+)$ and $\kappa = (r_+-r_-)/(4mr_+)$ are the angular velocity and the surface gravity of the event horizon $\Hor$.
@@ -3634,7 +3639,7 @@ At this value of $\bar{a}$, $Q/Q' = 0.81$ and $F'Q/(FQ') = 0.65$. With the relat
 \[
     \bar{a} = 0.69\pm 0.10 , \qquad (1+z)M = ( 67.5\pm 5 )\,M_\odot .
 \]
-This is consistent with the values obtained in Ref.~\cite{LIGO25} from the analysis of the whole signal, including the inspiral: $\bar{a} = 0.68\pm 0.01$ and $(1+z)M = 68.4\,M_\odot$. This crude estimate, which ignores the correlations and the shape of the probability distributions, is not a substitute for the statistical analysis of the references; it shows the orders of magnitude and the logic of the measurement.
+This is consistent with the values obtained in Ref.~\cite{LIGO25} from the analysis of the whole signal, including the inspiral: $\bar{a} = 0.68\pm 0.01$ and $(1+z)M = 68.1^{+0.8}_{-0.9}\,M_\odot$. This crude estimate, which ignores the correlations and the shape of the probability distributions, is not a substitute for the statistical analysis of the references; it shows the orders of magnitude and the logic of the measurement.
 \end{texample}
 
 
@@ -3912,7 +3917,7 @@ With a free overtone of the same amplitude as the fundamental mode at $t_0$, the
 For an overtone of the same amplitude as the fundamental mode, $\sigma_{\delta f_1}\simeq( 4.4\mbox{--}15 )/\varrho$, and a test at the $10\%$ level requires $\varrho\simeq 45$ to $150$; the damping times of the second modes are known much more poorly, with relative errors of $(8\mbox{--}34)/\varrho$ for this overtone and $(11\mbox{--}16)/\varrho$ for this mode $(3,3,0)$.
 On the other hand, the amplitude of the mode $(3,3,0)$ depends on the source: for the merger of two black holes of equal masses, with equal spins orthogonal to the orbital plane, the configuration is invariant under a rotation of angle $\pi$ about the orbital axis, so that only the even values of $\mm$ are present, whereas the overtones are always excited.
 \item \emph{Resolving two modes is not the same as testing them.} Following Ref.~\cite{BertiCW06}, one may say that two modes are resolved in frequency when $| f_0 - f_1 |$ exceeds the larger of $\sigma_{f_0}$ and $\sigma_{f_1}$, and in damping time when $| \tau_0 - \tau_1 |$ exceeds the larger of $\sigma_{\tau_0}$ and $\sigma_{\tau_1}$ --- a criterion inspired by that of Rayleigh in optics.
-For the pair formed by $(2,2,0)$ and $(3,3,0)$, with the amplitude ratio $0.2$, the frequencies are resolved for $\varrho\gtrsim 4$ and the damping times, which differ by $2.5\%$ only, for $\varrho\gtrsim 450$ to $650$;
+For the pair formed by $(2,2,0)$ and $(3,3,0)$, with the amplitude ratio $0.2$, the frequencies are resolved for $\varrho\gtrsim 4$ and the damping times, which differ by $2.5\%$ only, for $\varrho\gtrsim 435$ to $640$;
 for the fundamental mode and its first overtone with equal amplitudes, the damping times are resolved for $\varrho\gtrsim 7$ to $23$, depending on the phases, and the frequencies, which differ by $2\%$, for $\varrho\gtrsim 170$ to $740$ (Sec.~\ref{s:rin:computer}).
 The presence of two different damping times is thus detected long before the frequency of the overtone can be compared with its Kerr value.
 \end{itemize}
@@ -3929,7 +3934,7 @@ We consider a \emph{complex} signal, sum of $K$ damped exponentials of known, di
 \ee
 observed for $t\geq 0$ (the origin of time being the start of the analysis), with a complex white noise whose real and imaginary parts are independent and have each the spectral density $S_{\mathsf{n}}$; the unknowns are the complex amplitudes $\mathcal{A}_a$.
 This is the situation of a harmonic $(\ell,\mm)$ of a numerical waveform, for which $z$ is the combination $h_+ - \mathrm{i}h_\times$ of the two polarizations (the fits of Sec.~\ref{s:rin:exc_overtones} are of this type), and that of the experiment of Sec.~\ref{s:rin:exc_experiment};
-the case of the real signal of one detector, which differs by the terms in $\mathcal{K}_n( \omega_a+\omega_b )$ of (\ref{e:rin:spec_Fisher_multi}), is examined numerically below.
+the case of the real signal of one detector, which differs by the terms in $\mathcal{K}_n( \omega_a+\omega_b )$ of (\ref{e:rin:spec_Fisher_multi}), is deduced from it below.
 The natural scalar product is now the Hermitian one, and the relevant object is the Gram matrix of the functions $\mathsf{e}_a$:
 \be \label{e:rin:spec_Gram}
     \langle u , v \rangle := \int_0^{+\infty} \overline{u(t)} \, v(t) \, \D t , \qquad \mathsf{H}_{ba} := \langle \mathsf{e}_b , \mathsf{e}_a \rangle = \frac{1}{\mathrm{i} ( \omega_a - \overline{\omega_b} )} .
@@ -3975,9 +3980,9 @@ with respect to a fit in which the mode $a$ would be alone, the error is multipl
     \encadre{ \langle \hat{\mathcal{A}}_a \rangle - \mathcal{A}_a = \mathfrak{P}_a \, \mathcal{A}_{\rm x} , \qquad \mathfrak{P}_a := \prod_{c\neq a} \frac{\omega_{\rm x} - \omega_c}{\omega_a - \omega_c} \; \prod_{b} \frac{\omega_a - \overline{\omega_b}}{\omega_{\rm x} - \overline{\omega_b}} } ,
 \ee
 where the first product runs over the $K-1$ modes of the model other than $a$ and the second one over the $K$ modes of the model.
-\item \emph{(transient at the start)} If the signal contains, in addition to (\ref{e:rin:spec_complex}), a component $\delta h = c \, g_\varepsilon$, where $c\in\mathbb{C}$ and $g_\varepsilon$ is a non-negative function of unit integral that vanishes outside $[0,\varepsilon]$, then, when $\varepsilon\to 0$, the shifts of the estimated amplitudes tend to
+\item \emph{(transient at the start)} If the signal contains, in addition to (\ref{e:rin:spec_complex}), a component $\delta h = \mathsf{c} \, g_\varepsilon$, where $\mathsf{c}\in\mathbb{C}$ and $g_\varepsilon$ is a non-negative function of unit integral that vanishes outside $[0,\varepsilon]$, then, when $\varepsilon\to 0$, the shifts of the estimated amplitudes tend to
 \be \label{e:rin:spec_transient}
-    \encadre{ \langle \hat{\mathcal{A}}_a \rangle - \mathcal{A}_a = \mathfrak{S}_a \, c , \qquad \mathfrak{S}_a := \sum_b ( \mathsf{H}^{-1} )_{ab} = \mathrm{i} \; \frac{\prod_b ( \omega_a - \overline{\omega_b} )}{\prod_{c\neq a} ( \omega_a - \omega_c )} } ,
+    \encadre{ \langle \hat{\mathcal{A}}_a \rangle - \mathcal{A}_a = \mathfrak{S}_a \, \mathsf{c} , \qquad \mathfrak{S}_a := \sum_b ( \mathsf{H}^{-1} )_{ab} = \mathrm{i} \; \frac{\prod_b ( \omega_a - \overline{\omega_b} )}{\prod_{c\neq a} ( \omega_a - \omega_c )} } ,
 \ee
 and $| \mathfrak{S}_a | = 2\gamma_a \, \mathfrak{A}_a$.
 \item \emph{(equally spaced damping rates)} If $\omega_a = \Omega - \mathrm{i} ( 2a+1 ) \gamma$ for $0\leq a<K$, with $\Omega\in\mathbb{R}$ and $\gamma>0$, then $2\gamma \, \mathsf{H}$ is the Hilbert matrix, of elements $1/(a+b+1)$, and
@@ -4012,7 +4017,7 @@ By Cramer's rule, $\mathfrak{P}_a$ is the ratio to $\det\mathsf{H}$ of the deter
 \]
 which is (\ref{e:rin:spec_projection}).
 
-\emph{3.} Since $\mathsf{e}_b(t)\to 1$ uniformly on $[0,\varepsilon]$ when $\varepsilon\to 0$, $\langle \mathsf{e}_b , \delta h \rangle = c \int_0^\varepsilon \overline{\mathsf{e}_b} \, g_\varepsilon \, \D t\to c$ for every $b$, and, by (\ref{e:rin:spec_complex_LS}), the shifts tend to $c \sum_b ( \mathsf{H}^{-1} )_{ab}$.
+\emph{3.} Since $\mathsf{e}_b(t)\to 1$ uniformly on $[0,\varepsilon]$ when $\varepsilon\to 0$, $\langle \mathsf{e}_b , \delta h \rangle = \mathsf{c} \int_0^\varepsilon \overline{\mathsf{e}_b} \, g_\varepsilon \, \D t\to\mathsf{c}$ for every $b$, and, by (\ref{e:rin:spec_complex_LS}), the shifts tend to $\mathsf{c} \sum_b ( \mathsf{H}^{-1} )_{ab}$.
 To evaluate this sum, we note that the vector whose components are all equal to $1$ is the limit, for $x\to+\infty$, of the vector of components $x/( x + y_b )$: hence, by continuity of the solution of a linear system with respect to its right-hand side, $\sum_b ( \mathsf{H}^{-1} )_{ab}$ is the limit of $x$ times the expression of $\mathfrak{P}_a$ obtained in point~2, in which $x_{\rm x}$ is replaced by $x$:
 \[
     \mathfrak{S}_a = \lim_{x\to+\infty} \; x \prod_{c\neq a} \frac{x - x_c}{x_a - x_c} \; \prod_b \frac{x_a + y_b}{x + y_b} = \frac{\prod_b ( x_a + y_b )}{\prod_{c\neq a} ( x_a - x_c )} ,
@@ -4035,24 +4040,37 @@ $K$ & $\mathfrak{A}_0$ & $\mathfrak{A}_1$ & $\mathfrak{A}_{K-1}$ & $\mathfrak{A}
 \tabinput{gen/rin_spec_cauchy.tex}\end{tabular}}
 \caption[]{\label{t:rin:spec_Cauchy} \small
 Fits of a ringdown by the $K$ first modes $(2,2,n)$, $n<K$, of the Kerr black hole $\bar{a} = 0.7$, with known frequencies and free complex amplitudes: amplification factors (\ref{e:rin:spec_amplification}) of the statistical errors on the amplitudes of the fundamental mode, of the first overtone and of the highest overtone of the model,
-and moduli of the coefficients (\ref{e:rin:spec_projection}) by which the amplitude of the first omitted overtone, $n=K$, is transferred to the fundamental mode and to the highest overtone of the model. The columns ``real data'' give the amplification factors for the real signal of one detector, computed numerically; the columns ``Hilbert'' give the values (\ref{e:rin:spec_Hilbert}) and (\ref{e:rin:spec_Hilbert_bias_K}) for equally spaced damping rates.}
+and moduli of the coefficients (\ref{e:rin:spec_projection}) by which the amplitude of the first omitted overtone, $n=K$, is transferred to the fundamental mode and to the highest overtone of the model. The columns ``real data'' give the amplification factors (\ref{e:rin:spec_amplification_real}) for the real signal of one detector; the columns ``Hilbert'' give the values (\ref{e:rin:spec_Hilbert}) and (\ref{e:rin:spec_Hilbert_bias_K}) for equally spaced damping rates.}
 \end{table}
 
 \paragraph{Consequences.}
-The damping rates of the modes $(2,2,n)$ of a Kerr black hole are not far from the odd multiples of that of the fundamental mode, and their oscillation frequencies are close to each other (Sec.~\ref{s:rin:spectrum}): the model of point~4 is a caricature of the overtones, and Table~\ref{t:rin:spec_Cauchy} shows that it is a faithful one.
+The damping rates of the modes $(2,2,n)$ of a Kerr black hole are not far from the odd multiples of that of the fundamental mode, and their oscillation frequencies are close to each other (Sec.~\ref{s:rin:spectrum}): the model of point~4 is a caricature of the overtones, and Table~\ref{t:rin:spec_Cauchy} shows that it is a faithful one for complex data.
 The Hilbert matrix is the textbook example of an ill-conditioned matrix; that it appears here explains the difficulties met in the fits of Sec.~\ref{s:rin:exc_overtones}. More precisely, Property~\ref{p:rin:spec_overtones} has the following consequences, which give a quantitative content to the debate on the overtones.
 \begin{itemize}
-\item \emph{Adding overtones to the model protects the fundamental mode against the omitted overtones, but only partially.} The contamination of the amplitude of the fundamental mode by the first omitted overtone is $| \mathfrak{P}_0 | = 1/\binom{2K}{K}$ times the amplitude of that overtone: $1/2$, $1/6$, $1/20$, $1/70$ for $K = 1$, $2$, $3$, $4$, a decrease by a factor of three to four at each step, whereas the statistical error on this amplitude grows only like $\mathfrak{A}_0 = K$.
+\item \emph{Adding overtones to the model protects the fundamental mode against the next overtones, not against the distant ones.} The contamination of the amplitude of the fundamental mode by the first omitted overtone is $| \mathfrak{P}_0 | = 1/\binom{2K}{K}$ times the amplitude of that overtone: $1/2$, $1/6$, $1/20$, $1/70$ for $K = 1$, $2$, $3$, $4$, a decrease by a factor of three to four at each step, whereas the statistical error on this amplitude grows only like $\mathfrak{A}_0 = K$.
 But the following overtones are less well rejected: by (\ref{e:rin:spec_Hilbert_bias}), for $K=3$, $| \mathfrak{P}_0 | = 0.050$, $0.086$, $0.107$, $0.119$ for the omitted overtones $n = 3$, $4$, $5$, $6$ ($0.052$, $0.087$, $0.106$, $0.117$ for the Kerr black hole $\bar{a} = 0.7$), and these coefficients decrease only as $K/n$ for large $n$.
+For a given omitted overtone of high index, the coefficient even \emph{increases} with the number of modes of the model: for $n=6$, it is $0.143$, $0.179$ and $0.119$ for $K = 1$, $2$ and $3$.
 What limits the effect of the high overtones is their rapid decay: if the fit starts a time $\Delta$ after the time at which the amplitudes are defined, the contribution of the overtone $n$ is multiplied by $\mathrm{e}^{-( \gamma_n-\gamma_0 ) \Delta}$.
-\item \emph{It does not protect against what is not a mode.} By point~3, a short transient at the start of the fit --- a residue of the prompt response or of the merger ---, of time integral $c$, shifts the amplitude of the mode $a$ by $2\gamma_a \mathfrak{A}_a | c |$: the sensitivity of the fundamental mode to such a component \emph{grows} with the number of modes, like $K$, and that of the highest overtone much faster, like $( 2K-1 ) \binom{2K-2}{K-1}$ in the model of point~4.
+\item \emph{It does not protect against what is not a mode.} The limit of an infinitely damped component is the transient of point~3: a short transient at the start of the fit --- a residue of the prompt response or of the merger ---, of time integral $\mathsf{c}$, shifts the amplitude of the mode $a$ by $2\gamma_a \mathfrak{A}_a | \mathsf{c} |$: the sensitivity of the fundamental mode to such a component \emph{grows} with the number of modes, like $K$, and that of the highest overtone much faster, like $( 2K-1 ) \binom{2K-2}{K-1}$ in the model of point~4.
 \item \emph{The highest overtones of the model are not measured.} The error on the amplitude of the last mode included is amplified by $\binom{2K-2}{K-1}$, i.e. $2$, $6$, $20$, $70$ for $K = 2$ to $5$ and more than $10^3$ for $K=8$, and this mode absorbs $K/2$ times the amplitude of the first omitted one: its fitted amplitude is, for the most part, a container for what the model lacks.
 For the eight modes of the black hole $\bar{a} = 0.7$, the amplification factors are $7.5$, $1.4\times 10^2$, $1.2\times 10^3$, $5.5\times 10^3$, $1.3\times 10^4$, $1.6\times 10^4$, $1.0\times 10^4$ and $2.4\times 10^3$: the amplitude of the overtone $n$ is meaningful only if $\varrho_n\gg\mathfrak{A}_n$, where $\varrho_n$ is computed with the amplitude that the overtone has at the starting time of the fit and with a ``noise'' that includes every unmodelled part of the signal.
 \item \emph{A good fit is not a measurement.} The residual of the fit decreases rapidly when $K$ increases, since each new function $\mathsf{e}_a$ is almost a linear combination of the others: this is the very reason why the amplitudes are poorly determined. The fits of Table~\ref{t:rin:fit}, where the fundamental modes were recovered within a few $10^{-3}$, the first prograde overtone within a few per cent and the third ones not at all, in spite of excellent residuals, illustrate these points.
 \end{itemize}
-For the real signal of a single detector, the situation is worse. The Fisher matrix of the amplitudes then contains the additional terms in $\mathcal{K}_0( \omega_a+\omega_b )$ of (\ref{e:rin:spec_Fisher_multi}), which are small for the fundamental mode but not for the overtones, whose quality factors are of order unity or less ($Q_{22n} = 1.07$, $0.61$, $0.40$ for $n = 1$, $2$, $3$ and $\bar{a} = 0.7$), and small changes of an ill-conditioned matrix change its inverse considerably.
-Defining the amplification factor $\mathfrak{A}^{\rm real}_a$ as the ratio of the standard deviation of $\mathcal{A}_a$ in the $K$-mode fit to its value $( 4\gamma_a S_{\mathsf{n}} )^{1/2}$ for a single mode of large $Q$, we find numerically (Table~\ref{t:rin:spec_Cauchy} and Sec.~\ref{s:rin:computer}) that $\mathfrak{A}^{\rm real}_a$ exceeds $\mathfrak{A}_a$ by $5\%$ and $14\%$ for $K=2$, by factors $1.2$, $1.6$, $2.3$ and $3.0$ for the four modes of $K=4$, and by up to two orders of magnitude for $K=8$, where the largest factor is $2\times 10^6$.
-The qualitative conclusions are unchanged, and reinforced.
+\paragraph{Real data.}
+For the real signal of a single detector, $h = \mathrm{Re} \sum_a \mathcal{A}_a \mathsf{e}_a$ with $\mathrm{Re}\,\omega_a>0$, the situation is worse, and it can be deduced from point~1. Indeed,
+\[
+    h = \sum_{a=0}^{K-1} \left( \frac{\mathcal{A}_a}{2} \, \mathrm{e}^{-\mathrm{i}\omega_a t} + \frac{\overline{\mathcal{A}_a}}{2} \, \mathrm{e}^{\mathrm{i}\overline{\omega_a} t} \right)
+\]
+is a sum of $2K$ complex exponentials, of frequencies $\omega_a$ and $-\overline{\omega_a}$, which all have negative imaginary parts and are distinct. Let us fit the real data by such a sum, with $2K$ independent complex amplitudes $\mathcal{C}_a$ and $\mathcal{C}'_a$: since the data are real, the sum of the squares of the residuals is unchanged when the model is replaced by its complex conjugate, i.e. when $( \mathcal{C}_a , \mathcal{C}'_a )$ is replaced by $( \overline{\mathcal{C}'_a} , \overline{\mathcal{C}_a} )$; the minimum being unique, $\hat{\mathcal{C}}'_a = \overline{\hat{\mathcal{C}}_a}$: the fit is the least-squares fit by the real model, with $\hat{\mathcal{A}}_a = 2 \hat{\mathcal{C}}_a$.
+The derivation of point~1 applies, with two changes: the set of frequencies is $\{ \omega_c \} \cup \{ -\overline{\omega_c} \}$, and the noise is real, $\langle \mathsf{n}_k \mathsf{n}_l \rangle = \sigma_{\mathsf{n}}^2 \delta_{kl}$, i.e. half the value of $\langle \overline{\mathsf{n}_k} \mathsf{n}_l \rangle$ for the complex noise considered above. Hence $\langle | \hat{\mathcal{C}}_a - \langle \hat{\mathcal{C}}_a \rangle |^2 \rangle = \gamma_a S_{\mathsf{n}} ( \mathfrak{A}^{\rm real}_a )^2$, where the amplification factor is now a product over the $2K-1$ other frequencies: the factors of (\ref{e:rin:spec_amplification}), and those of the frequencies $-\overline{\omega_c}$, which are $| \omega_a + \omega_c |/| \omega_a + \overline{\omega_c} |$. Therefore
+\be \label{e:rin:spec_amplification_real}
+    \encadre{ \langle | \hat{\mathcal{A}}_a - \langle \hat{\mathcal{A}}_a \rangle |^2 \rangle = 4\gamma_a S_{\mathsf{n}} \left( \mathfrak{A}^{\rm real}_a \right) ^2 , \qquad \mathfrak{A}^{\rm real}_a := \mathfrak{A}_a \prod_{c=0}^{K-1} \frac{| \omega_a + \omega_c |}{| \omega_a + \overline{\omega_c} |} > \mathfrak{A}_a } ,
+\ee
+the product including $c=a$; each of its factors is larger than one, since $| \omega_a + \omega_c |^2 - | \omega_a + \overline{\omega_c} |^2 = ( \gamma_a+\gamma_c )^2 - ( \gamma_a-\gamma_c )^2 = 4\gamma_a\gamma_c$.
+The left-hand side is the sum of the variances of the real and imaginary parts of $\hat{\mathcal{A}}_a$, and $( 4\gamma_a S_{\mathsf{n}} )^{1/2}$ is its square root for a single mode of large quality factor, for which the relative errors on the modulus and on the phase are $\sqrt{2}/\varrho$ (Property~\ref{p:rin:spec_one}): $\mathfrak{A}^{\rm real}_a$ is thus defined as $\mathfrak{A}_a$ was. For $K=1$, $\mathfrak{A}^{\rm real}_0 = | \omega_0 |/\mathrm{Re}\,\omega_0 = ( 1 + 1/(4Q^2) )^{1/2}$, in agreement with Property~\ref{p:rin:spec_one}.
+The additional factors are close to one for the fundamental mode, but not for the overtones, whose quality factors are of order unity or less ($Q_{22n} = 1.07$, $0.61$, $0.40$ for $n = 1$, $2$, $3$ and $\bar{a} = 0.7$), and there are $K$ of them:
+$\mathfrak{A}^{\rm real}_a$ exceeds $\mathfrak{A}_a$ by $5\%$ and $14\%$ for $K=2$, by factors $1.2$, $1.7$, $2.3$ and $3.0$ for the four modes of $K=4$, and by up to two orders of magnitude for $K=8$, where the largest factor is $2\times 10^6$ (Table~\ref{t:rin:spec_Cauchy}).
+Moreover, for real data, the variance is not shared equally between two orthogonal directions of the complex plane: the statement of point~1 on the errors on the modulus and on the phase does not carry over. The qualitative conclusions are unchanged, and reinforced.
 
 At the early times of the ringdown of a merger, all these effects are at work: the overtones are large --- at the peak of the signal, the first overtones have amplitudes comparable to or larger than that of the fundamental mode \cite{GieslIST19}, as in our experiment (Table~\ref{t:rin:experiment}) ---, and the prompt response and the nonlinearities are not negligible.
 
@@ -4117,7 +4135,7 @@ With the first overtones ($K=2$), the error on $\bar{a}$ falls to $0.06$ for $\D
 This is the phenomenon discovered by Giesler et al. \cite{GieslIST19} on the waveforms of numerical relativity: with enough overtones, the parameters of the black hole are correctly recovered from the earliest times.
 Our experiment confirms it, and, since the true complex amplitudes of the modes are known here (Sec.~\ref{s:rin:exc_experiment}), it also shows what this success does and does not mean.
 Let us measure the error on an amplitude by $| \mathcal{A}^{\rm fit}/\mathcal{A} - 1 |$, as in Table~\ref{t:rin:fit}. In the fit with $K=3$ and $\Delta=0$, the amplitudes of the two fundamental modes are recovered within $19\%$ (prograde) and $9\%$ (mirror), their moduli being correct within $9\%$ and $3\%$;
-by comparison, in the fit with $K=1$, the error on the amplitude of the prograde fundamental mode is $200\%$.
+by comparison, in the fit with $K=1$, these errors are $200\%$ and $22\%$, and in the fit with $K=2$ the amplitude of the prograde fundamental mode is still wrong by $90\%$: the improvement comes with the third mode.
 But the errors on the four overtones of the model are $70\%$ and $127\%$ for the prograde ones, $104\%$ and $600\%$ for the mirror ones (the modulus of the second prograde overtone happens to be correct within $9\%$, but not its phase).
 \emph{The overtones of the model do their job, which is to protect the measurement of $(m,\bar{a})$ from the early part of the signal, without being individually measured}, in line with what Property~\ref{p:rin:spec_overtones} leads one to expect (the property itself assumes known frequencies, whereas $m$ and $\bar{a}$ are fitted here).
 
@@ -4151,7 +4169,7 @@ Figure~\ref{f:rin:spec_MC} shows the root mean square of the error on $\bar{a}$,
 \item At a given $\Delta$, the scatter increases with the number of modes: for $\varrho = 200$ and $\Delta = 8\,m$, the standard deviation of $\hat{\bar{a}}$ is $0.006$, $0.011$ and $0.020$ for $K = 1$, $2$ and $3$. This is the amplification of Sec.~\ref{s:rin:spec_overtones}. (For $K\geq 2$, where the model fits the data, and $\Delta\leq 10\,m$, these standard deviations agree within $15\%$ with those deduced from the Fisher matrix.)
 \item The best achievable error decreases when overtones are included, \emph{if the signal-to-noise ratio is high enough}: for $\varrho = 200$, it is $0.015$ for $K=1$, $0.011$ for $K=2$ and $0.009$ for $K=3$, a gain of a factor $1.6$. For $\varrho = 50$, the three models give nearly the same best error, $0.040$, $0.037$ and $0.037$: the benefit of the earlier start is almost cancelled by the amplification of the noise.
 \end{itemize}
-The conclusion is nuanced. The numbers are those of one example --- one set of initial data, one spin, a scalar field, with mirror modes that are unusually strong ---, and the signal-to-noise ratio at which the overtones become useful depends on the relative amplitudes of the modes; but we expect the qualitative picture to be general: including overtones is the right thing to do for loud signals, where it can improve the measurement of the parameters of the black hole by a factor of order two; it helps little for weaker ones; and in no case does a successful fit imply that the overtones have been measured one by one.
+The conclusion is nuanced. The numbers are those of one example --- one set of initial data, one spin, a scalar field, with mirror modes that are unusually strong ---, and the signal-to-noise ratio at which the overtones become useful depends on the relative amplitudes of the modes; but we expect the qualitative picture to be general: including overtones is the right thing to do for loud signals, where it improves the measurement of the parameters of the black hole (by a factor $1.6$ in this example); it helps little for weaker ones; and in no case does a successful fit imply that the overtones have been measured one by one.
 Testing the Kerr nature of the remnant \emph{with} an overtone --- by freeing its frequency --- is a more demanding task than using overtones to improve the measurement of $(m,\bar{a})$, as shown by the last column of Table~\ref{t:rin:spec_two}.
 
 
@@ -4181,12 +4199,12 @@ The mass and the spin deduced from the ringdown of GW150914 were also used for t
 The signal GW190521 \cite{LIGO20}, emitted by an exceptionally massive system --- according to the analyses of the whole signal, the redshifted mass of the remnant is about $260\,M_\odot$, which puts its mode $(2,2,0)$ near $65\;{\rm Hz}$ ---, is dominated by the merger and the ringdown.
 Capano et al. \cite{CapanCWAKNWNK23} found in it two damped sinusoids, which they identified with the modes $(2,2,0)$ and $(3,3,0)$, the model with two modes being preferred to that with one by a Bayes factor of $56$; the amplitude of the second mode is $0.2^{+0.2}_{-0.1}$ times that of the first, and its frequency agrees with the Kerr prediction, $\delta f_{330} = -0.01^{+0.08}_{-0.09}$.
 The remnant that they deduce from these two modes has, however, a redshifted mass of $330^{+30}_{-40}\,M_\odot$ and a spin $\bar{a} = 0.86^{+0.06}_{-0.11}$, a mass markedly larger than the one above.
-An independent analysis by Siegel, Isi and Farr \cite{SiegeIF23} favours instead a description by the modes $(2,2,0)$ and $(2,1,0)$, with a possible contribution of $(3,2,0)$, which gives a remnant consistent with that of the whole signal and which these authors interpret as the signature of a precessing binary; according to them, the second frequency of Ref.~\cite{CapanCWAKNWNK23} is closer to that of the mode $(3,2,0)$ of this remnant. They also find that the data prefer a model with several modes to the mode $(2,2,0)$ alone only weakly, at the level of one to two standard deviations.
+An independent analysis by Siegel, Isi and Farr \cite{SiegeIF23} favours instead a description by the modes $(2,2,0)$ and $(2,1,0)$, with a possible contribution of $(3,2,0)$, which gives a remnant consistent with that of the whole signal and for which these authors propose an interpretation in terms of a precessing binary, without excluding others; according to them, the second frequency of Ref.~\cite{CapanCWAKNWNK23} is closer to that of the mode $(3,2,0)$ of this remnant. They also find that the data prefer a model with several modes to the mode $(2,2,0)$ alone only weakly, at the level of one to two standard deviations, and at early times only.
 This example illustrates the second caveat of Sec.~\ref{s:rin:spec_test}: at moderate signal-to-noise ratio, the identification of the modes is part of the problem.
-The LIGO-Virgo-KAGRA collaboration analyses the ringdown of all the suitable signals of its catalogues, both with damped sinusoids fitted to the data that follow the merger and with models of the complete signal in which the frequency and the damping time of the mode $(2,2,0)$ are allowed to deviate from their Kerr values \cite{BritoBR18}; these analyses report an overall consistency with the Kerr predictions \cite{LIGO21,LIGO25b,LIGO26b}. Let us mention, however, that when the events of the latest catalogue are combined, the Kerr values lie at the edge of the region of $98.6\%$ probability in one of the analyses ($93.8\%$ for the previous catalogue), a figure that decreases to $92.2\%$ when GW250114 is included; the authors attribute part of this apparent tension to the fluctuations expected with a finite number of events, and conclude that there is no strong evidence for a deviation \cite{LIGO26b}.
+The LIGO-Virgo-KAGRA collaboration analyses the ringdown of all the suitable signals of its catalogues, both with damped sinusoids fitted to the data that follow the merger and with models of the complete signal in which the frequency and the damping time of the mode $(2,2,0)$ are allowed to deviate from their Kerr values \cite{BritoBR18}; these analyses report an overall consistency with the Kerr predictions \cite{LIGO21,LIGO25b,LIGO26b}. Let us mention, however, that when the events of the latest catalogue are combined, the Kerr values lie at the edge of the region of $98.6\%$ probability in one of the analyses, or $99.3\%$ depending on the way the events are combined ($93.8\%$ and $94.9\%$ for the previous catalogue), figures that decrease to $92.2\%$ and $96.2\%$ when GW250114 is included; the authors attribute part of this apparent tension to the fluctuations expected with a finite number of events, and conclude that there is no strong evidence for a deviation \cite{LIGO26b}.
 
 \paragraph{GW250114.}
-The situation changed with GW250114 \cite{LIGO25,LIGO26}, observed in January 2025 by the two LIGO detectors with a signal-to-noise ratio of about $80$, three times that of GW150914, to which the source is otherwise very similar: two black holes of $33.6$ and $32.2\,M_\odot$ with small spins, and a remnant of redshifted mass $68.4\,M_\odot$ and spin $\bar{a} = 0.68$, for which $m = 0.337\;{\rm ms}$.
+The situation changed with GW250114 \cite{LIGO25,LIGO26}, observed in January 2025 by the two LIGO detectors with a signal-to-noise ratio of about $80$, three times that of GW150914, to which the source is otherwise very similar: two black holes of $33.6$ and $32.2\,M_\odot$ with small spins, and a remnant of redshifted mass $68\,M_\odot$ and spin $\bar{a} = 0.68$; the unit of time used in Refs.~\cite{LIGO25,LIGO26}, defined with the reference value $68.4\,M_\odot$, is $m = 0.337\;{\rm ms}$.
 The part of the signal that follows the merger has a signal-to-noise ratio of about $40$.
 \begin{itemize}
 \item \emph{One mode.} A single damped sinusoid fitted from $10.5\,m$ after the peak, where the signal-to-noise ratio of the remaining signal is still $21$, has $f = 247\pm 6\;{\rm Hz}$ and a damping rate $\gamma = 221^{+39}_{-32}\;{\rm s}^{-1}$ (intervals of $90\%$ probability) \cite{LIGO25}.
@@ -4194,8 +4212,8 @@ These uncertainties are those that (\ref{e:rin:spec_sigma_one}) predicts: for $\
 The inversion (\ref{e:rin:spec_inverse}) of these values gives $\bar{a} = 0.74$ and $(1+z)M = 72\,M_\odot$, with uncertainties of $0.12$ and $8\,M_\odot$ by (\ref{e:rin:spec_errors}): they are consistent with the values deduced from the whole signal.
 The starting time chosen is of the order of the one suggested by (\ref{e:rin:spec_t_min}), which gives $\Delta > 8\,m$ and a remaining signal-to-noise ratio of $21$ for $\varrho_0 = 40$ and $r=1$.
 \item \emph{Two modes.} When a second mode is included, with the Kerr relations between the frequencies, the data from $6\,m$ after the peak require the first overtone $(2,2,1)$: its amplitude differs from zero at the level of $4.1$ standard deviations, and remains significant, above three standard deviations, up to a starting time of $9\,m$.
-When the frequency of the overtone is left free, it is found in agreement with the Kerr value, $\delta f_{221} = 0.1\pm 0.3$ (interval of $90\%$ probability, like all those quoted for this signal), whereas its damping time is not constrained \cite{LIGO25}.
-A third mode of the same harmonic is not required by the data \cite{LIGO26}.
+When the frequency of the overtone is left free, it is found in agreement with the Kerr value, $\delta f_{221} = 0.1\pm 0.3$ (interval of $90\%$ probability, like all those quoted for this signal; in Ref.~\cite{LIGO25}, the deviation is defined by $f = f^{\rm Kerr} \mathrm{e}^{\delta f}$, which makes no difference at this accuracy), whereas its damping time is not constrained \cite{LIGO25}.
+A third mode of the same harmonic is not significantly preferred by two of the three analyses of Ref.~\cite{LIGO26}, and weakly preferred by the third one.
 \item \emph{The whole signal.} From an analysis of the complete signal with free deviations of the fundamental modes, Ref.~\cite{LIGO26} obtains $\delta f_{220} = 0.02\pm 0.02$ and $\delta\tau_{220} = -0.01^{+0.10}_{-0.09}$ (the frequency and the damping time used in Example~\ref{x:rin:spec_GW250114} come from this analysis), and, for the mode $(4,4,0)$, which contributes a signal-to-noise ratio of $3.6$ only, $\delta f_{440} = -0.06^{+0.25}_{-0.35}$.
 \item \emph{The area theorem.} The area of the remnant deduced from the single mode above exceeds the sum of the areas of the two initial black holes, deduced from the inspiral, at the level of $4.4$ standard deviations when the two loudest cycles that precede the peak are excluded from the analysis of the inspiral, and of at least $3.4$ standard deviations when a larger part of the signal is excluded \cite{LIGO25}.
 \end{itemize}
@@ -4214,10 +4232,524 @@ $M$ is the mass of the black hole in conventional units, $z$ the redshift of the
 In the statistical part, $h(t;\mathsf{p})$ is the model of the signal, $\mathsf{p} = ( \mathsf{p}^i )$ its parameters, $\mathsf{p}_0$ their true values and $\hat{\mathsf{p}}$ their least-squares estimates, $h_i = \partial h/\partial\mathsf{p}^i$; $\mathsf{y}_k$ are the data, $\mathsf{n}_k$ the noise, of variance $\sigma_{\mathsf{n}}^2$ and spectral density $S_{\mathsf{n}}$, $\Delta t$ is the sampling interval, $t_0$ the starting time, $T$ the duration and $\nu$ a frequency in (\ref{e:rin:spec_inner_coloured});
 $( x \,|\, y )$ is the scalar product (\ref{e:rin:spec_inner_discrete}) or (\ref{e:rin:spec_inner}), $\langle\cdot\rangle$ the average over the noise [and $\langle u , v \rangle$ the Hermitian product (\ref{e:rin:spec_Gram})]; $\mathcal{I}$ is the Fisher matrix, $\varrho$ the signal-to-noise ratio (not a ratio of coefficients as in Sec.~\ref{s:rin:Leaver}), $\sigma_x$ the standard deviation of the quantity $x$;
 $\mathcal{A} = | \mathcal{A} | \mathrm{e}^{-\mathrm{i}\varphi}$ is the complex amplitude of a mode, $\mathcal{A}_{\rm R}$ and $\mathcal{A}_{\rm I}$ its real and imaginary parts; $\mathcal{K}_n$ is the integral (\ref{e:rin:spec_K_n}), $U_i$, $n_i$ the constants of (\ref{e:rin:spec_Fisher_one}); $\mathsf{M}$, $\mathsf{a}$, $\mathsf{b}$, $\mathsf{d}$ are matrices of size two and $\mathbb{1}$ the unit matrix, $\mathsf{h} = F'Q/(FQ')$.
-In Sec.~\ref{s:rin:spec_overtones}, $z(t)$ is a complex signal (not a redshift), $\mathsf{e}_a(t) = \mathrm{e}^{-\mathrm{i}\omega_a t}$, $K$ is the number of modes of the model, $\mathsf{H}$ the Gram matrix (\ref{e:rin:spec_Gram}), $x_a = \mathrm{i}\omega_a$, $y_b = \overline{x_b}$, $D_K$ a Cauchy determinant, $\varrho_a$ the signal-to-noise ratio of the mode $a$ alone, $\mathfrak{A}_a$ the amplification factors (\ref{e:rin:spec_amplification}) ($\mathfrak{A}^{\rm real}_a$ for real data), $\mathfrak{P}_a$ the coefficients (\ref{e:rin:spec_projection}), $\mathfrak{S}_a$ the coefficients (\ref{e:rin:spec_transient}), $g_\varepsilon$ and $c$ the profile and the time integral of a transient, $\omega_{\rm x}$ and $\mathcal{A}_{\rm x}$ the frequency and the amplitude of an unmodelled mode, $n$ its index when it is an overtone;
+In Sec.~\ref{s:rin:spec_overtones}, $z(t)$ is a complex signal (not a redshift), $\mathsf{e}_a(t) = \mathrm{e}^{-\mathrm{i}\omega_a t}$, $K$ is the number of modes of the model, $\mathsf{H}$ the Gram matrix (\ref{e:rin:spec_Gram}), $x_a = \mathrm{i}\omega_a$, $y_b = \overline{x_b}$, $D_K$ a Cauchy determinant, $\varrho_a$ the signal-to-noise ratio of the mode $a$ alone, $\mathfrak{A}_a$ the amplification factors (\ref{e:rin:spec_amplification}) ($\mathfrak{A}^{\rm real}_a$ for real data), $\mathfrak{P}_a$ the coefficients (\ref{e:rin:spec_projection}), $\mathfrak{S}_a$ the coefficients (\ref{e:rin:spec_transient}), $g_\varepsilon$ and $\mathsf{c}$ the profile and the time integral of a transient, $\omega_{\rm x}$ and $\mathcal{A}_{\rm x}$ the frequency and the amplitude of an unmodelled mode, $n$ its index when it is an overtone;
 $D = \mathrm{i} ( \omega_1 - \overline{\omega_0} )$, $r = | \mathcal{A}_1/\mathcal{A}_0 |$, $\Delta$ is the delay of the start of the analysis (not the function $r^2 - 2mr + a^2$), $\mathfrak{b}$ the constant of (\ref{e:rin:spec_t_min}), $\varrho_0$ the signal-to-noise ratio of the fundamental mode. In Sec.~\ref{s:rin:spec_experiment}, a prime denotes a mirror mode, as in Sec.~\ref{s:rin:excitation}.
 \end{notation}
 
+
+\section{Beyond the Kerr spectrum} \label{s:rin:beyond}
+
+The spectrum studied in this chapter is that of the Kerr black hole of general relativity, in an asymptotically flat vacuum spacetime. It is instructive, and necessary for the interpretation of the tests of Sec.~\ref{s:rin:spectroscopy}, to know what becomes of it when one of these hypotheses is given up.
+This section is a guided tour of four such situations: a black hole that carries an electric charge (Sec.~\ref{s:rin:bey_KN}); a positive cosmological constant, which adds a cosmological horizon and a new family of modes (Sec.~\ref{s:rin:bey_dS}) and which, through the exponential decay that it entails, bears on the strong cosmic censorship conjecture (Sec.~\ref{s:rin:bey_SCC});
+a modification of the equations that govern the perturbations, as predicted by alternative theories of gravity or caused by the environment of the black hole (Sec.~\ref{s:rin:bey_shift}); and the replacement of the horizon by a reflecting surface (Sec.~\ref{s:rin:bey_echoes}).
+Most of the results are stated, with references. A few key statements, which are direct applications of the tools of this chapter and of Appendix~\ref{s:ode}, are proved: the quasinormal modes of de Sitter spacetime, the behaviour of a mode at a Cauchy horizon, the first-order shift of a quasinormal frequency under a perturbation of the radial equation --- which turns out to be governed by the excitation factor of the mode ---, and the transfer function that turns a black-hole signal into a series of echoes.
+They are illustrated by numerical computations, described in Sec.~\ref{s:rin:computer}.
+
+\subsection{Charged black holes} \label{s:rin:bey_KN}
+
+\paragraph{The Kerr-Newman family.}
+In the Einstein-Maxwell theory, the stationary black holes form the three-parameter Kerr-Newman family\index{Kerr-Newman!black hole}, labelled by the mass $m$, the spin parameter $a$ and the electric charge (\ISec{s:sta:no-hair})\stated.
+We denote by $\mathcal{Q}$ the charge parameter, which has the dimension of a length in the units $G=c=1$ (the letter $Q$ being reserved for the quality factors). The metric is obtained from the Kerr metric in Boyer-Lindquist coordinates by the substitution $2mr\to 2mr - \mathcal{Q}^2$, so that $\Delta$ becomes $r^2 - 2mr + a^2 + \mathcal{Q}^2$, and there is a black hole iff $a^2 + \mathcal{Q}^2\leq m^2$.
+For $a=0$, it reduces to the Reissner-Nordstr\"om metric\index{Reissner-Nordstr\"om!metric}
+\be \label{e:rin:bey_RN}
+    \w{g} = - f \, \dd t^2 + \frac{\dd r^2}{f} + r^2 \left( \dd\th^2 + \sin^2\th \, \dd\ph^2 \right) , \qquad f(r) = 1 - \frac{2m}{r} + \frac{\mathcal{Q}^2}{r^2} = \frac{(r-r_+)(r-r_-)}{r^2} ,
+\ee
+with $r_\pm = m\pm( m^2-\mathcal{Q}^2 )^{1/2}$.
+An astrophysical black hole is not expected to carry a significant charge, which would be neutralized by the surrounding plasma. The Kerr-Newman spectrum is nevertheless of interest, for three reasons: it is the simplest explicit deformation of the Kerr spectrum by a third parameter, and thus a benchmark for the tests of the Kerr hypothesis; the charge may stand for that of a hypothetical hidden sector; and the problem raises a difficulty of principle.
+
+\paragraph{Non-rotating case.}
+In a charged background, the gravitational and electromagnetic perturbations are coupled at first order: an electromagnetic wave perturbs the stress-energy tensor linearly, and a gravitational wave distorts the background electric field.
+For the Reissner-Nordstr\"om black hole, the spherical symmetry allows one to proceed as in Chap.~\ref{s:psc}: for each parity and each $\ell\geq 2$, the perturbations are governed by two decoupled wave equations of the form (\ref{e:qnm:wave_eq}), with potentials that depend on $\mathcal{Q}$ \cite{Zeril74,Moncr74b}\stated.
+When $\mathcal{Q}\to 0$, one of them tends to the equation of the gravitational perturbations of the Schwarzschild black hole and the other to that of the electromagnetic ones: there are two families of modes, ``gravitational-led'' and ``electromagnetic-led'', each of which mixes the two fields as soon as $\mathcal{Q}\neq 0$. The quasinormal frequencies were computed by Gunter \cite{Gunte80}, Kokkotas and Schutz \cite{KokkoS88} and Leaver \cite{Leave90}.
+By the same scaling argument as in Property~\ref{p:rin:spec_scaling}, $m\omega$ depends only on $\mathcal{Q}/m$.
+
+The effect of the charge is easily estimated in the eikonal limit, at least for a test field. For a metric of the form (\ref{e:rin:bey_RN}), with an arbitrary function $f$, the modes $\Phi = \mathrm{e}^{-\mathrm{i}\omega t} \, r^{-1} R(r) \, Y_{\ell\mm}$ of the massless scalar field obey (\ref{e:qnm:wave_eq}) with the potential $V = f \, [ \ell(\ell+1)/r^2 + f'/r ]$
+(same computation as in Sec.~\ref{s:psc:scalar}), i.e. $V = f \, [ \ell(\ell+1)/r^2 + O(1) ]$ when $\ell\to+\infty$.
+Its maximum is then located at the radius $r_{\rm ph}$ of the circular photon orbit, where $( f/r^2 )' = 0$, i.e. $r f' = 2f$, and, since $\D^2 V/\D x^2 = f^2 \, \D^2 V/\D r^2$ at a critical point ($x$ being the tortoise coordinate, $\D x = \D r/f$), with $( f/r^2 )'' = ( r^2 f'' - 2f )/r^4$ at $r_{\rm ph}$, the formula (\ref{e:qnm:Schutz_Will}) gives, as in Sec.~\ref{s:qnm:eikonal},
+\be \label{e:rin:bey_eikonal}
+    \encadre{ \omega_{\ell n} \simeq \left( \ell + \frac{1}{2} \right) \Omega_{\rm c} - \mathrm{i} \left( n + \frac{1}{2} \right) \lambda_{\rm c} , \quad\ \Omega_{\rm c} := \frac{\sqrt{f}}{r} , \quad \lambda_{\rm c} := \left[ \frac{f \, ( 2f - r^2 f'' )}{2r^2} \right] ^{1/2} } ,
+\ee
+the last two quantities being evaluated at $r = r_{\rm ph}$: $\Omega_{\rm c}$ is the angular velocity of the circular photon orbit and $\lambda_{\rm c}$ its Lyapunov exponent \cite{CardoMBWZ09}, which generalize the quantities denoted by the same symbols in Sec.~\ref{s:qnm:eikonal} (the index c stands for ``circular''; it should not be confused with the index of the cosmological horizon introduced below).
+Like (\ref{e:qnm:eikonal_geom}), this formula rests on the WKB formula (\ref{e:qnm:Schutz_Will}), which we have admitted; it is confirmed by the numerical computations of Sec.~\ref{s:rin:bey_SCC} (see also Sec.~\ref{s:rin:computer}).
+For the Reissner-Nordstr\"om metric, $r_{\rm ph} = [ 3m + ( 9m^2 - 8\mathcal{Q}^2 )^{1/2} ]/2$ and
+\be \label{e:rin:bey_eikonal_RN}
+    3\sqrt{3} \, m \, \Omega_{\rm c} = 1 + \frac{\mathcal{Q}^2}{6m^2} + O\!\left( \frac{\mathcal{Q}^4}{m^4} \right) , \qquad 3\sqrt{3} \, m \, \lambda_{\rm c} = 1 + \frac{\mathcal{Q}^2}{18m^2} + O\!\left( \frac{\mathcal{Q}^4}{m^4} \right) :
+\ee
+\emph{the charge raises the frequencies of a test field and hardly changes its damping rates}. In the extremal case $\mathcal{Q} = m$, $r_{\rm ph} = 2m$, $\Omega_{\rm c} = 1/(4m)$ and $\lambda_{\rm c} = \sqrt{2}/(8m)$: $\Omega_{\rm c}$ is $30\%$ higher than for the Schwarzschild black hole and $\lambda_{\rm c}$ is $8\%$ lower.
+
+The coupled gravitational and electromagnetic perturbations require more care, because their potentials contain a term that grows with $\ell$. For the axial perturbations, the two potentials are \cite{Chand83}\stated
+\be \label{e:rin:bey_V_RN}
+    V_{\rm g,e} = f \left[ \frac{\ell(\ell+1)}{r^2} - \frac{q_{\rm g,e}}{r^3} + \frac{4\mathcal{Q}^2}{r^4} \right] , \qquad q_{\rm g,e} := 3m \pm \left[ 9m^2 + 4\mathcal{Q}^2 (\ell-1)(\ell+2) \right] ^{1/2} ,
+\ee
+with the upper sign for the gravitational-led modes ($q_{\rm g} = 6m$ for $\mathcal{Q} = 0$: one recovers the Regge-Wheeler potential) and the lower sign for the electromagnetic-led ones ($q_{\rm e} = 0$ for $\mathcal{Q} = 0$).
+For $\mathcal{Q}\neq 0$ and $\ell\to+\infty$, $q_{\rm g,e} = \pm 2\mathcal{Q}\ell + O(1)$: the second term of the bracket is of order $\ell$, not of order $1$. It displaces the maximum of the potential by a relative amount of order $1/\ell$, which changes the value of the maximum by $O(1)$ only, so that
+$\max V_{\rm g,e} = \Omega_{\rm c}^2 \, [ \ell(\ell+1) \mp 2\mathcal{Q}\ell/r_{\rm ph} ] + O(1)$, whereas the second derivative at the maximum keeps its leading term. The formula (\ref{e:qnm:Schutz_Will}) then gives
+\be \label{e:rin:bey_eikonal_ge}
+    \encadre{ \omega_{\ell n} \simeq \left( \ell + \frac{1}{2} \mp \frac{\mathcal{Q}}{r_{\rm ph}} \right) \Omega_{\rm c} - \mathrm{i} \left( n + \frac{1}{2} \right) \lambda_{\rm c} } ,
+\ee
+with the upper sign for the gravitational-led modes and the lower sign for the electromagnetic-led ones, and with an error that tends to zero when $\ell\to+\infty$ at fixed $\mathcal{Q}\neq 0$ (we have checked this on the potentials (\ref{e:rin:bey_V_RN}), up to $\ell = 400$; the limit is not uniform when $\mathcal{Q}\to 0$, the expansion of $q_{\rm g,e}$ requiring $\mathcal{Q}\ell\gg m$).
+\emph{The two families have the same damping rates as a test field, but their frequencies are shifted by $\mp\mathcal{Q}\,\Omega_{\rm c}/r_{\rm ph}$}, a shift of the same order as the term $\Omega_{\rm c}/2$ of (\ref{e:rin:bey_eikonal}).
+In the extremal case, $\mathcal{Q}/r_{\rm ph} = 1/2$: the frequencies become $\ell\,\Omega_{\rm c}$ for the gravitational-led modes and $(\ell+1)\,\Omega_{\rm c}$ for the electromagnetic-led ones,
+in agreement with a remarkable property of the extremal Reissner-Nordstr\"om black hole: its gravitational-led modes of degree $\ell$ have exactly the same frequencies as its electromagnetic-led modes of degree $\ell-1$ \cite{OnozaMOI96}\stated.
+For the gravitational-led modes of low degree, the numerical computations cited above show that the frequency increases with the charge as well, although more slowly than $\Omega_{\rm c}$.
+Since the rotation also raises the frequencies of the co-rotating modes, a charge and a spin are difficult to tell apart with a single mode.
+
+\paragraph{Rotating case.}
+For the Kerr-Newman black hole, the scalar wave equation still separates, the radial equation being the Teukolsky equation for $s=0$ with the new $\Delta$, and everything that has been said in this chapter about the scalar modes extends, with obvious changes.
+But for the coupled gravitational and electromagnetic perturbations, \emph{no decoupled, separable equation of the Teukolsky type is known}: the method of Chap.~\ref{s:teu} yields equations in which the gravitational and electromagnetic Newman-Penrose quantities remain coupled, and which do not separate.
+Three approximations have been used: freezing one of the two fields, which gives separable equations (Dudley and Finley \cite{DudleF79}; see Ref.~\cite{BertiK05} for the quasinormal modes); expanding in the rotation around the Reissner-Nordstr\"om solution \cite{PaniBG13};
+and expanding in the charge around the Kerr solution, the frequency shifts being then given by first-order perturbation theory \cite{MarkYZC15}, in the spirit of Sec.~\ref{s:rin:bey_shift} below.
+The problem was solved numerically by Dias, Godazgar and Santos \cite{DiasGS15}, who reduced the perturbations to two coupled partial differential equations in $(r,\th)$ for two gauge-invariant quantities and computed the spectrum over the whole parameter space:
+they found no unstable mode, up to $a^2 = 0.99999^2 ( m^2 - \mathcal{Q}^2 )$, the least damped modes being those that are connected to the gravitational mode $\ell=\mm=2$ of the Schwarzschild black hole, and the frequencies of the modes $\ell=\mm$ tend to $\mm\Omega_{\Hor}$, with a vanishing damping, in the extremal limit, as in Sec.~\ref{s:rin:extremal}.
+By comparison, the slow-rotation expansion was found to be accurate to $1\%$ up to about $25\%$ of the extremal values of the parameters (along the line $a = \mathcal{Q}$), and the small-charge expansion up to about $70\%$.
+A further study revealed an intricate structure near extremality, where two families of modes, associated with the photon orbits and with the near-horizon region, display avoided crossings (``eigenvalue repulsions'') \cite{DiasGSCDL22}.
+
+On the observational side, Carullo et al. \cite{CarulLJDDGS22} analysed the ringdown of the signals of the LIGO-Virgo catalogue with the Kerr-Newman frequencies of the modes $(2,2,0)$ and $(2,2,1)$. As expected, the charge and the spin are strongly correlated, and the ringdown alone does not constrain the charge.
+If the mass and the spin are restricted to the values deduced from the whole signal, the best case, GW150914, gives $\mathcal{Q}/m < 0.33$ at $90\%$ probability; according to the same authors, a charge could be measured from a ringdown with the design sensitivity of the present detectors only if $\mathcal{Q}/m\gtrsim 0.5$.
+
+\subsection{A positive cosmological constant} \label{s:rin:bey_dS}
+
+\paragraph{Setting.}
+With a cosmological constant $\Lambda>0$, the function $f$ of the static, spherically symmetric solutions becomes
+\be \label{e:rin:bey_f}
+    f(r) = 1 - \frac{2m}{r} + \frac{\mathcal{Q}^2}{r^2} - \frac{\Lambda}{3} \, r^2
+\ee
+(Schwarzschild-de Sitter\index{Schwarzschild-de Sitter!spacetime} solution of \ISec{s:sch:Sch_sol_lamb} for $\mathcal{Q}=0$, Reissner-Nordstr\"om-de Sitter solution in general\stated). For $m = \mathcal{Q} = 0$, this is de Sitter spacetime\index{de Sitter spacetime}, or rather the part of it that is covered by the static coordinates, the \emph{static patch} $r<L_\Lambda$, where
+\be \label{e:rin:bey_L}
+    L_\Lambda := \sqrt{\frac{3}{\Lambda}} \qand f(r) = 1 - \frac{r^2}{L_\Lambda^2} .
+\ee
+The hypersurface $r = L_\Lambda$ is the \defin{cosmological horizon}\index{cosmological horizon} of the observer located at $r=0$: a Killing horizon of the Killing vector $\w{\partial}_t$, of surface gravity $1/L_\Lambda$, beyond which this observer cannot see.
+For a black hole, we consider parameters such that $f$ has three positive zeros $r_-<r_+<r_{\rm c}$ (two if $\mathcal{Q}=0$, in which case $r_-$ is absent; this requires $9\Lambda m^2<1$): $r_+$ is the event horizon, $r_{\rm c}$ the cosmological horizon and $r_-$ the inner horizon, to which we shall return in Sec.~\ref{s:rin:bey_SCC}. The static region is $r_+<r<r_{\rm c}$, where $f>0$, and
+\be \label{e:rin:bey_kappa}
+    \kappa_+ := \frac{f'(r_+)}{2} , \qquad \kappa_{\rm c} := - \frac{f'(r_{\rm c})}{2} , \qquad \kappa_- := - \frac{f'(r_-)}{2}
+\ee
+are the (positive) surface gravities of the three horizons.
+
+A massless scalar field obeys $\Box\Phi = 0$; a mode $\Phi = \mathrm{e}^{-\mathrm{i}\omega t} R(r) \, Y_{\ell\mm}(\th,\ph)$ is a solution iff
+\be \label{e:rin:bey_radial}
+    \encadre{ \derd{}{r} \left( r^2 f \, \derd{R}{r} \right) + \left( \frac{\omega^2 r^2}{f} - \ell(\ell+1) \right) R = 0 } .
+\ee
+\emph{The decisive difference with the asymptotically flat case is that the static region now has a horizon at each end.} The tortoise coordinate $r_*$, defined by $\D r_*/\D r = 1/f$, tends to $-\infty$ at $r_+$ and to $+\infty$ at $r_{\rm c}$, where $r_* = - ( 2\kappa_{\rm c} )^{-1} \ln( r_{\rm c}-r ) + O(1)$, and the points $r_+$ and $r_{\rm c}$ are regular singular points of (\ref{e:rin:bey_radial}), with the exponents $\pm\mathrm{i}\omega/(2\kappa_+)$ and $\pm\mathrm{i}\omega/(2\kappa_{\rm c})$ respectively
+[near $r_+$, $r^2 f\simeq 2\kappa_+ r_+^2 ( r-r_+ )$ and the equation reads $( zR' )' + \omega^2 R/( 4\kappa_+^2 z )\simeq 0$ with $z = r-r_+$; likewise at $r_{\rm c}$].
+The wave zone, with its irregular singular point, has disappeared, and the outgoing condition at infinity is replaced by a condition of regularity on the future cosmological horizon, which the waves cross without return. The coordinates $(u,r,\th,\ph)$, with $u := t - r_*$, are regular there, and $\mathrm{e}^{-\mathrm{i}\omega t} R = \mathrm{e}^{-\mathrm{i}\omega u} \, \mathrm{e}^{-\mathrm{i}\omega r_*} R$, with $\mathrm{e}^{-\mathrm{i}\omega r_*} = ( r_{\rm c}-r )^{\mathrm{i}\omega/(2\kappa_{\rm c})}\times$(analytic function). As in Definition~\ref{d:rin:hor_regular}, this leads to the following definition.
+
+\begin{tdef}{quasinormal modes in the presence of a cosmological horizon}{rin:bey_QNM}
+Let $f$ be given by (\ref{e:rin:bey_f}), with the horizons $r_+<r_{\rm c}$. A complex number $\omega$ is a \defin{quasinormal frequency} of the massless scalar field, for the degree $\ell$, iff (\ref{e:rin:bey_radial}) has a non-zero solution $R$ on $(r_+,r_{\rm c})$ such that $( r-r_+ )^{\mathrm{i}\omega/(2\kappa_+)} R$ extends to an analytic function in a neighbourhood of $r_+$ and $( r_{\rm c}-r )^{\mathrm{i}\omega/(2\kappa_{\rm c})} R$ extends to an analytic function in a neighbourhood of $r_{\rm c}$.
+For de Sitter spacetime ($m = \mathcal{Q} = 0$, $r_{\rm c} = L_\Lambda$, $\kappa_{\rm c} = 1/L_\Lambda$), the condition at $r_+$ is replaced by the regularity at the origin: $r^{-\ell} R$ extends to an analytic function in a neighbourhood of $r=0$.
+\end{tdef}
+The first condition is the regularity on the future event horizon, exactly as in Sec.~\ref{s:rin:horizon}. For a solution of (\ref{e:rin:bey_radial}), ``analytic'' can be replaced by ``smooth'' in this definition: by the Frobenius theorem (Property~\ref{p:ode:Frobenius}), the solutions that are not of the required form contain a non-integer power, a negative integer power or a logarithm, as in the proof of Lemma~\ref{p:rin:hor_regular}.
+Since both ends are regular singular points, the functions involved are, away from exceptional frequencies of the type (\ref{e:rin:exceptional}), Frobenius solutions that depend holomorphically on $\omega$ in the whole complex plane (Lemma~\ref{p:ode:Frobenius_param}): there is no cut.
+
+\paragraph{De Sitter spacetime.}
+In the absence of a black hole, the quasinormal frequencies can be found explicitly. We need a property of the hypergeometric function $F(a,b;c;z)$ of Sec.~\ref{s:ode:hypergeom}.
+
+\begin{tlemma}{analyticity of the hypergeometric function at $z=1$}{rin:bey_hyp}
+Let $a$, $b$, $c$ be complex numbers with $c\not\in\{0,-1,-2,\ldots\}$. The function $z\mapsto F(a,b;c;z)$, which is analytic in the unit disc, extends to an analytic function in a neighbourhood of $z=1$ iff $a$ or $b$ is a non-positive integer, in which case it is a polynomial.
+\end{tlemma}
+\begin{proof}
+If $a = -n$ or $b = -n$ with $n\in\mathbb{N}$, the series (\ref{e:ode:def_F}) terminates and $F$ is a polynomial of degree at most $n$.
+Conversely, suppose that $F := F(a,b;c;\cdot)$ extends analytically to a disc centred at $1$. It is a solution of the hypergeometric equation (\ref{e:ode:hypergeom}), whose only singular points in $\mathbb{C}$ are $0$ and $1$. A solution can be continued analytically along any path that avoids these two points, and the result depends only on the homotopy class of the path in $\mathbb{C}\setminus\{0,1\}$;
+since $F$ is analytic in a connected open set that contains $0$ and $1$ (the union of the two discs), its continuation along a loop that encircles one of these points inside this set returns to $F$, and so does the continuation along any closed path, the closed paths of $\mathbb{C}\setminus\{0,1\}$ being generated by such loops: $F$ extends to a single-valued analytic function on $\mathbb{C}\setminus\{0,1\}$, hence to an entire function.
+Now the point at infinity is a regular singular point of the equation, with the exponents $a$ and $b$ (Sec.~\ref{s:ode:hypergeom}): by the Frobenius theorem applied in the variable $1/z$, every solution is bounded by $C \, |z|^N \ln|z|$ for $|z|$ large, in a sector of opening less than $2\pi$, for some constants $C$ and $N$; this holds therefore for the single-valued function $F$ in the whole neighbourhood of infinity.
+By Cauchy's inequalities, an entire function with such a bound is a polynomial. Let $n$ be its degree and $c_n\neq 0$ its leading coefficient: the coefficient of $z^n$ in $z(1-z)F'' + [ c - (a+b+1)z ] F' - abF$ is $- [ n(n-1) + (a+b+1)n + ab ] \, c_n = - (n+a)(n+b) \, c_n$, which must vanish. Hence $a = -n$ or $b = -n$.
+\end{proof}
+
+\begin{tprop}{quasinormal modes of de Sitter spacetime}{rin:bey_dS}
+For the massless scalar field on the static patch of de Sitter spacetime, the quasinormal frequencies of degree $\ell$, in the sense of Definition~\ref{d:rin:bey_QNM}, are
+\be \label{e:rin:bey_dS}
+    \encadre{ \omega = - \frac{\mathrm{i}}{L_\Lambda} \, ( \ell + 2n ) \qand \omega = - \frac{\mathrm{i}}{L_\Lambda} \, ( \ell + 2n + 3 ) , \qquad n\in\mathbb{N} } .
+\ee
+The corresponding mode functions are $R = r^\ell \, ( 1 - r^2/L_\Lambda^2 )^{-\mathrm{i}\omega L_\Lambda/2} \, P_n( r^2/L_\Lambda^2 )$, where $P_n$ is a polynomial of degree $n$.
+\end{tprop}
+\begin{proof}
+Let us take $L_\Lambda$ as unit of length and set $z := r^2$ and $R =: z^{\ell/2} ( 1-z )^{-\mathrm{i}\omega/2} \, w(z)$. A direct computation (Sec.~\ref{s:rin:computer}) shows that (\ref{e:rin:bey_radial}), with $f = 1-z$, is equivalent to the hypergeometric equation (\ref{e:ode:hypergeom}) for $w$, with
+\be \label{e:rin:bey_abc}
+    a = \frac{\ell - \mathrm{i}\omega}{2} , \qquad b = \frac{\ell + 3 - \mathrm{i}\omega}{2} , \qquad c = \ell + \frac{3}{2} .
+\ee
+Since $c$ is not an integer, a basis of solutions near $z=0$ is given by (\ref{e:ode:hyp_basis_0}): $w_1 = F(a,b;c;z)$ and $w_2 = z^{1-c} \times$(function analytic and equal to $1$ at $z=0$), to which correspond $R\sim r^\ell$ and $R\sim r^{-\ell-1}$. The regularity at the origin selects the multiples of $w_1$ [$r^{-\ell} R = ( 1-r^2 )^{-\mathrm{i}\omega/2} F(a,b;c;r^2)$ is then analytic at $r=0$].
+At the cosmological horizon, $( 1-r )^{\mathrm{i}\omega/2} R = ( 1+r )^{-\mathrm{i}\omega/2} \, r^\ell \, F(a,b;c;r^2)$, where the first two factors are analytic and do not vanish at $r=1$: the condition of Definition~\ref{d:rin:bey_QNM} holds iff $F(a,b;c;\cdot)$ extends analytically to a neighbourhood of $z=1$, i.e., by Lemma~\ref{p:rin:bey_hyp}, iff $a = -n$ or $b = -n$ with $n\in\mathbb{N}$.
+By (\ref{e:rin:bey_abc}), this is (\ref{e:rin:bey_dS}), and $F$ is then a polynomial in $z$, of degree exactly $n$ since the coefficient of $z^n$ in the series, proportional to $(a)_n (b)_n$, does not vanish [$b-a = 3/2$, so that $a$ and $b$ are not both non-positive integers].
+\end{proof}
+
+\noindent The quasinormal modes of de Sitter spacetime are thus \emph{purely damped}, without oscillation, and their damping rates are integer multiples of the surface gravity $1/L_\Lambda = ( \Lambda/3 )^{1/2}$ of the cosmological horizon; for a given $\ell$, the least damped one is $\omega = -\mathrm{i}\ell/L_\Lambda$, followed by $-\mathrm{i}(\ell+2)/L_\Lambda$, $-\mathrm{i}(\ell+3)/L_\Lambda$, etc.
+For instance, the mode $\ell = 1$, $n=0$ is $\Phi = \mathrm{e}^{-t/L_\Lambda} \, r \, ( 1 - r^2/L_\Lambda^2 )^{-1/2} \cos\th$, which is $\mathrm{e}^{-u/L_\Lambda} \, r \cos\th/( 1 + r/L_\Lambda )$ in the regular coordinates.
+These modes describe the dilution of the inhomogeneities of the field by the expansion: the static observer sees them leave through the cosmological horizon, at the rate set by the surface gravity.
+The mode $\ell = 0$, $n = 0$ is $\omega = 0$, $\Phi = {\rm const}$: a massless scalar field does not decay to zero, but to a constant.
+The frequencies (\ref{e:rin:bey_dS}) are well known; they are usually obtained from the connection formulas of the hypergeometric function \cite{Lopez06}, which requires a separate discussion of the integer values of $\mathrm{i}\omega L_\Lambda$, i.e. precisely of the frequencies of interest, that Lemma~\ref{p:rin:bey_hyp} avoids.
+
+\paragraph{Black holes in de Sitter spacetime.}
+For the Schwarzschild-de Sitter black hole, the quasinormal frequencies are no longer known in closed form. They form two families\stated, both of which are visible in Table~\ref{t:rin:bey_SdS}, which we have computed by a spectral discretization of (\ref{e:rin:bey_radial}) in coordinates that are regular at both horizons (Sec.~\ref{s:rin:computer}).
+\begin{itemize}
+\item The \emph{photon-sphere modes} are the continuation of the Schwarzschild modes. In the eikonal limit, they are given by (\ref{e:rin:bey_eikonal}): the circular photon orbit is still at $r_{\rm ph} = 3m$, where $f = ( 1 - 9\Lambda m^2 )/3$ and $2f - r^2 f'' = 2$, so that $\Omega_{\rm c} = \lambda_{\rm c}$ and
+\be \label{e:rin:bey_eikonal_SdS}
+    \omega_{\ell n} \simeq \frac{\sqrt{1 - 9\Lambda m^2}}{3\sqrt{3} \, m} \left[ \ell + \frac{1}{2} - \mathrm{i} \left( n + \frac{1}{2} \right) \right] ,
+\ee
+the approximation of the quasinormal frequencies by this lattice, for large $\ell$, having been proved by S\'a Barreto and Zworski \cite{SaBarZ97}; for $\ell=2$, it already reproduces the values of Table~\ref{t:rin:bey_SdS} within about $4\%$. The cosmological constant lowers both the frequency and the damping rate.
+In the limit $9\Lambda m^2\to 1$, where the two horizons merge, the potential tends to a P\"oschl-Teller potential and $\omega/\kappa_+\to[ \ell(\ell+1) - 1/4 ]^{1/2} - \mathrm{i}( n + 1/2 )$ (Property~\ref{p:qnm:PT} and Ref.~\cite{CardoL03}), which our computations confirm.
+\item The \emph{de Sitter modes} are purely damped and have no counterpart for $\Lambda = 0$: when $\Lambda m^2\to 0$, they tend to the modes (\ref{e:rin:bey_dS}) of de Sitter spacetime, the black hole becoming a small perturbation at the scale $L_\Lambda$ of the mode functions \cite{HintzX22,Hintz25}.
+Table~\ref{t:rin:bey_SdS} shows that the least damped ones remain remarkably close to $-\mathrm{i}\ell ( \Lambda/3 )^{1/2}$ even for large black holes: within $0.5\%$ over the whole range of Table~\ref{t:rin:bey_SdS}, although they are then much more damped than the photon-sphere modes.
+\end{itemize}
+The late-time behaviour of the field is governed by the least damped mode other than the constant. For a small black hole, it is the de Sitter mode $\ell=1$, of damping rate $( \Lambda/3 )^{1/2}$, which is smaller than the damping rate $\lambda_{\rm c}/2 = ( 1 - 9\Lambda m^2 )^{1/2}/( 6\sqrt{3} \, m )$ of the photon-sphere modes of large $\ell$ iff $\Lambda m^2 < 1/45\simeq 0.02$.
+In any case, \emph{the decay is exponential}: the power-law tails of Sec.~\ref{s:qnm:tails}, which were due to the cut of the Green function, i.e. to the irregular singular point at infinity, are absent.
+This was observed numerically by Brady et al. \cite{BradyCKL97}, and it has been turned into theorems: the solutions of the wave equation with smooth initial data are the sum of the contributions of finitely many quasinormal modes, the least damped of which is a constant, and of a remainder that decays faster, for the Schwarzschild-de Sitter black hole \cite{BonyH08} and for the Kerr-de Sitter black holes \cite{Dyatl11,Vasy13,PeterV25},
+whose perturbation equations separate as in the Kerr case \cite{Khana83,SuzukTU98} and whose quasinormal frequencies were computed in Ref.~\cite{YoshiUF10}.
+The exponential decay makes the nonlinear problem more tractable than for $\Lambda = 0$: the nonlinear stability of the slowly rotating Kerr-de Sitter black holes was proved by Hintz and Vasy \cite{HintzV18} several years before that of the Kerr black holes (Sec.~\ref{s:sup:thm_nonlinear}).
+The absence of growing modes, which plays the role of the mode stability theorem of Chap.~\ref{s:sup} and on which the decay of the Kerr-de Sitter case is conditional, was first known for slow rotation \cite{Dyatl11} and, away from extremality ($| a | \leq ( 1-\epsilon ) m$), for $\Lambda m^2$ small enough \cite{Hintz25};
+for the scalar field, it has recently been proved on the whole subextremal family \cite{Hintz26b}. For the Teukolsky equation of spin weight $\pm 2$, only partial results are available \cite{CasalT22}.
+
+For the black holes of our Universe, $\Lambda m^2\sim 2\times 10^{-46} \, ( M/M_\odot )^2$ is utterly negligible, and the de Sitter modes, whose time scale is the Hubble time, play no role in a ringdown. The interest of these results lies elsewhere: in the mathematical analysis of the stability problem, for which the de Sitter case served as a testing ground, and in the question to which we now turn.
+
+\begin{table}
+\centerline{\small
+\begin{tabular}{|c|cccc|cc|cc|}
+\hline
+ & & & & & \multicolumn{2}{c|}{photon-sphere modes, $m\,\omega$} & \multicolumn{2}{c|}{de Sitter modes, $| \omega | \, ( 3/\Lambda )^{1/2}$} \\
+$\Lambda m^2$ & $r_+/m$ & $r_{\rm c}/m$ & $m\kappa_+$ & $m\kappa_{\rm c}$ & $\ell = 1$ & $\ell = 2$ & $\ell = 1$ & $\ell = 2$ \\
+\hline
+\tabinput{gen/rin_ds_table.tex}\end{tabular}}
+\caption[]{\label{t:rin:bey_SdS} \small
+Quasinormal modes of the massless scalar field on Schwarzschild-de Sitter black holes: horizons, surface gravities, least damped photon-sphere mode ($n=0$) and least damped de Sitter mode for $\ell = 1$ and $\ell = 2$. The de Sitter modes are purely imaginary. The values have been obtained by two independent methods (Sec.~\ref{s:rin:computer}).
+For $\Lambda = 0$, $m\,\omega = 0.2929 - 0.0977\,\mathrm{i}$ ($\ell=1$) and $0.4836 - 0.0968\,\mathrm{i}$ ($\ell=2$).}
+\end{table}
+
+\subsection{Quasinormal modes and strong cosmic censorship} \label{s:rin:bey_SCC}
+
+\paragraph{The problem.}
+The Reissner-Nordstr\"om and Kerr spacetimes have an inner horizon, at $r = r_-$, which is a Cauchy horizon (\ISec{s:ker:Cauchy_hor}): beyond it, the spacetime is no longer determined by the initial data, and neither are the fields that propagate on it. If this feature survived for generic initial data, general relativity would fail to be a deterministic theory.
+The \defin{strong cosmic censorship conjecture}\index{strong cosmic censorship}\index{cosmic!censorship!strong --} of Penrose asserts that it does not: for generic initial data, the maximal Cauchy development is inextendible.
+The mechanism invoked, already mentioned in Sec.~\ref{s:stb:instab}, is the blue shift: the whole history of the exterior, up to infinitely late times, is seen in a finite proper time by an observer who approaches the Cauchy horizon, and the radiation that enters the black hole at late times is received with an energy multiplied by $\mathrm{e}^{\kappa_- v}$, where $v$ is the advanced time at which it crossed the event horizon \cite{SimpsP73}.
+The outcome depends on what ``inextendible'' means. For the Kerr black hole, the perturbed metric can still be extended continuously across the Cauchy horizon, provided that the exterior settles down to a Kerr black hole, as expected \cite{DaferL17}; the version of the conjecture that is considered relevant, due to Christodoulou \cite{Chris09}, is that the metric cannot be extended with locally square-integrable Christoffel symbols, i.e. not even as a weak solution of the Einstein equation.
+For a scalar field used as a model of the perturbations, the corresponding statement is that the field does not belong to the Sobolev space $H^1_{\rm loc}$ at the Cauchy horizon: its energy on a hypersurface that crosses the Cauchy horizon is infinite.
+
+Everything hinges on a competition between the blue shift and the decay of the perturbations along the event horizon. Let us give the heuristic argument. Suppose that the field behaves as $\Phi\sim\mathrm{e}^{-\alpha v}$ near the Cauchy horizon, which is located at $v = +\infty$, as it does on the event horizon.
+A coordinate that is regular across the Cauchy horizon is $\hat{v} := - \mathrm{e}^{-\kappa_- v}$ (the analogue of the Kruskal coordinate, with the surface gravity of the inner horizon), and $\partial_{\hat{v}}\Phi = \kappa_-^{-1} \mathrm{e}^{\kappa_- v} \, \partial_v\Phi\sim\mathrm{e}^{( \kappa_- - \alpha ) v}$: the derivative diverges iff $\alpha<\kappa_-$, and
+\be \label{e:rin:bey_energy}
+    \int^0 \left( \partial_{\hat{v}}\Phi \right) ^2 \D\hat{v} \sim \int^{+\infty} \mathrm{e}^{( \kappa_- - 2\alpha ) v} \, \D v \quad \mbox{is finite iff} \quad \frac{\alpha}{\kappa_-} > \frac{1}{2} .
+\ee
+In an asymptotically flat spacetime, the decay along the event horizon is only a power law (Price's law, Sec.~\ref{s:qnm:tails}), which corresponds to $\alpha = 0$: the blue shift wins, and the energy is infinite at the Cauchy horizon.
+For the wave equation, this is a theorem on the Reissner-Nordstr\"om black hole, for generic initial data \cite{LukO17}, and on the Kerr black hole, under the assumption of suitable lower bounds on the field along the event horizon \cite{LukS16}; the same mechanism is at the origin of the mass inflation phenomenon in spherically symmetric models \cite{PoissI90}.
+\emph{But for $\Lambda>0$ the decay is exponential}, at the rate of the least damped quasinormal mode (other than the constant, which is harmless): whether strong cosmic censorship holds becomes a quantitative question about the spectrum \cite{MelloM90,BradyMM98}.
+
+\paragraph{A mode at the Cauchy horizon.}
+The heuristic argument is confirmed by the behaviour of the modes. Consider the region $r_-<r<r_+$ of a metric of the form (\ref{e:rin:bey_RN}), where $f<0$, $r$ is a time coordinate and $t$ a space coordinate, and let $r_*$ be a primitive of $1/f$ there; near $r_-$, $1/f = - [ 2\kappa_- ( r-r_- ) ]^{-1} + \mbox{(analytic function)}$ by (\ref{e:rin:bey_kappa}), so that
+\be \label{e:rin:bey_rstar}
+    r_* = - \frac{1}{2\kappa_-} \, \ln( r-r_- ) + \mbox{(function analytic at $r_-$)} \to +\infty .
+\ee
+With $u := t - r_*$ and $v := t + r_*$, $\w{g} = - f \, \dd u^2 - 2 \, \dd u \, \dd r + r^2 ( \dd\th^2 + \sin^2\th \, \dd\ph^2 )$: the coordinates $(u,r,\th,\ph)$ are regular at $r = r_-$, and the part of the hypersurface $r = r_-$ that they cover, where $u$ is finite and $v = u + 2r_* = +\infty$, is the component of the inner horizon that is reached at infinite advanced time. This is the Cauchy horizon considered above.
+
+\begin{tlemma}{modes at an inner horizon}{rin:bey_CH}
+Let $f$ be analytic in a neighbourhood of $r_->0$, with $f(r_-) = 0$ and $f'(r_-) = -2\kappa_-<0$, let $\omega\in\mathbb{C}$ be such that $\mathrm{i}\omega/\kappa_-$ is not an integer, and let $\ell\in\mathbb{N}$. In a neighbourhood $r_-<r<r_1$ of $r_-$, the solutions of $\Box\Phi = 0$ of the form $\Phi = \mathrm{e}^{-\mathrm{i}\omega t} R(r) \, Y_{\ell\mm}(\th,\ph)$ are the linear combinations of
+\be \label{e:rin:bey_Phi12}
+    \encadre{ \Phi^{(1)} = \mathrm{e}^{-\mathrm{i}\omega u} \, F_1(r) \, Y_{\ell\mm} \qand \Phi^{(2)} = \mathrm{e}^{-\mathrm{i}\omega u} \, ( r-r_- )^{\mathrm{i}\omega/\kappa_-} \, F_2(r) \, Y_{\ell\mm} } ,
+\ee
+where $F_1$ and $F_2$ are analytic in a neighbourhood of $r_-$ and do not vanish at $r_-$. If $\mathrm{Im}\,\omega<0$, let
+\be \label{e:rin:bey_beta}
+    \encadre{ \beta_{\rm CH} := \frac{- \, \mathrm{Im}\,\omega}{\kappa_-} } > 0 .
+\ee
+Then $\Phi^{(1)}$ extends analytically across the Cauchy horizon, whereas $\Phi^{(2)}$ extends continuously, by zero, with $| \partial_r\Phi^{(2)} |$ equivalent to a constant times $( r-r_- )^{\beta_{\rm CH}-1}$ at fixed $(u,\th,\ph)$: in the coordinates $(u,r,\th,\ph)$,
+\be \label{e:rin:bey_H1}
+    \encadre{ \Phi^{(2)}\in H^1_{\rm loc} \iff \beta_{\rm CH} > \frac{1}{2} } , \qquad\mbox{and $\Phi^{(2)}$ is continuously differentiable if $\beta_{\rm CH}>1$.}
+\ee
+\end{tlemma}
+\begin{proof}
+The radial function obeys (\ref{e:rin:bey_radial}). Let $z := r-r_-$. Since $r^2 f = -2\kappa_- r_-^2 \, z \, ( 1 + O(z) )$, $z=0$ is a regular singular point, and inserting $R = z^\sigma$ gives the indicial equation $-2\kappa_- r_-^2 \, [ \sigma^2 + \omega^2/( 4\kappa_-^2 ) ] = 0$: the exponents are $\sigma = \pm\mathrm{i}\omega/(2\kappa_-)$.
+Their difference $\mathrm{i}\omega/\kappa_-$ is not an integer, so that, by the Frobenius theorem (Property~\ref{p:ode:Frobenius}), a basis of solutions is $R^{(1)} = z^{-\mathrm{i}\omega/(2\kappa_-)} h_1$ and $R^{(2)} = z^{\mathrm{i}\omega/(2\kappa_-)} h_2$, with $h_1$ and $h_2$ analytic and equal to $1$ at $z=0$.
+By (\ref{e:rin:bey_rstar}), $\mathrm{e}^{-\mathrm{i}\omega t} = \mathrm{e}^{-\mathrm{i}\omega u} \, \mathrm{e}^{-\mathrm{i}\omega r_*} = \mathrm{e}^{-\mathrm{i}\omega u} \, z^{\mathrm{i}\omega/(2\kappa_-)} E(r)$, where $E$ is analytic and does not vanish. Hence (\ref{e:rin:bey_Phi12}), with $F_1 = E h_1$ and $F_2 = E h_2$.
+For $z>0$, $| z^{\mathrm{i}\omega/\kappa_-} | = z^{-\mathrm{Im}\,\omega/\kappa_-} = z^{\beta_{\rm CH}}$, which tends to zero with $z$, and $\partial_r [ z^{\mathrm{i}\omega/\kappa_-} F_2 ] = z^{\mathrm{i}\omega/\kappa_- - 1} [ ( \mathrm{i}\omega/\kappa_- ) F_2 + z F_2' ]$, whose modulus is equivalent to $| \omega/\kappa_- | \, | F_2(r_-) | \, z^{\beta_{\rm CH}-1}$.
+The derivatives with respect to $u$, $\th$ and $\ph$ are bounded, and $\partial_r\Phi^{(2)}$ is locally square integrable on $\{ z>0 \}$ iff $2 ( \beta_{\rm CH} - 1 ) > -1$; it has a limit (zero) at $z=0$ if $\beta_{\rm CH}>1$.
+\end{proof}
+
+A quasinormal mode of the exterior region is regular on the future event horizon: in the coordinates $(v,r)$, it is of the form $\mathrm{e}^{-\mathrm{i}\omega v}\times$(function analytic at $r_+$), and it extends to the region $r_-<r<r_+$ as a solution of the same form, hence as $\mathrm{e}^{-\mathrm{i}\omega t} R(r) Y_{\ell\mm}$ there.
+Near the Cauchy horizon, it is a combination of $\Phi^{(1)}$ and $\Phi^{(2)}$, in which the coefficient of $\Phi^{(2)}$ has no reason to vanish \cite{DiasERS18}; it does not for the modes of Table~\ref{t:rin:bey_SCC} on which we have computed it (Sec.~\ref{s:rin:computer}).
+\emph{A quasinormal mode of the exterior, of damping rate $\alpha = - \mathrm{Im}\,\omega$, thus reaches the Cauchy horizon with a finite energy iff $\alpha/\kappa_- > 1/2$}, in agreement with (\ref{e:rin:bey_energy}). The relevant quantity for generic initial data is therefore
+\be \label{e:rin:bey_gap}
+    \encadre{ \beta_{\rm CH} = \frac{\alpha_{\rm g}}{\kappa_-} , \qquad \alpha_{\rm g} := \inf_{\omega_n\neq 0} \left( - \mathrm{Im}\,\omega_n \right) } ,
+\ee
+where the infimum is taken over all the quasinormal frequencies, of all degrees: $\alpha_{\rm g}$ is the \defin{spectral gap}\index{spectral gap}.
+This is not only a statement about modes: Hintz and Vasy proved that, on the Reissner-Nordstr\"om-de Sitter and slowly rotating Kerr-de Sitter black holes, the solutions of the wave equation with smooth initial data belong to the Sobolev spaces $H^{1/2+\beta}_{\rm loc}$ up to the Cauchy horizon, for every $\beta<\beta_{\rm CH}$ \cite{HintzV17}.
+If $\beta_{\rm CH}>1/2$, the energy of every such solution is finite at the Cauchy horizon, and the scalar analogue of Christodoulou's formulation of strong cosmic censorship fails.
+
+\paragraph{The spectral gap of charged black holes.}
+Cardoso, Costa, Destounis, Hintz and Jansen \cite{CardoCDHJ18} computed the quasinormal frequencies of the massless scalar field on charged black holes in de Sitter spacetime (Reissner-Nordstr\"om-de Sitter black holes) and found that \emph{the exponent $\beta_{\rm CH}$ is larger than $1/2$ when the black hole is close to extremality}.
+Table~\ref{t:rin:bey_SCC} reproduces this result with our own computations, for $\Lambda m^2 = 0.06$. Three families of modes compete:
+\begin{itemize}
+\item the photon-sphere modes, whose damping rates tend to $\lambda_{\rm c}/2$ when $\ell\to+\infty$, by (\ref{e:rin:bey_eikonal}) [with $r_{\rm ph} = ( 3m + ( 9m^2 - 8\mathcal{Q}^2 )^{1/2} )/2$, independent of $\Lambda$];
+\item the de Sitter modes, the least damped of which is the mode $\ell=1$, of damping rate close to $( \Lambda/3 )^{1/2}$;
+\item a third family of purely damped modes, the \emph{near-extremal modes}, which exists for $\Lambda = 0$ as well and whose damping rates tend to $( \ell+n+1 ) \kappa_-$ when $r_-\to r_+$ (the two surface gravities then being equal to leading order); the least damped one has $\ell=0$.
+\end{itemize}
+As $\mathcal{Q}$ increases towards its extremal value $\mathcal{Q}_{\rm max}$, $\kappa_-$ decreases to zero while the damping rates of the first two families remain finite, so that their contributions to $\beta_{\rm CH}$ grow without bound; the third family keeps $\beta_{\rm CH}$ below $1$.
+For $\Lambda m^2 = 0.06$, $\beta_{\rm CH}$ reaches $1/2$ at $\mathcal{Q}/\mathcal{Q}_{\rm max} = 0.9920$; for $\mathcal{Q}/\mathcal{Q}_{\rm max} = 0.996$, we find $- \mathrm{Im}\,\omega/\kappa_- = 0.8539$ for the near-extremal mode $\ell=0$ and $1.5004$ for the de Sitter mode $\ell=1$, which are the values of Ref.~\cite{CardoCDHJ18}, and $\beta_{\rm CH} = 0.764$, set by the photon-sphere modes.
+
+\begin{table}
+\centerline{\small
+\begin{tabular}{|c|ccc|ccc|c|}
+\hline
+ & & & & \multicolumn{3}{c|}{$- \mathrm{Im}\,\omega/\kappa_-$} & \\
+$\mathcal{Q}/\mathcal{Q}_{\rm max}$ & $r_-/m$ & $r_+/m$ & $m\kappa_-$ & photon sphere & de Sitter & near-extremal & $\beta_{\rm CH}$ \\
+\hline
+\tabinput{gen/rin_scc_table.tex}\end{tabular}}
+\caption[]{\label{t:rin:bey_SCC} \small
+Massless scalar field on the Reissner-Nordstr\"om-de Sitter black holes with $\Lambda m^2 = 0.06$ ($\mathcal{Q}_{\rm max} = 1.01085\,m$): damping rates of the least damped modes of the three families, in units of the surface gravity of the Cauchy horizon, and their minimum $\beta_{\rm CH}$. Photon sphere: eikonal value $\lambda_{\rm c}/(2\kappa_-)$; de Sitter: $\ell=1$; near-extremal: $\ell=0$. A dash means that no mode of this family is identified: for $\mathcal{Q}/\mathcal{Q}_{\rm max} = 0.90$ and $0.95$, the least damped purely damped modes $\ell = 0$ (other than the constant) have $-\mathrm{Im}\,\omega/\kappa_- = 0.243$ and $0.507$, i.e. $-\mathrm{Im}\,\omega = 2.16$ and $2.14 \, ( \Lambda/3 )^{1/2}$, and belong to the de Sitter family.
+Strong cosmic censorship, in Christodoulou's formulation and for this field, requires $\beta_{\rm CH}<1/2$.}
+\end{table}
+
+This result triggered an intense activity, of which we mention only the main outcomes\stated.
+In the classical problem with smooth initial data, the question is settled by the location of a few quasinormal frequencies with respect to the line $\mathrm{Im}\,\omega = - \kappa_-/2$.
+For the coupled gravitational and electromagnetic perturbations of the same black holes, the situation is worse: for a sufficiently large black hole, $\beta_{\rm CH}$ can be arbitrarily large near extremality, so that the perturbations can be extended across the Cauchy horizon with any prescribed degree of smoothness \cite{DiasRS18}.
+For the rotating, uncharged black holes, on the contrary, censorship is respected: on every non-extremal Kerr-de Sitter black hole, there are photon-sphere modes with $\beta_{\rm CH}<1/2$, the eikonal value being smaller than $1/2$ and tending to $1/2$ only in the extremal limit, both for the scalar field and for the gravitational perturbations \cite{DiasERS18};
+with both charge and rotation, the violation is confined to a neighbourhood of the Reissner-Nordstr\"om-de Sitter family \cite{DaveyDS24}.
+Two ways of restoring the conjecture for charged black holes have been proposed. One is to enlarge the class of initial data: for data that have only the regularity required for the energy to be finite, the solution generically fails to be in $H^1_{\rm loc}$ at the Cauchy horizon, whatever the value of $\beta_{\rm CH}$ \cite{DaferS18}.
+The other one is quantum: the expectation value of the stress-energy tensor of a quantum field diverges at the Cauchy horizon of the Reissner-Nordstr\"om-de Sitter black holes, more strongly than its classical counterpart \cite{HollaWZ20}. Neither of these two mechanisms depends on the value of $\beta_{\rm CH}$.
+
+\subsection{Perturbing the equations: spectra beyond general relativity} \label{s:rin:bey_shift}
+
+\paragraph{Motivation.}
+The tests of Sec.~\ref{s:rin:spec_test} measure deviations $\delta f$ and $\delta\tau$ from the Kerr spectrum without asking where they could come from. To interpret them, one needs the spectrum predicted by the alternatives: black holes in other theories of gravity, or black holes of general relativity surrounded by matter.
+In both cases, the deviations from the Kerr vacuum are expected to be small, and the equations that govern the perturbations are small deformations of those of this chapter.
+The basic question is therefore: \emph{how does a quasinormal frequency respond to a small change of the radial equation?} For a self-adjoint eigenvalue problem, the answer is the first-order perturbation formula of quantum mechanics, the shift of an eigenvalue being the mean value of the perturbation in the unperturbed state.
+The quasinormal modes are not normalizable and the problem is not self-adjoint, but the bilinear form of Sec.~\ref{s:rin:exc_norm} is exactly what is needed.
+
+\paragraph{The first-order shift.}
+We consider the radial Teukolsky equation in the form (\ref{e:rin:radial_Pi}) and perturb its potential:
+\be \label{e:rin:bey_pert}
+    \derd{}{r} \left( \Delta^{s+1} \derd{R}{r} \right) + \Delta^s \left[ \Pi(\omega,\lambda;r) + \varepsilon \, \delta\Pi(r) \right] R = 0 ,
+\ee
+where $\varepsilon$ is a complex parameter and $\delta\Pi$ a given function, the angular equation and the relation $\lambda = \lambda_j(\omega) := A_j(a\omega) - 2a\mm\omega + a^2\omega^2$ being unchanged.
+We assume that \emph{$\delta\Pi$ is a rational function of $r$, bounded at infinity, all of whose poles are real and smaller than $r_+$}; for instance, a polynomial in $1/r$.
+Then (\ref{e:rin:bey_pert}) has the same singular points as the Teukolsky equation in the domain $\mathscr{O}$ of (\ref{e:rin:def_O}), and the constructions of Sec.~\ref{s:rin:def} apply to it, as we shall check: for $| \varepsilon |$ small, there are solutions $R^{{\rm in},\varepsilon}_\omega$ and $R^{{\rm up},\varepsilon}_\omega$, defined by the same conditions as $R^{\rm in}_\omega$ and $R^{\rm up}_\omega$
+[horizon-regular and normalized by (\ref{e:rin:R_in}); recessive along the half-lines of directions $\vartheta\in\mathsf{I}(\omega)$ and normalized by (\ref{e:rin:R_up})], and the quasinormal frequencies of the perturbed problem are the zeros of
+\[
+    \mathscr{W}^\varepsilon_j(\omega) := \mathscr{W}^\varepsilon_s\left( \omega , \lambda_j(\omega) \right) , \qquad \mathscr{W}^\varepsilon_s := \Delta^{s+1} \left( R^{{\rm in},\varepsilon}_\omega \derd{R^{{\rm up},\varepsilon}_\omega}{r} - R^{{\rm up},\varepsilon}_\omega \derd{R^{{\rm in},\varepsilon}_\omega}{r} \right) .
+\]
+
+\begin{tprop}{shift of a quasinormal frequency under a perturbation of the radial equation}{rin:bey_shift}
+Let $(\omega_n,A_n)$ be a quasinormal pair of the Kerr black hole that satisfies the hypotheses of Property~\ref{p:rin:norm}, with a finite excitation factor $B_n$ [i.e. $\D\mathscr{W}_j/\D\omega \, (\omega_n)\neq 0$], and let $\delta\Pi$ be as above.
+Then there is a function $\varepsilon\mapsto\omega_n(\varepsilon)$, holomorphic in a neighbourhood of $\varepsilon=0$, with $\omega_n(0) = \omega_n$, such that $\omega_n(\varepsilon)$ is a quasinormal frequency of the perturbed problem, and
+\be \label{e:rin:bey_shift}
+    \encadre{ \derd{\omega_n}{\varepsilon}(0) = \mathrm{i} \, B_n \; \mathrm{reg}\!\!\int_{r_+}^{\infty} \Delta^s \, \delta\Pi \, \left( R^{\rm up}_n \right) ^2 \D r = - \, \frac{\displaystyle \mathrm{reg}\!\!\int_{r_+}^{\infty} \Delta^s \, \delta\Pi \, \left( R^{\rm up}_n \right) ^2 \D r}{\langle\!\langle \psi_n , \psi_n \rangle\!\rangle} } ,
+\ee
+with the regularized integral (\ref{e:rin:def_reg}) and the norm (\ref{e:rin:dW_norm}).
+\end{tprop}
+\begin{proof}
+\emph{Step 1: the perturbed solutions.} At the horizon, with $z = r-r_+$, the perturbation adds $\varepsilon \, \delta\Pi \, z/( z + r_+ - r_- )$ to the coefficient of $R$ in the Frobenius form $z^2 R'' + z \, p(z) R' + q(z) R = 0$ of the equation. This term is analytic for $|z|<\mathfrak{d}'$, where $\mathfrak{d}'>0$ is the distance from $r_+$ to the nearest of $r_-$ and of the poles of $\delta\Pi$, and it vanishes at $z=0$: the exponents are unchanged, and
+Lemma~\ref{p:rin:hor_regular} holds for (\ref{e:rin:bey_pert}), with the same proof, the function $h_1$ being now analytic for $|z|<\mathfrak{d}'$ and depending holomorphically on $(\omega,\lambda,\varepsilon)$ (Lemma~\ref{p:ode:Frobenius_param}).
+At infinity, the normal form of (\ref{e:rin:bey_pert}) is $W'' + Q_\varepsilon W = 0$ with $Q_\varepsilon = Q + \varepsilon \, \delta\Pi/\Delta$, $Q$ being given by (\ref{e:rin:Q_Teuk}). Since $\delta\Pi$ is bounded at infinity, $\delta\Pi/\Delta = O(1/r^2)$: $Q_\varepsilon$ is holomorphic for $|r|>r_0$, where $r_0$ is the largest modulus of the poles of $Q$ and $\delta\Pi$, and its expansion (\ref{e:rin:Q_Laurent}) has the same $\omega$ and the same $\nu$ as that of $Q$.
+Property~\ref{p:rin:recessive} applies, with the parameter $\zeta = \varepsilon$ in its point~4: the recessive solution exists, has the same leading behaviour $\mathrm{e}^{\mathrm{i}\phi}$ with $\phi$ independent of $\varepsilon$, and depends holomorphically on $\varepsilon$; the proof of Property~\ref{p:rin:up} then goes through, the solution being extended from the sectors to $\mathscr{O}$, where the equation has no singular point by the hypothesis on the poles of $\delta\Pi$.
+Consequently $\mathscr{W}^\varepsilon_s(\omega,\lambda)$ is a holomorphic function of $(\omega,\lambda,\varepsilon)$ near $(\omega_n,\lambda_n,0)$, and so is $\mathscr{W}^\varepsilon_j(\omega)$ near $(\omega_n,0)$.
+
+\emph{Step 2: implicit function theorem.} Since $\mathscr{W}^0_j(\omega_n) = 0$ and $\partial_\omega\mathscr{W}^0_j(\omega_n)\neq 0$, the holomorphic implicit function theorem provides the function $\omega_n(\varepsilon)$, with
+\be \label{e:rin:bey_IFT}
+    \derd{\omega_n}{\varepsilon}(0) = - \left. \frac{\partial_\varepsilon\mathscr{W}^\varepsilon_s( \omega_n,\lambda_n )}{\D\mathscr{W}_j/\D\omega \, (\omega_n)} \right| _{\varepsilon=0} ,
+\ee
+the partial derivative with respect to $\varepsilon$ being taken at fixed $(\omega,\lambda)$.
+
+\emph{Step 3: the derivative with respect to $\varepsilon$.} We claim that
+\be \label{e:rin:bey_dW_eps}
+    \left. \frac{\partial\mathscr{W}^\varepsilon_s}{\partial\varepsilon}( \omega_n,\lambda_n ) \right| _{\varepsilon=0} = \mathrm{reg}\!\!\int_{r_+}^{\infty} \Delta^s \, \delta\Pi \, R^{\rm in}_n R^{\rm up}_n \, \D r .
+\ee
+This is (\ref{e:rin:dW_partial}) with the parameter $p = \varepsilon$, for which $\partial_p ( \Pi + \varepsilon \, \delta\Pi ) = \delta\Pi$, and the three steps of the proof of Property~\ref{p:rin:norm} apply word for word.
+The differential identity (\ref{e:rin:dw12}) holds for any parameter of the potential. At the horizon, $Y = \partial_\varepsilon R^{\rm in} = ( \partial_\varepsilon h_1/h_1 ) \, R^{\rm in}$, without logarithm since neither the exponent nor the normalization factor depends on $\varepsilon$, so that $w_1 = - ( \Delta^{s+1}/B^{\rm ref}_n ) \, ( \partial_\varepsilon h_1/h_1 )' \, ( R^{\rm in}_n )^2$ is of the form $z^{\beta_{\Hor}+2}\times$(analytic function); being a primitive of $\Delta^s \, \delta\Pi \, R^{\rm in}_n R^{\rm up}_n$, which is of the form $z^{\beta_{\Hor}+1}\times$(analytic function), it is the finite part of the integral of this function, by the second property of the finite part ($\beta_{\Hor}+1$ is not a negative integer).
+At infinity, $Z = \partial_\varepsilon R^{\rm up} = ( \partial_\varepsilon H/H ) \, R^{\rm up}$ with $\partial_\varepsilon H = O(1/r)$ and $\partial_\varepsilon H' = O(1/r^2)$ in the sectors, by Cauchy's formula, exactly as for the parameter $\lambda$, so that $w_2$ decays exponentially along the half-lines.
+
+\emph{Step 4: conclusion.} By (\ref{e:rin:dW_norm}), $\D\mathscr{W}_j/\D\omega \, (\omega_n) = B^{\rm ref}_n \, \langle\!\langle \psi_n , \psi_n \rangle\!\rangle$, and $R^{\rm in}_n = B^{\rm ref}_n R^{\rm up}_n$. Inserting (\ref{e:rin:bey_dW_eps}) into (\ref{e:rin:bey_IFT}), the factors $B^{\rm ref}_n$ cancel, which gives the second expression of (\ref{e:rin:bey_shift}); the first one follows from (\ref{e:rin:B_norm}).
+\end{proof}
+
+\noindent Formula (\ref{e:rin:bey_shift}) is the exact analogue of the perturbation formula of quantum mechanics, the bilinear form $\langle\!\langle\cdot,\cdot\rangle\!\rangle$ replacing the Hermitian product and the regularized integral the ordinary one.
+It has a remarkable reading: \emph{the sensitivity of a quasinormal frequency to a perturbation of the potential is measured by the excitation factor of the mode}, the same quantity that measures its response to a source (Sec.~\ref{s:rin:exc_factors}). This is natural: both are governed by the residue of the Green function at the pole.
+
+\begin{remark} \label{r:rin:bey_shift}
+\begin{enumerate}
+\item \emph{Schwarzschild black hole.} The same proof applies to the equations of Chap.~\ref{s:qnm}. Consider $\D^2 R/\D x^2 + ( \omega^2 - V - \varepsilon \, f \, \delta\mathcal{V} ) R = 0$, where $V$ is a Regge-Wheeler or Zerilli potential, $f = 1 - 2m/r$ and $\delta\mathcal{V}$ is a rational function of $r$ whose poles are real and smaller than $2m$, with $\delta\mathcal{V} = O(1/r^2)$ at infinity.
+In terms of $r$, the equation reads $( f R' )' + ( \omega^2/f - V/f - \varepsilon \, \delta\mathcal{V} ) R = 0$, and the Wronskian (\ref{e:qnm:def_Wronskian}) is $f ( R^{\rm in} {R^{\rm up}}' - R^{\rm up} {R^{\rm in}}' )$: the proof of Property~\ref{p:rin:norm}, with $\Delta^{s+1}$ replaced by $f$, gives $\partial_\omega\mathscr{W} = 2\omega \, \mathrm{reg}\!\int R^{\rm in} R^{\rm up} \, \D r/f$ and $\partial_\varepsilon\mathscr{W} = - \mathrm{reg}\!\int \delta\mathcal{V} \, R^{\rm in} R^{\rm up} \, \D r$ at a quasinormal frequency $\omega_n$ such that $4\mathrm{i}m\omega_n\not\in\mathbb{N}$.
+With $R^{\rm in}_n = A^{\rm out}_n R^{\rm up}_n$ and the definition (\ref{e:qnm:def_B_n}) of the excitation factor, in which $2\mathrm{i}\omega_n \, \D A^{\rm in}/\D\omega = \mathscr{W}'(\omega_n)$, we obtain
+\be \label{e:rin:bey_shift_RW}
+    \encadre{ B_n = \frac{\mathrm{i}}{\displaystyle 2\omega_n \; \mathrm{reg}\!\!\int_{2m}^{\infty} \left( R^{\rm up}_n \right) ^2 \frac{\D r}{f}} , \qquad \derd{\omega_n}{\varepsilon}(0) = - \mathrm{i} \, B_n \; \mathrm{reg}\!\!\int_{2m}^{\infty} \delta\mathcal{V} \left( R^{\rm up}_n \right) ^2 \D r } ,
+\ee
+i.e. $\D\omega_n/\D\varepsilon = \mathrm{reg}\!\int ( f \, \delta\mathcal{V} ) ( R^{\rm up}_n )^2 \D x \, / \, [ 2\omega_n \, \mathrm{reg}\!\int ( R^{\rm up}_n )^2 \D x ]$: \emph{the excitation factors of Chap.~\ref{s:qnm} are also the inverses of regularized norms}.
+For the fundamental gravitational mode $\ell=2$, the first formula gives $B_0 = 0.12690 + 0.02032\,\mathrm{i}$, which is the value (\ref{e:qnm:B_220}) obtained from the derivative of the Wronskian.
+\item \emph{Perturbations that change the behaviour at infinity.} If $\delta\mathcal{V}$ has a non-zero limit or a term in $1/r$ at infinity (respectively: if $\delta\Pi$ grows as $r^2$ or as $r$), the limit $\omega^2$ of the function $Q$ and its coefficient $\nu$ depend on $\varepsilon$: the perturbation acts as a mass term or as a Coulomb term, and the outgoing solution is no longer normalized by the same factor.
+Property~\ref{p:rin:recessive} covers this case, and Step~3 goes through as it does for the parameter $\omega$ in the proof of Property~\ref{p:rin:norm}; formulas (\ref{e:rin:bey_shift}) and (\ref{e:rin:bey_shift_RW}), which do not depend on the normalizations, remain valid. We have checked them numerically in this case too (see below).
+\item \emph{Sign and reality.} For a real perturbation, $\omega_n(\varepsilon)$ is not real, and both the frequency and the damping rate are shifted, with no simple sign rule: the ``mean value'' of a positive function in a quasinormal mode is a complex number.
+\end{enumerate}
+\end{remark}
+
+\paragraph{The parametrized formalism.}
+Cardoso et al. \cite{CardoKMBMM19} proposed to describe the deviations from the Schwarzschild spectrum, in theories or situations where the background remains spherically symmetric and the perturbations decouple, by adding to the Regge-Wheeler or Zerilli potential a series in inverse powers of $r$: in the notations of Remark~\ref{r:rin:bey_shift}, with $r_{\Hor} := 2m$,
+\be \label{e:rin:bey_param}
+    \delta\mathcal{V} = \frac{1}{r_{\Hor}^2} \sum_{j\geq 0} \alpha_j \left( \frac{r_{\Hor}}{r} \right) ^j , \qquad \omega_n = \omega_n^{(0)} + \sum_{j\geq 0} \alpha_j \, e_j + O( \alpha^2 ) ,
+\ee
+where the small dimensionless coefficients $\alpha_j$ encode the theory and the numbers $e_j$ are universal: they depend only on the unperturbed mode. By (\ref{e:rin:bey_shift_RW}),
+\be \label{e:rin:bey_ej}
+    \encadre{ e_j = - \, \mathrm{i} \, B_n \, r_{\Hor}^{j-2} \; \mathrm{reg}\!\!\int_{2m}^{\infty} \left( R^{\rm up}_n \right) ^2 \frac{\D r}{r^j} } .
+\ee
+Table~\ref{t:rin:bey_shift} gives these coefficients for the fundamental mode $\ell=2$ of the Regge-Wheeler equation ($s=2$) and of the scalar field ($s=0$), computed in two independent ways: from (\ref{e:rin:bey_ej}), and by solving directly for the quasinormal frequencies of the perturbed equation with $\alpha_j = \pm 10^{-5}$. The two computations agree to better than $10^{-8}$, and they reproduce the values of Ref.~\cite{CardoKMBMM19} to the five significant digits given there.
+The formalism has been extended to coupled equations and to second order in the $\alpha_j$ \cite{McManBMKMC19}; the first-order perturbation theory of the quasinormal frequencies itself goes back to the study of ``dirty'' black holes, surrounded by matter, by Leung et al. \cite{LeungLSTY97}.
+
+\begin{table}
+\centerline{\small
+\begin{tabular}{|c|c|c|}
+\hline
+$j$ & $r_{\Hor} \, e_j$, Regge-Wheeler, $s = 2$ & $r_{\Hor} \, e_j$, scalar field \\
+\hline
+\tabinput{gen/rin_shift_table.tex}\end{tabular}}
+\caption[]{\label{t:rin:bey_shift} \small
+Coefficients (\ref{e:rin:bey_ej}) of the first-order shift of the fundamental quasinormal frequency $\ell=2$ of the Schwarzschild black hole [$r_{\Hor} \, \omega^{(0)} = 0.747343 - 0.177925\,\mathrm{i}$ for $s=2$ and $0.967288 - 0.193518\,\mathrm{i}$ for the scalar field] under the perturbation $f \, \alpha_j r_{\Hor}^{j-2}/r^j$ of the potential.}
+\end{table}
+
+\paragraph{Rotating black holes and alternative theories.}
+For rotating black holes, the difficulty lies upstream: in most alternative theories, the stationary black holes are not algebraically special, and the perturbations do not obey a separable equation.
+For theories that are small deformations of general relativity --- which is the natural setting if the corrections are suppressed by a high energy scale, as in the effective field theory of gravity, where they are higher powers of the curvature \cite{CardoKMS18} ---, a \emph{modified Teukolsky equation} can nevertheless be derived:
+the Kerr equation, plus a source that is linear in the perturbation and proportional to the small coupling \cite{LiWCY23,HussaZ22,CanoFHM23}\stated. The frequency shifts then follow from a formula of the type (\ref{e:rin:bey_shift}), with a bilinear form on the functions of $(r,\th)$ \cite{HussaZ22}, and they can be organized in a parametrized formalism \cite{CanoCFMV24}.
+Among the general consequences, let us mention that the isospectrality of the two parities (Property~\ref{p:qnm:properties}) is generically lost \cite{CardoKMS18}: each mode of general relativity splits into two.
+For theories with an additional scalar field coupled to the curvature, the frequencies have been obtained by expansions in the spin \cite{PieriG22} and, more recently, for arbitrary spins by spectral methods applied directly to the perturbed field equations \cite{ChungY24}.
+On the data-analysis side, the deviations of the frequencies and damping times can be parametrized by a few coefficients of their expansion in the spin, common to all the events \cite{MaselPGB20}. For reviews, see Refs.~\cite{FrancV24,BertiCC26}.
+
+\paragraph{A caveat: the spectral instability.}
+Formula (\ref{e:rin:bey_shift_RW}) also shows the limits of the perturbative approach. The mode function grows exponentially at large distance on the real axis, $| R^{\rm up}_n |^2\sim\mathrm{e}^{2 | \mathrm{Im}\,\omega_n | x}$.
+For a perturbation localized around a large value $x_{\rm b}$ of the tortoise coordinate, a ``bump'' of the potential (if $\delta\mathcal{V}$ is continuous with compact support in $(2m,+\infty)$, the proof of Property~\ref{p:rin:bey_shift} applies with ordinary integrals, the solutions $R^{\rm in}$ and $R^{\rm up}$ of the perturbed equation being defined by their behaviour outside the support), the regularized integral is an ordinary one, of the order of $\mathrm{e}^{2\mathrm{i}\omega_n x_{\rm b}} \int f \, \delta\mathcal{V} \, \D x$:
+\emph{the first-order shift grows as $\mathrm{e}^{2 | \mathrm{Im}\,\omega_n | x_{\rm b}}$ with the distance of the bump}, and the expansion in powers of $\varepsilon$ is useless as soon as $\varepsilon \, \mathrm{e}^{2 | \mathrm{Im}\,\omega_n | x_{\rm b}}$ is not small.
+Beyond that point, the spectrum is not slightly shifted but reorganized: new long-lived modes appear, trapped between the black hole and the bump, and even the fundamental mode can be displaced \cite{Nolle96,JaramMA21,CheunDMBC22}, the more easily as the overtone number, hence $| \mathrm{Im}\,\omega_n |$, is larger.
+Yet a small, distant perturbation of the potential cannot change the signal emitted before the waves have reached it: this \emph{spectral instability} affects the spectrum, not the early ringdown, which is still well described by the unperturbed modes, the difference appearing later, in the form of echoes. The next subsection gives an explicit example of this dichotomy.
+
+\subsection{Objects without horizon: echoes} \label{s:rin:bey_echoes}
+
+\paragraph{Setting.}
+As a last deformation, let us remove the horizon. We consider the model of Sec.~\ref{s:sup:ergo_model}, without rotation: the part $r>r_0$ of the Schwarzschild spacetime, with $r_0 = 2m ( 1+\epsilon )$, $0<\epsilon\ll 1$, and a boundary condition on the surface $r=r_0$, which stands for the surface of a hypothetical object without horizon, as compact as a black hole.
+In terms of the tortoise coordinate (\ref{e:psc:tortoise}), the surface is at $x_0 = r_0 + 2m\ln\epsilon\simeq 2m ( 1 + \ln\epsilon )$, a large negative number, although only logarithmically so. A perturbation of given $\ell$ obeys the wave equation (\ref{e:qnm:wave_eq}) on $(x_0,+\infty)$, and we impose on its modes the condition
+\be \label{e:rin:bey_bc}
+    \mathscr{B}[R] := ( 1 + \mathsf{r}_{\rm s} ) \, \derd{R}{x}(x_0) + \mathrm{i}\omega \, ( 1 - \mathsf{r}_{\rm s} ) \, R(x_0) = 0 ,
+\ee
+which is satisfied by $\mathrm{e}^{-\mathrm{i}\omega ( x-x_0 )} + \mathsf{r}_{\rm s} \, \mathrm{e}^{\mathrm{i}\omega ( x-x_0 )}$: the complex number $\mathsf{r}_{\rm s}$, which may depend on $\omega$, is the \defin{reflectivity}\index{reflectivity} of the surface, defined in terms of the waves $\mathrm{e}^{\mp\mathrm{i}\omega x}$ that would exist near $x_0$ in the absence of potential.
+The Dirichlet condition is $\mathsf{r}_{\rm s} = -1$, the Neumann condition $\mathsf{r}_{\rm s} = 1$, and $\mathsf{r}_{\rm s} = 0$ is a perfectly absorbing surface.
+Recall (Sec.~\ref{s:psc:scattering}) that $R^{\rm in}_\omega\sim\mathrm{e}^{-\mathrm{i}\omega x}$ and $R^{\rm up}_\omega\sim B^{\rm out}_\omega \mathrm{e}^{\mathrm{i}\omega x} + B^{\rm in}_\omega \mathrm{e}^{-\mathrm{i}\omega x}$ for $x\to-\infty$, with errors of relative order $\mathrm{e}^{x/(2m)}$, and let
+\be \label{e:rin:bey_tb_rb}
+    \mathsf{t}_{\rm b}(\omega) := \frac{1}{B^{\rm out}_\omega} , \qquad \mathsf{r}_{\rm b}(\omega) := \frac{B^{\rm in}_\omega}{B^{\rm out}_\omega} :
+\ee
+a wave $\mathrm{e}^{\mathrm{i}\omega x}$ that travels outwards from the vicinity of $r=2m$ is partially transmitted to infinity by the potential barrier, with the amplitude $\mathsf{t}_{\rm b}$, and partially reflected, with the amplitude $\mathsf{r}_{\rm b}$. For real $\omega$, $| \mathsf{t}_{\rm b} |^2 = \mathcal{T}_\ell(\omega)$ and $| \mathsf{r}_{\rm b} |^2 = \mathcal{R}_\ell(\omega) = 1 - \mathcal{T}_\ell(\omega)$ (Sec.~\ref{s:psc:scattering}).
+
+\begin{tprop}{transfer function of a reflecting surface}{rin:bey_echo}
+Let $\omega\neq 0$, with $\mathrm{Im}\,\omega\geq 0$, and let $S$ be a continuous function with compact support in $(x_{\rm s},+\infty)$, where $x_{\rm s}>x_0$. Let $R_{\rm BH}$ be the solution of $\D^2 R/\D x^2 + ( \omega^2 - V ) R = S$ on $\R$ that is a multiple of $R^{\rm in}_\omega$ to the left of the support of $S$ and a multiple of $R^{\rm up}_\omega$ to its right:
+\be \label{e:rin:bey_ZH}
+    R_{\rm BH}(x) = Z^{\Hor} \, R^{\rm in}_\omega(x) \quad ( x\leq x_{\rm s} ) , \qquad Z^{\Hor} = \frac{1}{\mathscr{W}(\omega)} \int R^{\rm up}_\omega \, S \, \D x .
+\ee
+If $\mathscr{B}[ R^{\rm up}_\omega ]\neq 0$, the equation has a unique solution $R_{\rm s}$ on $(x_0,+\infty)$ that satisfies the boundary condition (\ref{e:rin:bey_bc}) and is a multiple of $R^{\rm up}_\omega$ to the right of the support of $S$, namely
+\be \label{e:rin:bey_transfer}
+    \encadre{ R_{\rm s} = R_{\rm BH} + \mathsf{K}(\omega) \, Z^{\Hor} \, R^{\rm up}_\omega , \qquad \mathsf{K}(\omega) := - \, \frac{\mathscr{B}[ R^{\rm in}_\omega ]}{\mathscr{B}[ R^{\rm up}_\omega ]} } .
+\ee
+Moreover, for a real $\omega$, when $x_0\to-\infty$ at fixed $\omega$ and fixed $\mathsf{r}_{\rm s}\neq 0$,
+\be \label{e:rin:bey_K}
+    \encadre{ \mathsf{K}(\omega) = \frac{\mathsf{t}_{\rm b} \, \mathsf{r}_{\rm s} \, \mathrm{e}^{-2\mathrm{i}\omega x_0}}{1 - \mathsf{r}_{\rm b} \, \mathsf{r}_{\rm s} \, \mathrm{e}^{-2\mathrm{i}\omega x_0}} } \; \left[ 1 + O\left( \mathrm{e}^{x_0/(2m)} \right) \right] ,
+\ee
+provided that the denominator stays away from zero. (For $\mathsf{r}_{\rm s} = 0$, $\mathsf{K}(\omega) = O( \mathrm{e}^{x_0/(2m)} )$: an absorbing surface placed in a region where the potential is not exactly zero reflects a little.)
+\end{tprop}
+\begin{proof}
+The function $R_{\rm BH}$ is given by the Green function (\ref{e:qnm:def_Green}), which yields (\ref{e:rin:bey_ZH}) for $x$ to the left of the support of $S$.
+The difference $R_{\rm s} - R_{\rm BH}$ is a solution of the homogeneous equation on $(x_0,+\infty)$ that is a multiple of $R^{\rm up}_\omega$ for large $x$, hence everywhere: $R_{\rm s} = R_{\rm BH} + c \, R^{\rm up}_\omega$.
+Since $x_0<x_{\rm s}$, the boundary condition reads $Z^{\Hor} \mathscr{B}[ R^{\rm in}_\omega ] + c \, \mathscr{B}[ R^{\rm up}_\omega ] = 0$, which determines $c$ uniquely and gives (\ref{e:rin:bey_transfer}).
+For the asymptotic form, note that $\mathscr{B}[ \mathrm{e}^{-\mathrm{i}\omega x} ] = -2\mathrm{i}\omega \, \mathsf{r}_{\rm s} \, \mathrm{e}^{-\mathrm{i}\omega x_0}$ and $\mathscr{B}[ \mathrm{e}^{\mathrm{i}\omega x} ] = 2\mathrm{i}\omega \, \mathrm{e}^{\mathrm{i}\omega x_0}$.
+Inserting the behaviours of $R^{\rm in}_\omega$ and $R^{\rm up}_\omega$ recalled above, which hold for the derivatives as well, $\mathscr{B}[ R^{\rm in}_\omega ]\simeq -2\mathrm{i}\omega \, \mathsf{r}_{\rm s} \, \mathrm{e}^{-\mathrm{i}\omega x_0}$ and $\mathscr{B}[ R^{\rm up}_\omega ]\simeq 2\mathrm{i}\omega \, ( B^{\rm out}_\omega \mathrm{e}^{\mathrm{i}\omega x_0} - B^{\rm in}_\omega \mathsf{r}_{\rm s} \, \mathrm{e}^{-\mathrm{i}\omega x_0} )$, whence
+$\mathsf{K}\simeq\mathsf{r}_{\rm s} \, \mathrm{e}^{-\mathrm{i}\omega x_0}/( B^{\rm out}_\omega \mathrm{e}^{\mathrm{i}\omega x_0} - B^{\rm in}_\omega \mathsf{r}_{\rm s} \, \mathrm{e}^{-\mathrm{i}\omega x_0} )$, which is (\ref{e:rin:bey_K}) after division by $B^{\rm out}_\omega \mathrm{e}^{\mathrm{i}\omega x_0}$; the neglected terms are of absolute order $\mathrm{e}^{x_0/(2m)}$ in the numerator and in the denominator, hence of this relative order when $\mathsf{r}_{\rm s}\neq 0$ and the denominator is bounded away from zero.
+\end{proof}
+
+\paragraph{Echoes.}
+Formula (\ref{e:rin:bey_transfer}) expresses the response of the object in terms of that of the black hole: \emph{the signal at infinity is the black-hole signal, plus the wave that would have fallen into the black hole, of amplitude $Z^{\Hor}$, reprocessed by the transfer function $\mathsf{K}$} \cite{MarkZDC17}.
+For real $\omega\neq 0$, $| \mathsf{r}_{\rm b} |<1$, the transmission coefficient being positive; hence $| \mathsf{r}_{\rm b} \mathsf{r}_{\rm s} |<1$ for a surface that does not amplify the waves ($| \mathsf{r}_{\rm s} |\leq 1$), and (\ref{e:rin:bey_K}) can be expanded in a geometric series,
+\be \label{e:rin:bey_series}
+    \encadre{ \mathsf{K}(\omega) \simeq \sum_{k=1}^{\infty} \mathsf{t}_{\rm b} \, \mathsf{r}_{\rm s}^{k} \, \mathsf{r}_{\rm b}^{k-1} \, \mathrm{e}^{-2\mathrm{i}k\omega x_0} } ,
+\ee
+each term of which has a transparent meaning. With the time dependence $\mathrm{e}^{-\mathrm{i}\omega t}$, the factor $\mathrm{e}^{-2\mathrm{i}k\omega x_0} = \mathrm{e}^{2\mathrm{i}k\omega |x_0|}$ is a delay of $2k|x_0|$:
+the $k$-th term is the wave that has been reflected $k$ times by the surface and $k-1$ times by the inner side of the potential barrier, and that is finally transmitted through the barrier, after $k$ round trips in the cavity formed by the surface and the barrier.
+Inserting (\ref{e:rin:bey_transfer}) and (\ref{e:rin:bey_series}) in the inverse Laplace transform (\ref{e:qnm:psi_Green}) and integrating term by term (which we shall not justify in general, but which the numerical experiment below confirms), one obtains, for an observer at large $x$,
+\be \label{e:rin:bey_echoes}
+    \psi_{\rm s} = \psi_{\rm BH} + \sum_{k\geq 1} \psi^{(k)} , \qquad \psi^{(k)}(t,x) \simeq \frac{1}{2\pi} \int \mathsf{t}_{\rm b} \, \mathsf{r}_{\rm s}^{k} \, \mathsf{r}_{\rm b}^{k-1} \, Z^{\Hor}(\omega) \, \mathrm{e}^{-\mathrm{i}\omega ( t - x - 2k|x_0| )} \, \D\omega .
+\ee
+\emph{The signal of the object is that of the black hole, followed by a sequence of \defin{echoes}}\index{echoes}, the first of which arrives with the delay
+\be \label{e:rin:bey_delay}
+    \encadre{ \Delta t_{\rm echo} \simeq 2 |x_0| \simeq 4m \, | \ln\epsilon | }
+\ee
+(up to the delays caused by the barrier, of a few $m$). Two consequences are worth stressing.
+\begin{itemize}
+\item \emph{Until the first echo, the signal is exactly that of the black hole}, by causality: the waves have not yet had the time to reach the surface and to come back. In particular, the ringdown at the quasinormal frequencies of the black hole is present, although, as we shall see, these frequencies are not in the spectrum of the object.
+As anticipated in Sec.~\ref{s:rin:spec_test}, the early ringdown is a property of the photon sphere, not of the horizon \cite{DamouS07,BarauCP14,CardoFP16,CardoHMPP16}.
+\item The delay depends only logarithmically on the position of the surface. If the surface lies at a proper distance $\delta$ above $r=2m$, $\epsilon\simeq( \delta/4m )^2$ [the proper radial distance from $2m$ to $r_0$ is $\int \D r/\sqrt{f}\simeq 4m\sqrt{\epsilon}$] and $\Delta t_{\rm echo}\simeq 8m\ln( 4m/\delta )$.
+Even for $\delta$ equal to the Planck length, $1.6\times 10^{-35}\;{\rm m}$, and $M = 60\,M_\odot$, this is only $8m\times 93\simeq 740\,m$, i.e. $0.2\;{\rm s}$: modifications of the geometry at the Planck scale above the horizon would be observable in the gravitational-wave signal, a fraction of a second after the merger. This remark is at the origin of the interest in echoes.
+\end{itemize}
+
+\paragraph{The modes of the object.}
+The quasinormal frequencies of the object are the values of $\omega$ for which $R^{\rm up}_\omega$ satisfies the boundary condition, $\mathscr{B}[ R^{\rm up}_\omega ] = 0$; they are the poles of $\mathsf{K}$, i.e., by (\ref{e:rin:bey_K}) continued to complex frequencies close to the real axis\stated, the solutions of
+\be \label{e:rin:bey_cavity}
+    \mathrm{e}^{2\mathrm{i}\omega x_0} = \mathsf{r}_{\rm b}(\omega) \, \mathsf{r}_{\rm s} .
+\ee
+This is the resonance condition of Sec.~\ref{s:sup:ergo_rate}, and the analysis made there applies: the real parts are spaced by about $\pi/|x_0|$, and, with $\phi := \arg( \mathsf{r}_{\rm b} \mathsf{r}_{\rm s} )$ on the real axis,
+\be \label{e:rin:bey_bounce}
+    \mathrm{Im}\,\omega \simeq \frac{\ln | \mathsf{r}_{\rm b} \mathsf{r}_{\rm s} |}{2 |x_0| + \phi'(\omega_{\rm R})} = \frac{\ln \left[ ( 1 - \mathcal{T}_\ell(\omega_{\rm R}) ) \, | \mathsf{r}_{\rm s} |^2 \right]}{4 \left[ |x_0| + \frac{1}{2} \phi'(\omega_{\rm R}) \right]} ,
+\ee
+which is (\ref{e:sup:ergo_rate_corr}) with the amplification factor $1+Z_{\ell\mm}$ replaced by $( 1 - \mathcal{T}_\ell ) | \mathsf{r}_{\rm s} |^2<1$: without rotation, there is no superradiance and \emph{the modes are damped}, by the leakage through the barrier and, if $| \mathsf{r}_{\rm s} |<1$, by the absorption of the surface.
+Table~\ref{t:rin:bey_modes} lists the first modes for the Dirichlet condition at $x_0 = -40\,m$ and the Regge-Wheeler potential $\ell=2$, $s=2$. At low frequency, where the barrier is almost perfectly reflecting, the modes are extremely long-lived; near the top of the barrier ($m\omega\simeq 0.4$), the damping increases rapidly.
+None of these modes is close to the fundamental mode $m\omega = 0.3737 - 0.0890\,\mathrm{i}$ of the black hole: \emph{the spectrum of the object is entirely different from that of the black hole, however close the surface is to $r=2m$}, and the number of modes below the top of the barrier grows as $| \ln\epsilon |$.
+This is the most extreme illustration of the spectral instability discussed in Sec.~\ref{s:rin:bey_shift}.
+Formula (\ref{e:rin:bey_bounce}) is accurate to $2\times 10^{-4}$ for the four least damped modes of the table and to $0.3\%$ for the others; without the delay $\phi'$ of the barrier, the error reaches $15\%$.
+For a rotating object, the trapped modes with $0<\omega_{\rm R}<\mm\Omega_{\Hor}$ grow instead of decaying: this is the ergoregion instability of Sec.~\ref{s:sup:ergoregion}, which is suppressed if the surface absorbs a small fraction of the incident energy \cite{MaggiPF17,MaggiCDP19}.
+
+\begin{table}
+\centerline{\small
+\begin{tabular}{|c|cc|c|cc|}
+\hline
+ & & & & \multicolumn{2}{c|}{$\mathrm{Im}\,\omega$ / (\ref{e:rin:bey_bounce})} \\
+$p$ & $m \, \mathrm{Re}\,\omega_p$ & $- m \, \mathrm{Im}\,\omega_p$ & $\mathcal{T}_2( \mathrm{Re}\,\omega_p )$ & with $\phi' = 0$ & with $\phi'$ \\
+\hline
+\tabinput{gen/rin_echo_table.tex}\end{tabular}}
+\caption[]{\label{t:rin:bey_modes} \small
+The first quasinormal frequencies of the Schwarzschild exterior with a Dirichlet condition at $x_0 = -40\,m$, i.e. $r_0 = 2m ( 1 + 7.6\times 10^{-10} )$, for the Regge-Wheeler potential $\ell=2$, $s=2$; transmission coefficient of the barrier at the frequency of the mode; ratio of the damping rate to the bounce formula (\ref{e:rin:bey_bounce}), without and with the delay $\phi'$ of the barrier.
+The fundamental quasinormal frequency of the black hole is $m\,\omega = 0.3737 - 0.0890\,\mathrm{i}$.}
+\end{table}
+
+\paragraph{A numerical experiment.}
+We have repeated the experiment of Sec.~\ref{s:qnm:experiment} (gravitational perturbation $\ell=2$ of the Schwarzschild black hole, Regge-Wheeler equation, initial data $\psi = 0$ and $\partial_t\psi$ equal to a Gaussian of width $1.5\,m$ centred at $x = 10\,m$, observer at $x = 20\,m$) with a Dirichlet condition at $x_0 = -40\,m$.
+The result is shown in Fig.~\ref{f:rin:bey_echoes}. Up to $t\simeq 102\,m$, the two signals coincide, to the accuracy of the computation: prompt response, then ringdown at the frequency of the black hole.
+The first echo then emerges, with an amplitude $0.36$ (that of the prompt signal being $1.1$), followed by a second one around $t = 222\,m$ (amplitude $0.08$) and a third one around $t = 313\,m$ (amplitude $0.05$).
+To test (\ref{e:rin:bey_echoes}), we have recorded, in the black-hole evolution, the signal that falls towards the horizon at $x = -30\,m$, computed its Fourier transform, which gives $Z^{\Hor}(\omega)$, and evaluated the first four terms of the series with $\mathsf{t}_{\rm b}$, $\mathsf{r}_{\rm b}$ and $R^{\rm up}_\omega(x)$ obtained from the radial equation.
+Their sum reproduces the difference between the two evolutions within $4\times 10^{-4}$ of its maximum (and within $2\times 10^{-3}$ when the grid step of the evolutions is doubled: the residual is the discretization error of the time evolutions).
+The successive echoes are not copies of each other: the $k$-th one has been filtered $k-1$ times by the reflection coefficient $\mathsf{r}_{\rm b}$ of the barrier, which is close to $1$ in modulus at low frequency and small above $m\omega\simeq 0.4$, so that the echoes become weaker, longer and of lower frequency, and they overlap (the first term of the series alone leaves a residual of $2\%$ before $t = 190\,m$).
+At late times, they merge into a superposition of the long-lived modes of Table~\ref{t:rin:bey_modes}.
+
+\begin{figure}
+\centerline{
+\begin{tikzpicture}[xscale=0.0165, yscale=0.56]
+\draw[->] (18,-8) -- (430,-8);
+\node at (225,-9.6) {$t/m$};
+\draw[->] (20,-8.1) -- (20,0.9) node[above] {$\log_{10} | \psi |$};
+\foreach \x in {100,200,300,400} {\draw (\x,-8) -- (\x,-8.15) node[below] {\small $\x$};}
+\foreach \y in {-8,-6,-4,-2,0} {\draw (20,\y) -- (15.5,\y) node[left] {\small $\y$};}
+\clip (20,-8) rectangle (425,0.8);
+\input{gen/rin_echo_figA}
+\end{tikzpicture}
+\hspace{1mm}
+\begin{tikzpicture}[xscale=0.0265, yscale=6.1]
+\draw[->] (93,-0.4) -- (350,-0.4);
+\node at (222,-0.547) {$t/m$};
+\draw[->] (95,-0.405) -- (95,0.435) node[above] {$\psi_{\rm s} - \psi_{\rm BH}$};
+\foreach \x in {100,150,200,250,300} {\draw (\x,-0.4) -- (\x,-0.414) node[below] {\small $\x$};}
+\foreach \y in {-0.4,-0.2,0,0.2,0.4} {\draw (95,\y) -- (92.5,\y) node[left] {\small $\y$};}
+\input{gen/rin_echo_figB}
+\end{tikzpicture}}
+\caption[]{\label{f:rin:bey_echoes} \small
+Echoes. Left: signal at $x = 20\,m$ for the Schwarzschild black hole (black) and for the same exterior with a Dirichlet condition at $x_0 = -40\,m$ (red), which coincide until $t\simeq 102\,m$ (the curves are the maxima of $| \psi |$ over intervals of duration $m$).
+Right: difference of the two signals (thick grey line), sum of the first four terms of the series (\ref{e:rin:bey_echoes}) (red, superimposed) and first term alone (dashed blue).}
+\end{figure}
+
+\paragraph{Status.}
+The model is a caricature: the exterior of a real object would not be exactly a part of the Schwarzschild or Kerr spacetime, its reflectivity would depend on the frequency and on unknown physics, and the nonlinear effects of the trapped radiation may matter. The transfer function, however, is general, and (\ref{e:rin:bey_echoes}) is the basis of the templates used to search for echoes in the data.
+A first analysis of the signals of 2015 claimed tentative evidence for echoes, at the level of $2.5$ standard deviations ($2.9$ in the first version of the article) \cite{AbediDA17}; an independent re-analysis found a reduced significance, consistent with noise \cite{WesteNFCCDKMN18} (see also Ref.~\cite{UchikNNSTT19}),
+and the searches performed by the LIGO-Virgo-KAGRA collaboration on its successive catalogues, with templates and with model-independent methods, have found no evidence for echoes \cite{LIGO21,LIGO25b,LIGO26b}.
+For a broader view of the tests of the nature of compact objects, see the review \cite{CardoP19}.
+
+\begin{notation}
+In this section, $\mathcal{Q}$ is the charge parameter and $\Lambda$ the cosmological constant; $f$ is the function (\ref{e:rin:bey_f}) [in Secs.~\ref{s:rin:bey_shift} and \ref{s:rin:bey_echoes}, $f = 1 - 2m/r$], $r_-<r_+<r_{\rm c}$ are its positive zeros and $\kappa_-$, $\kappa_+$, $\kappa_{\rm c}$ the corresponding surface gravities (\ref{e:rin:bey_kappa}); $L_\Lambda = ( 3/\Lambda )^{1/2}$; $\mathcal{Q}_{\rm max}$ is the largest charge of a black hole of given $m$ and $\Lambda$.
+$r_{\rm ph}$, $\Omega_{\rm c}$ and $\lambda_{\rm c}$ are the radius, the angular velocity and the Lyapunov exponent of the circular photon orbit. $\beta_{\rm CH}$ is defined by (\ref{e:rin:bey_beta}) and (\ref{e:rin:bey_gap}), $\alpha$ being a damping rate and $\alpha_{\rm g}$ the spectral gap (not to be confused with the amplitudes $\alpha_j$ below); $q_{\rm g}$, $q_{\rm e}$ and $V_{\rm g}$, $V_{\rm e}$ are the quantities (\ref{e:rin:bey_V_RN}), $\hat{v}$ is a coordinate regular across the Cauchy horizon, and $r_{\rm c}$ is here the radius of the cosmological horizon (not the origin of the half-lines of Sec.~\ref{s:rin:def}).
+$\delta\Pi$ and $\delta\mathcal{V}$ are perturbations of the radial potentials, $\varepsilon$ and $\alpha_j$ their amplitudes, $e_j$ the coefficients (\ref{e:rin:bey_ej}), $r_{\Hor} = 2m$.
+$x$ is the tortoise coordinate of the Schwarzschild spacetime, $x_0$ the position of the reflecting surface and $r_0 = 2m ( 1+\epsilon )$ its radius (in the proof of Property~\ref{p:rin:bey_shift}, $r_0$ is the radius of Sec.~\ref{s:rin:def}); $\mathsf{r}_{\rm s}$ is the reflectivity of the surface, $\mathsf{t}_{\rm b}$ and $\mathsf{r}_{\rm b}$ the transmission and reflection amplitudes (\ref{e:rin:bey_tb_rb}) of the potential barrier, $\mathscr{B}$ the boundary operator (\ref{e:rin:bey_bc}), $\mathsf{K}$ the transfer function, $Z^{\Hor}$ the amplitude (\ref{e:rin:bey_ZH}).
+\end{notation}
 
 \section{Computer algebra checks} \label{s:rin:computer}
 
@@ -4321,26 +4853,84 @@ the figures quoted in the comments of Fig.~\ref{f:rin:quadratic} (ratios of the 
 \item Property~\ref{p:rin:nl_absorbed}: for the mode $(2,2,0)$ with $a=0$ and $a = 0.9\,m$, the balance $2 \, ( \mathrm{Im}\,\omega ) \, E = \mathcal{F}_E(r_1) - \mathcal{F}_E(r_2)$ between the energy $E$ of the mode contained between two spheres, computed by integrating the density $\rho^2 P^t$, and the fluxes (\ref{e:rin:nl_flux}) through them (to $10^{-13}$), and the two limits of the flux that give (\ref{e:rin:nl_P}); the positions of the photon orbits and the estimates of Table~\ref{t:rin:absorption}; the gravitational frequencies quoted in Sec.~\ref{s:rin:nl_gravity}.
 \end{itemize}
 
-\paragraph{Section~\ref{s:rin:spectroscopy}.} The statements of Sec.~\ref{s:rin:spectroscopy} are checked by the script \texttt{rin\_check7.py} (about seven minutes on two processors), with the module \texttt{ringdown\_stat.py} (inner products, Fisher matrices and fits of sums of damped sinusoids), which also produces Tables~\ref{t:rin:spec}, \ref{t:rin:spec_modes}, \ref{t:rin:spec_two}, \ref{t:rin:spec_Cauchy} and \ref{t:rin:spec_exp} and the data of Figs.~\ref{f:rin:spec_FQ}, \ref{f:rin:spec_plane} and \ref{f:rin:spec_MC}. The checks are:
+\paragraph{Section~\ref{s:rin:spectroscopy}.} The statements of Sec.~\ref{s:rin:spectroscopy} are checked by the script \texttt{rin\_check7.py} (seven to nine minutes on two processors), with the module \texttt{ringdown\_stat.py} (inner products, Fisher matrices and fits of sums of damped sinusoids), which also produces Tables~\ref{t:rin:spec}, \ref{t:rin:spec_modes}, \ref{t:rin:spec_two}, \ref{t:rin:spec_Cauchy} and \ref{t:rin:spec_exp} and the data of Figs.~\ref{f:rin:spec_FQ}, \ref{f:rin:spec_plane} and \ref{f:rin:spec_MC}. The checks are:
 \begin{itemize}
 \item Property~\ref{p:rin:spec_scaling} on an example [the frequency of the mode $(2,2,0)$ computed for $( 2m, 2a )$ is half that for $(m,a)$, to $10^{-14}$];
 \item the functions $F$ and $Q$ of ten gravitational modes, computed by Leaver's method on the grid $\bar{a} = 0, 0.01, \ldots, 0.99$ and interpolated by cubic splines: the monotonicity properties stated in Sec.~\ref{s:rin:spec_inversion} and the minimum of $Q_{2\,-1\,0}$;
 the logarithmic derivatives $F'/F$ and $Q'/Q$, obtained by centred differences of solutions computed at $\bar{a}\pm 10^{-4}$ (the results for the steps $10^{-4}$ and $3\times 10^{-4}$ agree within $2\times 10^{-4}$ at $\bar{a} = 0.98$; the derivatives of the splines agree with them within $10^{-5}$ for $\bar{a}\leq 0.9$, but are wrong by $7\%$ at $\bar{a} = 0.98$, where $Q$ varies rapidly, and are not used); at $\bar{a} = 0$, the derivatives for $\mm=1$ are half those for $\mm=2$, as Property~\ref{p:rin:slow} requires;
-\item the fits (\ref{e:rin:spec_Echeverria}) and (\ref{e:rin:spec_BCW}) and those of Ref.~\cite{BertiCW06} for seven other modes, whose maximal errors are recomputed; the values of $Q/Q'$ and $F'Q/(FQ')$ deduced from the fits and from the exact spectrum; the intervals of Table~\ref{t:rin:spec_modes}; the relations (\ref{e:rin:spec_errors}), against the exact inversion of slightly modified $(f,\tau)$; the numbers of Example~\ref{x:rin:spec_GW250114} and those quoted in Sec.~\ref{s:rin:spec_observations};
+\item the fits (\ref{e:rin:spec_Echeverria}) and (\ref{e:rin:spec_BCW}) and those of Ref.~\cite{BertiCW06} for seven other modes, whose maximal errors are recomputed; the values of $Q/Q'$ and $F'Q/(FQ')$ deduced from the fits and from the exact spectrum; the intervals of Table~\ref{t:rin:spec_modes}; the relations (\ref{e:rin:spec_errors}), against the exact inversion of slightly modified $(f,\tau)$; the numbers of Example~\ref{x:rin:spec_GW250114} and the estimates of Sec.~\ref{s:rin:spec_observations} that follow from the formulas of the chapter (frequency and damping time of the mode $(2,2,0)$ for $\bar{a} = 0.7$, inversion and errors for the ringdown of GW250114), not the values taken from the literature;
 \item Lemma~\ref{p:rin:spec_inner}, against numerical quadratures; (\ref{e:rin:spec_rho_one}); point~3 of Property~\ref{p:rin:spec_one}, by the exact inversion of the $4\times 4$ matrix (SymPy); the inversion of the exact Fisher matrix (\ref{e:rin:spec_Fisher_one}) for $48$ values of the phase and six values of $\bar{a}$, which gives the intervals quoted in the text, and the comparison with Echeverria's formulas;
 the convention of Flanagan and Hughes, for which the Fisher matrix is computed by quadrature for $Q = 20$;
 \item the Monte Carlo simulation of the least-squares estimation of the frequency of one mode (variable projection: for each trial frequency, the amplitude is obtained by a linear fit), for $\varrho = 100$, $30$, $15$ and $8$;
 \item the two-mode Fisher matrices of Table~\ref{t:rin:spec_two}, for $12$ values of the phase of the first mode and $24$ values of the relative phase, and the critical signal-to-noise ratios of the Rayleigh-type criterion;
 \item Lemma~\ref{p:rin:spec_Cauchy} (symbolically for $K\leq 3$, in exact rational arithmetic for $K=4$) and Property~\ref{p:rin:spec_overtones}: (\ref{e:rin:spec_amplification}), (\ref{e:rin:spec_projection}) and (\ref{e:rin:spec_transient}) against the numerical inversion of the Gram matrix for random frequencies, and (\ref{e:rin:spec_Hilbert})-(\ref{e:rin:spec_Hilbert_bias_K}) in exact arithmetic for $K\leq 6$ and $K\leq n<K+5$;
-the amplification factors for real data, from the exact Fisher matrix of the $2K$ real amplitude parameters, inverted with $40$ significant digits; the coefficients $\mathfrak{P}_0$ for the omitted overtones up to $n=7$;
+the amplification factors (\ref{e:rin:spec_amplification_real}) for real data, against the exact Fisher matrix of the $2K$ real amplitude parameters, inverted with $40$ significant digits; the coefficients $\mathfrak{P}_0$ for the omitted overtones up to $n=7$;
 the formula (\ref{e:rin:spec_freq_bias}), against the solution of the linearized normal equations and against nonlinear fits of noiseless two-mode signals (relative difference $10^{-4}$ for amplitude ratios of $10^{-4}$; amplitude ratios $0.04$, $0.2$ and $1$ with twelve relative phases); the numbers that follow (\ref{e:rin:spec_t_min});
 \item the experiment of Sec.~\ref{s:rin:spec_experiment}: the signal is recomputed as in Sec.~\ref{s:rin:exc_experiment} (grid step $0.1\,m$); the fits by free damped sinusoids start from the frequencies given by the matrix-pencil method (a linear-prediction method based on the singular value decomposition of a matrix built from the shifted data) and are refined by nonlinear least squares;
 the Kerr-constrained fits use the scalar quasinormal frequencies $(2,\pm 2,n)$, $n\leq 2$, interpolated in $\bar{a}$ on $[0.3,0.99]$, the two parameters $(m,\bar{a})$ being fitted by nonlinear least squares and the amplitudes by linear least squares.
-The complex amplitudes of the fit with $K=3$ are compared with those predicted in Sec.~\ref{s:rin:exc_experiment} by (\ref{e:rin:exp_prediction}), which are entered in the script as constants; these reference values are checked independently by a linear fit of the signal at the exact frequencies (four modes in each family and a tail term), started $8\,m$ after the arrival of the signal, which reproduces them within $5\times 10^{-4}$ for the two fundamental modes and $1.3\%$ for the first prograde overtone, in modulus and phase.
+The complex amplitudes of the fit with $K=3$ are compared with those predicted in Sec.~\ref{s:rin:exc_experiment} by (\ref{e:rin:exp_prediction}), which are entered in the script as constants; these reference values are checked independently by a linear fit of the signal at the exact frequencies (four modes in each family and a tail term), started $8\,m$ after the arrival of the signal, which reproduces them within $6\times 10^{-4}$ for the two fundamental modes and $1.3\%$ for the first prograde overtone, in modulus and phase (the reference phases of the other three overtones are not checked independently); the same comparison is made for the fits with $K=1$ and $K=2$.
 The Monte Carlo simulations use $1000$ realizations for each of the $54$ combinations of signal-to-noise ratio, model and starting time, with fixed seeds;
-for $K\geq 2$ and $\Delta\leq 10\,m$, the scatter of $\hat{\bar{a}}$ agrees with the linearized prediction obtained from the Jacobian of the model within $12\%$ for $\varrho = 200$ and $15\%$ for $\varrho = 50$ (for $K=1$ at early times, where the model does not fit the data, the linearized prediction is too small by about a third). A complementary simulation with three free damped sinusoids ($100$ realizations) gives the comparison quoted at the end of the first paragraph of Sec.~\ref{s:rin:spec_experiment}.
+for $K\geq 2$ and $\Delta\leq 10\,m$, the scatter of $\hat{\bar{a}}$ agrees with the linearized prediction obtained from the Jacobian of the model within $12\%$ for $\varrho = 200$ and $15\%$ for $\varrho = 50$ (for $K=1$ at early times, where the model does not fit the data, the linearized prediction is too small by about a quarter). A complementary simulation with three free damped sinusoids ($100$ realizations) gives the comparison quoted at the end of the first paragraph of Sec.~\ref{s:rin:spec_experiment}.
+\end{itemize}
+
+\paragraph{Section~\ref{s:rin:beyond}.} The script \texttt{rin\_check8.py} (about six minutes), with the modules \texttt{ds\_qnm.py} and \texttt{schw\_pert.py}, checks the statements of Sec.~\ref{s:rin:beyond} and produces its tables and its figure:
+\begin{itemize}
+\item \emph{de Sitter spacetime}: the reduction of (\ref{e:rin:bey_radial}) to the hypergeometric equation with the parameters (\ref{e:rin:bey_abc}); the polynomial mode functions of Property~\ref{p:rin:bey_dS}, symbolically for $\ell\leq 3$ and $n\leq 3$; the connection formula (\ref{e:ode:connection_1}) at generic frequencies, the vanishing of the coefficient of the non-analytic term exactly at the frequencies (\ref{e:rin:bey_dS}) ($\ell\leq 4$), and, on an example of an integer value of $\mathrm{i}\omega L_\Lambda$ that is not in the list, the logarithmic divergence of a derivative of $F$ at $z=1$;
+\item \emph{black holes in de Sitter spacetime}: the module \texttt{ds\_qnm.py} contains two independent methods. The first one discretizes (\ref{e:rin:bey_radial}) on $[r_+,r_{\rm c}]$ by Chebyshev collocation, after the change of function $R = \mathrm{e}^{\mathrm{i}\omega h(r)} \psi$ with $h' = H/f$, $H := ( 2r - r_+ - r_{\rm c} )/( r_{\rm c} - r_+ )$, which makes the quasinormal modes the solutions that are smooth on the closed interval [the equation for $\psi$ is $( r^2 f \psi' )' + \mathrm{i}\omega [ 2r^2 H \psi' + ( r^2 H )' \psi ] + \omega^2 r^2 ( 1-H^2 ) \psi/f - \ell(\ell+1) \psi = 0$, with $( 1-H^2 )/f$ smooth];
+the resulting quadratic eigenvalue problem is solved in double precision at two resolutions ($61$ and $81$ points), the modes retained being those that agree between them (for Table~\ref{t:rin:bey_SdS}, they are in addition followed by continuity from $\Lambda = 0$ and refined by a secant iteration). This method gives the whole spectrum at once, but only its least damped part reliably.
+The second one works with 30 digits: multiplied by $P := r^2 f$, the radial equation has polynomial coefficients, $P^2 R'' + P P' R' + [ \omega^2 r^4 - \ell(\ell+1) P ] R = 0$, and regular singular points at the roots of $P$; the Frobenius solutions of Definition~\ref{d:rin:bey_QNM} at $r_+$ and at $r_{\rm c}$ are summed up to half their radius of convergence and connected, if necessary, by Taylor series at ordinary points; the quasinormal frequencies are the zeros of their Wronskian.
+The two methods agree within $6\times 10^{-7}$ in relative value on the photon-sphere modes of Table~\ref{t:rin:bey_SdS}; the de Sitter modes of this table are those of the second method, the first one resolving them only for $\Lambda m^2\leq 0.04$ (agreement within $5\times 10^{-4}$).
+The other checks are: the limit $\Lambda\to 0$ of the photon-sphere modes (difference with the Schwarzschild values $1.6\times 10^{-3}$ for $\ell = 1$ and $2.4\times 10^{-3}$ for $\ell = 2$ at $\Lambda m^2 = 10^{-3}$, and about ten times larger at $10^{-2}$, as expected for a correction linear in $\Lambda m^2$); the limit of the de Sitter modes ($| \omega | ( 3/\Lambda )^{1/2} = 0.99994$, $1.99998$ and $3.0017$ for the modes that tend to $\ell = 1$, $\ell = 2$ and $\ell+2 = 3$, at $\Lambda m^2 = 10^{-3}$);
+the P\"oschl-Teller limit $9\Lambda m^2\to 1$ (difference decreasing as $( 1 - 9\Lambda m^2 )^{1/2}$, down to $5\times 10^{-3}$ for $\ell = 1$ and $9\times 10^{-3}$ for $\ell = 2$ at $1 - 9\Lambda m^2 = 10^{-4}$);
+the eikonal formulas (\ref{e:rin:bey_eikonal_SdS}) and (\ref{e:rin:bey_eikonal}) (for the charged black hole of Table~\ref{t:rin:bey_SCC} with $\mathcal{Q}/\mathcal{Q}_{\rm max} = 0.996$, the damping rate of the photon-sphere modes $\ell = 10$ and $\ell = 20$ differs from $\lambda_{\rm c}/2$ by $8\times 10^{-4}$ and $2\times 10^{-4}$ in relative value); the expansions (\ref{e:rin:bey_eikonal_RN}), symbolically;
+the formula (\ref{e:rin:bey_eikonal_ge}), by evaluating (\ref{e:qnm:Schutz_Will}) on the potentials (\ref{e:rin:bey_V_RN}) for $\mathcal{Q}/m = 0.5$ and $1$ [the difference between $\mathrm{Re}\,\omega$ and (\ref{e:rin:bey_eikonal_ge}) is at most $2\times 10^{-4}/m$ at $\ell = 400$, eight times smaller than at $\ell = 50$];
+and the four frequencies of Table~I of Ref.~\cite{CardoCDHJ18} ($\Lambda m^2 = 0.06$, $\mathcal{Q}/\mathcal{Q}_{\rm max} = 0.996$), which the second method reproduces to the ten digits published: $\omega/\kappa_- = -0.8539013779\,\mathrm{i}$ ($\ell=0$), $-1.5003853731\,\mathrm{i}$ and $3.2426164126 - 0.7958326323\,\mathrm{i}$ ($\ell=1$), $23.1897597770 - 0.7649242108\,\mathrm{i}$ ($\ell = 10$);
+for $\Lambda m^2 = 0.02$, we find $-0.86997\,\mathrm{i}$ at $\mathcal{Q}/\mathcal{Q}_{\rm max} = 0.9966$, the published value being $-0.87005\,\mathrm{i}$ for $\mathcal{Q}/\mathcal{Q}_{\rm max}\simeq 0.9966$.
+For $\mathcal{Q}/\mathcal{Q}_{\rm max} = 0.90$ and $0.95$, where the collocation resolves no purely damped mode $\ell = 0$, the Wronskian of the second method is scanned along the imaginary axis, with a step $0.005\,\kappa_-$; its sign changes are either zeros, which are the modes quoted in the caption of Table~\ref{t:rin:bey_SCC}, or poles, located at the integer multiples of $\kappa_+$ and of $\kappa_{\rm c}$, where two exponents differ by an integer;
+\item \emph{Cauchy horizon}: the indicial equation of Lemma~\ref{p:rin:bey_CH}; the coefficients $(c_1,c_2)$ of the decomposition $R = c_1 R^{(1)} + c_2 R^{(2)}$ of a quasinormal mode near $r_-$, in the notation of the proof of that lemma, $R$ being normalized as $( r_+ - r )^{-\mathrm{i}\omega/(2\kappa_+)} [ 1 + O( r_+ - r ) ]$:
+for $\Lambda m^2 = 0.06$, $c_2 = -0.272$ (near-extremal mode $\ell=0$, $\mathcal{Q}/\mathcal{Q}_{\rm max} = 0.99$), $0.427$ (same mode, $0.996$), $7.16$ (de Sitter mode $\ell=1$, $0.996$) and $-4.43 - 5.15\,\mathrm{i}$ (photon-sphere mode $\ell=2$, $n=0$, $0.996$): the coefficient of the non-smooth solution does not vanish. (It changes sign between the first two cases, and therefore vanishes for an isolated value of the charge in between: a non-generic coincidence, without consequence for the conclusions.)
+\item \emph{frequency shifts}: the module \texttt{schw\_pert.py} solves the radial equation of Remark~\ref{r:rin:bey_shift} for a potential $f \mathcal{V}$, $\mathcal{V}$ being any polynomial in $1/r$ (Frobenius series at the horizon; outgoing solution obtained by integrating inwards along a complex half-line from its asymptotic expansion, as in Sec.~\ref{s:rin:recessive}), finds the zeros of the Wronskian and evaluates the regularized integrals, the finite part at the horizon being computed from the Taylor coefficients.
+The script checks that the quasinormal frequency does not depend on the half-line; the coefficients $e_j$ of Table~\ref{t:rin:bey_shift} given by the regularized integral (\ref{e:rin:bey_shift_RW}) against a direct solution of the perturbed problem (differentiated numerically) and against Ref.~\cite{CardoKMBMM19} (relative differences below $5\times 10^{-5}$, i.e. the rounding of the published values), for $j\in\{0,1,2,3,4,10\}$, including the cases $j=0$ and $j=1$ of point~2 of Remark~\ref{r:rin:bey_shift};
+the same for the first overtone, for which every integral requires the finite part (agreement to $2\times 10^{-10}$); the value of $B_0$ given by (\ref{e:rin:bey_shift_RW});
+and Property~\ref{p:rin:bey_shift} itself on the Kerr black hole, $a = 0.7\,m$, with the perturbation $\delta\Pi = 1/( r - r_- )$, for which the radial equation keeps polynomial coefficients, so that the solver of Sec.~\ref{s:rin:def} applies to the perturbed problem:
+for the mode $(2,2,0)$ of spin weight $-2$, $\D\omega/\D\varepsilon = ( -0.018488 + 0.011956\,\mathrm{i} )/m^2$, and for the mode $(\ell,\mm,n) = (1,1,1)$ of the scalar field, for which the integrand behaves as $( r-r_+ )^{\beta_{\Hor}+1}$ with $\mathrm{Re}\,\beta_{\Hor} + 1 = -1.30$, so that the finite part is required, $\D\omega/\D\varepsilon = ( -0.031857 + 0.010485\,\mathrm{i} )/m^2$.
+In both cases, the three expressions --- (\ref{e:rin:bey_IFT}) with $\D\mathscr{W}_j/\D\omega$ computed by Cauchy's formula, and the two members of (\ref{e:rin:bey_shift}), the norm being evaluated as a regularized integral with the module \texttt{kerr\_excitation.py} --- agree with one another, and with the direct solution of the perturbed problem within $2\times 10^{-9}$ and $10^{-7}$ in relative value (the accuracy of the numerical differentiation);
+\item \emph{echoes}: the transfer function (\ref{e:rin:bey_K}) against the exact solution of the radial equation with the Dirichlet condition at $x_0 = -40\,m$, for five real frequencies (relative difference $4\times 10^{-9}$), and $| \mathsf{t}_{\rm b} |^2 + | \mathsf{r}_{\rm b} |^2 = 1$;
+the two time evolutions of Fig.~\ref{f:rin:bey_echoes} (same scheme as in Sec.~\ref{s:qnm:computer}, steps $0.1\,m$ and $0.05\,m$), the comparison of their difference with the first four terms of the series (\ref{e:rin:bey_echoes}), evaluated by fast Fourier transforms with $\mathsf{t}_{\rm b}$, $\mathsf{r}_{\rm b}$ and $R^{\rm up}_\omega$ tabulated for $0.06\leq m\omega\leq 3$ (below this range, $| \mathsf{t}_{\rm b} |^2<10^{-7}$);
+the ten modes of Table~\ref{t:rin:bey_modes}, obtained from (\ref{e:rin:bey_cavity}) with $\mathsf{r}_{\rm b}$ continued to complex frequencies, three of which are recomputed by integrating the radial equation from the wall and matching to $R^{\rm up}_\omega$ (relative difference $2\times 10^{-10}$); and the two versions of the bounce formula (\ref{e:rin:bey_bounce}).
 \end{itemize}
 
 \section{Going further}
 
-This section will be written at the end of the chapter.
+The most complete account of the subject of this chapter, from the theory of the quasinormal modes to the analysis of the observations, is the recent review of Berti, Cardoso, Carullo et al. \cite{BertiCC26}, which also covers the topics that we have only touched upon in Secs.~\ref{s:rin:nonlinear}, \ref{s:rin:spectroscopy} and \ref{s:rin:beyond}; the earlier reviews \cite{KokkoS99,Nolle99,BertiCS09,KonopZ11} remain valuable,
+in particular for the methods of computation and for the black holes other than Kerr, and Refs.~\cite{FrancV24,CardoP19} are devoted to the tests of general relativity and of the nature of compact objects.
+Chandrasekhar's treatise \cite{Chand83} gives a detailed account of the perturbations of the Reissner-Nordstr\"om black hole, alluded to in Sec.~\ref{s:rin:bey_KN}.
+
+Among the topics that we have left aside, let us mention: the quasinormal modes of the massive fields, which coexist with the quasi-bound states of Chap.~\ref{s:sup}; the black holes of anti-de Sitter spacetimes, whose quasinormal modes describe the return to equilibrium of a strongly coupled plasma in the gauge/gravity correspondence \cite{HorowH00,BertiCS09} and whose mathematical theory is well developed \cite{Warni15} (see also Sec.~\ref{s:cst:AdS});
+the highly damped modes and the conjectured connection with the quantization of the area of the horizon \cite{Hod98,Motl03}; the exact expressions of the connection coefficients of the confluent Heun equation, which give, in principle, the quasinormal frequencies as solutions of an explicit transcendental equation \cite{BonelILT23};
+and the formulation of the quasinormal modes as genuine eigenvalue problems on hyperboloidal slices (Sec.~\ref{s:qnm:hyperboloidal}), which underlies both the rigorous definitions of the quasinormal frequencies of the Kerr black hole \cite{GajicW26,Stuck24} and the study of their stability under perturbations of the operator by means of the pseudospectrum \cite{JaramMA21}.
+
+Several of the questions raised in this chapter will be taken up later in this volume: the response of a black hole to a static tidal field, which is the zero-frequency counterpart of its response to waves (Chap.~\fwdref{s:rec}{10}); the gravitational waves at infinity, in terms of which the amplitudes of the modes of a ringdown are defined (Chap.~\fwdref{s:bon}{11});
+and the coalescence of two black holes, whose final stage is the ringdown and which determines the amplitudes and the phases with which the modes are excited (Chap.~\fwdref{s:mer}{15}).
+
+\begin{hist}
+The history of the quasinormal modes of the Schwarzschild black hole has been sketched in Chap.~\ref{s:qnm}, and that of the Teukolsky equation in Chap.~\ref{s:teu}.
+The oscillations of the rotating black holes were first studied by Steven Detweiler\index[pers]{Detweiler, S.}: in 1977, he studied the resonant oscillations of the rapidly rotating black holes \cite{Detwe77}, and in 1980 he gave the first values of the quasinormal frequencies of the Kerr black hole as functions of the spin, together with the analytic treatment of the limit $a\to m$,
+in which an infinite number of frequencies accumulate at the threshold frequency of superradiance, and pointed out that the observation of these frequencies would give the mass and the angular momentum of the black hole \cite{Detwe80b}.
+In 1985, Edward Leaver\index[pers]{Leaver, E.W.} introduced the continued-fraction method, which yields the frequencies to arbitrary accuracy and remains the standard tool \cite{Leave85}; the WKB method was extended to the Kerr black hole by Edward Seidel\index[pers]{Seidel, E.} and Sai Iyer\index[pers]{Iyer, S.} \cite{SeideI90} and by Kostas Kokkotas\index[pers]{Kokkotas, K.D.} \cite{Kokko91},
+and the overtones were explored systematically by Hisashi Onozawa\index[pers]{Onozawa, H.} in 1997 \cite{Onoza97}.
+The relation with the unstable photon orbits, discovered by Goebel for the Schwarzschild black hole, was extended to rotating black holes by Valeria Ferrari\index[pers]{Ferrari, V.} and Bahram Mashhoon\index[pers]{Mashhoon, B.} in 1984 \cite{FerraM84} and by Mashhoon in 1985 \cite{Masho85};
+its complete form, in which the frequency of a mode of large $\ell$ is given by the frequencies of the latitudinal motion and of the precession of a spherical photon orbit, was obtained by Huan Yang\index[pers]{Yang, H.} and his collaborators in 2012 \cite{YangNZZZC12}, who also clarified, in 2013, the structure of the spectrum near extremality, with its two families of zero-damped and damped modes \cite{YangZZNBC13,YangZZZBC13}, after the works of Vitor Cardoso\index[pers]{Cardoso, V.} \cite{Cardo04} and Shahar Hod\index[pers]{Hod, S.} \cite{Hod08}.
+That the quasinormal modes of the subextremal Kerr black hole are all damped is a consequence of the mode stability theorem of Bernard Whiting\index[pers]{Whiting, B.F.} \cite{Whiti89}, which excludes the growing modes, and of its extension to the real axis by Yakov Shlapentokh-Rothman\index[pers]{Shlapentokh-Rothman, Y.} \cite{Shlap15} (Sec.~\ref{s:rin:def}).
+
+The excitation of the modes was first analysed by Leaver in 1986, for the Schwarzschild black hole \cite{Leave86}; the excitation factors of the Kerr black hole were computed by Kostas Glampedakis\index[pers]{Glampedakis, K.} and Nils Andersson\index[pers]{Andersson, N.} for the scalar field \cite{GlampA03} and by Emanuele Berti\index[pers]{Berti, E.} and Cardoso for general spin weights \cite{BertiC06},
+and their interpretation as the inverse of a norm for a bilinear form under which the modes are orthogonal is recent \cite{GreenHSTZ23}.
+The comparison with the numerical simulations of black hole mergers, possible since 2005, showed that superpositions of quasinormal modes that include overtones fit the signal from surprisingly early times \cite{BuonaCP07,GieslIST19}, a fact whose interpretation has been discussed in Secs.~\ref{s:rin:exc_overtones} and \ref{s:rin:spec_overtones}, and led to the identification of the quadratic modes in these simulations (see the historical remarks of Sec.~\ref{s:rin:nonlinear}).
+
+The programme of black-hole spectroscopy was formulated quantitatively by Fernando Echeverria\index[pers]{Echeverria, F.} in 1989 \cite{Echev89} and by Lee Finn\index[pers]{Finn, L.S.} in 1992 \cite{Finn92}, for the measurement of the mass and of the spin, and by Olaf Dreyer\index[pers]{Dreyer, O.} and his collaborators in 2004, for the test of the Kerr nature of the object, to which they gave its name \cite{DreyeKKFGL04}.
+The first ringdown was observed on 14 September 2015, at the end of the signal GW150914 \cite{LIGO16b}; more than nine years later, the signal GW250114 allowed two modes of the same black hole to be identified with confidence and the Kerr relation between their frequencies to be tested at the level of a few tens of per cent \cite{LIGO25,LIGO26}.
+
+Among the developments described in Sec.~\ref{s:rin:beyond}, the instability of the Cauchy horizon was pointed out by Roger Penrose\index[pers]{Penrose, R.} in 1968 and first exhibited in a computation by Michael Simpson\index[pers]{Simpson, M.} and Penrose in 1973 \cite{SimpsP73}; that, for a positive cosmological constant, the fate of strong cosmic censorship depends on the quasinormal spectrum was recognized in the 1990s \cite{MelloM90,BradyMM98}, and the spectrum was shown in 2018 to lead to a violation of the conjecture, in Christodoulou's formulation, for nearly extremal charged black holes \cite{CardoCDHJ18}.
+The remark that an object without horizon can ring at first like a black hole goes back to Thibault Damour\index[pers]{Damour, T.} and Sergey Solodukhin\index[pers]{Solodukhin, S.N.} in 2007, for a wormhole \cite{DamouS07}, and to Enrico Barausse\index[pers]{Barausse, E.}, Cardoso and Paolo Pani\index[pers]{Pani, P.} in 2014 \cite{BarauCP14};
+it was brought to the fore just after the first detection by Cardoso, Edgardo Franzin\index[pers]{Franzin, E.} and Pani, who concluded that the ringdown itself does not prove the existence of a horizon \cite{CardoFP16}, and the late-time signal was described as a train of echoes a few months later \cite{CardoHMPP16}.
+\end{hist}

@@ -554,6 +554,10 @@ def part_D(SP):
             ws = [W[(a_, n)] for n in range(K)]
             amp = rs.amplification(ws)
             ampr = rs.amplification_real(ws)
+            # closed form: a real signal is a sum of 2K complex exponentials (frequencies w_c and -conj(w_c)) in real noise
+            wsa = np.array(ws)
+            ampr_cf = np.array([amp[i] * np.prod(np.abs(wsa[i] + wsa) / np.abs(wsa[i] + np.conj(wsa))) for i in range(K)])
+            assert np.allclose(ampr, ampr_cf, rtol=1e-6), (a_, K, ampr, ampr_cf)
             c = abs(rs.bias_coeff(ws, W[(a_, K)])) if K < 8 else None
             tab[(a_, K)] = (amp, c, ampr)
             print("     a = %.1f, K = %d: amplification %s; real data: %s; |P_a| %s" % (a_, K, " ".join("%.3g" % x for x in amp), " ".join("%.3g" % x for x in ampr),
@@ -795,6 +799,10 @@ def part_E(cache):
           % (" ".join("%.2f" % v for v in cerr), " ".join("%.2f" % v for v in merr)))
     cerr1 = abs(c1 / true[[0, 3]] - 1)
     print("     K = 1, D = 0: |A_fit/A - 1| = %.2f, %.2f" % tuple(cerr1))
+    c2 = ker[(2, 0.0)][1]
+    cerr2 = abs(c2[[0, 2]] / true[[0, 3]] - 1)
+    print("     K = 2, D = 0: |A_fit/A - 1| = %.2f, %.2f (fundamental modes)" % tuple(cerr2))
+    assert 1.9 < cerr1[0] < 2.15 and 0.18 < cerr1[1] < 0.26 and 0.8 < cerr2[0] < 1.0
     assert abs(x3[1] - 0.9) < 0.006 and abs(x3[0] - 1) < 0.012 and abs(x1[1] - 0.9) > 0.08
     assert 0.15 < cerr[0] < 0.25 and 0.05 < cerr[3] < 0.13 and cerr[1] > 0.5 and cerr[2] > 0.8 and cerr[4] > 0.5 and cerr[5] > 2
     ok("E2  Kerr-constrained fits from t0 = 56 m: K = 1: (m, a) = (%.3f, %.3f); K = 3: (%.4f, %.4f), with complex amplitude errors %.0f%%, %.0f%% (fundamental modes) and %.0f%% to %.0f%% (overtones)"
