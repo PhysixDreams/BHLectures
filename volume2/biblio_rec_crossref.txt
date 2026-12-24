@@ -1,0 +1,114 @@
+[1] Wald Construction of solutions of gravitational, electromagnetic, or other perturbation equations from solutions of decoupled equations 1978
+  * Wald | Construction of Solutions of Gravitational, Electromagnetic, or Other Perturbation Equations from Solutions of | Physical Review Letters 41 203-206 1978 | 10.1103/physrevlett.41.203
+[2] Cohen Kegeles Electromagnetic fields in curved spaces: a constructive procedure 1974
+[3] Kegeles Cohen Constructive procedure for perturbations of spacetimes 1979
+  * Kegeles, Cohen | Constructive procedure for perturbations of spacetimes | Physical Review D 19 1641-1664 1979 | 10.1103/physrevd.19.1641
+[4] Chrzanowski Vector potential and metric perturbations of a rotating black hole 1975
+  * Chrzanowski | Vector potential and metric perturbations of a rotating black hole | Physical Review D 11 2042-2062 1975 | 10.1103/physrevd.11.2042
+[5] Stewart Hertz-Bromwich-Debye-Whittaker-Penrose potentials in general relativity 1979
+  * Stewart | Hertz─Bromwich─Debye─Whittaker─Penrose potentials in general relativity | Proceedings of the Royal Society of London. A. Mathematical and Physical Sciences 367 527-538 1979 | 10.1098/rspa.1979.0101
+[6] Price Shankar Whiting On the existence of radiation gauges in Petrov type II spacetimes
+  * Price, Shankar, Whiting | On the existence of radiation gauges in Petrov type II spacetimes | Classical and Quantum Gravity 24 2367-2388 2007 | 10.1088/0264-9381/24/9/014
+[7] Ori Reconstruction of inhomogeneous metric perturbations and electromagnetic four-potential in Kerr spacetime
+[8] Lousto Whiting Reconstruction of black hole metric perturbations from the Weyl curvature
+  * Lousto, Whiting | Reconstruction of black hole metric perturbations from the Weyl curvature | Physical Review D 66 024026 2002 | 10.1103/physrevd.66.024026
+[9] Barack Ori Gravitational self-force and gauge transformations 2001
+  * Barack, Ori | Gravitational self-force and gauge transformations | Physical Review D 64 124003 2001 | 10.1103/physrevd.64.124003
+[10] Keidl Friedman Wiseman Finding fields and self-force in a gauge appropriate to separable wave equations
+  * Keidl, Friedman, Wiseman | Finding fields and self-force in a gauge appropriate to separable wave equations | Physical Review D 75 124009 2007 | 10.1103/physrevd.75.124009
+[11] Keidl Shah Friedman Kim Price Gravitational self-force in a radiation gauge
+  * Keidl, Shah, Friedman, Kim, Price | Gravitational self-force in a radiation gauge | Physical Review D 82 124012 2010 | 10.1103/physrevd.82.124012
+[12] Pound Merlin Barack Gravitational self-force from radiation-gauge metric perturbations
+  * Pound, Merlin, Barack | Gravitational self-force from radiation-gauge metric perturbations | Physical Review D 89 024009 2014 | 10.1103/physrevd.89.024009
+[13] Merlin Ori Barack Pound van de Meent Completion of metric reconstruction for a particle orbiting a Kerr black hole
+  * Merlin, Ori, Barack, Pound, van de Meent | Completion of metric reconstruction for a particle orbiting a Kerr black hole | Physical Review D 94 104066 2016 | 10.1103/physrevd.94.104066
+[14] van de Meent The mass and angular momentum of reconstructed metric perturbations
+  * van de Meent | The mass and angular momentum of reconstructed metric perturbations | Classical and Quantum Gravity 34 124003 2017 | 10.1088/1361-6382/aa71c3
+[15] Green Hollands Zimmerman Teukolsky formalism for nonvacuum perturbations of Kerr
+  * Green, Hollands, Zimmerman | Teukolsky formalism for nonlinear Kerr perturbations | Classical and Quantum Gravity 37 075001 2020 | 10.1088/1361-6382/ab7075
+[16] Toomani Zimmerman Spiers Hollands Pound Green New metric reconstruction scheme for gravitational self-force calculations
+  * Toomani, Zimmerman, Spiers, Hollands, Pound, Green | New metric reconstruction scheme for gravitational self-force calculations | Classical and Quantum Gravity 39 015019 2021 | 10.1088/1361-6382/ac37a5
+[17] Dolan Kavanagh Wardell Gravitational perturbations of rotating black holes in Lorenz gauge
+  * Dolan, Kavanagh, Wardell | Gravitational Perturbations of Rotating Black Holes in Lorenz Gauge | Physical Review Letters 128 151101 2022 | 10.1103/physrevlett.128.151101
+[18] Aksteiner Andersson Backdahl New identities for linearized gravity on the Kerr spacetime
+  * Aksteiner, Andersson, Bäckdahl | New identities for linearized gravity on the Kerr spacetime | Physical Review D 99 044043 2019 | 10.1103/physrevd.99.044043
+[19] Detweiler Black holes and gravitational waves I Circular orbits about a rotating hole 1978
+  * Detweiler | Black holes and gravitational waves. I - Circular orbits about a rotating hole | The Astrophysical Journal 225 687 1978 | 10.1086/156529
+[20] Poisson Gravitational radiation from a particle in circular orbit around a black hole I Analytical results for the nonrotating case
+  * Poisson | Gravitational radiation from a particle in circular orbit around a black hole. I. Analytical results for the n | Physical Review D 47 1497-1510 1993 | 10.1103/physrevd.47.1497
+[21] Cutler Kennefick Poisson Gravitational radiation reaction for bound motion around a Schwarzschild black hole
+  * Cutler, Kennefick, Poisson | Gravitational radiation reaction for bound motion around a Schwarzschild black hole | Physical Review D 50 3816-3835 1994 | 10.1103/physrevd.50.3816
+[22] Mano Suzuki Takasugi Analytic solutions of the Teukolsky equation and their low frequency expansions
+  * Mano, Suzuki, Takasugi | Analytic Solutions of the Teukolsky Equation and Their Low Frequency Expansions | Progress of Theoretical Physics 95 1079-1096 1996 | 10.1143/ptp.95.1079
+[23] Tagoshi Sasaki Post-Newtonian expansion of gravitational waves from a particle in circular orbit around a Schwarzschild black hole
+[24] Galtsov Radiation reaction in the Kerr gravitational field 1982
+  * Gal'tsov | Radiation reaction in the Kerr gravitational field | Journal of Physics A: Mathematical and General 15 3737-3749 1982 | 10.1088/0305-4470/15/12/025
+[25] Hartle Tidal friction in slowly rotating black holes 1973
+  * Hartle | Tidal Friction in Slowly Rotating Black Holes | Physical Review D 8 1010-1024 1973 | 10.1103/physrevd.8.1010
+[26] Hartle Tidal shapes and shifts on rotating black holes 1974
+  * Hartle | Tidal shapes and shifts on rotating black holes | Physical Review D 9 2749-2759 1974 | 10.1103/physrevd.9.2749
+[27] Poisson Absorption of mass and angular momentum by a black hole: time-domain formalisms for gravitational perturbations
+  * Poisson | Absorption of mass and angular momentum by a black hole: Time-domain formalisms for gravitational perturbation | Physical Review D 70 084044 2004 | 10.1103/physrevd.70.084044
+[28] Poisson Vlasov Geometry and dynamics of a tidally deformed black hole
+  * Poisson, Vlasov | Geometry and dynamics of a tidally deformed black hole | Physical Review D 81 024029 2010 | 10.1103/physrevd.81.024029
+[29] O'Sullivan Hughes Strong-field tidal distortions of rotating black holes: Formalism and results for circular, equatorial orbits
+[30] Tagoshi Mano Takasugi Post-Newtonian expansion of gravitational waves from a particle in circular orbits around a rotating black hole: effects of black hole absorption
+  * Tagoshi, Mano, Takasugi | Post-Newtonian Expansion of Gravitational Waves from a Particle in Circular Orbits around a Rotating Black Hol | Symposium - International Astronomical Union 183 163-163 1999 | 10.1017/s0074180900132437
+[31] Chatziioannou Poisson Yunes Tidal heating and torquing of a Kerr black hole to next-to-leading order in the tidal coupling
+  * Chatziioannou, Poisson, Yunes | Tidal heating and torquing of a Kerr black hole to next-to-leading order in the tidal coupling | Physical Review D 87 044022 2013 | 10.1103/physrevd.87.044022
+[32] Hinderer Tidal Love numbers of neutron stars 2008
+  * Hinderer | Tidal Love Numbers of Neutron Stars | The Astrophysical Journal 677 1216-1220 2008 | 10.1086/533487
+[33] Damour Nagar Relativistic tidal properties of neutron stars 2009
+  * Damour, Nagar | Relativistic tidal properties of neutron stars | Physical Review D 80 084035 2009 | 10.1103/physrevd.80.084035
+[34] Binnington Poisson Relativistic theory of tidal Love numbers 2009
+[35] Fang Lovelace Tidal coupling of a Schwarzschild black hole and circularly orbiting moon
+  * Fang, Lovelace | Tidal coupling of a Schwarzschild black hole and circularly orbiting moon | Physical Review D 72 124016 2005 | 10.1103/physrevd.72.124016
+[36] Kol Smolkin Black hole stereotyping: induced gravito-static polarization
+  * Kol, Smolkin | Black hole stereotyping: induced gravito-static polarization | Journal of High Energy Physics 2012 10 2012 | 10.1007/jhep02(2012)010
+[37] Gurlebeck No-hair theorem for black holes in astrophysical environments
+[38] Le Tiec Casals Spinning black holes fall in Love
+  * Le Tiec, Casals | Spinning Black Holes Fall in Love | Physical Review Letters 126 131102 2021 | 10.1103/physrevlett.126.131102
+[39] Le Tiec Casals Franzin Tidal Love numbers of Kerr black holes
+  * Le Tiec, Casals, Franzin | Tidal Love numbers of Kerr black holes | Physical Review D 103 084021 2021 | 10.1103/physrevd.103.084021
+[40] Chia Tidal deformation and dissipation of rotating black holes
+  * Chia | Tidal deformation and dissipation of rotating black holes | Physical Review D 104 024013 2021 | 10.1103/physrevd.104.024013
+[41] Charalambous Dubovsky Ivanov On the vanishing of Love numbers for Kerr black holes
+  * Charalambous, Dubovsky, Ivanov | On the vanishing of Love numbers for Kerr black holes | Journal of High Energy Physics 2021 38 2021 | 10.1007/jhep05(2021)038
+[42] Charalambous Dubovsky Ivanov Hidden symmetry of vanishing Love numbers
+  * Charalambous, Dubovsky, Ivanov | Hidden Symmetry of Vanishing Love Numbers | Physical Review Letters 127 101101 2021 | 10.1103/physrevlett.127.101101
+[43] Hui Joyce Penco Santoni Solomon Static response and Love numbers of Schwarzschild black holes
+  * Hui, Joyce, Penco, Santoni, Solomon | Static response and Love numbers of Schwarzschild black holes | Journal of Cosmology and Astroparticle Physics 2021 052 2021 | 10.1088/1475-7516/2021/04/052
+[44] Hui Joyce Penco Santoni Solomon Ladder symmetries of black holes. Implications for Love numbers and no-hair theorems
+  * Hui, Joyce, Penco, Santoni, Solomon | Ladder symmetries of black holes. Implications for love numbers and no-hair theorems | Journal of Cosmology and Astroparticle Physics 2022 032 2022 | 10.1088/1475-7516/2022/01/032
+[45] Ori Inner structure of a charged black hole: an exact mass-inflation solution 1991
+  * Ori | Inner structure of a charged black hole: An exact mass-inflation solution | Physical Review Letters 67 789-792 1991 | 10.1103/physrevlett.67.789
+[46] Dafermos The interior of charged black holes and the problem of uniqueness in general relativity
+  * Dafermos | The interior of charged black holes and the problem of uniqueness in general relativity | Communications on Pure and Applied Mathematics 58 445-504 2005 | 10.1002/cpa.20071
+[47] Thorne Hartle Laws of motion and precession for black holes and other bodies 1985
+  * Thorne, Hartle | Laws of motion and precession for black holes and other bodies | Physical Review D 31 1815-1837 1985 | 10.1103/physrevd.31.1815
+[48] Landry Poisson Tidal deformation of a slowly rotating material body. External metric
+  * Landry, Poisson | Tidal deformation of a slowly rotating material body: External metric | Physical Review D 91 104018 2015 | 10.1103/physrevd.91.104018
+[49] Pani Gualtieri Maselli Ferrari Tidal deformations of a spinning compact object
+  * Pani, Gualtieri, Maselli, Ferrari | Tidal deformations of a spinning compact object | Physical Review D 92 024010 2015 | 10.1103/physrevd.92.024010
+[50] Poisson Compact body in a tidal environment: New types of relativistic Love numbers, and a post-Newtonian operational definition for tidally induced multipole moments
+  * Poisson | Compact body in a tidal environment: New types of relativistic Love numbers, and a post-Newtonian operational  | Physical Review D 103 064023 2021 | 10.1103/physrevd.103.064023
+[51] Loutrel Ripley Giorgi Pretorius Second-order perturbations of Kerr black holes: Formalism and reconstruction of the first-order metric
+  * Loutrel, Ripley, Giorgi, Pretorius | Second-order perturbations of Kerr black holes: Formalism and reconstruction of the first-order metric | Physical Review D 103 104017 2021 | 10.1103/physrevd.103.104017
+[52] Taylor Poisson Nonrotating black hole in a post-Newtonian tidal environment
+  * Taylor, Poisson | Nonrotating black hole in a post-Newtonian tidal environment | Physical Review D 78 084016 2008 | 10.1103/physrevd.78.084016
+[53] Ivanov Zhou Vanishing of black hole tidal Love numbers from scattering amplitudes
+  * Ivanov, Zhou | Vanishing of Black Hole Tidal Love Numbers from Scattering Amplitudes | Physical Review Letters 130 091403 2023 | 10.1103/physrevlett.130.091403
+[54] Hollands Toomani On the radiation gauge for spin-1 perturbations in Kerr-Newman spacetime
+  * Hollands, Toomani | On the radiation gauge for spin-1 perturbations in Kerr–Newman spacetime | Classical and Quantum Gravity 38 025013 2020 | 10.1088/1361-6382/abc36f
+[55] Fujita Gravitational waves from a particle in circular orbits around a Schwarzschild black hole to the 22nd post-Newtonian order
+  * Fujita | Gravitational Waves from a Particle in Circular Orbits around a Schwarzschild Black Hole to the 22nd Post-Newt | Progress of Theoretical Physics 128 971-992 2012 | 10.1143/ptp.128.971
+[56] Shah Friedman Keidl Extreme-mass-ratio inspiral corrections to the angular velocity and redshift factor of a mass in circular orbit about a Kerr black hole
+  * Shah, Friedman, Keidl | Extreme-mass-ratio inspiral corrections to the angular velocity and redshift factor of a mass in circular orbi | Physical Review D 86 084059 2012 | 10.1103/physrevd.86.084059
+[57] Vega Poisson Massey Intrinsic and extrinsic geometries of a tidally deformed black hole
+  * Vega, Poisson, Massey | Intrinsic and extrinsic geometries of a tidally deformed black hole | Classical and Quantum Gravity 28 175006 2011 | 10.1088/0264-9381/28/17/175006
+[58] Geroch Multipole moments. II. Curved space 1970
+  * Geroch | Multipole Moments. II. Curved Space | Journal of Mathematical Physics 11 2580-2588 1970 | 10.1063/1.1665427
+[59] Hansen Multipole moments of stationary space-times 1974
+  * Hansen | Multipole moments of stationary space-times | Journal of Mathematical Physics 15 46-52 1974 | 10.1063/1.1666501
+[60] Finn Thorne Gravitational waves from a compact star in a circular, inspiral orbit, in the equatorial plane of a massive, spinning black hole, as observed by LISA
+  * Finn, Thorne | Gravitational waves from a compact star in a circular, inspiral orbit, in the equatorial plane of a massive, s | Physical Review D 62 124021 2000 | 10.1103/physrevd.62.124021
