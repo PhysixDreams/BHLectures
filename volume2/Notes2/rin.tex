@@ -24,7 +24,7 @@ We then establish the first properties of the spectrum: its location, its symmet
 Section~\ref{s:rin:Leaver} presents Leaver's method: the series expansion of the horizon-regular solution, the three-term recurrence relation obeyed by its coefficients, the criterion that characterizes the quasinormal frequencies --- which we prove thanks to the results of Sec.~\ref{s:rin:def}, up to a classical theorem on the asymptotic behaviour of the solutions of recurrence relations ---, and the spectrum so obtained, for the gravitational, electromagnetic and scalar perturbations.
 Section~\ref{s:rin:eikonal} is devoted to the eikonal limit $\ell\to+\infty$, in which the quasinormal frequencies are determined by the spherical photon orbits of the Kerr spacetime: their real parts by the frequencies of the latitudinal oscillations and of the precession of these orbits, their imaginary parts by the Lyapunov exponent that measures their instability.
 Section~\ref{s:rin:extremal} deals with the limit $a\to m$, in which an infinite number of quasinormal frequencies accumulate at the threshold frequency of superradiance: the frequencies of these zero-damped modes are obtained by matching, in the radial equation, a near-horizon region and a far region.
-Section~\ref{s:rin:excitation} deals with the excitation of the modes: the Green function of the Teukolsky equation, the excitation factors and their expression as the inverse of a regularized norm of the modes, the mirror modes, the mixing of the spherical harmonics and the role of the overtones, with a numerical experiment in which the amplitudes of the modes are predicted from the initial data. Section~\ref{s:rin:nonlinear} is devoted to the nonlinear effects: the quadratic quasinormal modes, which are defined and computed in a scalar model with a quadratic nonlinearity and tested on a numerical solution, the gravitational results being stated; the absorption of the perturbation by the black hole and its consequences; and the nonlinear tails. The last section, which is being written, will deal with black-hole spectroscopy.
+Section~\ref{s:rin:excitation} deals with the excitation of the modes: the Green function of the Teukolsky equation, the excitation factors and their expression as the inverse of a regularized norm of the modes, the mirror modes, the mixing of the spherical harmonics and the role of the overtones, with a numerical experiment in which the amplitudes of the modes are predicted from the initial data. Section~\ref{s:rin:nonlinear} is devoted to the nonlinear effects: the quadratic quasinormal modes, which are defined and computed in a scalar model with a quadratic nonlinearity and tested on a numerical solution, the gravitational results being stated; the absorption of the perturbation by the black hole and its consequences; and the nonlinear tails. Finally, Sec.~\ref{s:rin:spectroscopy} is devoted to black-hole spectroscopy: the determination of the mass and of the spin of a black hole from the frequency and the damping time of one mode, the test of the Kerr hypothesis that a second mode provides, the statistical and systematic errors that limit these measurements --- with a quantitative analysis of the role of the overtones and of the choice of the starting time, illustrated on the numerical black hole of Sec.~\ref{s:rin:excitation} --- and the state of the observations.
 
 \begin{notation}
 We use the notations of Chap.~\ref{s:teu}. The Kerr black hole has the mass parameter $m$ and the spin parameter $a$, with $0\leq a<m$; $\Delta = r^2 - 2mr + a^2 = (r-r_+)(r-r_-)$, $r_\pm = m\pm ( m^2-a^2 )^{1/2}$; $\Omega_{\Hor} = a/(2mr_+)$ and $\kappa = (r_+-r_-)/(4mr_+)$ are the angular velocity and the surface gravity of the event horizon $\Hor$.
@@ -3466,6 +3466,759 @@ In Sec.~\ref{s:rin:nl_tails}, $\chi$ is a multipole of a field on the Minkowski 
 $\chi^{(1)}_\infty$ the first-order waveform at infinity, $R^{\rm in}_0$ and $c_{0\ell}$ the static solution of Chap.~\ref{s:qnm} and its leading coefficient, $\mathsf{c}_0$, $\mathsf{c}_1$ the constants of a fit and $t_{\rm d}$ a delay.
 \end{notation}
 
+\section{Black-hole spectroscopy} \label{s:rin:spectroscopy}
+
+The quasinormal frequencies of a Kerr black hole depend only on its mass and on its angular momentum. Measuring one of them in the ringdown of a newly formed black hole therefore amounts to weighing the black hole and to measuring its spin; measuring a second one provides a test of the hypothesis that the object is a Kerr black hole.
+The idea goes back to Detweiler \cite{Detwe80b}; it was turned into a quantitative programme by Echeverria \cite{Echev89} and Finn \cite{Finn92}, who estimated the accuracy with which the mass and the spin can be deduced from the fundamental mode, and by Dreyer et al. \cite{DreyeKKFGL04}, who formulated the test based on two modes and gave the programme its name, by analogy with the identification of the atoms by their spectral lines.
+In this section, we first make the principle precise (Sec.~\ref{s:rin:spec_principle}) and study the map between the frequency and the damping time of a mode and the parameters of the black hole (Sec.~\ref{s:rin:spec_inversion}), then the test that a second mode provides (Sec.~\ref{s:rin:spec_test}).
+The next three subsections deal with the precision of such measurements: the statistical errors due to the noise of the detector, for one mode (Sec.~\ref{s:rin:spec_noise}) and for several modes (Sec.~\ref{s:rin:spec_modes}), and the systematic errors due to the components of the signal that are not modelled, which govern the choice of the time at which the analysis starts and the role of the overtones (Sec.~\ref{s:rin:spec_overtones}).
+The whole procedure is then applied to the numerical black hole of Sec.~\ref{s:rin:exc_experiment} (Sec.~\ref{s:rin:spec_experiment}), and we end with the state of the observations (Sec.~\ref{s:rin:spec_observations}).
+
+
+\subsection{Principle} \label{s:rin:spec_principle}
+
+\paragraph{A two-parameter spectrum.}
+According to the no-hair theorem (\ISec{s:sta:no-hair}), and under the hypotheses recalled there, a stationary black hole in vacuum is a Kerr black hole: it is entirely characterized by the two parameters $(m,a)$. The electric charge, which would be a third parameter, is expected to be negligible for the astrophysical black holes, and we ignore it here.
+On the other hand, we have seen in this chapter and in the preceding ones that a perturbed Kerr black hole returns to equilibrium, and that the field observed at a fixed position, once the direct signal of the perturbation has passed, is a superposition of quasinormal modes (Sec.~\ref{s:rin:excitation}), followed by a tail.
+The frequencies of these modes are those of the black hole towards which the system settles down: \emph{in general relativity, all the frequencies and all the damping times that can be extracted from the ringdown of a black hole are functions of two numbers only}. Moreover, these functions have a simple structure, due to the absence of any scale in the vacuum Einstein equation.
+
+\begin{tprop}{scaling of the quasinormal frequencies}{rin:spec_scaling}
+Let $0\leq a<m$ and $\lambda_{\rm s}>0$. The pair $(\omega,A)$ is a quasinormal pair of the Kerr black hole of parameters $(m,a)$, for the spin weight $s$ and the azimuthal number $\mm$, iff $( \omega/\lambda_{\rm s}, A )$ is a quasinormal pair of the Kerr black hole of parameters $( \lambda_{\rm s}m, \lambda_{\rm s}a )$ for the same $s$ and $\mm$.
+\end{tprop}
+\begin{proof}
+Let us mark with a prime the quantities relative to the second black hole: $m' = \lambda_{\rm s}m$, $a' = \lambda_{\rm s}a$, $\omega' = \omega/\lambda_{\rm s}$, and let $r' = \lambda_{\rm s}r$.
+The angular equation (\ref{e:teu:angular_x}) involves $a$ and $\omega$ only through $c = a\omega = a'\omega'$: the two black holes have the same angular eigenvalues $A$ and eigenfunctions, and the same separation constant $\lambda = A - 2a\mm\omega + a^2\omega^2$.
+In the radial equation (\ref{e:teu:radial}), $\Delta' = r'^2 - 2m'r' + a'^2 = \lambda_{\rm s}^2\Delta$, $K' = ( r'^2+a'^2 ) \omega' - a'\mm = \lambda_{\rm s}K$, $( r'-m' ) K' = \lambda_{\rm s}^2 ( r-m ) K$, $\omega'r' = \omega r$ and $\Delta'^{-s} \, \D/\D r' ( \Delta'^{s+1} \, \D/\D r' ) = \Delta^{-s} \, \D/\D r ( \Delta^{s+1} \, \D/\D r )$:
+if $R(r)$ is a solution for $(m,a,\omega,\lambda)$, then $R'(r') := R( r'/\lambda_{\rm s} )$ is a solution for $(m',a',\omega',\lambda)$, and conversely; this holds for the complex values of $r$ as well, the domain $\mathscr{O}$ of Sec.~\ref{s:rin:recessive} being mapped onto the corresponding domain of the second black hole, and $\omega'$ belongs to the cut plane $\mathscr{D}$ iff $\omega$ does.
+The quantity $q = ( 2mr_+\omega - a\mm )/( r_+-r_- )$ is the same for the two black holes, since $r'_\pm = \lambda_{\rm s}r_\pm$; hence $( r'-r'_+ )^{s+\mathrm{i}q} R' = \lambda_{\rm s}^{s+\mathrm{i}q} ( r-r_+ )^{s+\mathrm{i}q} R$, and $R'$ is horizon-regular iff $R$ is (Definition~\ref{d:rin:hor_regular}).
+Finally, $\mathrm{e}^{-\mathrm{i}\omega'r'} r'^{-2\mathrm{i}m'\omega'} R' = \lambda_{\rm s}^{-2\mathrm{i}m\omega} \, \mathrm{e}^{-\mathrm{i}\omega r} r^{-2\mathrm{i}m\omega} R$, and the half-lines of the complex $r$-plane are mapped onto half-lines of the same directions, the set $\mathsf{I}(\omega)$ of the admissible directions depending only on the argument of $\omega$:
+by the characterization of the outgoing solution given in point~1 of Property~\ref{p:rin:up}, $R'$ is a multiple of $R^{\rm up}_{\omega'}$ iff $R$ is a multiple of $R^{\rm up}_\omega$. The four conditions of Definition~\ref{d:rin:QNM} are thus equivalent for the two black holes.
+\end{proof}
+
+Hence, for each mode, the product $m\,\omega$ depends only on the dimensionless spin parameter
+\[
+    \bar{a} := \frac{a}{m} \in [0,1)
+\]
+(the notation is that of \VolI; since $a$ is real, there is no risk of confusion with a complex conjugate). For a mode labelled by $(\ell,\mm,n)$ as in Sec.~\ref{s:rin:spectrum}, i.e. by continuity from the Schwarzschild black hole, and of positive real part, we write
+\be \label{e:rin:spec_FQ}
+    \encadre{ m \, \omega_{\ell\mm n} = F_{\ell\mm n}(\bar{a}) \left[ 1 - \frac{\mathrm{i}}{2 \, Q_{\ell\mm n}(\bar{a})} \right] } ,
+\ee
+which defines two real functions of $\bar{a}$: the dimensionless frequency $F_{\ell\mm n} = m\,\mathrm{Re}\,\omega_{\ell\mm n}$ and the \defin{quality factor}\index{quality factor} $Q_{\ell\mm n} = \mathrm{Re}\,\omega_{\ell\mm n}/( 2 | \mathrm{Im}\,\omega_{\ell\mm n} | )$, already met in Sec.~\ref{s:rin:spectrum}.
+The observable quantities are the \defin{frequency} $f$, the \defin{damping time} $\tau$ and the damping rate $\gamma$ of the mode:
+\be \label{e:rin:spec_f_tau}
+    \encadre{ \omega = 2\pi f - \frac{\mathrm{i}}{\tau} , \qquad f = \frac{F(\bar{a})}{2\pi m} , \qquad \tau = \frac{1}{\gamma} = \frac{2m \, Q(\bar{a})}{F(\bar{a})} , \qquad Q = \pi f \tau } ,
+\ee
+where we have dropped the indices of the mode. The quality factor is, up to the factor $\pi$, the number of oscillations performed during one damping time; it is a pure number, which depends on $\bar{a}$ but not on $m$.
+For a black hole of mass $M$, $m = GM/c^3 = 4.9255\;\mu{\rm s}\times( M/M_\odot )$, so that
+\be \label{e:rin:spec_units}
+    f = 32.31\;{\rm kHz} \ F(\bar{a}) \left( \frac{M_\odot}{M} \right) , \qquad \tau = 9.851\;\mu{\rm s} \ \frac{Q(\bar{a})}{F(\bar{a})} \left( \frac{M}{M_\odot} \right) .
+\ee
+
+\paragraph{The observed signal.}
+A gravitational-wave detector records a real function of time, which is a linear combination of the two polarizations of the wave, with coefficients that depend on the position of the source in the sky (Chap.~\fwdref{s:bon}{11}).
+During the ringdown, each quasinormal mode contributes to it a damped sinusoid, so that the signal is of the form
+\be \label{e:rin:spec_signal}
+    h(t) = \sum_k \mathrm{Re} \left[ \mathcal{A}_k \, \mathrm{e}^{-\mathrm{i}\omega_k ( t-t_0 )} \right] = \sum_k | \mathcal{A}_k | \, \mathrm{e}^{-( t-t_0 )/\tau_k} \cos\left[ 2\pi f_k ( t-t_0 ) + \varphi_k \right] \qquad ( t\geq t_0 ) ,
+\ee
+where $t_0$ is a reference time, the sum runs over the modes that are significantly excited, and $\mathcal{A}_k = | \mathcal{A}_k | \, \mathrm{e}^{-\mathrm{i}\varphi_k}$ is a complex amplitude, which depends on the process that perturbed the black hole (through the excitation coefficients of Sec.~\ref{s:rin:exc_factors}), on the direction of observation and on the detector.
+By the mirror symmetry (Property~\ref{p:rin:properties}), the mode $(\ell,\mm,n)$ and the mode of frequency $-\overline{\omega_{\ell\mm n}}$ of the azimuthal number $-\mm$ contribute terms of the same form, with the same $f$ and $\tau$: in the real signal (\ref{e:rin:spec_signal}), we may restrict ourselves to the frequencies of positive real part, and the modes are labelled by $(\ell,\mm,n)$, with $\mm>0$ for those that rotate in the same direction as the black hole and $\mm<0$ for those that rotate in the opposite direction
+(the latter are the mirror modes of Sec.~\ref{s:rin:exc_mirror}, when one considers a given azimuthal dependence $\mathrm{e}^{\mathrm{i}\mm\ph}$ of the field). In the ringdown that follows the merger of two black holes, the dominant term is the mode $(2,2,0)$ (Sec.~\ref{s:rin:exc_mirror}); the corresponding numbers have been given in (\ref{e:rin:f_tau}).
+
+Two remarks are in order. First, if the source is at a cosmological distance, all the time intervals measured by the observer are stretched by the factor $1+z$, where $z$ is the redshift of the source: the observed frequencies are $f/(1+z)$ and the observed damping times $(1+z)\tau$.
+The quality factors are not affected, and, by (\ref{e:rin:spec_f_tau}), the observed spectrum is exactly that of a Kerr black hole of the same $\bar{a}$ and of mass $(1+z)M$: \emph{the ringdown gives access to the spin parameter $\bar{a}$ and to the redshifted mass $(1+z)M$}, also called the mass in the frame of the detector, and all the tests discussed below are insensitive to $z$.
+Second, the decomposition (\ref{e:rin:spec_signal}) is valid only after some time: at early times, the signal also contains the direct, or prompt, response (Sec.~\ref{s:rin:exc_factors}), which is not a sum of modes, an increasing number of overtones, and, for a merger, the nonlinear contributions of Sec.~\ref{s:rin:nonlinear}; at late times, the tail. The time $t_0$ from which the model (\ref{e:rin:spec_signal}), truncated to a few terms, is used, is a parameter of the analysis; its choice is the main difficulty of the subject and will be discussed in Sec.~\ref{s:rin:spec_overtones}.
+
+
+\subsection{From a frequency and a damping time to the mass and the spin} \label{s:rin:spec_inversion}
+
+Assume that one damped sinusoid has been measured in the ringdown, with the frequency $f$ and the damping time $\tau$, and that the mode to which it belongs has been identified. By (\ref{e:rin:spec_f_tau}), the product $\pi f\tau$ gives $Q(\bar{a})$, hence $\bar{a}$ if the function $Q$ can be inverted, and then $f$ gives $m$.
+
+\begin{tprop}{mass and spin from one mode}{rin:spec_inversion}
+Consider a mode whose functions $F$ and $Q$ are continuously differentiable on an interval $\mathsf{J}\subset[0,1)$, with $F>0$ and $Q'\neq 0$ on $\mathsf{J}$ (a prime denotes the derivative with respect to $\bar{a}$).
+Then the map $( m, \bar{a} )\mapsto( f, \tau )$ defined by (\ref{e:rin:spec_f_tau}) is a diffeomorphism from $(0,+\infty)\times\mathsf{J}$ onto its image; its inverse is
+\be \label{e:rin:spec_inverse}
+    \encadre{ \bar{a} = Q^{-1}( \pi f \tau ) , \qquad m = \frac{F(\bar{a})}{2\pi f} } ,
+\ee
+and small variations of the four quantities are related by
+\be \label{e:rin:spec_errors}
+    \encadre{ \delta\bar{a} = \frac{Q}{Q'} \left( \frac{\delta f}{f} + \frac{\delta\tau}{\tau} \right) , \qquad \frac{\delta m}{m} = \frac{F' Q}{F Q'} \left( \frac{\delta f}{f} + \frac{\delta\tau}{\tau} \right) - \frac{\delta f}{f} } .
+\ee
+\end{tprop}
+\begin{proof}
+Since $Q'$ is continuous and does not vanish on the interval $\mathsf{J}$, $Q$ is strictly monotonic and is a diffeomorphism from $\mathsf{J}$ onto the interval $Q(\mathsf{J})$. If $(f,\tau)$ is the image of $(m,\bar{a})$, then $\pi f\tau = Q(\bar{a})$ and $2\pi f m = F(\bar{a})$, which gives (\ref{e:rin:spec_inverse}) and shows that the map is injective; (\ref{e:rin:spec_inverse}) defines a continuously differentiable inverse on the image, which is the open set of the $(f,\tau)$ such that $\pi f\tau\in Q(\mathsf{J})$ if $\mathsf{J}$ is open.
+Taking the logarithmic differentials of $Q(\bar{a}) = \pi f\tau$ and of $m = F(\bar{a})/(2\pi f)$, we get $( Q'/Q ) \, \delta\bar{a} = \delta f/f + \delta\tau/\tau$ and $\delta m/m = ( F'/F ) \, \delta\bar{a} - \delta f/f$, i.e. (\ref{e:rin:spec_errors}).
+\end{proof}
+
+\begin{table}
+\centerline{\small
+\begin{tabular}{|c|cc|cc|cc|}
+\hline
+$\bar{a}$ & $F_{220}$ & $Q_{220}$ & $F'_{220}/F_{220}$ & $Q'_{220}/Q_{220}$ & $\varrho\,\sigma_{\bar{a}}$ & $\varrho\,\sigma_m/m$ \\
+\hline
+\tabinput{gen/rin_spec_table.tex}\end{tabular}}
+\caption[]{\label{t:rin:spec} \small
+The mode $(2,2,0)$ of the gravitational perturbations as a function of $\bar{a} = a/m$: dimensionless frequency $F$ and quality factor $Q$ [Eq.~(\ref{e:rin:spec_FQ})], their logarithmic derivatives with respect to $\bar{a}$, and standard deviations of $\bar{a}$ and $m$ deduced from this mode alone, multiplied by the signal-to-noise ratio $\varrho$ [Eq.~(\ref{e:rin:spec_sigma_am}) of Sec.~\ref{s:rin:spec_noise}].}
+\end{table}
+
+\begin{figure}
+\centerline{
+\begin{tikzpicture}
+\begin{scope}[xscale=5.6, yscale=3.3]
+\draw[->] (0,0.2) -- (1.07,0.2);
+\node at (1.075,0.115) {$\bar{a}$};
+\draw[->] (0,0.2) -- (0,1.95) node[above] {$F$};
+\foreach \x in {0,0.2,0.4,0.6,0.8,1.0} {\draw (\x,0.2) -- (\x,0.175) node[below] {\small $\x$};}
+\foreach \y in {0.4,0.8,1.2,1.6} {\draw (0,\y) -- (-0.015,\y) node[left] {\small $\y$};}
+\input{gen/rin_spec_figF}
+\node[right, green!50!black] at (0.99,1.78) {\footnotesize $(4,4,0)$};
+\node[right, blue] at (0.99,1.33) {\footnotesize $(3,3,0)$};
+\node[right, red] at (0.99,0.89) {\footnotesize $(2,2,0)$};
+\node[right, orange!90!black] at (0.99,0.59) {\footnotesize $(2,1,0)$};
+\node[right] at (0.99,0.44) {\footnotesize $(2,0,0)$};
+\node[right] at (0.99,0.30) {\footnotesize $(2,-2,0)$};
+\end{scope}
+\begin{scope}[xshift=8.3cm, xscale=5.6, yscale=3.1]
+\draw[->] (0,-0.32) -- (1.07,-0.32);
+\node at (1.075,-0.41) {$\bar{a}$};
+\draw[->] (0,-0.32) -- (0,1.60) node[above] {$Q$};
+\foreach \x in {0,0.2,0.4,0.6,0.8,1.0} {\draw (\x,-0.32) -- (\x,-0.345) node[below] {\small $\x$};}
+\foreach \y/\l in {-0.301/0.5,0/1,0.301/2,0.699/5,1.0/10,1.301/20} {\draw (0,\y) -- (-0.015,\y) node[left] {\small $\l$};}
+\input{gen/rin_spec_figQ}
+\node[right, green!50!black] at (0.99,1.50) {\footnotesize $(4,4,0)$};
+\node[right, blue] at (0.99,1.35) {\footnotesize $(3,3,0)$};
+\node[right, red] at (0.99,1.17) {\footnotesize $(2,2,0)$};
+\node[right, orange!90!black] at (0.99,0.82) {\footnotesize $(2,1,0)$};
+\node[right, red] at (0.99,0.67) {\footnotesize $(2,2,1)$};
+\node[right] at (0.99,0.46) {\footnotesize $(2,0,0)$};
+\node[right] at (0.99,0.22) {\footnotesize $(2,-2,0)$};
+\end{scope}
+\end{tikzpicture}}
+\caption[]{\label{f:rin:spec_FQ} \small
+Dimensionless frequency $F$ (left) and quality factor $Q$ (right, logarithmic scale) of several quasinormal modes $(\ell,\mm,n)$ of the gravitational perturbations as functions of $\bar{a} = a/m$:
+$(2,2,0)$ (thick red), its first overtone $(2,2,1)$ (dashed red), $(3,3,0)$ (blue), $(4,4,0)$ (green), $(2,1,0)$ (orange), $(2,0,0)$ (thin black) and $(2,-2,0)$ (dotted). In the left panel, the curve of the overtone $(2,2,1)$ lies just below that of $(2,2,0)$.}
+\end{figure}
+
+\paragraph{The functions $F$ and $Q$.}
+Whether the hypothesis $Q'\neq 0$ holds must be examined on the spectrum computed in Sec.~\ref{s:rin:Leaver}. The functions $F$ and $Q$ of the mode $(2,2,0)$ are given in Table~\ref{t:rin:spec} and those of several modes are plotted in Fig.~\ref{f:rin:spec_FQ}.
+On the grid $\bar{a} = 0, 0.01, \ldots, 0.99$ (Sec.~\ref{s:rin:computer}), we find that $Q$ increases with $\bar{a}$ for the modes $(2,2,n)$ with $n\leq 2$, $(3,3,0)$, $(4,4,0)$, $(3,2,0)$, $(2,1,0)$ and $(2,0,0)$:
+\emph{for these modes, and in particular for the dominant mode $(2,2,0)$, the measurement of $(f,\tau)$ determines $(m,\bar{a})$ without ambiguity}. For the mode $(2,2,0)$, $Q$ increases from $2.100$ for the Schwarzschild black hole to infinity for $\bar{a}\to 1$, where the mode is a zero-damped mode and $Q\simeq 1/(m\kappa)$ (Sec.~\ref{s:rin:extremal}).
+For the counter-rotating mode $(2,-2,0)$, $Q$ decreases, from $2.100$ to $1.659$ only for $\bar{a} = 0.99$; and for the mode $(2,-1,0)$, $Q$ is not monotonic: it decreases from $2.100$ to a minimum $1.992$, reached for $\bar{a} = 0.594$, and increases again to $2.058$ for $\bar{a} = 0.99$, so that a value of $Q$ in this range corresponds to two values of $\bar{a}$.
+More generally, the modes whose quality factor depends weakly on the rotation are of little use for measuring the spin, as shown by the factor $Q/Q'$ in (\ref{e:rin:spec_errors}).
+
+For the mode $(2,2,0)$, the two formulas (\ref{e:rin:spec_errors}) have instructive consequences.
+\begin{itemize}
+\item The relative errors $\delta f/f$ and $\delta\tau/\tau$ enter $\delta\bar{a}$ with the same weight $Q/Q'$, which is of order unity for moderate spins --- $2.79$ for $\bar{a}=0$, $0.77$ for $\bar{a} = 0.7$ --- and small for rapidly rotating black holes ($0.23$ for $\bar{a} = 0.9$, $0.043$ for $\bar{a} = 0.98$), for which $Q$ varies rapidly:
+\emph{the spin of a slowly rotating black hole is poorly determined by its ringdown, that of a rapidly rotating one is well determined}. We shall see in Sec.~\ref{s:rin:spec_noise} that the damping time is measured much less accurately than the frequency: in practice, the error on $\bar{a}$ is that on $\tau$, multiplied by $Q/Q'$.
+\item In the expression of $\delta m/m$, the coefficient $F'Q/(FQ')$ is $0.94$ for $\bar{a}=0$, $0.64$ for $\bar{a} = 0.7$ and $0.40$ for $\bar{a} = 0.9$. The error on $\tau$ thus also dominates that on the mass, and the errors on $m$ and $\bar{a}$ are strongly correlated: along the curve of the plane $(\bar{a},m)$ on which $f$ takes the measured value, $\delta m/m = ( F'/F ) \, \delta\bar{a}$.
+The combination $m/F(\bar{a})$ is known with the accuracy of the frequency, whereas $m$ and $\bar{a}$ separately are known with that of the damping time.
+\end{itemize}
+
+\paragraph{Fits.}
+In the literature, the functions $F$ and $Q$ are often replaced by analytic fits. The oldest ones, due to Echeverria \cite{Echev89}, concern the mode $(2,2,0)$:
+\be \label{e:rin:spec_Echeverria}
+    F_{220}\simeq 1 - 0.63 \, ( 1-\bar{a} )^{3/10} , \qquad Q_{220}\simeq 2 \, ( 1-\bar{a} )^{-9/20} , \qquad\mbox{whence}\qquad \bar{a}\simeq 1 - \left( \frac{2}{Q_{220}} \right) ^{20/9} .
+\ee
+Compared with the values of Sec.~\ref{s:rin:Leaver}, their maximal errors for $0\leq\bar{a}\leq 0.99$ are $5.5\%$ for $F$ and $9.7\%$ for $Q$; the inverse formula gives $\bar{a}$ within $0.03$ for $\bar{a}\geq 0.3$, but it is off by $0.10$ for the Schwarzschild black hole, where $Q$ is nearly stationary.
+Berti, Cardoso and Will \cite{BertiCW06} have given fits of the form $F = f_1 + f_2 ( 1-\bar{a} )^{f_3}$, $Q = q_1 + q_2 ( 1-\bar{a} )^{q_3}$ for a large number of modes; for the mode $(2,2,0)$,
+\be \label{e:rin:spec_BCW}
+    F_{220}\simeq 1.5251 - 1.1568 \, ( 1-\bar{a} )^{0.1292} , \qquad Q_{220}\simeq 0.7000 + 1.4187 \, ( 1-\bar{a} )^{-0.4990} .
+\ee
+For the eight modes that we have compared [$(2,2,n)$ with $n\leq 2$, $(3,3,0)$, $(4,4,0)$, $(2,1,0)$, $(2,0,0)$ and $(2,-2,0)$], we find maximal errors on $[0,0.99]$ between $0.4\%$ and $3.7\%$, equal to those quoted in Ref.~\cite{BertiCW06} --- $1.85\%$ and $0.88\%$ for (\ref{e:rin:spec_BCW}) --- except for $Q_{330}$ ($0.59\%$ instead of $0.42\%$).
+Such fits are convenient, but two warnings are necessary. Their accuracy, of the order of one per cent, is not sufficient for the analysis of the loudest signals now observed, for which the frequency of the dominant mode is measured at the per cent level (Sec.~\ref{s:rin:spec_observations}); and \emph{a fit that is accurate for a function may be poor for its derivative}:
+at $\bar{a}=0$, the fits (\ref{e:rin:spec_BCW}) give $Q/Q' = 2.99$ and $F'Q/(FQ') = 1.21$, the values quoted in Ref.~\cite{BertiCW06}, whereas the exact values are $2.79$ and $0.94$. Estimates of errors, which involve these derivatives through (\ref{e:rin:spec_errors}), should be based on the exact spectrum; the same remark applies to the interpolation of tables (in Table~\ref{t:rin:spec}, the derivatives are computed by finite differences of the solutions of Leaver's equations at neighbouring values of $\bar{a}$, Sec.~\ref{s:rin:computer}).
+
+\begin{texample}{inverting the mode $(2,2,0)$ of GW250114}{rin:spec_GW250114}
+For the loudest gravitational-wave signal observed to date, GW250114 (Sec.~\ref{s:rin:spec_observations}), one of the analyses of Ref.~\cite{LIGO26} gives, for the mode $(2,2,0)$ of the remnant, the frequency $f = 251.7^{+5.1}_{-5.0}\;{\rm Hz}$ and the damping time $\tau = 4.09^{+0.42}_{-0.38}\;{\rm ms}$ (the uncertainties delimit intervals of $90\%$ probability).
+Then $Q = \pi f\tau = 3.234$ and, from the function $Q_{220}$ of Table~\ref{t:rin:spec}, interpolated, $\bar{a} = 0.685$, where $F_{220} = 0.5261$; (\ref{e:rin:spec_inverse}) gives $m = F/(2\pi f) = 0.3327\;{\rm ms}$, i.e. a redshifted mass $(1+z)M = 67.5\,M_\odot$.
+At this value of $\bar{a}$, $Q/Q' = 0.81$ and $F'Q/(FQ') = 0.65$. With the relative uncertainties $2\%$ on $f$ and $10\%$ on $\tau$, the formulas (\ref{e:rin:spec_errors}), in which we simply add the two contributions, give $| \delta\bar{a} | \lesssim 0.10$ and $| \delta m |/m\lesssim 0.07$, i.e. about $5\,M_\odot$, almost entirely due to the damping time:
+\[
+    \bar{a} = 0.69\pm 0.10 , \qquad (1+z)M = ( 67.5\pm 5 )\,M_\odot .
+\]
+This is consistent with the values obtained in Ref.~\cite{LIGO25} from the analysis of the whole signal, including the inspiral: $\bar{a} = 0.68\pm 0.01$ and $(1+z)M = 68.4\,M_\odot$. This crude estimate, which ignores the correlations and the shape of the probability distributions, is not a substitute for the statistical analysis of the references; it shows the orders of magnitude and the logic of the measurement.
+\end{texample}
+
+
+\subsection{A second mode: the test of the Kerr spectrum} \label{s:rin:spec_test}
+
+\paragraph{The test.}
+Suppose now that two damped sinusoids have been measured, and that they have been assigned to two modes $k_0$ and $k_1$. The mode $k_0$ gives $(m,\bar{a})$ by (\ref{e:rin:spec_inverse}); the Kerr spectrum then \emph{predicts} the frequency and the damping time of the mode $k_1$, which can be compared with the measured ones.
+One usually expresses the result by the relative deviations $\delta f_{k_1}$ and $\delta\tau_{k_1}$ defined by
+\be \label{e:rin:spec_deviations}
+    \encadre{ f_{k_1} = \frac{F_{k_1}(\bar{a})}{2\pi m} \left( 1 + \delta f_{k_1} \right) , \qquad \tau_{k_1} = \frac{2m \, Q_{k_1}(\bar{a})}{F_{k_1}(\bar{a})} \left( 1 + \delta\tau_{k_1} \right) } ,
+\ee
+where $(m,\bar{a})$ are deduced from the other mode --- or, in practice, from a global fit in which $m$, $\bar{a}$, $\delta f_{k_1}$ and $\delta\tau_{k_1}$ are free parameters ---, and the hypothesis to be tested is $\delta f_{k_1} = \delta\tau_{k_1} = 0$.
+With $N$ modes, one has $2N$ measured numbers for two parameters, hence $2N-2$ independent tests. This is the \defin{test of the no-hair theorem}\index{no-hair theorem!test of the} by black-hole spectroscopy \cite{DreyeKKFGL04}.
+
+\begin{figure}
+\centerline{
+\begin{tikzpicture}[xscale=14, yscale=8]
+\draw[->] (0.3,0.68) -- (0.975,0.68) node[below] {$\bar{a}$};
+\draw[->] (0.3,0.68) -- (0.3,1.47) node[above] {$m/m_0$};
+\foreach \x in {0.3,0.4,0.5,0.6,0.7,0.8,0.9} {\draw (\x,0.68) -- (\x,0.67) node[below] {\small $\x$};}
+\foreach \y in {0.7,0.8,0.9,1.0,1.1,1.2,1.3,1.4} {\draw (0.3,\y) -- (0.294,\y) node[left] {\small $\y$};}
+\begin{scope}
+\clip (0.3,0.68) rectangle (0.95,1.45);
+\input{gen/rin_spec_plane}
+\end{scope}
+\node[circle, draw, inner sep=2.2pt] at (0.7,1.0) {};
+\node[right, red] at (0.952,1.415) {\small $f_{220}$};
+\node[right, blue] at (0.952,1.36) {\small $f_{330}$};
+\node[right, blue] at (0.952,1.295) {\small $1.05\,f_{330}$};
+\node at (0.43,1.14) {\small \textcolor{red}{$\tau_{220}$}, \textcolor{green!50!black}{$\tau_{221}$}};
+\end{tikzpicture}}
+\caption[]{\label{f:rin:spec_plane} \small
+The test of the Kerr spectrum in the plane $(\bar{a},m)$, for a black hole of parameters $\bar{a}_0 = 0.7$ and $m_0$ (circle): curves along which $f_{220}$ (thick red), $\tau_{220}$ (dashed red), $f_{330}$ (thick blue) and $\tau_{221}$ (dashed green) take the values that they have for this black hole.
+For a Kerr black hole, all these curves pass through the same point; the two curves of constant frequency are close to each other, and so are the two curves of constant damping time. The dotted blue curve is the locus where $f_{330}$ would be $5\%$ higher: if such a frequency were measured, the curves would no longer have a common point.}
+\end{figure}
+
+Geometrically, each measured quantity defines a curve in the plane $(\bar{a},m)$, of equation $m = F_k(\bar{a})/(2\pi f_k)$ for a frequency and $m = \tau_k F_k(\bar{a})/( 2Q_k(\bar{a}) )$ for a damping time. If the object is a Kerr black hole, all these curves meet at one point (Fig.~\ref{f:rin:spec_plane}).
+The figure shows that the curves of constant frequency are increasing --- at $\bar{a} = 0.7$, their logarithmic slopes $F'_k/F_k$ are $0.84$ for $(2,2,0)$ and $0.78$ for $(3,3,0)$ --- and those of constant damping time decreasing (slopes $F'_k/F_k - Q'_k/Q_k = -0.47$ for $(2,2,0)$ and $-0.49$ for $(2,2,1)$): a frequency and a damping time determine a well-defined point, whereas two frequencies, or two damping times, define curves that are nearly parallel.
+
+\paragraph{The rigidity of the spectrum.}
+This near-parallelism has a simple origin, which is visible in the last two columns of Table~\ref{t:rin:spec_modes}: \emph{the ratios of the frequencies, and of the damping times, of the co-rotating modes $\ell=\mm$ and of their overtones depend very little on the spin}.
+When $\bar{a}$ varies from $0$ to $0.99$, $f_{330}/f_{220}$ remains between $1.52$ and $1.60$, $f_{440}/f_{220}$ between $2.04$ and $2.17$, $f_{221}/f_{220}$ between $0.93$ and $1.00$ and $\tau_{221}/\tau_{220}$ between $0.325$ and $0.333$, whereas $f_{220}$ itself varies by a factor $2.3$ at fixed mass and $Q_{220}$ by a factor $7$.
+These properties reflect the results of Secs.~\ref{s:rin:eikonal} and \ref{s:rin:extremal}: the frequencies of the modes $\ell=\mm$ are approximately proportional to the angular velocity of the equatorial photon orbit, their damping rates to its Lyapunov exponent, and the damping rates of the overtones are close to odd multiples of that of the fundamental mode.
+They have two consequences. On the one hand, a second mode of this family brings almost no information on the spin: the ratio $f_{330}/f_{220}$ would have to be measured to better than one per cent to compete with the damping time. On the other hand, the prediction for the second mode is almost independent of the parameters of the black hole:
+\emph{if the dominant mode has the frequency $f_{220}$ and the damping time $\tau_{220}$, the Kerr spectrum requires the mode $(3,3,0)$ to lie at a frequency between $1.52\,f_{220}$ and $1.60\,f_{220}$, and the first overtone to have a damping time close to $\tau_{220}/3$}, whatever the mass and the spin. The test is thus particularly clean.
+The modes with $\ell\neq\mm$ behave differently --- $f_{210}/f_{220}$ varies from $1$ to $0.66$ ---, and a pair such as $(2,2,0)$ and $(2,1,0)$ constrains the spin by its frequencies alone.
+
+\begin{table}
+\centerline{\footnotesize
+\begin{tabular}{|c|c|cc|cc|cc|}
+\hline
+mode & $m\,\omega$ & $f\,( M/M_\odot )$ [kHz] & $\tau\,( M_\odot/M )$ [$\mu$s] & $Q$ & $Q'/Q$ & $f/f_{220}$ & $\tau/\tau_{220}$ \\
+\hline
+\tabinput{gen/rin_spec_modes.tex}\end{tabular}}
+\caption[]{\label{t:rin:spec_modes} \small
+Quasinormal modes of the gravitational perturbations of the Kerr black hole $\bar{a} = 0.7$: complex frequency, frequency and damping time in physical units [Eq.~(\ref{e:rin:spec_units})], quality factor and its logarithmic derivative with respect to $\bar{a}$.
+The last two columns give the intervals in which the ratios of the frequency and of the damping time of the mode to those of the mode $(2,2,0)$ of the same black hole vary when $\bar{a}$ goes from $0$ to $0.99$.}
+\end{table}
+
+\paragraph{What is tested.}
+A measured deviation $\delta f_{k_1}\neq 0$ would mean that at least one of the hypotheses made is wrong. These hypotheses are of different natures, and it is worth listing them.
+\begin{enumerate}
+\item \emph{The object is a Kerr black hole and its perturbations obey the linearized Einstein equation.} This is what one wishes to test. Black holes of other theories of gravity, or black holes surrounded by matter or fields, have different spectra; computing them is an active field of research, which we shall evoke at the end of this chapter.
+Let us stress that the quasinormal frequencies are properties of the perturbation equations, not of the background metric alone: a theory that admits the Kerr metric as a solution may predict a different ringdown.
+\item \emph{The modes have been correctly identified.} The inversion (\ref{e:rin:spec_inverse}) and the prediction (\ref{e:rin:spec_deviations}) depend on the labels $(\ell,\mm,n)$ attributed to the two damped sinusoids. The identification relies on the knowledge of the modes that a given process is expected to excite (Sec.~\ref{s:rin:excitation}); for instance, Table~\ref{t:rin:spec_modes} shows that the modes $(3,3,0)$ and $(3,2,0)$, whose frequencies differ by $10\%$ for $\bar{a} = 0.7$, can be confused at low signal-to-noise ratio (see Sec.~\ref{s:rin:spec_observations} for an example).
+\item \emph{The model (\ref{e:rin:spec_signal}) describes the data from the time $t_0$.} If the signal contains other components of comparable size --- overtones, the prompt response, quadratic modes ---, the fitted frequencies are biased, and a spurious deviation may appear (Sec.~\ref{s:rin:spec_overtones}). In the harmonic $(4,4)$ of a merger, for instance, the quadratic mode generated by the mode $(2,2,0)$ has the frequency $2f_{220}$, which lies between $2\%$ and $8\%$ below $f_{440}$ ($7\%$ for $\bar{a} = 0.7$), and a damping time close to $\tau_{440}/2$ (Sec.~\ref{s:rin:nl_gravity}): ignoring it would bias the measurement of the mode $(4,4,0)$.
+\end{enumerate}
+Conversely, the agreement of the measured spectrum with that of a Kerr black hole does not strictly prove the existence of an event horizon.
+The quasinormal frequencies that dominate the ringdown are determined by the neighbourhood of the photon orbits (Sec.~\ref{s:rin:eikonal}), and Cardoso, Franzin and Pani \cite{CardoFP16} have shown on examples that an object without horizon, but compact enough to possess a photon sphere, responds to a perturbation by a signal that is at first indistinguishable from the ringdown of a black hole, although its quasinormal frequencies are completely different\stated;
+the differences appear later, in the form of a train of secondary pulses, the \emph{echoes}, produced by the waves that are reflected by the object instead of being absorbed by a horizon. This phenomenon is the counterpart in the time domain of the spectral instability of Sec.~\ref{s:qnm:pseudo}: a small modification of the potential far from its maximum changes the spectrum completely, but not the early signal.
+In this sense, the ringdown probes the spacetime in the vicinity of the photon orbits, and the absence of echoes is a separate piece of information.
+
+\paragraph{Related tests.}
+The parameters $(m,\bar{a})$ deduced from the ringdown can also be compared with those predicted from the earlier part of the signal: for the merger of two black holes, the inspiral determines the masses and the spins of the two bodies, and numerical relativity then predicts those of the remnant (Chap.~\fwdref{s:mer}{15}).
+A particular combination is of special interest: the area of the event horizon, which is, by \IEq{e:ker:A_rp_a_m},
+\be \label{e:rin:spec_area}
+    \mathcal{A}_{\Hor} = 8\pi m r_+ = 8\pi m^2 \left[ 1 + ( 1 - \bar{a}^2 )^{1/2} \right] .
+\ee
+Hawking's area theorem (\IProp{p:evo:area_thm}) requires that the area of the remnant, deduced from the ringdown through (\ref{e:rin:spec_area}), be larger than the sum of the areas of the two initial black holes, deduced from the inspiral: this is a test of the theorem, or rather of the consistency of the whole description, in which the redshift drops out, since all the areas are multiplied by $(1+z)^2$.
+
+
+\subsection{Measuring a damped sinusoid in noise} \label{s:rin:spec_noise}
+
+The accuracy with which the frequency and the damping time of a mode can be measured is limited by the noise of the detector. To evaluate it, we need a few notions of the theory of estimation, which we develop in the simplest setting: a noise whose successive samples are independent.
+
+\paragraph{Least squares.}
+Let the output of the detector be sampled at the times $t_k = t_0 + ( k+1/2 ) \, \Delta t$, $0\leq k<N$, and assume that the data are
+\be \label{e:rin:spec_data}
+    \mathsf{y}_k = h( t_k ; \mathsf{p}_0 ) + \mathsf{n}_k ,
+\ee
+where $h(t;\mathsf{p})$ is a model of the signal, which depends on $P$ real parameters $\mathsf{p} = ( \mathsf{p}^1, \ldots, \mathsf{p}^P )$, $\mathsf{p}_0$ is the true value of the parameters, and the $\mathsf{n}_k$ are independent Gaussian random variables of zero mean and of variance $\sigma_{\mathsf{n}}^2$: a \defin{white noise}\index{white noise}.
+For two time series $x$ and $y$, let
+\be \label{e:rin:spec_inner_discrete}
+    ( x \,|\, y ) := \frac{1}{\sigma_{\mathsf{n}}^2} \sum_{k=0}^{N-1} x_k \, y_k .
+\ee
+This is a scalar product on $\mathbb{R}^N$, such that, for any fixed series $x$ and $y$,
+\be \label{e:rin:spec_noise_cov}
+    \langle ( x \,|\, \mathsf{n} ) \, ( y \,|\, \mathsf{n} ) \rangle = \frac{1}{\sigma_{\mathsf{n}}^4} \sum_{k,l} x_k \, y_l \, \langle \mathsf{n}_k \mathsf{n}_l \rangle = ( x \,|\, y ) ,
+\ee
+where $\langle\cdot\rangle$ denotes the average over the realizations of the noise and where we have used $\langle \mathsf{n}_k \mathsf{n}_l \rangle = \sigma_{\mathsf{n}}^2 \, \delta_{kl}$.
+
+\begin{tlemma}{least-squares estimation in white noise}{rin:spec_LS}
+\begin{enumerate}
+\item The probability density of the data (\ref{e:rin:spec_data}), considered as a function of the parameters, is proportional to $\exp[ - \frac{1}{2} ( \mathsf{y} - h(\mathsf{p}) \,|\, \mathsf{y} - h(\mathsf{p}) ) ]$: the value $\hat{\mathsf{p}}$ of the parameters that makes the observed data most probable is the one that minimizes the sum of the squares of the residuals $\mathsf{y}_k - h(t_k;\mathsf{p})$.
+\item Assume that the model is affine in the parameters, $h(t;\mathsf{p}) = h_0(t) + \sum_i \mathsf{p}^i h_i(t)$, the series $h_1,\ldots,h_P$ being linearly independent, and let
+\be \label{e:rin:spec_Fisher}
+    \encadre{ \mathcal{I}_{ij} := ( h_i \,|\, h_j ) , \qquad h_i := \frac{\partial h}{\partial\mathsf{p}^i} } .
+\ee
+Then the matrix $\mathcal{I}$ is symmetric and positive definite, the least-squares estimator is $\hat{\mathsf{p}}^i = \mathsf{p}_0^i + \sum_j ( \mathcal{I}^{-1} )^{ij} ( h_j \,|\, \mathsf{n} )$, and it is a Gaussian random vector of mean $\mathsf{p}_0$ and of covariance matrix
+\be \label{e:rin:spec_cov}
+    \encadre{ \langle ( \hat{\mathsf{p}}^i - \mathsf{p}_0^i ) ( \hat{\mathsf{p}}^j - \mathsf{p}_0^j ) \rangle = ( \mathcal{I}^{-1} )^{ij} } .
+\ee
+\item Under the same hypothesis, if the data contain an additional term that is not in the model, $\mathsf{y}_k = h(t_k;\mathsf{p}_0) + \delta h(t_k) + \mathsf{n}_k$, the covariance is unchanged and the estimator is biased:
+\be \label{e:rin:spec_bias}
+    \encadre{ \langle \hat{\mathsf{p}}^i \rangle - \mathsf{p}_0^i = \sum_j ( \mathcal{I}^{-1} )^{ij} \, ( h_j \,|\, \delta h ) } .
+\ee
+\end{enumerate}
+\end{tlemma}
+\begin{proof}
+\emph{1.} The variables $\mathsf{n}_k = \mathsf{y}_k - h(t_k;\mathsf{p})$ being independent and Gaussian, their joint probability density is the product $\prod_k ( 2\pi\sigma_{\mathsf{n}}^2 )^{-1/2} \exp[ -\mathsf{n}_k^2/( 2\sigma_{\mathsf{n}}^2 ) ]$, which is the announced expression.
+
+\emph{2.} For any non-zero vector $(v^i)$, $\sum_{i,j} \mathcal{I}_{ij} v^i v^j = ( \sum_i v^i h_i \,|\, \sum_j v^j h_j ) > 0$ since the $h_i$ are linearly independent. The function to be minimized, $( \mathsf{y} - h(\mathsf{p}) \,|\, \mathsf{y} - h(\mathsf{p}) )$, is a polynomial of degree two in $\mathsf{p}$ whose quadratic part is $\sum \mathcal{I}_{ij} \mathsf{p}^i \mathsf{p}^j$: it has a unique minimum, where its derivative with respect to each $\mathsf{p}^i$ vanishes, i.e. where $( h_i \,|\, \mathsf{y} - h(\hat{\mathsf{p}}) ) = 0$.
+Since $\mathsf{y} - h(\hat{\mathsf{p}}) = \mathsf{n} - \sum_j ( \hat{\mathsf{p}}^j - \mathsf{p}_0^j ) h_j$, these equations read $\sum_j \mathcal{I}_{ij} ( \hat{\mathsf{p}}^j - \mathsf{p}_0^j ) = ( h_i \,|\, \mathsf{n} )$, which gives the expression of $\hat{\mathsf{p}}$.
+The estimator is an affine function of the Gaussian variables $\mathsf{n}_k$, hence Gaussian; its mean is $\mathsf{p}_0$ since $\langle \mathsf{n}_k \rangle = 0$, and, by (\ref{e:rin:spec_noise_cov}), its covariance is $\sum_{k,l} ( \mathcal{I}^{-1} )^{ik} ( \mathcal{I}^{-1} )^{jl} ( h_k \,|\, h_l ) = ( \mathcal{I}^{-1} )^{ij}$.
+
+\emph{3.} The same computation with $\mathsf{n} + \delta h$ in place of $\mathsf{n}$ gives $\hat{\mathsf{p}}^i - \mathsf{p}_0^i = \sum_j ( \mathcal{I}^{-1} )^{ij} [ ( h_j \,|\, \mathsf{n} ) + ( h_j \,|\, \delta h ) ]$: the second term is not random, and it is the mean of the left-hand side.
+\end{proof}
+
+The matrix $\mathcal{I}$ is the \defin{Fisher information matrix}\index{Fisher information matrix}. The models of interest here, sums of damped sinusoids, are affine in the amplitudes but not in the frequencies.
+For a model that is not affine, one replaces $h(\mathsf{p})$ by its expansion to first order around $\mathsf{p}_0$, and the lemma applies with the derivatives $h_i = \partial h/\partial\mathsf{p}^i$ taken at $\mathsf{p}_0$: (\ref{e:rin:spec_cov}) and (\ref{e:rin:spec_bias}) then hold to leading order when the errors $\hat{\mathsf{p}} - \mathsf{p}_0$ are small compared with the scale over which the $h_i$ vary, i.e. when the signal is much larger than the noise, in the sense made precise below.
+We shall not try to bound the corrections (see Ref.~\cite{Valli08} for a discussion of the limits of the approximation); instead, we shall compare the predictions of (\ref{e:rin:spec_cov}) with simulations.
+The result (\ref{e:rin:spec_cov}) also has a Bayesian reading: for a uniform prior probability on the parameters, point~1 shows that the posterior probability density of $\mathsf{p}$ given the data is, in the same approximation, a Gaussian centred on $\hat{\mathsf{p}}$ with the covariance $\mathcal{I}^{-1}$. The results of the analyses of real signals are usually presented in this form (Sec.~\ref{s:rin:spec_observations}).
+
+\paragraph{Continuous limit and signal-to-noise ratio.}
+When the sampling interval $\Delta t$ is small compared with the time scales of the signal, the sum (\ref{e:rin:spec_inner_discrete}) is a Riemann sum, and
+\be \label{e:rin:spec_inner}
+    \encadre{ ( x \,|\, y ) \simeq \frac{2}{S_{\mathsf{n}}} \int_{t_0}^{t_0+T} x(t) \, y(t) \, \D t , \qquad S_{\mathsf{n}} := 2 \, \sigma_{\mathsf{n}}^2 \, \Delta t } ,
+\ee
+with $T = N\Delta t$. The constant $S_{\mathsf{n}}$ is the (one-sided) \defin{spectral density}\index{spectral density of the noise} of the noise: a series sampled with the interval $\Delta t$ contains the frequencies below $1/(2\Delta t)$, and the variance $\sigma_{\mathsf{n}}^2$ is the product of $S_{\mathsf{n}}$ by this bandwidth.
+The limit is taken at fixed $S_{\mathsf{n}}$, the noise of each sample increasing when $\Delta t$ decreases. The \defin{signal-to-noise ratio}\index{signal-to-noise ratio} of a signal $h$ is
+\be \label{e:rin:spec_SNR}
+    \encadre{ \varrho := ( h \,|\, h )^{1/2} = \left( \frac{2}{S_{\mathsf{n}}} \int h(t)^2 \, \D t \right) ^{1/2} } .
+\ee
+By (\ref{e:rin:spec_noise_cov}), the random variable $( h \,|\, \mathsf{y} )/\varrho$ has the variance $1$, and its mean is $\varrho$ if the data contain the signal and $0$ if they do not: $\varrho$ measures, in units of the standard deviation of the noise, the response of the linear filter matched to the signal.
+If the signal is multiplied by a constant, so are $\varrho$ and the derivatives of $h$ with respect to the parameters other than its amplitudes: the errors that (\ref{e:rin:spec_cov}) gives on these parameters --- here the frequencies and the damping times ---, and the relative errors on the amplitudes, are inversely proportional to $\varrho$, and the condition of validity of the linearization is $\varrho\gg 1$.
+
+The noise of the actual detectors is not white: its spectral density depends on the frequency. For a stationary Gaussian noise, the results above hold with\stated
+\be \label{e:rin:spec_inner_coloured}
+    ( x \,|\, y ) = 4 \, \mathrm{Re} \int_0^{+\infty} \frac{\tilde{x}(\nu) \, \overline{\tilde{y}(\nu)}}{S_{\mathsf{n}}(\nu)} \, \D\nu , \qquad \tilde{x}(\nu) := \int_{-\infty}^{+\infty} x(t) \, \mathrm{e}^{2\pi\mathrm{i}\nu t} \, \D t ,
+\ee
+where the integral bears on the frequency $\nu$ \cite{Finn92}; for a constant $S_{\mathsf{n}}$, this reduces to (\ref{e:rin:spec_inner}) by Parseval's theorem.
+A ringdown occupies a band of relative width of order $1/Q$ around the frequency $f$ of the mode, and one may, in a first approximation, use the white-noise formulas with the constant $S_{\mathsf{n}}(f)$; this is what all the estimates of this section amount to.
+A point of practical importance is that the model (\ref{e:rin:spec_signal}) starts abruptly at $t_0$, whereas the data before $t_0$ contain the much louder signal of the merger: the analyses must be formulated in the time domain, with the covariance matrix of the noise samples in place of $\sigma_{\mathsf{n}}^2 \, \delta_{kl}$, or use equivalent procedures that remove the data before $t_0$ \cite{CarulDV19,IsiGFST19,IsiF21}.
+
+\paragraph{One mode.}
+The integrals that enter the Fisher matrix of a sum of damped sinusoids are elementary.
+
+\begin{tlemma}{inner products of damped sinusoids}{rin:spec_inner}
+Let $U,V\in\mathbb{C}$, let $j$ and $k$ be non-negative integers, and let $\alpha$ and $\beta$ be complex numbers of negative imaginary parts. For the functions $x(t) = \mathrm{Re} [ U \, t^j \, \mathrm{e}^{-\mathrm{i}\alpha t} ]$ and $y(t) = \mathrm{Re} [ V \, t^k \, \mathrm{e}^{-\mathrm{i}\beta t} ]$ on $[0,+\infty)$,
+\be \label{e:rin:spec_inner_modes}
+    \encadre{ \frac{2}{S_{\mathsf{n}}} \int_0^{+\infty} x \, y \, \D t = \frac{1}{S_{\mathsf{n}}} \, \mathrm{Re} \left[ U \bar{V} \, \mathcal{K}_{j+k}( \alpha - \bar\beta ) + U V \, \mathcal{K}_{j+k}( \alpha + \beta ) \right] } ,
+\ee
+where, for a complex number $\Omega$ of negative imaginary part,
+\be \label{e:rin:spec_K_n}
+    \mathcal{K}_n(\Omega) := \int_0^{+\infty} t^n \, \mathrm{e}^{-\mathrm{i}\Omega t} \, \D t = \frac{n!}{( \mathrm{i}\Omega )^{n+1}} .
+\ee
+\end{tlemma}
+\begin{proof}
+For two complex numbers, $\mathrm{Re}\,z \; \mathrm{Re}\,w = \frac{1}{2} \mathrm{Re} ( z\bar{w} ) + \frac{1}{2} \mathrm{Re} ( zw )$; with $z = U t^j \mathrm{e}^{-\mathrm{i}\alpha t}$ and $w = V t^k \mathrm{e}^{-\mathrm{i}\beta t}$, $z\bar{w} = U\bar{V} \, t^{j+k} \, \mathrm{e}^{-\mathrm{i} ( \alpha-\bar\beta ) t}$ and $zw = UV \, t^{j+k} \, \mathrm{e}^{-\mathrm{i} ( \alpha+\beta ) t}$, and both $\alpha-\bar\beta$ and $\alpha+\beta$ have negative imaginary parts.
+For $\mathrm{Im}\,\Omega<0$, $\mathcal{K}_0(\Omega) = 1/(\mathrm{i}\Omega)$ and an integration by parts gives $\mathcal{K}_n = n \, \mathcal{K}_{n-1}/(\mathrm{i}\Omega)$.
+\end{proof}
+
+\begin{tprop}{measurement errors for one mode}{rin:spec_one}
+Consider the signal $h(t) = \mathrm{Re} [ \mathcal{A} \, \mathrm{e}^{-\mathrm{i}\omega ( t-t_0 )} ]$, with $\mathcal{A} = | \mathcal{A} | \, \mathrm{e}^{-\mathrm{i}\varphi}$ and $\omega = 2\pi f - \mathrm{i}\gamma$, $\gamma = 1/\tau > 0$, $Q = \pi f\tau$, observed for $t\geq t_0$ in a white noise of spectral density $S_{\mathsf{n}}$ [Eq.~(\ref{e:rin:spec_inner}) with $T = +\infty$], the four parameters being $( \mathrm{Re}\,\mathcal{A}, \mathrm{Im}\,\mathcal{A}, \mathrm{Re}\,\omega, \mathrm{Im}\,\omega )$.
+\begin{enumerate}
+\item The signal-to-noise ratio is given by
+\be \label{e:rin:spec_rho_one}
+    \varrho^2 = \frac{| \mathcal{A} |^2 \, \tau}{2 S_{\mathsf{n}}} \left[ 1 + \frac{\cos 2\varphi - 2Q \sin 2\varphi}{1 + 4Q^2} \right] .
+\ee
+\item The Fisher matrix is
+\be \label{e:rin:spec_Fisher_one}
+    \mathcal{I}_{ij} = \frac{1}{S_{\mathsf{n}}} \, \mathrm{Re} \left[ U_i \bar{U}_j \, \mathcal{K}_{n_i+n_j}( -2\mathrm{i}\gamma ) + U_i U_j \, \mathcal{K}_{n_i+n_j}( 2\omega ) \right] ,
+\ee
+where the pairs $( U_i, n_i )$, $1\leq i\leq 4$, are $( 1, 0 )$, $( \mathrm{i}, 0 )$, $( -\mathrm{i}\mathcal{A}, 1 )$ and $( \mathcal{A}, 1 )$.
+\item If the terms in $\mathcal{K}_n(2\omega)$ are neglected, which is legitimate for $Q\gg 1$, then $\varrho^2 = | \mathcal{A} |^2 \tau/( 2S_{\mathsf{n}} )$, the errors on $f$ and $\tau$ are uncorrelated, and so are those on $| \mathcal{A} |$ and $\varphi$; the standard deviations given by the covariance matrix $\mathcal{I}^{-1}$ are
+\be \label{e:rin:spec_sigma_one}
+    \encadre{ \frac{\sigma_f}{f} = \frac{1}{Q \, \varrho} , \qquad \frac{\sigma_\tau}{\tau} = \frac{2}{\varrho} , \qquad \frac{\sigma_{| \mathcal{A} |}}{| \mathcal{A} |} = \sigma_\varphi = \frac{\sqrt{2}}{\varrho} } .
+\ee
+\item In the same approximation, if the mode is used to determine the parameters of the black hole by (\ref{e:rin:spec_inverse}), the standard deviations of $\bar{a}$ and $m$ are
+\be \label{e:rin:spec_sigma_am}
+    \encadre{ \sigma_{\bar{a}} = \frac{2}{\varrho} \left| \frac{Q}{Q'} \right| \left( 1 + \frac{1}{4Q^2} \right) ^{\! 1/2} \! , \quad \frac{\sigma_m}{m} = \frac{2}{\varrho} \left[ \mathsf{h}^2 + \frac{( \mathsf{h} - 1 )^2}{4Q^2} \right] ^{1/2} \! , \quad \mathsf{h} := \frac{F' Q}{F Q'} } .
+\ee
+\end{enumerate}
+\end{tprop}
+\begin{proof}
+We set $t_0 = 0$. \emph{1.} By Lemma~\ref{p:rin:spec_inner} with $U = V = \mathcal{A}$, $j = k = 0$ and $\alpha = \beta = \omega$, for which $\alpha-\bar\beta = -2\mathrm{i}\gamma$, $\varrho^2 = S_{\mathsf{n}}^{-1} \, \mathrm{Re} [ | \mathcal{A} |^2/(2\gamma) + \mathcal{A}^2/( 2\mathrm{i}\omega ) ]$.
+Now $1/(\mathrm{i}\omega) = 1/( \gamma + 2\pi\mathrm{i}f ) = ( \gamma - 2\pi\mathrm{i}f )/( \gamma^2 + 4\pi^2f^2 )$ and $\mathcal{A}^2 = | \mathcal{A} |^2 \mathrm{e}^{-2\mathrm{i}\varphi}$, so that $\mathrm{Re} [ \mathcal{A}^2/(\mathrm{i}\omega) ] = | \mathcal{A} |^2 ( \gamma\cos 2\varphi - 2\pi f\sin 2\varphi )/( \gamma^2 + 4\pi^2f^2 )$; (\ref{e:rin:spec_rho_one}) follows, since $2\pi f/\gamma = 2Q$.
+
+\emph{2.} With $\omega = \omega_{\rm R} + \mathrm{i}\omega_{\rm I}$, the derivatives of $h$ with respect to the four parameters are $\mathrm{Re} [ \mathrm{e}^{-\mathrm{i}\omega t} ]$, $\mathrm{Re} [ \mathrm{i} \, \mathrm{e}^{-\mathrm{i}\omega t} ]$, $\mathrm{Re} [ -\mathrm{i}\mathcal{A} \, t \, \mathrm{e}^{-\mathrm{i}\omega t} ]$ and $\mathrm{Re} [ \mathcal{A} \, t \, \mathrm{e}^{-\mathrm{i}\omega t} ]$: they are of the form considered in Lemma~\ref{p:rin:spec_inner}, with the $( U_i, n_i )$ of (\ref{e:rin:spec_Fisher_one}).
+
+\emph{3.} Since $| \mathcal{K}_n(2\omega) | = n!/| 2\omega |^{n+1}$ and $\mathcal{K}_n( -2\mathrm{i}\gamma ) = n!/(2\gamma)^{n+1}$, the neglected terms are smaller than those that are kept by the factors $( \gamma/| \omega | )^{n+1} = ( 1 + 4Q^2 )^{-(n+1)/2}$. Let $\mathcal{A} = \mathcal{A}_{\rm R} + \mathrm{i}\mathcal{A}_{\rm I}$. The matrix of the numbers $\mathrm{Re} ( U_i \bar{U}_j )$ is
+\[
+    \left( \begin{array}{cc|cc} 1 & 0 & \mathcal{A}_{\rm I} & \mathcal{A}_{\rm R} \\ 0 & 1 & -\mathcal{A}_{\rm R} & \mathcal{A}_{\rm I} \\ \hline \mathcal{A}_{\rm I} & -\mathcal{A}_{\rm R} & | \mathcal{A} |^2 & 0 \\ \mathcal{A}_{\rm R} & \mathcal{A}_{\rm I} & 0 & | \mathcal{A} |^2 \end{array} \right)
+\]
+[for instance, $\mathrm{Re} ( 1\cdot\overline{-\mathrm{i}\mathcal{A}} ) = \mathrm{Re} ( \mathrm{i}\bar{\mathcal{A}} ) = \mathcal{A}_{\rm I}$]. Hence, in blocks of size two,
+\[
+    \mathcal{I} = \frac{1}{S_{\mathsf{n}}} \left( \begin{array}{cc} \displaystyle \frac{1}{2\gamma} \, \mathbb{1} & \displaystyle \frac{1}{4\gamma^2} \, \mathsf{M} \\[2ex] \displaystyle \frac{1}{4\gamma^2} \, {}^t\mathsf{M} & \displaystyle \frac{| \mathcal{A} |^2}{4\gamma^3} \, \mathbb{1} \end{array} \right) , \qquad \mathsf{M} := \left( \begin{array}{cc} \mathcal{A}_{\rm I} & \mathcal{A}_{\rm R} \\ -\mathcal{A}_{\rm R} & \mathcal{A}_{\rm I} \end{array} \right) , \qquad \mathsf{M} \, {}^t\mathsf{M} = {}^t\mathsf{M} \, \mathsf{M} = | \mathcal{A} |^2 \, \mathbb{1} .
+\]
+The diagonal blocks of the inverse of a symmetric matrix $\left( \begin{smallmatrix} \mathsf{a} & \mathsf{b} \\ {}^t\mathsf{b} & \mathsf{d} \end{smallmatrix} \right)$ are $( \mathsf{a} - \mathsf{b} \mathsf{d}^{-1} \, {}^t\mathsf{b} )^{-1}$ and $( \mathsf{d} - {}^t\mathsf{b} \, \mathsf{a}^{-1} \mathsf{b} )^{-1}$. Here,
+\begin{eqnarray*}
+    \mathsf{d} - {}^t\mathsf{b} \, \mathsf{a}^{-1} \mathsf{b} & = & \frac{1}{S_{\mathsf{n}}} \left( \frac{| \mathcal{A} |^2}{4\gamma^3} - 2\gamma \, \frac{| \mathcal{A} |^2}{16\gamma^4} \right) \mathbb{1} = \frac{| \mathcal{A} |^2}{8\gamma^3 S_{\mathsf{n}}} \, \mathbb{1} = \frac{\varrho^2}{4\gamma^2} \, \mathbb{1} , \\
+    \mathsf{a} - \mathsf{b} \mathsf{d}^{-1} \, {}^t\mathsf{b} & = & \frac{1}{S_{\mathsf{n}}} \left( \frac{1}{2\gamma} - \frac{4\gamma^3}{| \mathcal{A} |^2} \, \frac{| \mathcal{A} |^2}{16\gamma^4} \right) \mathbb{1} = \frac{1}{4\gamma S_{\mathsf{n}}} \, \mathbb{1} = \frac{\varrho^2}{2 | \mathcal{A} |^2} \, \mathbb{1} ,
+\end{eqnarray*}
+where we have used $\varrho^2 = | \mathcal{A} |^2/( 2\gamma S_{\mathsf{n}} )$. Therefore $\omega_{\rm R}$ and $\omega_{\rm I}$ are uncorrelated and have the same standard deviation $2\gamma/\varrho$: with $f = \omega_{\rm R}/(2\pi)$ and $\tau = -1/\omega_{\rm I}$, $\sigma_f = \gamma/(\pi\varrho) = f/(Q\varrho)$ and $\sigma_\tau = \tau^2 \, ( 2\gamma/\varrho ) = 2\tau/\varrho$.
+Likewise, $\mathcal{A}_{\rm R}$ and $\mathcal{A}_{\rm I}$ are uncorrelated with the standard deviation $\sqrt{2} \, | \mathcal{A} |/\varrho$; this distribution being isotropic in the complex plane, the modulus has the same standard deviation and the phase the standard deviation $\sqrt{2}/\varrho$, and they are uncorrelated.
+The amplitude and the complex frequency are correlated: the off-diagonal block of $\mathcal{I}^{-1}$ is $- ( \mathsf{a} - \mathsf{b} \mathsf{d}^{-1} \, {}^t\mathsf{b} )^{-1} \mathsf{b} \mathsf{d}^{-1} = - ( 2\gamma/\varrho^2 ) \, \mathsf{M}$, which correlates the modulus with the damping rate and the phase with the frequency, with correlation coefficients of modulus $1/\sqrt{2}$; we shall not need these correlations.
+
+\emph{4.} We insert (\ref{e:rin:spec_sigma_one}) into (\ref{e:rin:spec_errors}), $f$ and $\tau$ being uncorrelated: $\sigma_{\bar{a}}^2 = ( Q/Q' )^2 ( \sigma_f^2/f^2 + \sigma_\tau^2/\tau^2 ) = ( Q/Q' )^2 ( 4 + 1/Q^2 )/\varrho^2$, and $\delta m/m = ( \mathsf{h} - 1 ) \, \delta f/f + \mathsf{h} \, \delta\tau/\tau$, whence $\sigma_m^2/m^2 = [ ( \mathsf{h}-1 )^2/Q^2 + 4\mathsf{h}^2 ]/\varrho^2$.
+\end{proof}
+
+\paragraph{Discussion.}
+The content of (\ref{e:rin:spec_sigma_one}) is simple: \emph{the relative error on the damping time is $2/\varrho$, and that on the frequency is smaller by the factor $2Q$}, i.e. by a factor $4$ to $10$ for the mode $(2,2,0)$ when $\bar{a}\leq 0.9$ (Table~\ref{t:rin:spec}): during the few oscillations of a ringdown, the phase of the oscillation is tracked much more precisely than the slow decay of its envelope.
+A measurement of $\tau$ at the $10\%$ level requires $\varrho\simeq 20$, and then gives $f$ at the level of $1.5\%$ for $\bar{a} = 0.7$.
+The corresponding errors on the parameters of the black hole are given in the last two columns of Table~\ref{t:rin:spec}: for $\bar{a} = 0.7$, $\sigma_{\bar{a}} = 1.55/\varrho$ and $\sigma_m/m = 1.29/\varrho$, i.e. $0.08$ and $6\%$ for $\varrho = 20$.
+As anticipated in Sec.~\ref{s:rin:spec_inversion}, both are dominated by the error on $\tau$ --- the terms in $1/(4Q^2)$ of (\ref{e:rin:spec_sigma_am}), which come from the error on $f$, contribute a few per cent at most ---, they are almost completely correlated, and the spin of a slowly rotating black hole is poorly measured: $\sigma_{\bar{a}} = 5.7/\varrho$ for $\bar{a} = 0$.
+
+Since $Q$ is not large, the approximation of point~3 must be assessed. We have inverted numerically the exact matrix (\ref{e:rin:spec_Fisher_one}) for the mode $(2,2,0)$ and for all phases $\varphi$ (Sec.~\ref{s:rin:computer}).
+Expressed in terms of the exact $\varrho$ of (\ref{e:rin:spec_rho_one}), the standard deviations depend on the phase: the product $Q\varrho\,\sigma_f/f$, which is $1$ according to (\ref{e:rin:spec_sigma_one}), varies between $0.82$ and $1.29$ for $\bar{a}=0$, between $0.87$ and $1.17$ for $\bar{a} = 0.7$ and between $0.91$ and $1.11$ for $\bar{a} = 0.9$,
+whereas $\varrho\,\sigma_\tau/\tau$ remains between $2.00$ and $2.23$ for $\bar{a}=0$ (between $2.00$ and $2.09$ for $\bar{a} = 0.7$). The errors on $\bar{a}$ and $m$, averaged over the phase, differ from (\ref{e:rin:spec_sigma_am}) by less than $6\%$, and their correlation coefficient is between $0.95$ and $0.98$.
+These results reproduce those of Echeverria \cite{Echev89}, who found, for a white noise, $\sigma_m/m\simeq 2.2 \, ( 1-\bar{a} )^{0.45}/\varrho$ and $\sigma_{\bar{a}}\simeq 5.9 \, ( 1-\bar{a} )^{1.06}/\varrho$: these fits agree with our values within $11\%$ for $\bar{a}\leq 0.9$.
+The leading terms of (\ref{e:rin:spec_sigma_am}), $2Q/( Q'\varrho )$ and $2F'Q/( FQ'\varrho )$, are those of Ref.~\cite{BertiCW06}.
+Let us however warn the reader that several formulas of the literature, in particular the main ones of Ref.~\cite{BertiCW06}, rely on a different convention, due to Flanagan and Hughes \cite{FlanaH98}, in which the damped sinusoid is continued symmetrically to $t<t_0$, with $\mathrm{e}^{-| t-t_0 |/\tau}$, and divided by $\sqrt{2}$.
+The correlation between the frequency and the phase then disappears, and the same computation gives $\sigma_f/f = 1/( \sqrt{2} \, Q\varrho )$ and $\sigma_\varphi = 1/\varrho$, the errors on $\tau$ and $| \mathcal{A} |$ being unchanged (Sec.~\ref{s:rin:computer}). The convention used here, in which the signal starts at $t_0$, is that of Echeverria and Finn, and it is the one that corresponds to the analyses of the data.
+
+To test the linearization on which (\ref{e:rin:spec_cov}) rests, we have simulated the measurement: $2000$ realizations of a white noise are added to the mode $(2,2,0)$ of the black hole $\bar{a} = 0.7$, sampled with $\Delta t = 0.2\,m$ during $150\,m$, and the frequency is estimated by least squares, with a free amplitude (Sec.~\ref{s:rin:computer}).
+For $\varrho = 100$, $30$ and $15$, the standard deviations of the estimated $\mathrm{Re}\,\omega$ and $\mathrm{Im}\,\omega$ agree with those deduced from the exact Fisher matrix within $1\%$, $3\%$ and $7\%$ respectively, the statistical uncertainty of the simulation being $1.6\%$; for $\varrho = 8$, they exceed them by $9\%$ and $17\%$.
+The mean of the estimates differs from the true value by less than $0.05$ standard deviation in all cases. \emph{The Fisher matrix is thus reliable for $\varrho\gtrsim 15$, and optimistic below.}
+
+Finally, let us note the effect of the starting time. If the analysis starts at $t_0+\Delta$ instead of $t_0$, the amplitude of the mode is multiplied by $\mathrm{e}^{-\Delta/\tau}$, and so is $\varrho$: \emph{each damping time by which the start of the analysis is delayed costs a factor $\mathrm{e}\simeq 2.7$ on the precision of all the measurements}. There is thus a strong incentive to start the analysis as early as possible.
+
+
+\subsection{Several modes} \label{s:rin:spec_modes}
+
+For a signal (\ref{e:rin:spec_signal}) made of several modes, with free amplitudes and frequencies, the Fisher matrix is again given by Lemma~\ref{p:rin:spec_inner}: its elements are
+\be \label{e:rin:spec_Fisher_multi}
+    \mathcal{I}_{ij} = \frac{1}{S_{\mathsf{n}}} \, \mathrm{Re} \left[ U_i \bar{U}_j \, \mathcal{K}_{n_i+n_j}( \omega_{k_i} - \overline{\omega_{k_j}} ) + U_i U_j \, \mathcal{K}_{n_i+n_j}( \omega_{k_i} + \omega_{k_j} ) \right] ,
+\ee
+where the parameter $i$ belongs to the mode $k_i$ and $( U_i, n_i )$ takes the four values of (\ref{e:rin:spec_Fisher_one}), with the amplitude $\mathcal{A}_{k_i}$. The matrix is no longer simple to invert by hand, but it is evaluated at once numerically.
+We have done so for the mode $(2,2,0)$ of the black hole $\bar{a} = 0.7$ accompanied by a second mode: its first overtone $(2,2,1)$, or one of the modes $(3,3,0)$ and $(4,4,0)$.
+The results depend on the ratio $| \mathcal{A}_1/\mathcal{A}_0 |$ of the amplitudes at the time $t_0$ and on the phases of the two modes; Table~\ref{t:rin:spec_two} gives, for each ratio, the extreme values obtained when the two phases vary.
+The table also gives the precision of the test of Sec.~\ref{s:rin:spec_test}: the standard deviation of the deviation $\delta f_1$ of (\ref{e:rin:spec_deviations}), obtained from the covariance matrix of the two frequencies and the two damping times by the linear relations
+\[
+    \delta ( \delta f_1 ) = \frac{\delta f_1}{f_1} - \left( \frac{F_1'}{F_1} - \frac{F_0'}{F_0} \right) \delta\bar{a} - \frac{\delta f_0}{f_0} , \qquad \delta\bar{a} = \frac{Q_0}{Q_0'} \left( \frac{\delta f_0}{f_0} + \frac{\delta\tau_0}{\tau_0} \right) ,
+\]
+which follow from (\ref{e:rin:spec_deviations}) and (\ref{e:rin:spec_errors}), the indices $0$ and $1$ referring to the two modes (on the left-hand side, $\delta ( \delta f_1 )$ is the error on the deviation; on the right-hand side, $\delta f_k$ are the errors on the frequencies).
+
+\begin{table}
+\centerline{\footnotesize
+\begin{tabular}{|cc|ccc|ccc|}
+\hline
+second mode & $| \mathcal{A}_1/\mathcal{A}_0 |$ & $\varrho\,\sigma_{f_0}/f_0$ & $\varrho\,\sigma_{\tau_0}/\tau_0$ & $\varrho\,\sigma_{\bar{a}}$ & $\varrho\,\sigma_{f_1}/f_1$ & $\varrho\,\sigma_{\tau_1}/\tau_1$ & $\varrho\,\sigma_{\delta f_1}$ \\
+\hline
+\tabinput{gen/rin_spec_two.tex}\end{tabular}}
+\caption[]{\label{t:rin:spec_two} \small
+Measurement errors for a signal made of the mode $(2,2,0)$ of the Kerr black hole $\bar{a} = 0.7$ (index $0$) and of a second mode (index $1$), with free amplitudes, frequencies and damping times, in white noise: standard deviations multiplied by the total signal-to-noise ratio $\varrho$, from the exact Fisher matrix (\ref{e:rin:spec_Fisher_multi}).
+For each ratio of the amplitudes at the starting time, the two numbers are the extreme values when the phases of the two modes vary ($12\times 24$ values). The spin $\bar{a}$ is deduced from the mode $(2,2,0)$, and $\delta f_1$ is the relative deviation (\ref{e:rin:spec_deviations}) of the frequency of the second mode from the Kerr value.
+For the mode $(2,2,0)$ alone, $\varrho\,\sigma_{f_0}/f_0\simeq 0.30$, $\varrho\,\sigma_{\tau_0}/\tau_0\simeq 2.0$ and $\varrho\,\sigma_{\bar{a}}\simeq 1.55$.}
+\end{table}
+
+Three lessons can be drawn from this table.
+\begin{itemize}
+\item \emph{A mode of a different frequency costs little, an overtone costs a lot.} With a second mode $(3,3,0)$ or $(4,4,0)$, whose frequency is well separated, the errors on the parameters of the mode $(2,2,0)$ exceed those of a single mode by $75\%$ at most (part of this increase being due to the fact that $\varrho$ now includes the second mode).
+With a free overtone of the same amplitude as the fundamental mode at $t_0$, the error on $\tau_0$ is multiplied by a factor $2$ to $8$, depending on the phases, and so is the error on the spin, at fixed total $\varrho$: the two modes have nearly the same oscillation frequency, and the fit can exchange part of one for the other.
+\item \emph{The precision of the test differs greatly from one mode to the other.} For a mode $(3,3,0)$ five times weaker than the mode $(2,2,0)$, $\sigma_{\delta f_1}\simeq( 1.1\mbox{--}1.7 )/\varrho$: its frequency is tested at the $10\%$ level as soon as $\varrho\simeq 15$, and at the per cent level for $\varrho\simeq 150$.
+For an overtone of the same amplitude as the fundamental mode, $\sigma_{\delta f_1}\simeq( 4.4\mbox{--}15 )/\varrho$, and a test at the $10\%$ level requires $\varrho\simeq 45$ to $150$; the damping times of the second modes are known much more poorly, with relative errors of $(8\mbox{--}34)/\varrho$ for this overtone and $(11\mbox{--}16)/\varrho$ for this mode $(3,3,0)$.
+On the other hand, the amplitude of the mode $(3,3,0)$ depends on the source: for the merger of two black holes of equal masses, with equal spins orthogonal to the orbital plane, the configuration is invariant under a rotation of angle $\pi$ about the orbital axis, so that only the even values of $\mm$ are present, whereas the overtones are always excited.
+\item \emph{Resolving two modes is not the same as testing them.} Following Ref.~\cite{BertiCW06}, one may say that two modes are resolved in frequency when $| f_0 - f_1 |$ exceeds the larger of $\sigma_{f_0}$ and $\sigma_{f_1}$, and in damping time when $| \tau_0 - \tau_1 |$ exceeds the larger of $\sigma_{\tau_0}$ and $\sigma_{\tau_1}$ --- a criterion inspired by that of Rayleigh in optics.
+For the pair formed by $(2,2,0)$ and $(3,3,0)$, with the amplitude ratio $0.2$, the frequencies are resolved for $\varrho\gtrsim 4$ and the damping times, which differ by $2.5\%$ only, for $\varrho\gtrsim 450$ to $650$;
+for the fundamental mode and its first overtone with equal amplitudes, the damping times are resolved for $\varrho\gtrsim 7$ to $23$, depending on the phases, and the frequencies, which differ by $2\%$, for $\varrho\gtrsim 170$ to $740$ (Sec.~\ref{s:rin:computer}).
+The presence of two different damping times is thus detected long before the frequency of the overtone can be compared with its Kerr value.
+\end{itemize}
+In these estimates, $\varrho$ is the signal-to-noise ratio of the part of the signal that follows $t_0$, and the amplitude ratio is the one at $t_0$. Since the first overtone decays three times faster than the fundamental mode, its relative amplitude is divided by $\mathrm{e}^{2\Delta/\tau_0}$ when the starting time is delayed by $\Delta$: an overtone can be measured only if the analysis starts early, at a time when the validity of the model (\ref{e:rin:spec_signal}) is most questionable. We now turn to this issue.
+\subsection{Overtones, bias and the starting time} \label{s:rin:spec_overtones}
+
+Two questions arise when a ringdown is fitted by several modes of the same harmonic. How does the precision of each fitted amplitude degrade when the number of modes increases? And how are the results biased by the modes that are present in the signal but not in the model?
+Both have an exact and remarkably simple answer in the following idealized setting, which captures the essence of the difficulty.
+
+\paragraph{Setting.}
+We consider a \emph{complex} signal, sum of $K$ damped exponentials of known, distinct frequencies,
+\be \label{e:rin:spec_complex}
+    z(t) = \sum_{a=0}^{K-1} \mathcal{A}_a \, \mathsf{e}_a(t) , \qquad \mathsf{e}_a(t) := \mathrm{e}^{-\mathrm{i}\omega_a t} , \qquad \gamma_a := - \mathrm{Im}\,\omega_a > 0 ,
+\ee
+observed for $t\geq 0$ (the origin of time being the start of the analysis), with a complex white noise whose real and imaginary parts are independent and have each the spectral density $S_{\mathsf{n}}$; the unknowns are the complex amplitudes $\mathcal{A}_a$.
+This is the situation of a harmonic $(\ell,\mm)$ of a numerical waveform, for which $z$ is the combination $h_+ - \mathrm{i}h_\times$ of the two polarizations (the fits of Sec.~\ref{s:rin:exc_overtones} are of this type), and that of the experiment of Sec.~\ref{s:rin:exc_experiment};
+the case of the real signal of one detector, which differs by the terms in $\mathcal{K}_n( \omega_a+\omega_b )$ of (\ref{e:rin:spec_Fisher_multi}), is examined numerically below.
+The natural scalar product is now the Hermitian one, and the relevant object is the Gram matrix of the functions $\mathsf{e}_a$:
+\be \label{e:rin:spec_Gram}
+    \langle u , v \rangle := \int_0^{+\infty} \overline{u(t)} \, v(t) \, \D t , \qquad \mathsf{H}_{ba} := \langle \mathsf{e}_b , \mathsf{e}_a \rangle = \frac{1}{\mathrm{i} ( \omega_a - \overline{\omega_b} )} .
+\ee
+The least-squares estimate of the amplitudes is obtained as in Lemma~\ref{p:rin:spec_LS}, which applies to the real and imaginary parts of the data: minimizing $\sum_k | \mathsf{y}_k - \sum_a \mathcal{A}_a \mathsf{e}_a(t_k) |^2$ with respect to the $\mathcal{A}_a$ gives, in the continuous limit,
+\be \label{e:rin:spec_complex_LS}
+    \sum_a \mathsf{H}_{ba} \, ( \hat{\mathcal{A}}_a - \mathcal{A}_a ) = \langle \mathsf{e}_b , \mathsf{n} + \delta h \rangle , \quad\ \langle ( \hat{\mathcal{A}}_a - \langle \hat{\mathcal{A}}_a \rangle ) \, \overline{( \hat{\mathcal{A}}_b - \langle \hat{\mathcal{A}}_b \rangle )} \rangle = S_{\mathsf{n}} \, ( \mathsf{H}^{-1} )_{ab} ,
+\ee
+where $\delta h$ is a possible unmodelled component, and where the product $\langle \mathsf{e}_b , \mathsf{n} \rangle$ stands for the limit of the sum $\Delta t \sum_k \overline{\mathsf{e}_b(t_k)} \, \mathsf{n}_k$. The second relation follows from the fact that, for the complex noise, $\langle \mathsf{n}_k \overline{\mathsf{n}_l} \rangle = 2\sigma_{\mathsf{n}}^2 \, \delta_{kl}$, and from the definition $S_{\mathsf{n}} = 2\sigma_{\mathsf{n}}^2\Delta t$.
+For a single mode, $\mathsf{H} = 1/(2\gamma_0)$ and $\langle | \hat{\mathcal{A}}_0 - \mathcal{A}_0 |^2 \rangle = 2\gamma_0 S_{\mathsf{n}}$. Let
+\be \label{e:rin:spec_rho_a}
+    \varrho_a := \left( \frac{2}{S_{\mathsf{n}}} \, \langle \mathcal{A}_a\mathsf{e}_a , \mathcal{A}_a\mathsf{e}_a \rangle \right) ^{1/2} = \frac{| \mathcal{A}_a |}{( \gamma_a S_{\mathsf{n}} )^{1/2}}
+\ee
+be the signal-to-noise ratio that the mode $a$ would have if it were alone. The relative error on the amplitude of a single mode is thus $\langle | \hat{\mathcal{A}} - \mathcal{A} |^2 \rangle^{1/2}/| \mathcal{A} | = \sqrt{2}/\varrho$, i.e. $1/\varrho$ for the modulus and $1/\varrho$ for the phase.
+
+The matrix $\mathsf{H}$ is of a classical type: its elements are of the form $1/( x_a + y_b )$, with $x_a := \mathrm{i}\omega_a$ and $y_b := -\mathrm{i}\,\overline{\omega_b} = \overline{x_b}$. Such a matrix is called a \defin{Cauchy matrix}\index{Cauchy matrix}, and its determinant is known in closed form.
+
+\begin{tlemma}{Cauchy's determinant}{rin:spec_Cauchy}
+Let $x_1,\ldots,x_K$ and $y_1,\ldots,y_K$ be complex numbers such that $x_a + y_b\neq 0$ for all $a$ and $b$. Then
+\be \label{e:rin:spec_Cauchy}
+    \det\left( \frac{1}{x_a + y_b} \right) _{1\leq a,b\leq K} = \frac{\prod_{a<b} ( x_a - x_b ) ( y_a - y_b )}{\prod_{a,b} ( x_a + y_b )} .
+\ee
+\end{tlemma}
+\begin{proof}
+By induction on $K$, the case $K=1$ being obvious. Let $D_K$ be the determinant. Subtracting the last row from each of the others, we use $1/( x_a+y_b ) - 1/( x_K+y_b ) = ( x_K - x_a )/[ ( x_a+y_b ) ( x_K+y_b ) ]$: the factor $x_K - x_a$ can be taken out of the row $a<K$ and the factor $1/( x_K+y_b )$ out of the column $b$.
+In the remaining determinant, the rows $a<K$ have the elements $1/( x_a+y_b )$ and the last row is made of ones. Subtracting its last column from each of the others, we get in the same way the factors $y_K - y_b$ for the columns $b<K$ and $1/( x_a+y_K )$ for the rows $a<K$, and a last row equal to $( 0, \ldots, 0, 1 )$, so that the determinant that remains is $D_{K-1}$. Hence
+\[
+    D_K = \frac{\prod_{a<K} ( x_K - x_a ) ( y_K - y_a )}{\prod_{b\leq K} ( x_K + y_b ) \, \prod_{a<K} ( x_a + y_K )} \; D_{K-1} ,
+\]
+which is the relation obeyed by the right-hand side of (\ref{e:rin:spec_Cauchy}), since $( x_K - x_a ) ( y_K - y_a ) = ( x_a - x_K ) ( y_a - y_K )$.
+\end{proof}
+
+\begin{tprop}{fits by damped exponentials of known frequencies}{rin:spec_overtones}
+In the setting (\ref{e:rin:spec_complex})-(\ref{e:rin:spec_complex_LS}), with $K$ distinct frequencies $\omega_a$ of negative imaginary parts:
+\begin{enumerate}
+\item \emph{(statistical errors)} The matrix $\mathsf{H}$ is Hermitian and positive definite, and the variance of each estimated amplitude is
+\be \label{e:rin:spec_amplification}
+    \encadre{ \langle | \hat{\mathcal{A}}_a - \langle \hat{\mathcal{A}}_a \rangle |^2 \rangle = 2\gamma_a S_{\mathsf{n}} \; \mathfrak{A}_a^2 , \qquad \mathfrak{A}_a := \prod_{c\neq a} \frac{| \omega_a - \overline{\omega_c} |}{| \omega_a - \omega_c |} \; \geq 1 } :
+\ee
+with respect to a fit in which the mode $a$ would be alone, the error is multiplied by the \defin{amplification factor} $\mathfrak{A}_a$, and the relative errors on the modulus and on the phase of $\mathcal{A}_a$ are $\mathfrak{A}_a/\varrho_a$.
+\item \emph{(bias)} If the signal contains, in addition to (\ref{e:rin:spec_complex}), a mode $\mathcal{A}_{\rm x} \, \mathrm{e}^{-\mathrm{i}\omega_{\rm x} t}$ whose frequency $\omega_{\rm x}$, of negative imaginary part, is not among the $\omega_a$, the estimated amplitudes are shifted, in the mean, by
+\be \label{e:rin:spec_projection}
+    \encadre{ \langle \hat{\mathcal{A}}_a \rangle - \mathcal{A}_a = \mathfrak{P}_a \, \mathcal{A}_{\rm x} , \qquad \mathfrak{P}_a := \prod_{c\neq a} \frac{\omega_{\rm x} - \omega_c}{\omega_a - \omega_c} \; \prod_{b} \frac{\omega_a - \overline{\omega_b}}{\omega_{\rm x} - \overline{\omega_b}} } ,
+\ee
+where the first product runs over the $K-1$ modes of the model other than $a$ and the second one over the $K$ modes of the model.
+\item \emph{(transient at the start)} If the signal contains, in addition to (\ref{e:rin:spec_complex}), a component $\delta h = c \, g_\varepsilon$, where $c\in\mathbb{C}$ and $g_\varepsilon$ is a non-negative function of unit integral that vanishes outside $[0,\varepsilon]$, then, when $\varepsilon\to 0$, the shifts of the estimated amplitudes tend to
+\be \label{e:rin:spec_transient}
+    \encadre{ \langle \hat{\mathcal{A}}_a \rangle - \mathcal{A}_a = \mathfrak{S}_a \, c , \qquad \mathfrak{S}_a := \sum_b ( \mathsf{H}^{-1} )_{ab} = \mathrm{i} \; \frac{\prod_b ( \omega_a - \overline{\omega_b} )}{\prod_{c\neq a} ( \omega_a - \omega_c )} } ,
+\ee
+and $| \mathfrak{S}_a | = 2\gamma_a \, \mathfrak{A}_a$.
+\item \emph{(equally spaced damping rates)} If $\omega_a = \Omega - \mathrm{i} ( 2a+1 ) \gamma$ for $0\leq a<K$, with $\Omega\in\mathbb{R}$ and $\gamma>0$, then $2\gamma \, \mathsf{H}$ is the Hilbert matrix, of elements $1/(a+b+1)$, and
+\be \label{e:rin:spec_Hilbert}
+    \encadre{ \mathfrak{A}_a = \frac{( a+K )!}{( 2a+1 ) \, ( a! )^2 \, ( K-1-a )!} } , \qquad \mathfrak{A}_0 = K , \qquad \mathfrak{A}_{K-1} = \binom{2K-2}{K-1} .
+\ee
+Moreover, if the unmodelled mode belongs to the same sequence, $\omega_{\rm x} = \Omega - \mathrm{i} ( 2n+1 ) \gamma$ with $n\geq K$, then
+\be \label{e:rin:spec_Hilbert_bias}
+    \mathfrak{P}_0 = (-1)^{K-1} \binom{n-1}{K-1} \frac{K! \, n!}{( n+K )!} ,
+\ee
+and, for the next mode of the sequence, $n=K$,
+\be \label{e:rin:spec_Hilbert_bias_K}
+    \mathfrak{P}_0 = \frac{(-1)^{K-1}}{\binom{2K}{K}} , \qquad \mathfrak{P}_{K-1} = \frac{K}{2} .
+\ee
+\end{enumerate}
+\end{tprop}
+\begin{proof}
+\emph{1.} From (\ref{e:rin:spec_Gram}), $\overline{\mathsf{H}_{ba}} = 1/[ -\mathrm{i} ( \overline{\omega_a} - \omega_b ) ] = \mathsf{H}_{ab}$, and, for any complex vector $(v_a)\neq 0$, $\sum_{a,b} \overline{v_b} \, \mathsf{H}_{ba} v_a = \langle \sum_b v_b \mathsf{e}_b , \sum_a v_a \mathsf{e}_a \rangle > 0$, since exponentials of distinct frequencies are linearly independent.
+By Cramer's rule, $( \mathsf{H}^{-1} )_{aa} = \det\mathsf{H}^{(a)}/\det\mathsf{H}$, where $\mathsf{H}^{(a)}$ is the matrix $\mathsf{H}$ deprived of its row $a$ and of its column $a$. Both are Cauchy matrices, with $x_a = \mathrm{i}\omega_a$ and $y_b = \overline{x_b}$, so that $x_a + y_b = \mathrm{i} ( \omega_a - \overline{\omega_b} )$.
+In the ratio of the two expressions (\ref{e:rin:spec_Cauchy}), all the factors that do not involve the index $a$ cancel, and there remains
+\[
+    ( \mathsf{H}^{-1} )_{aa} = \frac{( x_a + \overline{x_a} ) \prod_{c\neq a} ( x_a + \overline{x_c} ) ( x_c + \overline{x_a} )}{\prod_{c\neq a} ( x_a - x_c ) ( \overline{x_a} - \overline{x_c} )} = 2\gamma_a \prod_{c\neq a} \frac{| x_a + \overline{x_c} |^2}{| x_a - x_c |^2} = 2\gamma_a \prod_{c\neq a} \frac{| \omega_a - \overline{\omega_c} |^2}{| \omega_a - \omega_c |^2} ,
+\]
+where we have used $x_a + \overline{x_a} = 2 \, \mathrm{Re} ( \mathrm{i}\omega_a ) = 2\gamma_a$ and $x_c + \overline{x_a} = \overline{x_a + \overline{x_c}}$. With (\ref{e:rin:spec_complex_LS}), this is (\ref{e:rin:spec_amplification}).
+Each factor of $\mathfrak{A}_a$ is larger than one: $| \omega_a - \overline{\omega_c} |^2 - | \omega_a - \omega_c |^2 = ( \gamma_a+\gamma_c )^2 - ( \gamma_a-\gamma_c )^2 = 4\gamma_a\gamma_c > 0$, the real parts of $\omega_a - \overline{\omega_c}$ and $\omega_a - \omega_c$ being equal.
+Since the real and imaginary parts of the noise are independent and have the same variance, $\langle \mathsf{n}_k \mathsf{n}_l \rangle = 0$, so that $\langle ( \hat{\mathcal{A}}_a - \langle \hat{\mathcal{A}}_a \rangle )^2 \rangle = 0$: the variance $2\gamma_a S_{\mathsf{n}} \mathfrak{A}_a^2$ of the complex amplitude is shared equally between any two orthogonal directions of the complex plane, whence the relative errors $( \gamma_a S_{\mathsf{n}} )^{1/2} \mathfrak{A}_a/| \mathcal{A}_a | = \mathfrak{A}_a/\varrho_a$.
+
+\emph{2.} By (\ref{e:rin:spec_complex_LS}) with $\delta h = \mathcal{A}_{\rm x} \mathsf{e}_{\rm x}$, the shifts are $\mathfrak{P}_a \mathcal{A}_{\rm x}$, where $( \mathfrak{P}_a )$ is the solution of the linear system $\sum_a \mathsf{H}_{ba} \mathfrak{P}_a = \langle \mathsf{e}_b , \mathsf{e}_{\rm x} \rangle$, whose right-hand side is $1/( x_{\rm x} + y_b )$ with $x_{\rm x} := \mathrm{i}\omega_{\rm x}$.
+By Cramer's rule, $\mathfrak{P}_a$ is the ratio to $\det\mathsf{H}$ of the determinant of the matrix obtained by replacing the column $a$ of $\mathsf{H}$ by this right-hand side, i.e. of the Cauchy matrix in which $x_a$ is replaced by $x_{\rm x}$. In the ratio of the two expressions (\ref{e:rin:spec_Cauchy}), the factors that do not contain $x_a$ cancel and
+\[
+    \mathfrak{P}_a = \prod_{c\neq a} \frac{x_{\rm x} - x_c}{x_a - x_c} \; \prod_b \frac{x_a + y_b}{x_{\rm x} + y_b} ,
+\]
+which is (\ref{e:rin:spec_projection}).
+
+\emph{3.} Since $\mathsf{e}_b(t)\to 1$ uniformly on $[0,\varepsilon]$ when $\varepsilon\to 0$, $\langle \mathsf{e}_b , \delta h \rangle = c \int_0^\varepsilon \overline{\mathsf{e}_b} \, g_\varepsilon \, \D t\to c$ for every $b$, and, by (\ref{e:rin:spec_complex_LS}), the shifts tend to $c \sum_b ( \mathsf{H}^{-1} )_{ab}$.
+To evaluate this sum, we note that the vector whose components are all equal to $1$ is the limit, for $x\to+\infty$, of the vector of components $x/( x + y_b )$: hence, by continuity of the solution of a linear system with respect to its right-hand side, $\sum_b ( \mathsf{H}^{-1} )_{ab}$ is the limit of $x$ times the expression of $\mathfrak{P}_a$ obtained in point~2, in which $x_{\rm x}$ is replaced by $x$:
+\[
+    \mathfrak{S}_a = \lim_{x\to+\infty} \; x \prod_{c\neq a} \frac{x - x_c}{x_a - x_c} \; \prod_b \frac{x_a + y_b}{x + y_b} = \frac{\prod_b ( x_a + y_b )}{\prod_{c\neq a} ( x_a - x_c )} ,
+\]
+the ratio of the $K$ factors containing $x$ in the numerator to the $K$ factors containing $x$ in the denominator tending to one. With $x_a + y_b = \mathrm{i} ( \omega_a - \overline{\omega_b} )$ and $x_a - x_c = \mathrm{i} ( \omega_a - \omega_c )$, this is the expression of (\ref{e:rin:spec_transient}); its modulus is the product of $| \omega_a - \overline{\omega_a} | = 2\gamma_a$ by $\mathfrak{A}_a$.
+
+\emph{4.} Here $\omega_a - \overline{\omega_b} = -2\mathrm{i}\gamma ( a+b+1 )$ and $\omega_a - \omega_c = -2\mathrm{i}\gamma ( a-c )$, so that $\mathsf{H}_{ba} = 1/[ 2\gamma ( a+b+1 ) ]$ and $\mathfrak{A}_a = \prod_{c\neq a} ( a+c+1 )/| a-c |$.
+The product of the numerators is $( a+1 ) ( a+2 ) \cdots ( a+K )$ deprived of the factor $2a+1$, i.e. $( a+K )!/[ a! \, ( 2a+1 ) ]$, and that of the denominators is $a! \, ( K-1-a )!$: this is (\ref{e:rin:spec_Hilbert}), which gives $K!/( K-1 )! = K$ for $a=0$ and $( 2K-1 )!/[ ( 2K-1 ) \, ( ( K-1 )! )^2 ] = ( 2K-2 )!/( ( K-1 )! )^2$ for $a = K-1$.
+For the unmodelled mode of index $n\geq K$, (\ref{e:rin:spec_projection}) becomes $\mathfrak{P}_a = \prod_{c\neq a} ( n-c )/( a-c ) \, \prod_b ( a+b+1 )/( n+b+1 )$. For $a=0$, the first product is $\prod_{c=1}^{K-1} ( n-c )/( -c ) = (-1)^{K-1} ( n-1 )!/[ ( n-K )! \, ( K-1 )! ]$ and the second one is $K!/[ ( n+1 ) \cdots ( n+K ) ] = K! \, n!/( n+K )!$; for $n=K$, their product is $(-1)^{K-1} ( K! )^2/( 2K )!$.
+For $a = K-1$ and $n=K$, the first product is $\prod_{c=0}^{K-2} ( K-c )/( K-1-c ) = K!/( K-1 )! = K$ and the second one is $\prod_{b=0}^{K-1} ( K+b )/( K+b+1 ) = K/(2K)$.
+\end{proof}
+
+\begin{table}
+\centerline{\footnotesize
+\begin{tabular}{|c|ccc|cc|cc|cc|c|}
+\hline
+ & \multicolumn{3}{c|}{Kerr, complex data} & \multicolumn{2}{c|}{Kerr, real data} & \multicolumn{2}{c|}{Hilbert} & \multicolumn{2}{c|}{Kerr} & Hilbert \\
+$K$ & $\mathfrak{A}_0$ & $\mathfrak{A}_1$ & $\mathfrak{A}_{K-1}$ & $\mathfrak{A}^{\rm real}_0$ & $\mathfrak{A}^{\rm real}_{K-1}$ & $\mathfrak{A}_0$ & $\mathfrak{A}_{K-1}$ & $| \mathfrak{P}_0 |$ & $| \mathfrak{P}_{K-1} |$ & $| \mathfrak{P}_{K-1} |$ \\
+\hline
+\tabinput{gen/rin_spec_cauchy.tex}\end{tabular}}
+\caption[]{\label{t:rin:spec_Cauchy} \small
+Fits of a ringdown by the $K$ first modes $(2,2,n)$, $n<K$, of the Kerr black hole $\bar{a} = 0.7$, with known frequencies and free complex amplitudes: amplification factors (\ref{e:rin:spec_amplification}) of the statistical errors on the amplitudes of the fundamental mode, of the first overtone and of the highest overtone of the model,
+and moduli of the coefficients (\ref{e:rin:spec_projection}) by which the amplitude of the first omitted overtone, $n=K$, is transferred to the fundamental mode and to the highest overtone of the model. The columns ``real data'' give the amplification factors for the real signal of one detector, computed numerically; the columns ``Hilbert'' give the values (\ref{e:rin:spec_Hilbert}) and (\ref{e:rin:spec_Hilbert_bias_K}) for equally spaced damping rates.}
+\end{table}
+
+\paragraph{Consequences.}
+The damping rates of the modes $(2,2,n)$ of a Kerr black hole are not far from the odd multiples of that of the fundamental mode, and their oscillation frequencies are close to each other (Sec.~\ref{s:rin:spectrum}): the model of point~4 is a caricature of the overtones, and Table~\ref{t:rin:spec_Cauchy} shows that it is a faithful one.
+The Hilbert matrix is the textbook example of an ill-conditioned matrix; that it appears here explains the difficulties met in the fits of Sec.~\ref{s:rin:exc_overtones}. More precisely, Property~\ref{p:rin:spec_overtones} has the following consequences, which give a quantitative content to the debate on the overtones.
+\begin{itemize}
+\item \emph{Adding overtones to the model protects the fundamental mode against the omitted overtones, but only partially.} The contamination of the amplitude of the fundamental mode by the first omitted overtone is $| \mathfrak{P}_0 | = 1/\binom{2K}{K}$ times the amplitude of that overtone: $1/2$, $1/6$, $1/20$, $1/70$ for $K = 1$, $2$, $3$, $4$, a decrease by a factor of three to four at each step, whereas the statistical error on this amplitude grows only like $\mathfrak{A}_0 = K$.
+But the following overtones are less well rejected: by (\ref{e:rin:spec_Hilbert_bias}), for $K=3$, $| \mathfrak{P}_0 | = 0.050$, $0.086$, $0.107$, $0.119$ for the omitted overtones $n = 3$, $4$, $5$, $6$ ($0.052$, $0.087$, $0.106$, $0.117$ for the Kerr black hole $\bar{a} = 0.7$), and these coefficients decrease only as $K/n$ for large $n$.
+What limits the effect of the high overtones is their rapid decay: if the fit starts a time $\Delta$ after the time at which the amplitudes are defined, the contribution of the overtone $n$ is multiplied by $\mathrm{e}^{-( \gamma_n-\gamma_0 ) \Delta}$.
+\item \emph{It does not protect against what is not a mode.} By point~3, a short transient at the start of the fit --- a residue of the prompt response or of the merger ---, of time integral $c$, shifts the amplitude of the mode $a$ by $2\gamma_a \mathfrak{A}_a | c |$: the sensitivity of the fundamental mode to such a component \emph{grows} with the number of modes, like $K$, and that of the highest overtone much faster, like $( 2K-1 ) \binom{2K-2}{K-1}$ in the model of point~4.
+\item \emph{The highest overtones of the model are not measured.} The error on the amplitude of the last mode included is amplified by $\binom{2K-2}{K-1}$, i.e. $2$, $6$, $20$, $70$ for $K = 2$ to $5$ and more than $10^3$ for $K=8$, and this mode absorbs $K/2$ times the amplitude of the first omitted one: its fitted amplitude is, for the most part, a container for what the model lacks.
+For the eight modes of the black hole $\bar{a} = 0.7$, the amplification factors are $7.5$, $1.4\times 10^2$, $1.2\times 10^3$, $5.5\times 10^3$, $1.3\times 10^4$, $1.6\times 10^4$, $1.0\times 10^4$ and $2.4\times 10^3$: the amplitude of the overtone $n$ is meaningful only if $\varrho_n\gg\mathfrak{A}_n$, where $\varrho_n$ is computed with the amplitude that the overtone has at the starting time of the fit and with a ``noise'' that includes every unmodelled part of the signal.
+\item \emph{A good fit is not a measurement.} The residual of the fit decreases rapidly when $K$ increases, since each new function $\mathsf{e}_a$ is almost a linear combination of the others: this is the very reason why the amplitudes are poorly determined. The fits of Table~\ref{t:rin:fit}, where the fundamental modes were recovered within a few $10^{-3}$, the first prograde overtone within a few per cent and the third ones not at all, in spite of excellent residuals, illustrate these points.
+\end{itemize}
+For the real signal of a single detector, the situation is worse. The Fisher matrix of the amplitudes then contains the additional terms in $\mathcal{K}_0( \omega_a+\omega_b )$ of (\ref{e:rin:spec_Fisher_multi}), which are small for the fundamental mode but not for the overtones, whose quality factors are of order unity or less ($Q_{22n} = 1.07$, $0.61$, $0.40$ for $n = 1$, $2$, $3$ and $\bar{a} = 0.7$), and small changes of an ill-conditioned matrix change its inverse considerably.
+Defining the amplification factor $\mathfrak{A}^{\rm real}_a$ as the ratio of the standard deviation of $\mathcal{A}_a$ in the $K$-mode fit to its value $( 4\gamma_a S_{\mathsf{n}} )^{1/2}$ for a single mode of large $Q$, we find numerically (Table~\ref{t:rin:spec_Cauchy} and Sec.~\ref{s:rin:computer}) that $\mathfrak{A}^{\rm real}_a$ exceeds $\mathfrak{A}_a$ by $5\%$ and $14\%$ for $K=2$, by factors $1.2$, $1.6$, $2.3$ and $3.0$ for the four modes of $K=4$, and by up to two orders of magnitude for $K=8$, where the largest factor is $2\times 10^6$.
+The qualitative conclusions are unchanged, and reinforced.
+
+At the early times of the ringdown of a merger, all these effects are at work: the overtones are large --- at the peak of the signal, the first overtones have amplitudes comparable to or larger than that of the fundamental mode \cite{GieslIST19}, as in our experiment (Table~\ref{t:rin:experiment}) ---, and the prompt response and the nonlinearities are not negligible.
+
+\paragraph{Bias of a measured frequency and starting time.}
+When the frequencies are fitted, the unmodelled components bias them too. Let us consider the simplest case: the data contain the fundamental mode and the first overtone, $z = \mathcal{A}_0 \mathsf{e}_0 + \mathcal{A}_1 \mathsf{e}_1$, and they are fitted by a single mode $\mathcal{A} \, \mathrm{e}^{-\mathrm{i}\omega t}$ with free $\mathcal{A}$ and $\omega$.
+To first order in $\mathcal{A}_1$, the model is linearized around $( \mathcal{A}_0, \omega_0 )$: its derivatives with respect to $\mathcal{A}$ and $\omega$ are $\mathsf{e}_0$ and $-\mathrm{i}\mathcal{A}_0 \, t \, \mathsf{e}_0$, and the analogue of (\ref{e:rin:spec_complex_LS}) is the system
+\[
+    \left( \begin{array}{cc} \displaystyle \frac{1}{2\gamma_0} & \displaystyle \frac{-\mathrm{i}\mathcal{A}_0}{( 2\gamma_0 )^2} \\[2ex] \displaystyle \frac{\mathrm{i}\overline{\mathcal{A}_0}}{( 2\gamma_0 )^2} & \displaystyle \frac{2 | \mathcal{A}_0 |^2}{( 2\gamma_0 )^3} \end{array} \right) \left( \begin{array}{c} \delta\mathcal{A} \\[1ex] \delta\omega \end{array} \right)
+    = \left( \begin{array}{c} \langle \mathsf{e}_0 , \mathcal{A}_1 \mathsf{e}_1 \rangle \\[1ex] \langle -\mathrm{i}\mathcal{A}_0 \, t \, \mathsf{e}_0 , \mathcal{A}_1 \mathsf{e}_1 \rangle \end{array} \right) = \left( \begin{array}{c} \mathcal{A}_1/D \\[1ex] \mathrm{i}\overline{\mathcal{A}_0}\mathcal{A}_1/D^2 \end{array} \right) ,
+\]
+with $D := \mathrm{i} ( \omega_1 - \overline{\omega_0} )$, of positive real part $\gamma_0+\gamma_1$; the elements of the matrix are the Hermitian products of the two derivatives, and we have used $\int_0^\infty t^n \mathrm{e}^{-pt} \D t = n!/p^{n+1}$ for $p = 2\gamma_0$ and $p = D$. The determinant of the matrix is $| \mathcal{A}_0 |^2/( 2\gamma_0 )^4$, and solving for $\delta\omega$ gives $\delta\omega = \mathrm{i} ( \mathcal{A}_1/\mathcal{A}_0 ) ( 2\gamma_0 )^2 ( 2\gamma_0 - D )/D^2$. Since $2\gamma_0 - D = -\mathrm{i} ( \omega_1 - \omega_0 )$,
+\be \label{e:rin:spec_freq_bias}
+    \encadre{ \delta\omega_0 = - 4\gamma_0^2 \; \frac{\mathcal{A}_1}{\mathcal{A}_0} \; \frac{\omega_1 - \omega_0}{( \omega_1 - \overline{\omega_0} )^2} } .
+\ee
+For the modes $(2,2,0)$ and $(2,2,1)$ of the black hole $\bar{a} = 0.7$, $| \delta\omega_0 | = 0.50 \, \gamma_0 \, | \mathcal{A}_1/\mathcal{A}_0 |$ (the equally spaced model gives exactly $\gamma_0/2$): \emph{an overtone of the same amplitude as the fundamental mode shifts the measured complex frequency by about half the damping rate}, a huge bias: to give an order of magnitude, if it bears on the damping rate, the quality factor is changed by a factor $2/3$ or $2$, which, for $\bar{a} = 0.7$, would move the inferred spin parameter to about $0.1$ or $0.94$.
+Being a first-order formula, (\ref{e:rin:spec_freq_bias}) is accurate for small ratios only. We have compared it with fits of noiseless two-mode signals, for twelve values of the relative phase of the modes (Sec.~\ref{s:rin:computer}): its relative error is at most $2\%$ for an amplitude ratio $0.04$ and at most $10\%$ for a ratio $0.2$; for equal amplitudes, it varies between $6\%$ and $56\%$, depending on the phase, and the formula then gives the order of magnitude only.
+
+The amplitudes in (\ref{e:rin:spec_freq_bias}) are those at the starting time of the fit. If the fit starts a time $\Delta$ after the reference time at which the ratio $r := | \mathcal{A}_1/\mathcal{A}_0 |$ is defined, the bias is multiplied by $\mathrm{e}^{-( \gamma_1-\gamma_0 ) \Delta}$, whereas the statistical error on $\omega_0$, of root mean square $2\sqrt{2} \, \gamma_0/\varrho$ by (\ref{e:rin:spec_sigma_one}), is multiplied by $\mathrm{e}^{\gamma_0\Delta}$.
+The bias is smaller than the statistical error iff
+\be \label{e:rin:spec_t_min}
+    \encadre{ \Delta > \tau_1 \, \ln ( \mathfrak{b} \, r \, \varrho_0 ) , \qquad \mathfrak{b} := \frac{\sqrt{2} \, \gamma_0 \, | \omega_1 - \omega_0 |}{| \omega_1 - \overline{\omega_0} |^2} } ,
+\ee
+where $\varrho_0$ is the signal-to-noise ratio of the fundamental mode from the reference time and $\tau_1 = 1/\gamma_1$ the damping time of the overtone; $\mathfrak{b} = 0.177$ for $\bar{a} = 0.7$ (and $\sqrt{2}/8$ for the equally spaced model), and $\tau_1 = 4.09\,m$.
+For $r=1$, this gives $\Delta > 3.7\,m$ for $\varrho_0 = 14$, $8.0\,m$ for $\varrho_0 = 40$, $14.6\,m$ for $\varrho_0 = 200$ and $21.2\,m$ for $\varrho_0 = 10^3$: \emph{the louder the signal, the later a one-mode analysis must start}, by $\tau_1\ln 10 = 9.4\,m$ per decade of $\varrho_0$.
+At the minimal starting time, the signal-to-noise ratio that remains is $\varrho_0 \, \mathrm{e}^{-\gamma_0\Delta} = \varrho_0^{1-\gamma_0/\gamma_1} ( \mathfrak{b} r )^{-\gamma_0/\gamma_1}\simeq 1.8 \, \varrho_0^{0.67}$: $21$ for $\varrho_0 = 40$, $61$ for $\varrho_0 = 200$, $180$ for $\varrho_0 = 10^3$. A one-mode analysis thus wastes an increasing fraction of the information contained in loud signals.
+This is the motivation for including overtones in the model, which allows an earlier start \cite{GieslIST19,IsiGFST19}; the price is the amplification of the statistical errors described above and in Table~\ref{t:rin:spec_two}, and the dependence on the validity of the linear description at early times.
+Which strategy is the best depends on the signal-to-noise ratio and on the actual content of the signal; the experiment that follows illustrates this point.
+
+
+\subsection{Spectroscopy of a numerical black hole} \label{s:rin:spec_experiment}
+
+Let us put the whole procedure to the test on a signal for which the truth is known: the numerical solution of Sec.~\ref{s:rin:exc_experiment}, a scalar field of azimuthal number $\mm=2$ on the Kerr black hole $a = 0.9\,m$, generated by initial data localized near the black hole.
+We pretend that we know neither $m$ nor $a$, and we try to deduce them from the component $\chi_2$ of the signal recorded at $r_* = 40\,m$ (Fig.~\ref{f:rin:experiment}), on the interval $t_0\leq t\leq 130\,m$; the direct signal has passed the observer at $t = 56\,m$, and we denote by $\Delta := t_0 - 56\,m$ the delay of the start of the analysis.
+The signal is complex, and it contains two families of modes: the prograde modes $(2,2,n)$ and the mirror modes $(2,-2,n)'$, whose fundamental frequencies are $m\,\omega = 0.7816 - 0.0693\,\mathrm{i}$ and $-0.3878 - 0.0938\,\mathrm{i}$ (Table~\ref{t:rin:experiment}); at $t = 56\,m$, the mirror fundamental mode is $1.8$ times larger than the prograde one, and the first two prograde overtones are larger than both.
+The spectrum of reference is that of the scalar field ($s=0$), for which the functions $F$ and $Q$ of the modes $(2,\pm 2,n)$, $n\leq 2$, are computed as in Sec.~\ref{s:rin:spec_inversion}.
+
+\begin{table}
+\centerline{\small
+\begin{tabular}{|c|cccc|cc|cc|cc|}
+\hline
+ & \multicolumn{4}{c|}{two free damped sinusoids} & \multicolumn{2}{c|}{Kerr, $K=1$} & \multicolumn{2}{c|}{Kerr, $K=2$} & \multicolumn{2}{c|}{Kerr, $K=3$} \\
+$\Delta/m$ & $m$ & $\bar{a}$ & $\delta f'$ & $\delta\tau'$ & $m$ & $\bar{a}$ & $m$ & $\bar{a}$ & $m$ & $\bar{a}$ \\
+\hline
+\tabinput{gen/rin_spec_exp.tex}\end{tabular}}
+\caption[]{\label{t:rin:spec_exp} \small
+Mass (in units of the true one) and spin parameter deduced from the noiseless numerical signal of Sec.~\ref{s:rin:exc_experiment} (true values $m=1$, $\bar{a} = 0.9$), as functions of the delay $\Delta$ between the arrival of the signal and the start of the fit.
+Columns 2 to 5: fit by two damped sinusoids of free frequencies; $(m,\bar{a})$ are deduced from the prograde one by (\ref{e:rin:spec_inverse}), and $\delta f'$, $\delta\tau'$ are the deviations (\ref{e:rin:spec_deviations}) of the other one from the mirror mode $(2,-2,0)'$ of the black hole so determined.
+Other columns: fits in which all the frequencies are those of the $K$ first prograde modes and of the $K$ first mirror modes of a Kerr black hole of free parameters $(m,\bar{a})$, with free amplitudes.}
+\end{table}
+
+\paragraph{Noiseless signal: systematic errors.}
+We first fit the signal by two damped sinusoids with free complex frequencies and amplitudes, without any assumption on their nature (the starting values of the frequencies are obtained by a linear-prediction method, Sec.~\ref{s:rin:computer}). The fit returns one frequency of positive real part and one of negative real part, which we interpret as the fundamental prograde and mirror modes.
+The first one gives $(m,\bar{a})$ by (\ref{e:rin:spec_inverse}), and the second one is compared with the mirror mode predicted for these parameters (Table~\ref{t:rin:spec_exp}, columns 2 to 5).
+For a late start, $\Delta = 34\,m$, we find $m = 0.9984$ and $\bar{a} = 0.8981$, and the second mode agrees with the prediction within $0.4\%$ in frequency and in damping time: \emph{the numerical black hole is identified as a Kerr black hole, and its parameters are recovered to two parts in a thousand}.
+But for an early start the result is badly wrong: for $\Delta = 2\,m$, $m = 0.907$ and $\bar{a} = 0.668$, and the second mode deviates from the Kerr prediction by $-14\%$ in frequency and $+11\%$ in damping time --- a spurious violation of the no-hair theorem, entirely due to the overtones that the model ignores, as explained in Sec.~\ref{s:rin:spec_overtones}.
+The errors decrease with $\Delta$ roughly as $\mathrm{e}^{-( \gamma_1-\gamma_0 ) \Delta}$, as expected: the error on $\bar{a}$ is $0.23$, $0.11$, $0.05$, $0.026$ and $0.007$ for $\Delta/m = 2$, $6$, $10$, $14$ and $24$.
+Let us also note that a single damped sinusoid does not describe this signal at all (its residual exceeds $30\%$), since the two families have comparable amplitudes, and that a fit by three free sinusoids returns, in addition, a strongly damped sinusoid in the region of the prograde overtones --- for $\Delta = 6\,m$, $m\,\omega = 0.692 - 0.254\,\mathrm{i}$, the first overtone being at $0.778 - 0.208\,\mathrm{i}$ ---, and a fundamental prograde frequency that is much less biased, $0.7761 - 0.0686\,\mathrm{i}$ instead of $0.7417 - 0.0873\,\mathrm{i}$, at the price of a larger sensitivity to the noise: with the noise level corresponding to $\varrho = 50$ below, the scatter of this frequency is $2.3$ times larger than with two sinusoids (Sec.~\ref{s:rin:computer}).
+
+We then impose the Kerr spectrum, as is done in most analyses of real signals: the model is the sum of the $K$ first prograde modes and of the $K$ first mirror modes of a Kerr black hole of parameters $(m,\bar{a})$, all the frequencies being functions of these two unknowns, with $2K$ free complex amplitudes.
+With the fundamental modes only ($K=1$), the bias is of the same order as before: $\bar{a} = 0.798$ for a fit starting at the arrival of the signal ($\Delta=0$), $0.864$ for $\Delta = 6\,m$, $0.885$ for $\Delta = 14\,m$.
+With the first overtones ($K=2$), the error on $\bar{a}$ falls to $0.06$ for $\Delta=0$ and to $0.01$ for $\Delta = 6\,m$; and with two overtones in each family ($K=3$), \emph{the fit that starts at the very arrival of the signal gives $m = 0.990$ and $\bar{a} = 0.896$}, and the errors are below $0.5\%$ for all the later starting times.
+This is the phenomenon discovered by Giesler et al. \cite{GieslIST19} on the waveforms of numerical relativity: with enough overtones, the parameters of the black hole are correctly recovered from the earliest times.
+Our experiment confirms it, and, since the true complex amplitudes of the modes are known here (Sec.~\ref{s:rin:exc_experiment}), it also shows what this success does and does not mean.
+Let us measure the error on an amplitude by $| \mathcal{A}^{\rm fit}/\mathcal{A} - 1 |$, as in Table~\ref{t:rin:fit}. In the fit with $K=3$ and $\Delta=0$, the amplitudes of the two fundamental modes are recovered within $19\%$ (prograde) and $9\%$ (mirror), their moduli being correct within $9\%$ and $3\%$;
+by comparison, in the fit with $K=1$, the error on the amplitude of the prograde fundamental mode is $200\%$.
+But the errors on the four overtones of the model are $70\%$ and $127\%$ for the prograde ones, $104\%$ and $600\%$ for the mirror ones (the modulus of the second prograde overtone happens to be correct within $9\%$, but not its phase).
+\emph{The overtones of the model do their job, which is to protect the measurement of $(m,\bar{a})$ from the early part of the signal, without being individually measured}, in line with what Property~\ref{p:rin:spec_overtones} leads one to expect (the property itself assumes known frequencies, whereas $m$ and $\bar{a}$ are fitted here).
+
+\begin{figure}
+\centerline{
+\begin{tikzpicture}[xscale=0.25, yscale=3.6]
+\foreach \xo/\lab in {0/50, 30/200} {
+\draw[->] (\xo,-2.25) -- (\xo+26,-2.25);
+\node at (\xo+13,-2.52) {$\Delta/m$};
+\foreach \x in {0,6,12,18,24} {\draw (\xo+\x,-2.25) -- (\xo+\x,-2.275) node[below] {\small $\x$};}
+\node at (\xo+5.5,-0.68) {$\varrho = \lab$};
+}
+\draw[->] (0,-2.25) -- (0,-0.55) node[above right, xshift=-6mm] {$\log_{10}$ of the error on $\bar{a}$};
+\draw (30,-2.25) -- (30,-0.6);
+\foreach \y in {-2.0,-1.5,-1.0} {\draw (0,\y) -- (-0.4,\y) node[left] {\small $\y$}; \draw (30,\y) -- (29.6,\y);}
+\begin{scope}
+\clip (-0.5,-2.25) rectangle (55,-0.6);
+\input{gen/rin_spec_figMC}
+\end{scope}
+\end{tikzpicture}}
+\caption[]{\label{f:rin:spec_MC} \small
+Error on the spin parameter deduced from the numerical signal of Sec.~\ref{s:rin:exc_experiment} to which a white noise has been added, as a function of the delay $\Delta$ of the start of the analysis, for the Kerr-constrained fits with $K=1$ (blue), $K=2$ (green) and $K=3$ (red) modes in each family.
+Solid lines: root mean square of $\hat{\bar{a}} - 0.9$ over $1000$ realizations of the noise; dashed lines: error of the noiseless fit (bias). Left: signal-to-noise ratio $\varrho = 50$ on the interval $56\,m\leq t\leq 130\,m$; right: $\varrho = 200$. The fits are restricted to $0.31\leq\bar{a}\leq 0.989$, which limits the errors at the largest delays for $\varrho = 50$.}
+\end{figure}
+
+\paragraph{Noisy signal: the trade-off.}
+We now add to the signal a complex white noise, of a level such that the signal-to-noise ratio of the data on $[56\,m,130\,m]$ is $\varrho = 50$ or $\varrho = 200$, and we repeat the Kerr-constrained fits for $1000$ realizations of the noise (Sec.~\ref{s:rin:computer}); the root mean squares quoted below have a statistical uncertainty of about $2.5\%$.
+Figure~\ref{f:rin:spec_MC} shows the root mean square of the error on $\bar{a}$, which combines the bias and the statistical scatter, as a function of the delay $\Delta$.
+\begin{itemize}
+\item The error results from a trade-off: at early times the bias dominates, at late times the scatter, which grows exponentially with $\Delta$. The more modes in the model, the earlier the optimum: for $\varrho = 200$, the smallest error is reached at $\Delta = 18\,m$ for $K=1$, at $\Delta = 8\,m$ for $K=2$, and at the earliest time considered, $\Delta=0$, for $K=3$, for which the bias is already smaller than the scatter there.
+\item At a given $\Delta$, the scatter increases with the number of modes: for $\varrho = 200$ and $\Delta = 8\,m$, the standard deviation of $\hat{\bar{a}}$ is $0.006$, $0.011$ and $0.020$ for $K = 1$, $2$ and $3$. This is the amplification of Sec.~\ref{s:rin:spec_overtones}. (For $K\geq 2$, where the model fits the data, and $\Delta\leq 10\,m$, these standard deviations agree within $15\%$ with those deduced from the Fisher matrix.)
+\item The best achievable error decreases when overtones are included, \emph{if the signal-to-noise ratio is high enough}: for $\varrho = 200$, it is $0.015$ for $K=1$, $0.011$ for $K=2$ and $0.009$ for $K=3$, a gain of a factor $1.6$. For $\varrho = 50$, the three models give nearly the same best error, $0.040$, $0.037$ and $0.037$: the benefit of the earlier start is almost cancelled by the amplification of the noise.
+\end{itemize}
+The conclusion is nuanced. The numbers are those of one example --- one set of initial data, one spin, a scalar field, with mirror modes that are unusually strong ---, and the signal-to-noise ratio at which the overtones become useful depends on the relative amplitudes of the modes; but we expect the qualitative picture to be general: including overtones is the right thing to do for loud signals, where it can improve the measurement of the parameters of the black hole by a factor of order two; it helps little for weaker ones; and in no case does a successful fit imply that the overtones have been measured one by one.
+Testing the Kerr nature of the remnant \emph{with} an overtone --- by freeing its frequency --- is a more demanding task than using overtones to improve the measurement of $(m,\bar{a})$, as shown by the last column of Table~\ref{t:rin:spec_two}.
+
+
+\subsection{Observational status} \label{s:rin:spec_observations}
+
+We end with a brief account of the measurements, as of the time of writing. The statements of this subsection are quoted from the references; they are the results of statistical analyses that we do not reproduce, and several of them are still debated.
+
+\paragraph{Orders of magnitude.}
+By (\ref{e:rin:spec_units}) and Table~\ref{t:rin:spec_modes}, the mode $(2,2,0)$ of a remnant of redshifted mass $(1+z)M$ and of spin $\bar{a} = 0.7$ has the frequency $17.2\;{\rm kHz}\times M_\odot/[ (1+z)M ]$ and a damping time close to one period ($f\tau = Q/\pi = 1.05$).
+For the mergers of stellar-mass black holes, $(1+z)M\sim 20$ to $300\,M_\odot$, it lies between $60\;{\rm Hz}$ and $900\;{\rm Hz}$, in the band of the ground-based interferometers LIGO, Virgo and KAGRA, and it lasts between $1$ and $20$ milliseconds;
+for the mergers of massive black holes of $10^5$ to $10^7\,M_\odot$, it lies between $2\;{\rm mHz}$ and $0.2\;{\rm Hz}$, in the band of the future space-borne interferometer LISA, and lasts from seconds to minutes.
+The ringdown carries a small part of the signal-to-noise ratio of a coalescence for the light systems, whose inspiral is long in the band of the detectors, and a large part for the heavy ones.
+
+\paragraph{GW150914.}
+The first signal detected, GW150914 \cite{LIGO16a}, came from the merger of two black holes of about $36$ and $29\,M_\odot$ and had a total signal-to-noise ratio of about $24$.
+In the analysis that accompanied the discovery \cite{LIGO16b}, a single damped sinusoid was fitted to the data after the merger, for several starting times: the frequency and the damping time so obtained began to be compatible with those of the mode $(2,2,0)$ of the remnant inferred from the whole signal for the fits starting $3$ milliseconds after the merger, i.e. about $10\,m$, and were fully so for a start at $5$ milliseconds, where the signal-to-noise ratio of the part of the signal analysed was about $6$; the damped sinusoid was no longer detectable for starting times later than $9$ milliseconds.
+With a signal-to-noise ratio of this order, (\ref{e:rin:spec_sigma_one}) gives a damping time known to $30\%$ at best: this was a consistency check, not yet a measurement.
+
+Following the results of Giesler et al. \cite{GieslIST19}, Isi et al. \cite{IsiGFST19} analysed the same data from the peak of the signal with a model containing the fundamental mode and overtones.
+They reported evidence for at least one overtone --- an amplitude that differs from zero by $3.6$ standard deviations ---, a mass and a spin of the remnant consistent with those deduced from the whole signal, and a frequency of the first overtone in agreement with the Kerr value, $\delta f_{221} = -0.05\pm 0.2$ (interval of $68\%$ probability).
+This claim was disputed by Cotesta et al. \cite{CotesCBC22}, who found no evidence for an overtone after the peak and argued that the result was dominated by the noise; the exchange that followed \cite{IsiF23,CarulCBC23} revealed the sensitivity of the conclusion to details of the analysis --- the sampling rate, the estimation of the noise, and above all the starting time, which must be located with respect to the peak of the signal to a fraction of the damping time of the overtone, $\tau_{221}\simeq 1.4\;{\rm ms}$ here.
+Independent analyses with other methods found evidence for the overtone, but at a lower significance \cite{FinchM22}, or stronger evidence \cite{MaSC23}; a moderate evidence when the fit starts within a fraction of a millisecond of the peak, the arrival time and the position of the source being fixed, and none for later starts \cite{WangCAKKNNW25}; and no significant evidence once the uncertainty on the arrival time and on the position of the source is taken into account \cite{CorreWWC24}.
+This is what the estimates of Sec.~\ref{s:rin:spec_modes} lead one to expect for a signal-to-noise ratio of order ten in the ringdown: the presence of a second damping time is at the limit of detectability.
+The mass and the spin deduced from the ringdown of GW150914 were also used for the first test of the area theorem \cite{IsiFGST21}: the area (\ref{e:rin:spec_area}) of the remnant was found larger than the sum of the areas of the initial black holes with a probability of $97\%$ ($95\%$ when the ringdown is described without overtones).
+
+\paragraph{GW190521 and other signals.}
+The signal GW190521 \cite{LIGO20}, emitted by an exceptionally massive system --- according to the analyses of the whole signal, the redshifted mass of the remnant is about $260\,M_\odot$, which puts its mode $(2,2,0)$ near $65\;{\rm Hz}$ ---, is dominated by the merger and the ringdown.
+Capano et al. \cite{CapanCWAKNWNK23} found in it two damped sinusoids, which they identified with the modes $(2,2,0)$ and $(3,3,0)$, the model with two modes being preferred to that with one by a Bayes factor of $56$; the amplitude of the second mode is $0.2^{+0.2}_{-0.1}$ times that of the first, and its frequency agrees with the Kerr prediction, $\delta f_{330} = -0.01^{+0.08}_{-0.09}$.
+The remnant that they deduce from these two modes has, however, a redshifted mass of $330^{+30}_{-40}\,M_\odot$ and a spin $\bar{a} = 0.86^{+0.06}_{-0.11}$, a mass markedly larger than the one above.
+An independent analysis by Siegel, Isi and Farr \cite{SiegeIF23} favours instead a description by the modes $(2,2,0)$ and $(2,1,0)$, with a possible contribution of $(3,2,0)$, which gives a remnant consistent with that of the whole signal and which these authors interpret as the signature of a precessing binary; according to them, the second frequency of Ref.~\cite{CapanCWAKNWNK23} is closer to that of the mode $(3,2,0)$ of this remnant. They also find that the data prefer a model with several modes to the mode $(2,2,0)$ alone only weakly, at the level of one to two standard deviations.
+This example illustrates the second caveat of Sec.~\ref{s:rin:spec_test}: at moderate signal-to-noise ratio, the identification of the modes is part of the problem.
+The LIGO-Virgo-KAGRA collaboration analyses the ringdown of all the suitable signals of its catalogues, both with damped sinusoids fitted to the data that follow the merger and with models of the complete signal in which the frequency and the damping time of the mode $(2,2,0)$ are allowed to deviate from their Kerr values \cite{BritoBR18}; these analyses report an overall consistency with the Kerr predictions \cite{LIGO21,LIGO25b,LIGO26b}. Let us mention, however, that when the events of the latest catalogue are combined, the Kerr values lie at the edge of the region of $98.6\%$ probability in one of the analyses ($93.8\%$ for the previous catalogue), a figure that decreases to $92.2\%$ when GW250114 is included; the authors attribute part of this apparent tension to the fluctuations expected with a finite number of events, and conclude that there is no strong evidence for a deviation \cite{LIGO26b}.
+
+\paragraph{GW250114.}
+The situation changed with GW250114 \cite{LIGO25,LIGO26}, observed in January 2025 by the two LIGO detectors with a signal-to-noise ratio of about $80$, three times that of GW150914, to which the source is otherwise very similar: two black holes of $33.6$ and $32.2\,M_\odot$ with small spins, and a remnant of redshifted mass $68.4\,M_\odot$ and spin $\bar{a} = 0.68$, for which $m = 0.337\;{\rm ms}$.
+The part of the signal that follows the merger has a signal-to-noise ratio of about $40$.
+\begin{itemize}
+\item \emph{One mode.} A single damped sinusoid fitted from $10.5\,m$ after the peak, where the signal-to-noise ratio of the remaining signal is still $21$, has $f = 247\pm 6\;{\rm Hz}$ and a damping rate $\gamma = 221^{+39}_{-32}\;{\rm s}^{-1}$ (intervals of $90\%$ probability) \cite{LIGO25}.
+These uncertainties are those that (\ref{e:rin:spec_sigma_one}) predicts: for $\varrho = 21$ and $Q\simeq 3.5$, $\sigma_f/f = 1/(Q\varrho) = 1.4\%$ and $\sigma_\gamma/\gamma = 2/\varrho = 9.5\%$, i.e., for Gaussian distributions, intervals of $\pm 2.2\%$ and $\pm 16\%$ at $90\%$ probability, to be compared with $\pm 2.4\%$ and $^{+18}_{-14}\%$.
+The inversion (\ref{e:rin:spec_inverse}) of these values gives $\bar{a} = 0.74$ and $(1+z)M = 72\,M_\odot$, with uncertainties of $0.12$ and $8\,M_\odot$ by (\ref{e:rin:spec_errors}): they are consistent with the values deduced from the whole signal.
+The starting time chosen is of the order of the one suggested by (\ref{e:rin:spec_t_min}), which gives $\Delta > 8\,m$ and a remaining signal-to-noise ratio of $21$ for $\varrho_0 = 40$ and $r=1$.
+\item \emph{Two modes.} When a second mode is included, with the Kerr relations between the frequencies, the data from $6\,m$ after the peak require the first overtone $(2,2,1)$: its amplitude differs from zero at the level of $4.1$ standard deviations, and remains significant, above three standard deviations, up to a starting time of $9\,m$.
+When the frequency of the overtone is left free, it is found in agreement with the Kerr value, $\delta f_{221} = 0.1\pm 0.3$ (interval of $90\%$ probability, like all those quoted for this signal), whereas its damping time is not constrained \cite{LIGO25}.
+A third mode of the same harmonic is not required by the data \cite{LIGO26}.
+\item \emph{The whole signal.} From an analysis of the complete signal with free deviations of the fundamental modes, Ref.~\cite{LIGO26} obtains $\delta f_{220} = 0.02\pm 0.02$ and $\delta\tau_{220} = -0.01^{+0.10}_{-0.09}$ (the frequency and the damping time used in Example~\ref{x:rin:spec_GW250114} come from this analysis), and, for the mode $(4,4,0)$, which contributes a signal-to-noise ratio of $3.6$ only, $\delta f_{440} = -0.06^{+0.25}_{-0.35}$.
+\item \emph{The area theorem.} The area of the remnant deduced from the single mode above exceeds the sum of the areas of the two initial black holes, deduced from the inspiral, at the level of $4.4$ standard deviations when the two loudest cycles that precede the peak are excluded from the analysis of the inspiral, and of at least $3.4$ standard deviations when a larger part of the signal is excluded \cite{LIGO25}.
+\end{itemize}
+GW250114 is thus the first signal for which the spectrum of a black hole is measured with some precision, in the sense of this section: the frequency of the dominant mode at the level of two per cent and its damping time at the level of ten per cent, and the frequency of a second mode, of the same harmonic, tested at the level of $30\%$.
+
+\paragraph{Prospects.}
+The precision of these tests will improve with the sensitivity of the detectors, as $1/\varrho$. According to the estimates of Ref.~\cite{BertiSBCB16}, made just after the first detection, the measurement of several modes should become routine with the detectors of the next generation --- the Einstein Telescope and Cosmic Explorer on the ground, and a space-borne interferometer such as LISA, for which between a few and hundreds of such measurements per year are expected, depending on the scenario for the formation of the massive black holes (see also Refs.~\cite{BaibhB19,BhagwFPF20,OtaC20});
+for the loudest ones, with signal-to-noise ratios of several hundreds or thousands in the ringdown, the statistical errors of Secs.~\ref{s:rin:spec_noise} and \ref{s:rin:spec_modes} will fall below the per cent, and even the per mille, level.
+The limiting factor will then be the systematic errors of Sec.~\ref{s:rin:spec_overtones}: by (\ref{e:rin:spec_t_min}), a model that ignores a component of the signal must be started later and later as the signal-to-noise ratio increases.
+An accurate description of everything that the ringdown contains besides a few quasinormal modes --- the overtones and their amplitudes, which requires a theory of the excitation coefficients for realistic sources (Sec.~\ref{s:rin:excitation}), the mirror modes, the quadratic modes, the effect of the absorption of radiation by the black hole and the tails (Sec.~\ref{s:rin:nonlinear}) --- will be needed to exploit such signals.
+In this sense, the subjects of the last three sections of this chapter, which may seem academic at the level of precision of the present observations, are the prerequisites of the black-hole spectroscopy of the coming decades \cite{BertiCC26}.
+
+\begin{notation}
+In this section, $\bar{a} = a/m$ is the dimensionless spin parameter (not a complex conjugate) and a prime on $F$ or $Q$ denotes a derivative with respect to $\bar{a}$; $\lambda_{\rm s}$ is the scale factor of Property~\ref{p:rin:spec_scaling}; $F_{\ell\mm n}$ and $Q_{\ell\mm n}$ are the dimensionless frequency and the quality factor (\ref{e:rin:spec_FQ}) of a mode, $f$ its frequency, $\tau$ its damping time and $\gamma = 1/\tau$ its damping rate (elsewhere in this chapter, $\tau$ is a parameter along a ray or a retarded time, and $\gamma_n$ a coefficient of Leaver's recurrence relation);
+$M$ is the mass of the black hole in conventional units, $z$ the redshift of the source, $\mathsf{J}$ an interval of values of $\bar{a}$; $\delta f_k$ and $\delta\tau_k$ are the relative deviations (\ref{e:rin:spec_deviations}) (and, when no confusion can arise, errors on $f_k$ and $\tau_k$); $\mathcal{A}_{\Hor}$ is the area of the event horizon.
+In the statistical part, $h(t;\mathsf{p})$ is the model of the signal, $\mathsf{p} = ( \mathsf{p}^i )$ its parameters, $\mathsf{p}_0$ their true values and $\hat{\mathsf{p}}$ their least-squares estimates, $h_i = \partial h/\partial\mathsf{p}^i$; $\mathsf{y}_k$ are the data, $\mathsf{n}_k$ the noise, of variance $\sigma_{\mathsf{n}}^2$ and spectral density $S_{\mathsf{n}}$, $\Delta t$ is the sampling interval, $t_0$ the starting time, $T$ the duration and $\nu$ a frequency in (\ref{e:rin:spec_inner_coloured});
+$( x \,|\, y )$ is the scalar product (\ref{e:rin:spec_inner_discrete}) or (\ref{e:rin:spec_inner}), $\langle\cdot\rangle$ the average over the noise [and $\langle u , v \rangle$ the Hermitian product (\ref{e:rin:spec_Gram})]; $\mathcal{I}$ is the Fisher matrix, $\varrho$ the signal-to-noise ratio (not a ratio of coefficients as in Sec.~\ref{s:rin:Leaver}), $\sigma_x$ the standard deviation of the quantity $x$;
+$\mathcal{A} = | \mathcal{A} | \mathrm{e}^{-\mathrm{i}\varphi}$ is the complex amplitude of a mode, $\mathcal{A}_{\rm R}$ and $\mathcal{A}_{\rm I}$ its real and imaginary parts; $\mathcal{K}_n$ is the integral (\ref{e:rin:spec_K_n}), $U_i$, $n_i$ the constants of (\ref{e:rin:spec_Fisher_one}); $\mathsf{M}$, $\mathsf{a}$, $\mathsf{b}$, $\mathsf{d}$ are matrices of size two and $\mathbb{1}$ the unit matrix, $\mathsf{h} = F'Q/(FQ')$.
+In Sec.~\ref{s:rin:spec_overtones}, $z(t)$ is a complex signal (not a redshift), $\mathsf{e}_a(t) = \mathrm{e}^{-\mathrm{i}\omega_a t}$, $K$ is the number of modes of the model, $\mathsf{H}$ the Gram matrix (\ref{e:rin:spec_Gram}), $x_a = \mathrm{i}\omega_a$, $y_b = \overline{x_b}$, $D_K$ a Cauchy determinant, $\varrho_a$ the signal-to-noise ratio of the mode $a$ alone, $\mathfrak{A}_a$ the amplification factors (\ref{e:rin:spec_amplification}) ($\mathfrak{A}^{\rm real}_a$ for real data), $\mathfrak{P}_a$ the coefficients (\ref{e:rin:spec_projection}), $\mathfrak{S}_a$ the coefficients (\ref{e:rin:spec_transient}), $g_\varepsilon$ and $c$ the profile and the time integral of a transient, $\omega_{\rm x}$ and $\mathcal{A}_{\rm x}$ the frequency and the amplitude of an unmodelled mode, $n$ its index when it is an overtone;
+$D = \mathrm{i} ( \omega_1 - \overline{\omega_0} )$, $r = | \mathcal{A}_1/\mathcal{A}_0 |$, $\Delta$ is the delay of the start of the analysis (not the function $r^2 - 2mr + a^2$), $\mathfrak{b}$ the constant of (\ref{e:rin:spec_t_min}), $\varrho_0$ the signal-to-noise ratio of the fundamental mode. In Sec.~\ref{s:rin:spec_experiment}, a prime denotes a mirror mode, as in Sec.~\ref{s:rin:excitation}.
+\end{notation}
+
+
 \section{Computer algebra checks} \label{s:rin:computer}
 
 The computations of this chapter are checked by the following scripts, which are available in the directory \texttt{sage} of the repository of this book.
@@ -3566,6 +4319,26 @@ On the real axis, the two terms of (\ref{e:rin:nl_Z_j}) nearly cancel at large $
 \item the numerical experiment of Sec.~\ref{s:rin:nl_experiment}: convergence of the second-order evolution for $a=0$ (between the grid steps $0.1\,m$ and $0.05\,m$, $\chi^{(2)}_4$ changes by less than $4\times 10^{-6}$ of its local maximum for $t\leq 200\,m$, at the four radii tested); the ratios of Table~\ref{t:rin:quadratic} and their variation with the interval of the fit (for $a=0$, the five intervals $u_1\leq t-r_*\leq u_1+50\,m$ with $u_1 = 30\,m$, $35\,m$, \ldots, $50\,m$: the ratio of the mode $2\omega_{220}$ deviates from unity by at most $1.2\times 10^{-4}$, $1.5\times 10^{-3}$ and $1.6\times 10^{-2}$ at $r_* = 0$, $5\,m$ and $10\,m$, that of the non-oscillating mode by at most $1.2\times 10^{-3}$, $1.0\times 10^{-2}$ and $8.6\times 10^{-2}$; for $a = 0.9\,m$, the intervals $45\,m$ to $110\,m$ and $50\,m$ to $120\,m$);
 the figures quoted in the comments of Fig.~\ref{f:rin:quadratic} (ratios of the local maxima, over intervals of $10\,m$, of the quadratic modes and of the signal; times of the last changes of sign of $\chi^{(2)}_4$ and $\chi^{(1)}_2$ and levels reached then); the exponent and the amplitude of the tail (Table~\ref{t:rin:tail}), with three forms of the correction in the extrapolation to $t = +\infty$, and the extrapolation of $\int ( \chi^{(1)}_2 )^2 \D t$ in $1/r^2$ (the three pairs of radii agree within $1.4\times 10^{-4}$, whereas extrapolations in $1/r$ differ by $1\%$);
 \item Property~\ref{p:rin:nl_absorbed}: for the mode $(2,2,0)$ with $a=0$ and $a = 0.9\,m$, the balance $2 \, ( \mathrm{Im}\,\omega ) \, E = \mathcal{F}_E(r_1) - \mathcal{F}_E(r_2)$ between the energy $E$ of the mode contained between two spheres, computed by integrating the density $\rho^2 P^t$, and the fluxes (\ref{e:rin:nl_flux}) through them (to $10^{-13}$), and the two limits of the flux that give (\ref{e:rin:nl_P}); the positions of the photon orbits and the estimates of Table~\ref{t:rin:absorption}; the gravitational frequencies quoted in Sec.~\ref{s:rin:nl_gravity}.
+\end{itemize}
+
+\paragraph{Section~\ref{s:rin:spectroscopy}.} The statements of Sec.~\ref{s:rin:spectroscopy} are checked by the script \texttt{rin\_check7.py} (about seven minutes on two processors), with the module \texttt{ringdown\_stat.py} (inner products, Fisher matrices and fits of sums of damped sinusoids), which also produces Tables~\ref{t:rin:spec}, \ref{t:rin:spec_modes}, \ref{t:rin:spec_two}, \ref{t:rin:spec_Cauchy} and \ref{t:rin:spec_exp} and the data of Figs.~\ref{f:rin:spec_FQ}, \ref{f:rin:spec_plane} and \ref{f:rin:spec_MC}. The checks are:
+\begin{itemize}
+\item Property~\ref{p:rin:spec_scaling} on an example [the frequency of the mode $(2,2,0)$ computed for $( 2m, 2a )$ is half that for $(m,a)$, to $10^{-14}$];
+\item the functions $F$ and $Q$ of ten gravitational modes, computed by Leaver's method on the grid $\bar{a} = 0, 0.01, \ldots, 0.99$ and interpolated by cubic splines: the monotonicity properties stated in Sec.~\ref{s:rin:spec_inversion} and the minimum of $Q_{2\,-1\,0}$;
+the logarithmic derivatives $F'/F$ and $Q'/Q$, obtained by centred differences of solutions computed at $\bar{a}\pm 10^{-4}$ (the results for the steps $10^{-4}$ and $3\times 10^{-4}$ agree within $2\times 10^{-4}$ at $\bar{a} = 0.98$; the derivatives of the splines agree with them within $10^{-5}$ for $\bar{a}\leq 0.9$, but are wrong by $7\%$ at $\bar{a} = 0.98$, where $Q$ varies rapidly, and are not used); at $\bar{a} = 0$, the derivatives for $\mm=1$ are half those for $\mm=2$, as Property~\ref{p:rin:slow} requires;
+\item the fits (\ref{e:rin:spec_Echeverria}) and (\ref{e:rin:spec_BCW}) and those of Ref.~\cite{BertiCW06} for seven other modes, whose maximal errors are recomputed; the values of $Q/Q'$ and $F'Q/(FQ')$ deduced from the fits and from the exact spectrum; the intervals of Table~\ref{t:rin:spec_modes}; the relations (\ref{e:rin:spec_errors}), against the exact inversion of slightly modified $(f,\tau)$; the numbers of Example~\ref{x:rin:spec_GW250114} and those quoted in Sec.~\ref{s:rin:spec_observations};
+\item Lemma~\ref{p:rin:spec_inner}, against numerical quadratures; (\ref{e:rin:spec_rho_one}); point~3 of Property~\ref{p:rin:spec_one}, by the exact inversion of the $4\times 4$ matrix (SymPy); the inversion of the exact Fisher matrix (\ref{e:rin:spec_Fisher_one}) for $48$ values of the phase and six values of $\bar{a}$, which gives the intervals quoted in the text, and the comparison with Echeverria's formulas;
+the convention of Flanagan and Hughes, for which the Fisher matrix is computed by quadrature for $Q = 20$;
+\item the Monte Carlo simulation of the least-squares estimation of the frequency of one mode (variable projection: for each trial frequency, the amplitude is obtained by a linear fit), for $\varrho = 100$, $30$, $15$ and $8$;
+\item the two-mode Fisher matrices of Table~\ref{t:rin:spec_two}, for $12$ values of the phase of the first mode and $24$ values of the relative phase, and the critical signal-to-noise ratios of the Rayleigh-type criterion;
+\item Lemma~\ref{p:rin:spec_Cauchy} (symbolically for $K\leq 3$, in exact rational arithmetic for $K=4$) and Property~\ref{p:rin:spec_overtones}: (\ref{e:rin:spec_amplification}), (\ref{e:rin:spec_projection}) and (\ref{e:rin:spec_transient}) against the numerical inversion of the Gram matrix for random frequencies, and (\ref{e:rin:spec_Hilbert})-(\ref{e:rin:spec_Hilbert_bias_K}) in exact arithmetic for $K\leq 6$ and $K\leq n<K+5$;
+the amplification factors for real data, from the exact Fisher matrix of the $2K$ real amplitude parameters, inverted with $40$ significant digits; the coefficients $\mathfrak{P}_0$ for the omitted overtones up to $n=7$;
+the formula (\ref{e:rin:spec_freq_bias}), against the solution of the linearized normal equations and against nonlinear fits of noiseless two-mode signals (relative difference $10^{-4}$ for amplitude ratios of $10^{-4}$; amplitude ratios $0.04$, $0.2$ and $1$ with twelve relative phases); the numbers that follow (\ref{e:rin:spec_t_min});
+\item the experiment of Sec.~\ref{s:rin:spec_experiment}: the signal is recomputed as in Sec.~\ref{s:rin:exc_experiment} (grid step $0.1\,m$); the fits by free damped sinusoids start from the frequencies given by the matrix-pencil method (a linear-prediction method based on the singular value decomposition of a matrix built from the shifted data) and are refined by nonlinear least squares;
+the Kerr-constrained fits use the scalar quasinormal frequencies $(2,\pm 2,n)$, $n\leq 2$, interpolated in $\bar{a}$ on $[0.3,0.99]$, the two parameters $(m,\bar{a})$ being fitted by nonlinear least squares and the amplitudes by linear least squares.
+The complex amplitudes of the fit with $K=3$ are compared with those predicted in Sec.~\ref{s:rin:exc_experiment} by (\ref{e:rin:exp_prediction}), which are entered in the script as constants; these reference values are checked independently by a linear fit of the signal at the exact frequencies (four modes in each family and a tail term), started $8\,m$ after the arrival of the signal, which reproduces them within $5\times 10^{-4}$ for the two fundamental modes and $1.3\%$ for the first prograde overtone, in modulus and phase.
+The Monte Carlo simulations use $1000$ realizations for each of the $54$ combinations of signal-to-noise ratio, model and starting time, with fixed seeds;
+for $K\geq 2$ and $\Delta\leq 10\,m$, the scatter of $\hat{\bar{a}}$ agrees with the linearized prediction obtained from the Jacobian of the model within $12\%$ for $\varrho = 200$ and $15\%$ for $\varrho = 50$ (for $K=1$ at early times, where the model does not fit the data, the linearized prediction is too small by about a third). A complementary simulation with three free damped sinusoids ($100$ realizations) gives the comparison quoted at the end of the first paragraph of Sec.~\ref{s:rin:spec_experiment}.
 \end{itemize}
 
 \section{Going further}
