@@ -24,7 +24,7 @@ We then establish the first properties of the spectrum: its location, its symmet
 Section~\ref{s:rin:Leaver} presents Leaver's method: the series expansion of the horizon-regular solution, the three-term recurrence relation obeyed by its coefficients, the criterion that characterizes the quasinormal frequencies --- which we prove thanks to the results of Sec.~\ref{s:rin:def}, up to a classical theorem on the asymptotic behaviour of the solutions of recurrence relations ---, and the spectrum so obtained, for the gravitational, electromagnetic and scalar perturbations.
 Section~\ref{s:rin:eikonal} is devoted to the eikonal limit $\ell\to+\infty$, in which the quasinormal frequencies are determined by the spherical photon orbits of the Kerr spacetime: their real parts by the frequencies of the latitudinal oscillations and of the precession of these orbits, their imaginary parts by the Lyapunov exponent that measures their instability.
 Section~\ref{s:rin:extremal} deals with the limit $a\to m$, in which an infinite number of quasinormal frequencies accumulate at the threshold frequency of superradiance: the frequencies of these zero-damped modes are obtained by matching, in the radial equation, a near-horizon region and a far region.
-The following sections, which are being written, will deal with the excitation of the modes and the content of a ringdown signal, with the nonlinear effects, and with black-hole spectroscopy.
+Section~\ref{s:rin:excitation} deals with the excitation of the modes: the Green function of the Teukolsky equation, the excitation factors and their expression as the inverse of a regularized norm of the modes, the mirror modes, the mixing of the spherical harmonics and the role of the overtones, with a numerical experiment in which the amplitudes of the modes are predicted from the initial data. The following sections, which are being written, will deal with the nonlinear effects and with black-hole spectroscopy.
 
 \begin{notation}
 We use the notations of Chap.~\ref{s:teu}. The Kerr black hole has the mass parameter $m$ and the spin parameter $a$, with $0\leq a<m$; $\Delta = r^2 - 2mr + a^2 = (r-r_+)(r-r_-)$, $r_\pm = m\pm ( m^2-a^2 )^{1/2}$; $\Omega_{\Hor} = a/(2mr_+)$ and $\kappa = (r_+-r_-)/(4mr_+)$ are the angular velocity and the surface gravity of the event horizon $\Hor$.
@@ -2157,6 +2157,688 @@ $R^{\rm near}$ and $R^{\rm far}$ are the solutions (\ref{e:rin:R_near}) and (\re
 $n$ labels the zero-damped modes of given $(\ell,\mm)$ by increasing damping; $\Delta q$ is the difference between the exact value of $q$ and the solution of the matching condition; $\xi$, $\mathfrak{q}$, $b$, $j$, $\mu$, $\mu_{\rm c}$ are as in Sec.~\ref{s:rin:eikonal}; $\mathsf{c}_n$ are amplitudes.
 \end{notation}
 
+\section{Excitation and content of a ringdown} \label{s:rin:excitation}
+
+The preceding sections dealt with the quasinormal frequencies. We now turn to the question that matters for an observer: given a perturbation of the black hole, \emph{which} modes are present in the signal, and with which amplitudes?
+As in Chap.~\ref{s:qnm}, the answer rests on the Green function of the initial value problem: the quasinormal modes are the poles of its analytic continuation, and the residues determine the amplitudes (Secs.~\ref{s:qnm:Laplace} and \ref{s:qnm:excitation}).
+With respect to the Schwarzschild black hole, three features are new: the angular functions depend on the frequency and, for a complex frequency, they are not orthogonal for the Hermitian scalar product; for a given azimuthal number $\mm$, the modes with $\mathrm{Re}\,\omega>0$ and those with $\mathrm{Re}\,\omega<0$ are not mirror images of each other; and the spherical harmonics, in terms of which signals are analysed in practice, are not the angular functions of the modes.
+We shall also obtain a result that has no counterpart in Chap.~\ref{s:qnm}: the excitation factor of a mode is the inverse of a \emph{norm} of this mode, for a bilinear form that is regularized at the horizon and at infinity (Sec.~\ref{s:rin:exc_norm}).
+
+Throughout the section, $0\leq a<m$, the azimuthal number $\mm\in\mathbb{Z}$ is fixed, and the spin weight is $s\in\{0,-1,-2\}$: the scalar field and the quantities $\psi^{[-1]}$ and $\psi^{[-2]} = \spr^{-4}\Psi_4^{(1)}$ of (\ref{e:teu:master}), which describe the outgoing radiation at infinity. The restriction to $s\leq 0$ is used in Sec.~\ref{s:rin:exc_Green}; it is commented upon in Remark~\ref{r:rin:Green}.
+We consider solutions of the Teukolsky equation of the form $\psi(t,r,\th) \, \mathrm{e}^{\mathrm{i}\mm\ph}$ and, by a slight abuse, we call $\psi$ the function of $(t,r,\th)$; the general solution is a sum of such terms over $\mm$, which do not interact since the coefficients of $\mathcal{T}_s$ do not depend on $\ph$.
+
+\subsection{Laplace transform of the Teukolsky equation} \label{s:rin:exc_Laplace}
+
+\paragraph{The Teukolsky operator as a polynomial in $\partial_t$.}
+On the functions $\psi(t,r,\th) \, \mathrm{e}^{\mathrm{i}\mm\ph}$, the operators (\ref{e:teu:def_KQ}) are $\mathcal{K} = (r^2+a^2) \, \partial_t + \mathrm{i}a\mm$ and $\mathcal{Q} = \mathrm{i}a\sin\th \, \partial_t - \mm/\sin\th$, so that
+$\mathcal{K}^2 = (r^2+a^2)^2 \partial_t^2 + 2\mathrm{i}a\mm(r^2+a^2) \, \partial_t - a^2\mm^2$ and $\mathcal{Q}^2 = - a^2\sin^2\th \, \partial_t^2 - 2\mathrm{i}a\mm \, \partial_t + \mm^2/\sin^2\th$. Inserting into (\ref{e:teu:T_r})-(\ref{e:teu:T_th}) and collecting the terms according to the number of time derivatives, we get
+\be \label{e:rin:T_ABC}
+    \encadre{ \mathcal{T}_s = \mathsf{A} \, \dder{}{t} + \mathsf{B} \, \der{}{t} + \mathsf{C} } ,
+\ee
+with
+\be \label{e:rin:def_A_B}
+    \encadre{ \mathsf{A} := \frac{(r^2+a^2)^2}{\Delta} - a^2\sin^2\th , \qquad \mathsf{B} := \frac{4\mathrm{i}\mm \, m a r}{\Delta} - 2s \left[ \frac{m(r^2-a^2)}{\Delta} - r - \mathrm{i}a\cos\th \right] } ,
+\ee
+$\mathsf{C}$ being a differential operator in $(r,\th)$ that contains no time derivative. Indeed, the coefficient of $\partial_t^2$ is $(r^2+a^2)^2/\Delta - a^2\sin^2\th$ and that of $\partial_t$ is
+\[
+    \frac{2\mathrm{i}a\mm(r^2+a^2)}{\Delta} - 2\mathrm{i}a\mm - \frac{2s(r-m)(r^2+a^2)}{\Delta} + 4sr - 2\mathrm{i}sa\cos\th + 4\mathrm{i}sa\cos\th ,
+\]
+the last two terms coming from $-2s\cot\th \, \mathcal{Q}$ and from $4\mathrm{i}sa\cos\th \, \partial_t$; since $(r^2+a^2) - \Delta = 2mr$ and $(r-m)(r^2+a^2) - 2r\Delta = - m(r^2-a^2) + r\Delta$, this is $\mathsf{B}$.
+One recognizes the coefficients of the Teukolsky equation in its original form \cite{Teuko73}. Note that
+\be \label{e:rin:A_positive}
+    \Delta \, \mathsf{A} = (r^2+a^2)^2 - a^2\Delta\sin^2\th \geq (r^2+a^2)^2 - a^2\Delta = r^2 ( r^2+a^2 ) + 2ma^2 r > 0 :
+\ee
+$\mathsf{A} = - \rho^2 g^{tt}$ is positive outside the horizon, which expresses that the hypersurfaces $t = \mathrm{const}$ are spacelike there.
+
+\paragraph{The initial value problem.}
+We consider the Cauchy problem for $\mathcal{T}_s\psi = 0$ with initial data on the hypersurface $t=0$,
+\be \label{e:rin:initial_data}
+    \psi(0,r,\th) = \psi_0(r,\th) \qand \der{\psi}{t}(0,r,\th) = \psi_1(r,\th) ,
+\ee
+where $\psi_0 \, \mathrm{e}^{\mathrm{i}\mm\ph}$ and $\psi_1 \, \mathrm{e}^{\mathrm{i}\mm\ph}$ are smooth functions of spin weight $s$ on the spheres (Appendix~\ref{s:swh}), depending smoothly on $r$ and vanishing outside an interval $r_{\rm a}\leq r\leq r_{\rm b}$ with $r_+<r_{\rm a}$ (a finite, sufficiently high, order of differentiability would suffice for what follows). We set $X := \max( | r_*(r_{\rm a}) | , | r_*(r_{\rm b}) | )$.
+By (\ref{e:rin:A_positive}) and since the second-order terms of $\mathcal{T}_s$ are those of $-\rho^2 \, \Box_{\w{g}}$ (Sec.~\ref{s:teu:master}), $\mathcal{T}_s$ is a wave operator for the Kerr metric, with lower-order terms that are smooth in the exterior of the black hole. We use the following classical facts\stated\ (see e.g. Theorem~10.1.2 of Ref.~\cite{Wald84} for the existence, the uniqueness and the domain of dependence; the exponential bound results from the standard energy estimates for linear hyperbolic equations):
+\begin{itemize}
+\item the problem has a unique smooth solution $\psi$ on $\R\times(r_+,+\infty)\times[0,\pi]$;
+\item \emph{finite speed of propagation}: $\psi(t,r,\th) = 0$ whenever $| r_* | > X + c_a |t|$, where
+\be \label{e:rin:c_a}
+    c_a := \sup_{r>r_+} \left[ 1 - \frac{a^2\Delta}{(r^2+a^2)^2} \right] ^{-1/2} \leq 1.023 ;
+\ee
+\item \emph{at most exponential growth}: there are constants $C$ and $\gamma_0\geq 0$ such that $\psi$ and its derivatives up to the second order are bounded in modulus by $C \, \mathrm{e}^{\gamma_0 t}$ for $t\geq 0$.
+\end{itemize}
+The value of $c_a$ results from the following computation: for a constant $c$, the gradient of the function $r_* - ct$ has the norm $g^{tt} c^2 + g^{rr} ( \D r_*/\D r )^2 = \rho^{-2} [ - \mathsf{A} c^2 + (r^2+a^2)^2/\Delta ]$, which is non-positive everywhere iff $c^2 \geq (r^2+a^2)^2/(\Delta\mathsf{A})$ for all $(r,\th)$, i.e. iff $c\geq c_a$ (the supremum over $\th$ being reached in the equatorial plane).
+The hypersurfaces $r_* = X + c_a t$ and $r_* = - X - c_a t$ are then spacelike or null, and no signal issued from the support of the data can cross them towards increasing $|r_*|$. For $a = m$, the function $a^2\Delta/(r^2+a^2)^2$ is $m^2 (r-m)^2/(r^2+m^2)^2$, whose maximum, reached at $r = (1+\sqrt{2}) \, m$, is $2/(4+2\sqrt{2})^2 = 0.0429$, and the supremum over $r$ increases with $a$ (Sec.~\ref{s:rin:computer}), whence the bound in (\ref{e:rin:c_a}):
+contrary to the Schwarzschild case, $r_*\pm t$ are not null coordinates and the coordinate speed $| \D r_*/\D t |$ of a signal can slightly exceed $1$.
+The third property is very far from optimal: for $s = 0$, the solutions are uniformly bounded and decay (Sec.~\ref{s:sup:thm_scalar}), and analogous statements hold for $s = -1$ and $s = -2$ (Sec.~\ref{s:sup:thm_linear}); but a crude bound suffices to define the Laplace transform, and it has the advantage of being elementary.
+
+As in Sec.~\ref{s:qnm:Laplace}, we define the Laplace transform of $\psi$ by
+\be \label{e:rin:def_Laplace}
+    \hat\psi(\omega,r,\th) := \int_0^{+\infty} \mathrm{e}^{\mathrm{i}\omega t} \, \psi(t,r,\th) \, \D t \qquad ( \mathrm{Im}\,\omega > \gamma_0 ) .
+\ee
+It is a holomorphic function of $\omega$ in the half-plane $\mathrm{Im}\,\omega>\gamma_0$, of class $C^2$ in $(r,\th)$, and $\psi$ is recovered by the inversion formula (\ref{e:qnm:inverse_Laplace}), taken along a line $\mathrm{Im}\,\omega = c$ with $c>\gamma_0$.
+
+\begin{tprop}{Laplace transform of the Teukolsky equation}{rin:Laplace}
+For $\mathrm{Im}\,\omega>\gamma_0$, the Laplace transform of the solution of the Cauchy problem (\ref{e:rin:initial_data}) for the Teukolsky equation obeys
+\be \label{e:rin:Laplace_eq}
+    \encadre{ \left( \mathcal{R}_s + \mathcal{S}_s \right) \hat\psi = \mathcal{J}_\omega , \qquad \mathcal{J}_\omega := \mathsf{A} \left( \mathrm{i}\omega \, \psi_0 - \psi_1 \right) - \mathsf{B} \, \psi_0 } ,
+\ee
+where $\mathcal{R}_s$ and $\mathcal{S}_s$ are the radial and angular operators (\ref{e:teu:radial_op}) and (\ref{e:teu:angular_op}), acting on the variables $r$ and $\th$ respectively; their sum does not depend on the separation constant. Moreover,
+\be \label{e:rin:Laplace_decay}
+    | \hat\psi(\omega,r,\th) | \leq \frac{C}{\mathrm{Im}\,\omega - \gamma_0} \, \exp\left[ - \left( \mathrm{Im}\,\omega - \gamma_0 \right) \frac{| r_* | - X}{c_a} \right] \qquad ( | r_* | \geq X ) ,
+\ee
+and the same bound holds for the derivatives of $\hat\psi$ with respect to $r$ and $\th$ up to the second order.
+\end{tprop}
+\begin{proof}
+As in the proof of Property~\ref{p:qnm:Laplace_eq}, two integrations by parts give, for $\mathrm{Im}\,\omega>\gamma_0$,
+\[
+    \int_0^{+\infty} \mathrm{e}^{\mathrm{i}\omega t} \, \der{\psi}{t} \, \D t = - \psi_0 - \mathrm{i}\omega \hat\psi , \qquad \int_0^{+\infty} \mathrm{e}^{\mathrm{i}\omega t} \, \dder{\psi}{t} \, \D t = - \psi_1 + \mathrm{i}\omega \psi_0 - \omega^2 \hat\psi ,
+\]
+the boundary terms at $t=+\infty$ vanishing thanks to the exponential bound. Multiplying $\mathcal{T}_s\psi = 0$, written in the form (\ref{e:rin:T_ABC}), by $\mathrm{e}^{\mathrm{i}\omega t}$ and integrating, we obtain
+\[
+    \left( - \omega^2 \mathsf{A} - \mathrm{i}\omega \mathsf{B} + \mathsf{C} \right) \hat\psi = \mathsf{A} \left( \psi_1 - \mathrm{i}\omega \psi_0 \right) + \mathsf{B} \, \psi_0 = - \mathcal{J}_\omega .
+\]
+Now, by (\ref{e:rin:T_ABC}), the operator in the left-hand side is the one that gives the action of $\mathcal{T}_s$ on the functions $\mathrm{e}^{-\mathrm{i}\omega t} \mathrm{e}^{\mathrm{i}\mm\ph} f(r,\th)$; by (\ref{e:teu:separation}), on the products $f = R(r) S(\th)$ it acts as $- ( S \, \mathcal{R}_s R + R \, \mathcal{S}_s S ) = - ( \mathcal{R}_s + \mathcal{S}_s ) (RS)$.
+Two linear differential operators that agree on all the products $R(r)S(\th)$ are equal; hence $- \omega^2 \mathsf{A} - \mathrm{i}\omega \mathsf{B} + \mathsf{C} = - ( \mathcal{R}_s + \mathcal{S}_s )$, which gives (\ref{e:rin:Laplace_eq}). In the sum $\mathcal{R}_s + \mathcal{S}_s$, the constants $-\lambda$ and $A = \lambda + 2a\mm\omega - a^2\omega^2$ combine into $2a\mm\omega - a^2\omega^2$.
+Finally, for $| r_* | \geq X$, $\psi(t,r,\th) = 0$ for $t < ( | r_* | - X )/c_a$, so that $| \hat\psi | \leq C \int_{(|r_*|-X)/c_a}^{+\infty} \mathrm{e}^{-( \mathrm{Im}\,\omega - \gamma_0 ) t} \, \D t$, which is (\ref{e:rin:Laplace_decay}); the same argument applies to the derivatives.
+\end{proof}
+
+For $a=0$ and $s=0$, $\mathsf{A} = r^2/f$ with $f = 1-2m/r$, $\mathsf{B} = 0$, and (\ref{e:rin:Laplace_eq}), written for the coefficient of a spherical harmonic of $r\hat\psi$, is the equation (\ref{e:qnm:Laplace_eq}) of Chap.~\ref{s:qnm}. For $a\neq 0$, the source $\mathcal{J}_\omega$ involves $\psi_0$ through $\mathsf{B}$ as well: because of the term $g^{t\ph}$ of the metric (and, for $s\neq 0$, of the spin terms), the Teukolsky equation contains a first-order time derivative.
+
+\subsection{Angular decomposition for a complex frequency} \label{s:rin:exc_angular}
+
+To solve (\ref{e:rin:Laplace_eq}), we expand $\hat\psi(\omega,r,\cdot)$ on the eigenfunctions of the angular equation (\ref{e:teu:angular_x}) for $c = a\omega$. Since $\mathrm{Im}\,\omega>0$, $c$ is complex (for $a\neq 0$) and the angular operator is not self-adjoint. As announced after Lemma~\ref{p:rin:angular_c}, the Hermitian scalar product must then be replaced by the bilinear form
+\be \label{e:rin:def_bilinear_ang}
+    \encadre{ \langle f , g \rangle_{\rm b} := \int_{-1}^1 f(x) \, g(x) \, \D x = \int_0^\pi f \, g \, \sin\th \, \D\th } \qquad ( x = \cos\th ) ,
+\ee
+without complex conjugation. We write the angular equation as $\mathsf{L}_c S = A \, S$, with
+\be \label{e:rin:def_L_c}
+    \mathsf{L}_c := \mathsf{L}_0 + \mathsf{V}_c , \qquad \mathsf{L}_0 S := - \derd{}{x} \left[ (1-x^2) \derd{S}{x} \right] + \left[ \frac{(\mm+sx)^2}{1-x^2} - s \right] S , \qquad \mathsf{V}_c := - c^2x^2 + 2csx ,
+\ee
+so that $\mathcal{S}_s S = ( A - \mathsf{L}_c ) S$. The operator $\mathsf{L}_0$ is the angular operator for $c=0$: its eigenvalues are the numbers $A^0_\ell := (\ell-s)(\ell+s+1)$, $\ell\geq\ell_{\rm min} := \max(|\mm|,|s|)$, and its eigenfunctions are the real functions
+\be \label{e:rin:def_S0}
+    S^0_\ell(\th) := {}_{s}S^{0}_{\ell\mm}(\th) , \qquad S^0_\ell(\th) \, \mathrm{e}^{\mathrm{i}\mm\ph} = \sqrt{2\pi} \; {}_{s}Y_{\ell\mm}(\th,\ph) ,
+\ee
+which form an orthonormal basis of $L^2(-1,1)$ (Definition~\ref{d:teu:spheroidal} and Property~\ref{p:swh:ortho}).
+
+\begin{tlemma}{spheroidal expansions for a complex $c$}{rin:biorth}
+Let $s$ and $\mm$ be integers and $c\in\mathbb{C}$.
+\begin{enumerate}
+\item \emph{(symmetry)} If $f$ and $g$ are two functions of $\th$ such that $f \, \mathrm{e}^{\mathrm{i}\mm\ph}$ and $g \, \mathrm{e}^{\mathrm{i}\mm\ph}$ are smooth functions of spin weight $s$ on the sphere, then $\langle f , \mathsf{L}_c \, g \rangle_{\rm b} = \langle \mathsf{L}_c f , g \rangle_{\rm b}$.
+\item \emph{(orthogonality)} Two eigenfunctions $S$ and $S'$ of the angular equation for the same $c$ and for two different eigenvalues obey $\langle S , S' \rangle_{\rm b} = 0$.
+\item \emph{(location of the eigenvalues)} Every eigenvalue $A$ for $c$ satisfies $| A - A^0_\ell | \leq |c|^2 + 2|cs|$ for at least one $\ell\geq\ell_{\rm min}$.
+\item \emph{(completeness)\stated} There is a closed discrete subset $\mathsf{X}_{s\mm}$ of $\mathbb{C}$, which does not contain $0$, such that, for $c\not\in\mathsf{X}_{s\mm}$, all the eigenvalues are simple zeros of the function $\mathsf{D}(c,\cdot)$ of Lemma~\ref{p:rin:angular_c}. For such a $c$, let $( A_j, S_j )_{j\in\mathbb{N}}$ be the eigenvalues and eigenfunctions, the latter being normalized by
+\be \label{e:rin:norm_S_b}
+    \langle S_j , S_j \rangle_{\rm b} = 1 ,
+\ee
+which is possible by (\ref{e:rin:dD}) and fixes $S_j$ up to a sign. Then every $f\in L^2(-1,1)$ has the expansion
+\be \label{e:rin:expansion_b}
+    \encadre{ f = \sum_{j} \langle S_j , f \rangle_{\rm b} \; S_j } ,
+\ee
+which converges in $L^2(-1,1)$.
+\end{enumerate}
+\end{tlemma}
+\begin{proof}
+\emph{1.} The functions $f$ and $g$ are of the form $(1-x)^{k_+} (1+x)^{k_-}\times$(smooth function of $x\in[-1,1]$), with $k_\pm = |\mm\pm s|/2$ (Appendix~\ref{s:swh}; cf. Lemma~\ref{p:teu:bounded_sol}). Two integrations by parts give
+\[
+    \langle f , \mathsf{L}_c \, g \rangle_{\rm b} - \langle \mathsf{L}_c f , g \rangle_{\rm b} = - \left[ (1-x^2) \left( f \derd{g}{x} - g \derd{f}{x} \right) \right] _{-1}^{1} ,
+\]
+the terms without derivative cancelling since $\mathsf{L}_c$ contains them as a multiplication operator. Near $x=1$, $f g'$ and $g f'$ are $O( (1-x)^{2k_+-1} )$ if $k_+>0$ and bounded if $k_+ = 0$; in both cases the bracket tends to zero, and likewise at $x=-1$.
+
+\emph{2.} By Lemma~\ref{p:teu:bounded_sol}, the eigenfunctions have the behaviour required in point~1 at $x=\pm 1$. Hence $A' \langle S , S' \rangle_{\rm b} = \langle S , \mathsf{L}_c S' \rangle_{\rm b} = \langle \mathsf{L}_c S , S' \rangle_{\rm b} = A \langle S , S' \rangle_{\rm b}$, and $\langle S , S' \rangle_{\rm b} = 0$ if $A\neq A'$.
+
+\emph{3.} Let $\| \cdot \|$ be the norm of $L^2(-1,1)$. The multiplication operator $\mathsf{V}_c$ is bounded, with $\| \mathsf{V}_c f \| \leq v \, \| f \|$, $v := |c|^2 + 2|cs|$. If $\mathsf{L}_c S = A S$ with $S\neq 0$, then $( \mathsf{L}_0 - A ) S = - \mathsf{V}_c S$; expanding $S = \sum_\ell \sigma_\ell S^0_\ell$ on the orthonormal basis $(S^0_\ell)$, the left-hand side is $\sum_\ell ( A^0_\ell - A ) \sigma_\ell S^0_\ell$ [by point~1 for $c=0$, the component of $\mathsf{L}_0 S$ on $S^0_\ell$ is $\langle \mathsf{L}_0 S^0_\ell , S \rangle_{\rm b} = A^0_\ell \sigma_\ell$], so that
+\[
+    \min_\ell | A^0_\ell - A |^2 \; \| S \|^2 \leq \sum_\ell | A^0_\ell - A |^2 \, | \sigma_\ell |^2 = \| \mathsf{V}_c S \|^2 \leq v^2 \, \| S \|^2 .
+\]
+
+\emph{4.} We only indicate the origin of these statements. The operators $\mathsf{L}_c$ form a holomorphic family, obtained by adding to the self-adjoint operator $\mathsf{L}_0$, whose resolvent is compact, a bounded operator that is a polynomial in $c$.
+Since $A^0_{\ell+1} - A^0_\ell = 2(\ell+1)$, point~3 shows that, for $|c|\leq\varrho$, the eigenvalues lie in discs of fixed radius centred at the points $A^0_\ell$, which are pairwise disjoint for $\ell$ larger than some $\ell_0(\varrho)$; each of these isolated discs contains exactly one eigenvalue, which is simple, because this is so for $c=0$ and the number of eigenvalues in a disc, counted with their multiplicities, cannot change as long as none crosses its boundary.
+Only finitely many eigenvalues can therefore coalesce for $|c|\leq\varrho$, and they do so at isolated values of $c$, since the eigenvalues are simple for $c=0$: see Ref.~\cite{Kato66}, Chap.~VII, Sec.~1, for these properties of the holomorphic families of operators with compact resolvent.
+The completeness of the eigenfunctions and the convergence of (\ref{e:rin:expansion_b}) follow from the theory of the bounded perturbations of self-adjoint operators whose eigenvalues are simple and have gaps tending to infinity (Ref.~\cite{Kato66}, Chap.~V, Sec.~4, Theorem~4.15a of the second edition, on the completeness of the eigenprojections of slightly non-self-adjoint operators; for the spheroidal operators, see Refs.~\cite{FinstS06,Londo23}): the projection on the $j$-th eigenspace along the others is $f\mapsto\langle S_j , f \rangle_{\rm b} \, S_j$, by point~2 and (\ref{e:rin:norm_S_b}).
+\end{proof}
+
+\begin{remark} \label{r:rin:biorth}
+\begin{enumerate}
+\item For a real $c$, the functions $S_j$ are real, $\langle\cdot,\cdot\rangle_{\rm b}$ coincides on them with the scalar product, and (\ref{e:rin:expansion_b}) is the expansion on the orthonormal basis of the spheroidal harmonics. For a complex $c$, the functions $S_j$ are complex and $\int_{-1}^1 \overline{S_j} \, S_k \, \D x\neq 0$ in general for $j\neq k$:
+the family $(S_j)$ is not orthogonal, but \emph{biorthogonal} to the family of the complex conjugate functions $( \overline{S_j} )$, which are the eigenfunctions of the adjoint operator $\mathsf{L}_{\bar c}$. In particular, $\langle S_j , S_j \rangle_{\rm b} = 1$ does not prevent $\| S_j \|$ from being large.
+\item The points of $\mathsf{X}_{s\mm}$ are the \emph{exceptional points} of the angular problem, at which two eigenvalues coincide and $\langle S , S \rangle_{\rm b} = 0$ for the corresponding eigenfunction (remark following Lemma~\ref{p:rin:angular_c}); around such a point, the two eigenvalues are exchanged.
+For $c\not\in\mathsf{X}_{s\mm}$, each pair $(A_j,S_j)$ can be followed analytically along any path that avoids $\mathsf{X}_{s\mm}$; along the paths issued from $c=0$ and staying close to the real axis, we recover the eigenvalues ${}_{s}A_{\ell\mm}(c)$ of Lemma~\ref{p:rin:angular_c} and the functions ${}_{s}S^c_{\ell\mm}$, and we then use the index $\ell$ instead of $j$.
+\item In the basis $(S^0_\ell)$, $\mathsf{L}_c$ is represented by the infinite complex symmetric matrix $\mathrm{diag}(A^0_\ell) - c^2 \mathsf{x}^2 + 2cs \, \mathsf{x}$, where $\mathsf{x}$ is the (real, symmetric, tridiagonal) matrix of the multiplication by $x$; this is the form used in the numerical computations (Sec.~\ref{s:rin:computer}).
+\end{enumerate}
+\end{remark}
+
+\subsection{The Green function} \label{s:rin:exc_Green}
+
+For $\mathrm{Im}\,\omega>\gamma_0$ and $a\omega\not\in\mathsf{X}_{s\mm}$, let $(A_j,S_j)$ be the eigenvalues and normalized eigenfunctions of the angular equation for $c = a\omega$, $\lambda_j := A_j - 2a\mm\omega + a^2\omega^2$ the corresponding separation constants, and
+\be \label{e:rin:def_psi_j}
+    \hat\psi_j(\omega,r) := \langle S_j , \hat\psi(\omega,r,\cdot) \rangle_{\rm b} , \qquad \mathcal{J}_j(\omega,r) := \langle S_j , \mathcal{J}_\omega(r,\cdot) \rangle_{\rm b} .
+\ee
+We recall that $R^{\rm in}_\omega$ and $R^{\rm up}_\omega$ are the solutions of the radial equation normalized by (\ref{e:rin:R_in}) and (\ref{e:rin:R_up}), and $\mathscr{W}_s(\omega,\lambda)$ their Wronskian (\ref{e:rin:Wronskian}).
+
+\begin{tprop}{Green function of the radial Teukolsky equation}{rin:Green}
+Let $s\in\{0,-1,-2\}$, $\mathrm{Im}\,\omega>\gamma_0$ and $a\omega\not\in\mathsf{X}_{s\mm}$. For each $j$, the function $\hat\psi_j(\omega,\cdot)$ is a solution of the radial Teukolsky equation with source
+\be \label{e:rin:radial_source}
+    \mathcal{R}_s \hat\psi_j = \mathcal{J}_j \qquad ( \lambda = \lambda_j ) ,
+\ee
+and it is given by
+\be \label{e:rin:Green}
+    \encadre{ \hat\psi_j(\omega,r) = \int_{r_+}^{+\infty} G_j(\omega;r,r') \, \Delta(r')^s \, \mathcal{J}_j(\omega,r') \, \D r' , \quad G_j(\omega;r,r') := \frac{R^{\rm in}_\omega(r_<) \, R^{\rm up}_\omega(r_>)}{\mathscr{W}_s(\omega,\lambda_j)} } ,
+\ee
+where $r_< := \min(r,r')$, $r_> := \max(r,r')$, and the radial functions are taken for $\lambda = \lambda_j$. Consequently, for $c>\gamma_0$ and $t>0$,
+\be \label{e:rin:psi_Green}
+    \encadre{ \psi(t,r,\th) = \frac{1}{2\pi} \int_{-\infty+\mathrm{i}c}^{+\infty+\mathrm{i}c} \mathrm{e}^{-\mathrm{i}\omega t} \sum_j S_j(\th) \int_{r_+}^{+\infty} G_j(\omega;r,r') \, \Delta(r')^s \, \mathcal{J}_j(\omega,r') \, \D r' \; \D\omega } .
+\ee
+the sum over $j$ being understood in the sense of $L^2(-1,1)$ with respect to $x = \cos\th$.
+\end{tprop}
+\begin{proof}
+Let us take the constants $\lambda = \lambda_j$ and $A = A_j$ in the operators of (\ref{e:rin:Laplace_eq}), which is allowed since their sum does not depend on this choice. Then $\mathcal{S}_s = A_j - \mathsf{L}_c$ and, by point~1 of Lemma~\ref{p:rin:biorth},
+$\langle S_j , \mathcal{S}_s \hat\psi \rangle_{\rm b} = \langle ( A_j - \mathsf{L}_c ) S_j , \hat\psi \rangle_{\rm b} = 0$, the function $\hat\psi(\omega,r,\cdot) \, \mathrm{e}^{\mathrm{i}\mm\ph}$ being a smooth function of spin weight $s$ like $\psi$.
+On the other hand, $\langle S_j , \mathcal{R}_s \hat\psi \rangle_{\rm b} = \mathcal{R}_s \langle S_j , \hat\psi \rangle_{\rm b}$, by differentiation under the integral sign. Taking the bilinear product of (\ref{e:rin:Laplace_eq}) with $S_j$ thus gives (\ref{e:rin:radial_source}).
+
+Let now $\Psi(r)$ be the right-hand side of (\ref{e:rin:Green}), i.e., with $\mathscr{W} := \mathscr{W}_s(\omega,\lambda_j)$,
+\[
+    \Psi(r) = \frac{1}{\mathscr{W}} \left[ R^{\rm up}_\omega(r) \int_{r_+}^r R^{\rm in}_\omega \, \Delta^s \mathcal{J}_j \, \D r' + R^{\rm in}_\omega(r) \int_r^{+\infty} R^{\rm up}_\omega \, \Delta^s \mathcal{J}_j \, \D r' \right] .
+\]
+It is well defined: the integrals bear on the interval $[r_{\rm a},r_{\rm b}]$, and $\mathscr{W}\neq 0$ since there is no quasinormal frequency in the upper half-plane (Property~\ref{p:rin:properties}, which relies on Whiting's theorem; for $\mathrm{Im}\,\omega>0$ and $s\leq 0$, $\omega$ is not an exceptional frequency of the horizon).
+In the derivative of $\Psi$, the two terms arising from the bounds cancel; hence $\Delta^{s+1} \Psi' = \mathscr{W}^{-1} [ \Delta^{s+1} {R^{\rm up}_\omega}' \int_{r_+}^r \ldots + \Delta^{s+1} {R^{\rm in}_\omega}' \int_r^{+\infty} \ldots ]$ and, writing the radial equation (\ref{e:teu:radial}) as $( \Delta^{s+1} R' )' + \Delta^s \Pi \, R = 0$,
+\[
+    \left( \Delta^{s+1} \Psi' \right) ' = - \Delta^s \Pi \, \Psi + \frac{\Delta^{s+1}}{\mathscr{W}} \left( R^{\rm in}_\omega \, {R^{\rm up}_\omega}' - R^{\rm up}_\omega \, {R^{\rm in}_\omega}' \right) \Delta^s \mathcal{J}_j = - \Delta^s \Pi \, \Psi + \Delta^s \mathcal{J}_j ,
+\]
+i.e. $\mathcal{R}_s \Psi = \mathcal{J}_j$. Moreover, $\Psi$ is a multiple of $R^{\rm up}_\omega$ for $r>r_{\rm b}$ and of $R^{\rm in}_\omega$ for $r<r_{\rm a}$. For $\mathrm{Im}\,\omega>0$, $R^{\rm up}_\omega = \mathrm{e}^{\mathrm{i}\omega r_*} r^{-2s-1} ( 1 + O(1/r) )$ tends to zero at infinity, and $R^{\rm in}_\omega = \Delta^{-s} \mathrm{e}^{-\mathrm{i}kr_*} ( 1 + o(1) )$ tends to zero at the horizon, since $| \mathrm{e}^{-\mathrm{i}kr_*} | = \mathrm{e}^{( \mathrm{Im}\,\omega ) r_*}$ and $s\leq 0$.
+The difference $D := \hat\psi_j(\omega,\cdot) - \Psi$ is therefore a solution of the homogeneous radial equation that tends to zero at both ends, by (\ref{e:rin:Laplace_decay}).
+Being bounded at infinity, $D$ is a multiple of $R^{\rm up}_\omega$ (Property~\ref{p:rin:up}, point~4). At the horizon, the solutions that are not multiples of $R^{\rm in}_\omega$ do not tend to zero: with the notations of the proof of Lemma~\ref{p:rin:hor_regular}, they are the solutions $b_1 z^{\alpha_{\rm in}} h_1 + b_2 z^{\alpha_{\rm out}} h_2$ with $b_2\neq 0$ and $| z^{\alpha_{\rm out}} | = z^{-\mathrm{Im}\,q}\to+\infty$,
+or, in the case of a logarithmic solution ($s+2\mathrm{i}q = -N'$, $N'\geq 1$), $b_1 w_1 + b_2 w_2$ with $w_2 = z^{\alpha_{\rm out}} \tilde{h} + C w_1 \ln z$, $\tilde{h}(0)\neq 0$, which is unbounded as well ($\mathrm{Im}\,q = \mathrm{Im}\,\omega/(2\kappa) > 0$; the case $N' = 0$ does not occur for $\mathrm{Im}\,q>0$ and $s\leq 0$, since it would mean $\mathrm{Im}\,q = s/2$).
+Hence $D$ is also a multiple of $R^{\rm in}_\omega$; since $\mathscr{W}\neq 0$, $D = 0$. This proves (\ref{e:rin:Green}). By (\ref{e:rin:expansion_b}), $\hat\psi(\omega,r,\cdot) = \sum_j \hat\psi_j(\omega,r) \, S_j$, and (\ref{e:rin:psi_Green}) follows from the inversion formula (\ref{e:qnm:inverse_Laplace}). (The points of the line $\mathrm{Im}\,\omega = c$ at which $a\omega\in\mathsf{X}_{s\mm}$ form a discrete set, which plays no role in the integral: $\hat\psi$ itself is holomorphic there.)
+\end{proof}
+
+\begin{remark} \label{r:rin:Green}
+\begin{enumerate}
+\item The function $G_j$ is the Green function of the operator $R\mapsto ( \Delta^{s+1} R' )' + \Delta^s \Pi \, R$ with the boundary conditions ``regular on the future horizon'' and ``outgoing at infinity'': $\Delta^{s+1} \, \partial G_j/\partial r$ jumps by $1$ at $r = r'$. It does not depend on the normalizations of $R^{\rm in}_\omega$ and $R^{\rm up}_\omega$.
+\item If the Teukolsky equation has a source, $\mathcal{T}_s \psi = \mathscr{T}$, the same computation gives $( \mathcal{R}_s + \mathcal{S}_s ) \hat\psi = \mathcal{J}_\omega - \hat{\mathscr{T}}_\omega$, where $\hat{\mathscr{T}}_\omega$ is the Laplace transform of the source: the Green function (\ref{e:rin:Green}) also gives the response of the black hole to a source, for instance a particle falling into it \cite{ZhangBC13}. We shall use it in this way in Chap.~\fwdref{s:gsf}{12}.
+\item For $s>0$, $R^{\rm in}_\omega\sim\Delta^{-s} \mathrm{e}^{-\mathrm{i}kr_*}$ is unbounded at the horizon when $0<\mathrm{Im}\,\omega<2\kappa s$: the quantity $\psi^{[s]}$ of a regular perturbation diverges on the horizon as $\Delta^{-s}$, because of the singularity of the Kinnersley tetrad there (Remark~\ref{r:npf:Kinnersley_singular}), and the uniqueness argument must be formulated in terms of regularity instead of boundedness, as in Sec.~\ref{s:rin:horizon}. We shall not need this case: by Property~\ref{p:rin:properties}, the quasinormal frequencies are the same for $s$ and $-s$.
+\item The decomposition (\ref{e:rin:psi_Green}) is specific to the Boyer-Lindquist time $t$. Other time functions, of the form $t + H(r)$, can be used, in particular those whose level sets cross the future horizon (Secs.~\ref{s:qnm:hyperboloidal} and \ref{s:sup:thm_scalar}); the radial functions are then multiplied by $\mathrm{e}^{\mathrm{i}\omega H}$ and the source is modified, but the poles of the Green function are the same.
+\end{enumerate}
+\end{remark}
+
+\subsection{Quasinormal-mode contribution: excitation factors and excitation coefficients} \label{s:rin:exc_factors}
+
+\paragraph{Analytic continuation.}
+As in Sec.~\ref{s:qnm:continuation}, the behaviour of $\psi$ at late times is obtained by pushing the contour of (\ref{e:rin:psi_Green}) into the lower half-plane, where $\mathrm{e}^{-\mathrm{i}\omega t}$ decays. The ingredients of the continuation have been prepared in Sec.~\ref{s:rin:def}:
+$R^{\rm in}_\omega$, $R^{\rm up}_\omega$ and $\mathscr{W}_s(\omega,\lambda)$ are holomorphic functions of $(\omega,\lambda)$ for $\omega\in\mathscr{D}\setminus\mathsf{E}_{s\mm}$, where $\mathscr{D}$ is the plane cut along the negative imaginary axis and $\mathsf{E}_{s\mm}$ the set (\ref{e:rin:exceptional}) of the exceptional frequencies of the horizon,
+and the pairs $(A_j,S_j)$ are analytic functions of $c = a\omega$ away from the exceptional points of the angular problem. For each $j$, the function
+\be \label{e:rin:def_W_j}
+    \mathscr{W}_j(\omega) := \mathscr{W}_s\left( \omega, \, A_j(a\omega) - 2a\mm\omega + a^2\omega^2 \right)
+\ee
+is thus analytic along any path of $\mathscr{D}$ that avoids these two discrete sets, and \emph{its zeros are the quasinormal frequencies} (Definition~\ref{d:rin:QNM}). Deforming the contour as in Fig.~\ref{f:qnm:contour} leads, formally, to the same three contributions as for the Schwarzschild black hole:
+the residues at the zeros of the functions $\mathscr{W}_j$, which constitute the ringdown; the integral along the two sides of the cut, which contains the late-time tail (Secs.~\ref{s:qnm:tails} and \ref{s:sup:thm_scalar}); and the integral over the large half-circle, which is associated with the prompt response.
+The caveats of Sec.~\ref{s:qnm:continuation} apply, with two additions. First, the individual terms of the sum over $j$ are singular at the exceptional points of the angular problem, where two of them have to be grouped (their sum is regular, the Green function of the two-dimensional operator $\mathcal{R}_s + \mathcal{S}_s$ being indifferent to the labelling of the eigenvalues).
+Second, the behaviour of the integrand at the exceptional frequencies of the horizon must be examined separately. We shall not pursue these points\stated, nor the convergence of the sum over $j$ after the deformation: \emph{as in Chap.~\ref{s:qnm}, the decomposition is a formal one}, which we use to identify the contribution of each quasinormal mode and which we then test against a numerical solution (Sec.~\ref{s:rin:exc_experiment}).
+
+\paragraph{Residues.}
+Let $\omega_n$ be a quasinormal frequency, zero of $\mathscr{W}_j$. We assume that
+\be \label{e:rin:hyp_simple}
+    \omega_n\not\in\mathsf{E}_{s\mm} , \qquad a\omega_n\not\in\mathsf{X}_{s\mm} \qand \derd{\mathscr{W}_j}{\omega}(\omega_n) \neq 0 ,
+\ee
+which is the case for all the modes considered in this chapter, as far as numerical computations can tell. We denote by $A_n$, $\lambda_n$, $S_n$ the values of $A_j$, $\lambda_j$, $S_j$ at $\omega = \omega_n$ and by $R^{\rm in}_n$, $R^{\rm up}_n$ the radial functions for $(\omega_n,\lambda_n)$. Since these two solutions are proportional and non-zero, there is a constant $B^{\rm ref}_n\neq 0$ such that
+\be \label{e:rin:def_Bref_n}
+    \encadre{ R^{\rm in}_n = B^{\rm ref}_n \, R^{\rm up}_n } .
+\ee
+The notation is consistent with (\ref{e:teu:R_in}): at a quasinormal frequency, the continuation of $B^{\rm inc}$ vanishes [Eq.~(\ref{e:rin:W_Binc})] and $R^{\rm in}$ reduces to its outgoing part, of amplitude $B^{\rm ref}$.
+
+\begin{tprop}{contribution of a quasinormal mode}{rin:QNM_sum}
+Under the hypotheses (\ref{e:rin:hyp_simple}), the residue of the integrand of (\ref{e:rin:psi_Green}) at $\omega_n$ contributes to $\psi$ the term
+\be \label{e:rin:psi_n}
+    \encadre{ \psi_n(t,r,\th) = C_n \, \mathrm{e}^{-\mathrm{i}\omega_n t} \, R^{\rm up}_n(r) \, S_n(\th) } ,
+\ee
+where the \defin{excitation coefficient}\index{excitation coefficient} $C_n$ is
+\be \label{e:rin:def_C_n}
+    \encadre{ C_n := - B_n \int_{r_+}^{+\infty} \! \int_0^\pi R^{\rm up}_n(r) \, S_n(\th) \; \mathcal{J}_{\omega_n}(r,\th) \; \Delta^s \sin\th \, \D\th \, \D r }
+\ee
+and the \defin{excitation factor}\index{excitation factor!of a mode of the Kerr black hole} $B_n$ of the mode is
+\be \label{e:rin:def_B_n}
+    \encadre{ B_n := \mathrm{i} \, B^{\rm ref}_n \left[ \derd{\mathscr{W}_j}{\omega}(\omega_n) \right] ^{-1} } .
+\ee
+\end{tprop}
+\begin{proof}
+Near $\omega_n$, $1/\mathscr{W}_j(\omega) = [ \mathscr{W}_j'(\omega_n) ( \omega-\omega_n ) ]^{-1} + O(1)$, all the other factors being analytic. At $\omega = \omega_n$, by (\ref{e:rin:def_Bref_n}), $R^{\rm in}_n(r_<) \, R^{\rm up}_n(r_>) = B^{\rm ref}_n \, R^{\rm up}_n(r) \, R^{\rm up}_n(r')$, whether $r'<r$ or $r'>r$. The residue of the integrand is therefore
+\[
+    \mathrm{e}^{-\mathrm{i}\omega_n t} \, S_n(\th) \; \frac{B^{\rm ref}_n}{\mathscr{W}_j'(\omega_n)} \; R^{\rm up}_n(r) \int_{r_+}^{+\infty} R^{\rm up}_n(r') \, \Delta(r')^s \, \langle S_n , \mathcal{J}_{\omega_n}(r',\cdot) \rangle_{\rm b} \, \D r' .
+\]
+The deformed contour encircles the poles clockwise: with the prefactor $1/(2\pi)$, the contribution to $\psi$ is $-\mathrm{i}$ times the residue, which is (\ref{e:rin:psi_n})-(\ref{e:rin:def_B_n}).
+\end{proof}
+
+The \emph{quasinormal-mode contribution} to the field is the sum $\psi_{\rm QNM} := \sum \psi_n$ over all the quasinormal modes of spin weight $s$ and azimuthal number $\mm$, i.e. over $\ell$, over the overtone index and over the two signs of $\mathrm{Re}\,\omega$ (Sec.~\ref{s:rin:exc_mirror}). Let us comment on this result.
+\begin{itemize}
+\item \emph{Asymptotic form.} At large $r$, $R^{\rm up}_n\simeq\mathrm{e}^{\mathrm{i}\omega_n r_*}/r^{2s+1}$ and
+\be \label{e:rin:psi_n_far}
+    r^{2s+1} \, \psi_n \simeq C_n \, S_n(\th) \; \mathrm{e}^{-\mathrm{i}\omega_n ( t-r_* )} :
+\ee
+$C_n$ is the complex amplitude of the mode, in the field $r^{2s+1}\psi$ at infinity, at the retarded time $t-r_* = 0$. For $s=-2$, $r^{-3}\psi^{[-2]}\simeq r \, \Psi_4^{(1)}$, the quantity that encodes the gravitational-wave signal (Chap.~\fwdref{s:bon}{11}).
+\item \emph{Excitation factor.} By (\ref{e:rin:W_Binc}), (\ref{e:rin:def_B_n}) is the analytic continuation of
+\be \label{e:rin:B_n_Binc}
+    B_n = \frac{B^{\rm ref}_n}{2\omega_n} \left( \left. \derd{B^{\rm inc}}{\omega} \right| _{\omega=\omega_n} \right) ^{-1} ,
+\ee
+the derivative being taken along the curve $\lambda = \lambda_j(\omega)$: this is the definition (\ref{e:qnm:def_B_n}) of Chap.~\ref{s:qnm}, with $( B^{\rm inc}, B^{\rm ref} )$ in place of $( A^{\rm in}, A^{\rm out} )$. The factor $B_n$ depends only on the black hole and on the mode, not on the perturbation; it does not depend on the normalization of $R^{\rm in}$.
+It does depend on that of $R^{\rm up}$, i.e. on the normalization (\ref{e:rin:R_up}) of the outgoing wave: it has the dimension of $m^{2s}$, and it changes with the origin of the tortoise coordinate. If $r_*$ is replaced by $r_*+\delta$ in (\ref{e:rin:R_in}) and (\ref{e:rin:R_up}), with $\delta$ a real constant, then $R^{\rm up}$ is multiplied by $\mathrm{e}^{\mathrm{i}\omega\delta}$, $R^{\rm in}$ by $\mathrm{e}^{-\mathrm{i}k\delta}$, and
+\be \label{e:rin:B_shift}
+    \encadre{ B_n \longmapsto \mathrm{e}^{-2\mathrm{i}\omega_n\delta} \, B_n , \qquad C_n \longmapsto \mathrm{e}^{-\mathrm{i}\omega_n\delta} \, C_n } , \qquad | B_n | \longmapsto \mathrm{e}^{-2\delta \, | \mathrm{Im}\,\omega_n |} \, | B_n |
+\ee
+[the Wronskian and its derivative at $\omega_n$ are multiplied by $\mathrm{e}^{\mathrm{i}(\omega_n-k_n)\delta}$ and $B^{\rm ref}_n$ by $\mathrm{e}^{-\mathrm{i}(\omega_n+k_n)\delta}$; $C_n R^{\rm up}_n$ is unchanged]. \emph{The moduli of the excitation factors of two modes with different damping rates can therefore be compared only once the origin of the retarded time has been specified}; we shall see in Sec.~\ref{s:rin:exc_values} that this is not a mere technicality.
+\item \emph{Overlap integral.} The integral in (\ref{e:rin:def_C_n}) is the bilinear product of the source $\mathcal{J}_{\omega_n}$, built from the initial data, with the mode function $R^{\rm up}_n S_n$ --- not with its complex conjugate ---, with the weight $\Delta^s$. It bears on the support of the data.
+\item \emph{Validity.} The discussion of Sec.~\ref{s:qnm:excitation} can be repeated: for data located at $r_*'$ and an observer at $r_*$, the $n$-th term is of order $\exp[ -| \mathrm{Im}\,\omega_n | ( t - r_* - r_*' ) ]$, and the sum over the overtones is meaningful only for $t > r_* + r_*'$, up to corrections of order $m$;
+the quasinormal modes are not complete, the tail and the prompt response being not of this form.
+\end{itemize}
+
+\paragraph{Sasaki-Nakamura normalization.}
+For $s=-2$, the radial function can be replaced by the Sasaki-Nakamura function $X$ of Sec.~\ref{s:teu:SN}, whose asymptotic amplitudes at infinity, $A^{\rm inc}$ and $A^{\rm ref}$, refer to the pure plane waves $\mathrm{e}^{\mp\mathrm{i}\omega r_*}$. The corresponding excitation factor is, by (\ref{e:teu:SN_A_B}) and (\ref{e:rin:B_n_Binc}),
+\be \label{e:rin:B_SN}
+    \encadre{ B^{\rm SN}_n := \frac{A^{\rm ref}_n}{2\omega_n} \left( \left. \derd{A^{\rm inc}}{\omega} \right| _{\omega=\omega_n} \right) ^{-1} = \frac{c_0}{16 \, \omega_n^4} \; B_n } , \qquad c_0 = \lambda_n ( \lambda_n + 2 ) - 12 a\omega_n ( a\omega_n - \mm ) - 12\mathrm{i}m\omega_n
+\ee
+[at a zero of $B^{\rm inc}$, $\D A^{\rm inc}/\D\omega = - 4\omega^2 \, \D B^{\rm inc}/\D\omega$; $c_0$ is the constant (\ref{e:teu:SN_c}), $\lambda_n$ being the separation constant for $s=-2$]. It is dimensionless and, for $a=0$, where the Sasaki-Nakamura equation reduces to the Regge-Wheeler equation (Property~\ref{p:teu:SN_Schw}), it coincides with the excitation factor (\ref{e:qnm:def_B_n}) of Chap.~\ref{s:qnm}.
+Both normalizations are used in the literature; the factor $B_n$ itself is often called the \emph{Teukolsky} excitation factor. The excitation factors of the Kerr black hole were first computed for the scalar field by Glampedakis and Andersson \cite{GlampA03} and for general spin weights by Berti and Cardoso \cite{BertiC06}, after the pioneering work of Leaver for the Schwarzschild black hole \cite{Leave86}.
+
+\subsection{The norm of a quasinormal mode} \label{s:rin:exc_norm}
+
+The derivative $\D\mathscr{W}_j/\D\omega$ in (\ref{e:rin:def_B_n}) can be expressed by an integral of the square of the mode function, in the same way as the derivative of an eigenvalue with respect to a parameter is expressed in first-order perturbation theory --- and as the derivatives (\ref{e:rin:dD}) of the function $\mathsf{D}$ were for the angular equation.
+The difficulty is that the mode functions diverge at both ends of the interval $(r_+,+\infty)$, so that the integral must be regularized. Let us write the radial equation as
+\be \label{e:rin:radial_Pi}
+    \derd{}{r} \left( \Delta^{s+1} \derd{R}{r} \right) + \Delta^s \, \Pi \, R = 0 , \qquad \Pi(\omega,\lambda;r) := \frac{K^2 - 2\mathrm{i}s(r-m)K}{\Delta} + 4\mathrm{i}s\omega r - \lambda .
+\ee
+
+\paragraph{Regularized integrals.}
+At the horizon, we use the \emph{finite part} of a divergent integral. Let $\beta$ be a complex number that is not a negative integer and let $F(z) = \sum_{n\geq 0} F_n z^n$ be an analytic function in the disc $|z|<\mathfrak{d}$. For $0<\varrho<\mathfrak{d}$, we set
+\be \label{e:rin:def_fp}
+    \encadre{ \mathrm{f.p.}\!\!\int_0^\varrho z^\beta F(z) \, \D z := \sum_{n=0}^{\infty} \frac{F_n \, \varrho^{\beta+n+1}}{\beta+n+1} } .
+\ee
+The following properties are immediate:
+\begin{itemize}
+\item if $\mathrm{Re}\,\beta>-1$, the integral converges and (\ref{e:rin:def_fp}) is its value; in general, (\ref{e:rin:def_fp}) is the analytic continuation in $\beta$ of the function so defined for $\mathrm{Re}\,\beta>-1$ (at fixed $F$);
+\item the function $P(z) := z^{\beta+1} \sum_n F_n z^n/(\beta+n+1)$ is \emph{the unique primitive of $z^\beta F(z)$ of the form $z^{\beta+1}\times$(analytic function)}, and (\ref{e:rin:def_fp}) is $P(\varrho)$: two primitives differ by a constant, and a non-zero constant is of this form only if $-(\beta+1)$ is a non-negative integer, which is excluded;
+\item if $\beta$ is not an integer, (\ref{e:rin:def_fp}) is equal to $( \mathrm{e}^{2\pi\mathrm{i}\beta} - 1 )^{-1}$ times the integral of $z^\beta F(z)$ along the circle $z = \varrho \, \mathrm{e}^{\mathrm{i}\varphi}$, $0\leq\varphi\leq 2\pi$, with $z^\beta := \varrho^\beta \mathrm{e}^{\mathrm{i}\beta\varphi}$ [indeed, $\int_0^{2\pi} \varrho^{\beta+n} \mathrm{e}^{\mathrm{i}(\beta+n)\varphi} \, \mathrm{i}\varrho \, \mathrm{e}^{\mathrm{i}\varphi} \D\varphi = \varrho^{\beta+n+1} ( \mathrm{e}^{2\pi\mathrm{i}\beta} - 1 )/(\beta+n+1)$].
+\end{itemize}
+At infinity, we use the half-lines of the complex $r$-plane along which the outgoing solution is recessive (Sec.~\ref{s:rin:recessive}). Let then $\Phi$ be a holomorphic function on the domain $\mathscr{O}$ of (\ref{e:rin:def_O}) such that (i) $\Phi(r) = (r-r_+)^\beta F(r-r_+)$ near $r_+$, with $\beta$ and $F$ as above, and (ii) $\Phi$ decays exponentially at infinity along the half-lines whose directions belong to an open interval $\mathsf{J}\subset(-\pi/2,\pi/2)$, uniformly on the compact subsets of $\mathsf{J}$, with $\vartheta\in\mathsf{J}$. We set
+\be \label{e:rin:def_reg}
+    \encadre{ \mathrm{reg}\!\!\int_{r_+}^{\infty} \Phi \, \D r := \mathrm{f.p.}\!\!\int_{r_+}^{r_0} \Phi \, \D r + \int_{r_0}^{r_1} \Phi \, \D r + \int_{r_1}^{\infty \mathrm{e}^{\mathrm{i}\vartheta}} \Phi \, \D r } ,
+\ee
+where $r_+<r_0<r_++\mathfrak{d}$, $r_1\geq r_0$, the first term is (\ref{e:rin:def_fp}) in the variable $z = r-r_+$ and the last integral is taken along the half-line $r = r_1 + \sigma \mathrm{e}^{\mathrm{i}\vartheta}$, $\sigma\geq 0$.
+The result does not depend on $r_0$ (second property above), nor on $r_1$ and on the direction $\vartheta\in\mathsf{J}$ of the half-line (Cauchy's theorem). When $\Phi$ is integrable on $(r_+,+\infty)$, it is the ordinary integral.
+
+\begin{tprop}{derivative of the Wronskian at a quasinormal frequency}{rin:norm}
+Let $s$ and $\mm$ be integers and let $(\omega_n,A_n)$ be a quasinormal pair, with $\lambda_n = A_n - 2a\mm\omega_n + a^2\omega_n^2$ and $R^{\rm in}_n = B^{\rm ref}_n R^{\rm up}_n$. Assume that $s+2\mathrm{i}q_n\not\in\{0,1,2,\ldots\}$, $q_n$ being the value of $q$ for $\omega_n$, i.e. that $\beta_{\Hor} := -s-1-2\mathrm{i}q_n$ is not a negative integer. Then
+\be \label{e:rin:dW_partial}
+    \encadre{ \frac{\partial\mathscr{W}_s}{\partial\lambda}(\omega_n,\lambda_n) = - \, \mathrm{reg}\!\!\int_{r_+}^{\infty} \Delta^s R^{\rm in}_n R^{\rm up}_n \, \D r , \quad \frac{\partial\mathscr{W}_s}{\partial\omega}(\omega_n,\lambda_n) = \mathrm{reg}\!\!\int_{r_+}^{\infty} \Delta^s \, \frac{\partial\Pi}{\partial\omega} \, R^{\rm in}_n R^{\rm up}_n \, \D r } ,
+\ee
+the half-line at infinity having a direction $\vartheta\in\mathsf{I}(\omega_n)$. If, moreover, $a\omega_n\not\in\mathsf{X}_{s\mm}$, then, with the function $\mathscr{W}_j$ of (\ref{e:rin:def_W_j}) and the normalization (\ref{e:rin:norm_S_b}) of $S_n$,
+\be \label{e:rin:dW_norm}
+    \encadre{ \begin{array}{l}
+    \displaystyle \derd{\mathscr{W}_j}{\omega}(\omega_n) = B^{\rm ref}_n \; \langle\!\langle \psi_n , \psi_n \rangle\!\rangle , \\[2ex]
+    \displaystyle \langle\!\langle \psi_n , \psi_n \rangle\!\rangle := \mathrm{reg}\!\!\int_{r_+}^{\infty} \! \int_0^\pi \Delta^s \left( 2\omega_n \mathsf{A} + \mathrm{i} \mathsf{B} \right) \left( R^{\rm up}_n S_n \right) ^2 \sin\th \, \D\th \, \D r
+    \end{array} } ,
+\ee
+where $\mathsf{A}$ and $\mathsf{B}$ are the coefficients (\ref{e:rin:def_A_B}) of the Teukolsky operator. Consequently, the excitation factor (\ref{e:rin:def_B_n}) is
+\be \label{e:rin:B_norm}
+    \encadre{ B_n = \frac{\mathrm{i}}{\langle\!\langle \psi_n , \psi_n \rangle\!\rangle} } .
+\ee
+\end{tprop}
+In (\ref{e:rin:dW_norm}), $\psi_n$ stands for the mode function $R^{\rm up}_n(r) S_n(\th)$, normalized by its behaviour at infinity and by $\langle S_n,S_n \rangle_{\rm b} = 1$, and the integral over $\th$ is performed first. The exponent at the horizon is
+\be \label{e:rin:beta_H}
+    \beta_{\Hor} = - s - 1 - 2\mathrm{i}q_n , \qquad \mathrm{Re}\,\beta_{\Hor} = - s - 1 - \frac{| \mathrm{Im}\,\omega_n |}{\kappa} :
+\ee
+the integral converges at the horizon iff $| \mathrm{Im}\,\omega_n | < -s\kappa$. This never happens for the scalar field, and happens only for the least damped modes for $s=-1$ and $s=-2$; at infinity, the integrand grows as $\mathrm{e}^{2 | \mathrm{Im}\,\omega_n | r_*}$ along the real axis.
+\begin{proof}
+\emph{Step 1: a differential identity.} Let $p$ stand for one of the parameters $\omega$ or $\lambda$, and let $Y := \partial R^{\rm in}/\partial p$ and $Z := \partial R^{\rm up}/\partial p$, which exist by Lemma~\ref{p:rin:hor_regular} and Property~\ref{p:rin:up}. Differentiating (\ref{e:rin:radial_Pi}), $( \Delta^{s+1} Y' )' + \Delta^s \Pi \, Y = - \Delta^s ( \partial_p \Pi ) R^{\rm in}$, and likewise for $Z$. Let
+\[
+    w_1 := \Delta^{s+1} \left( Y \, {R^{\rm up}}' - R^{\rm up} \, Y' \right) , \qquad w_2 := \Delta^{s+1} \left( R^{\rm in} \, Z' - Z \, {R^{\rm in}}' \right) ,
+\]
+so that $\partial_p \mathscr{W}_s = w_1 + w_2$ by (\ref{e:rin:Wronskian}). Then
+\be \label{e:rin:dw12}
+    \begin{split}
+    \derd{w_1}{r} & = Y \left( \Delta^{s+1} {R^{\rm up}}' \right) ' - R^{\rm up} \left( \Delta^{s+1} Y' \right) ' = \Delta^s \, ( \partial_p \Pi ) \, R^{\rm in} R^{\rm up} , \\
+    \derd{w_2}{r} & = R^{\rm in} \left( \Delta^{s+1} Z' \right) ' - Z \left( \Delta^{s+1} {R^{\rm in}}' \right) ' = - \Delta^s \, ( \partial_p \Pi ) \, R^{\rm in} R^{\rm up} ,
+    \end{split}
+\ee
+the terms in $\Pi$ cancelling. These relations hold for any $(\omega,\lambda)$; from now on, we take $(\omega,\lambda) = (\omega_n,\lambda_n)$.
+
+\emph{Step 2: behaviour at the horizon.} Let $z := r-r_+$. By (\ref{e:rin:R_H_in}) and (\ref{e:rin:R_in}), $R^{\rm in} = \mathfrak{n}_\omega \, z^{-s-\mathrm{i}q} h_1(z)$, where $h_1$ is analytic for $|z|<\mathfrak{d}$ and depends holomorphically on the parameters. Hence
+\[
+    Y = g \, R^{\rm in} , \qquad g := \frac{\partial_p \mathfrak{n}_\omega}{\mathfrak{n}_\omega} - \mathrm{i} \, ( \partial_p q ) \ln z + \frac{\partial_p h_1}{h_1} ,
+\]
+in a neighbourhood of $z=0$ where $h_1$ does not vanish. Since $R^{\rm up}_n = R^{\rm in}_n/B^{\rm ref}_n$, the terms in $g$ cancel in $w_1$ and
+\[
+    w_1 = - \frac{\Delta^{s+1}}{B^{\rm ref}_n} \; g' \left( R^{\rm in}_n \right) ^2 = - \frac{\mathfrak{n}_\omega^2}{B^{\rm ref}_n} \; z^{-s-2\mathrm{i}q} \, ( z+\mathfrak{d} )^{s+1} \left[ - \mathrm{i} \, ( \partial_p q ) \, h_1^2 + z \left( h_1 \, \partial_p h_1' - h_1' \, \partial_p h_1 \right) \right] ,
+\]
+with $\Delta = z(z+\mathfrak{d})$: the logarithm has disappeared and $w_1$ is of the form $z^{\beta_{\Hor}+1}\times$(function analytic for $|z|<\mathfrak{d}$). By (\ref{e:rin:dw12}), $w_1$ is a primitive of $\Delta^s ( \partial_p\Pi ) R^{\rm in}_n R^{\rm up}_n$, which is of the form $z^{\beta_{\Hor}}\times$(analytic function), since $\Delta \, \partial_p\Pi$ is a polynomial in $r$.
+By the second property of the finite part, for $r_+<r_0<r_++\mathfrak{d}$,
+\be \label{e:rin:w1_fp}
+    w_1(r_0) = \mathrm{f.p.}\!\!\int_{r_+}^{r_0} \Delta^s \, ( \partial_p\Pi ) \, R^{\rm in}_n R^{\rm up}_n \, \D r .
+\ee
+
+\emph{Step 3: behaviour at infinity.} Let $\vartheta\in\mathsf{I}(\omega_n)$. By Property~\ref{p:rin:up}, in a sector $\mathsf{S}_{\vartheta,\delta}$ around the half-lines of direction $\vartheta$, $R^{\rm up} = (2m)^{-2\mathrm{i}m\omega} \, \mathrm{e}^{\mathrm{i}\omega r} \, r^{2\mathrm{i}m\omega-2s-1} H$, where $H = 1 + O(1/r)$ and $H' = O(1/r^2)$ are holomorphic functions of the parameters, the bounds being uniform on the compact sets of parameters;
+by Cauchy's formula for the derivative with respect to $p$, $\partial_p H = O(1/r)$ and $\partial_p H' = O(1/r^2)$. Hence $Z = \tilde{g} \, R^{\rm up}$ with $\tilde{g} = \mathrm{i}r + 2\mathrm{i}m \ln(r/2m) + \partial_\omega H/H$ for $p=\omega$ and $\tilde{g} = \partial_\lambda H/H$ for $p=\lambda$, and, as above,
+\[
+    w_2 = B^{\rm ref}_n \, \Delta^{s+1} \, \tilde{g}' \left( R^{\rm up}_n \right) ^2 = O\left( | r |^{-2s-4m\,\mathrm{Im}\,\omega_n} \, | \mathrm{e}^{2\mathrm{i}\omega_n r} | \right) ,
+\]
+which tends to zero exponentially when $r\to\infty$ along the half-lines whose direction belongs to $\mathsf{I}(\omega_n)$ (locally uniformly with respect to the direction), by the definition of this set. Integrating the second relation (\ref{e:rin:dw12}) along the half-line issued from $r_1$,
+\be \label{e:rin:w2_int}
+    w_2(r_1) = \int_{r_1}^{\infty \mathrm{e}^{\mathrm{i}\vartheta}} \Delta^s \, ( \partial_p\Pi ) \, R^{\rm in}_n R^{\rm up}_n \, \D r .
+\ee
+
+\emph{Step 4: the partial derivatives.} Since $w_1 + w_2$ does not depend on $r$, we can evaluate it at $r_1$; by the first relation (\ref{e:rin:dw12}), $w_1(r_1) = w_1(r_0) + \int_{r_0}^{r_1} \Delta^s ( \partial_p\Pi ) R^{\rm in}_n R^{\rm up}_n \, \D r$. With (\ref{e:rin:w1_fp}) and (\ref{e:rin:w2_int}), this gives
+$\partial_p \mathscr{W}_s = \mathrm{reg}\!\int_{r_+}^\infty \Delta^s ( \partial_p\Pi ) R^{\rm in}_n R^{\rm up}_n \, \D r$, i.e. (\ref{e:rin:dW_partial}), since $\partial_\lambda\Pi = -1$.
+
+\emph{Step 5: the total derivative.} By (\ref{e:rin:def_W_j}), $\D\mathscr{W}_j/\D\omega = \partial_\omega \mathscr{W}_s + \lambda_j'(\omega) \, \partial_\lambda \mathscr{W}_s$, with $\lambda_j'(\omega) = a \, A_j'(a\omega) - 2a\mm + 2a^2\omega$.
+At a simple zero $A_j(c)$ of $\mathsf{D}(c,\cdot)$, the implicit function theorem and (\ref{e:rin:dD}), in which $S_-$ and $S_+$ are proportional to $S_j$, give $A_j'(c) = - \partial_c\mathsf{D}/\partial_A\mathsf{D} = - \langle S_j , ( 2cx^2 - 2sx ) S_j \rangle_{\rm b}$ for the normalized eigenfunction. Therefore
+\[
+    \lambda_j'(\omega) = - \left\langle S_j , \, \frac{\partial\mathsf{q}}{\partial\omega} \, S_j \right\rangle _{\rm b} , \quad \mathsf{q}(\omega,\lambda;x) := a^2\omega^2 x^2 - 2a\omega s x - \frac{(\mm+sx)^2}{1-x^2} + s + \lambda + 2a\mm\omega - a^2\omega^2 ,
+\]
+$\mathsf{q}$ being the potential of the angular operator (\ref{e:teu:angular_op}) expressed in terms of $\lambda$. Inserting into the expression of $\D\mathscr{W}_j/\D\omega$ and using $\langle S_n , S_n \rangle_{\rm b} = 1$,
+\[
+    \derd{\mathscr{W}_j}{\omega}(\omega_n) = \mathrm{reg}\!\!\int_{r_+}^{\infty} \! \int_{-1}^1 \Delta^s \left( \frac{\partial\Pi}{\partial\omega} + \frac{\partial\mathsf{q}}{\partial\omega} \right) R^{\rm in}_n R^{\rm up}_n \, S_n^2 \, \D x \, \D r .
+\]
+Now, by the proof of Property~\ref{p:rin:Laplace}, $- \omega^2 \mathsf{A} - \mathrm{i}\omega \mathsf{B} + \mathsf{C} = - ( \mathcal{R}_s + \mathcal{S}_s )$ at fixed $\lambda$, and the only terms of $\mathcal{R}_s + \mathcal{S}_s$ that depend on $\omega$ are the potentials $\Pi$ and $\mathsf{q}$. Differentiating with respect to $\omega$,
+\be \label{e:rin:dPi_dq}
+    \frac{\partial\Pi}{\partial\omega} + \frac{\partial\mathsf{q}}{\partial\omega} = 2\omega \, \mathsf{A} + \mathrm{i} \, \mathsf{B} ,
+\ee
+which, with $R^{\rm in}_n = B^{\rm ref}_n R^{\rm up}_n$, yields (\ref{e:rin:dW_norm}). Finally, (\ref{e:rin:B_norm}) follows from (\ref{e:rin:def_B_n}).
+\end{proof}
+
+\begin{remark} \label{r:rin:norm}
+\begin{enumerate}
+\item \emph{Projection.} Let us introduce, for two pairs of functions of $(r,\th)$, the symmetric bilinear form
+\be \label{e:rin:def_form_data}
+    \langle\!\langle ( f_0, f_1 ) , ( g_0, g_1 ) \rangle\!\rangle := \int_{r_+}^{+\infty} \! \int_0^\pi \Delta^s \left[ \mathrm{i} \mathsf{A} \left( f_0 \, g_1 + f_1 \, g_0 \right) + \mathrm{i} \mathsf{B} \, f_0 \, g_0 \right] \sin\th \, \D\th \, \D r ,
+\ee
+regularized as in (\ref{e:rin:def_reg}) if necessary. The Cauchy data at $t=0$ of the mode $\mathrm{e}^{-\mathrm{i}\omega_n t} R^{\rm up}_n S_n$ are $\Psi_n := ( \psi_n, - \mathrm{i}\omega_n \psi_n )$, and $\langle\!\langle \Psi_n , \Psi_n \rangle\!\rangle$ is the quantity $\langle\!\langle \psi_n , \psi_n \rangle\!\rangle$ of (\ref{e:rin:dW_norm}).
+On the other hand, by (\ref{e:rin:Laplace_eq}), $\langle\!\langle \Psi_n , ( \psi_0, \psi_1 ) \rangle\!\rangle = \int\!\!\int \Delta^s \psi_n [ \mathsf{A} ( \omega_n \psi_0 + \mathrm{i}\psi_1 ) + \mathrm{i} \mathsf{B} \psi_0 ] = - \mathrm{i} \int\!\!\int \Delta^s \psi_n \, \mathcal{J}_{\omega_n}$.
+The excitation coefficient (\ref{e:rin:def_C_n}) is thus
+\be \label{e:rin:C_projection}
+    \encadre{ C_n = \frac{\langle\!\langle \Psi_n , ( \psi_0, \psi_1 ) \rangle\!\rangle}{\langle\!\langle \Psi_n , \Psi_n \rangle\!\rangle} } :
+\ee
+\emph{the amplitude of a quasinormal mode in the signal is the projection of the initial data on this mode with respect to the bilinear form (\ref{e:rin:def_form_data})}, exactly as the amplitude of a normal mode of a conservative system is the projection of the data with respect to the energy scalar product.
+\item \emph{Orthogonality.} Consistently with (\ref{e:rin:C_projection}), two quasinormal modes $n$ and $n'$ with the same $(s,\mm)$ and different frequencies, whose real parts have the same sign, are orthogonal for this form:
+\be \label{e:rin:orthogonality}
+    \langle\!\langle \Psi_n , \Psi_{n'} \rangle\!\rangle = \mathrm{reg}\!\!\int_{r_+}^{\infty} \! \int_0^\pi \Delta^s \left[ ( \omega_n + \omega_{n'} ) \mathsf{A} + \mathrm{i} \mathsf{B} \right] \psi_n \, \psi_{n'} \, \sin\th \, \D\th \, \D r = 0 \qquad ( \omega_n\neq\omega_{n'} ) ,
+\ee
+provided that $s + \mathrm{i} ( q_n + q_{n'} )\not\in\{0,1,2,\ldots\}$. The condition on the real parts ensures that $\mathsf{I}(\omega_n)\cap\mathsf{I}(\omega_{n'})$ is not empty, so that the regularized integral (\ref{e:rin:def_reg}) is defined, with a half-line along which both mode functions are recessive.
+The proof is as follows. Let $\mathsf{P}(\omega) := \omega^2 \mathsf{A} + \mathrm{i}\omega \mathsf{B} - \mathsf{C}$, which is the operator $\mathcal{R}_s + \mathcal{S}_s$ for the frequency $\omega$; then $\mathsf{P}(\omega_n) \psi_n = 0$, $\mathsf{P}(\omega_{n'}) \psi_{n'} = 0$, and the difference $\mathsf{P}(\omega_n) - \mathsf{P}(\omega_{n'})$, which is equal to $( \omega_n - \omega_{n'} ) [ ( \omega_n + \omega_{n'} ) \mathsf{A} + \mathrm{i} \mathsf{B} ]$, is a multiplication operator. Hence
+\[
+    ( \omega_n - \omega_{n'} ) \left[ ( \omega_n + \omega_{n'} ) \mathsf{A} + \mathrm{i} \mathsf{B} \right] \psi_n \psi_{n'} = - \psi_{n'} \, \mathsf{P}(\omega_{n'}) \psi_n = \psi_n \, \mathsf{P}(\omega_{n'}) \psi_{n'} - \psi_{n'} \, \mathsf{P}(\omega_{n'}) \psi_n ,
+\]
+in which only the derivative terms of $\mathsf{P}$ survive: multiplied by $\Delta^s$, the right-hand side is
+\[
+    \der{}{r} \left[ \Delta^{s+1} \left( \psi_n \der{\psi_{n'}}{r} - \psi_{n'} \der{\psi_n}{r} \right) \right] + \Delta^s \der{}{x} \left[ (1-x^2) \left( \psi_n \der{\psi_{n'}}{x} - \psi_{n'} \der{\psi_n}{x} \right) \right] .
+\]
+The integral over $x$ of the second term vanishes, as in point~1 of Lemma~\ref{p:rin:biorth}, and that of the first one is the derivative of $\mathsf{w} := \langle S_n , S_{n'} \rangle_{\rm b} \, \Delta^{s+1} ( R^{\rm up}_n {R^{\rm up}_{n'}}' - R^{\rm up}_{n'} {R^{\rm up}_n}' )$.
+As in Steps~2 and 3 of the proof above, $\mathsf{w}$ is of the form $(r-r_+)^{-s-\mathrm{i}(q_n+q_{n'})}\times$(analytic function) at the horizon and decays as $\mathrm{e}^{\mathrm{i}(\omega_n+\omega_{n'})r}$ along the half-lines whose direction belongs to $\mathsf{I}(\omega_n)\cap\mathsf{I}(\omega_{n'})$, the regularized integral of its derivative is therefore zero, which gives $( \omega_n - \omega_{n'} ) \, \langle\!\langle \Psi_n , \Psi_{n'} \rangle\!\rangle = 0$. For two modes whose frequencies have real parts of opposite signs --- a prograde mode and a mirror mode ---, the form must first be defined by a regularization at infinity that goes beyond the sectors of Property~\ref{p:rin:up}; the orthogonality then holds as well\stated\ \cite{GreenHSTZ23}.
+\item \emph{Origin.} The form (\ref{e:rin:def_form_data}) was introduced, for $s = \pm 2$, by Green, Hollands, Sberna, Toomani and Zimmerman \cite{GreenHSTZ23}, in a geometrical way: it is the symplectic product, associated with a conserved current of the Teukolsky equation and of its adjoint, of one solution with the image of the other one under the reflection $(t,\ph)\mapsto(-t,-\ph)$, which is an isometry of the Kerr spacetime.
+These authors proved the orthogonality of the quasinormal modes in general, with a regularization that rotates the tortoise coordinate in the complex plane at both ends, and, for $s=-2$, the relation between the form evaluated on the pair $( R^{\rm in}_n S_n , R^{\rm up}_n S_n )$ and $\D\mathscr{W}_j/\D\omega$, i.e. (\ref{e:rin:dW_norm}); they obtained the projection formula (\ref{e:rin:C_projection}) by the same formal argument as here, i.e. by keeping the contribution of the poles of the Green function. On the modes, their expression of the form [Eq.~(55) of Ref.~\cite{GreenHSTZ23}] is (\ref{e:rin:orthogonality}), up to a constant factor.
+The derivation given here, at the level of the separated equations, is elementary, and the finite part (\ref{e:rin:def_fp}) lends itself to accurate numerical evaluations: we have checked (\ref{e:rin:dW_norm}) on eleven modes of spin weights $0$, $-1$ and $-2$, including modes for which $\mathrm{Re}\,\beta_{\Hor} < -1$, by comparing the regularized integral with a direct computation of $\D\mathscr{W}_j/\D\omega$ by Cauchy's formula; the relative difference is at most $2\times 10^{-7}$ (Sec.~\ref{s:rin:computer}).
+The use of complex paths to regularize the integrals of products of quasinormal modes at infinity goes back to the first studies of the excitation of these modes \cite{Leave86,SunP88,Ander95}; bilinear forms adapted to the hyperboloidal slices of Sec.~\ref{s:qnm:hyperboloidal} are studied in Ref.~\cite{MinucMPS26}.
+\item The hypothesis $s + 2\mathrm{i}q_n\not\in\{0,1,2,\ldots\}$ excludes the exceptional frequencies $\mm\Omega_{\Hor} - \mathrm{i}\kappa(N-s)$, $N\geq 1$, of the horizon and, for $s<0$, the frequency $\mm\Omega_{\Hor} + \mathrm{i}\kappa s$, for which $\beta_{\Hor} = -1$ and a logarithm appears in the primitive. No mode considered in this chapter is of this kind.
+The exceptional frequencies must nevertheless be kept in mind in the numerical computations: the normalized function $R^{\rm in}_\omega$, hence $\mathscr{W}_j$, has poles there, which limits the radius of the circles on which Cauchy's formula for $\D\mathscr{W}_j/\D\omega$ can be used (Sec.~\ref{s:rin:computer}).
+\end{enumerate}
+\end{remark}
+
+\subsection{Values of the excitation factors} \label{s:rin:exc_values}
+
+\paragraph{Computation.}
+The excitation factors are computed from the definition (\ref{e:rin:def_B_n}). The quasinormal pair $(\omega_n,A_n)$ being known from Leaver's method (Sec.~\ref{s:rin:Leaver}), the functions $R^{\rm in}_\omega$ and $R^{\rm up}_\omega$ are constructed as in Sec.~\ref{s:rin:computer} --- Frobenius series at the horizon, asymptotic series at a far point of a half-line along which $R^{\rm up}_\omega$ is recessive, analytic continuation by Taylor series ---,
+which gives $B^{\rm ref}_n$ as the ratio of the two functions at $\omega_n$, and $\mathscr{W}_j(\omega)$ at a few points of a small circle centred at $\omega_n$, whence its derivative by Cauchy's formula (the angular eigenvalue being followed along the circle). The result is checked by (\ref{e:rin:B_norm}). For the strongly damped modes, both evaluations involve large cancellations and require more than the standard double precision (Sec.~\ref{s:rin:computer}).
+Table~\ref{t:rin:excitation} gives the excitation factors of some gravitational modes in the Sasaki-Nakamura normalization (\ref{e:rin:B_SN}). For instance, for the fundamental mode $\ell=\mm=2$ of the black hole with $a = 0.7\,m$ [Eq.~(\ref{e:rin:omega_220})],
+\be \label{e:rin:B_220_07}
+    \encadre{ B^{\rm SN}_{220} = 0.0105 + 0.1050\,\mathrm{i} , \qquad m^4 B_{220} = 0.002967 + 0.010638\,\mathrm{i} } \qquad ( s=-2 , \ a = 0.7\,m ) .
+\ee
+
+\begin{table}
+\centerline{\footnotesize
+\begin{tabular}{|c|ccccc|}
+\hline
+$(\ell,\mm,n)$ & $a=0$ & $a=0.5\,m$ & $a=0.7\,m$ & $a=0.9\,m$ & $a=0.99\,m$ \\
+\hline
+\tabinput{gen/rin_exc_table.tex}\end{tabular}}
+\caption[]{\label{t:rin:excitation} \small
+Excitation factors $B^{\rm SN}_{\ell\mm n}$ of gravitational quasinormal modes of the Kerr black hole ($s=-2$), in the Sasaki-Nakamura normalization (\ref{e:rin:B_SN}) and with the tortoise coordinate (\ref{e:teu:tortoise}). The Teukolsky excitation factors (\ref{e:rin:def_B_n}) are $B_n = 16 \, \omega_n^4 B^{\rm SN}_n/c_0$. For $a=0$, the factors do not depend on $\mm$ and are those of the Regge-Wheeler equation [Eq.~(\ref{e:qnm:B_220}) for $\ell=2$, $n=0$].}
+\end{table}
+
+\paragraph{Comparison with the literature: a matter of conventions.}
+For $a=0$, we recover the value (\ref{e:qnm:B_220}) of Chap.~\ref{s:qnm}, obtained there from the Regge-Wheeler equation. For $a\neq 0$, our values of $m^4 B_{220}$ for $a/m = 0$, $0.7$ and $0.9999$ agree to the six decimals given with those of Lo, Sabani and Cardoso \cite{LoSC25}, who use the same normalizations.
+The comparison with the tables of Berti and Cardoso \cite{BertiC06} is instructive. We have computed $55$ of the values published in this reference (scalar modes $\ell=2$, $n\in\{0,1\}$, and gravitational modes $\ell=2$, $n=0$, in both normalizations, for all $\mm$ and for spins up to $a = 0.98\,m$): \emph{all of them are reproduced, within $1.5\times 10^{-5}$, by our values multiplied by $\mathrm{e}^{2\mathrm{i}\omega_n r_-}$}, whereas the values themselves differ by up to $0.46$ (for the scalar mode $\mm=2$, $n=1$, $a = 0.9\,m$).
+By (\ref{e:rin:B_shift}), this factor corresponds to a tortoise coordinate shifted by $\delta = -r_-$, which vanishes for $a=0$. Its origin can be traced in Ref.~\cite{BertiC06}: the normalization of the outgoing solution stated there [Eq.~(4.8a)] is the same as ours, but the solution is represented by a series of Coulomb wave functions of the variable $\omega ( r-r_- )$, which behave as $\mathrm{e}^{\mathrm{i}\omega(r-r_-)}$,
+and the normalization constant of this series [Eq.~(B40)] contains no factor compensating $\mathrm{e}^{-\mathrm{i}\omega r_-}$; the solution actually used is thus $\mathrm{e}^{-\mathrm{i}\omega r_-} R^{\rm up}_\omega$, which multiplies the excitation factors by $\mathrm{e}^{2\mathrm{i}\omega_n r_-}$.
+The published values therefore correspond to a tortoise coordinate shifted by $-r_-$, not to the normalization stated. Discrepancies between published excitation factors due to the constant of $r_*$ are pointed out in Ref.~\cite{LoSC25}.
+Similarly, the values of Oshita \cite{Oshit21} for $a = 0.6921\,m$ and $0\leq n\leq 7$, which are the moduli of $B_n/(\mathrm{i}\omega_n^2)$, are reproduced, within the three digits given, by ours multiplied by $\exp( -1.311 \, m \, | \mathrm{Im}\,\omega_n | )$, i.e. with $\delta = 0.656\,m$ (Sec.~\ref{s:rin:computer}).
+This value is within $0.6\%$ of
+\be \label{e:rin:delta_log}
+    \delta = 2m \ln\left( \frac{2m}{r_+-r_-} \right) ,
+\ee
+which is the shift that results when the two logarithms of (\ref{e:teu:tortoise}) are normalized by $r_+-r_-$ instead of $2m$; this identification is empirical (the tortoise coordinate is defined in Ref.~\cite{Oshit21} by its derivative only), but it suggests that the shift depends on the spin: (\ref{e:rin:delta_log}) gives $\delta = 0.673\,m$ for $a = 0.7\,m$.
+These differences are harmless once they are identified, but they must be kept in mind: by (\ref{e:rin:B_shift}), a shift of the origin of $r_*$ by a fraction of $m$ changes the phases of the excitation factors and the relative weights of the overtones.
+
+\paragraph{Trends.}
+Table~\ref{t:rin:excitation} shows that the excitation factors of the fundamental modes are of order $0.1$, with phases that vary rapidly with $a$ for the corotating modes $\mm>0$, and that those of the first overtones are larger in modulus. For the modes $\ell = \mm$, they decrease when $a\to m$ \cite{BertiC06}.
+This is a consequence of the structure found in Sec.~\ref{s:rin:extremal}: near extremality, the zero-damped frequencies are functions of $q = ( \omega - \mm\Omega_{\Hor} )/(2\kappa)$, the Wronskian depends on $\omega$ through $q$, and its derivative with respect to $\omega$ is of order $1/\kappa$, so that $B_n = O(\kappa)$.
+Numerically, for the mode $\ell = \mm = 2$, $n=0$ and $1-a/m = 10^{-3}$, $10^{-4}$, $10^{-5}$, $10^{-6}$, we find $m^3 | B_n |/\kappa = 0.739$, $0.763$, $0.759$, $0.754$; for $n=1$, the same ratio is $4.38$, $3.76$, $3.41$, $3.26$, about four times larger and still slowly varying.
+Each zero-damped mode is thus weakly excited, with an amplitude proportional to $\kappa$. Heuristically, since about $1/(\kappa t)$ of these modes are not yet damped at the time $t$ (Sec.~\ref{s:rin:ext_discussion}), the two factors compensate and the collective contribution of these modes can have a finite limit when $a\to m$, as found in Ref.~\cite{YangZZZBC13}\stated; we have not computed the factors beyond $n=1$, nor the sum.
+
+\subsection{Mirror modes} \label{s:rin:exc_mirror}
+
+For given $s$ and $\mm$, the sum over the quasinormal modes involves two families of frequencies (Property~\ref{p:rin:properties}, point~2): the frequencies $\omega_{\ell\mm n}$ with $\mathrm{Re}\,\omega>0$, and the frequencies
+\be \label{e:rin:mirror}
+    \encadre{ \omega'_{\ell\mm n} := - \, \overline{\omega_{\ell,-\mm,n}} } \qquad ( \mathrm{Re}\,\omega' < 0 ) ,
+\ee
+which are the mirror images of the frequencies of the opposite azimuthal number. The corresponding modes are called \defin{mirror modes}\index{mirror modes}. For $a>0$ and $\mm>0$, a mode of the first family behaves as $\mathrm{e}^{\mathrm{i}( \mm\ph - \mathrm{Re}\,\omega \, t )}$: its pattern rotates in the same direction as the black hole (\emph{prograde}, or \emph{corotating}, mode),
+whereas a mirror mode behaves as $\mathrm{e}^{\mathrm{i}( \mm\ph + | \mathrm{Re}\,\omega' | \, t )}$ and rotates in the opposite direction (\emph{retrograde}, or \emph{counter-rotating}, mode).
+For the Schwarzschild black hole, the two families have the same oscillation frequencies and damping rates (Fig.~\ref{f:qnm:contour}). For the Kerr black hole, they do not: for $a = 0.7\,m$, the fundamental modes $\ell=2$ of the azimuthal number $\mm=2$ are $m\,\omega_{220} = 0.5326 - 0.0808\,\mathrm{i}$ and $m\,\omega'_{220} = - 0.3098 - 0.0887\,\mathrm{i}$ (Example~\ref{x:rin:example}): the mirror mode has a lower pitch and is slightly more damped.
+
+\begin{tprop}{excitation factors of the mirror modes}{rin:mirror}
+The quasinormal mode of frequency $\omega'_{\ell\mm n}$, for the azimuthal number $\mm$, has the angular eigenvalue $\overline{A_{\ell,-\mm,n}}$, the functions $\overline{R^{\rm up}_{\ell,-\mm,n}(\bar r)}$ and $\overline{S_{\ell,-\mm,n}(-x)}$, and the excitation factor
+\be \label{e:rin:B_mirror}
+    \encadre{ B'_{\ell\mm n} = \overline{B_{\ell,-\mm,n}} } .
+\ee
+\end{tprop}
+\begin{proof}
+The first statements are point~2 of Property~\ref{p:rin:properties}. More precisely, by (\ref{e:teu:radial_conj}), if $R(r)$ is a solution of the radial equation for $(\omega,\mm,\lambda)$, then $r\mapsto\overline{R(\bar r)}$ is a solution for $( -\bar\omega, -\mm, \bar\lambda )$.
+This transformation changes $k = \omega - \mm\Omega_{\Hor}$ into $-\bar{k}$; for real $r$, it changes $\Delta^{-s} \mathrm{e}^{-\mathrm{i}kr_*}$ into $\Delta^{-s} \mathrm{e}^{\mathrm{i}\bar{k}r_*}$ and $\mathrm{e}^{\mathrm{i}\omega r_*}$ into $\mathrm{e}^{-\mathrm{i}\bar\omega r_*}$, i.e. it preserves the normalizations (\ref{e:rin:R_in}) and (\ref{e:rin:R_up}), and it maps the sector $\mathsf{S}_{\vartheta,\delta}$ onto $\mathsf{S}_{-\vartheta,\delta}$, with $-\vartheta\in\mathsf{I}(-\bar\omega)$ if $\vartheta\in\mathsf{I}(\omega)$.
+Hence $R^{\rm in}$ and $R^{\rm up}$ for $( -\bar\omega, -\mm, \bar\lambda )$ are the images of $R^{\rm in}$ and $R^{\rm up}$ for $(\omega,\mm,\lambda)$, and, denoting the azimuthal number by an index,
+\[
+    \mathscr{W}_{s,-\mm}( -\bar\omega, \bar\lambda ) = \overline{\mathscr{W}_{s,\mm}( \omega, \lambda )} , \qquad B^{\rm ref}_{-\mm}( -\bar\omega ) = \overline{B^{\rm ref}_{\mm}( \omega )} .
+\]
+With the symmetry ${}_{s}A_{\ell,-\mm}(-\bar{c}) = \overline{{}_{s}A_{\ell\mm}(c)}$ of the angular eigenvalues, it follows that the functions (\ref{e:rin:def_W_j}) obey $\mathscr{W}_{j,-\mm}(-\bar\omega) = \overline{\mathscr{W}_{j,\mm}(\omega)}$; differentiating this identity, $\mathscr{W}_{j,-\mm}'(-\bar\omega) = - \overline{\mathscr{W}_{j,\mm}'(\omega)}$.
+Inserting into (\ref{e:rin:def_B_n}), $B( -\bar\omega, -\mm ) = \mathrm{i} \, \overline{B^{\rm ref}} / ( - \overline{\mathscr{W}'} ) = \overline{ \mathrm{i} B^{\rm ref}/\mathscr{W}' } = \overline{B(\omega,\mm)}$. Exchanging the roles of $\mm$ and $-\mm$ gives (\ref{e:rin:B_mirror}).
+\end{proof}
+
+The moduli of the excitation factors of the mirror modes of the azimuthal number $\mm$ are thus those of the ordinary modes of the azimuthal number $-\mm$ (rows $(2,2,0)$ and $(2,-2,0)$ of Table~\ref{t:rin:excitation}). What the two families represent depends on the field.
+\begin{itemize}
+\item \emph{Real scalar field.} If $\Phi$ is real, its components obey $\psi_{-\mm} = \overline{\psi_{\mm}}$: the mirror modes of the azimuthal number $\mm$ are the complex conjugates of the ordinary modes of the azimuthal number $-\mm$, and conversely. Each pair combines into a real damped sinusoid; the retrograde modes are simply the modes $\mm<0$.
+\item \emph{Gravitational waves.} The function $\Psi_4^{(1)}$ is complex: at infinity, its real and imaginary parts encode the two polarizations of the wave (Chap.~\fwdref{s:bon}{11}), and there is no reality condition relating $\psi_{\mm}$ and $\psi_{-\mm}$. For each $\mm$, the two families are present, with independent amplitudes;
+if the perturbation is symmetric with respect to the equatorial plane, as is the case for the merger of two black holes whose spins are orthogonal to the orbital plane, the amplitudes of the mirror modes of $\mm$ are determined by those of the ordinary modes of $-\mm$.
+In such a merger, the remnant rotates in the direction of the orbital motion and the multipole $\mm=2$ of the signal is dominated by the prograde modes $(2,2,n)$; the mirror modes are nevertheless present, and taking them into account improves the description of the signal at early times \cite{Dhani21}.
+\end{itemize}
+The relative excitation of the two families depends on the perturbation. In the experiment of Sec.~\ref{s:rin:exc_experiment}, where the initial data do not rotate, the retrograde fundamental mode is initially almost twice as strong as the prograde one.
+
+\subsection{Spherical-spheroidal mixing} \label{s:rin:exc_mixing}
+
+The angular dependence of a quasinormal mode is the spheroidal function $S_n(\th) = {}_{s}S^{a\omega_n}_{\ell\mm}(\th)$, which depends on the mode. Observers, and numerical-relativity codes, analyse the signals in terms of functions that do not: the spin-weighted spherical harmonics. Let us expand
+\be \label{e:rin:def_mixing}
+    \encadre{ {}_{s}S^{c}_{\ell\mm} = \sum_{\ell'\geq\ell_{\rm min}} \mathsf{Y}_{\ell'\ell}(c) \; S^0_{\ell'} , \qquad \mathsf{Y}_{\ell'\ell}(c) := \langle S^0_{\ell'} , \, {}_{s}S^{c}_{\ell\mm} \rangle_{\rm b} } ,
+\ee
+with the functions $S^0_{\ell'}$ of (\ref{e:rin:def_S0}); the coefficients $\mathsf{Y}_{\ell'\ell}(c)$, which depend on $s$ and $\mm$ as well, are the \defin{spherical-spheroidal mixing coefficients}\index{mixing coefficients}. By (\ref{e:rin:norm_S_b}), $\sum_{\ell'} \mathsf{Y}_{\ell'\ell}^2 = 1$.
+By (\ref{e:rin:psi_n_far}), the component of $r^{2s+1}\psi$ on the function $S^0_{\ell'}$, i.e., up to the factor $\sqrt{2\pi}$ of (\ref{e:rin:def_S0}), on the spherical harmonic ${}_{s}Y_{\ell'\mm}$, contains, at large $r$, the quasinormal modes of \emph{all} the values of $\ell$:
+\be \label{e:rin:mixing_signal}
+    \left[ r^{2s+1} \psi_{\rm QNM} \right] _{\ell'} \simeq \sum_{\ell,n} C_{\ell\mm n} \; \mathsf{Y}_{\ell'\ell}( a\omega_{\ell\mm n} ) \; \mathrm{e}^{-\mathrm{i}\omega_{\ell\mm n} ( t-r_* )} ,
+\ee
+the sum including the mirror modes. For slow rotation, the coefficients are given by first-order perturbation theory:
+
+\begin{tprop}{mixing coefficients at first order in $c$}{rin:mixing}
+For $c\to 0$ and $\ell\geq 1$, $\mathsf{Y}_{\ell\ell}(c) = 1 + O(c^2)$,
+\be \label{e:rin:mixing_first}
+    \encadre{ \mathsf{Y}_{\ell+1,\ell}(c) = - \frac{c \, s}{\ell+1} \; \mathsf{x}_{\ell+1} + O(c^2) , \qquad \mathsf{Y}_{\ell-1,\ell}(c) = \frac{c \, s}{\ell} \; \mathsf{x}_{\ell} + O(c^2) } ,
+\ee
+and $\mathsf{Y}_{\ell'\ell}(c) = O(c^2)$ for $|\ell'-\ell|\geq 2$, where
+\be \label{e:rin:x_element}
+    \mathsf{x}_\ell := \langle S^0_\ell , \, x \, S^0_{\ell-1} \rangle_{\rm b} = \frac{1}{\ell} \left[ \frac{( \ell^2-\mm^2 ) ( \ell^2-s^2 )}{( 2\ell-1 ) ( 2\ell+1 )} \right] ^{1/2} .
+\ee
+\end{tprop}
+\begin{proof}
+By Lemma~\ref{p:rin:angular_c}, the eigenvalue $A(c) = {}_{s}A_{\ell\mm}(c)$ is holomorphic near $c=0$, and so is the eigenfunction normalized by (\ref{e:rin:norm_S_b}), which is a multiple of the function $S_-$ of this lemma. Let $S = S^0_\ell + c \, S^{(1)} + O(c^2)$ and $A = A^0_\ell + c \, A^{(1)} + O(c^2)$.
+By (\ref{e:rin:def_L_c}), $\mathsf{V}_c = 2csx + O(c^2)$, and the terms of order $c$ of $\mathsf{L}_c S = A S$ are $( \mathsf{L}_0 - A^0_\ell ) S^{(1)} = ( A^{(1)} - 2sx ) S^0_\ell$. Taking the product with $S^0_{\ell'}$, $\ell'\neq\ell$, and using the symmetry of $\mathsf{L}_0$ and the orthogonality of the functions $S^0_{\ell'}$,
+\[
+    ( A^0_{\ell'} - A^0_\ell ) \, \langle S^0_{\ell'} , S^{(1)} \rangle_{\rm b} = - 2s \, \langle S^0_{\ell'} , \, x \, S^0_\ell \rangle_{\rm b} .
+\]
+The multiplication by $x$ couples only the neighbouring values of $\ell$\stated:
+\be \label{e:rin:x_recurrence}
+    x \, S^0_\ell = \mathsf{x}_{\ell+1} \, S^0_{\ell+1} - \frac{s \, \mm}{\ell(\ell+1)} \, S^0_\ell + \mathsf{x}_\ell \, S^0_{\ell-1} ,
+\ee
+a classical consequence of the composition rules of the angular momenta (see e.g. Ref.~\cite{PressT73}; the diagonal term is (\ref{e:teu:mean_x}), and we have checked the other ones numerically, with the sign conventions of Appendix~\ref{s:swh}, cf. Sec.~\ref{s:rin:computer}).
+Since $A^0_{\ell+1} - A^0_\ell = 2(\ell+1)$ and $A^0_{\ell-1} - A^0_\ell = -2\ell$, (\ref{e:rin:mixing_first}) follows. The normalization (\ref{e:rin:norm_S_b}) gives $2c \, \langle S^0_\ell , S^{(1)} \rangle_{\rm b} = O(c^2)$, hence $\mathsf{Y}_{\ell\ell} = 1 + O(c^2)$.
+\end{proof}
+
+For the scalar field, the mixing is of second order in $c$ and couples $\ell$ to $\ell\pm 2$. For the gravitational modes, it is of first order: for $s=-2$ and $\ell=\mm=2$, (\ref{e:rin:mixing_first}) gives $\mathsf{Y}_{32}\simeq 0.188 \, c$.
+For the fundamental mode of the black hole with $a = 0.7\,m$, $c = a\omega_{220} = 0.373 - 0.057\,\mathrm{i}$ and the exact coefficient, obtained from the eigenvector of the matrix of Remark~\ref{r:rin:biorth}, is
+\be \label{e:rin:mixing_07}
+    \mathsf{Y}_{32}( a\omega_{220} ) = 0.0702 - 0.0106\,\mathrm{i} , \qquad \mathsf{Y}_{42}( a\omega_{220} ) = 0.0037 - 0.0011\,\mathrm{i} \qquad ( a = 0.7\,m ) ,
+\ee
+while the mode $(3,2,0)$ has $\mathsf{Y}_{23}( a\omega_{320} ) = - 0.1001 + 0.0110\,\mathrm{i}$. A few percent may seem small, but the mode $(2,2,0)$ is usually much more excited than the mode $(3,2,0)$: in the spherical multipole $(\ell',\mm) = (3,2)$ of the signal of a black hole merger, the contribution of the mode $(2,2,0)$ through the mixing is comparable to that of the mode $(3,2,0)$ itself,
+which produces characteristic modulations of the amplitude and of the frequency. The presence of the mode $(2,2,0)$ in the multipole $(3,2)$ was first noticed, and attributed to the use of the spherical harmonics, by Buonanno, Cook and Pretorius \cite{BuonaCP07}; the modulations were analysed in detail by Kelly and Baker \cite{KellyB13}. Tables and fits of the mixing coefficients are given in Refs.~\cite{BertiK14,CookZ14}.
+The next subsection exhibits the same phenomenon for a scalar field.
+
+\subsection{A numerical experiment} \label{s:rin:exc_experiment}
+
+Let us test the predictions of the preceding subsections --- excitation coefficients, mirror modes, mixing --- on a numerical solution, as we did in Sec.~\ref{s:qnm:experiment} for the Schwarzschild black hole. We consider a complex scalar field of azimuthal number $\mm=2$ on the Kerr spacetime with $a = 0.9\,m$, $\Phi = \psi(t,r,\th) \, \mathrm{e}^{2\mathrm{i}\ph}$, and we expand it on the spherical harmonics:
+\be \label{e:rin:exp_expansion}
+    \psi(t,r,\th) = \frac{1}{\sqrt{r^2+a^2}} \sum_{\ell} \chi_\ell(t,r_*) \, S^0_\ell(\th) , \qquad \ell\in\{2,4,6,\ldots\} ,
+\ee
+the harmonics of odd $\ell$ being decoupled from those of even $\ell$ and absent from the data chosen below. With $\mathsf{A}$ and $\mathsf{B}$ given by (\ref{e:rin:def_A_B}) for $s=0$ and $\D r_*/\D r = (r^2+a^2)/\Delta$, the equation $\mathcal{T}_0\psi = 0$ becomes the system (Sec.~\ref{s:rin:computer})
+\be \label{e:rin:exp_system}
+    \left[ 1 - \frac{a^2\Delta}{(r^2+a^2)^2} \left( 1 - \mathsf{x}^2 \right) \right] \dder{\chi}{t} + \frac{4\mathrm{i}\mm \, m a r}{(r^2+a^2)^2} \, \der{\chi}{t} = \dder{\chi}{r_*} - \mathsf{V} \, \chi ,
+\ee
+where $\chi$ is the column of the functions $\chi_\ell$, $\mathsf{x}^2$ is the matrix of $\cos^2\th$ in the basis $(S^0_\ell)$ and $\mathsf{V}$ is the diagonal matrix of the potentials
+\[
+    \mathsf{V}_\ell := G^2 + \derd{G}{r_*} + \frac{\Delta \, \ell(\ell+1) - a^2\mm^2}{(r^2+a^2)^2} , \qquad G := \frac{r\Delta}{(r^2+a^2)^2} .
+\]
+The coupling between the harmonics, due to the term $a^2\sin^2\th$ of $\mathsf{A}$, is weak: $a^2\Delta/(r^2+a^2)^2\leq 0.035$ for $a = 0.9\,m$. We solve (\ref{e:rin:exp_system}) with six harmonics ($\ell\leq 12$) by the method of lines, with finite differences of order six in $r_*$ and the Runge-Kutta scheme of order four in $t$, for the initial data
+\be \label{e:rin:exp_data}
+    \chi_\ell(0,r_*) = 0 , \qquad \der{\chi_\ell}{t}(0,r_*) = \delta_{\ell 2} \left[ 1 - \left( \frac{r_*-10\,m}{6\,m} \right) ^2 \right] ^6 \quad \mbox{for} \quad | r_*-10\,m | < 6\,m ,
+\ee
+and zero elsewhere: a pulse of pure spherical harmonic $\ell=2$, of class $C^5$ and of compact support, located between $r_* = 4\,m$ and $r_* = 16\,m$. The signal is recorded at $r_* = 40\,m$ ($r = 34.4\,m$) up to $t = 250\,m$.
+The numerical errors are negligible for our purpose: between the grid steps $0.1\,m$ and $0.05\,m$, the recorded components $\chi_2$ and $\chi_4$ change by less than $3\times 10^{-5}$ in relative value for $40\,m\leq t\leq 240\,m$, so that the error of the finer run, the scheme being of order six, is of order $10^{-6}$ or less, and removing one harmonic changes them by less than $10^{-7}$.
+
+On the other hand, we compute the quasinormal-mode contribution predicted by Property~\ref{p:rin:QNM_sum}. Here $\mathcal{J}_\omega = - \mathsf{A} \, \psi_1$ and, by (\ref{e:rin:def_C_n}) and (\ref{e:rin:def_mixing}),
+\be \label{e:rin:exp_C_n}
+    C_n = B_n \int_{4m}^{16m} \sqrt{r^2+a^2} \; R^{\rm up}_n(r) \; \sum_{\ell'} \mathsf{Y}_{\ell' n} \left[ \delta_{\ell' 2} - \frac{a^2\Delta}{(r^2+a^2)^2} \left( \delta_{\ell' 2} - ( \mathsf{x}^2 )_{\ell' 2} \right) \right] \der{\chi_2}{t}(0,r_*) \; \D r_* ,
+\ee
+where $\mathsf{Y}_{\ell' n}$ are the mixing coefficients of the mode. The predicted signal in the harmonic $\ell'$ is then
+\be \label{e:rin:exp_prediction}
+    \chi_{\ell'}^{\rm QNM}(t,r_*) = \sqrt{r^2+a^2} \; \sum_n C_n \; \mathsf{Y}_{\ell' n} \; R^{\rm up}_n(r) \; \mathrm{e}^{-\mathrm{i}\omega_n t} .
+\ee
+We include $14$ modes, listed in part in Table~\ref{t:rin:experiment}: the prograde modes $(2,2,n)$ with $n\leq 3$, $(4,2,n)$ with $n\leq 1$ and $(6,2,0)$, and the corresponding mirror modes. Nothing is fitted: the frequencies, the radial and angular functions and the excitation factors are those of the Kerr black hole, and the amplitudes follow from the initial data.
+
+\begin{table}
+\centerline{\footnotesize
+\begin{tabular}{|c|c|c|cc|cc|}
+\hline
+mode & $m\,\omega_n$ & $B_n$ & $|\mathsf{Y}_{2n} - \delta|$ & $|\mathsf{Y}_{4n} - \delta|$ & $| \chi_2 |$ & $| \chi_4 |$ \\
+\hline
+\tabinput{gen/rin_exp_table.tex}\end{tabular}}
+\caption[]{\label{t:rin:experiment} \small
+Quasinormal modes of the scalar field with $\mm=2$ on the Kerr spacetime with $a = 0.9\,m$ that contribute to the signal of Fig.~\ref{f:rin:experiment}: frequency, excitation factor (\ref{e:rin:def_B_n}), mixing coefficients on the harmonics $\ell'=2$ and $\ell'=4$ (the quantity listed is $|\mathsf{Y}_{\ell' n} - 1|$ when $\ell'$ is the index $\ell$ of the mode, $|\mathsf{Y}_{\ell' n}|$ otherwise),
+and moduli of the contributions (\ref{e:rin:exp_prediction}) of the mode to $\chi_2$ and $\chi_4$ at $r_* = 40\,m$ and $t = 56\,m$. The mirror modes, denoted by a prime, are those of frequencies (\ref{e:rin:mirror}).}
+\end{table}
+
+\begin{figure}
+\centerline{
+\begin{tikzpicture}[xscale=0.029, yscale=0.56]
+\draw[->] (38,-8.5) -- (258,-8.5);
+\node at (150,-10.1) {$t/m$};
+\draw[->] (40,-8.6) -- (40,0.7) node[above] {$\log_{10} | \chi_2 |$};
+\foreach \x in {50,100,150,200,250} {\draw (\x,-8.5) -- (\x,-8.65) node[below] {\small $\x$};}
+\foreach \y in {-8,-6,-4,-2,0} {\draw (40,\y) -- (37.5,\y) node[left] {\small $\y$};}
+\input{gen/rin_exp_figA}
+\node[red] at (104,-6.2) {\small remainder};
+\node at (160,-7.5) {\small $\propto t^{-7}$};
+\end{tikzpicture}
+\hspace{1mm}
+\begin{tikzpicture}[xscale=0.029, yscale=0.476]
+\draw[->] (38,-12) -- (258,-12);
+\node at (150,-13.9) {$t/m$};
+\draw[->] (40,-12.1) -- (40,-1.2) node[above] {$\log_{10} | \chi_4 |$};
+\foreach \x in {50,100,150,200,250} {\draw (\x,-12) -- (\x,-12.18) node[below] {\small $\x$};}
+\foreach \y in {-12,-10,-8,-6,-4,-2} {\draw (40,\y) -- (37.5,\y) node[left] {\small $\y$};}
+\input{gen/rin_exp_figB}
+\node[red] at (150,-10.4) {\small remainder};
+\end{tikzpicture}}
+\caption[]{\label{f:rin:experiment} \small
+Scalar field with $\mm=2$ on the Kerr spacetime with $a = 0.9\,m$, for the initial data (\ref{e:rin:exp_data}): moduli of the spherical-harmonic components $\chi_2$ (\emph{left}) and $\chi_4$ (\emph{right}) at $r_* = 40\,m$. Thick black lines: numerical solution.
+\emph{Left:} sum of the two fundamental modes $(2,2,0)$ and $(2,-2,0)'$ (dashed blue line), difference between the numerical solution and the sum of the $14$ quasinormal modes (red line), and power law $t^{-7}$ (dotted line).
+\emph{Right:} sum of the modes $\ell=2$ (dashed blue line) and sum of the modes $\ell=4$ (dashed green line), which contribute to $\chi_4$ at the same level; the difference between the numerical solution and the sum of all the modes (red line) is of the order of $10^{-5}$ to $10^{-4}$ times the signal for $t\geq 100\,m$.}
+\end{figure}
+
+The results are shown in Fig.~\ref{f:rin:experiment} and call for the following comments.
+\begin{itemize}
+\item \emph{The excitation coefficients are correct.} In the harmonic $\ell'=4$, the sum (\ref{e:rin:exp_prediction}) reproduces the numerical solution for $100\,m\leq t\leq 240\,m$ with a relative error whose median is $3\times 10^{-5}$ and whose maximum is $1.1\times 10^{-4}$ (reached near a minimum of $| \chi_4 |$), while the signal decreases by more than four orders of magnitude.
+In the harmonic $\ell'=2$, the difference between the numerical solution and the sum of the modes is, after the first $30\,m$ of the ringdown, a smooth, non-oscillating function, which decays as a power law whose local exponent tends towards $-7$ (it is $-7.27$ between $t = 200\,m$ and $t = 240\,m$): this is the tail, in agreement with Price's law $t^{-2\ell-3}$ for the lowest harmonic $\ell=2$ and data with $\partial_t\Phi\neq 0$ (Secs.~\ref{s:qnm:tails} and \ref{s:sup:thm_scalar}).
+It represents $0.7\%$ of the signal at $t = 100\,m$ and $6\%$ at $t = 240\,m$, and would dominate after $t\simeq 300\,m$. If, instead of being predicted, the amplitudes of the two fundamental modes are fitted to the numerical signal, together with those of three overtones of each family and of a term in $t^{-7}$, the values found agree with the predictions within $6\times 10^{-4}$ (Table~\ref{t:rin:fit}, $K=4$, $t_0\geq 62\,m$).
+\item \emph{Mirror modes.} Although the initial data are a pure harmonic $\mathrm{e}^{2\mathrm{i}\ph}$, the signal contains the retrograde modes: at $t = 56\,m$, when the ringdown starts at the position of the observer, the mirror mode $(2,-2,0)'$ is $1.8$ times as strong as the prograde mode $(2,2,0)$ (Table~\ref{t:rin:experiment}).
+The data (\ref{e:rin:exp_data}) are static, in the sense that $\chi(0,\cdot) = 0$, and do not favour a direction of rotation; that the two fundamental modes are not equally excited is entirely due to the black hole. Since the prograde mode is less damped ($| \mathrm{Im}\,\omega | = 0.0693/m$ against $0.0938/m$), it dominates after $t\simeq 80\,m$.
+The interference of the two modes produces the modulation of $| \chi_2 |$ visible in the left panel. For a non-rotating black hole, the two modes would have the frequencies $\omega$ and $-\bar\omega$ and, for these data, amplitudes of equal moduli (Sec.~\ref{s:qnm:excitation}), so that $| \chi_2 |$ would be the modulus of a damped sinusoid, vanishing periodically; here the amplitudes, the damping rates and the oscillation frequencies of the two modes are unequal: the minima do not reach zero, and the modulation fades as the prograde mode takes over.
+\item \emph{Mixing.} The initial data contain no harmonic $\ell'=4$. The component $\chi_4$ of the signal is generated by the coupling terms of (\ref{e:rin:exp_system}) and, in the ringdown, it is the sum of two contributions of comparable sizes (right panel):
+the modes $\ell=4$, excited through the small component of their angular function on $S^0_2$, and the modes $\ell=2$, strongly excited but which appear in $\chi_4$ only through their mixing coefficient $\mathsf{Y}_{4n}\simeq 6\times 10^{-3}$.
+Each of the two sums, taken alone, misses the signal: for $100\,m\leq t\leq 240\,m$, the median relative error is $0.31$ for the modes $\ell=2$ alone and $0.95$ for the modes $\ell=4$ alone. The beating between the frequencies $0.78/m$ and $1.14/m$ of the modes $(2,2,0)$ and $(4,2,0)$ is the scalar analogue of the modulation of the multipole $(3,2)$ of the gravitational-wave signals mentioned in Sec.~\ref{s:rin:exc_mixing}.
+\item \emph{Starting time and overtones.} The initial pulse splits into an outgoing part, which reaches the observer directly between $t\simeq 24\,m$ and $t\simeq 36\,m$, and an ingoing part, which is scattered by the black hole; the signal scattered near $r_*\simeq 0$ from the outer edge of the data reaches the observer at $t\simeq 16\,m + 40\,m = 56\,m$.
+In agreement with the discussion of Sec.~\ref{s:qnm:excitation}, the sum of the quasinormal modes is meaningless before that time: at $t = 56\,m$, the contributions of the prograde modes $(2,2,n)$, $n = 0, \ldots, 3$, to $\chi_2$ have the moduli $0.117$, $0.274$, $0.353$ and $0.344$, which do not decrease with $n$ (Table~\ref{t:rin:experiment}).
+Ten units of $m$ later, at $t = 66\,m$, the relative difference between the numerical solution and the sum of the modes is $0.37$ if only the two fundamental modes are kept, $0.12$, $0.021$ and $0.006$ if the overtones $n\leq 1$, $n\leq 2$ and $n\leq 3$ of the two families are added: each overtone improves the agreement at early times, until the level of the tail is reached (at $t\simeq 80\,m$ with these modes).
+With their amplitudes fixed by the theory, the overtones are thus genuinely present in the signal, from about $10\,m$ after the beginning of the ringdown.
+\end{itemize}
+
+\subsection{Overtones} \label{s:rin:exc_overtones}
+
+The role of the overtones in the ringdown of black hole mergers has been intensely debated in recent years. Let us see what the results of this section have to say on the matter.
+
+\paragraph{Excitation factors of the overtones.}
+For the Schwarzschild black hole, the excitation factors of the gravitational modes $\ell=2$ have the moduli $| B^{\rm SN}_{2n} | = 0.129$, $0.229$, $0.191$, $0.113$, $0.063$, $0.036$ for $n = 0, \ldots, 5$: the first overtone has the largest excitation factor.
+For $a = 0.7\,m$ and $\ell=\mm=2$, we find
+\be \label{e:rin:B_overtones}
+    | B^{\rm SN}_{22n} | = 0.106 , \ 0.351 , \ 0.477 , \ 0.410 , \ 1.30 , \ 2.39 , \ 2.84 , \ 2.91 \qquad ( n = 0, \ldots, 7 ; \ a = 0.7\,m ) :
+\ee
+the factors of the overtones $n\geq 5$ are more than twenty times larger than that of the fundamental mode.
+That high overtones of the rapidly rotating black holes have the largest excitation factors was pointed out by Oshita \cite{Oshit21}, who considered the quantities $B_n/(\mathrm{i}\omega_n^2)$, adapted to the strain, and found that their moduli are maximal for $n=5$ when $0.5\lesssim a/m\lesssim 0.9$, the overtones $n = 4$, $5$ and $6$ having the three largest values.
+With our normalization, the moduli of the same quantities for $a = 0.7\,m$ are maximal for $n=6$, the three largest values being those of $n = 5$, $6$ and $7$; the difference is the one explained in Sec.~\ref{s:rin:exc_values}:
+with the shift (\ref{e:rin:delta_log}) of the tortoise coordinate, i.e. after multiplication by $\exp( -2\delta \, | \mathrm{Im}\,\omega_n | )$ with $\delta = 0.673\,m$, our values also peak at $n=5$, followed by $n=4$ and $n=6$ (Sec.~\ref{s:rin:computer}).
+This illustrates (\ref{e:rin:B_shift}): \emph{the question ``which overtone is the most excited?'' has no absolute answer}; what is meaningful is the amplitude $| C_n | \, \mathrm{e}^{-| \mathrm{Im}\,\omega_n | ( t-r_* )}$ of each mode at a given retarded time, for a given perturbation, and since the damping rates increase with $n$, large excitation factors are quickly compensated.
+One robust conclusion can nevertheless be drawn: in a rapidly rotating black hole, the overtones are not negligible with respect to the fundamental mode during the first few units of $m$ of the ringdown.
+Let us also mention that, for $a\simeq 0.9\,m$, the frequencies of the overtones $n=5$ and $n=6$ of the modes $\ell=\mm=2$ come close to each other (Sec.~\ref{s:rin:spectrum}) and that their excitation factors are then enhanced, with nearly opposite phases, a phenomenon analysed as a resonance in Refs.~\cite{Motoh25,LoSC25}.
+
+\paragraph{Fitting overtones.}
+In a celebrated article, Giesler, Isi, Scheel and Teukolsky \cite{GieslIST19} showed that the dominant multipole $\ell=\mm=2$ of the gravitational-wave signal of a black hole merger computed by numerical relativity is accurately fitted, from the maximum of the strain onwards, by the sum of the fundamental mode and of seven overtones, with the frequencies of the Kerr remnant and free complex amplitudes; they concluded that the linear regime starts much sooner than previously expected.
+This conclusion was challenged by Baibhav et al. \cite{BaibhCBCCCDD23} (see also Ref.~\cite{NeeVP23}), who argued that the amplitudes of the high overtones obtained in this way are unstable with respect to the starting time of the fit, and that these terms mainly ``fit away'' the other components of the signal: the prompt response, the tail and the nonlinearities.
+More recent analyses of simulations of higher accuracy, with improved fitting procedures, conclude that numerous overtones can be identified with stable amplitudes \cite{GieslMMOTBDK25}; the question is reviewed in Ref.~\cite{BertiCC26}.
+
+Our numerical experiment offers a clean laboratory to appreciate the difficulty, since the signal is exactly linear and the true amplitudes are known.
+Let us fit the component $\chi_2$ of Fig.~\ref{f:rin:experiment}, on the interval $t_0\leq t\leq 130\,m$, by a sum of $K$ prograde modes $(2,2,n)$ and $K$ mirror modes $(2,-2,n)'$, $n<K$, with their exact frequencies and free complex amplitudes, plus a term proportional to $t^{-7}$ for the tail, by linear least squares.
+Table~\ref{t:rin:fit} gives the residual of the fit and the relative errors of the fitted amplitudes with respect to the predictions (\ref{e:rin:exp_prediction}). The lesson is twofold.
+On the one hand, adding overtones is legitimate and useful: with $K=4$, the residual drops below $10^{-3}$ for all the starting times considered, and the amplitudes of the two fundamental modes are recovered within $4\times 10^{-3}$, against $0.3\%$ to $26\%$ for $K=2$.
+On the other hand, \emph{a good fit does not mean that the amplitudes of the overtones have been measured}: with $K=4$, the error is of $1\%$ to $6\%$ for the first prograde overtone, of $10\%$ to $35\%$ for the second one and of order unity for the third one, and the amplitude of the first mirror overtone is off by $14\%$ to $44\%$, although the model contains exactly the modes that are present in the signal and the data are noiseless (the numerical errors are of order $10^{-6}$).
+The reason is that the functions $\mathrm{e}^{-\mathrm{i}\omega_n t}$ of the successive overtones, which have nearly the same oscillation frequency, are almost linearly dependent on any finite interval once their amplitudes have decayed: the problem of extracting them is ill-conditioned, and small unmodelled components --- here the overtones $n\geq 4$, the prompt response and the deviation of the tail from its asymptotic law --- are absorbed in the amplitudes of the highest overtones included.
+This is the linear counterpart of the instability observed in the fits of numerical-relativity signals; it is reminiscent of, though distinct from, the spectral instability of Sec.~\ref{s:qnm:pseudo}. Its consequences for the tests of general relativity based on the ringdown are discussed in Sec.~\fwdref{s:rin:spectroscopy}{9.8}.
+
+\begin{table}
+\centerline{\small
+\begin{tabular}{|cc|c|cccc|cc|}
+\hline
+$K$ & $t_0/m$ & residual & $(2,2,0)$ & $(2,2,1)$ & $(2,2,2)$ & $(2,2,3)$ & $(2,-2,0)'$ & $(2,-2,1)'$ \\
+\hline
+\tabinput{gen/rin_fit_table.tex}\end{tabular}}
+\caption[]{\label{t:rin:fit} \small
+Fits of the component $\chi_2$ of the signal of Fig.~\ref{f:rin:experiment} on the interval $[t_0,130\,m]$ by $2K$ quasinormal modes with free amplitudes and a term in $t^{-7}$: relative residual (norm of the difference divided by the norm of the signal on the interval) and relative errors $| C_n^{\rm fit}/C_n - 1 |$ of the fitted amplitudes of six modes with respect to their exact values.}
+\end{table}
+
+\begin{notation}
+In this section, $\mathsf{A}$, $\mathsf{B}$ and $\mathsf{C}$ are the coefficients (\ref{e:rin:T_ABC}) of the Teukolsky operator and $\mathcal{J}_\omega$ is the source (\ref{e:rin:Laplace_eq}) built from the initial data; $\langle\cdot,\cdot\rangle_{\rm b}$ is the bilinear form (\ref{e:rin:def_bilinear_ang}) on the functions of $\th$ and $\langle\!\langle\cdot,\cdot\rangle\!\rangle$ the bilinear form (\ref{e:rin:def_form_data}) on the modes;
+$S^0_\ell$ are the angular functions for $c=0$ [Eq.~(\ref{e:rin:def_S0})], $\mathsf{x}$ the matrix of the multiplication by $x = \cos\th$ in the basis $(S^0_\ell)$, and $\mathsf{Y}_{\ell'\ell}$ the mixing coefficients (\ref{e:rin:def_mixing}).
+For a quasinormal mode, labelled by $n$ (which stands for $(\ell,\mm,n)$ when no confusion can arise), $B^{\rm ref}_n$ is defined by (\ref{e:rin:def_Bref_n}), $B_n$ is the excitation factor (\ref{e:rin:def_B_n}), $C_n$ the excitation coefficient (\ref{e:rin:def_C_n}) and $\psi_n = R^{\rm up}_n S_n$ the mode function; a prime denotes a mirror mode (Sec.~\ref{s:rin:exc_mirror}).
+A few letters have a local meaning, different from the one they have elsewhere in the chapter: $G_j$ is the Green function (\ref{e:rin:Green}), whereas $G$ denotes the function $r\Delta/(r^2+a^2)^2$ in Sec.~\ref{s:rin:exc_experiment}; $\delta$ is a shift of the tortoise coordinate in (\ref{e:rin:B_shift}) and in Secs.~\ref{s:rin:exc_values} and \ref{s:rin:exc_overtones} (it is the half-opening parameter of the sectors $\mathsf{S}_{\vartheta,\delta}$ in Sec.~\ref{s:rin:exc_norm}); $\beta$ and $\beta_{\Hor}$ are exponents at the horizon (Sec.~\ref{s:rin:exc_norm});
+$K$ is the number of overtones in the fits of Sec.~\ref{s:rin:exc_overtones} [and the function $(r^2+a^2)\omega - a\mm$ in (\ref{e:rin:radial_Pi})]; $c$ is the abscissa of the contour of the inverse Laplace transform in (\ref{e:rin:psi_Green}) and the parameter $a\omega$ of the angular equation otherwise; $X$ is the bound of the support of the initial data in $r_*$ (and the Sasaki-Nakamura function in the paragraph devoted to it).
+\end{notation}
+
 \section{Computer algebra checks} \label{s:rin:computer}
 
 The computations of this chapter are checked by the following scripts, which are available in the directory \texttt{sage} of the repository of this book.
@@ -2225,6 +2907,24 @@ Kummer's transformation; the integral (\ref{e:rin:U_Laplace}) (the function of t
 \item the comparison with Leaver's method (double precision): for each mode of Table~\ref{t:rin:ZDM}, the exact frequency is computed for $1-a/m = 10^{-5}$, $10^{-6}$, $10^{-7}$ and $10^{-8}$, the search being started from the solution of the matching condition, and $| \Delta q |/\sigma$ is checked to be constant to within $8\%$; the statements of Sec.~\ref{s:rin:ext_numerics} on the damping rates, on the oscillation of the electromagnetic mode (including the three values quoted in Sec.~\ref{s:rin:spectrum}) and on the identification of the zero-damped modes of $(\ell,\mm) = (2,1)$ with the overtones of Sec.~\ref{s:rin:spectrum};
 \item the eikonal limit (\ref{e:rin:delta_eikonal}) of $\delta^2/\mm^2$ ($\ell$ up to $40$; the difference is divided by about four when $\ell$ is doubled).
 \end{itemize}
+
+\paragraph{Section~\ref{s:rin:excitation}.} The results of Sec.~\ref{s:rin:excitation} are checked by the script \texttt{rin\_check5.py} (about 35 minutes on two processors), with the modules \texttt{kerr\_excitation.py} (excitation factors) and \texttt{kerr\_scalar\_bl.py} (time evolution of the scalar field), which also produces Tables~\ref{t:rin:excitation}, \ref{t:rin:experiment} and \ref{t:rin:fit} and the data of Fig.~\ref{f:rin:experiment}. The checks are:
+\begin{itemize}
+\item the form (\ref{e:rin:T_ABC})-(\ref{e:rin:def_A_B}) of the Teukolsky operator, the identity $- \omega^2 \mathsf{A} - \mathrm{i}\omega \mathsf{B} + \mathsf{C} = - ( \mathcal{R}_s + \mathcal{S}_s )$ and (\ref{e:rin:dPi_dq}), for $s\in\{-2,\ldots,2\}$ (SymPy; the identities, which are linear in the functions and their derivatives, are evaluated with $30$ digits on test functions at three sets of values of the variables and parameters); the reduction of the scalar wave equation to (\ref{e:rin:exp_system});
+the third property of the finite part (\ref{e:rin:def_fp}); the statements on the function $a^2\Delta/(r^2+a^2)^2$ used in (\ref{e:rin:c_a}) and in Sec.~\ref{s:rin:exc_experiment};
+\item for four complex values of $c$ and four values of $(s,\mm)$: the bilinear orthonormality of the first four angular eigenfunctions, evaluated by quadrature (their Hermitian products do not vanish), the angular equation itself, and the formula for $A_j'(c)$ used in Step~5 of the proof of Property~\ref{p:rin:norm}, against a finite difference;
+\item the relation (\ref{e:rin:x_recurrence}), by quadrature of the functions $S^0_\ell$ defined from the closed-form expression (\ref{e:swh:Goldberg}) of the harmonics (seven values of $(s,\mm)$, six values of $\ell$), and the first-order mixing coefficients (\ref{e:rin:mixing_first}), against the eigenvectors of the matrix of Remark~\ref{r:rin:biorth} for $|c| = 10^{-4}$;
+\item Property~\ref{p:rin:norm}: for eleven modes ($s\in\{0,-1,-2\}$, $a/m$ between $0$ and $0.9$, overtones up to $n=3$, one mirror mode), $\D\mathscr{W}_j/\D\omega$ computed by Cauchy's formula on a circle of the complex $\omega$-plane (eight points, the functions $R^{\rm in}_\omega$ and $R^{\rm up}_\omega$ being constructed as described above for the script \texttt{rin\_check.py}) agrees with the regularized integral (\ref{e:rin:dW_norm}) within $2\times 10^{-7}$ in relative value;
+five of these modes have $\mathrm{Re}\,\beta_{\Hor}<-1$. In the regularized integral, the finite part at the horizon is computed from the Taylor coefficients of $F$ (obtained by a discrete Fourier transform on a circle), and it is checked against the loop integral of the third property of (\ref{e:rin:def_fp}) (four modes) and, when $\mathrm{Re}\,\beta_{\Hor}>-1$, against the ordinary integral (two modes);
+the integral along the complex half-line is checked to be independent of its direction (two modes). For two pairs of modes, the regularized form (\ref{e:rin:orthogonality}) is computed as well: the relation $\langle\!\langle \psi_n , \psi_n \rangle\!\rangle = \mathscr{W}_j'(\omega_n)/B^{\rm ref}_n$ is recovered from the two-dimensional integral within $10^{-7}$, and the products of the two modes of each pair --- the gravitational modes $(2,2,0)$ and $(2,2,1)$ for $a = 0.7\,m$, the scalar modes $(2,2,0)$ and $(4,2,0)$ for $a = 0.9\,m$ ---, divided by the geometric mean of their norms, are smaller than $2\times 10^{-12}$;
+\item Property~\ref{p:rin:mirror}, by a direct computation of the excitation factors of two mirror modes (this mainly tests the consistency of the numerical construction of $R^{\rm up}_\omega$ for the two signs of $\mathrm{Re}\,\omega$);
+\item the excitation factors: the Schwarzschild values, including (\ref{e:qnm:B_220}); the $55$ values of Ref.~\cite{BertiC06}, the three values of Ref.~\cite{LoSC25} and the eight values of Ref.~\cite{Oshit21} discussed in Sec.~\ref{s:rin:exc_values} (for the latter, the logarithm of the ratio of the published values to ours, divided by $m \, | \mathrm{Im}\,\omega_n |$, lies between $-1.313$ and $-1.309$ for $1\leq n\leq 7$, and is $-1.27$ for $n=0$, whose published value has three digits, while (\ref{e:rin:delta_log}) gives $-1.304$); the ranking of the overtones stated in Sec.~\ref{s:rin:exc_overtones}, before and after the shift (\ref{e:rin:delta_log}) of the tortoise coordinate; the near-extremal values; the mixing coefficients (\ref{e:rin:mixing_07});
+\item the numerical experiment of Sec.~\ref{s:rin:exc_experiment}: convergence of the evolution (grid steps $0.1\,m$ and $0.05\,m$; five and six harmonics), agreement of the harmonic $\ell'=4$ with the sum of the quasinormal modes, power-law behaviour of the remainder in the harmonic $\ell'=2$, and the statements made on the fits of Table~\ref{t:rin:fit}.
+\end{itemize}
+Two numerical difficulties deserve to be mentioned, since they affect any computation of excitation factors. First, the normalized function $R^{\rm in}_\omega$ has poles at the exceptional frequencies (\ref{e:rin:exceptional}) of the horizon, some of which lie close to the overtones (at a distance $0.04/m$ from the mode $\ell=\mm=2$, $n=7$, for $a = 0.7\,m$):
+the radius of the circle used in Cauchy's formula is limited to $12\%$ of the distance to the nearest of them, the error being otherwise far larger than the rounding errors.
+Second, for the strongly damped modes, the Wronskian is the small difference of two large terms, and so is the regularized integral (\ref{e:rin:dW_norm}), in which the contributions of the real segment and of the complex half-line nearly cancel (by seven orders of magnitude for the mode just mentioned).
+The script estimates the resulting loss of accuracy and, when necessary --- for the gravitational overtones $n\geq 3$ ---, it refines the quasinormal frequency and repeats the computation with $30$ digits.
 
 \section{Going further}
 
