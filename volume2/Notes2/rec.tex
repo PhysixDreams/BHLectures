@@ -15,7 +15,9 @@ And how does the horizon react: how much energy and angular momentum does it abs
 The first step, which is the subject of Sec.~\ref{s:rec:sources}, is to redo the derivation of Chap.~\ref{s:teu} in the presence of matter. The outcome is not only a source term on the right-hand side of the Teukolsky equation.
 Read properly, the computation yields an identity between differential operators, valid for \emph{all} symmetric tensor fields and not only for the solutions of the linearized Einstein equation, which is the key to the reconstruction of the metric perturbation in the subsequent sections.
 
-\emph{This introduction is provisional: it will be completed when the chapter is finished.}
+\emph{This introduction is provisional: it will be completed when the chapter is finished. In the present state of the chapter, a section number followed by an asterisk refers to a section that is not yet written, with the number that it will have in the complete chapter:
+Sec.~10.7$^\ast$ (sources: the obstruction to the radiation gauges and its cures), Sec.~10.8$^\ast$ (a particle in circular orbit), Sec.~10.9$^\ast$ (geometry of a perturbed horizon), Sec.~10.10$^\ast$ (static tidal fields and Love numbers), Sec.~10.11$^\ast$ (tidal heating) and Sec.~10.12$^\ast$ (the interior under perturbation).
+These numbers should not be confused with that of Sec.~\ref{s:rec:computer} (computer algebra checks), which is the last section written so far and will be renumbered.}
 
 \section{The Teukolsky equations with sources} \label{s:rec:sources}
 
@@ -264,10 +266,10 @@ Up to the conventions, (\ref{e:rec:sourced}) are Eqs.~(2.12)-(2.15) of Teukolsky
 (for a rotation of class~III, Eq.~(\ref{e:npf:class_III}), they are multiplied by $A^2$, $A \mathrm{e}^{\mathrm{i}\chi}$ and $\mathrm{e}^{2\mathrm{i}\chi}$);
 each of them is acted upon by two of the operators $D$ and $\delta$, completed by the appropriate spin coefficients, which bring its boost and spin weights to those of $\Psi_0$, namely $2$ and $2$. The source of the equation for $\Psi_4^{(1)}$ involves $T_{kk}$, $T_{k\bar{m}}$ and $T_{\bar{m}\bar{m}}$ in the same way. Since $T_{\el\bar{m}}$ and $T_{km}$ are the complex conjugates of $T_{\el m}$ and $T_{k\bar{m}}$ for a real tensor $\w{T}$, the only independent components that enter neither equation are $T_{\el k}$ and $T_{m\bar{m}}$; each equation involves five of the ten independent real components of $\w{T}$, in the form of one real and two complex components.
 \item \emph{Order.} The Weyl scalars are second derivatives of the metric and the energy-momentum tensor is the source of second derivatives of the metric: accordingly, the source is a second-order differential expression in $\w{T}$.
-For a point particle, whose energy-momentum tensor is a Dirac distribution supported by its worldline, the source contains the second derivatives of this distribution (Sec.~\fwdref{s:rec:particle}{10.8}).
+For a point particle, whose energy-momentum tensor is a Dirac distribution supported by its worldline, the source contains the second derivatives of this distribution (Sec.~\fwdref{s:rec:particle}{10.8$^\ast$}).
 \item \emph{Conservation of the source.} The proof does not use the conservation law $\nabla^\mu T_{\mu\alpha} = 0$. This does not mean that (\ref{e:rec:sourced}) makes sense for a non-conserved source: if $\w{T}$ is not divergence-free, there is no metric perturbation $\w{h}$ at all (Property~\ref{p:lin:lin_Bianchi}), and nothing guarantees that the solutions of the two equations (\ref{e:rec:sourced}) are the Weyl scalars of anything.
 This remark will take its full meaning with the operator identity of the next section.
-\item \emph{What is not determined.} As in vacuum, $\Psi_0^{(1)}$ and $\Psi_4^{(1)}$ do not contain the whole perturbation (Sec.~\ref{s:teu:invariance}): the changes of the mass and of the angular momentum of the black hole caused by the matter, in particular, must be found by other means. This is the completion problem, treated in Secs.~\fwdref{s:rec:gauges}{10.5} and \fwdref{s:rec:cures}{10.7}.
+\item \emph{What is not determined.} As in vacuum, $\Psi_0^{(1)}$ and $\Psi_4^{(1)}$ do not contain the whole perturbation (Sec.~\ref{s:teu:invariance}): the changes of the mass and of the angular momentum of the black hole caused by the matter, in particular, must be found by other means. This is the completion problem, treated in Secs.~\fwdref{s:rec:gauges}{10.5} and \fwdref{s:rec:cures}{10.7$^\ast$}.
 \end{itemize}
 
 \subsection{An identity between operators} \label{s:rec:SEOT}
@@ -853,7 +855,7 @@ and the angular momentum is radiated at the rate $( \mm/\omega ) P_{\rm out}$ (S
 The same result is written $| Z |^2/(4\pi\omega^2)$ in the references that normalize the harmonics on the sphere, $S_\ell \, \mathrm{e}^{\mathrm{i}\mm\ph}/\sqrt{2\pi}$ being of unit norm \cite{SasakT03}.
 
 On the horizon side, $\Psi_4^{(1)} = \spr^4 \psi^{[-2]}$ behaves as $Z^{\Hor}_\ell \, \spr^4 \Delta^2 \, \mathrm{e}^{-\mathrm{i}kr_*}$ times the angular and temporal factors. The energy and the angular momentum absorbed by the black hole are also quadratic in the amplitudes $Z^{\Hor}_\ell$,
-but their computation requires the passage to the spin weight $+2$ by the Teukolsky-Starobinsky identities and the analysis of the geometry of the perturbed horizon; it is the subject of Sec.~\fwdref{s:rec:horizon}{10.9}.
+but their computation requires the passage to the spin weight $+2$ by the Teukolsky-Starobinsky identities and the analysis of the geometry of the perturbed horizon; it is the subject of Sec.~\fwdref{s:rec:horizon}{10.9$^\ast$}.
 
 \paragraph{Which spin weight?} For the gravitational perturbations, the equations for $s=2$ and $s=-2$ are available, and each of them determines the same perturbation, up to the trivial ones (Sec.~\ref{s:teu:invariance}).
 The asymptotic behaviours explain why $s=-2$ is preferred for the radiation at infinity: there, the outgoing part of $\Psi_4^{(1)}$ decays as $1/r$ and that of $\Psi_0^{(1)}$ as $1/r^5$ [Eq.~(\ref{e:teu:R_inf})].
@@ -881,7 +883,7 @@ The function $R_{\ell\mm}$ is continuous and $\Delta \, \D R_{\ell\mm}/\D r$ jum
 Only the harmonics that are even with respect to the equatorial plane are excited, i.e. those with $\ell+\mm$ even: by (\ref{e:teu:sym_S}) with $s=0$, $S_{\ell\mm}(\pi-\th) = (-1)^{\ell+\mm} S_{\ell\mm}(\th)$, so that $S_{\ell\mm}(\pi/2) = 0$ for $\ell+\mm$ odd.
 The field $\Phi = \sum_{\ell,\mm} \mathrm{e}^{\mathrm{i}\mm( \ph - \Omega t )} R_{\ell\mm}(r) S_{\ell\mm}(\th)$ is stationary in the frame that rotates with the particle, and it is real: the terms $(\ell,\mm)$ and $(\ell,-\mm)$ are complex conjugate of each other,
 since the change $(\omega,\mm)\mapsto(-\omega,-\mm)$ turns $R^{\rm in}$, $R^{\rm up}$ and $\mathscr{W}$ into their complex conjugates [Eq.~(\ref{e:teu:radial_conj})] and $S_{\ell\mm}(\th)$ into $(-1)^\ell S_{\ell\mm}(\pi-\th) = (-1)^\mm S_{\ell\mm}(\th)$ [Eq.~(\ref{e:teu:sym_S})], the two factors $(-1)^\mm$ --- from $S_{\ell\mm}(\pi/2)$ in the radial function and from $S_{\ell\mm}(\th)$ --- compensating each other.
-The terms with $\mm = 0$, which are static, escape the present analysis ($\omega = 0$); static fields are the subject of Sec.~\fwdref{s:rec:Love}{10.10}. The gravitational analogue of this example is treated in Sec.~\fwdref{s:rec:particle}{10.8}.
+The terms with $\mm = 0$, which are static, escape the present analysis ($\omega = 0$); static fields are the subject of Sec.~\fwdref{s:rec:Love}{10.10$^\ast$}. The gravitational analogue of this example is treated in Sec.~\fwdref{s:rec:particle}{10.8$^\ast$}.
 \end{texample}
 
 \subsection{The amplitudes as integrals over the source} \label{s:rec:amplitudes}
@@ -1021,7 +1023,7 @@ and one application of each formula of Lemma~\ref{p:rec:adjoint_DL} gives the fi
 
 Formula (\ref{e:rec:Z_integral}) calls for three comments.
 \begin{itemize}
-\item \emph{No derivative of the source.} The integrand contains the components of $\w{T}$ themselves. For a point particle, whose energy-momentum tensor is a Dirac distribution on the worldline, the amplitudes are thus expressed by the values of $R^{\rm in}$, $S_\ell$ and their first two derivatives along the worldline (Sec.~\fwdref{s:rec:particle}{10.8}).
+\item \emph{No derivative of the source.} The integrand contains the components of $\w{T}$ themselves. For a point particle, whose energy-momentum tensor is a Dirac distribution on the worldline, the amplitudes are thus expressed by the values of $R^{\rm in}$, $S_\ell$ and their first two derivatives along the worldline (Sec.~\fwdref{s:rec:particle}{10.8$^\ast$}).
 The second derivatives can be eliminated by means of the radial and angular equations.
 \item \emph{Check.} The formula has been checked numerically, term by term, for $\mm\in\{0,\pm 1,\pm 2\}$, so that each of the three components is non-zero on the rotation axis in at least one case (Sec.~\ref{s:rec:computer}).
 \item \emph{An adjoint operator.} The braces of (\ref{e:rec:Z_integral}) have the form $\hat{T}_{kk} \, \mathsf{Y}_{kk} + \hat{T}_{k\bar{m}} \, \mathsf{Y}_{k\bar{m}} + \hat{T}_{\bar{m}\bar{m}} \, \mathsf{Y}_{\bar{m}\bar{m}}$, where the three functions $\mathsf{Y}$ are obtained from the mode function $\mathsf{f}^\sharp$ by a second-order differential operator:
@@ -1204,7 +1206,7 @@ and, since $B^{\rm inc}\neq 0$ and $\omega\neq 0$, the limit exists for all $c_1
 Let us comment on this result.
 \begin{itemize}
 \item \emph{The conditions.} For $s=-2$, (\ref{e:rec:hyp_noncompact}) requires that $\Delta^{-2} \mathfrak{T}$ be integrable at the horizon and $\mathfrak{T}/r$ at infinity. The first condition holds if $\mathfrak{T} = O(\Delta^2)$, which is the order of the source of an energy-momentum tensor that is smooth on the future horizon (Sec.~\ref{s:rec:sources_BL}).
-The same order is obtained in the frequency domain for a body that falls into the black hole along a trajectory $r = r_{\rm p}(t)$: the energy-momentum tensor of a particle contains the factor $1/u^t$ (Sec.~\fwdref{s:rec:particle}{10.8}),
+The same order is obtained in the frequency domain for a body that falls into the black hole along a trajectory $r = r_{\rm p}(t)$: the energy-momentum tensor of a particle contains the factor $1/u^t$ (Sec.~\fwdref{s:rec:particle}{10.8$^\ast$}),
 and the Fourier transform with respect to $t$ of the Dirac distribution $\delta( r - r_{\rm p}(t) )$ brings the factor $| \D r_{\rm p}/\D t |^{-1}$; each of them is singular at the horizon, where $t\to+\infty$ along the trajectory, but their product $| \D r_{\rm p}/\D\tau |^{-1}$ is finite,
 and the phase $\omega \, t_{\rm p}(r) - \mm \, \ph_{\rm p}(r)$ differs from $- k r_*$ by a regular function, on which the operators $\mathcal{D}_n^-$ act regularly. The difficulty is at infinity, where the second condition is restrictive.
 For a particle falling from rest at infinity, $| \D r_{\rm p}/\D\tau |^{-1}\sim( r/2m )^{1/2}$; taking into account the powers of $r$ in (\ref{e:rec:source_m2}), one finds that $\mathfrak{T}$ grows as $r^{5/2}$ for a radial fall, in which only $T_{kk}$ contributes, and as $r^{7/2}$ in general, each operator $\mathcal{D}_0^-$ that acts on the phase $\mathrm{e}^{\mathrm{i}\omega t_{\rm p}(r)}$ bringing a factor of order $r^{1/2}$.
@@ -1473,7 +1475,7 @@ $\mathscr{P}$ maps this field to a scalar quantity that obeys a decoupled equati
 Three comments:
 \begin{itemize}
 \item The scalar equation that the potential $\psi$ must obey is \emph{not} the decoupled equation $\mathcal{O}\psi = 0$ but its adjoint. We shall see that, for the Teukolsky equations, the adjoint of the equation of spin weight $s$ is the equation of spin weight $-s$.
-\item The identity (\ref{e:rec:Wald_adjoint}) holds for all $\psi$: if $\mathcal{O}^\dagger\psi\neq 0$, the field $\mathscr{S}^\dagger\psi$ obeys the equation $\mathscr{E} ( \mathscr{S}^\dagger\psi ) = \mathscr{P}^\dagger ( \mathcal{O}^\dagger\psi )$, with a source of a special form. This will be used in Sec.~\fwdref{s:rec:cures}{10.7}.
+\item The identity (\ref{e:rec:Wald_adjoint}) holds for all $\psi$: if $\mathcal{O}^\dagger\psi\neq 0$, the field $\mathscr{S}^\dagger\psi$ obeys the equation $\mathscr{E} ( \mathscr{S}^\dagger\psi ) = \mathscr{P}^\dagger ( \mathcal{O}^\dagger\psi )$, with a source of a special form. This will be used in Sec.~\fwdref{s:rec:cures}{10.7$^\ast$}.
 \item The theorem is algebraic and local. It says nothing on the regularity of the field obtained, nor on whether every solution of $\mathscr{E}\w{\phi} = 0$ is of the form $\mathscr{S}^\dagger\psi$, possibly up to a gauge transformation.
 \end{itemize}
 
@@ -2024,7 +2026,7 @@ Accordingly, $\w{h}^{\rm in}$ is a \emph{time-reversed} scattering state: in ter
 a wave emerging from the past horizon and a wave coming from infinity combine into a single wave that escapes to infinity.
 This is a form of reciprocity between emission and scattering: a source radiates into a mode in proportion to its overlap with the time-reversed mode.
 One should keep in mind that these states are characterized here through their Hertz potentials, not through their Weyl scalars; the relation between the two is the subject of Sec.~\fwdref{s:rec:inversion}{10.6}.
-For a point particle of 4-velocity $\w{u}$, whose energy-momentum tensor is proportional to $u^\alpha u^\beta$ times a Dirac distribution supported by the worldline, the integral reduces to an integral of the single function $h^{\rm in}_{\alpha\beta} u^\alpha u^\beta$ along the worldline (Sec.~\fwdref{s:rec:particle}{10.8}).
+For a point particle of 4-velocity $\w{u}$, whose energy-momentum tensor is proportional to $u^\alpha u^\beta$ times a Dirac distribution supported by the worldline, the integral reduces to an integral of the single function $h^{\rm in}_{\alpha\beta} u^\alpha u^\beta$ along the worldline (Sec.~\fwdref{s:rec:particle}{10.8$^\ast$}).
 The same structure exists for the electromagnetic field: with $\psi^\sharp := \mathrm{e}^{\mathrm{i}\omega t - \mathrm{i}\mm\ph} \, \zeta^2 \, \Delta^{-1} R^\sharp S_\ell$ (radial function and harmonic of spin weight $-1$) and $\w{A}^\sharp$ the potential (\ref{e:rec:Hertz_em_Kerr_k}) that it generates,
 the first line of (\ref{e:rec:Z_integral_em}) is $\mathcal{I}[ R^\sharp ] = - 2\mu_0 \int\!\!\int j^\alpha A^\sharp_\alpha \, \rho^2\sin\th \, \D\th \, \D r$, as one checks by comparing the two expressions: $\zeta^{-3}\psi^\sharp$ has the amplitude $\mathsf{f}^\sharp_1$, and $\mathcal{D}_0^+ ( \Delta \, \mathsf{f}^\sharp_1 ) = \Delta \, \mathcal{D}_1^+ \mathsf{f}^\sharp_1$.
 
@@ -2292,7 +2294,7 @@ Equation (\ref{e:rec:trace_T}) is the linearization of the Raychaudhuri equation
 \item \emph{An obstruction.} If a perturbation is in the ingoing radiation gauge, $h_{m\bar{m}} = 0$ and (\ref{e:rec:trace_T}) gives $T_{\el\el} = 0$. Since $T_{\el\el}$ is gauge invariant, we conclude that \emph{a perturbation whose source has $T_{\el\el}\neq 0$ at some point cannot be put in the ingoing radiation gauge in any neighbourhood of this point.}
 For instance, the energy-momentum tensor of a dust of proper density $\mathsf{d}$ and 4-velocity $\w{u}$, $\w{T} = \mathsf{d} \; \uu{u}\otimes\uu{u}$, has $T_{\el\el} = \mathsf{d} \, ( \w{u}\cdot\wl )^2$, which is positive wherever there is matter, since a timelike vector cannot be orthogonal to a null one;
 more generally, $T_{\el\el}\geq 0$ follows from the null energy condition. The radiation gauges are thus essentially vacuum gauges, the exceptions being the sources with $T_{\el\el} = 0$, such as a null dust that moves along the congruence itself, $\w{T} = \mathsf{d} \; \uu{\el}\otimes\uu{\el}$.
-For a point particle, they fail on the worldline --- and, as we shall see in Sec.~\fwdref{s:rec:cures}{10.7}, on a ``string'' attached to it.
+For a point particle, they fail on the worldline --- and, as we shall see in Sec.~\fwdref{s:rec:cures}{10.7$^\ast$}, on a ``string'' attached to it.
 \end{itemize}
 
 In vacuum, or more generally where $T_{\el\el} = 0$, the trace obeys a homogeneous linear differential equation of second order along each geodesic of the congruence. Its solutions can be written in closed form.
@@ -2502,7 +2504,7 @@ To do better, one must appeal to the other residual gauge vectors (a complex $C$
 \item \emph{Residual freedom.} The perturbation $\w{h}'$ is not unique: the ingoing radiation gauge is preserved by the residual gauge vectors of Lemma~\ref{p:rec:l_gauge} that generate no trace, for instance by the vectors (\ref{e:rec:residual_Kerr}) with $\mathrm{Re}\,B = 0$ and $f = 2a\cos\th \; \mathrm{Im}\,B + \sqrt{2} \, a\sin\th \; \mathrm{Im}\,C$.
 \item \emph{Radiation gauge and Hertz potentials.} Property~\ref{p:rec:IRG_existence} says that every vacuum perturbation has a representative in the ingoing radiation gauge. It does not say that this representative is of the form $\mathrm{Re} ( \mathscr{S}_0^\dagger\psi )$: the perturbations generated by the Hertz potentials are in the radiation gauge, but the converse is not true (Sec.~\ref{s:rec:Kerr_family}).
 \item \emph{Sources.} By the obstruction found in Sec.~\ref{s:rec:trace}, a perturbation generated by matter cannot be put in the ingoing radiation gauge where $T_{\el\el}\neq 0$, nor in the outgoing one where $T_{kk}\neq 0$. In the vacuum region around a compact source, the first two steps of the proof apply on any set of principal null geodesics that do not cross the source, with a hypersurface $\Sigma$ chosen accordingly, and the third one on such a set whose sections at fixed $(u,\tilde{\tph})$ are intervals of $\th$ (with a lower bound of the integral adapted to it);
-the gauge vectors obtained on the two sides of the source do not match in general (Sec.~\fwdref{s:rec:cures}{10.7}).
+the gauge vectors obtained on the two sides of the source do not match in general (Sec.~\fwdref{s:rec:cures}{10.7$^\ast$}).
 \end{itemize}
 
 \subsection{Perturbations within the Kerr family} \label{s:rec:Kerr_family}
@@ -2779,7 +2781,7 @@ These results call for several comments.
 \item \emph{Two radiation-gauge perturbations that the regular Hertz potentials miss.} $\w{h}_M$ and $\w{h}_J$ are smooth on $\mathscr{D}$ and bounded near the rotation axis in the tetrad components (\ref{e:rec:h_M}) and (\ref{e:rec:h_J}).
 The first one is not of the form $\mathrm{Re} ( \mathscr{S}_0^\dagger\psi )$. The second one is, but only with potentials that are unbounded near a half-axis at least.
 This substantiates the statement made in Sec.~\ref{s:rec:existence}: \emph{being in a radiation gauge does not imply being generated by a Hertz potential, and still less by a regular one.}
-The singularity of $\psi_J$ on a half-axis, for a perturbation that is regular there, is the simplest example of the ``string'' singularities of the Hertz potentials, which we shall meet again with the point particle (Sec.~\fwdref{s:rec:cures}{10.7}).
+The singularity of $\psi_J$ on a half-axis, for a perturbation that is regular there, is the simplest example of the ``string'' singularities of the Hertz potentials, which we shall meet again with the point particle (Sec.~\fwdref{s:rec:cures}{10.7$^\ast$}).
 \item \emph{Scope of Property~\ref{p:rec:h_M_not_Hertz}, and comparison with the literature.} This property concerns the tensor $\w{h}_M$, not the class of the perturbations deduced from it by the residual gauge transformations of Sec.~\ref{s:rec:existence}, some of which may derive from Hertz potentials.
 This is what happens for $a = 0$: in their study of a static particle near a Schwarzschild black hole, Keidl, Friedman and Wiseman \cite{KeidlFW07} exhibit two forms of the mass perturbation that derive from a Hertz potential, both singular on the rotation axis (they describe them as singular on a ray; the two forms displayed there are singular on both half-axes, which a pure gauge perturbation deriving from a Hertz potential can reduce to one),
 and they point out that the radiation gauges contain another form, smooth in the whole exterior, which does not derive from a Hertz potential and has a single tetrad component proportional to $1/r$\stated; this is $\w{h}_M$ for $a = 0$, up to the conventions.
@@ -2809,7 +2811,7 @@ The term in $a^{(1)}$ can thus always be absorbed in the potential, at the price
 The statement (\ref{e:rec:completeness}) is conditional on two things, which are the subject of the next sections: the existence of a potential with a prescribed $\Psi_0^{(1)}$, i.e. the inversion of the relation between $\psi$ and the Weyl scalars (Sec.~\fwdref{s:rec:inversion}{10.6}), and the regularity of the perturbation that it generates.
 The first point is also addressed, in a different way, by Prabhu and Wald \cite{PrabhuW18} and by Green, Hollands and Zimmerman \cite{GreenHZ20}: for the Schwarzschild black hole, and for the Kerr black hole with $a\ll m$,
 the vacuum perturbations without change of the mass, of the linear momentum and of the angular momentum, with suitable conditions at the bifurcation surface and at infinity, can be approximated, in the $L^2$ norm of the initial data, by sums of a perturbation deriving from a Hertz potential and of a pure gauge\stated.
-For perturbations with sources, the decomposition must be amended (Sec.~\fwdref{s:rec:cures}{10.7}): for a smooth source of compact support, Green, Hollands and Zimmerman \cite{GreenHZ20} have shown that the retarded solution of the linearized Einstein equation is, up to gauge, the sum of a part deriving from a Hertz potential,
+For perturbations with sources, the decomposition must be amended (Sec.~\fwdref{s:rec:cures}{10.7$^\ast$}): for a smooth source of compact support, Green, Hollands and Zimmerman \cite{GreenHZ20} have shown that the retarded solution of the linearized Einstein equation is, up to gauge, the sum of a part deriving from a Hertz potential,
 which obeys a Teukolsky equation with a source, and of a ``corrector'' tensor, the source of the former and the components of the latter being obtained by integrating ordinary differential equations along the outgoing principal null geodesics;
 for other initial conditions, a perturbation towards another Kerr black hole may have to be added, the decomposition then holding in the approximate sense above\stated. For a point particle, the reconstruction is discussed in Ref.~\cite{Ori03} and the determination of the completion on each side of the orbit, for bound equatorial orbits, in Ref.~\cite{MerliOBPV16}.
 
@@ -2825,7 +2827,7 @@ On the contrary, the derivative of the metric with respect to $m$ at fixed advan
 \ee
 which is in the \emph{outgoing} radiation gauge, regular on the future horizon and singular on the past one. The two perturbations represent the same physical perturbation; by (\ref{e:rec:gauge_BL_retarded}) and its analogue for the advanced coordinates, they differ by the Lie derivative along $2 ( \partial r_*/\partial m ) \, \wpar_t + 2a ( \partial r_\sharp/\partial m ) \, \wpar_\ph$. By (\ref{e:teu:tortoise}), this vector field diverges at the horizon, where it is equivalent to a constant times $( r - r_+ )^{-1} ( \wpar_t + \Omega_{\Hor} \wpar_\ph )$, and it grows logarithmically at infinity.
 At large $r$, both are of order $1/r$ in an orthonormal frame, and the components (\ref{e:rec:h_J}) of $\w{h}_J$ decay faster.
-This example suggests that the outgoing radiation gauge is the one adapted to the future horizon and the ingoing one to the past horizon; the behaviour of the perturbations generated by the Hertz potentials at the horizon and at infinity will be studied with the modes, in Secs.~\fwdref{s:rec:inversion}{10.6} and \fwdref{s:rec:horizon}{10.9}.
+This example suggests that the outgoing radiation gauge is the one adapted to the future horizon and the ingoing one to the past horizon; the behaviour of the perturbations generated by the Hertz potentials at the horizon and at infinity will be studied with the modes, in the section devoted to the geometry of the perturbed horizon (Sec.~\fwdref{s:rec:horizon}{10.9$^\ast$}).
 It is consistent with the use of an outgoing radiation gauge in the proof of the linear stability of the Kerr black hole by Andersson, B\"ackdahl, Blue and Ma \cite{AnderBBM25}, mentioned in Sec.~\ref{s:sup:thm_linear}, in which, moreover, the decay assumed for the initial data excludes the terms in $m^{(1)}$ and $a^{(1)}$ of (\ref{e:rec:completeness}).
 
 \begin{notation}
@@ -2849,7 +2851,8 @@ We then compute the Weyl scalars of $\mathrm{Re} ( \mathscr{S}_0^\dagger\psi )$ 
 Finally, we invert the first relation mode by mode with the help of the radial Teukolsky-Starobinsky identities of Chap.~\ref{s:teu} (Sec.~\ref{s:rec:inversion_modes}).
 The term of $\Psi_4^{(1)}$ that is linear in $\psi$ is then computed (Sec.~\ref{s:rec:linear_term}): for a solution of the Teukolsky equation, it reduces to $- \frac{3}{8} \, m \, \partial_t\psi$.
 This gives the relation between $\Psi_0^{(1)}$ and $\Psi_4^{(1)}$ of one and the same perturbation, announced in Sec.~\ref{s:teu:TS}, the inversion from $\Psi_4^{(1)}$, and the interpretation of the term $144 \, m^2\omega^2$ of the radial Starobinsky constant (Sec.~\ref{s:rec:TS_relation}).
-The outgoing radiation gauge, a numerical verification on regular modes and the comparison with the reconstruction of Chap.~\ref{s:psc} for the Schwarzschild black hole are the subject of the third part of this section (in preparation).
+The outgoing radiation gauge is then treated by means of the reflection $(t,\ph)\mapsto(-t,-\ph)$ (Sec.~\ref{s:rec:ORG_Weyl}), and the main formulas are verified numerically on regular modes, from the metric perturbation in coordinates to the Weyl scalars (Sec.~\ref{s:rec:numerical_modes}).
+The comparison with the reconstruction of Chap.~\ref{s:psc} for the Schwarzschild black hole is the subject of the fourth part of this section (in preparation).
 
 \subsection{The perturbed Weyl scalars in terms of the components of the perturbation} \label{s:rec:P_tetrad}
 
@@ -3187,7 +3190,7 @@ It is this term that makes the relation between $\Psi_0^{(1)}$ and $\Psi_4^{(1)}
 \item \emph{Examples.} For the potentials $\psi = \zeta^3 A + B$ of Lemma~\ref{p:rec:kernel_S0}, which generate the zero perturbation, (\ref{e:rec:Psi0_IRG}) gives indeed zero: in the retarded Kerr coordinates, $\mathcal{D}_0^+ = \partial_r$ and $\bar\psi$ is a polynomial of degree at most three in $r$.
 For the potential $\psi_J$ of Property~\ref{p:rec:h_J_Hertz}, which does not depend on $r$ and $t$, $( \mathcal{D}_0^+ )^4 \bar\psi_J = 0$ and, by the complex conjugate of the relation $( \mathring{\delta} + 2\cot\th ) \psi_J = 4\mathrm{i}m\sin\th$,
 $\mathcal{L}_2^- \bar\psi_J = - 4\mathrm{i}m\sin\th$, $\mathcal{L}_1^- \sin\th = 2\cos\th$, $\mathcal{L}_0^- \cos\th = - \sin\th$ and $\mathcal{L}_{-1}^- \sin\th = 0$: the term in $\bar\psi$ of (\ref{e:rec:Psi4_IRG}) vanishes, in agreement with $\Psi_0^{(1)} = \Psi_4^{(1)} = 0$ for the perturbation $\w{h}_J$ (the term linear in $\psi_J$ vanishes as well, by Property~\ref{p:rec:linear_term}, since $\partial_t\psi_J = 0$ and $\mathcal{T}_{-2}\psi_J = 0$).
-\item \emph{Outgoing radiation gauge.} The reflection $\iota$ of Property~\ref{p:rec:reciprocity} exchanges the two gauges and the two scalars; the Weyl scalars of $\mathrm{Re} ( \mathscr{S}_4^\dagger\psi )$ will be given in the third part.
+\item \emph{Outgoing radiation gauge.} The reflection $\iota$ of Property~\ref{p:rec:reciprocity} exchanges the two gauges and the two scalars; the Weyl scalars of the perturbations in the outgoing radiation gauge are given in Sec.~\ref{s:rec:ORG_Weyl}.
 \end{itemize}
 
 \subsection{Inversion mode by mode} \label{s:rec:inversion_modes}
@@ -3261,7 +3264,7 @@ Let us comment on this result.
 indeed, by Lemma~\ref{p:rec:conj_mode} and its proof, $S_{-2}$ is a solution of the angular equation of spin weight $2$ for $(-\omega,-\mm)$, and it is regular at both poles.
 For these modes, $\mathfrak{C} = \mathfrak{D}^2 + 144 \, m^2\omega^2 > 0$ by (\ref{e:teu:C_D}): \emph{the inversion is always possible}, and the potential (\ref{e:rec:inversion_mode}) has the same angular dependence, hence the same regularity on the axis, as the mode of $\Psi_0^{(1)}$ (in contrast with the potential $\psi_J$ of Sec.~\ref{s:rec:Kerr_family}).
 \item \emph{Boundary conditions.} For $\omega\neq 0$ and $\omega\neq\mm\Omega_{\Hor}$, by (\ref{e:rec:Psi0_basis}), the inversion preserves the behaviour at the horizon and at infinity: if $X$ is proportional to $R_2^{\Hor,{\rm in}}$, the radial function of $\psi$ is proportional to $R_{-2}^{\Hor,{\rm in}}$, with the factor $8/\Gamma$, which diverges when $\omega\to\mm\Omega_{\Hor}$, etc.
-Whether the corresponding metric perturbation is regular at the future horizon is another matter, which depends on the gauge (Sec.~\ref{s:rec:completeness}) and will be examined in Sec.~\fwdref{s:rec:horizon}{10.9}.
+Whether the corresponding metric perturbation is regular at the future horizon is another matter, which depends on the gauge (Sec.~\ref{s:rec:completeness}) and will be examined in Sec.~\fwdref{s:rec:horizon}{10.9$^\ast$}.
 \item \emph{Superpositions.} The correspondence being linear over $\mathbb{R}$ (and antilinear over $\mathbb{C}$), a scalar $\Psi_0^{(1)}$ given as a sum or an integral of regular modes is generated by the sum or the integral of the potentials (\ref{e:rec:inversion_mode}), provided the latter converges with its derivatives up to the fourth order; we shall not study this convergence.
 Together with the conditional decomposition (\ref{e:rec:completeness}), this gives the following procedure, for a well-behaved vacuum perturbation $\w{h}$ whose scalar $\Psi_0^{(1)}$ is such a superposition:
 form the potential $\psi$; then $\w{h} - \mathrm{Re} ( \mathscr{S}_0^\dagger\psi )$ has a vanishing $\Psi_0^{(1)}$ and, if $\mathrm{Re} ( \mathscr{S}_0^\dagger\psi )$ is well-behaved, it is a perturbation of the mass and of the angular momentum, up to gauge.
@@ -3609,11 +3612,11 @@ It is the natural one when $\Psi_4^{(1)}$ is known from the amplitudes of Sec.~\
 \ee
 the modes $(\omega,\mm)$ of the two scalars are then related by a \emph{complex} constant, of squared modulus $| \mathcal{C}_\pm |^2 = \mathfrak{D}^2 + 144 \, m^2\omega^2 = \mathfrak{C}$, the radial Starobinsky constant; the product of the two relations (\ref{e:rec:Starobinsky_complex}) is the identity (\ref{e:teu:TS_radial}).
 We thus recover the origin of the term $144 \, m^2\omega^2$, which was, in Chap.~\ref{s:teu}, the only difference between the radial and angular constants.
-\item \emph{Parity.} The condition $\tilde{P} = \pm P$ is that of a definite parity under the reflection $\iota: \th\mapsto\pi-\th$ with respect to the equatorial plane, which is an isometry of the Kerr metric: \emph{if $\tilde{P} = \pm P$, then $\iota^* \w{h} = \pm (-1)^{\ell+\mm} \, \w{h}$ for $\w{h} = \mathrm{Re} ( \mathscr{S}_0^\dagger\psi )$; conversely, for $(\omega,\mm)\neq(0,0)$, if $\iota^* \w{h} = \w{h}$ (resp. $- \w{h}$), then $\tilde{P} = (-1)^{\ell+\mm} P$ [resp. $- (-1)^{\ell+\mm} P$].}
-Indeed, $\iota$ leaves $\wl$ and $\w{k}$ invariant and maps $\w{m}$ to $- \bar{\w{m}}$ [by (\ref{e:npf:Kinnersley}), since it changes $\wpar_\th$ into $- \wpar_\th$ and $\bar\zeta$ into $\zeta$]. For any function $f$, $\zeta\circ\iota = \bar\zeta$, $( \mathcal{D}_n^\pm f )\circ\iota = \mathcal{D}_n^\pm ( f\circ\iota )$ and $( \mathcal{L}_n^\pm f )\circ\iota = - \mathcal{L}_n^\mp ( f\circ\iota )$, while the complex conjugate of $\mathcal{L}_n^\pm f$ is $\mathcal{L}_n^\mp \bar{f}$.
-Applied to (\ref{e:rec:IRG_Kerr}), these rules give, with $\chi := \overline{\psi\circ\iota}$, $t_{kk}[\psi]\circ\iota = \overline{t_{kk}[\chi]}$, $t_{\bar{m}\bar{m}}[\psi]\circ\iota = \overline{t_{\bar{m}\bar{m}}[\chi]}$ and $t_{k\bar{m}}[\psi]\circ\iota = - \overline{t_{k\bar{m}}[\chi]}$ (one sign for each operator $\mathcal{L}_n^+$),
-i.e., since $\iota$ maps $\w{m}$ to $- \bar{\w{m}}$, $\iota^* ( \mathscr{S}_0^\dagger\psi ) = \overline{\mathscr{S}_0^\dagger\chi}$. Now, if $\tilde{P} = \pm P$, the symmetry $S_{-2}(\th) = (-1)^{\ell+\mm} S_{+2}(\pi-\th)$ [Eq.~(\ref{e:teu:sym_S})] gives, on (\ref{e:rec:psi_two_modes}), $\psi\circ\iota = \pm (-1)^{\ell+\mm} \, \bar\psi$, i.e. $\chi = \pm (-1)^{\ell+\mm} \psi$, whence the first statement.
-Conversely, for a real perturbation such that $\iota^* \w{h} = \varsigma \w{h}$ with $\varsigma = \pm 1$, one has $\Psi_0^{(1)}\circ\iota = \varsigma \, \overline{\Psi_0^{(1)}}$, again because $\iota$ maps $\w{m}$ to $- \bar{\w{m}}$. By (\ref{e:rec:Weyl_modes}) and (\ref{e:teu:sym_S}), and since the two dependences on $(t,\ph)$ are distinct for $(\omega,\mm)\neq(0,0)$, this is equivalent to $R'_{+2} = \varsigma (-1)^{\ell+\mm} R_{+2}$, i.e. to $( \mathcal{D}_0^+ )^4 [ P - \varsigma (-1)^{\ell+\mm} \tilde{P} ] = 0$,
+\item \emph{Parity.} The condition $\tilde{P} = \pm P$ is that of a definite parity under the reflection $\iota_{\rm eq}: \th\mapsto\pi-\th$ with respect to the equatorial plane, which is an isometry of the Kerr metric (not to be confused with the reflection $\iota$ of Property~\ref{p:rec:reciprocity}): \emph{if $\tilde{P} = \pm P$, then $\iota_{\rm eq}^* \w{h} = \pm (-1)^{\ell+\mm} \, \w{h}$ for $\w{h} = \mathrm{Re} ( \mathscr{S}_0^\dagger\psi )$; conversely, for $(\omega,\mm)\neq(0,0)$, if $\iota_{\rm eq}^* \w{h} = \w{h}$ (resp. $- \w{h}$), then $\tilde{P} = (-1)^{\ell+\mm} P$ [resp. $- (-1)^{\ell+\mm} P$].}
+Indeed, $\iota_{\rm eq}$ leaves $\wl$ and $\w{k}$ invariant and maps $\w{m}$ to $- \bar{\w{m}}$ [by (\ref{e:npf:Kinnersley}), since it changes $\wpar_\th$ into $- \wpar_\th$ and $\bar\zeta$ into $\zeta$]. For any function $f$, $\zeta\circ\iota_{\rm eq} = \bar\zeta$, $( \mathcal{D}_n^\pm f )\circ\iota_{\rm eq} = \mathcal{D}_n^\pm ( f\circ\iota_{\rm eq} )$ and $( \mathcal{L}_n^\pm f )\circ\iota_{\rm eq} = - \mathcal{L}_n^\mp ( f\circ\iota_{\rm eq} )$, while the complex conjugate of $\mathcal{L}_n^\pm f$ is $\mathcal{L}_n^\mp \bar{f}$.
+Applied to (\ref{e:rec:IRG_Kerr}), these rules give, with $\chi := \overline{\psi\circ\iota_{\rm eq}}$, $t_{kk}[\psi]\circ\iota_{\rm eq} = \overline{t_{kk}[\chi]}$, $t_{\bar{m}\bar{m}}[\psi]\circ\iota_{\rm eq} = \overline{t_{\bar{m}\bar{m}}[\chi]}$ and $t_{k\bar{m}}[\psi]\circ\iota_{\rm eq} = - \overline{t_{k\bar{m}}[\chi]}$ (one sign for each operator $\mathcal{L}_n^+$),
+i.e., since $\iota_{\rm eq}$ maps $\w{m}$ to $- \bar{\w{m}}$, $\iota_{\rm eq}^* ( \mathscr{S}_0^\dagger\psi ) = \overline{\mathscr{S}_0^\dagger\chi}$. Now, if $\tilde{P} = \pm P$, the symmetry $S_{-2}(\th) = (-1)^{\ell+\mm} S_{+2}(\pi-\th)$ [Eq.~(\ref{e:teu:sym_S})] gives, on (\ref{e:rec:psi_two_modes}), $\psi\circ\iota_{\rm eq} = \pm (-1)^{\ell+\mm} \, \bar\psi$, i.e. $\chi = \pm (-1)^{\ell+\mm} \psi$, whence the first statement.
+Conversely, for a real perturbation such that $\iota_{\rm eq}^* \w{h} = \varsigma \w{h}$ with $\varsigma = \pm 1$, one has $\Psi_0^{(1)}\circ\iota_{\rm eq} = \varsigma \, \overline{\Psi_0^{(1)}}$, again because $\iota_{\rm eq}$ maps $\w{m}$ to $- \bar{\w{m}}$. By (\ref{e:rec:Weyl_modes}) and (\ref{e:teu:sym_S}), and since the two dependences on $(t,\ph)$ are distinct for $(\omega,\mm)\neq(0,0)$, this is equivalent to $R'_{+2} = \varsigma (-1)^{\ell+\mm} R_{+2}$, i.e. to $( \mathcal{D}_0^+ )^4 [ P - \varsigma (-1)^{\ell+\mm} \tilde{P} ] = 0$,
 and then to $\tilde{P} = \varsigma (-1)^{\ell+\mm} P$, since $( \mathcal{D}_0^+ )^4$ is injective on the solutions of the radial equation for $s = -2$ when $\mathfrak{C}\neq 0$, by (\ref{e:teu:TS_radial}).
 For $\omega = \mm = 0$, the converse fails: the two terms of (\ref{e:rec:psi_two_modes}) then have the same dependence on $(t,\ph)$, and only a combination of $P$ and $\overline{\tilde{P}}$ matters.
 \item \emph{A single mode of the potential.} For $\tilde{P} = 0$, $\Psi_0^{(1)}$ reduces to the complex conjugate of a mode, with $R'_{+2} = \frac{1}{8} ( \mathcal{D}_0^+ )^4 P$, whereas $\spr^{-4} \Psi_4^{(1)}$ has two components, $R'_{-2} = ( \mathfrak{D}/32 ) \, P$ and $R_{-2} = ( 3\mathrm{i}m\omega/8 ) \, P$:
@@ -3622,7 +3625,364 @@ the second one is the term linear in $\psi$ of Sec.~\ref{s:rec:linear_term}.
 If moreover $\mm = 0$, the two terms of (\ref{e:rec:psi_two_modes}) have the same dependence on $t$ and $\ph$ (none): the four radial functions are then no longer separately determined by the perturbation, only the combinations that multiply the same angular function being so.
 \end{itemize}
 
-It remains, for this section, to treat the outgoing radiation gauge, to verify these formulas numerically on the regular modes and to compare, for the Schwarzschild black hole, with the reconstruction of Chap.~\ref{s:psc}; this will be done in the third part (in preparation).
+\subsection{The outgoing radiation gauge} \label{s:rec:ORG_Weyl}
+
+All the results obtained so far in this section concern the ingoing radiation gauge. Their counterparts for the outgoing radiation gauge do not require any new computation: they follow from the reflection
+$\iota: (t,r,\th,\ph)\mapsto(-t,r,\th,-\ph)$ of Property~\ref{p:rec:reciprocity}, which is an involutive isometry of the Kerr metric. Let us recall from the proof of that property that the functions $\Delta$, $\rho^2$, $\zeta$ and $\bar\zeta$ are invariant under $\iota$, that
+\be \label{e:rec:iota_tetrad}
+    \iota_* \wl = - \frac{2\rho^2}{\Delta} \, \w{k} , \qquad \iota_* \w{k} = - \frac{\Delta}{2\rho^2} \, \wl , \qquad \iota_* \w{m} = \frac{\zeta}{\bar\zeta} \, \bar{\w{m}} , \qquad \iota_* \bar{\w{m}} = \frac{\bar\zeta}{\zeta} \, \w{m}
+\ee
+(the second relation follows from the first one, since $\iota_*\iota_* = \mathrm{id}$, and the fourth one is the complex conjugate of the third one) and that, for any function $f$, with $\iota^* f = f\circ\iota$,
+\be \label{e:rec:iota_ops}
+    \iota^* \left( \mathcal{D}_n^\pm f \right) = \mathcal{D}_n^\mp \left( \iota^* f \right) , \qquad \iota^* \left( \mathcal{L}_n^\pm f \right) = \mathcal{L}_n^\mp \left( \iota^* f \right) , \qquad \iota^* \left( \der{f}{t} \right) = - \der{}{t} \left( \iota^* f \right) ,
+\ee
+because $\mathcal{K} ( \iota^* f ) = - \iota^* ( \mathcal{K} f )$ and $\mathcal{Q} ( \iota^* f ) = - \iota^* ( \mathcal{Q} f )$. Moreover, $\iota^*$ commutes with the complex conjugation.
+
+\begin{tlemma}{the reflection and the operators of the reconstruction}{rec:reflection}
+On the Kerr spacetime, with the Kinnersley tetrad, let $\psi$ be a smooth function and $\w{h}$ a smooth field of symmetric bilinear forms, real or complex, on an open subset $U$ of the domain $r > r_+$, $0 < \th < \pi$. Then, on the open subset $\iota(U)$, where $\iota^*\psi$ and $\iota^*\w{h}$ are defined,
+\begin{align}
+    & \mathcal{T}_2 \left( \Delta^{-2} \, \iota^*\psi \right) = \Delta^{-2} \, \iota^* \left( \mathcal{T}_{-2} \psi \right) , \label{e:rec:refl_T} \\
+    & \mathscr{S}_4^\dagger \left( \zeta^4 \Delta^{-2} \, \iota^*\psi \right) = \frac{1}{4} \; \iota^* \left( \mathscr{S}_0^\dagger\psi \right) , \label{e:rec:refl_S} \\
+    & \mathscr{P}_0 \left( \iota^*\w{h} \right) = \frac{4 \, \zeta^4}{\Delta^2} \; \iota^* \left( \mathscr{P}_4\w{h} \right) , \qquad \mathscr{P}_4 \left( \iota^*\w{h} \right) = \frac{\Delta^2}{4 \, \zeta^4} \; \iota^* \left( \mathscr{P}_0\w{h} \right) . \label{e:rec:refl_P}
+\end{align}
+\end{tlemma}
+\begin{proof}
+\emph{First relation.} By (\ref{e:teu:O4_reduced}), (\ref{e:teu:O_T}) and (\ref{e:rec:iota_ops}),
+\[
+    \iota^* \left( \mathcal{T}_{-2}\psi \right) = \left[ - \Delta \, \mathcal{D}_{-1}^+ \mathcal{D}_0^- - \mathcal{L}_{-1}^+ \mathcal{L}_2^- + 6 \, \bar\zeta \, \der{}{t} \right] \iota^*\psi .
+\]
+Let $\psi' := \Delta^{-2} \, \iota^*\psi$. By (\ref{e:teu:shift}), which holds for the partial differential operators as well (it follows from the Leibniz rule (\ref{e:teu:Leibniz})), $\mathcal{D}_0^- ( \Delta^2 \psi' ) = \Delta^2 \, \mathcal{D}_2^- \psi'$, $\mathcal{D}_{-1}^+ ( \Delta^2 f ) = \Delta^2 \, \mathcal{D}_1^+ f$ and $\Delta \, \mathcal{D}_1^+ f = \mathcal{D}_0^+ ( \Delta f )$, so that
+$\Delta \, \mathcal{D}_{-1}^+ \mathcal{D}_0^- ( \Delta^2\psi' ) = \Delta^2 \, \mathcal{D}_0^+ ( \Delta \, \mathcal{D}_2^- \psi' )$. Since $\Delta$ commutes with $\mathcal{L}_n^\pm$ and $\partial_t$,
+\[
+    \iota^* \left( \mathcal{T}_{-2}\psi \right) = \Delta^2 \left[ - \mathcal{D}_0^+ \, \Delta \, \mathcal{D}_2^- - \mathcal{L}_{-1}^+ \mathcal{L}_2^- + 6 \, \bar\zeta \, \der{}{t} \right] \psi' = \Delta^2 \, \mathcal{T}_2 \psi' ,
+\]
+by (\ref{e:teu:O0_reduced}) and (\ref{e:teu:O_T}).
+
+\emph{Second relation.} This is the computation made in the proof of point~3 of Property~\ref{p:rec:reciprocity}. It was written there for a mode $\psi_\sharp$, but it uses only the rules (\ref{e:rec:iota_tetrad})-(\ref{e:rec:iota_ops}) and the formulas (\ref{e:rec:IRG_Kerr}) and (\ref{e:rec:ORG_Kerr}), which express the operators $\mathscr{S}_0^\dagger$ and $\mathscr{S}_4^\dagger$ and hold for any function (in the proof of Property~\ref{p:rec:Hertz_Kerr}, the Teukolsky equation is used only to assert that the perturbation is a solution):
+it holds for any function $\psi$ in place of $\psi_\sharp$, with $\zeta^4 \Delta^{-2} \, \iota^*\psi$ in place of $\psi^\sharp$, the rescaled potentials being related by $\iota^* ( \psi/\zeta^3 ) = \Delta^2 \, \check\psi$, $\check\psi = \zeta^{-7} ( \zeta^4 \Delta^{-2} \, \iota^*\psi )$.
+
+\emph{Third relations.} The linearized Riemann tensor is built from the metric and the perturbation in a covariant way, and $\iota$ is an isometry: $\delta\mathrm{\bf Riem}[ \iota^*\w{h} ] = \iota^* ( \delta\mathrm{\bf Riem}[\w{h}] )$.
+For a covariant tensor field $\w{T}$ and vector fields $\w{u}_1$, \ldots, the pull-back obeys $( \iota^*\w{T} ) ( \w{u}_1, \ldots ) = \iota^* [ \w{T} ( \iota_*\w{u}_1, \ldots ) ]$. Hence, by the definition (\ref{e:rec:def_P}) and by (\ref{e:rec:iota_tetrad}),
+\[
+    \mathscr{P}_0 ( \iota^*\w{h} ) = \iota^* \left[ \delta\mathrm{\bf Riem}[\w{h}] ( \iota_*\wl, \iota_*\w{m}, \iota_*\wl, \iota_*\w{m} ) \right] = \iota^* \left[ \frac{4\rho^4}{\Delta^2} \, \frac{\zeta^2}{\bar\zeta^2} \; \mathscr{P}_4\w{h} \right] = \frac{4 \, \zeta^4}{\Delta^2} \; \iota^* \left( \mathscr{P}_4\w{h} \right) ,
+\]
+since $\rho^4 \zeta^2/\bar\zeta^2 = \zeta^4$. Likewise, $\mathscr{P}_4 ( \iota^*\w{h} ) = \iota^* [ ( \Delta^2/4\rho^4 ) ( \bar\zeta^2/\zeta^2 ) \, \mathscr{P}_0\w{h} ]$, and $\bar\zeta^2/( \rho^4 \zeta^2 ) = \zeta^{-4}$.
+\end{proof}
+
+The first relation generalizes the statement made on the modes in point~1 of Property~\ref{p:rec:reciprocity}: \emph{$\psi$ is a solution of the Teukolsky equation of spin weight $-2$ iff $\Delta^{-2} \, \iota^*\psi$ is a solution of the equation of spin weight $2$.}
+We can now transport Properties~\ref{p:rec:Weyl_IRG} and \ref{p:rec:linear_term}. As in Property~\ref{p:rec:Hertz_Kerr}, the potential of the outgoing radiation gauge is written $\spr^{-4} \psi' = \zeta^4 \psi'$, where $\psi'$ is the function that obeys the Teukolsky equation of spin weight $2$ (the prime is not a derivative).
+
+\begin{tprop}{Weyl scalars of a perturbation in the outgoing radiation gauge}{rec:Weyl_ORG}
+On the Kerr spacetime, with the Kinnersley tetrad, let $\psi'$ be a smooth function on an open subset of the domain $r > r_+$, $0 < \th < \pi$, and let $\w{h} := \mathrm{Re} \, [ \mathscr{S}_4^\dagger ( \spr^{-4} \psi' ) ]$, the components of $\mathscr{S}_4^\dagger ( \spr^{-4} \psi' )$ being given by (\ref{e:rec:ORG_Kerr}) [these expressions, like (\ref{e:rec:IRG_Kerr}), are operator identities: they hold whether or not $\psi'$ is a solution]. Then
+\begin{align}
+    & \spr^{-4} \, \mathscr{P}_4 \w{h} = \frac{1}{128} \, \Delta^2 \left( \mathcal{D}_0^- \right) ^4 \left[ \Delta^2 \, \bar\psi' \right] , \label{e:rec:Psi4_ORG} \\
+    & \mathscr{P}_0 \w{h} = \frac{1}{32} \, \mathcal{L}_{-1}^+ \mathcal{L}_0^+ \mathcal{L}_1^+ \mathcal{L}_2^+ \, \bar\psi' + \frac{1}{2} \, \mathscr{P}_0 \left( \mathscr{S}_4^\dagger ( \spr^{-4} \psi' ) \right) , \label{e:rec:Psi0_ORG}
+\end{align}
+and the last term is given by
+\be \label{e:rec:linear_ORG}
+    \begin{array}{l}
+    \displaystyle \mathscr{P}_0 \left( \mathscr{S}_4^\dagger ( \spr^{-4} \psi' ) \right) = \frac{3}{4} \, m \, \der{\psi'}{t} \\[2ex]
+    \displaystyle \qquad\qquad - \frac{1}{16 \, \bar\zeta \, \Delta^2} \left\{ \left[ \mathcal{L}_{-1}^+ \, \zeta^2 \, \mathcal{L}_2^- + \Delta \, \mathcal{D}_{-1}^+ \, \zeta^2 \, \mathcal{D}_0^- \right] \left( \frac{\Delta^2 \, \mathcal{T}_2\psi'}{\bar\zeta} \right) + 2m \, \Delta^2 \; \mathcal{T}_2\psi' \right\} .
+    \end{array}
+\ee
+Consequently, if $\mathcal{T}_2\psi' = 0$, the Weyl scalars of the perturbation $\w{h}$, which is a solution of the linearized Einstein equation in vacuum, are
+\be \label{e:rec:Weyl_ORG_full}
+    \encadre{ \Psi_0^{(1)} = \frac{1}{32} \left[ \mathcal{L}_{-1}^+ \mathcal{L}_0^+ \mathcal{L}_1^+ \mathcal{L}_2^+ \, \bar\psi' + 12 \, m \, \der{\psi'}{t} \right] , \qquad \spr^{-4} \, \Psi_4^{(1)} = \frac{1}{128} \, \Delta^2 \left( \mathcal{D}_0^- \right) ^4 \left[ \Delta^2 \, \bar\psi' \right] } .
+\ee
+\end{tprop}
+\begin{proof}
+Let $U$ be the domain of $\psi'$ and let $\psi := \iota^* ( \Delta^2 \psi' ) = \Delta^2 \, \iota^*\psi'$, which is a smooth function on $\iota(U)$, so that $\psi' = \Delta^{-2} \, \iota^*\psi$ and $\spr^{-4} \psi' = \zeta^4 \Delta^{-2} \, \iota^*\psi$, and let $\w{t} := \mathscr{S}_0^\dagger\psi$ and $\w{t}' := \mathscr{S}_4^\dagger ( \spr^{-4} \psi' )$.
+By (\ref{e:rec:refl_S}), applied to $\psi$ on $\iota(U)$, $\w{t}' = \frac{1}{4} \, \iota^*\w{t}$ on $U$; since $\iota^*$ commutes with the complex conjugation, $\w{h} = \mathrm{Re} \, \w{t}' = \frac{1}{4} \, \iota^* ( \mathrm{Re} \, \w{t} )$. Then (\ref{e:rec:refl_P}) gives, the operators $\mathscr{P}_0$ and $\mathscr{P}_4$ being linear,
+\be \label{e:rec:refl_Weyl}
+    \mathscr{P}_0 \w{h} = \frac{\zeta^4}{\Delta^2} \; \iota^* \left[ \mathscr{P}_4 ( \mathrm{Re} \, \w{t} ) \right] = \Delta^{-2} \; \iota^* \left[ \spr^{-4} \, \mathscr{P}_4 ( \mathrm{Re} \, \w{t} ) \right] , \qquad
+    \spr^{-4} \, \mathscr{P}_4 \w{h} = \frac{\Delta^2}{16} \; \iota^* \left[ \mathscr{P}_0 ( \mathrm{Re} \, \w{t} ) \right] ,
+\ee
+where we have used $\spr^{-4} = \zeta^4$ and the invariance of $\zeta$ under $\iota$; the same relations hold with $\w{t}'$ and $\w{t}$ in place of $\w{h}$ and $\mathrm{Re} \, \w{t}$.
+
+By (\ref{e:rec:Psi0_IRG}), $\mathscr{P}_0 ( \mathrm{Re} \, \w{t} ) = \frac{1}{8} ( \mathcal{D}_0^+ )^4 \bar\psi$. By (\ref{e:rec:iota_ops}) and $\iota^*\bar\psi = \overline{\iota^*\psi} = \Delta^2 \bar\psi'$, the second relation (\ref{e:rec:refl_Weyl}) is (\ref{e:rec:Psi4_ORG}).
+By (\ref{e:rec:Psi4_IRG}), $\spr^{-4} \mathscr{P}_4 ( \mathrm{Re} \, \w{t} ) = \frac{1}{32} \mathcal{L}_{-1}^- \mathcal{L}_0^- \mathcal{L}_1^- \mathcal{L}_2^- \bar\psi + \frac{1}{2} \spr^{-4} \mathscr{P}_4 \w{t}$; the first relation (\ref{e:rec:refl_Weyl}), written for $\w{h}$ and for $\w{t}'$, gives
+\[
+    \mathscr{P}_0 \w{h} = \frac{1}{32 \, \Delta^2} \, \mathcal{L}_{-1}^+ \mathcal{L}_0^+ \mathcal{L}_1^+ \mathcal{L}_2^+ \left( \Delta^2 \bar\psi' \right) + \frac{1}{2 \, \Delta^2} \; \iota^* \left[ \spr^{-4} \, \mathscr{P}_4 \w{t} \right] , \qquad \mathscr{P}_0 \w{t}' = \Delta^{-2} \; \iota^* \left[ \spr^{-4} \, \mathscr{P}_4 \w{t} \right] ,
+\]
+which is (\ref{e:rec:Psi0_ORG}), since $\Delta$ commutes with the operators $\mathcal{L}_n^+$.
+Finally, we apply $\iota^*$ to the identity (\ref{e:rec:linear_term}): by (\ref{e:rec:iota_ops}), $\iota^* ( \partial_t\psi ) = - \partial_t ( \iota^*\psi ) = - \Delta^2 \, \partial_t\psi'$; by (\ref{e:rec:refl_T}), $\iota^* ( \mathcal{T}_{-2}\psi ) = \Delta^2 \, \mathcal{T}_2\psi'$;
+and the operators $\mathcal{L}_{-1}^- \zeta^2 \mathcal{L}_2^+$ and $\Delta \mathcal{D}_{-1}^- \zeta^2 \mathcal{D}_0^+$ become $\mathcal{L}_{-1}^+ \zeta^2 \mathcal{L}_2^-$ and $\Delta \mathcal{D}_{-1}^+ \zeta^2 \mathcal{D}_0^-$. Dividing by $\Delta^2$, we get (\ref{e:rec:linear_ORG}).
+The last statement follows, with Lemma~\ref{p:rec:P_Psi} and point~2 of Property~\ref{p:rec:Hertz_Kerr}.
+\end{proof}
+
+The relation (\ref{e:rec:TS_relation}) between the two scalars has a companion, which is its image under the reflection. To show that both relations hold in both gauges, we need the Teukolsky-Starobinsky identities of Chap.~\ref{s:teu} in a form that does not refer to the modes.
+
+\begin{tlemma}{Teukolsky-Starobinsky identities for functions of four variables}{rec:TS_PDE}
+On the Kerr spacetime, let $\psi$ and $\psi'$ be smooth functions on an open subset of the domain $r > r_+$, $0 < \th < \pi$, and let $\mathcal{D}_n^\pm$, $\mathcal{L}_n^\pm$ be the partial differential operators (\ref{e:teu:def_DL}). If $\mathcal{T}_{-2}\psi = 0$, then
+\be \label{e:rec:TS_PDE}
+    \encadre{ \Delta^2 \left( \mathcal{D}_0^- \right) ^4 \Delta^2 \left( \mathcal{D}_0^+ \right) ^4 \psi = \mathcal{L}_{-1}^- \mathcal{L}_0^- \mathcal{L}_1^- \mathcal{L}_2^- \; \mathcal{L}_{-1}^+ \mathcal{L}_0^+ \mathcal{L}_1^+ \mathcal{L}_2^+ \, \psi - 144 \, m^2 \, \dder{\psi}{t} } ;
+\ee
+if $\mathcal{T}_2\psi' = 0$, then
+\be \label{e:rec:TS_PDE_2}
+    \left( \mathcal{D}_0^+ \right) ^4 \Delta^2 \left( \mathcal{D}_0^- \right) ^4 \left[ \Delta^2 \psi' \right] = \mathcal{L}_{-1}^+ \mathcal{L}_0^+ \mathcal{L}_1^+ \mathcal{L}_2^+ \; \mathcal{L}_{-1}^- \mathcal{L}_0^- \mathcal{L}_1^- \mathcal{L}_2^- \, \psi' - 144 \, m^2 \, \dder{\psi'}{t} .
+\ee
+\end{tlemma}
+\begin{proof}
+\emph{Step 1: two identities between ordinary differential operators.} In the proof of Property~\ref{p:teu:TS_radial}, Property~\ref{p:teu:TT} was applied with the dictionary (\ref{e:teu:dict_radial}); it gives, for the ordinary differential operators (\ref{e:teu:DL_modes}),
+\be \label{e:rec:TT_radial}
+    \Delta^2 ( \mathcal{D}_0^- )^4 \, \Delta^2 ( \mathcal{D}_0^+ )^4 = \Pi_r \left( \Delta \, \mathcal{D}_{-1}^- \mathcal{D}_0^+ - 6\mathrm{i}\omega r \right) ,
+\ee
+where $\Pi_r$ is the polynomial (\ref{e:teu:def_Pi}) for that dictionary, computed there: with $c = a\omega$,
+\[
+    \Pi_r(X) = X^2 ( X + 2 )^2 - 40 \, c ( c - \mm ) \, X^2 + \left[ 96 \, c^2 - 48 \, c ( c - \mm ) \right] X + 144 \, c^2 ( c - \mm )^2 + 144 \, m^2\omega^2 .
+\]
+Likewise, with the dictionary (\ref{e:teu:dict_angular}), for which $\mathsf{P} = \sin^2\th$, the relations (\ref{e:teu:U_abstract}) and $\mathcal{L}_{-1}^- \mathcal{L}_2^+ + 6a\omega\cos\th = \mathsf{P}^{-1} \tilde{\mathsf{O}} \mathsf{P}$ (proof of Property~\ref{p:teu:TS_angular}) give, by the second identity (\ref{e:teu:TT}),
+\be \label{e:rec:TT_angular}
+    \mathcal{L}_{-1}^- \mathcal{L}_0^- \mathcal{L}_1^- \mathcal{L}_2^- \; \mathcal{L}_{-1}^+ \mathcal{L}_0^+ \mathcal{L}_1^+ \mathcal{L}_2^+ = \mathsf{P}^{-1} \, \mathsf{T} \tilde{\mathsf{T}} \, \mathsf{P} = \mathsf{P}^{-1} \, \Pi_\th( \tilde{\mathsf{O}} ) \, \mathsf{P} = \Pi_\th \left( \mathcal{L}_{-1}^- \mathcal{L}_2^+ + 6a\omega\cos\th \right) ,
+\ee
+where $\Pi_\th$ is the polynomial (\ref{e:teu:def_Pi}) for $\mathsf{p}_2 = -1$, $\mathsf{p}_1 = 0$, $\mathsf{p}_0 = 1$, $\mathsf{k}_2 = -c$, $\mathsf{k}_1 = 0$ and $\mathsf{k}_0 = c - \mm$, i.e., since $\mathsf{d} = 4c ( c - \mm )$ and $8\mathsf{p}_0\mathsf{k}_2^2 - 4\mathsf{p}_2\mathsf{k}_0\mathsf{k}_2 = 8c^2 - 4c ( c - \mm )$,
+\[
+    \Pi_\th(X) = X^2 ( X - 2 )^2 - 40 \, c ( c - \mm ) \, X^2 - \left[ 96 \, c^2 - 48 \, c ( c - \mm ) \right] X + 144 \, c^2 ( c - \mm )^2 .
+\]
+The two polynomials are related by
+\be \label{e:rec:Pi_r_theta}
+    \Pi_r(X) = \Pi_\th(-X) + 144 \, m^2\omega^2 ,
+\ee
+which is the origin of the relation (\ref{e:teu:C_D}) between the two Starobinsky constants, $\mathfrak{C} = \Pi_r(\lbar)$ and $\mathfrak{D}^2 = \Pi_\th(-\lbar)$.
+Property~\ref{p:teu:TT} holds for arbitrary complex coefficients of the polynomials $\mathsf{P}$ and $\mathsf{K}$: the identities (\ref{e:rec:TT_radial}) and (\ref{e:rec:TT_angular}) hold for all complex values of $\omega$ and $\mm$.
+
+\emph{Step 2: from the modes to the functions of four variables.} Both sides of (\ref{e:rec:TT_radial}) are differential operators in $r$ whose coefficients are polynomials in $\omega$ and $\mm$, with rational functions of $r$ as coefficients; likewise for (\ref{e:rec:TT_angular}), with functions of $\th$.
+Two polynomials that agree for all complex values of $(\omega,\mm)$ have the same coefficients. The identities therefore remain true when $\omega$ and $\mm$ are replaced by the operators $\mathrm{i} \, \partial_t$ and $- \mathrm{i} \, \partial_\ph$, which commute with each other, with $\partial_r$, $\partial_\th$ and with the multiplication by any function of $(r,\th)$.
+This substitution turns $- \mathrm{i}K$ and $Q$ into $\mathcal{K}$ and $\mathcal{Q}$, i.e. the ordinary differential operators (\ref{e:teu:DL_modes}) into the partial differential operators (\ref{e:teu:def_DL}); it turns the arguments of $\Pi_r$ and $\Pi_\th$ into
+\[
+    \mathsf{O}_r := \Delta \, \mathcal{D}_{-1}^- \mathcal{D}_0^+ + 6 r \, \der{}{t} \qand \mathsf{O}_\th := \mathcal{L}_{-1}^- \mathcal{L}_2^+ + 6 \mathrm{i}a\cos\th \, \der{}{t} ,
+\]
+and (\ref{e:rec:Pi_r_theta}) into $\Pi_r(X) = \Pi_\th(-X) - 144 \, m^2 \, \partial_t^2$, the coefficients of the two polynomials being now polynomials in $\partial_t$ and $\partial_\ph$. Thus, on the functions of $(t,r,\th,\ph)$,
+\[
+    \Delta^2 ( \mathcal{D}_0^- )^4 \, \Delta^2 ( \mathcal{D}_0^+ )^4 = \Pi_r( \mathsf{O}_r ) , \qquad \mathcal{L}_{-1}^- \mathcal{L}_0^- \mathcal{L}_1^- \mathcal{L}_2^- \; \mathcal{L}_{-1}^+ \mathcal{L}_0^+ \mathcal{L}_1^+ \mathcal{L}_2^+ = \Pi_\th( \mathsf{O}_\th ) .
+\]
+
+\emph{Step 3: solutions of the Teukolsky equation.} By (\ref{e:teu:O4_reduced}), (\ref{e:teu:O_T}) and $\bar\zeta = r + \mathrm{i}a\cos\th$, $\mathcal{T}_{-2} = - ( \mathsf{O}_r + \mathsf{O}_\th )$. The operators $\mathsf{O}_r$ and $\mathsf{O}_\th$ commute with each other (one acts on $r$, the other one on $\th$) and with $\partial_t$ and $\partial_\ph$.
+If $\mathcal{T}_{-2}\psi = 0$, then $\mathsf{O}_r\psi = - \mathsf{O}_\th\psi$ and, by induction on $n$, $\mathsf{O}_r^n \psi = ( - \mathsf{O}_\th )^n \psi$: indeed $\mathsf{O}_r^{n+1}\psi = \mathsf{O}_r^n ( - \mathsf{O}_\th\psi ) = - \mathsf{O}_\th \, \mathsf{O}_r^n\psi$. Hence
+\[
+    \Pi_r( \mathsf{O}_r ) \, \psi = \Pi_r( - \mathsf{O}_\th ) \, \psi = \Pi_\th( \mathsf{O}_\th ) \, \psi - 144 \, m^2 \, \dder{\psi}{t} ,
+\]
+which is (\ref{e:rec:TS_PDE}).
+
+\emph{Step 4: the second identity.} If $\mathcal{T}_2\psi' = 0$, the function $\psi := \Delta^2 \, \iota^*\psi'$ obeys $\mathcal{T}_{-2}\psi = 0$ by (\ref{e:rec:refl_T}). Applying $\iota^*$ to (\ref{e:rec:TS_PDE}) for $\psi$, with the rules (\ref{e:rec:iota_ops}) and $\iota^*\psi = \Delta^2 \psi'$, we get
+$\Delta^2 ( \mathcal{D}_0^+ )^4 \Delta^2 ( \mathcal{D}_0^- )^4 [ \Delta^2 \psi' ] = \Delta^2 \, \mathcal{L}_{-1}^+ \mathcal{L}_0^+ \mathcal{L}_1^+ \mathcal{L}_2^+ \, \mathcal{L}_{-1}^- \mathcal{L}_0^- \mathcal{L}_1^- \mathcal{L}_2^- \psi' - 144 \, m^2 \Delta^2 \, \partial_t^2 \psi'$, i.e. (\ref{e:rec:TS_PDE_2}) after division by $\Delta^2$.
+\end{proof}
+
+This lemma rests on Property~\ref{p:teu:TT}, the proof of which is computer-assisted (Sec.~\ref{s:teu:computer}). For a mode $\psi = \mathrm{e}^{-\mathrm{i}\omega t + \mathrm{i}\mm\ph} S_{-2} P_{-2}$, (\ref{e:rec:TS_PDE}) reduces to $\mathfrak{C} = \mathfrak{D}^2 + 144 \, m^2\omega^2$, by (\ref{e:teu:TS_radial}) and (\ref{e:teu:TS_angular}); the point is that it holds for all the solutions, without any decomposition into modes.
+
+\begin{tprop}{the two Teukolsky-Starobinsky relations between $\Psi_0^{(1)}$ and $\Psi_4^{(1)}$}{rec:TS_relation_2}
+On the Kerr spacetime, with the Kinnersley tetrad, let $\w{h}$ be either the perturbation $\mathrm{Re} ( \mathscr{S}_0^\dagger\psi )$ generated by a smooth solution of $\mathcal{T}_{-2}\psi = 0$, or the perturbation $\mathrm{Re} \, [ \mathscr{S}_4^\dagger ( \spr^{-4} \psi' ) ]$ generated by a smooth solution of $\mathcal{T}_2\psi' = 0$.
+Then its Weyl scalars obey both the relation (\ref{e:rec:TS_relation}) and
+\be \label{e:rec:TS_relation_2}
+    \encadre{ \Delta^2 \left( \mathcal{D}_0^- \right) ^4 \left[ \Delta^2 \, \Psi_0^{(1)} \right] = 4 \, \mathcal{L}_{-1}^+ \mathcal{L}_0^+ \mathcal{L}_1^+ \mathcal{L}_2^+ \left( \spr^{-4} \, \Psi_4^{(1)} \right) + 48 \, m \, \der{}{t} \, \overline{ \spr^{-4} \, \Psi_4^{(1)} } } .
+\ee
+\end{tprop}
+\begin{proof}
+We write $\mathcal{L}^{-}_{[4]} := \mathcal{L}_{-1}^- \mathcal{L}_0^- \mathcal{L}_1^- \mathcal{L}_2^-$ and $\mathcal{L}^{+}_{[4]} := \mathcal{L}_{-1}^+ \mathcal{L}_0^+ \mathcal{L}_1^+ \mathcal{L}_2^+$; these operators are complex conjugate of each other, they commute with $\Delta$, with the operators $\mathcal{D}_n^\pm$, which are real, and with $\partial_t$.
+
+\emph{Outgoing gauge, relation (\ref{e:rec:TS_relation_2}).} By (\ref{e:rec:Weyl_ORG_full}), $\overline{ \spr^{-4} \Psi_4^{(1)} } = \frac{1}{128} \Delta^2 ( \mathcal{D}_0^- )^4 [ \Delta^2 \psi' ]$ and
+\[
+    4 \, \mathcal{L}^{+}_{[4]} \left( \spr^{-4} \, \Psi_4^{(1)} \right) + 48 \, m \, \der{}{t} \, \overline{ \spr^{-4} \, \Psi_4^{(1)} }
+    = \Delta^2 \left( \mathcal{D}_0^- \right) ^4 \Delta^2 \left\{ \frac{1}{32} \left[ \mathcal{L}^{+}_{[4]} \, \bar\psi' + 12 \, m \, \der{\psi'}{t} \right] \right\} ,
+\]
+and the expression in braces is $\Psi_0^{(1)}$. No use is made of Lemma~\ref{p:rec:TS_PDE} here, nor in the proof of Property~\ref{p:rec:TS_relation} (ingoing gauge, first relation).
+
+\emph{Ingoing gauge, relation (\ref{e:rec:TS_relation_2}).} By (\ref{e:rec:Weyl_full}), the left-hand side is $\frac{1}{8} \Delta^2 ( \mathcal{D}_0^- )^4 \Delta^2 ( \mathcal{D}_0^+ )^4 \bar\psi$, and, with $\overline{ \spr^{-4} \Psi_4^{(1)} } = \frac{1}{32} [ \mathcal{L}^{+}_{[4]} \psi - 12 \, m \, \partial_t\bar\psi ]$, the right-hand side is
+\[
+    \frac{1}{8} \left[ \mathcal{L}^{+}_{[4]} \mathcal{L}^{-}_{[4]} \, \bar\psi - 12 \, m \, \der{}{t} \, \mathcal{L}^{+}_{[4]} \psi \right] + \frac{3 m}{2} \, \der{}{t} \left[ \mathcal{L}^{+}_{[4]} \psi - 12 \, m \, \der{\bar\psi}{t} \right]
+    = \frac{1}{8} \left[ \mathcal{L}^{+}_{[4]} \mathcal{L}^{-}_{[4]} \, \bar\psi - 144 \, m^2 \, \dder{\bar\psi}{t} \right] .
+\]
+The two sides are equal by the complex conjugate of (\ref{e:rec:TS_PDE}).
+
+\emph{Outgoing gauge, relation (\ref{e:rec:TS_relation}).} By (\ref{e:rec:Weyl_ORG_full}), the two sides of (\ref{e:rec:TS_relation}) are
+\begin{align*}
+    \left( \mathcal{D}_0^+ \right) ^4 \left( \spr^{-4} \, \Psi_4^{(1)} \right) = \; & \frac{1}{128} \left( \mathcal{D}_0^+ \right) ^4 \Delta^2 \left( \mathcal{D}_0^- \right) ^4 \left[ \Delta^2 \bar\psi' \right] , \\
+    \frac{1}{4} \, \mathcal{L}^{-}_{[4]} \Psi_0^{(1)} - 3 \, m \, \der{}{t} \, \overline{\Psi_0^{(1)}} = \; & \frac{1}{128} \left[ \mathcal{L}^{-}_{[4]} \mathcal{L}^{+}_{[4]} \bar\psi' + 12 m \, \der{}{t} \mathcal{L}^{-}_{[4]} \psi' \right] - \frac{3 m}{32} \, \der{}{t} \left[ \mathcal{L}^{-}_{[4]} \psi' + 12 m \, \der{\bar\psi'}{t} \right] \\
+    = \; & \frac{1}{128} \left[ \mathcal{L}^{-}_{[4]} \mathcal{L}^{+}_{[4]} \, \bar\psi' - 144 \, m^2 \, \dder{\bar\psi'}{t} \right] .
+\end{align*}
+The two sides are equal by the complex conjugate of (\ref{e:rec:TS_PDE_2}).
+\end{proof}
+
+The relations (\ref{e:rec:TS_relation}) and (\ref{e:rec:TS_relation_2}) are images of each other under the reflection $\iota$. Both are invariant under the gauge transformations and trivially satisfied by the perturbations within the Kerr family, the scalars of which vanish.
+They therefore hold for every vacuum perturbation that differs by a pure gauge and a perturbation within the Kerr family from a perturbation generated by a Hertz potential of either gauge --- i.e., under the conditions discussed in Sec.~\ref{s:rec:completeness}, for all the well-behaved ones. For the modes, they are (\ref{e:rec:TS_modes_1}) and (\ref{e:rec:TS_modes_2}).
+
+Let us now describe the modes of the outgoing radiation gauge. We keep the notations of Property~\ref{p:rec:modes_real} for the modes of the Weyl scalars.
+
+\begin{tprop}{modes in the outgoing radiation gauge}{rec:modes_ORG}
+Let $\omega$, $\ell$, $\mm$, $S_{\pm 2}$, $\lbar$, $\mathfrak{D}$ and $\mathfrak{C}$ be as in Property~\ref{p:rec:modes_real}, and let $P_\star$ and $\tilde{P}_\star$ be two solutions of the first equation (\ref{e:teu:eqs_reduced}) --- the equation obeyed by the functions that are denoted by $P_{+2}$ in Chap.~\ref{s:teu} ---, i.e. two functions such that $\Delta^{-2} P_\star$ and $\Delta^{-2} \tilde{P}_\star$ are solutions of the radial equation for $s = 2$, with the separation constant $\lbar - 4$.
+(We do not write them $P_{+2}$ here, because $R_{+2}$ denotes the radial function of $\Psi_0^{(1)}$ and $\Delta^2 R_{+2}\neq P_\star$ in general.) Then
+\be \label{e:rec:psi_two_modes_ORG}
+    \psi' := \frac{1}{\Delta^2} \left[ \mathrm{e}^{-\mathrm{i}\omega t + \mathrm{i}\mm\ph} \, S_{+2}(\th) \, P_\star(r) + \overline{ \mathrm{e}^{-\mathrm{i}\omega t + \mathrm{i}\mm\ph} \, S_{-2}(\th) \, \tilde{P}_\star(r) } \right]
+\ee
+is a solution of $\mathcal{T}_2\psi' = 0$, and the Weyl scalars of the perturbation $\mathrm{Re} \, [ \mathscr{S}_4^\dagger ( \spr^{-4} \psi' ) ]$ are of the form (\ref{e:rec:Weyl_modes}), with the radial functions
+\be \label{e:rec:R_modes_ORG}
+    \encadre{ \begin{array}{ll}
+    \displaystyle \Delta^2 R_{+2} = \frac{\mathfrak{D}}{32} \, \tilde{P}_\star - \frac{3\mathrm{i} \, m\omega}{8} \, P_\star , & \qquad \displaystyle R_{-2} = \frac{1}{128} \, \Delta^2 \left( \mathcal{D}_0^- \right) ^4 \tilde{P}_\star , \\[2ex]
+    \displaystyle \Delta^2 R'_{+2} = \frac{\mathfrak{D}}{32} \, P_\star - \frac{3\mathrm{i} \, m\omega}{8} \, \tilde{P}_\star , & \qquad \displaystyle R'_{-2} = \frac{1}{128} \, \Delta^2 \left( \mathcal{D}_0^- \right) ^4 P_\star ,
+    \end{array} }
+\ee
+where $\mathcal{D}_0^-$ is the ordinary differential operator (\ref{e:teu:DL_modes}) for $(\omega,\mm)$. For $(\omega,\mm)\neq(0,0)$, the potential is recovered from either scalar by
+\be \label{e:rec:inversion_ORG}
+    \encadre{ \begin{array}{ll}
+    \displaystyle P_\star = \frac{32}{\mathfrak{C}} \, \Delta^2 \left( \mathfrak{D} \, R'_{+2} + 12\mathrm{i} \, m\omega \, R_{+2} \right) = \frac{128}{\mathfrak{C}} \, \Delta^2 \left( \mathcal{D}_0^+ \right) ^4 R'_{-2} , \\[2ex]
+    \displaystyle \tilde{P}_\star = \frac{32}{\mathfrak{C}} \, \Delta^2 \left( \mathfrak{D} \, R_{+2} + 12\mathrm{i} \, m\omega \, R'_{+2} \right) = \frac{128}{\mathfrak{C}} \, \Delta^2 \left( \mathcal{D}_0^+ \right) ^4 R_{-2} .
+    \end{array} }
+\ee
+\end{tprop}
+\begin{proof}
+For real $\omega$ and $\lbar$, the first equation (\ref{e:teu:eqs_reduced}) is the complex conjugate of the third one: $P := \overline{\tilde{P}_\star}$ and $\tilde{P} := \overline{P_\star}$ are solutions of the radial equation for $s = -2$. Let $\psi$ be the potential (\ref{e:rec:psi_two_modes}) built with them. Since $\iota^*$ changes $\mathrm{e}^{-\mathrm{i}\omega t + \mathrm{i}\mm\ph}$ into its complex conjugate,
+\[
+    \iota^*\psi = \overline{ \mathrm{e}^{-\mathrm{i}\omega t + \mathrm{i}\mm\ph} } \, S_{-2} \, \overline{\tilde{P}_\star} + \mathrm{e}^{-\mathrm{i}\omega t + \mathrm{i}\mm\ph} \, S_{+2} \, P_\star = \Delta^2 \, \psi' .
+\]
+By Property~\ref{p:rec:modes_real}, $\mathcal{T}_{-2}\psi = 0$, hence $\mathcal{T}_2\psi' = 0$ by (\ref{e:rec:refl_T}).
+Moreover, we are in the situation of the proof of Property~\ref{p:rec:Weyl_ORG}: by (\ref{e:rec:refl_Weyl}), if $\Psi_0^{\flat}$ and $\Psi_4^{\flat}$ denote the Weyl scalars of $\mathrm{Re} ( \mathscr{S}_0^\dagger\psi )$, given by (\ref{e:rec:Weyl_modes})-(\ref{e:rec:R_modes}) with radial functions that we denote by $R^{\flat}_{\pm 2}$ and $R'^{\flat}_{\pm 2}$, the Weyl scalars of $\mathrm{Re} \, [ \mathscr{S}_4^\dagger ( \spr^{-4} \psi' ) ]$ are
+\[
+    \Psi_0^{(1)} = \Delta^{-2} \; \iota^* \left( \spr^{-4} \, \Psi_4^{\flat} \right) , \qquad \spr^{-4} \, \Psi_4^{(1)} = \frac{\Delta^2}{16} \; \iota^* \Psi_0^{\flat} .
+\]
+Now $\iota^* [ \mathrm{e}^{-\mathrm{i}\omega t + \mathrm{i}\mm\ph} S R ] = \overline{ \mathrm{e}^{-\mathrm{i}\omega t + \mathrm{i}\mm\ph} S \bar{R} }$ and $\iota^* [ \overline{ \mathrm{e}^{-\mathrm{i}\omega t + \mathrm{i}\mm\ph} S R } ] = \mathrm{e}^{-\mathrm{i}\omega t + \mathrm{i}\mm\ph} S \bar{R}$ for a real function $S(\th)$. The two scalars are therefore of the form (\ref{e:rec:Weyl_modes}), with
+\[
+    R_{+2} = \Delta^{-2} \; \overline{R'^{\flat}_{-2}} , \qquad R'_{+2} = \Delta^{-2} \; \overline{R^{\flat}_{-2}} , \qquad R_{-2} = \frac{\Delta^2}{16} \; \overline{R'^{\flat}_{+2}} , \qquad R'_{-2} = \frac{\Delta^2}{16} \; \overline{R^{\flat}_{+2}} .
+\]
+By (\ref{e:rec:R_modes}),
+\[
+    \overline{R'^{\flat}_{-2}} = \frac{\mathfrak{D}}{32} \, \bar{P} - \frac{3\mathrm{i}m\omega}{8} \, \overline{\tilde{P}} = \frac{\mathfrak{D}}{32} \, \tilde{P}_\star - \frac{3\mathrm{i}m\omega}{8} \, P_\star , \qquad \overline{R^{\flat}_{-2}} = \frac{\mathfrak{D}}{32} \, P_\star - \frac{3\mathrm{i}m\omega}{8} \, \tilde{P}_\star ,
+\]
+and, the complex conjugate of the ordinary differential operator $\mathcal{D}_0^+$ being $\mathcal{D}_0^-$ for a real $\omega$, $\overline{R'^{\flat}_{+2}} = \frac{1}{8} ( \mathcal{D}_0^- )^4 \bar{P} = \frac{1}{8} ( \mathcal{D}_0^- )^4 \tilde{P}_\star$ and $\overline{R^{\flat}_{+2}} = \frac{1}{8} ( \mathcal{D}_0^- )^4 P_\star$. This is (\ref{e:rec:R_modes_ORG}).
+
+The two left-hand equations (\ref{e:rec:R_modes_ORG}) form a linear system for $( P_\star, \tilde{P}_\star )$, of determinant $( 3\mathrm{i}m\omega/8 )^2 - ( \mathfrak{D}/32 )^2 = - \mathfrak{C}/1024$; one checks as in the proof of Property~\ref{p:rec:modes_real} that
+\[
+    \mathfrak{D} \, \Delta^2 R'_{+2} + 12\mathrm{i}m\omega \, \Delta^2 R_{+2} = \frac{\mathfrak{D}^2 + 144 \, m^2\omega^2}{32} \, P_\star + \frac{- 12\mathrm{i}m\omega \, \mathfrak{D} + 12\mathrm{i}m\omega \, \mathfrak{D}}{32} \, \tilde{P}_\star = \frac{\mathfrak{C}}{32} \, P_\star ,
+\]
+and likewise for $\tilde{P}_\star$: these are the first equalities (\ref{e:rec:inversion_ORG}). The second ones follow from the second identity (\ref{e:teu:TS_radial}): $\Delta^2 ( \mathcal{D}_0^+ )^4 R'_{-2} = \frac{1}{128} \Delta^2 ( \mathcal{D}_0^+ )^4 \Delta^2 ( \mathcal{D}_0^- )^4 P_\star = ( \mathfrak{C}/128 ) \, P_\star$, and likewise for $\tilde{P}_\star$.
+\end{proof}
+
+As in the ingoing radiation gauge, the case $\omega = \mm = 0$ is special: the two terms of (\ref{e:rec:psi_two_modes_ORG}) then have the same dependence on $(t,\ph)$, and the four radial functions, hence $P_\star$ and $\tilde{P}_\star$, are not separately determined by the scalars; the relations (\ref{e:rec:inversion_ORG}) still hold between the functions (\ref{e:rec:R_modes_ORG}) and $P_\star$, $\tilde{P}_\star$.
+Let us comment on these results.
+\begin{itemize}
+\item \emph{The two gauges side by side.} The formulas (\ref{e:rec:Weyl_full}) and (\ref{e:rec:Weyl_ORG_full}) are summarized in the following table.
+\begin{center}
+{\renewcommand{\arraystretch}{2.4}
+\begin{tabular}{lll}
+\hline
+ & ingoing radiation gauge (\ref{e:rec:IRG}) & outgoing radiation gauge (\ref{e:rec:ORG}) \\
+\hline
+potential & $\psi$, with $\mathcal{T}_{-2}\psi = 0$ & $\spr^{-4} \psi'$, with $\mathcal{T}_2\psi' = 0$ \\
+$\Psi_0^{(1)}$ & $\displaystyle \frac{1}{8} \, ( \mathcal{D}_0^+ )^4 \, \bar\psi$ & $\displaystyle \frac{1}{32} \left[ \mathcal{L}_{-1}^+ \mathcal{L}_0^+ \mathcal{L}_1^+ \mathcal{L}_2^+ \, \bar\psi' + 12 \, m \, \partial_t\psi' \right]$ \\
+$\spr^{-4} \, \Psi_4^{(1)}$ & $\displaystyle \frac{1}{32} \left[ \mathcal{L}_{-1}^- \mathcal{L}_0^- \mathcal{L}_1^- \mathcal{L}_2^- \, \bar\psi - 12 \, m \, \partial_t\psi \right]$ & $\displaystyle \frac{1}{128} \, \Delta^2 ( \mathcal{D}_0^- )^4 \left[ \Delta^2 \, \bar\psi' \right]$ \\[1.5ex]
+\hline
+\end{tabular}}
+\end{center}
+In each gauge, the scalar built on the null vector to which the perturbation is orthogonal ($\Psi_0^{(1)}$ for $\wl$, $\Psi_4^{(1)}$ for $\w{k}$) is a fourth derivative of the conjugate potential along that vector --- up to rescalings by powers of $\Delta$ and $\rho^2$ for $\w{k}$, since $\mathcal{D}_0^-$ is the derivative along $- ( 2\rho^2/\Delta ) \, \w{k}$ ---, and the other scalar is the sum of a fourth angular derivative of the conjugate potential and of the derivative of the potential along the Killing vector $\wpar_t$, multiplied by the mass.
+\item \emph{Which inversion is algebraic.} For the modes, the recovery of the potential of the outgoing radiation gauge from $\Psi_0^{(1)}$ is algebraic [first equalities (\ref{e:rec:inversion_ORG})], and its recovery from $\Psi_4^{(1)}$ requires four radial derivatives; for the ingoing radiation gauge, it is the opposite [formulas (\ref{e:rec:inversion_Psi4}) and (\ref{e:rec:inversion_mode})].
+One may thus choose the gauge according to the scalar that is known, or the scalar to be computed according to the gauge that is wanted.
+\item \emph{One perturbation, two potentials.} Let $R_{\pm 2}$, $R'_{\pm 2}$ be the radial functions (\ref{e:rec:R_modes}) of the perturbation generated by a potential (\ref{e:rec:psi_two_modes}) of the ingoing radiation gauge.
+Inserted in the right-hand sides of (\ref{e:rec:inversion_ORG}), they define two functions $P_\star$ and $\tilde{P}_\star$ --- the two expressions of each of them agree, by (\ref{e:rec:TS_modes_1}) ---, which are solutions of the first equation (\ref{e:teu:eqs_reduced}), by point~1 of Property~\ref{p:teu:TS_radial}, since $R_{-2}$ and $R'_{-2}$ are solutions of the radial equation for $s = -2$.
+The potential (\ref{e:rec:psi_two_modes_ORG}) of the outgoing radiation gauge built with them generates a perturbation with the same Weyl scalars: its functions (\ref{e:rec:R_modes_ORG}) are $\frac{1}{128} \Delta^2 ( \mathcal{D}_0^- )^4 \tilde{P}_\star = \mathfrak{C}^{-1} \Delta^2 ( \mathcal{D}_0^- )^4 \Delta^2 ( \mathcal{D}_0^+ )^4 R_{-2} = R_{-2}$, by the first identity (\ref{e:teu:TS_radial}), likewise for $R'_{-2}$,
+and $( \mathfrak{D}/32 ) \tilde{P}_\star - ( 3\mathrm{i}m\omega/8 ) P_\star = \mathfrak{C}^{-1} \Delta^2 \, [ \mathfrak{D}^2 + 144 \, m^2\omega^2 ] \, R_{+2} = \Delta^2 R_{+2}$, likewise for $R'_{+2}$. In terms of the functions $P$ and $\tilde{P}$ of (\ref{e:rec:psi_two_modes}),
+\be \label{e:rec:two_potentials}
+    P_\star = \frac{4}{\mathfrak{C}} \, \Delta^2 \left( \mathcal{D}_0^+ \right) ^4 \left[ \mathfrak{D} \, P + 12\mathrm{i} \, m\omega \, \tilde{P} \right] , \qquad \tilde{P}_\star = \frac{4}{\mathfrak{C}} \, \Delta^2 \left( \mathcal{D}_0^+ \right) ^4 \left[ \mathfrak{D} \, \tilde{P} + 12\mathrm{i} \, m\omega \, P \right] .
+\ee
+The two metric perturbations are in general different tensor fields --- one is orthogonal to $\wl$, the other one to $\w{k}$ ---, with the same Weyl scalars $\Psi_0^{(1)}$ and $\Psi_4^{(1)}$. When both are well-behaved in the sense of Sec.~\ref{s:rec:completeness}, they differ by a gauge transformation and a perturbation within the Kerr family, by Wald's theorem of 1973 (Sec.~\ref{s:teu:invariance}); we do not compute the gauge vector here.
+\item \emph{Parity and the complex Starobinsky constants.} For $\tilde{P}_\star = \pm P_\star$, (\ref{e:rec:R_modes_ORG}) gives $R'_{+2} = \pm R_{+2}$, $R'_{-2} = \pm R_{-2}$,
+\[
+    \Delta^2 R_{+2} = \pm \frac{1}{32} \, \overline{\mathcal{C}_\pm} \, P_\star \qand R_{-2} = \pm \frac{1}{128} \, \Delta^2 ( \mathcal{D}_0^- )^4 P_\star ,
+\]
+whence $\Delta^2 ( \mathcal{D}_0^- )^4 [ \Delta^2 R_{+2} ] = 4 \, \overline{\mathcal{C}_\pm} \, R_{-2}$: we recover the second relation (\ref{e:rec:Starobinsky_complex}), as it must be, since the Weyl scalars do not depend on the gauge.
+The condition $\tilde{P}_\star = \pm P_\star$ corresponds to $\tilde{P} = \pm P$ in (\ref{e:rec:two_potentials}).
+\item \emph{Comparison with the literature.} In the article of Keidl et al. \cite{KeidlSFKP10} quoted in Sec.~\ref{s:rec:linear_term}, the formulas of the outgoing radiation gauge are $\psi_0 = \frac{1}{8} \, [ \mathcal{L}^4 \bar\Psi + 12 M \, \partial_t\Psi ]$ and $\varrho^{-4} \psi_4 = \frac{1}{32} \, \Delta^2 \tilde{\w{D}}^4 \Delta^2 \bar\Psi$,
+where $\mathcal{L} := \eth - \mathrm{i}a\sin\th \, \partial_t$ acts on a quantity of spin weight $s$ as $- \mathcal{L}_{-s}^+$, so that $\mathcal{L}^4 = \mathcal{L}_{-1}^+ \mathcal{L}_0^+ \mathcal{L}_1^+ \mathcal{L}_2^+$ on a quantity of spin weight $-2$, and $\tilde{\w{D}} = - ( r^2 + a^2 ) \Delta^{-1} \partial_t + \partial_r - a \Delta^{-1} \partial_\ph = \mathcal{D}_0^-$ (arXiv version of the article; we refer to this explicit expression of $\tilde{\w{D}}$).
+They are exactly (\ref{e:rec:Weyl_ORG_full}) for $\Psi = \psi'/4$, the same factor as for the ingoing radiation gauge. The algebraic inversion formula given there for the modes, with the factor $8/( \mathfrak{D}^2 + 144 M^2\omega^2 )$ and a combination of the mode of $\psi_0$ and of the complex conjugate of its mode $(-\omega,-\mm)$ with the coefficients $12\mathrm{i}M\omega$ and $\mathfrak{D}$ (and a sign $(-1)^\mm$ that depends on the convention for the angular functions), has the structure of the first equalities (\ref{e:rec:inversion_ORG}), in which $32/\mathfrak{C}$ becomes $8/\mathfrak{C}$ for $\Psi = \psi'/4$.
+\item \emph{What is not addressed here.} The behaviour of the reconstructed perturbations at the horizon, at infinity and on the axis depends on the gauge and on the radial functions; it will be examined in the sections devoted to the sources and to the geometry of the perturbed horizon (Secs.~\fwdref{s:rec:cures}{10.7$^\ast$} and \fwdref{s:rec:horizon}{10.9$^\ast$}).
+\end{itemize}
+
+\subsection{Numerical verification on regular modes} \label{s:rec:numerical_modes}
+
+The formulas of this section were established by hand --- apart from the Teukolsky-Starobinsky identities of Chap.~\ref{s:teu}, which rest on the computer-assisted Property~\ref{p:teu:TT} ---, and their steps were checked on local solutions of the radial and angular equations (Sec.~\ref{s:rec:computer}).
+It is worth testing them from end to end on the modes that are actually used --- the regular spheroidal harmonics and the radial functions $R^{\rm in}$ and $R^{\rm up}$ ---, starting from the components of the metric perturbation in Boyer-Lindquist coordinates and ending with the Weyl scalars computed from the linearized Riemann tensor, without using the tetrad forms of Sec.~\ref{s:rec:P_tetrad}.
+Such a test involves what the local solutions cannot see: the sign of the constant $\mathfrak{D}$ and the relation (\ref{e:teu:sym_S}) between the harmonics of spin weights $2$ and $-2$. It is performed by the script \texttt{rec\_check8.py}, as follows (with $m = 1$ and $40$ significant digits).
+
+\paragraph{Angular functions.} For $a\neq 0$, the eigenvalue ${}_{2}A_{\ell\mm}(a\omega)$ is computed by Leaver's continued fraction (Property~\ref{p:teu:Leaver_angular}), and ${}_{-2}A_{\ell\mm}$ independently; for $a = 0$, they are $(\ell-s)(\ell+s+1)$. With $x = \cos\th$, the regular solution is sought in the form $S = (1-x)^{k_+} (1+x)^{k_-} F(x)$, where $k_\pm = |\mm\pm s|/2$ [Eq.~(\ref{e:teu:def_kpm})]; by (\ref{e:teu:angular_x}), $F$ obeys
+\be \label{e:rec:F_angular}
+    \begin{array}{l}
+    \displaystyle ( 1 - x^2 ) \, \dderd{F}{x} + \left[ 2 ( k_- - k_+ ) - 2 ( \ell_{\rm min} + 1 ) \, x \right] \derd{F}{x} \\[2ex]
+    \displaystyle \qquad\qquad + \left[ c^2 x^2 - 2cs \, x + s + s^2 + A - \ell_{\rm min} ( \ell_{\rm min} + 1 ) \right] F = 0 ,
+    \end{array}
+\ee
+with $c = a\omega$ and $\ell_{\rm min} = k_+ + k_-$ [the singular terms cancel because $4k_\pm^2 = ( \mm\pm s )^2$]. The function $F$ is expanded in powers of $1 - x$ (solution regular at $\th = 0$) and in powers of $1 + x$ (solution regular at $\th = \pi$); the two solutions are proportional iff $A$ is an eigenvalue, which is checked on their logarithmic derivatives at $x = 0$.
+The function is then normalized by (\ref{e:teu:normalization_S}); this defines $S_{+2}$ up to a global sign, which drops out of all the formulas of this section, and we \emph{define} $S_{-2}(\th) := (-1)^{\ell+\mm} S_{+2}(\pi-\th)$, in accordance with (\ref{e:teu:sym_S}).
+
+\paragraph{Radial functions.} The functions $R^{\rm in}$ and $R^{\rm up}$ of spin weight $-2$ [Eqs.~(\ref{e:teu:R_in}) and (\ref{e:teu:R_up})] are computed as in the scripts of Chap.~\ref{s:teu}: Frobenius series at the horizon for the first one, asymptotic series at $r = 90/|\omega|$ for the second one, and analytic continuation by Taylor series up to the point of evaluation.
+
+\paragraph{Metric perturbation and curvature.} At a point $( r_0, \th_0 )$, the Taylor coefficients of the radial and angular functions are obtained from their values and first derivatives by the recurrence relations of the differential equations.
+All the fields --- the Kerr metric, the Christoffel symbols, the tetrad, the potential and the components (\ref{e:rec:IRG_Kerr}) or (\ref{e:rec:ORG_Kerr}) --- are then handled as truncated power series in $( r - r_0, \th - \th_0 )$, the derivatives with respect to $t$ and $\ph$ acting on the exponentials.
+For a complex tensor $\w{t}$ proportional to $\mathrm{e}^{-\mathrm{i}\omega t + \mathrm{i}\mm\ph}$ or to its complex conjugate, the script builds the ten components $t_{\alpha\beta}$, then
+\[
+    \delta\Gamma_{\alpha\beta\gamma} = \frac{1}{2} \left( \nabla_\beta t_{\alpha\gamma} + \nabla_\gamma t_{\alpha\beta} - \nabla_\alpha t_{\beta\gamma} \right) , \qquad g_{\alpha\lambda} \, \delta R^\lambda_{\ \, \beta\gamma\delta} = \nabla_\gamma \delta\Gamma_{\alpha\beta\delta} - \nabla_\delta \delta\Gamma_{\alpha\beta\gamma} ,
+\]
+the linearized Ricci tensor and the contractions with the tetrad vectors. For the real perturbation $\w{h} = \mathrm{Re} ( \w{t}_1 + \w{t}_2 )$, where $\w{t}_1$ is proportional to $\mathrm{e}^{-\mathrm{i}\omega t + \mathrm{i}\mm\ph}$ and $\w{t}_2$ to its complex conjugate, the part of $\Psi_4^{(1)}$ proportional to $\mathrm{e}^{-\mathrm{i}\omega t + \mathrm{i}\mm\ph}$ is
+\[
+    \frac{1}{2} \left[ \delta\mathrm{\bf Riem}[\w{t}_1] ( \w{k}, \bar{\w{m}}, \w{k}, \bar{\w{m}} ) + \overline{ \delta\mathrm{\bf Riem}[\w{t}_2] ( \w{k}, \w{m}, \w{k}, \w{m} ) } \right] ,
+\]
+the part proportional to the complex conjugate exponential being obtained by exchanging $\w{t}_1$ and $\w{t}_2$; likewise for $\Psi_0^{(1)}$ with $( \wl, \w{m} )$ and $( \wl, \bar{\w{m}} )$.
+
+\paragraph{Tests.} For each set of parameters, the script performs the following six tests.
+\begin{enumerate}
+\item \emph{Angular identities.} ${}_{-2}A_{\ell\mm} = {}_{2}A_{\ell\mm} + 4$; for $a\neq 0$, the function $S_{+2}(\pi-\th)$ is proportional to the solution of the equation of spin weight $-2$ given by Leaver's series (\ref{e:teu:Leaver_series}) with the eigenvalue ${}_{-2}A_{\ell\mm}$, a computation independent of the Frobenius series used for $S_{+2}$ (comparison of the logarithmic derivatives at $\th_0$ and of the ratios of the values at two points located on either side of the equatorial plane); and $\mathcal{L}_{-1}^- \mathcal{L}_0^- \mathcal{L}_1^- \mathcal{L}_2^- S_{+2} = \mathfrak{D} \, S_{-2}$, $\mathcal{L}_{-1}^+ \mathcal{L}_0^+ \mathcal{L}_1^+ \mathcal{L}_2^+ S_{-2} = \mathfrak{D} \, S_{+2}$ with $\mathfrak{D} > 0$ (Property~\ref{p:teu:TS_angular}).
+For $\ell + \mm$ odd, the sign $(-1)^{\ell+\mm}$ of the definition of $S_{-2}$ is thus tested: with the opposite sign, the identities would hold with $- \mathfrak{D}$.
+\item \emph{Ingoing radiation gauge.} For the potential (\ref{e:rec:psi_two_modes}) with $P = R^{\rm in}$ and $\tilde{P} = R^{\rm up}$, the linearized Ricci tensor of $\mathrm{Re} ( \mathscr{S}_0^\dagger\psi )$ vanishes, and the four amplitudes of $\Psi_0^{(1)}$ and $\Psi_4^{(1)}$ are those of (\ref{e:rec:Weyl_modes})-(\ref{e:rec:R_modes}).
+\item \emph{Outgoing radiation gauge.} The same for the potential (\ref{e:rec:psi_two_modes_ORG}) with $P_\star = \overline{R^{\rm up}}$ and $\tilde{P}_\star = \overline{R^{\rm in}}$, and the functions (\ref{e:rec:R_modes_ORG}).
+\item \emph{Reconstruction from one mode of $\Psi_4^{(1)}$.} One prescribes $\spr^{-4} \Psi_4^{(1)} = \mathrm{e}^{-\mathrm{i}\omega t + \mathrm{i}\mm\ph} S_{-2} R^{\rm up}$, i.e. $R_{-2} = R^{\rm up}$ and $R'_{-2} = 0$: a wave which is outgoing at infinity, of the type emitted by a source in the region exterior to it (the function $R^{\rm up}$ also contains a wave coming out of the past horizon).
+The potential of the ingoing radiation gauge is given by (\ref{e:rec:inversion_Psi4}), $P = - ( 384 \, \mathrm{i} m\omega/\mathfrak{C} ) \, R^{\rm up}$ and $\tilde{P} = ( 32 \, \mathfrak{D}/\mathfrak{C} ) \, R^{\rm up}$, and that of the outgoing radiation gauge by (\ref{e:rec:inversion_ORG}), $P_\star = 0$ and $\tilde{P}_\star = ( 128/\mathfrak{C} ) \, \Delta^2 ( \mathcal{D}_0^+ )^4 R^{\rm up}$.
+For both metric perturbations, $\Psi_4^{(1)}$ computed from the Riemann tensor is the prescribed mode, without any component along the complex conjugate exponential, and $\Psi_0^{(1)}$ has the two components predicted by (\ref{e:rec:TS_modes_1}), $R_{+2} = ( 4 \, \mathfrak{D}/\mathfrak{C} ) \, ( \mathcal{D}_0^+ )^4 R^{\rm up}$ and $R'_{+2} = - ( 48 \, \mathrm{i} m\omega/\mathfrak{C} ) \, ( \mathcal{D}_0^+ )^4 R^{\rm up}$.
+\item \emph{Parity.} For $\tilde{P} = \pm P$ with $P = R^{\rm in}$, the ten components of $\mathrm{Re} ( \mathscr{S}_0^\dagger\psi )$ at $( r_0, \pi - \th_0 )$ are compared with those at $( r_0, \th_0 )$: the reflection with respect to the equatorial plane maps the perturbation to $\pm (-1)^{\ell+\mm}$ times itself, as stated in Sec.~\ref{s:rec:TS_relation}.
+\item \emph{One perturbation, two potentials.} For the potential of the second test, the functions (\ref{e:rec:two_potentials}) are computed, and the perturbation of the outgoing radiation gauge that they generate has the same four amplitudes of $\Psi_0^{(1)}$ and $\Psi_4^{(1)}$ as the perturbation of the ingoing radiation gauge, both being computed from the Riemann tensors.
+\end{enumerate}
+
+\paragraph{Results.} Six sets of parameters $( a/m, m\omega, \ell, \mm )$ have been used, each at one point:
+\[
+    \begin{array}{lll}
+    ( 0.7, \; 0.4, \; 2, \; 2 ) , & \quad ( 0.9, \; -0.3, \; 3, \; 1 ) , & \quad ( 0.5, \; 0.8, \; 2, \; -1 ) , \\
+    ( 0, \; 0.5, \; 2, \; 2 ) , & \quad ( 0.95, \; 0.45, \; 4, \; 3 ) , & \quad ( 0.6, \; 0.25, \; 2, \; 0 ) ;
+    \end{array}
+\]
+they include a negative frequency, the Schwarzschild black hole, a rapidly rotating one, and the two parities of $\ell + \mm$.
+In all cases, the linearized Ricci tensor vanishes to better than $10^{-37}$ relative to the linearized Riemann tensor, and all the predicted amplitudes are reproduced with relative differences below $10^{-34}$.
+Table~\ref{t:rec:numerical_modes} gives the numbers of the fourth test for the first set. For this set, $\mm\Omega_{\Hor} = a/( m r_+ ) \simeq 0.408 \, m^{-1}$: the frequency $\omega = 0.4 \, m^{-1}$ lies in the superradiant range $0 < \omega < \mm\Omega_{\Hor}$ (Chap.~\ref{s:sup}), close to its upper end, which is excluded from the definition of $R^{\rm in}$ and $R^{\rm up}$.
+
+\begin{table}[ht]
+\begin{center}
+{\small
+\begin{tabular}{ll}
+\hline
+${}_{2}A_{22}(0.28)$ & $-0.805\,594\,252\,715$ \\
+$\lbar$ & $\phantom{-}2.152\,805\,747\,285$ \\
+$\mathfrak{D}$ & $\phantom{-}16.388\,267\,369\,97$ \\
+$\mathfrak{C}$ & $\phantom{-}291.615\,307\,389\,5$ \\
+$S_{+2}(\th_0)$ & $\phantom{-}0.094\,944\,414\,822$ \\
+$S_{-2}(\th_0)$ & $\phantom{-}0.798\,930\,493\,813$ \\
+$R^{\rm up}(r_0)$ & $-14.624\,227\,202\,8 - 0.415\,436\,536\,424 \, \mathrm{i}$ \\
+\hline
+$\Psi_4^{(1)}$, prescribed & $-0.088\,660\,137\,165 - 0.038\,754\,764\,912 \, \mathrm{i}$ \\
+$\Psi_4^{(1)}$, computed (both gauges) & $-0.088\,660\,137\,165 - 0.038\,754\,764\,912 \, \mathrm{i}$ \\
+$\Psi_4^{(1)}$, conjugate component, relative & $< 10^{-40}$ \\
+\hline
+$\Psi_0^{(1)}$, predicted & $-0.010\,149\,733\,223 + 0.096\,456\,471\,200 \, \mathrm{i}$ \\
+$\Psi_0^{(1)}$, computed (both gauges) & $-0.010\,149\,733\,223 + 0.096\,456\,471\,200 \, \mathrm{i}$ \\
+$\Psi_0^{(1)}$, conjugate component, predicted & $\phantom{-}0.237\,727\,345\,923 - 0.025\,015\,109\,001 \, \mathrm{i}$ \\
+$\Psi_0^{(1)}$, conjugate component, computed (both gauges) & $\phantom{-}0.237\,727\,345\,923 - 0.025\,015\,109\,001 \, \mathrm{i}$ \\
+\hline
+\end{tabular}}
+\end{center}
+\caption[]{\label{t:rec:numerical_modes} \footnotesize
+Reconstruction of a metric perturbation from one mode of $\Psi_4^{(1)}$, for $a = 0.7 \, m$, $m\omega = 0.4$, $\ell = \mm = 2$, at the point $r_0 = 3.3 \, m$, $\th_0 = 1.1$ (with $m = 1$). For each scalar, the first lines give the coefficient of $\mathrm{e}^{-\mathrm{i}\omega t + \mathrm{i}\mm\ph}$ and the ``conjugate component'' is the coefficient of the complex conjugate exponential; ``computed'' means computed from the linearized Riemann tensor of the reconstructed metric perturbation.
+The radial function is $R^{\rm up}$, normalized as in (\ref{e:teu:R_up}), and the global sign of $S_{+2}$ is the one for which it is positive near $\th = 0$. The numbers are rounded (eleven to thirteen significant digits); the script works with forty and the agreement holds to $10^{-36}$.}
+\end{table}
+
+Note that, at this point, the component of $\Psi_0^{(1)}$ along the complex conjugate exponential, which exists only because of the term in $m\omega$ of (\ref{e:rec:TS_modes_1}), is larger than the component along the exponential itself: although $| R'_{+2}/R_{+2} | = 12 \, m\omega/\mathfrak{D} \simeq 0.29$, the angular functions favour it [$S_{-2}(\th_0)/S_{+2}(\th_0) \simeq 8.4$].
+These tests confirm on the regular modes, and independently of the tetrad forms of $\mathscr{P}_0$ and $\mathscr{P}_4$, the formulas (\ref{e:rec:Weyl_full}) and (\ref{e:rec:Weyl_ORG_full}), the mode formulas (\ref{e:rec:R_modes}) and (\ref{e:rec:R_modes_ORG}), the inversions (\ref{e:rec:inversion_Psi4}) and (\ref{e:rec:inversion_ORG}) and the correspondence (\ref{e:rec:two_potentials}).
+They say nothing on the global properties of the reconstructed perturbations (regularity on the axis and at the horizon, asymptotic behaviour, convergence of the sums over the modes), nor on the gauge transformation that relates the two reconstructions.
+
+It remains, for this section, to compare these reconstructions, for the Schwarzschild black hole, with that of Chap.~\ref{s:psc} and to complete the discussion of Sec.~\ref{s:rec:completeness} in that case; this will be done in the fourth part (in preparation).
 
 \begin{notation}
 In this section, $\mathsf{a}$, $\mathsf{b}$ are scalar fields and $\mathsf{E}( \mathsf{a}, \mathsf{b} )$ the function (\ref{e:rec:commutator_E}); $c = \bar\spr + \varepsilon - \bar\varepsilon$ and $d = \bar\alpha + \beta - \bar\pi$ (in the proof of Lemma~\ref{p:rec:commutator_gen} only); $p$, $p'$, $q$, $\tilde{q}$ are the weights of (\ref{e:rec:commutator_gen});
@@ -3630,7 +3990,10 @@ $\mathsf{A}_1$, $\mathsf{A}_2$, $\mathsf{C}_1$, $\mathsf{C}_2$, $\mathsf{M}$ are
 $\w{t} = \mathscr{S}_0^\dagger\psi$ is the complex tensor generated by a potential, $t_{kk}$, $t_{\bar{m}\bar{m}}$, $t_{k\bar{m}}$ its components (\ref{e:rec:IRG_Kerr}) and $\bar{\w{t}}$ its complex conjugate; $X$ is a radial function for $s = 2$ (not the Sasaki-Nakamura function of Sec.~\ref{s:rec:SN_source}) and $\Psi$ a given mode of $\Psi_0^{(1)}$; $\Gamma$ and $\mathfrak{C}$ are the constants (\ref{e:teu:def_Gamma}) and (\ref{e:teu:Starobinsky_C}); in (\ref{e:rec:conjugation_zeta}), $p$ and $q$ are integers unrelated to the weights;
 $(\omega',\mm') = (-\omega,-\mm)$ in the proof of Lemma~\ref{p:rec:conj_mode}. In the proof of Property~\ref{p:rec:linear_term} only: $\mathcal{D} = \mathcal{D}_0^+$, $\mathcal{A}_n = \Delta \mathcal{D}_n^-$, $\mathcal{L}_n = \mathcal{L}_n^+$, $\tilde{\mathcal{L}}_n = \mathcal{L}_n^-$, $\mathsf{s} = \mathrm{i}a\sin\th$, $\mathsf{x} = \mathrm{i}a\cos\th$, $\mathsf{F} = \zeta/\bar\zeta$, $\mathsf{q} = 2a^2\sin\th\cos\th$, $\mathsf{E}_r$, $\mathsf{E}_\th$, $\mathsf{W} = - \mathcal{T}_{-2}$, $N_r$, $N_\th$, $\mathcal{N}$, $G_1$, $G_2$, the operators $\mathsf{c}_r$, $\mathsf{c}_\th$, $\mathsf{c}_1$, $\mathsf{c}_2$, the functions $\gamma_1$, $\gamma_2$ and the remainder $\mathfrak{R}$.
 In Sec.~\ref{s:rec:TS_relation}, $S_{\pm 2}$ are the spheroidal harmonics ${}_{\pm 2}S_{\ell\mm}^{a\omega}$, $\lbar$ is the constant (\ref{e:teu:def_lbar}) and $\mathfrak{D}$ the angular Starobinsky constant (\ref{e:teu:Starobinsky_D}); $P$ and $\tilde{P}$ are radial functions for $s = -2$, $R_{\pm 2}$ and $R'_{\pm 2}$ the radial functions of the modes of the Weyl scalars (the prime is not a derivative);
-$\mathcal{C}_\pm$ are the complex Starobinsky constants (\ref{e:rec:Starobinsky_complex}); $\iota$ is the reflection $\th\mapsto\pi-\th$, $\chi = \overline{\psi\circ\iota}$, $t_{kk}[\psi]$, \ldots{} denote the components (\ref{e:rec:IRG_Kerr}) as functionals of the potential, and $\varsigma = \pm 1$ is a sign (unrelated to the form $\w{\varsigma}$ of Sec.~\ref{s:rec:Kerr_family}). As in Chap.~\ref{s:teu}, $\mathcal{D}_n^\pm$ and $\mathcal{L}_n^\pm$ denote both the partial differential operators (\ref{e:teu:def_DL}) and, on modes, the ordinary differential operators (\ref{e:teu:DL_modes}).
+$\mathcal{C}_\pm$ are the complex Starobinsky constants (\ref{e:rec:Starobinsky_complex}); $\iota_{\rm eq}$ is the reflection $\th\mapsto\pi-\th$, $\chi = \overline{\psi\circ\iota_{\rm eq}}$, $t_{kk}[\psi]$, \ldots{} denote the components (\ref{e:rec:IRG_Kerr}) as functionals of the potential, and $\varsigma = \pm 1$ is a sign (unrelated to the form $\w{\varsigma}$ of Sec.~\ref{s:rec:Kerr_family}).
+In Secs.~\ref{s:rec:ORG_Weyl} and \ref{s:rec:numerical_modes}: $\iota$ is the reflection $(t,\ph)\mapsto(-t,-\ph)$ of Property~\ref{p:rec:reciprocity}; $U$ is an open set; $\psi'$ is the function, solution of the Teukolsky equation of spin weight $2$, such that $\spr^{-4}\psi'$ is the potential of the outgoing radiation gauge, and $\w{t}' = \mathscr{S}_4^\dagger ( \spr^{-4}\psi' )$ (the primes are not derivatives);
+$P_\star$ and $\tilde{P}_\star$ are solutions of the first equation (\ref{e:teu:eqs_reduced}), which describe the potential of the outgoing radiation gauge (they are not the functions $\Delta^2 R_{+2}$ and $\Delta^2 R'_{+2}$); $\mathcal{L}^\pm_{[4]}$ are the products of four angular operators of the proof of Property~\ref{p:rec:TS_relation_2}; $\mathsf{O}_r$, $\mathsf{O}_\th$, $\Pi_r$, $\Pi_\th$ are the operators and polynomials of the proof of Lemma~\ref{p:rec:TS_PDE}, in which $X$ is the variable of the polynomials (not the radial function of Sec.~\ref{s:rec:inversion_modes}) and $\mathsf{P}$, $\mathsf{T}$, $\tilde{\mathsf{T}}$, $\tilde{\mathsf{O}}$ are the function and the operators (\ref{e:teu:def_abstract}) for the dictionary (\ref{e:teu:dict_angular}); the superscript $\flat$ marks the radial functions and the Weyl scalars of the perturbation in the ingoing radiation gauge used in the proof of Property~\ref{p:rec:modes_ORG}; $\Psi$, $\mathcal{L}$, $\tilde{\w{D}}$, $M$, $\psi_0$, $\psi_4$ and $\varrho$ are the notations of \cite{KeidlSFKP10} in the two comparisons with that article;
+$F$ is the function (\ref{e:rec:F_angular}), $x = \cos\th$, $c = a\omega$, $k_\pm$ and $\ell_{\rm min}$ are the numbers (\ref{e:teu:def_kpm}); $\w{t}_1$, $\w{t}_2$ are complex tensors of given dependence on $(t,\ph)$; $R^{\rm in}$ and $R^{\rm up}$ are the radial functions (\ref{e:teu:R_in})-(\ref{e:teu:R_up}) for $s = -2$. As in Chap.~\ref{s:teu}, $\mathcal{D}_n^\pm$ and $\mathcal{L}_n^\pm$ denote both the partial differential operators (\ref{e:teu:def_DL}) and, on modes, the ordinary differential operators (\ref{e:teu:DL_modes}).
 \end{notation}
 
 \section{Computer algebra checks} \label{s:rec:computer}
@@ -3777,3 +4140,22 @@ of respective dependences $\mathrm{e}^{-\mathrm{i}\omega t + \mathrm{i}\mm\ph}$ 
 \end{itemize}
 The limitations are the following. One value of $a$ and of $(\omega,\mm,\lbar)$ only. The radial and angular solutions are local ones, for a separation constant that is not an eigenvalue: the relations tested are those that hold for all the solutions of the differential equations, and nothing is tested about the regular spheroidal harmonics, their normalization and the sign of $\mathfrak{D}$ (Property~\ref{p:teu:TS_angular}), nor about the symmetry (\ref{e:teu:sym_S}),
 so that the statements on the parity of the perturbations, in the comments of Sec.~\ref{s:rec:TS_relation}, are not tested by the script. The comparison of (\ref{e:rec:Weyl_full}) with the literature is limited to the two formulas of \cite{KeidlSFKP10} quoted in Sec.~\ref{s:rec:linear_term}.
+
+\paragraph{Section~\ref{s:rec:inversion} (third part).} The script \texttt{rec\_check8.py} (mpmath; one to two minutes) is the one described in Sec.~\ref{s:rec:numerical_modes}. It relies on three modules: \texttt{kerr\_series.py}, written for this section, which implements the truncated power series in $( r - r_0, \th - \th_0 )$, the Kerr metric, the Kinnersley tetrad, the operators $\mathcal{D}_n^\pm$ and $\mathcal{L}_n^\pm$, the reduced forms (\ref{e:rec:IRG_Kerr}), (\ref{e:rec:ORG_Kerr}), (\ref{e:rec:P_Kerr}) and the linearized Riemann tensor in Boyer-Lindquist coordinates;
+\texttt{kerr\_qnm.py} (Chap.~\ref{s:rin}) for the angular eigenvalue; and \texttt{teu\_radial.py} (Chap.~\ref{s:teu}) for the functions $R^{\rm in}$ and $R^{\rm up}$. All the comparisons are made with $40$ digits.
+\begin{itemize}
+\item \emph{The series engine} (generic series, $a = 0.7 \, m$): the scalar products of the tetrad vectors; for a perturbation with ten unrelated components, the components $(\wl,\w{m},\wl,\w{m})$ and $(\w{k},\bar{\w{m}},\w{k},\bar{\w{m}})$ of the linearized Riemann tensor computed in coordinates agree with the reduced forms (\ref{e:rec:P0_Kerr}) and (\ref{e:rec:P4_Kerr}) to $10^{-40}$
+[this is a second test of these forms, independent of the symbolic one of \texttt{rec\_check6.py}; the component $(\w{k},\w{m},\w{k},\w{m})$ gives a discrepancy of $89\,\%$]; the Teukolsky operator (\ref{e:teu:def_T}) agrees with its reduced forms for $s = \pm 2$.
+\item \emph{Lemma~\ref{p:rec:reflection}} on generic series: (\ref{e:rec:refl_T}) (with $\Delta^{-1}$ instead of $\Delta^{-2}$: $19\,\%$); (\ref{e:rec:refl_S}) on the three tetrad components and on the ten coordinate components, for which $\iota^*$ reverses the sign of the components with exactly one index $t$ or $\ph$ (wrong sign of the component along $(\wl,\w{m})$: $100\,\%$); the two relations (\ref{e:rec:refl_P}), on the reduced forms.
+\item \emph{Property~\ref{p:rec:Weyl_ORG} off shell}, for a generic $\psi'$: $\zeta^4 \mathscr{P}_4 ( \overline{\w{t}'} ) = \frac{1}{64} \Delta^2 ( \mathcal{D}_0^- )^4 [ \Delta^2 \bar\psi' ]$ and $\mathscr{P}_0 ( \overline{\w{t}'} ) = \frac{1}{16} \mathcal{L}_{-1}^+ \mathcal{L}_0^+ \mathcal{L}_1^+ \mathcal{L}_2^+ \bar\psi'$, which give (\ref{e:rec:Psi4_ORG}) and the first term of (\ref{e:rec:Psi0_ORG}); the operator identity (\ref{e:rec:linear_ORG})
+(the omission of the terms in $\mathcal{T}_2\psi'$ is detected; the opposite sign of the term in $\partial_t\psi'$ gives a discrepancy of $0.1\,\%$ only, against $10^{-40}$ for the correct formula, this term being small for the series used: its sign is tested more sharply on the modes, see below).
+\item \emph{Lemma~\ref{p:rec:TS_PDE}}: the two operator identities of Step~2 of its proof, on generic series, for fixed $(\omega,\mm)$ [they are the identities (\ref{e:rec:TT_radial}) and (\ref{e:rec:TT_angular}), i.e. Property~\ref{p:teu:TT} in the two dictionaries]; the relation (\ref{e:rec:Pi_r_theta}) between the numerical coefficients used in these two tests (not a symbolic derivation from (\ref{e:teu:def_Pi}));
+the identity (\ref{e:rec:TS_PDE}) on a solution of $\mathcal{T}_{-2}\psi = 0$ that is not a product of a function of $r$ and a function of $\th$, namely a sum of three separated local solutions with different complex separation constants (relative difference $10^{-37}$; $3.6\,\%$ without the term in $\partial_t^2$, $100\,\%$ on a generic series).
+\item \emph{Regular modes}: the six tests of Sec.~\ref{s:rec:numerical_modes}, for the six sets of parameters (fifteen to eighteen checks per set; $125$ checks in all with the previous items, of which $19$ are deliberately wrong variants that must be detected), with the results stated there.
+The comparison of the two forms of (\ref{e:rec:inversion_ORG}), included in the sixth test, is nearly automatic, being a consequence of (\ref{e:rec:TS_modes_1}).
+Deliberately wrong variants are detected: Leaver's series with the eigenvalue shifted by $10^{-3}$ ($1.2\,\%$), $S_{-2}(\th) = + S_{+2}(\pi-\th)$ for $\ell + \mm$ odd ($100\,\%$), the opposite sign of the term in $m\omega$ in $R_{-2}$ for the ingoing gauge ($27\,\%$) or in $R_{+2}$ for the outgoing gauge ($30\,\%$), the opposite parity ($100\,\%$).
+\end{itemize}
+The limitations are the following. The global sign of the spheroidal harmonics (Definition~\ref{d:teu:spheroidal}) is not implemented: only the relative sign of $S_{+2}$ and $S_{-2}$ is tested, through the angular Teukolsky-Starobinsky identities.
+Each set of parameters is tested at one point; the frequencies are real, with $\omega\neq 0$ and $\omega\neq\mm\Omega_{\Hor}$. The radial functions enter the tests only through their values and first derivatives at the point: any solution of the radial equation would do, and nothing is tested about the behaviour of the reconstructed perturbations at the horizon and at infinity.
+The identity (\ref{e:rec:TS_PDE}) is tested on functions of $(r,\th)$ with a harmonic dependence on $(t,\ph)$, not on general functions of four variables, and (\ref{e:rec:TS_PDE_2}) is not tested separately; Step~2 of the proof of Lemma~\ref{p:rec:TS_PDE} (the substitution of $\partial_t$ and $\partial_\ph$) is an algebraic argument that the script does not test.
+The relations (\ref{e:rec:TS_relation}) and (\ref{e:rec:TS_relation_2}) are tested through the modes [relations (\ref{e:rec:TS_modes_1}) and (\ref{e:rec:TS_modes_2})] and through (\ref{e:rec:TS_PDE}). The statement that the two reconstructions differ by a gauge transformation is not tested.
