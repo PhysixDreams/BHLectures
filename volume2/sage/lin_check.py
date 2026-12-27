@@ -12,7 +12,7 @@ second-order perturbation theory, with the conventions of Vol. 1 (MTW signs):
  C. second order: (1/2) d^2/d eps^2 Ric = R^(2)[h];
  D. Schwarzschild background: delta G in terms of the trace-reversed perturbation,
     linearized Bianchi identity nabla^mu delta G_{mu nu} = 0;
- E. symplectic current: nabla_mu w^mu[h1,h2] = (1/8 pi) (h1^{ab} dG_ab[h2] - h2^{ab} dG_ab[h1]).
+ E. symplectic current: nabla_mu w^mu[h1,h2] = (1/16 pi) (h2^{ab} dG_ab[h1] - h1^{ab} dG_ab[h2]).
 """
 import itertools
 import sympy as sp

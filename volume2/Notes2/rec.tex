@@ -1332,6 +1332,712 @@ Several letters have more than one meaning: $X$ is the bound on $| r_* |$ over t
 $c$ is $a\omega$ in Sec.~\ref{s:rec:modes}, the ordinate of the Laplace contour in Sec.~\ref{s:rec:retarded} and an arbitrary constant in Property~\ref{p:rec:noncompact}; $C$ and $C'$ are generic constants in the proof of the latter, not to be confused with the amplitudes $C^{\rm up}$, $C^{\rm ref}$; $G$ is the Green function (the function $G$ of Sec.~\ref{s:teu:SN} is not used here).
 \end{notation}
 
+\section{Adjoint operators and Hertz potentials} \label{s:rec:Hertz}
+
+The Weyl scalars $\Psi_0^{(1)}$ and $\Psi_4^{(1)}$ are obtained from the metric perturbation by two differentiations. Going the other way --- from a solution of the Teukolsky equation to a metric perturbation that solves the linearized Einstein equation --- looks like a problem of integration.
+Remarkably, it can be done by differentiation as well: \emph{there are second-order differential operators that map the solutions of a Teukolsky equation to solutions of the linearized Einstein equation.}
+Such formulas were found, for the electromagnetic field and then for gravity, by Cohen and Kegeles \cite{CohenK74,CohenK75,KegelC79}, by a method that extends the classical representation of the solutions of the Maxwell equations by Hertz and Debye potentials (see also Ref.~\cite{Stewa79}),
+and by Chrzanowski \cite{Chrza75}, who started from factorized Green's functions of the Teukolsky equations with sources.
+In 1978, Wald \cite{Wald78} gave an argument of a few lines that explains why they exist and produces them mechanically: they are the \emph{adjoints} of the operators that build the source of the Teukolsky equation.
+The only input is the operator identity $\mathscr{S}\mathscr{E} = \mathcal{O}\mathscr{P}$ of Sec.~\ref{s:rec:SEOT}, together with the fact that the linearized Einstein operator is self-adjoint.
+
+This section presents Wald's argument (Secs.~\ref{s:rec:adjoint} and \ref{s:rec:Wald}), then computes the adjoints by hand, for the electromagnetic field (Sec.~\ref{s:rec:Hertz_em}) and for gravity (Sec.~\ref{s:rec:Hertz_grav}), on an arbitrary vacuum background of type~D.
+Section~\ref{s:rec:Hertz_Kerr} specializes the results to the Kerr spacetime and shows that the formula (\ref{e:rec:Z_integral}) for the amplitudes of the radiation was an instance of the same structure.
+What the construction does \emph{not} give --- whether all the perturbations are obtained in this way, in which gauge, and how the potential is related to the Weyl scalars --- is the subject of Secs.~\fwdref{s:rec:gauges}{10.5} and \fwdref{s:rec:inversion}{10.6}.
+
+\subsection{Formal adjoints} \label{s:rec:adjoint}
+
+Let us consider linear differential operators with smooth coefficients that map the tensor fields of a given type --- scalar fields, vector fields, symmetric tensor fields of type $(0,2)$ --- to the tensor fields of another type, on a spacetime $(\M,\w{g})$.
+All the fields are allowed to be complex, and the indices are raised and lowered with $\w{g}$, so that we need not distinguish a type from its dual.
+For two tensor fields $\w{\psi}$ and $\w{\chi}$ of the same type, we denote by $\w{\psi}\cdot\w{\chi}$ their complete contraction: $\psi\chi$ for two scalar fields, $A_\mu j^\mu$ for two vector fields, $h^{\mu\nu} T_{\mu\nu}$ for two symmetric tensor fields.
+Note that \emph{no complex conjugate is taken}: the contraction is bilinear, even for complex fields.
+
+\begin{tdef}{formal adjoint}{rec:adjoint}
+Let $\mathcal{A}$ be a linear differential operator that maps the tensor fields of type $\mathsf{X}_1$ to the tensor fields of type $\mathsf{X}_2$.
+A linear differential operator $\mathcal{A}^\dagger$ that maps the tensor fields of type $\mathsf{X}_2$ to the tensor fields of type $\mathsf{X}_1$ is a \defin{formal adjoint}\index{formal adjoint}\index{adjoint!of a differential operator} of $\mathcal{A}$ iff,
+for all smooth fields $\w{\phi}$ of type $\mathsf{X}_1$ and $\w{\psi}$ of type $\mathsf{X}_2$,
+\be \label{e:rec:def_adjoint}
+    \encadre{ \w{\psi}\cdot( \mathcal{A}\w{\phi} ) - ( \mathcal{A}^\dagger\w{\psi} )\cdot\w{\phi} = \nabla_\mu s^\mu } ,
+\ee
+where $\w{s}$ is a vector field that depends bilinearly on $\w{\psi}$, $\w{\phi}$ and a finite number of their derivatives at the same point.
+The operator $\mathcal{A}$ is \defin{formally self-adjoint}\index{self-adjoint!formally} iff $\mathcal{A}^\dagger = \mathcal{A}$ (which requires $\mathsf{X}_1 = \mathsf{X}_2$).
+\end{tdef}
+
+This is the notion already met in Lemma~\ref{p:rec:adjoint_DL} for ordinary differential operators; here the measure is the spacetime volume element. Indeed, let us integrate (\ref{e:rec:def_adjoint}) over a domain:
+the integrals of $\w{\psi}\cdot( \mathcal{A}\w{\phi} )$ and of $( \mathcal{A}^\dagger\w{\psi} )\cdot\w{\phi}$ with respect to $\sqrt{-g} \, \D^4 x$ differ by a boundary term, which vanishes if one of the two fields has a compact support inside the domain.
+The word ``formal'' recalls that no function space and no boundary condition are involved. The absence of complex conjugation, as in Wald's article \cite{Wald78}, makes the map $\mathcal{A}\mapsto\mathcal{A}^\dagger$ linear over $\mathbb{C}$,
+which is essential for operators with complex coefficients, such as those of the Newman-Penrose formalism.
+
+\begin{tlemma}{properties of the formal adjoint}{rec:adjoint_rules}
+\begin{enumerate}
+\item Every linear differential operator with smooth coefficients has one and only one formal adjoint.
+\item $( \mathcal{A} + \mathcal{B} )^\dagger = \mathcal{A}^\dagger + \mathcal{B}^\dagger$, $( \mathcal{A}\mathcal{B} )^\dagger = \mathcal{B}^\dagger \mathcal{A}^\dagger$ and $( \mathcal{A}^\dagger )^\dagger = \mathcal{A}$, whenever these expressions make sense.
+\item The multiplication by a function $f$ is self-adjoint. If $\w{v}$ is a (possibly complex) vector field and $f$ a function, the operator $\phi\mapsto\w{v}(\phi) + f\phi = v^\mu \partial_\mu\phi + f\phi$ on the scalar fields has the adjoint
+\be \label{e:rec:adjoint_vector}
+    \encadre{ ( \w{v} + f )^\dagger = - \w{v} - \wnab\cdot\w{v} + f } , \qquad\mbox{i.e.}\qquad ( \w{v} + f )^\dagger\psi = - \w{v}(\psi) - ( \nabla_\mu v^\mu ) \, \psi + f\psi .
+\ee
+\item If $\w{u}$ and $\w{w}$ are two vector fields, the operator $\w{T}\mapsto\w{T}(\w{u},\w{w})$, from the symmetric tensor fields to the scalar fields, has the adjoint $\psi\mapsto\psi \, u^{(\alpha} w^{\beta)}$, and the operator $\w{j}\mapsto\w{j}\cdot\w{u}$, from the vector fields to the scalar fields, has the adjoint $\psi\mapsto\psi \, \w{u}$.
+\end{enumerate}
+\end{tlemma}
+\begin{proof}
+\emph{Uniqueness.} If $\mathcal{B}_1$ and $\mathcal{B}_2$ are two adjoints of $\mathcal{A}$, subtracting the two identities (\ref{e:rec:def_adjoint}) gives $( \mathcal{B}\w{\psi} )\cdot\w{\phi} = \nabla_\mu s^\mu$ with $\mathcal{B} := \mathcal{B}_2 - \mathcal{B}_1$.
+Let $\w{\phi}$ have a compact support. Then $\w{s}$, which is bilinear in $\w{\psi}$ and $\w{\phi}$ and local, has a compact support as well, and the Gauss-Ostrogradsky theorem gives $\int_{\M} ( \mathcal{B}\w{\psi} )\cdot\w{\phi} \, \sqrt{-g} \, \D^4 x = 0$.
+This holding for all the fields $\w{\phi}$ of compact support --- in particular for those that have a single non-vanishing component in a given chart ---, the continuous field $\mathcal{B}\w{\psi}$ vanishes identically. Hence $\mathcal{B} = 0$.
+
+\emph{Point 3.} For a function $f$, $\psi \, ( f\phi ) - ( f\psi ) \, \phi = 0$. For a vector field,
+\[
+    \psi \, v^\mu \partial_\mu\phi = \nabla_\mu ( v^\mu \psi\phi ) - \left[ v^\mu \partial_\mu\psi + ( \nabla_\mu v^\mu ) \psi \right] \phi ,
+\]
+which is (\ref{e:rec:def_adjoint}) with $s^\mu = v^\mu \psi\phi$ and the adjoint (\ref{e:rec:adjoint_vector}).
+
+\emph{Point 4.} Since $\w{T}$ is symmetric, $\psi \, u^\alpha w^\beta T_{\alpha\beta} = ( \psi \, u^{(\alpha} w^{\beta)} ) \, T_{\alpha\beta}$: (\ref{e:rec:def_adjoint}) holds with $\w{s} = 0$. The symmetrization is necessary for the adjoint to take its values in the symmetric tensor fields. The case of the vector fields is similar.
+
+\emph{Point 2.} The first rule is obvious. If $\mathcal{A}$ and $\mathcal{B}$ have adjoints, with the vector fields $\w{s}_{\mathcal{A}}$ and $\w{s}_{\mathcal{B}}$, then
+\[
+    \w{\psi}\cdot( \mathcal{A}\mathcal{B}\w{\phi} ) = ( \mathcal{A}^\dagger\w{\psi} )\cdot( \mathcal{B}\w{\phi} ) + \nabla_\mu s_{\mathcal{A}}^\mu[\w{\psi},\mathcal{B}\w{\phi}]
+    = ( \mathcal{B}^\dagger\mathcal{A}^\dagger\w{\psi} )\cdot\w{\phi} + \nabla_\mu \left( s_{\mathcal{B}}^\mu[\mathcal{A}^\dagger\w{\psi},\w{\phi}] + s_{\mathcal{A}}^\mu[\w{\psi},\mathcal{B}\w{\phi}] \right) ,
+\]
+so that $\mathcal{B}^\dagger\mathcal{A}^\dagger$ is an adjoint of $\mathcal{A}\mathcal{B}$. Finally, (\ref{e:rec:def_adjoint}) is symmetric under the exchange of the roles of $\mathcal{A}$ and $\mathcal{A}^\dagger$, up to the sign of $\w{s}$: $\mathcal{A}$ is an adjoint of $\mathcal{A}^\dagger$.
+
+\emph{Existence.} In a chart, a linear differential operator is a finite sum of terms, each of which maps $\w{\phi}$ to the field of components $a_{J}^{\ \, I\mu_1\ldots\mu_p} \partial_{\mu_1}\cdots\partial_{\mu_p}\phi_I$, where $I$ and $J$ stand for the indices of $\w{\phi}$ and of $\mathcal{A}\w{\phi}$.
+For such a term, $p$ integrations by parts move the derivatives onto $\psi^J a_{J}^{\ \, I\mu_1\ldots\mu_p} \sqrt{-g}$, each of them producing the coordinate divergence of a quantity bilinear in the fields; dividing by $\sqrt{-g}$, one gets an identity of the form (\ref{e:rec:def_adjoint}) in the domain of the chart, since $\nabla_\mu s^\mu = ( -g )^{-1/2} \partial_\mu ( \sqrt{-g} \, s^\mu )$.
+To get a single vector field $\w{s}$ on $\M$, let $( \chi_i )$ be a locally finite partition of unity subordinate to an atlas, and let us apply this construction, in the $i$-th chart, to the operator $\chi_i \mathcal{A}$, whose coefficients are $\chi_i \, a_{J}^{\ \, I\mu_1\ldots\mu_p}$:
+both the adjoint $( \chi_i \mathcal{A} )^\dagger\w{\psi}$ and the vector field $\w{s}_i$ so obtained are sums of terms that contain one of these coefficients or one of its derivatives as a factor, so that they vanish outside the support of $\chi_i$ and extend by zero to smooth fields on $\M$.
+Since $\sum_i \chi_i = 1$, summing the identities $\w{\psi}\cdot( \chi_i \mathcal{A}\w{\phi} ) - ( ( \chi_i \mathcal{A} )^\dagger\w{\psi} )\cdot\w{\phi} = \nabla_\mu s_i^\mu$ over $i$ (the sums are locally finite) gives (\ref{e:rec:def_adjoint}) with $\mathcal{A}^\dagger := \sum_i ( \chi_i \mathcal{A} )^\dagger$ and $\w{s} := \sum_i \w{s}_i$.
+(We shall not need this general statement: all the adjoints used below are obtained explicitly from points~2 to 4, with explicit vector fields $\w{s}$.)
+\end{proof}
+
+\paragraph{Tetrad derivatives.} In the Newman-Penrose formalism, the operators are built from the derivatives along the vectors of a null tetrad. By (\ref{e:rec:adjoint_vector}), their adjoints involve the divergences of these vectors, which are combinations of spin coefficients.
+
+\begin{tlemma}{adjoints of the tetrad derivatives}{rec:adjoint_tetrad}
+Let $(\wl,\w{k},\w{m},\bar{\w{m}})$ be a null tetrad, with the spin coefficients (\ref{e:npf:def_spin_coef}). Then
+\be \label{e:rec:div_tetrad}
+    \wnab\cdot\wl = \varepsilon + \bar\varepsilon - \spr - \bar\spr , \qquad \wnab\cdot\w{k} = \mu + \bar\mu - \gamma - \bar\gamma , \qquad \wnab\cdot\w{m} = \bar\pi - \tau + \beta - \bar\alpha ,
+\ee
+and the directional derivatives $D$, $\Dk$, $\delta$ and $\bar\delta$, acting on the scalar fields, have the adjoints
+\be \label{e:rec:adjoint_tetrad}
+    \encadre{ \begin{array}{ll}
+    D^\dagger = - \left( D + \varepsilon + \bar\varepsilon - \spr - \bar\spr \right) , & \qquad \Dk^\dagger = - \left( \Dk - \gamma - \bar\gamma + \mu + \bar\mu \right) , \\[1ex]
+    \delta^\dagger = - \left( \delta + \beta - \bar\alpha - \tau + \bar\pi \right) , & \qquad \bar\delta^\dagger = - \left( \bar\delta + \bar\beta - \alpha - \bar\tau + \pi \right) .
+    \end{array} }
+\ee
+\end{tlemma}
+\begin{proof}
+With the notations of Sec.~\ref{s:npf:spin_coef}, $\wnab_{\w{e}_c} \w{e}_b = \Gamma^a_{\ \, bc} \, \w{e}_a$, so that $\wnab\cdot\w{e}_b = \langle \w{e}^c , \wnab_{\w{e}_c} \w{e}_b \rangle = \Gamma^c_{\ \, bc} = \eta^{ca} \Gamma_{abc}$.
+The non-vanishing components of $\eta^{ab}$ being $\eta^{01} = \eta^{10} = -1$ and $\eta^{23} = \eta^{32} = 1$,
+\[
+    \wnab\cdot\w{e}_b = - \Gamma_{1b0} - \Gamma_{0b1} + \Gamma_{3b2} + \Gamma_{2b3} .
+\]
+We use Table~\ref{t:npf:spin_coef}, the antisymmetry $\Gamma_{abc} = - \Gamma_{bac}$ and the relations $\Gamma_{30c} = \overline{\Gamma_{20\bar{c}}}$, $\Gamma_{21c} = \overline{\Gamma_{31\bar{c}}}$, where $\bar{c}$ is the index conjugate to $c$ ($\bar{2} = 3$).
+For $b=0$: $\Gamma_{001} = 0$, $\Gamma_{100} = - ( \varepsilon + \bar\varepsilon )$, $\Gamma_{203} = - \spr$ and $\Gamma_{302} = \overline{\Gamma_{203}} = - \bar\spr$, which gives the first formula (\ref{e:rec:div_tetrad}), already obtained in Chap.~\ref{s:npf} [Eq.~(\ref{e:npf:div_ell})].
+For $b=1$: $\Gamma_{110} = 0$, $\Gamma_{011} = - \Gamma_{101} = \gamma + \bar\gamma$, $\Gamma_{312} = \mu$ and $\Gamma_{213} = \overline{\Gamma_{312}} = \bar\mu$.
+For $b=2$: $\Gamma_{223} = 0$, $\Gamma_{120} = - \Gamma_{210} = - \overline{\Gamma_{310}} = - \bar\pi$, $\Gamma_{021} = - \Gamma_{201} = \tau$ and $\Gamma_{322} = \beta - \bar\alpha$.
+The divergence of $\bar{\w{m}}$ is the complex conjugate of that of $\w{m}$. The adjoints (\ref{e:rec:adjoint_tetrad}) follow from (\ref{e:rec:adjoint_vector}) with $f = 0$.
+\end{proof}
+
+Consequently, for any function $f$,
+\be \label{e:rec:adjoint_first_order}
+    ( D + f )^\dagger = - \left( D + \varepsilon + \bar\varepsilon - \spr - \bar\spr - f \right) , \qquad ( \delta + f )^\dagger = - \left( \delta + \beta - \bar\alpha - \tau + \bar\pi - f \right) ,
+\ee
+and similarly for $\Dk$ and $\bar\delta$. These formulas have been checked on the Kerr spacetime, for the Kinnersley tetrad and for a tetrad with $\varepsilon\neq 0$, by computing the divergences in coordinates (Sec.~\ref{s:rec:computer}).
+We shall also need the derivatives of $\Psi_2$ on a vacuum background of type~D, with a tetrad adapted to the principal null directions [Eq.~(\ref{e:npf:type_D_Bianchi})]: $D\Psi_2 = 3\spr\Psi_2$, $\Dk\Psi_2 = - 3\mu\Psi_2$, $\delta\Psi_2 = 3\tau\Psi_2$, $\bar\delta\Psi_2 = - 3\pi\Psi_2$.
+For any number $p$ --- a branch of the power being chosen in a simply connected region where $\Psi_2\neq 0$ (the operators in the left-hand sides below do not depend on this choice, two branches differing by a constant factor) ---, they give
+\be \label{e:rec:conj_Psi2}
+    \begin{array}{ll}
+    \Psi_2^{-p} \, D \, \Psi_2^{\, p} = D + 3p \, \spr , & \qquad \Psi_2^{-p} \, \Dk \, \Psi_2^{\, p} = \Dk - 3p \, \mu , \\[1ex]
+    \Psi_2^{-p} \, \delta \, \Psi_2^{\, p} = \delta + 3p \, \tau , & \qquad \Psi_2^{-p} \, \bar\delta \, \Psi_2^{\, p} = \bar\delta - 3p \, \pi ,
+    \end{array}
+\ee
+where $\Psi_2^{\, p}$ stands for the multiplication by this function. On the Kerr spacetime, $\Psi_2 = m \spr^3$ and $\Psi_2^{\, p}$ can be replaced by $\spr^{3p}$.
+
+\subsection{Wald's theorem} \label{s:rec:Wald}
+
+\begin{tprop}{Wald's theorem}{rec:Wald}
+\index{Wald's theorem}\index{theorem!Wald's}
+Let $\mathscr{E}$, $\mathscr{S}$, $\mathcal{O}$ and $\mathscr{P}$ be linear differential operators such that
+\be \label{e:rec:Wald_hyp}
+    \mathscr{S} \, \mathscr{E} = \mathcal{O} \, \mathscr{P} .
+\ee
+Then
+\be \label{e:rec:Wald_adjoint}
+    \encadre{ \mathscr{E}^\dagger \, \mathscr{S}^\dagger = \mathscr{P}^\dagger \, \mathcal{O}^\dagger } .
+\ee
+Consequently, if $\psi$ is a solution of $\mathcal{O}^\dagger\psi = 0$, then $\mathscr{S}^\dagger\psi$ is a solution of $\mathscr{E}^\dagger ( \mathscr{S}^\dagger\psi ) = 0$; if $\mathscr{E}$ is formally self-adjoint, $\mathscr{S}^\dagger\psi$ is a solution of the equation $\mathscr{E}\w{\phi} = 0$.
+\end{tprop}
+\begin{proof}
+By Lemma~\ref{p:rec:adjoint_rules} (point~2), the adjoints of the two sides of (\ref{e:rec:Wald_hyp}) are $\mathscr{E}^\dagger \mathscr{S}^\dagger$ and $\mathscr{P}^\dagger \mathcal{O}^\dagger$. Applying (\ref{e:rec:Wald_adjoint}) to $\psi$ gives $\mathscr{E}^\dagger ( \mathscr{S}^\dagger\psi ) = \mathscr{P}^\dagger ( \mathcal{O}^\dagger\psi ) = 0$.
+\end{proof}
+
+The proof is short; the content is in the hypotheses. In the situations of interest, $\mathscr{E}\w{\phi} = 0$ is a system of equations for a field with several components (the Maxwell equations for the potential, the linearized Einstein equation for the metric perturbation),
+$\mathscr{P}$ maps this field to a scalar quantity that obeys a decoupled equation, $\mathcal{O}$ is the operator of the decoupled equation and $\mathscr{S}$ the operator that builds its source. The identity (\ref{e:rec:Wald_hyp}) is the statement that the decoupling works for arbitrary sources.
+Three comments:
+\begin{itemize}
+\item The scalar equation that the potential $\psi$ must obey is \emph{not} the decoupled equation $\mathcal{O}\psi = 0$ but its adjoint. We shall see that, for the Teukolsky equations, the adjoint of the equation of spin weight $s$ is the equation of spin weight $-s$.
+\item The identity (\ref{e:rec:Wald_adjoint}) holds for all $\psi$: if $\mathcal{O}^\dagger\psi\neq 0$, the field $\mathscr{S}^\dagger\psi$ obeys the equation $\mathscr{E} ( \mathscr{S}^\dagger\psi ) = \mathscr{P}^\dagger ( \mathcal{O}^\dagger\psi )$, with a source of a special form. This will be used in Sec.~\fwdref{s:rec:cures}{10.7}.
+\item The theorem is algebraic and local. It says nothing on the regularity of the field obtained, nor on whether every solution of $\mathscr{E}\w{\phi} = 0$ is of the form $\mathscr{S}^\dagger\psi$, possibly up to a gauge transformation.
+\end{itemize}
+
+\begin{tprop}{self-adjointness of the Maxwell and linearized Einstein operators}{rec:self_adjoint}
+\begin{enumerate}
+\item On any spacetime, the operator $\mathscr{E}_{\rm em}$ of (\ref{e:rec:def_em_ops}), $( \mathscr{E}_{\rm em}\w{A} )^\alpha = \nabla_\mu F^{\alpha\mu}$ with $\w{F} = \dd\w{A}$, is formally self-adjoint: for two 1-forms $\w{A}$ and $\w{A}'$, with $\w{F}' := \dd\w{A}'$,
+\be \label{e:rec:self_adjoint_em}
+    \w{A}'\cdot( \mathscr{E}_{\rm em}\w{A} ) - \w{A}\cdot( \mathscr{E}_{\rm em}\w{A}' ) = \nabla_\mu \left( A'_\alpha F^{\alpha\mu} - A_\alpha F'^{\alpha\mu} \right) .
+\ee
+\item On a Ricci-flat spacetime, the linearized Einstein operator $\mathscr{E}$ of (\ref{e:rec:def_E}) is formally self-adjoint: for two symmetric tensor fields $\w{h}$ and $\w{h}'$,
+\be \label{e:rec:self_adjoint_grav}
+    \w{h}'\cdot( \mathscr{E}\w{h} ) - \w{h}\cdot( \mathscr{E}\w{h}' ) = 16\pi \, \nabla_\mu w^\mu ,
+\ee
+where $\w{w}$ is the symplectic current (\ref{e:lin:def_w}) of the pair $( \w{h}_1, \w{h}_2 ) = ( \w{h}, \w{h}' )$.
+\end{enumerate}
+\end{tprop}
+\begin{proof}
+\emph{1.} Since $\w{F}$ is antisymmetric, $( \nabla_\mu A'_\alpha ) F^{\alpha\mu} = \frac{1}{2} ( \nabla_\mu A'_\alpha - \nabla_\alpha A'_\mu ) F^{\alpha\mu} = - \frac{1}{2} F'_{\alpha\mu} F^{\alpha\mu}$. Hence
+\[
+    A'_\alpha \nabla_\mu F^{\alpha\mu} = \nabla_\mu ( A'_\alpha F^{\alpha\mu} ) + \frac{1}{2} \, F'_{\alpha\mu} F^{\alpha\mu} .
+\]
+The last term is symmetric under the exchange of $\w{A}$ and $\w{A}'$; subtracting the same identity with the two potentials exchanged gives (\ref{e:rec:self_adjoint_em}).
+
+\emph{2.} This is Property~\ref{p:lin:symplectic_current}: by (\ref{e:lin:div_w}), $16\pi \, \nabla_\mu w^\mu = h_2^{\mu\nu} \, \delta G_{\mu\nu}\lld\w{h}_1\rld - h_1^{\mu\nu} \, \delta G_{\mu\nu}\lld\w{h}_2\rld$, and $\mathscr{E}\w{h} = \delta\w{G}\lld\w{h}\rld$.
+The identity, which has been established for real fields, is bilinear in $( \w{h}_1, \w{h}_2 )$ and extends to complex ones.
+\end{proof}
+
+Combining Wald's theorem with the operator identities of Sec.~\ref{s:rec:sources} and with this self-adjointness, we obtain at once that, on a vacuum background of type~D, $\mathscr{S}_{\phi_0}^\dagger\psi$ and $\mathscr{S}_{\phi_2}^\dagger\psi$ are solutions of the Maxwell equations without current,
+and $\mathscr{S}_0^\dagger\psi$ and $\mathscr{S}_4^\dagger\psi$ solutions of the linearized Einstein equation in vacuum, provided that $\psi$ is annihilated by the adjoint of the corresponding decoupled operator. It remains to compute these adjoints.
+
+\subsection{The electromagnetic field} \label{s:rec:Hertz_em}
+
+We start with the electromagnetic field, for which every step fits in a few lines. The background is a vacuum spacetime of type~D, with a null tetrad adapted to the repeated principal null directions, and the operators are those of Sec.~\ref{s:rec:em}.
+All the statements of this section and of the next one are local: they hold on any open set where the tetrad is smooth (for the Kinnersley tetrad in Boyer-Lindquist coordinates: away from the horizons and from the rotation axis). We recall that
+$\mathcal{O}_{\phi_0}$ and $\mathcal{O}_{\phi_2}$ are the operators of the left-hand sides of (\ref{e:rec:em_0}) and (\ref{e:rec:em_2}), $\mathscr{S}_{\phi_0}$ and $\mathscr{S}_{\phi_2}$ the source operators (\ref{e:rec:def_em_ops}), and the operator identities are (\ref{e:rec:SEOT_em}).
+
+\begin{tprop}{adjoints of the electromagnetic operators}{rec:adjoint_em}
+On a vacuum spacetime of type~D, with a null tetrad adapted to the repeated principal null directions:
+\begin{enumerate}
+\item the adjoints of the source operators map a scalar field $\psi$ to the vector fields
+\be \label{e:rec:S_dagger_em}
+    \encadre{ \begin{array}{l}
+    \displaystyle \mathscr{S}_{\phi_0}^\dagger \psi = \frac{1}{2} \left[ \left( \delta + 2\beta + \tau \right) \psi \; \wl - \left( D + 2\varepsilon + \spr \right) \psi \; \w{m} \right] , \\[2ex]
+    \displaystyle \mathscr{S}_{\phi_2}^\dagger \psi = \frac{1}{2} \left[ \left( \Dk - 2\gamma - \mu \right) \psi \; \bar{\w{m}} - \left( \bar\delta - 2\alpha - \pi \right) \psi \; \w{k} \right] ;
+    \end{array} }
+\ee
+\item the adjoints of the decoupled operators are
+\be \label{e:rec:O_dagger_em}
+    \encadre{ \mathcal{O}_{\phi_0}^\dagger = \Psi_2^{-2/3} \; \mathcal{O}_{\phi_2} \; \Psi_2^{\, 2/3} , \qquad \mathcal{O}_{\phi_2}^\dagger = \Psi_2^{-2/3} \; \mathcal{O}_{\phi_0} \; \Psi_2^{\, 2/3} } ,
+\ee
+where $\Psi_2^{\pm 2/3}$ stand for the multiplications by these functions.
+\end{enumerate}
+\end{tprop}
+\begin{proof}
+\emph{1.} By (\ref{e:rec:def_em_ops}), $\mathscr{S}_{\phi_0}$ is the sum of two operators, each of which is the composition of a contraction, $\w{j}\mapsto j_m = \w{j}\cdot\w{m}$ or $\w{j}\mapsto j_\el = \w{j}\cdot\wl$, and of a first-order operator on the scalar fields.
+By Lemma~\ref{p:rec:adjoint_rules}, the adjoint is obtained by reversing the order and taking the adjoint of each factor:
+\[
+    \mathscr{S}_{\phi_0}^\dagger \psi = \frac{1}{2} \left[ \left( D - \varepsilon + \bar\varepsilon - 2\spr - \bar\spr \right) ^\dagger \psi \; \w{m} - \left( \delta - \beta - \bar\alpha - 2\tau + \bar\pi \right) ^\dagger \psi \; \wl \right] .
+\]
+By (\ref{e:rec:adjoint_first_order}) with $f = - \varepsilon + \bar\varepsilon - 2\spr - \bar\spr$, then with $f = - \beta - \bar\alpha - 2\tau + \bar\pi$,
+\[
+    \begin{split}
+    \left( D - \varepsilon + \bar\varepsilon - 2\spr - \bar\spr \right) ^\dagger & = - \left( D + \varepsilon + \bar\varepsilon - \spr - \bar\spr + \varepsilon - \bar\varepsilon + 2\spr + \bar\spr \right) = - \left( D + 2\varepsilon + \spr \right) , \\
+    \left( \delta - \beta - \bar\alpha - 2\tau + \bar\pi \right) ^\dagger & = - \left( \delta + \beta - \bar\alpha - \tau + \bar\pi + \beta + \bar\alpha + 2\tau - \bar\pi \right) = - \left( \delta + 2\beta + \tau \right) ,
+    \end{split}
+\]
+which gives the first formula (\ref{e:rec:S_dagger_em}). Likewise, $\mathscr{S}_{\phi_2}\w{j} = - \frac{1}{2} [ ( \Dk + \gamma - \bar\gamma + 2\mu + \bar\mu ) \, j_{\bar{m}} - ( \bar\delta + \alpha + \bar\beta + 2\pi - \bar\tau ) \, j_k ]$ and, by (\ref{e:rec:adjoint_tetrad}),
+\[
+    \begin{split}
+    \left( \Dk + \gamma - \bar\gamma + 2\mu + \bar\mu \right) ^\dagger & = - \left( \Dk - \gamma - \bar\gamma + \mu + \bar\mu - \gamma + \bar\gamma - 2\mu - \bar\mu \right) = - \left( \Dk - 2\gamma - \mu \right) , \\
+    \left( \bar\delta + \alpha + \bar\beta + 2\pi - \bar\tau \right) ^\dagger & = - \left( \bar\delta + \bar\beta - \alpha - \bar\tau + \pi - \alpha - \bar\beta - 2\pi + \bar\tau \right) = - \left( \bar\delta - 2\alpha - \pi \right) ,
+    \end{split}
+\]
+whence $\mathscr{S}_{\phi_2}^\dagger\psi = - \frac{1}{2} [ - ( \Dk - 2\gamma - \mu ) \psi \, \bar{\w{m}} + ( \bar\delta - 2\alpha - \pi ) \psi \, \w{k} ]$.
+
+\emph{2.} By (\ref{e:rec:em_0}), $\mathcal{O}_{\phi_0} = ( D - \varepsilon + \bar\varepsilon - 2\spr - \bar\spr ) ( \Dk + \mu - 2\gamma ) - ( \delta - \beta - \bar\alpha - 2\tau + \bar\pi ) ( \bar\delta + \pi - 2\alpha )$.
+The adjoints of the two left factors have just been computed; those of the right factors are
+$( \Dk + \mu - 2\gamma )^\dagger = - ( \Dk - \gamma - \bar\gamma + \mu + \bar\mu - \mu + 2\gamma ) = - ( \Dk + \gamma - \bar\gamma + \bar\mu )$ and $( \bar\delta + \pi - 2\alpha )^\dagger = - ( \bar\delta + \bar\beta - \alpha - \bar\tau + \pi - \pi + 2\alpha ) = - ( \bar\delta + \alpha + \bar\beta - \bar\tau )$.
+Reversing the order of the factors, the two minus signs of each product compensating each other,
+\be \label{e:rec:O_phi0_dagger}
+    \mathcal{O}_{\phi_0}^\dagger = \left( \Dk + \gamma - \bar\gamma + \bar\mu \right) \left( D + 2\varepsilon + \spr \right) - \left( \bar\delta + \alpha + \bar\beta - \bar\tau \right) \left( \delta + 2\beta + \tau \right) .
+\ee
+On the other hand, by (\ref{e:rec:em_2}), $\mathcal{O}_{\phi_2} = ( \Dk + \gamma - \bar\gamma + 2\mu + \bar\mu ) ( D - \spr + 2\varepsilon ) - ( \bar\delta + \alpha + \bar\beta + 2\pi - \bar\tau ) ( \delta - \tau + 2\beta )$.
+Let us conjugate it by $\Psi_2^{\, 2/3}$, inserting $\Psi_2^{\, 2/3} \Psi_2^{-2/3}$ between the two factors of each product: by (\ref{e:rec:conj_Psi2}) with $p = 2/3$, $D$ becomes $D + 2\spr$, $\Dk$ becomes $\Dk - 2\mu$, $\delta$ becomes $\delta + 2\tau$ and $\bar\delta$ becomes $\bar\delta - 2\pi$, so that
+\[
+    \Psi_2^{-2/3} \; \mathcal{O}_{\phi_2} \; \Psi_2^{\, 2/3} = \left( \Dk + \gamma - \bar\gamma + \bar\mu \right) \left( D + \spr + 2\varepsilon \right) - \left( \bar\delta + \alpha + \bar\beta - \bar\tau \right) \left( \delta + \tau + 2\beta \right) ,
+\]
+which is (\ref{e:rec:O_phi0_dagger}). The second relation (\ref{e:rec:O_dagger_em}) is the adjoint of the first one, written as $\mathcal{O}_{\phi_2} = \Psi_2^{\, 2/3} \, \mathcal{O}_{\phi_0}^\dagger \, \Psi_2^{-2/3}$: the multiplications being self-adjoint, $\mathcal{O}_{\phi_2}^\dagger = \Psi_2^{-2/3} \, \mathcal{O}_{\phi_0} \, \Psi_2^{\, 2/3}$.
+\end{proof}
+
+The four Bianchi relations for $\Psi_2$ are the only place where the type~D property has been used in this computation; but it is of course needed for the operator identities (\ref{e:rec:SEOT_em}) themselves.
+
+\begin{tprop}{Hertz potentials of the electromagnetic field}{rec:Hertz_em}
+On a vacuum spacetime of type~D, with a null tetrad adapted to the repeated principal null directions, let $\psi$ be a scalar field.
+\begin{enumerate}
+\item If $\Psi_2^{\, 2/3} \psi$ is a solution of the decoupled equation of $\phi_2$ without source, $\mathcal{O}_{\phi_2} ( \Psi_2^{\, 2/3} \psi ) = 0$, then the complex potential
+\be \label{e:rec:Hertz_em_l}
+    \encadre{ \w{A} = \frac{1}{2} \left[ \left( \delta + 2\beta + \tau \right) \psi \; \wl - \left( D + 2\varepsilon + \spr \right) \psi \; \w{m} \right] }
+\ee
+is a solution of the Maxwell equations without current, $\nabla_\mu F^{\alpha\mu} = 0$ with $\w{F} = \dd\w{A}$, and so are its real and imaginary parts. It obeys the gauge condition $\w{A}\cdot\wl = 0$.
+\item If $\Psi_2^{\, 2/3} \psi$ is a solution of the decoupled equation of $\phi_0$ without source, $\mathcal{O}_{\phi_0} ( \Psi_2^{\, 2/3} \psi ) = 0$, the same holds for
+\be \label{e:rec:Hertz_em_k}
+    \encadre{ \w{A} = \frac{1}{2} \left[ \left( \Dk - 2\gamma - \mu \right) \psi \; \bar{\w{m}} - \left( \bar\delta - 2\alpha - \pi \right) \psi \; \w{k} \right] } ,
+\ee
+which obeys the gauge condition $\w{A}\cdot\w{k} = 0$.
+\end{enumerate}
+\end{tprop}
+\begin{proof}
+By (\ref{e:rec:SEOT_em}), the hypothesis (\ref{e:rec:Wald_hyp}) of Wald's theorem holds for the operators $\mathscr{E} = \mathscr{E}_{\rm em}$, $\mathscr{S} = \mathscr{S}_{\phi_0}$, $\mathcal{O} = \mathcal{O}_{\phi_0}$ and $\mathscr{P} = \mathscr{P}_{\phi_0}$, and $\mathscr{E}_{\rm em}$ is self-adjoint (Property~\ref{p:rec:self_adjoint}).
+By (\ref{e:rec:O_dagger_em}), $\mathcal{O}_{\phi_0}^\dagger\psi = \Psi_2^{-2/3} \, \mathcal{O}_{\phi_2} ( \Psi_2^{\, 2/3} \psi ) = 0$. Hence $\w{A} = \mathscr{S}_{\phi_0}^\dagger\psi$, which is (\ref{e:rec:Hertz_em_l}) by (\ref{e:rec:S_dagger_em}), obeys $\mathscr{E}_{\rm em}\w{A} = 0$.
+The operator $\mathscr{E}_{\rm em}$ has real coefficients, so that the real and imaginary parts of a complex solution are solutions. Since $\wl\cdot\wl = \wl\cdot\w{m} = 0$, $\w{A}\cdot\wl = 0$. The second point is obtained in the same way from the second identity (\ref{e:rec:SEOT_em}), with $\w{k}\cdot\w{k} = \w{k}\cdot\bar{\w{m}} = 0$.
+\end{proof}
+
+The scalar field $\psi$ is called a \defin{Hertz potential}\index{Hertz potential}, or a \emph{Debye potential}\index{Debye potential}: a potential for the potential.
+Note the crossing of the spin weights: the potential (\ref{e:rec:Hertz_em_l}), which is built on $\wl$ and $\w{m}$ like $\phi_0$, is generated by a solution of the equation of $\phi_2$, and conversely.
+On the Kerr spacetime, with the Kinnersley tetrad, $\Psi_2^{\, 2/3}$ can be replaced by $\spr^2$ and the conditions on $\psi$ become Teukolsky equations (Sec.~\ref{s:rec:Hertz_Kerr}). Let us first look at the simplest case.
+
+\begin{texample}{uniform fields and dipoles in flat spacetime}{rec:Hertz_flat}
+Minkowski spacetime is the limit $m = 0$, $a = 0$ of the Kerr spacetime. It is not of type~D, since $\Psi_2 = 0$, but the first identity (\ref{e:rec:SEOT_em}) holds there for the tetrad given below, its derivation requiring only $\spk = \sigma = 0$ and $\Psi_1 = 0$ (Sec.~\ref{s:rec:em});
+Wald's theorem then applies, with the adjoint $\mathcal{O}_{\phi_0}^\dagger$ in the form (\ref{e:rec:O_phi0_dagger}), which does not involve $\Psi_2$. In spherical coordinates $(t,r,\th,\ph)$, the Kinnersley tetrad reduces to
+\[
+    \wl = \wpar_t + \wpar_r , \qquad \w{k} = \frac{1}{2} \left( \wpar_t - \wpar_r \right) , \qquad \w{m} = \frac{1}{\sqrt{2} \, r} \left( \wpar_\th + \frac{\mathrm{i}}{\sin\th} \, \wpar_\ph \right) ,
+\]
+with $\spr = - 1/r$, $\mu = - 1/(2r)$, $\beta = - \alpha = \cot\th/(2\sqrt{2} \, r)$ and $\varepsilon = \gamma = \tau = \pi = 0$ [Eq.~(\ref{e:npf:Kerr_spin_coef})], and the 1-forms associated with $\wl$ and $\w{m}$ are $- \dd t + \dd r$ and $( r/\sqrt{2} ) ( \dd\th + \mathrm{i}\sin\th \, \dd\ph )$.
+For a static axisymmetric potential $\psi = f(r) \, g(\th)$, $D = \partial_r$, $\Dk = - \frac{1}{2} \partial_r$ and the condition $\mathcal{O}_{\phi_0}^\dagger\psi = 0$, written with (\ref{e:rec:O_phi0_dagger}), is
+\[
+    \begin{split}
+    0 & = \left( - \frac{1}{2} \derd{}{r} - \frac{1}{2r} \right) \left( \derd{f}{r} - \frac{f}{r} \right) g - \frac{f}{2r^2} \, \derd{}{\th} \left( \derd{g}{\th} + \cot\th \; g \right) \\
+    & = - \frac{1}{2} \left[ \dderd{f}{r} \, g + \frac{f}{r^2} \, \derd{}{\th} \left( \derd{g}{\th} + \cot\th \; g \right) \right] ,
+    \end{split}
+\]
+since $( \partial_r + 1/r ) ( f' - f/r ) = f'' - f'/r + f/r^2 + f'/r - f/r^2 = f''$.
+For $g = \sin\th$, $( g' + \cot\th \, g )' = - 2\sin\th$ and the equation reduces to $r^2 f'' = 2f$, with the solutions $f = r^2$ and $f = 1/r$.
+
+\emph{(i) $\psi = r^2 \sin\th$.} Then $( \delta + 2\beta ) \psi = \sqrt{2} \, r\cos\th$ and $( D + \spr ) \psi = r\sin\th$, so that (\ref{e:rec:Hertz_em_l}) gives, as a 1-form,
+\[
+    \w{A} = \frac{r\cos\th}{\sqrt{2}} \left( - \dd t + \dd r \right) - \frac{r^2\sin\th}{2\sqrt{2}} \left( \dd\th + \mathrm{i}\sin\th \, \dd\ph \right)
+    = - \frac{z}{\sqrt{2}} \, \dd t - \frac{\mathrm{i}}{2\sqrt{2}} \left( x \, \dd y - y \, \dd x \right) + \frac{1}{2\sqrt{2}} \, \dd ( r z ) ,
+\]
+in terms of the Cartesian coordinates $(x,y,z)$, with $z = r\cos\th$ and $x \, \dd y - y \, \dd x = r^2\sin^2\th \, \dd\ph$ [indeed, $r\cos\th \, \dd r - \frac{1}{2} r^2\sin\th \, \dd\th = \frac{1}{2} ( z \, \dd r + r \, \dd z ) = \frac{1}{2} \dd ( rz )$]. The last term is a pure gauge.
+The first one is the potential of a uniform electric field $- \w{e}_z/\sqrt{2}$, and the second one the vector potential $\frac{1}{2} \w{B}\times\w{r}$ of a uniform magnetic field $\w{B} = - ( \mathrm{i}/\sqrt{2} ) \, \w{e}_z$:
+the real part of $\w{A}$ describes a uniform electric field and its imaginary part a uniform magnetic field, both along the axis.
+
+\emph{(ii) $\psi = \sin\th/r$.} Then $( \delta + 2\beta ) \psi = \sqrt{2} \cos\th/r^2$, $( D + \spr ) \psi = - 2\sin\th/r^2$ and
+\[
+    \w{A} = - \frac{\cos\th}{\sqrt{2} \, r^2} \, \dd t + \frac{\mathrm{i} \sin^2\th}{\sqrt{2} \, r} \, \dd\ph - \frac{1}{\sqrt{2}} \, \dd \left( \frac{\cos\th}{r} \right) :
+\]
+up to a gauge term, the real part is the potential of an electric dipole and the imaginary part the vector potential of a magnetic dipole, both located at the origin and directed along the axis.
+
+In both cases, multiplying $\psi$ by $\mathrm{i}$ exchanges the electric and the magnetic fields: in the physical potential $\mathrm{Re}\,\w{A}$ generated by a complex multiple of $\psi$, the real part of the Hertz potential contributes the field of electric type and its imaginary part the field of magnetic type.
+This simple splitting is special to axisymmetric potentials: as soon as $\psi$ depends on $\ph$, the operator $\mathcal{O}_{\phi_0}^\dagger$ has complex coefficients (through $\delta$ and $\bar\delta$), and the real and imaginary parts of a solution are in general not solutions.
+For instance, $\psi = r^2 ( \cos\th\cos\ph + \mathrm{i}\sin\ph )$ is a solution of $\mathcal{O}_{\phi_0}^\dagger\psi = 0$, which generates the uniform fields $\w{e}_x/\sqrt{2}$ (electric) and $\mathrm{i} \, \w{e}_x/\sqrt{2}$ (magnetic), whereas its real part is not a solution.
+Note also that $\psi$, which has the spin weight $-1$, is not itself one of the \emph{Debye potentials} of the classical theory, which are scalar solutions $\Pi$ of the wave equation, in terms of which the fields of electric and magnetic type are $\w{\nabla}\times\w{\nabla}\times ( \w{r} \, \Pi )$:
+in the two examples above, the Debye potentials are, up to a normalization, $\Pi = r\cos\th$ (since $\w{\nabla}\times ( \w{r} \, z ) = \w{e}_z\times\w{r}$ and $\w{\nabla}\times ( \w{e}_z\times\w{r} ) = 2 \, \w{e}_z$) and $\Pi = \cos\th/r^2$ (since $\w{\nabla}\times ( \w{r} \, z/r^3 ) = \w{e}_z\times\w{r}/r^3$, the vector potential of a dipole), and $\psi = - \partial_\th ( r \, \Pi )$.
+\end{texample}
+
+\subsection{Metric perturbations from Hertz potentials} \label{s:rec:Hertz_grav}
+
+We now turn to gravity. The operators are those of Sec.~\ref{s:rec:sources}: $\mathcal{O}_0$ and $\mathcal{O}_4$ are the decoupled operators (\ref{e:rec:def_O0})-(\ref{e:rec:def_O4}), i.e. those of (\ref{e:teu:Psi0}) and (\ref{e:teu:Psi4}),
+\be \label{e:rec:O0_O4_recall}
+    \begin{array}{l}
+    \mathcal{O}_0 = \left( D - 3\varepsilon + \bar\varepsilon - 4\spr - \bar\spr \right) \left( \Dk - 4\gamma + \mu \right) - \left( \delta + \bar\pi - \bar\alpha - 3\beta - 4\tau \right) \left( \bar\delta + \pi - 4\alpha \right) - 3\Psi_2 , \\[1ex]
+    \mathcal{O}_4 = \left( \Dk + 3\gamma - \bar\gamma + 4\mu + \bar\mu \right) \left( D + 4\varepsilon - \spr \right) - \left( \bar\delta - \bar\tau + \bar\beta + 3\alpha + 4\pi \right) \left( \delta - \tau + 4\beta \right) - 3\Psi_2 ,
+    \end{array}
+\ee
+$\mathscr{S}_0$ and $\mathscr{S}_4$ are the source operators (\ref{e:rec:def_S}), and the operator identities are (\ref{e:rec:SEOT}): $\mathscr{S}_0 \mathscr{E} = \mathcal{O}_0 \mathscr{P}_0$ and $\mathscr{S}_4 \mathscr{E} = \mathcal{O}_4 \mathscr{P}_4$.
+Sixteen first-order operators enter these expressions. Their adjoints, computed by (\ref{e:rec:adjoint_first_order}) and its analogues for $\Dk$ and $\bar\delta$, are gathered in Table~\ref{t:rec:adjoints}; let us detail the first line of each column.
+With $f = - 3\varepsilon + \bar\varepsilon - 4\spr - \bar\spr$,
+$( D + f )^\dagger = - ( D + \varepsilon + \bar\varepsilon - \spr - \bar\spr + 3\varepsilon - \bar\varepsilon + 4\spr + \bar\spr ) = - ( D + 4\varepsilon + 3\spr )$; with $f = 3\gamma - \bar\gamma + 4\mu + \bar\mu$,
+$( \Dk + f )^\dagger = - ( \Dk - \gamma - \bar\gamma + \mu + \bar\mu - 3\gamma + \bar\gamma - 4\mu - \bar\mu ) = - ( \Dk - 4\gamma - 3\mu )$.
+The other lines are obtained in the same way: the adjoint of $X + f$, where $X$ is one of the four tetrad derivatives, is $- ( X + d_X - f )$, where $d_X$ is the divergence of the corresponding tetrad vector [Eq.~(\ref{e:rec:div_tetrad})].
+
+\begin{table}
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\setlength{\tabcolsep}{4pt}
+\small
+\begin{tabular}{ll|ll}
+\hline
+operator $\mathsf{A}$ & $- \mathsf{A}^\dagger$ & operator $\mathsf{A}$ & $- \mathsf{A}^\dagger$ \\
+\hline
+$D - 3\varepsilon + \bar\varepsilon - 4\spr - \bar\spr$ & $D + 4\varepsilon + 3\spr$ & $\Dk + 3\gamma - \bar\gamma + 4\mu + \bar\mu$ & $\Dk - 4\gamma - 3\mu$ \\
+$\delta + \bar\pi - \bar\alpha - 3\beta - 4\tau$ & $\delta + 4\beta + 3\tau$ & $\bar\delta - \bar\tau + \bar\beta + 3\alpha + 4\pi$ & $\bar\delta - 4\alpha - 3\pi$ \\
+$\delta + 2\bar\pi - 2\beta$ & $\delta + 3\beta - \bar\alpha - \tau - \bar\pi$ & $\bar\delta - 2\bar\tau + 2\alpha$ & $\bar\delta + \bar\beta - 3\alpha + \bar\tau + \pi$ \\
+$D - 2\varepsilon + 2\bar\varepsilon - \bar\spr$ & $D + 3\varepsilon - \bar\varepsilon - \spr$ & $\Dk + 2\gamma - 2\bar\gamma + \bar\mu$ & $\Dk - 3\gamma + \bar\gamma + \mu$ \\
+$\delta + \bar\pi - 2\bar\alpha - 2\beta$ & $\delta + 3\beta + \bar\alpha - \tau$ & $\bar\delta - \bar\tau + 2\bar\beta + 2\alpha$ & $\bar\delta - \bar\beta - 3\alpha + \pi$ \\
+$D - 2\varepsilon - 2\bar\spr$ & $D + 3\varepsilon + \bar\varepsilon - \spr + \bar\spr$ & $\Dk + 2\gamma + 2\bar\mu$ & $\Dk - 3\gamma - \bar\gamma + \mu - \bar\mu$ \\
+\hline
+$\Dk - 4\gamma + \mu$ & $\Dk + 3\gamma - \bar\gamma + \bar\mu$ & $D + 4\varepsilon - \spr$ & $D - 3\varepsilon + \bar\varepsilon - \bar\spr$ \\
+$\bar\delta + \pi - 4\alpha$ & $\bar\delta + \bar\beta + 3\alpha - \bar\tau$ & $\delta - \tau + 4\beta$ & $\delta - 3\beta - \bar\alpha + \bar\pi$ \\
+\hline
+\end{tabular}
+\end{center}
+\caption{\label{t:rec:adjoints} \footnotesize
+Adjoints of the first-order operators that enter $\mathscr{S}_0$ and $\mathcal{O}_0$ (left) and $\mathscr{S}_4$ and $\mathcal{O}_4$ (right): if $\mathsf{A}$ is the operator of the first column, the second column gives $- \mathsf{A}^\dagger$.
+The first two lines are the left factors of (\ref{e:rec:def_S0}) and (\ref{e:rec:def_S4}), which are also those of (\ref{e:rec:O0_O4_recall}); the next four are the operators inside the brackets of (\ref{e:rec:def_S0}) and (\ref{e:rec:def_S4}), in the order in which they appear there; the last two are the right factors of (\ref{e:rec:O0_O4_recall}). The right half is deduced from the left one by the prime operation (\ref{e:npf:prime_spin_coef}), which exchanges $D$ and $\Dk$, $\delta$ and $\bar\delta$.}
+\end{table}
+
+\begin{tprop}{adjoints of the gravitational operators}{rec:adjoint_grav}
+On a vacuum spacetime of type~D, with a null tetrad adapted to the repeated principal null directions:
+\begin{enumerate}
+\item the adjoints of the source operators $\mathscr{S}_0$ and $\mathscr{S}_4$ map a scalar field $\psi$ to the symmetric tensor fields
+\begin{subequations}
+\label{e:rec:S_dagger}
+\begin{align}
+    \left( \mathscr{S}_0^\dagger \psi \right) _{\alpha\beta} = \; & - \frac{1}{2} \, \el_\alpha \el_\beta \left( \delta + 3\beta + \bar\alpha - \tau \right) \left( \delta + 4\beta + 3\tau \right) \psi \nonumber \\
+        & - \frac{1}{2} \, m_\alpha m_\beta \left( D + 3\varepsilon - \bar\varepsilon - \spr \right) \left( D + 4\varepsilon + 3\spr \right) \psi \nonumber \\
+        & + \frac{1}{2} \, \el_{(\alpha} m_{\beta)} \left[ \left( D + 3\varepsilon + \bar\varepsilon - \spr + \bar\spr \right) \left( \delta + 4\beta + 3\tau \right) \right. \nonumber \\
+        & \qquad\qquad\quad \left. + \left( \delta + 3\beta - \bar\alpha - \tau - \bar\pi \right) \left( D + 4\varepsilon + 3\spr \right) \right] \psi , \label{e:rec:S0_dagger} \\
+    \left( \mathscr{S}_4^\dagger \psi \right) _{\alpha\beta} = \; & - \frac{1}{2} \, k_\alpha k_\beta \left( \bar\delta - \bar\beta - 3\alpha + \pi \right) \left( \bar\delta - 4\alpha - 3\pi \right) \psi \nonumber \\
+        & - \frac{1}{2} \, \bar{m}_\alpha \bar{m}_\beta \left( \Dk - 3\gamma + \bar\gamma + \mu \right) \left( \Dk - 4\gamma - 3\mu \right) \psi \nonumber \\
+        & + \frac{1}{2} \, k_{(\alpha} \bar{m}_{\beta)} \left[ \left( \Dk - 3\gamma - \bar\gamma + \mu - \bar\mu \right) \left( \bar\delta - 4\alpha - 3\pi \right) \right. \nonumber \\
+        & \qquad\qquad\quad \left. + \left( \bar\delta + \bar\beta - 3\alpha + \bar\tau + \pi \right) \left( \Dk - 4\gamma - 3\mu \right) \right] \psi ; \label{e:rec:S4_dagger}
+\end{align}
+\end{subequations}
+\item the adjoints of the decoupled operators are
+\be \label{e:rec:O_dagger}
+    \encadre{ \mathcal{O}_0^\dagger = \Psi_2^{-4/3} \; \mathcal{O}_4 \; \Psi_2^{\, 4/3} , \qquad \mathcal{O}_4^\dagger = \Psi_2^{-4/3} \; \mathcal{O}_0 \; \Psi_2^{\, 4/3} } .
+\ee
+\end{enumerate}
+\end{tprop}
+\begin{proof}
+\emph{1.} Let us denote by $\mathsf{A}_1,\ldots,\mathsf{A}_6$ the six operators of the left half of Table~\ref{t:rec:adjoints}, in this order. By (\ref{e:rec:def_S0}),
+\[
+    \mathscr{S}_0\w{T} = \frac{1}{2} \, \mathsf{A}_1 \left[ \mathsf{A}_3 \, T_{\el m} - \mathsf{A}_4 \, T_{mm} \right] - \frac{1}{2} \, \mathsf{A}_2 \left[ \mathsf{A}_5 \, T_{\el\el} - \mathsf{A}_6 \, T_{\el m} \right] ,
+\]
+where $T_{\el m} = \w{T}(\wl,\w{m})$, etc. Each term is the composition of a contraction and of two first-order operators. By Lemma~\ref{p:rec:adjoint_rules}, the adjoint of $\w{T}\mapsto\mathsf{A}_1 \mathsf{A}_3 \, T_{\el m}$ is $\psi\mapsto\el^{(\alpha} m^{\beta)} \, \mathsf{A}_3^\dagger \mathsf{A}_1^\dagger \psi$, and similarly for the other three. Hence
+\[
+    \left( \mathscr{S}_0^\dagger\psi \right) ^{\alpha\beta} = \frac{1}{2} \, \el^{(\alpha} m^{\beta)} \left( \mathsf{A}_3^\dagger \mathsf{A}_1^\dagger + \mathsf{A}_6^\dagger \mathsf{A}_2^\dagger \right) \psi - \frac{1}{2} \, m^\alpha m^\beta \, \mathsf{A}_4^\dagger \mathsf{A}_1^\dagger \psi - \frac{1}{2} \, \el^\alpha \el^\beta \, \mathsf{A}_5^\dagger \mathsf{A}_2^\dagger \psi .
+\]
+In each product of two adjoints, the two minus signs of Table~\ref{t:rec:adjoints} compensate each other: $\mathsf{A}_3^\dagger \mathsf{A}_1^\dagger = ( \delta + 3\beta - \bar\alpha - \tau - \bar\pi ) ( D + 4\varepsilon + 3\spr )$,
+$\mathsf{A}_6^\dagger \mathsf{A}_2^\dagger = ( D + 3\varepsilon + \bar\varepsilon - \spr + \bar\spr ) ( \delta + 4\beta + 3\tau )$, $\mathsf{A}_4^\dagger \mathsf{A}_1^\dagger = ( D + 3\varepsilon - \bar\varepsilon - \spr ) ( D + 4\varepsilon + 3\spr )$ and $\mathsf{A}_5^\dagger \mathsf{A}_2^\dagger = ( \delta + 3\beta + \bar\alpha - \tau ) ( \delta + 4\beta + 3\tau )$.
+This is (\ref{e:rec:S0_dagger}). The computation for $\mathscr{S}_4$ is identical, with the right half of the table and (\ref{e:rec:def_S4}).
+
+\emph{2.} By (\ref{e:rec:O0_O4_recall}) and the table, the multiplication by $\Psi_2$ being self-adjoint,
+\be \label{e:rec:O0_dagger_explicit}
+    \mathcal{O}_0^\dagger = \left( \Dk + 3\gamma - \bar\gamma + \bar\mu \right) \left( D + 4\varepsilon + 3\spr \right) - \left( \bar\delta + \bar\beta + 3\alpha - \bar\tau \right) \left( \delta + 4\beta + 3\tau \right) - 3\Psi_2 .
+\ee
+Let us conjugate $\mathcal{O}_4$ by $\Psi_2^{\, 4/3}$: by (\ref{e:rec:conj_Psi2}) with $p = 4/3$, $D$ becomes $D + 4\spr$, $\Dk$ becomes $\Dk - 4\mu$, $\delta$ becomes $\delta + 4\tau$ and $\bar\delta$ becomes $\bar\delta - 4\pi$. The second line of (\ref{e:rec:O0_O4_recall}) thus gives
+\[
+    \Psi_2^{-4/3} \; \mathcal{O}_4 \; \Psi_2^{\, 4/3} = \left( \Dk + 3\gamma - \bar\gamma + \bar\mu \right) \left( D + 4\varepsilon + 3\spr \right) - \left( \bar\delta - \bar\tau + \bar\beta + 3\alpha \right) \left( \delta + 3\tau + 4\beta \right) - 3\Psi_2 ,
+\]
+which is (\ref{e:rec:O0_dagger_explicit}). The second relation (\ref{e:rec:O_dagger}) follows by taking the adjoint, as in the electromagnetic case.
+\end{proof}
+
+All the formulas of this proposition and of Table~\ref{t:rec:adjoints} have been checked on the Kerr spacetime, for the Kinnersley tetrad and for a tetrad with $\varepsilon\neq 0$, against adjoints computed directly in coordinates (Sec.~\ref{s:rec:computer}).
+
+\begin{tprop}{metric perturbations generated by Hertz potentials}{rec:Hertz_grav}
+On a vacuum spacetime of type~D, with a null tetrad adapted to the repeated principal null directions, let $\psi$ be a scalar field.
+\begin{enumerate}
+\item If $\Psi_2^{\, 4/3} \psi$ is a solution of the decoupled equation (\ref{e:teu:Psi4}) of $\Psi_4^{(1)}$, i.e. $\mathcal{O}_4 ( \Psi_2^{\, 4/3} \psi ) = 0$, then the complex symmetric tensor field $\w{h} := \mathscr{S}_0^\dagger\psi$ given by (\ref{e:rec:S0_dagger}) is a solution of the linearized Einstein equation in vacuum,
+\be \label{e:rec:Hertz_solution}
+    \encadre{ \mathscr{E} \left( \mathscr{S}_0^\dagger\psi \right) = 0 } ,
+\ee
+and so are its real and imaginary parts. It obeys
+\be \label{e:rec:IRG}
+    h_{\alpha\beta} \, \el^\beta = 0 \qand g^{\alpha\beta} h_{\alpha\beta} = 0 ,
+\ee
+and its only non-vanishing tetrad components are $h_{kk}$, $h_{k\bar{m}}$ and $h_{\bar{m}\bar{m}}$.
+\item If $\Psi_2^{\, 4/3} \psi$ is a solution of the decoupled equation (\ref{e:teu:Psi0}) of $\Psi_0^{(1)}$, i.e. $\mathcal{O}_0 ( \Psi_2^{\, 4/3} \psi ) = 0$, the same holds for $\w{h} := \mathscr{S}_4^\dagger\psi$ given by (\ref{e:rec:S4_dagger}), which obeys
+\be \label{e:rec:ORG}
+    h_{\alpha\beta} \, k^\beta = 0 \qand g^{\alpha\beta} h_{\alpha\beta} = 0 ,
+\ee
+its only non-vanishing tetrad components being $h_{\el\el}$, $h_{\el m}$ and $h_{mm}$.
+\end{enumerate}
+\end{tprop}
+\begin{proof}
+\emph{1.} By (\ref{e:rec:SEOT}), the hypothesis of Wald's theorem holds for $( \mathscr{E}, \mathscr{S}_0, \mathcal{O}_0, \mathscr{P}_0 )$, the operator $\mathscr{E}$ is self-adjoint on a Ricci-flat background (Property~\ref{p:rec:self_adjoint}),
+and $\mathcal{O}_0^\dagger\psi = \Psi_2^{-4/3} \, \mathcal{O}_4 ( \Psi_2^{\, 4/3} \psi ) = 0$ by (\ref{e:rec:O_dagger}): Property~\ref{p:rec:Wald} gives (\ref{e:rec:Hertz_solution}). The operator $\mathscr{E}$ has real coefficients, whence the statement on the real and imaginary parts.
+By (\ref{e:rec:S0_dagger}), $\w{h}$ is a combination of $\el_\alpha\el_\beta$, $\el_{(\alpha} m_{\beta)}$ and $m_\alpha m_\beta$. Since $\wl\cdot\wl = \wl\cdot\w{m} = \w{m}\cdot\w{m} = 0$, the contraction of each of these tensors with $\wl$ vanishes, as well as its trace.
+The tetrad components are obtained from $\wl\cdot\w{k} = -1$ and $\w{m}\cdot\bar{\w{m}} = 1$, all the other scalar products of tetrad vectors being zero: for instance $h_{kk} = \w{h}(\w{k},\w{k})$ is the coefficient of $\el_\alpha\el_\beta$, and the components that involve $\wl$ or $\w{m}$ as an argument vanish.
+The proof of point~2 is the same.
+\end{proof}
+
+Several remarks are in order.
+\begin{itemize}
+\item \emph{Explicit components.} With $\w{h} = \mathscr{S}_0^\dagger\psi$, (\ref{e:rec:S0_dagger}) reads
+\be \label{e:rec:IRG_components}
+    \begin{array}{l}
+    \displaystyle h_{kk} = - \frac{1}{2} \left( \delta + 3\beta + \bar\alpha - \tau \right) \left( \delta + 4\beta + 3\tau \right) \psi , \\[2ex]
+    \displaystyle h_{\bar{m}\bar{m}} = - \frac{1}{2} \left( D + 3\varepsilon - \bar\varepsilon - \spr \right) \left( D + 4\varepsilon + 3\spr \right) \psi , \\[2ex]
+    \displaystyle h_{k\bar{m}} = - \frac{1}{4} \left[ \left( D + 3\varepsilon + \bar\varepsilon - \spr + \bar\spr \right) \left( \delta + 4\beta + 3\tau \right) \right. \\[1.5ex]
+    \displaystyle \qquad\qquad\quad \left. + \left( \delta + 3\beta - \bar\alpha - \tau - \bar\pi \right) \left( D + 4\varepsilon + 3\spr \right) \right] \psi ,
+    \end{array}
+\ee
+since $\el_{(\alpha} m_{\beta)} k^\alpha \bar{m}^\beta = \frac{1}{2} ( \wl\cdot\w{k} ) ( \w{m}\cdot\bar{\w{m}} ) = - \frac{1}{2}$.
+\item \emph{Real perturbations.} The tensor $\mathscr{S}_0^\dagger\psi$ is complex, even for a real $\psi$, since it involves $\w{m}$. The physical perturbations are $\mathrm{Re} ( \mathscr{S}_0^\dagger\psi ) = \frac{1}{2} ( \mathscr{S}_0^\dagger\psi + \overline{\mathscr{S}_0^\dagger\psi} )$;
+the complex conjugate is given by (\ref{e:rec:S0_dagger}) with $\w{m}$, $\delta$ and the spin coefficients replaced by their conjugates, acting on $\bar\psi$. In the literature, the perturbation is usually written as $\mathscr{S}_0^\dagger\psi$ plus its complex conjugate, i.e. twice the real part, either with the operators above or with their complex conjugates; in the latter case, what is called the Hertz potential is $\bar\psi$. Signs and normalizations vary with the conventions.
+Since $\psi$ is complex and arbitrary among the solutions of a linear equation, replacing $\psi$ by $\mathrm{i}\psi$ shows that the imaginary part brings nothing new.
+\item \emph{Radiation gauges.} Following Chrzanowski \cite{Chrza75}, one says that a perturbation obeying the five conditions (\ref{e:rec:IRG}) is in the \defin{ingoing radiation gauge}\index{radiation gauge!ingoing}\index{ingoing radiation gauge},
+and that a perturbation obeying (\ref{e:rec:ORG}) is in the \defin{outgoing radiation gauge}\index{radiation gauge!outgoing}\index{outgoing radiation gauge}. Five conditions are one more than the number of gauge functions:
+that a vacuum perturbation can be brought to such a gauge is not obvious, and it is not always true in the presence of sources. These questions are the subject of Sec.~\fwdref{s:rec:gauges}{10.5}.
+\item \emph{Crossing of the spin weights.} As in the electromagnetic case, the perturbation built on $\wl$ and $\w{m}$ --- the vectors that define $\Psi_0$ --- is generated by a potential that obeys the equation of $\Psi_4$, up to the factor $\Psi_2^{\, 4/3}$.
+This is a consequence of (\ref{e:rec:O_dagger}): \emph{the adjoint of the decoupled equation of spin weight $2$ is the decoupled equation of spin weight $-2$.}
+\item \emph{What the potential is not.} The Hertz potential $\psi$ of a perturbation is not one of its Weyl scalars. The relation between $\psi$ and the scalars $\Psi_0^{(1)}$ and $\Psi_4^{(1)}$ of the perturbation $\mathscr{S}_0^\dagger\psi$ involves four derivatives; it is established in Sec.~\fwdref{s:rec:inversion}{10.6}.
+\item \emph{Sources.} By (\ref{e:rec:Wald_adjoint}), for any $\psi$, $\mathscr{E} ( \mathscr{S}_0^\dagger\psi ) = \mathscr{P}_0^\dagger ( \mathcal{O}_0^\dagger\psi )$. We have not computed the adjoint of $\mathscr{P}_0$, which is not needed in this section.
+\end{itemize}
+
+\subsection{The Kerr spacetime} \label{s:rec:Hertz_Kerr}
+
+Let us specialize these results to the Kerr spacetime, with the Kinnersley tetrad and the notations of Sec.~\ref{s:rec:solving}. Since $\Psi_2 = m\spr^3$, the factors $\Psi_2^{\, 4/3}$ and $\Psi_2^{\, 2/3}$ can be replaced by $\spr^4$ and $\spr^2$, the constants dropping out of (\ref{e:rec:O_dagger_em}) and (\ref{e:rec:O_dagger}).
+By (\ref{e:teu:O_T}) and (\ref{e:rec:O_T_em}), the decoupled operators are $\mathcal{O}_0 = \rho^{-2} \mathcal{T}_2/2$, $\spr^{-4} \mathcal{O}_4 \spr^4 = \rho^{-2} \mathcal{T}_{-2}/2$, $\mathcal{O}_{\phi_0} = \rho^{-2} \mathcal{T}_1/2$ and $\spr^{-2} \mathcal{O}_{\phi_2} \spr^2 = \rho^{-2} \mathcal{T}_{-1}/2$.
+The relations (\ref{e:rec:O_dagger_em}) and (\ref{e:rec:O_dagger}) therefore take a remarkably simple form: $( \rho^{-2} \mathcal{T}_s )^\dagger = \rho^{-2} \mathcal{T}_{-s}$ for $s = \pm 1$ and $s = \pm 2$. This can be seen directly on the Teukolsky operator, for any spin weight.
+
+\begin{tlemma}{adjoint of the Teukolsky operator}{rec:adjoint_T}
+On the Kerr spacetime, for any $s\in\frac{1}{2}\mathbb{Z}$, the formal adjoint of $\rho^{-2} \mathcal{T}_s$ is $\rho^{-2} \mathcal{T}_{-s}$:
+\be \label{e:rec:adjoint_T}
+    \encadre{ \left( \rho^{-2} \, \mathcal{T}_s \right) ^\dagger = \rho^{-2} \, \mathcal{T}_{-s} } .
+\ee
+Equivalently, for two functions $\psi_1$ and $\psi_2$, one of which has a compact support in $\R\times(r_+,+\infty)\times(0,\pi)\times(0,2\pi)$,
+$\int \psi_1 \, \mathcal{T}_s\psi_2 \, \sin\th \, \D t \, \D r \, \D\th \, \D\ph = \int \psi_2 \, \mathcal{T}_{-s}\psi_1 \, \sin\th \, \D t \, \D r \, \D\th \, \D\ph$.
+\end{tlemma}
+\begin{proof}
+In Boyer-Lindquist coordinates, $\sqrt{-g} = \rho^2\sin\th$ and the divergence of a vector field $\w{s}$ is
+$\nabla_\mu s^\mu = ( \rho^2\sin\th )^{-1} \, \partial_\mu ( \rho^2\sin\th \, s^\mu )$. It suffices therefore to show that
+\be \label{e:rec:adjoint_T_div}
+    \psi_1 \, \mathcal{T}_s\psi_2 - \psi_2 \, \mathcal{T}_{-s}\psi_1 = \der{\sigma^t}{t} + \der{\sigma^r}{r} + \frac{1}{\sin\th} \der{}{\th} \left( \sin\th \, \sigma^\th \right) + \der{\sigma^\ph}{\ph} ,
+\ee
+with four functions $\sigma^\mu$ bilinear in $\psi_1$, $\psi_2$ and their first derivatives: dividing by $\rho^2$, one gets (\ref{e:rec:def_adjoint}) for $\mathcal{A} = \rho^{-2} \mathcal{T}_s$ and $\mathcal{A}^\dagger = \rho^{-2} \mathcal{T}_{-s}$, with $s^\mu = \sigma^\mu/\rho^2$.
+We examine the terms of (\ref{e:teu:def_T}) in turn; all the coefficients depend on $(r,\th)$ only.
+\begin{itemize}
+\item \emph{Second derivatives with respect to $t$ and $\ph$.} Their coefficients are the same in $\mathcal{T}_s$ and $\mathcal{T}_{-s}$, and
+\[
+    \begin{array}{l}
+    \displaystyle \psi_1 \, \dder{\psi_2}{t} - \psi_2 \, \dder{\psi_1}{t} = \der{}{t} \left( \psi_1 \der{\psi_2}{t} - \psi_2 \der{\psi_1}{t} \right) , \\[2.5ex]
+    \displaystyle \psi_1 \, \frac{\partial^2\psi_2}{\partial t \, \partial\ph} - \psi_2 \, \frac{\partial^2\psi_1}{\partial t \, \partial\ph} = \der{}{t} \left( \psi_1 \der{\psi_2}{\ph} \right) - \der{}{\ph} \left( \psi_2 \der{\psi_1}{t} \right) ,
+    \end{array}
+\]
+the second derivatives with respect to $\ph$ being treated as those with respect to $t$.
+\item \emph{Angular derivatives.} They are also the same, and
+\[
+    \psi_1 \, \der{}{\th} \left( \sin\th \, \der{\psi_2}{\th} \right) - \psi_2 \, \der{}{\th} \left( \sin\th \, \der{\psi_1}{\th} \right) = \der{}{\th} \left[ \sin\th \left( \psi_1 \der{\psi_2}{\th} - \psi_2 \der{\psi_1}{\th} \right) \right] .
+\]
+\item \emph{First derivatives.} The terms $-2s \, c_\ph \, \partial_\ph$ and $-2s \, c_t \, \partial_t$ of $\mathcal{T}_s$, where $c_\ph$ and $c_t$ are the two brackets of (\ref{e:teu:def_T}), change sign with $s$: they contribute $-2s \, c_\ph \, ( \psi_1 \partial_\ph\psi_2 + \psi_2 \partial_\ph\psi_1 ) = \partial_\ph ( -2s \, c_\ph \, \psi_1\psi_2 )$, and likewise for $t$.
+\item \emph{Radial derivatives and potential.} Let a prime denote the derivative with respect to $r$. Since $\Delta^{s+1} ( \Delta^{-s} \psi_1 )' = \Delta \, \psi_1' - s \Delta' \psi_1$ and $\Delta'' = 2$,
+\[
+    \left( \Delta^{s+1} \left( \Delta^{-s} \psi_1 \right) ' \right) ' = \Delta \, \psi_1'' + ( 1 - s ) \, \Delta' \psi_1' - 2s \, \psi_1 = \Delta^s \left( \Delta^{1-s} \psi_1' \right) ' - 2s \, \psi_1 .
+\]
+(This is the identity that underlies the symmetry (\ref{e:teu:radial_s_minus_s}) of the radial equation.)
+The radial and potential terms of $\mathcal{T}_{-s}\psi_1$ are thus $- \Delta^s ( \Delta^{1-s} \psi_1' )' + ( s^2\cot^2\th + s ) \psi_1 = - ( \Delta^{s+1} ( \Delta^{-s} \psi_1 )' )' + ( s^2\cot^2\th - s ) \psi_1$, and their contribution to $\psi_1 \, \mathcal{T}_s\psi_2 - \psi_2 \, \mathcal{T}_{-s}\psi_1$ is, the potential terms cancelling,
+\[
+    - \Delta^{-s} \psi_1 \left( \Delta^{s+1} \psi_2' \right) ' + \psi_2 \left( \Delta^{s+1} \left( \Delta^{-s} \psi_1 \right) ' \right) ' = \der{}{r} \left[ \Delta^{s+1} \left( \psi_2 \left( \Delta^{-s} \psi_1 \right) ' - \Delta^{-s} \psi_1 \, \psi_2' \right) \right] . \qedhere
+\]
+\end{itemize}
+\end{proof}
+
+This lemma provides an independent proof of the relations (\ref{e:rec:O_dagger_em}) and (\ref{e:rec:O_dagger}) on the Kerr spacetime. It also shows that, among the operators $\rho^{-2} \mathcal{T}_s$, only the one with $s=0$ --- the opposite of the d'Alembertian, by (\ref{e:teu:O_T}) --- is formally self-adjoint, since $\mathcal{T}_{-s}\neq\mathcal{T}_s$ for $s\neq 0$.
+It is the origin of two facts met in Chap.~\ref{s:teu}: the radial functions of spin weights $s$ and $-s$ are related by complex conjugation and multiplication by $\Delta^s$ (Property~\ref{p:teu:radial_sym}), and the conserved form of Sec.~\ref{s:teu:sesqui} pairs a solution for the spin weight $s$ with a solution for the spin weight $-s$.
+
+\begin{tprop}{Hertz potentials on the Kerr spacetime}{rec:Hertz_Kerr}
+On the Kerr spacetime, with the Kinnersley tetrad, let $\psi$ be a smooth function on an open subset of the domain $r>r_+$, $0<\th<\pi$ of the Boyer-Lindquist coordinates, and let $\mathcal{D}_n^\pm$, $\mathcal{L}_n^\pm$ be the operators (\ref{e:teu:def_DL}).
+\begin{enumerate}
+\item \emph{(ingoing radiation gauge)} If $\mathcal{T}_{-2}\psi = 0$, the perturbation $\w{h} = \mathscr{S}_0^\dagger\psi$, which is a solution of the linearized Einstein equation in vacuum and obeys (\ref{e:rec:IRG}), has the components
+\be \label{e:rec:IRG_Kerr}
+    \encadre{ \begin{array}{l}
+    \displaystyle h_{kk} = - \frac{1}{4 \, \zeta \bar\zeta^2} \; \mathcal{L}_1^+ \left[ \zeta^4 \, \mathcal{L}_2^+ \tilde\psi \right] , \qquad
+    h_{\bar{m}\bar{m}} = - \frac{1}{2 \, \zeta} \; \mathcal{D}_0^+ \left[ \zeta^4 \, \mathcal{D}_0^+ \tilde\psi \right] , \\[2.5ex]
+    \displaystyle h_{k\bar{m}} = - \frac{\bar\zeta}{4\sqrt{2} \, \zeta} \left\{ \mathcal{D}_0^+ \left[ \frac{\zeta^4}{\bar\zeta^2} \, \mathcal{L}_2^+ \tilde\psi \right] + \mathcal{L}_2^+ \left[ \frac{\zeta^4}{\bar\zeta^2} \, \mathcal{D}_0^+ \tilde\psi \right] \right\} ,
+    \end{array} }
+\ee
+with $\tilde\psi := \psi/\zeta^3$.
+\item \emph{(outgoing radiation gauge)} If $\psi = \spr^{-4} \psi'$ with $\mathcal{T}_2\psi' = 0$, the perturbation $\w{h} = \mathscr{S}_4^\dagger\psi$, which is a solution of the linearized Einstein equation in vacuum and obeys (\ref{e:rec:ORG}), has the components
+\be \label{e:rec:ORG_Kerr}
+    \encadre{ \begin{array}{l}
+    \displaystyle h_{\el\el} = - \frac{\zeta}{4} \; \mathcal{L}_1^- \left[ \zeta^4 \, \mathcal{L}_2^- \check\psi \right] , \qquad
+    h_{mm} = - \frac{\Delta^2 \, \zeta}{8 \, \bar\zeta^2} \; \mathcal{D}_2^- \left[ \zeta^4 \, \mathcal{D}_2^- \check\psi \right] , \\[2.5ex]
+    \displaystyle h_{\el m} = \frac{\Delta \, \zeta\bar\zeta}{8\sqrt{2}} \left\{ \mathcal{D}_2^- \left[ \frac{\zeta^4}{\bar\zeta^2} \, \mathcal{L}_2^- \check\psi \right] + \mathcal{L}_2^- \left[ \frac{\zeta^4}{\bar\zeta^2} \, \mathcal{D}_2^- \check\psi \right] \right\} ,
+    \end{array} }
+\ee
+with $\check\psi := \psi/\zeta^7 = \psi'/\zeta^3$.
+\item \emph{(electromagnetic field)} If $\mathcal{T}_{-1}\psi = 0$, the potential (\ref{e:rec:Hertz_em_l}), which is a solution of the Maxwell equations without current, is
+\be \label{e:rec:Hertz_em_Kerr_l}
+    \w{A} = \frac{\zeta}{2} \left[ \frac{1}{\sqrt{2} \, \bar\zeta} \; \mathcal{L}_1^+ \! \left( \frac{\psi}{\zeta} \right) \wl - \mathcal{D}_0^+ \! \left( \frac{\psi}{\zeta} \right) \w{m} \right] ;
+\ee
+if $\psi = \spr^{-2} \psi'$ with $\mathcal{T}_1\psi' = 0$, the potential (\ref{e:rec:Hertz_em_k}) is
+\be \label{e:rec:Hertz_em_Kerr_k}
+    \w{A} = - \frac{\zeta^2}{2} \left[ \frac{\Delta}{2 \, \bar\zeta} \; \mathcal{D}_1^- \! \left( \frac{\psi}{\zeta^3} \right) \bar{\w{m}} + \frac{1}{\sqrt{2}} \; \mathcal{L}_1^- \! \left( \frac{\psi}{\zeta^3} \right) \w{k} \right] .
+\ee
+\end{enumerate}
+For a potential of the form $\psi = \mathrm{e}^{-\mathrm{i}\omega t + \mathrm{i}\mm\ph} \, \hat\psi(r,\th)$, these formulas hold for the amplitudes, with the ordinary differential operators (\ref{e:rec:DL_modes}).
+Nothing is claimed here on the behaviour of these fields on the rotation axis and on the horizon, where the Kinnersley tetrad is singular.
+\end{tprop}
+\begin{proof}
+\emph{The equations of the potentials.} With $\Psi_2^{\, 4/3}$ replaced by $\spr^4$, the hypothesis of point~1 of Property~\ref{p:rec:Hertz_grav} is $\mathcal{O}_4 ( \spr^4 \psi ) = 0$, i.e. $\mathcal{T}_{-2}\psi = 0$ by (\ref{e:teu:O_T});
+that of point~2 is $\mathcal{O}_0 ( \spr^4 \psi ) = 0$, i.e. $\mathcal{T}_2 ( \spr^4 \psi ) = 0$. Similarly, the hypotheses of Property~\ref{p:rec:Hertz_em} are $\mathcal{O}_{\phi_2} ( \spr^2 \psi ) = 0$, i.e. $\mathcal{T}_{-1}\psi = 0$, and $\mathcal{O}_{\phi_0} ( \spr^2 \psi ) = 0$, i.e. $\mathcal{T}_1 ( \spr^2 \psi ) = 0$, by (\ref{e:rec:O_T_em}).
+
+\emph{Reduced forms.} We proceed as in the proof of Property~\ref{p:rec:sources_BL}, with the values (\ref{e:teu:tetrad_ops})-(\ref{e:teu:spin_zeta}) of the Kinnersley tetrad ($\varepsilon = 0$) and the conjugation rules (\ref{e:rec:conjugation}).
+For the six operators of (\ref{e:rec:IRG_components}), using $\bar\alpha = \bar\pi - \beta$,
+\be \label{e:rec:six_ops_IRG}
+    \begin{array}{l}
+    \displaystyle \delta + 4\beta + 3\tau = \frac{1}{\sqrt{2} \, \bar\zeta} \left( \mathcal{L}_2^+ - \frac{3\mathrm{i}a\sin\th}{\zeta} \right) = \frac{\zeta^3}{\sqrt{2} \, \bar\zeta} \, \mathcal{L}_2^+ \, \frac{1}{\zeta^3} , \\[2.5ex]
+    \displaystyle D + 3\spr = \mathcal{D}_0^+ - \frac{3}{\zeta} = \zeta^3 \, \mathcal{D}_0^+ \, \frac{1}{\zeta^3} , \qquad D - \spr = \mathcal{D}_0^+ + \frac{1}{\zeta} = \frac{1}{\zeta} \, \mathcal{D}_0^+ \, \zeta , \\[2.5ex]
+    \displaystyle \delta + 3\beta + \bar\alpha - \tau = \frac{1}{\sqrt{2} \, \bar\zeta} \left[ \mathcal{L}_1^+ + \mathrm{i}a\sin\th \left( \frac{1}{\zeta} - \frac{1}{\bar\zeta} \right) \right] = \frac{1}{\sqrt{2} \, \zeta\bar\zeta^2} \, \mathcal{L}_1^+ \, \zeta\bar\zeta , \\[2.5ex]
+    \displaystyle D - \spr + \bar\spr = \mathcal{D}_0^+ + \frac{1}{\zeta} - \frac{1}{\bar\zeta} = \frac{\bar\zeta}{\zeta} \, \mathcal{D}_0^+ \, \frac{\zeta}{\bar\zeta} , \\[2.5ex]
+    \displaystyle \delta + 3\beta - \bar\alpha - \tau - \bar\pi = \frac{1}{\sqrt{2} \, \bar\zeta} \left[ \mathcal{L}_2^+ + \mathrm{i}a\sin\th \left( \frac{1}{\zeta} + \frac{2}{\bar\zeta} \right) \right] = \frac{\bar\zeta}{\sqrt{2} \, \zeta} \, \mathcal{L}_2^+ \, \frac{\zeta}{\bar\zeta^2} .
+    \end{array}
+\ee
+We have used $\delta + 3\beta + \bar\alpha - \tau = \delta + 2\beta + \bar\pi - \tau$ and $\delta + 3\beta - \bar\alpha - \tau - \bar\pi = \delta + 4\beta - 2\bar\pi - \tau$, as well as
+\[
+    4\beta = \frac{2\cot\th}{\sqrt{2} \, \bar\zeta} , \qquad \tau = - \frac{1}{\sqrt{2} \, \bar\zeta} \, \frac{\mathrm{i}a\sin\th}{\zeta} , \qquad \bar\pi = - \frac{1}{\sqrt{2} \, \bar\zeta} \, \frac{\mathrm{i}a\sin\th}{\bar\zeta} .
+\]
+Inserting into (\ref{e:rec:IRG_components}),
+\[
+    h_{kk} = - \frac{1}{2} \, \frac{1}{\sqrt{2} \, \zeta\bar\zeta^2} \, \mathcal{L}_1^+ \, \zeta\bar\zeta \; \frac{\zeta^3}{\sqrt{2} \, \bar\zeta} \, \mathcal{L}_2^+ \, \frac{\psi}{\zeta^3} , \qquad
+    h_{\bar{m}\bar{m}} = - \frac{1}{2} \, \frac{1}{\zeta} \, \mathcal{D}_0^+ \, \zeta \; \zeta^3 \, \mathcal{D}_0^+ \, \frac{\psi}{\zeta^3} ,
+\]
+and
+\[
+    h_{k\bar{m}} = - \frac{1}{4} \left[ \frac{\bar\zeta}{\zeta} \, \mathcal{D}_0^+ \, \frac{\zeta}{\bar\zeta} \; \frac{\zeta^3}{\sqrt{2} \, \bar\zeta} \, \mathcal{L}_2^+ \tilde\psi + \frac{\bar\zeta}{\sqrt{2} \, \zeta} \, \mathcal{L}_2^+ \, \frac{\zeta}{\bar\zeta^2} \; \zeta^3 \, \mathcal{D}_0^+ \tilde\psi \right] .
+\]
+This is (\ref{e:rec:IRG_Kerr}).
+
+For the outgoing radiation gauge, the components of $\w{h} = \mathscr{S}_4^\dagger\psi$ are read on (\ref{e:rec:S4_dagger}): $h_{\el\el}$ is the coefficient of $k_\alpha k_\beta$, $h_{mm}$ that of $\bar{m}_\alpha \bar{m}_\beta$, and $h_{\el m}$ is $- \frac{1}{2}$ times that of $k_{(\alpha} \bar{m}_{\beta)}$.
+With $\alpha = \pi - \bar\beta$, $\gamma = \mu + \Delta'/(4\rho^2)$ and $\bar\gamma = \bar\mu + \Delta'/(4\rho^2)$, the six operators are
+\be \label{e:rec:six_ops_ORG}
+    \begin{array}{l}
+    \displaystyle \bar\delta - 4\alpha - 3\pi = \bar\delta + 4\bar\beta - 7\pi = \frac{1}{\sqrt{2} \, \zeta} \left( \mathcal{L}_2^- - \frac{7\mathrm{i}a\sin\th}{\zeta} \right) = \frac{\zeta^6}{\sqrt{2}} \, \mathcal{L}_2^- \, \frac{1}{\zeta^7} , \\[2.5ex]
+    \displaystyle \Dk - 4\gamma - 3\mu = \Dk - 7\mu - \frac{\Delta'}{\rho^2} = - \frac{\Delta}{2\rho^2} \left( \mathcal{D}_2^- - \frac{7}{\zeta} \right) = - \frac{\Delta \, \zeta^6}{2 \, \bar\zeta} \, \mathcal{D}_2^- \, \frac{1}{\zeta^7} , \\[2.5ex]
+    \displaystyle \bar\delta - \bar\beta - 3\alpha + \pi = \bar\delta + 2\bar\beta - 2\pi = \frac{1}{\sqrt{2} \, \zeta} \left( \mathcal{L}_1^- - \frac{2\mathrm{i}a\sin\th}{\zeta} \right) = \frac{\zeta}{\sqrt{2}} \, \mathcal{L}_1^- \, \frac{1}{\zeta^2} , \\[2.5ex]
+    \displaystyle \Dk - 3\gamma + \bar\gamma + \mu = \Dk - 2\mu + \bar\mu - \frac{\Delta'}{2\rho^2} = - \frac{\Delta}{2\rho^2} \left( \mathcal{D}_1^- - \frac{2}{\zeta} + \frac{1}{\bar\zeta} \right) = - \frac{\Delta \, \zeta}{2 \, \bar\zeta^2} \, \mathcal{D}_1^- \, \frac{\bar\zeta}{\zeta^2} , \\[2.5ex]
+    \displaystyle \bar\delta + \bar\beta - 3\alpha + \bar\tau + \pi = \bar\delta + 4\bar\beta - 2\pi + \bar\tau = \frac{1}{\sqrt{2} \, \zeta} \left[ \mathcal{L}_2^- - \mathrm{i}a\sin\th \left( \frac{2}{\zeta} - \frac{1}{\bar\zeta} \right) \right] = \frac{\zeta\bar\zeta}{\sqrt{2}} \, \mathcal{L}_2^- \, \frac{1}{\zeta^2\bar\zeta} , \\[2.5ex]
+    \displaystyle \Dk - 3\gamma - \bar\gamma + \mu - \bar\mu = \Dk - 2\mu - 2\bar\mu - \frac{\Delta'}{\rho^2} = - \frac{\Delta}{2\rho^2} \left( \mathcal{D}_2^- - \frac{2}{\zeta} - \frac{2}{\bar\zeta} \right) = - \frac{\Delta \, \zeta\bar\zeta}{2} \, \mathcal{D}_2^- \, \frac{1}{\zeta^2\bar\zeta^2} .
+    \end{array}
+\ee
+Hence $h_{\el\el} = - \frac{1}{2} ( \zeta/\sqrt{2} ) \, \mathcal{L}_1^- \zeta^{-2} ( \zeta^6/\sqrt{2} ) \, \mathcal{L}_2^- \check\psi = - ( \zeta/4 ) \, \mathcal{L}_1^- [ \zeta^4 \mathcal{L}_2^- \check\psi ]$ and, the minus signs of the two factors compensating each other,
+\[
+    h_{mm} = - \frac{1}{2} \, \frac{\Delta \, \zeta}{2 \, \bar\zeta^2} \, \mathcal{D}_1^- \, \frac{\bar\zeta}{\zeta^2} \; \frac{\Delta \, \zeta^6}{2 \, \bar\zeta} \, \mathcal{D}_2^- \check\psi = - \frac{\Delta \, \zeta}{8 \, \bar\zeta^2} \, \mathcal{D}_1^- \left[ \Delta \, \zeta^4 \, \mathcal{D}_2^- \check\psi \right] = - \frac{\Delta^2 \, \zeta}{8 \, \bar\zeta^2} \, \mathcal{D}_2^- \left[ \zeta^4 \, \mathcal{D}_2^- \check\psi \right] ,
+\]
+by $\mathcal{D}_1^- \Delta = \Delta \, \mathcal{D}_2^-$. The coefficient of $k_{(\alpha} \bar{m}_{\beta)}$ in (\ref{e:rec:S4_dagger}) is
+\[
+    \begin{split}
+    & \frac{1}{2} \left[ - \frac{\Delta \, \zeta\bar\zeta}{2} \, \mathcal{D}_2^- \, \frac{1}{\zeta^2\bar\zeta^2} \; \frac{\zeta^6}{\sqrt{2}} \, \mathcal{L}_2^- \check\psi - \frac{\zeta\bar\zeta}{\sqrt{2}} \, \mathcal{L}_2^- \, \frac{1}{\zeta^2\bar\zeta} \; \frac{\Delta \, \zeta^6}{2 \, \bar\zeta} \, \mathcal{D}_2^- \check\psi \right] \\
+    & \qquad = - \frac{\Delta \, \zeta\bar\zeta}{4\sqrt{2}} \left\{ \mathcal{D}_2^- \left[ \frac{\zeta^4}{\bar\zeta^2} \, \mathcal{L}_2^- \check\psi \right] + \mathcal{L}_2^- \left[ \frac{\zeta^4}{\bar\zeta^2} \, \mathcal{D}_2^- \check\psi \right] \right\} ,
+    \end{split}
+\]
+and multiplying by $- \frac{1}{2}$ gives $h_{\el m}$.
+
+For the electromagnetic potentials, the same rules give
+\[
+    \begin{array}{l}
+    \displaystyle \delta + 2\beta + \tau = \frac{1}{\sqrt{2} \, \bar\zeta} \left( \mathcal{L}_1^+ - \frac{\mathrm{i}a\sin\th}{\zeta} \right) = \frac{\zeta}{\sqrt{2} \, \bar\zeta} \, \mathcal{L}_1^+ \, \frac{1}{\zeta} , \qquad D + \spr = \zeta \, \mathcal{D}_0^+ \, \frac{1}{\zeta} , \\[2.5ex]
+    \displaystyle \Dk - 2\gamma - \mu = \Dk - 3\mu - \frac{\Delta'}{2\rho^2} = - \frac{\Delta}{2\rho^2} \left( \mathcal{D}_1^- - \frac{3}{\zeta} \right) = - \frac{\Delta \, \zeta^2}{2 \, \bar\zeta} \, \mathcal{D}_1^- \, \frac{1}{\zeta^3} , \\[2.5ex]
+    \displaystyle \bar\delta - 2\alpha - \pi = \bar\delta + 2\bar\beta - 3\pi = \frac{1}{\sqrt{2} \, \zeta} \left( \mathcal{L}_1^- - \frac{3\mathrm{i}a\sin\th}{\zeta} \right) = \frac{\zeta^2}{\sqrt{2}} \, \mathcal{L}_1^- \, \frac{1}{\zeta^3} .
+    \end{array}
+\]
+The first line turns (\ref{e:rec:Hertz_em_l}) into (\ref{e:rec:Hertz_em_Kerr_l}) and the last two turn (\ref{e:rec:Hertz_em_k}) into (\ref{e:rec:Hertz_em_Kerr_k}).
+
+The last statement results from the fact that $\mathcal{K}$ and $\mathcal{Q}$ act on the functions proportional to $\mathrm{e}^{-\mathrm{i}\omega t + \mathrm{i}\mm\ph}$ as the multiplications by $-\mathrm{i}K$ and $Q$.
+\end{proof}
+
+These expressions, and the fact that they solve the linearized Einstein equation and the Maxwell equations, have been checked by computer algebra (Sec.~\ref{s:rec:computer}).
+Note that the potential of the ingoing radiation gauge obeys the Teukolsky equation of spin weight $-2$ itself, whereas that of the outgoing radiation gauge is $\spr^{-4}$ times a solution of the equation of spin weight $+2$:
+this asymmetry is that of the master variables (\ref{e:teu:master}), $\psi^{[2]} = \Psi_0^{(1)}$ and $\psi^{[-2]} = \spr^{-4} \Psi_4^{(1)}$, and ultimately that of the Kinnersley tetrad, which is not invariant under the prime operation.
+The solutions of the Teukolsky equation in vacuum being known --- the modes $\mathrm{e}^{-\mathrm{i}\omega t + \mathrm{i}\mm\ph} R(r) \, S(\th)$ of Chap.~\ref{s:teu} ---, (\ref{e:rec:IRG_Kerr}) and (\ref{e:rec:ORG_Kerr}) provide explicit metric perturbations of the Kerr black hole, mode by mode. This is the basis of the reconstruction procedure developed in the next sections.
+
+\paragraph{Back to the amplitudes of the radiation.}
+We can now come back to the formula (\ref{e:rec:Z_integral}), which expresses the amplitudes $Z^\infty$ and $Z^{\Hor}$ as integrals of the energy-momentum tensor against second derivatives of the mode functions. The comparison with (\ref{e:rec:ORG_Kerr}) is striking.
+
+\begin{tprop}{the amplitudes as overlaps with a vacuum perturbation}{rec:reciprocity}
+Under the hypotheses of Property~\ref{p:rec:Z_integral}, with $R^\sharp$ standing for $R^{\rm in}$ or $R^{\rm up}$ (spin weight $-2$, mode $(\ell,\mm,\omega)$), let
+\be \label{e:rec:psi_sharp}
+    \psi^\sharp := \mathrm{e}^{\mathrm{i}\omega t - \mathrm{i}\mm\ph} \; \zeta^4 \; \frac{R^\sharp(r)}{\Delta^2} \; S_\ell(\th) .
+\ee
+Then
+\begin{enumerate}
+\item $\spr^4 \psi^\sharp$ is a solution of the Teukolsky equation of spin weight $+2$, so that $\w{h}^\sharp := \mathscr{S}_4^\dagger\psi^\sharp$ is a solution of the linearized Einstein equation in vacuum, in the outgoing radiation gauge;
+\item the integral (\ref{e:rec:Z_integral}) is
+\be \label{e:rec:reciprocity}
+    \encadre{ \mathcal{I}[ R^\sharp ] = - 16\pi \int_{r_{\rm a}}^{r_{\rm b}} \!\! \int_0^\pi T^{\alpha\beta} \, h^\sharp_{\alpha\beta} \; \rho^2\sin\th \, \D\th \, \D r } ,
+\ee
+the function $T^{\alpha\beta} h^\sharp_{\alpha\beta}$ being independent of $t$ and $\ph$. In particular,
+\be \label{e:rec:Z_overlap}
+    \begin{array}{l}
+    \displaystyle Z^\infty_{\ell} = - \frac{8}{\mathscr{W}} \int_{t = {\rm const}} T^{\alpha\beta} \, h^{\rm in}_{\alpha\beta} \, \sqrt{-g} \; \D r \, \D\th \, \D\ph , \\[2.5ex]
+    \displaystyle Z^{\Hor}_{\ell} = - \frac{8}{\mathscr{W}} \int_{t = {\rm const}} T^{\alpha\beta} \, h^{\rm up}_{\alpha\beta} \, \sqrt{-g} \; \D r \, \D\th \, \D\ph ,
+    \end{array}
+\ee
+where $\w{h}^{\rm in}$ and $\w{h}^{\rm up}$ are the tensors $\w{h}^\sharp$ associated with $R^{\rm in}$ and $R^{\rm up}$;
+\item if $\iota$ denotes the reflection $(t,r,\th,\ph)\mapsto(-t,r,\th,-\ph)$, which is an isometry of the Kerr metric, and $\psi_\sharp := \mathrm{e}^{-\mathrm{i}\omega t + \mathrm{i}\mm\ph} \, R^\sharp \, S_\ell$ the mode itself, which obeys $\mathcal{T}_{-2}\psi_\sharp = 0$, then
+\be \label{e:rec:reflection}
+    \encadre{ \w{h}^\sharp = \frac{1}{4} \; \iota^* \left( \mathscr{S}_0^\dagger\psi_\sharp \right) } :
+\ee
+up to the factor $1/4$, $\w{h}^\sharp$ is the image under the reflection of the perturbation in the ingoing radiation gauge whose Hertz potential is the mode $\psi_\sharp$.
+\end{enumerate}
+\end{tprop}
+\begin{proof}
+\emph{1.} We have to show that $\psi' := \spr^4\psi^\sharp = \mathrm{e}^{\mathrm{i}\omega t - \mathrm{i}\mm\ph} \, \Delta^{-2} R^\sharp \, S_\ell$ obeys $\mathcal{T}_2\psi' = 0$. It is a function of the type considered in Property~\ref{p:teu:separation}, for the frequency $-\omega$ and the azimuthal number $-\mm$.
+Let $\lambda$ be the separation constant of the mode, so that $\mathcal{R}_{-2}[\omega,\mm,\lambda] R^\sharp = 0$ and $\mathcal{S}_{-2} S_\ell = 0$. By (\ref{e:teu:radial_s_minus_s}) with $s=2$, $\mathcal{R}_{-2}[\omega,\mm,\lambda'+4] ( \Delta^2 R ) = \Delta^2 \, \mathcal{R}_2[-\omega,-\mm,\lambda'] R$ for any $R$ and $\lambda'$; with $R = \Delta^{-2} R^\sharp$ and $\lambda' = \lambda - 4$, the left-hand side vanishes: $\Delta^{-2} R^\sharp$ is a solution of the radial equation for the spin weight $2$, the frequency $-\omega$, the azimuthal number $-\mm$ and the separation constant $\lambda - 4$.
+For the angular equation, the bracket of (\ref{e:teu:angular_op}) is unchanged when $( s, \omega, \mm, A )$ is replaced by $( -s, -\omega, -\mm, A + 2s )$ (Property~\ref{p:teu:spheroidal}, point~3), i.e. when $( s, \omega, \mm, \lambda )$ is replaced by $( -s, -\omega, -\mm, \lambda + 2s )$:
+$S_\ell$ is a solution of the angular equation for the spin weight $2$, the frequency $-\omega$, the azimuthal number $-\mm$ and the separation constant $\lambda - 4$ as well. By Property~\ref{p:teu:separation}, $\mathcal{T}_2\psi' = 0$, and point~2 of Property~\ref{p:rec:Hertz_Kerr} applies to $\psi^\sharp = \spr^{-4}\psi'$.
+
+\emph{2.} By (\ref{e:rec:S4_dagger}), $T^{\alpha\beta} h^\sharp_{\alpha\beta} = h^\sharp_{\el\el} \, T_{kk} + h^\sharp_{mm} \, T_{\bar{m}\bar{m}} - 2 \, h^\sharp_{\el m} \, T_{k\bar{m}}$: the coefficients of $k_\alpha k_\beta$, $\bar{m}_\alpha\bar{m}_\beta$ and $k_{(\alpha}\bar{m}_{\beta)}$ are $h^\sharp_{\el\el}$, $h^\sharp_{mm}$ and $-2h^\sharp_{\el m}$, and their contractions with $\w{T}$ are $T_{kk}$, $T_{\bar{m}\bar{m}}$ and $T_{k\bar{m}}$.
+The components of $\w{T}$ are proportional to $\mathrm{e}^{-\mathrm{i}\omega t + \mathrm{i}\mm\ph}$ and those of $\w{h}^\sharp$ to $\mathrm{e}^{\mathrm{i}\omega t - \mathrm{i}\mm\ph}$: the product does not depend on $t$ and $\ph$.
+On the functions proportional to $\mathrm{e}^{\mathrm{i}\omega t - \mathrm{i}\mm\ph}$, $\mathcal{K}$ and $\mathcal{Q}$ act as the multiplications by $\mathrm{i}K$ and $-Q$, so that the operators $\mathcal{D}_n^-$ and $\mathcal{L}_n^-$ of (\ref{e:rec:ORG_Kerr}) act on the amplitudes as the operators $\mathcal{D}_n^+$ and $\mathcal{L}_n^+$ of (\ref{e:rec:DL_modes}), for the frequency $\omega$ and the azimuthal number $\mm$.
+Moreover, the amplitude of $\check\psi = \psi^\sharp/\zeta^7$ is $R^\sharp S_\ell/(\zeta^3\Delta^2)$, which is the function $\mathsf{f}^\sharp$ of (\ref{e:rec:def_f_sharp}). Hence, by (\ref{e:rec:ORG_Kerr}),
+\[
+    \begin{split}
+    - 16\pi\rho^2 \; T^{\alpha\beta} h^\sharp_{\alpha\beta} = \; & 4\pi \, \zeta^2\bar\zeta \, \hat{T}_{kk} \; \mathcal{L}_1^+ \left[ \zeta^4 \, \mathcal{L}_2^+ \mathsf{f}^\sharp \right]
+    + \frac{2\pi \, \Delta^2 \, \zeta^2}{\bar\zeta} \, \hat{T}_{\bar{m}\bar{m}} \; \mathcal{D}_2^+ \left[ \zeta^4 \, \mathcal{D}_2^+ \mathsf{f}^\sharp \right] \\
+    & + \frac{4\pi \, \Delta \, \zeta^2\bar\zeta^2}{\sqrt{2}} \, \hat{T}_{k\bar{m}} \left\{ \mathcal{D}_2^+ \left[ \frac{\zeta^4}{\bar\zeta^2} \, \mathcal{L}_2^+ \mathsf{f}^\sharp \right] + \mathcal{L}_2^+ \left[ \frac{\zeta^4}{\bar\zeta^2} \, \mathcal{D}_2^+ \mathsf{f}^\sharp \right] \right\} ,
+    \end{split}
+\]
+where we have used $\rho^2 = \zeta\bar\zeta$. This is $4\pi$ times the braces of (\ref{e:rec:Z_integral}). Indeed, by the shift property $\mathcal{D}_n^+ \Delta^j = \Delta^j \mathcal{D}_{n+j}^+$ (a consequence of (\ref{e:teu:Leibniz}), since $\partial_r \Delta^j = j \Delta^j \Delta'/\Delta$), and since $\Delta$ commutes with $\mathcal{L}_2^+$,
+\[
+    \begin{array}{l}
+    \displaystyle \mathcal{D}_0^+ \left[ \zeta^4 \, \mathcal{D}_0^+ \left( \Delta^2 \, \mathsf{f}^\sharp \right) \right] = \Delta^2 \, \mathcal{D}_2^+ \left[ \zeta^4 \, \mathcal{D}_2^+ \mathsf{f}^\sharp \right] , \qquad
+    \mathcal{D}_1^+ \left( \Delta \, \mathsf{f}^\sharp \right) = \Delta \, \mathcal{D}_2^+ \mathsf{f}^\sharp , \\[2ex]
+    \displaystyle \mathcal{D}_1^+ \left[ \frac{\zeta^4}{\bar\zeta^2} \, \mathcal{L}_2^+ \left( \Delta \, \mathsf{f}^\sharp \right) \right] = \Delta \, \mathcal{D}_2^+ \left[ \frac{\zeta^4}{\bar\zeta^2} \, \mathcal{L}_2^+ \mathsf{f}^\sharp \right] .
+    \end{array}
+\]
+Integrating over $r$ and $\th$ gives (\ref{e:rec:reciprocity}). Finally, $\sqrt{-g} = \rho^2\sin\th$ and the integrand does not depend on $\ph$, so that $\int \rho^2\sin\th \, \D\th \, \D r = ( 2\pi )^{-1} \int \sqrt{-g} \, \D r \, \D\th \, \D\ph$; (\ref{e:rec:Z_overlap}) follows from $Z^\infty = \mathcal{I}[ R^{\rm in} ]/\mathscr{W}$ and $Z^{\Hor} = \mathcal{I}[ R^{\rm up} ]/\mathscr{W}$.
+
+\emph{3.} The components of the Kerr metric in Boyer-Lindquist coordinates do not depend on $t$ and $\ph$, and the only off-diagonal one is $g_{t\ph}$: $\iota$ is an isometry, and $\iota\circ\iota = \mathrm{id}$. The functions $\Delta$, $\rho^2$, $\zeta$ and $\bar\zeta$ are invariant under $\iota$.
+The push-forward by $\iota$ changes the sign of the components of a vector along $\wpar_t$ and $\wpar_\ph$; by (\ref{e:teu:operators_BL}),
+\[
+    \begin{array}{l}
+    \displaystyle \iota_* \wl = - \frac{r^2+a^2}{\Delta} \, \wpar_t + \wpar_r - \frac{a}{\Delta} \, \wpar_\ph = - \frac{2\rho^2}{\Delta} \, \w{k} , \\[2.5ex]
+    \displaystyle \iota_* \w{m} = \frac{1}{\sqrt{2} \, \bar\zeta} \left( - \mathrm{i}a\sin\th \, \wpar_t + \wpar_\th - \frac{\mathrm{i}}{\sin\th} \, \wpar_\ph \right) = \frac{\zeta}{\bar\zeta} \, \bar{\w{m}} .
+    \end{array}
+\]
+Since $\iota$ is an involutive isometry, the pull-backs of the associated 1-forms $\uu{\el}$, $\uu{k}$, $\uu{m}$ (of components $\el_\alpha$, $k_\alpha$, $m_\alpha$) obey the same relations: $\iota^* \uu{\el} = - ( 2\rho^2/\Delta ) \, \uu{k}$ and $\iota^* \uu{m} = ( \zeta/\bar\zeta ) \, \uu{\bar{m}}$.
+For a function $f$, $\iota^* f = f\circ\iota$ and $\partial_t ( f\circ\iota ) = - ( \partial_t f )\circ\iota$, likewise for $\ph$; hence $\mathcal{K} ( \iota^* f ) = - \iota^* ( \mathcal{K} f )$, $\mathcal{Q} ( \iota^* f ) = - \iota^* ( \mathcal{Q} f )$ and
+\[
+    \iota^* \left( \mathcal{D}_n^+ f \right) = \mathcal{D}_n^- \left( \iota^* f \right) , \qquad \iota^* \left( \mathcal{L}_n^+ f \right) = \mathcal{L}_n^- \left( \iota^* f \right) .
+\]
+Let us apply these rules to $\w{h}_0 := \mathscr{S}_0^\dagger\psi_\sharp = h_{kk} \, \uu{\el}\otimes\uu{\el} + h_{\bar{m}\bar{m}} \, \uu{m}\otimes\uu{m} - 2 h_{k\bar{m}} \, \el_{(\alpha} m_{\beta)}$, with the components (\ref{e:rec:IRG_Kerr}).
+The rescaled potential $\tilde\psi = \psi_\sharp/\zeta^3$ is mapped to $\iota^*\tilde\psi = \mathrm{e}^{\mathrm{i}\omega t - \mathrm{i}\mm\ph} R^\sharp S_\ell/\zeta^3 = \Delta^2 \check\psi$, where $\check\psi = \psi^\sharp/\zeta^7$ is the rescaled potential of $\w{h}^\sharp$ in (\ref{e:rec:ORG_Kerr}). Using $\mathcal{D}_0^- \Delta^2 = \Delta^2 \mathcal{D}_2^-$ and $\rho^2 = \zeta\bar\zeta$, we get
+\[
+    \begin{array}{l}
+    \displaystyle \iota^* \w{h}_0 = \frac{4\rho^4}{\Delta^2} \left( - \frac{\Delta^2}{4 \, \zeta\bar\zeta^2} \, \mathcal{L}_1^- \left[ \zeta^4 \, \mathcal{L}_2^- \check\psi \right] \right) \uu{k}\otimes\uu{k}
+        + \frac{\zeta^2}{\bar\zeta^2} \left( - \frac{\Delta^2}{2 \, \zeta} \, \mathcal{D}_2^- \left[ \zeta^4 \, \mathcal{D}_2^- \check\psi \right] \right) \uu{\bar{m}}\otimes\uu{\bar{m}} \\[3ex]
+    \displaystyle \qquad\quad - 2 \left( - \frac{2\rho^2}{\Delta} \right) \frac{\zeta}{\bar\zeta} \left( - \frac{\Delta^2 \, \bar\zeta}{4\sqrt{2} \, \zeta} \left\{ \mathcal{D}_2^- \left[ \frac{\zeta^4}{\bar\zeta^2} \, \mathcal{L}_2^- \check\psi \right] + \mathcal{L}_2^- \left[ \frac{\zeta^4}{\bar\zeta^2} \, \mathcal{D}_2^- \check\psi \right] \right\} \right) k_{(\alpha} \bar{m}_{\beta)} ,
+    \end{array}
+\]
+i.e., by (\ref{e:rec:ORG_Kerr}), $\iota^* \w{h}_0 = 4 h^\sharp_{\el\el} \, \uu{k}\otimes\uu{k} + 4 h^\sharp_{mm} \, \uu{\bar{m}}\otimes\uu{\bar{m}} - 8 h^\sharp_{\el m} \, k_{(\alpha} \bar{m}_{\beta)} = 4 \, \w{h}^\sharp$.
+\end{proof}
+
+This result explains the structure noticed at the end of Sec.~\ref{s:rec:amplitudes}. The integrations by parts performed there were nothing but the computation of the adjoint of $\mathscr{S}_4$, restricted to a mode. Indeed, by the definition (\ref{e:rec:def_T_s}) of the source, $T^{[-2]} = 4 \, \spr^{-4} \mathscr{S}_4\w{T} = 4 \, \zeta^4 \mathscr{S}_4\w{T}$, and by (\ref{e:rec:def_radial_source}),
+\[
+    \mathcal{I}[ R^\sharp ] = \int R^\sharp \, \Delta^{-2} \, \mathfrak{T}_\ell \, \D r = - 16\pi \int\!\!\int \psi^\sharp \, ( \mathscr{S}_4\w{T} ) \; \rho^2\sin\th \, \D\th \, \D r ,
+\]
+so that (\ref{e:rec:reciprocity}) is the integrated form of the identity (\ref{e:rec:def_adjoint}) that defines $\mathscr{S}_4^\dagger$.
+But Wald's theorem adds a piece of information that the computation of Sec.~\ref{s:rec:amplitudes} could not reveal: \emph{the tensor against which the source is integrated is itself a solution of the linearized Einstein equation.}
+The amplitude of the gravitational wave emitted by a source in the mode $(\ell,\mm,\omega)$ is the overlap of its energy-momentum tensor with a vacuum perturbation, namely the one generated by the mode function $R^{\rm in}$ with the opposite frequency and azimuthal number.
+By point~3, $\w{h}^{\rm in}$ is, up to the factor $1/4$, the image under the reflection $\iota$ --- which reverses the direction of time and the sense of the rotation --- of the perturbation whose Hertz potential, in the ingoing radiation gauge, is the mode $\mathrm{e}^{-\mathrm{i}\omega t + \mathrm{i}\mm\ph} R^{\rm in} S_\ell$.
+The latter is a scattering state: for real $\omega$ and $k>0$, its potential is made of a wave coming from infinity, of a wave reflected to infinity and of a wave that enters the black hole [Eq.~(\ref{e:teu:R_in})].
+Accordingly, $\w{h}^{\rm in}$ is a \emph{time-reversed} scattering state: in terms of its potential, which behaves as $\mathrm{e}^{\mathrm{i} ( \omega t - k r_* )}$ near the horizon and contains the term $B^{\rm inc} \, \mathrm{e}^{\mathrm{i}\omega ( t - r_* )}/r$ at infinity,
+a wave emerging from the past horizon and a wave coming from infinity combine into a single wave that escapes to infinity.
+This is a form of reciprocity between emission and scattering: a source radiates into a mode in proportion to its overlap with the time-reversed mode.
+One should keep in mind that these states are characterized here through their Hertz potentials, not through their Weyl scalars; the relation between the two is the subject of Sec.~\fwdref{s:rec:inversion}{10.6}.
+For a point particle of 4-velocity $\w{u}$, whose energy-momentum tensor is proportional to $u^\alpha u^\beta$ times a Dirac distribution supported by the worldline, the integral reduces to an integral of the single function $h^{\rm in}_{\alpha\beta} u^\alpha u^\beta$ along the worldline (Sec.~\fwdref{s:rec:particle}{10.8}).
+The same structure exists for the electromagnetic field: with $\psi^\sharp := \mathrm{e}^{\mathrm{i}\omega t - \mathrm{i}\mm\ph} \, \zeta^2 \, \Delta^{-1} R^\sharp S_\ell$ (radial function and harmonic of spin weight $-1$) and $\w{A}^\sharp$ the potential (\ref{e:rec:Hertz_em_Kerr_k}) that it generates,
+the first line of (\ref{e:rec:Z_integral_em}) is $\mathcal{I}[ R^\sharp ] = - 2\mu_0 \int\!\!\int j^\alpha A^\sharp_\alpha \, \rho^2\sin\th \, \D\th \, \D r$, as one checks by comparing the two expressions: $\zeta^{-3}\psi^\sharp$ has the amplitude $\mathsf{f}^\sharp_1$, and $\mathcal{D}_0^+ ( \Delta \, \mathsf{f}^\sharp_1 ) = \Delta \, \mathcal{D}_1^+ \mathsf{f}^\sharp_1$.
+
+\begin{notation}
+In this section, a dagger denotes the formal adjoint (\ref{e:rec:def_adjoint}), with respect to the bilinear contraction $\w{\psi}\cdot\w{\chi}$ and to the spacetime volume element; it is not the Hermitian adjoint, and it should not be confused with the daggers of the operators $\mathscr{D}_n^\dagger$, $\mathscr{L}_n^\dagger$ of the literature mentioned in Sec.~\ref{s:teu:proof_master}, which are names of operators (the two are related, though: by Lemma~\ref{p:rec:adjoint_DL}, the formal adjoints of $\mathcal{D}_n^\pm$ and $\mathcal{L}_n^\pm$ involve $\mathcal{D}_{-n}^\mp$ and $\mathcal{L}_{1-n}^\mp$).
+$\w{s}$ is the vector field of (\ref{e:rec:def_adjoint}) (and $s$ the spin weight), $\mathsf{X}_1$, $\mathsf{X}_2$ types of tensor fields, $\mathsf{A}_1,\ldots,\mathsf{A}_6$ the operators of Table~\ref{t:rec:adjoints}, $d_X$ the divergence of a tetrad vector.
+$\psi$ is a Hertz potential; $\tilde\psi = \psi/\zeta^3$ and $\check\psi = \psi/\zeta^7$ are the rescaled potentials of (\ref{e:rec:IRG_Kerr}) and (\ref{e:rec:ORG_Kerr}), $\psi'$ a solution of a Teukolsky equation of positive spin weight (the prime is not a derivative); $\psi^\sharp$ and $\w{h}^\sharp$ are defined by (\ref{e:rec:psi_sharp}), and $\w{A}^\sharp$ is the electromagnetic analogue of $\w{h}^\sharp$.
+In the proof of Lemma~\ref{p:rec:adjoint_T}, $\psi_1$ and $\psi_2$ are two arbitrary functions, $\sigma^\mu$ the four functions of (\ref{e:rec:adjoint_T_div}) (not the spin coefficient $\sigma$, which vanishes on the background), $c_t$ and $c_\ph$ the brackets of (\ref{e:teu:def_T}), and a prime denotes the derivative with respect to $r$.
+The components $h_{kk} = \w{h}(\w{k},\w{k})$, $h_{k\bar{m}}$, \ldots\ are tetrad components, as for $\w{T}$ in Sec.~\ref{s:rec:sources}; $\w{h}'$ and $\w{A}'$ in Property~\ref{p:rec:self_adjoint} are second fields, not derivatives.
+In Example~\ref{x:rec:Hertz_flat}, $f$ and $g$ are the radial and angular factors of $\psi$, and $\w{B}$ a magnetic field.
+As in Sec.~\ref{s:rec:solving}, $\mathcal{D}_n^\pm$ and $\mathcal{L}_n^\pm$ are the operators (\ref{e:teu:def_DL}) or, on the amplitudes of monochromatic functions, the operators (\ref{e:rec:DL_modes}); on a function proportional to $\mathrm{e}^{\mathrm{i}\omega t - \mathrm{i}\mm\ph}$, the operators $\mathcal{D}_n^-$ and $\mathcal{L}_n^-$ of (\ref{e:teu:def_DL}) act as the operators $\mathcal{D}_n^+$ and $\mathcal{L}_n^+$ of (\ref{e:rec:DL_modes}).
+\end{notation}
+
 \section{Computer algebra checks} \label{s:rec:computer}
 
 The computations of this chapter are checked by the following scripts, which are available in the directory \texttt{sage} of the repository of this book.
@@ -1375,3 +2081,29 @@ For the first of the two cases above, the script checks the expression (\ref{e:t
 The following points are not covered by these tests: Property~\ref{p:rec:noncompact}, which is a statement of analysis, and the order-of-magnitude estimates that follow it; the formal contour deformations of Sec.~\ref{s:rec:retarded};
 the intermediate formulas (\ref{e:rec:six_ops_p2}) and (\ref{e:rec:six_ops_m2}), which are tested only through their consequences (\ref{e:rec:sources_BL}); the asymptotic constants of (\ref{e:rec:SN_outside}), which are those of Chap.~\ref{s:teu}; the formula (\ref{e:rec:power_Z}) and Example~\ref{x:rec:scalar_charge}.
 The angular eigenvalues used in the third and fourth parts are computed in double precision and then treated as exact, which is legitimate: all the identities tested there hold for any value of the separation constant.
+
+\paragraph{Section~\ref{s:rec:Hertz}.} The script \texttt{rec\_check3.py} (SymPy, mpmath; about seven minutes), with the module \texttt{kerr\_np.py} (Kerr metric, tetrads, spin coefficients and linearized curvature), has five parts. The Kerr parameters are $m=1$ and $a=3/5$.
+\begin{itemize}
+\item \emph{Adjoints.} For the Kinnersley tetrad and for the tetrad with $\varepsilon\neq 0$ already used for Sec.~\ref{s:rec:sources}, the divergences of the four tetrad vectors are computed in coordinates and compared with (\ref{e:rec:div_tetrad}).
+The adjoint of each first-order operator $\w{v} + f$ is then formed \emph{from the coordinate divergence}, by (\ref{e:rec:adjoint_vector}), without any spin coefficient, and the adjoints of the composite operators by reversing the order of the factors. With these, the script checks, on a generic complex function:
+the sixteen entries of Table~\ref{t:rec:adjoints} and six electromagnetic analogues; the relations (\ref{e:rec:O_dagger_em}) and (\ref{e:rec:O_dagger}) and the explicit forms (\ref{e:rec:O_phi0_dagger}) and (\ref{e:rec:O0_dagger_explicit}); the coefficients of the tensors (\ref{e:rec:S_dagger}) and of the vectors (\ref{e:rec:S_dagger_em}).
+The expressions are symbolic and are evaluated with $40$ digits at two points; the residuals vanish to this accuracy, whereas three deliberately wrong formulas (a coefficient $3\spr$ replaced by $2\spr$, a sign of $\bar\pi$, the omission of the divergence) give relative differences of $52\,\%$, $6\,\%$ and $51\,\%$.
+\item \emph{Kerr spacetime.} With the Kinnersley tetrad: the reduced forms (\ref{e:rec:IRG_Kerr}), (\ref{e:rec:ORG_Kerr}), (\ref{e:rec:Hertz_em_Kerr_l}) and (\ref{e:rec:Hertz_em_Kerr_k}) against (\ref{e:rec:S_dagger}) and (\ref{e:rec:S_dagger_em});
+the identity (\ref{e:rec:adjoint_T_div}), with the four functions $\sigma^\mu$ read off the proof of Lemma~\ref{p:rec:adjoint_T}, for $s = 2$, $1$ and $1/2$ and two generic functions (replacing $\mathcal{T}_{-2}$ by $\mathcal{T}_2$ gives a relative difference of $95\,\%$);
+and the equality of the adjoints of $\mathcal{O}_0$, $\mathcal{O}_4$, $\mathcal{O}_{\phi_0}$, $\mathcal{O}_{\phi_2}$, formed from the coordinate divergences, with $\rho^{-2} \mathcal{T}_{-2}/2$, $\spr^{-4} \rho^{-2} \mathcal{T}_2 \, \spr^4/2$, $\rho^{-2} \mathcal{T}_{-1}/2$ and $\spr^{-2} \rho^{-2} \mathcal{T}_1 \, \spr^2/2$.
+\item \emph{Wald's theorem, end to end.} This is the main test. A local solution of the Teukolsky equation is built as $\mathrm{e}^{-\mathrm{i}\omega t + \mathrm{i}\mm\ph} R(r) S(\th)$ ($\omega = 7/10$, $\mm = 2$), where $R$ and $S$ are the Taylor polynomials of degree four, at the point $r = 31/10$, $\cos\th = 3/5$, of solutions of the radial and angular equations with arbitrary complex data and an arbitrary separation constant ($\lambda = 13/7$);
+the coefficients, computed from the differential equations, are exact Gaussian rationals, so that the Teukolsky equation and its derivatives up to the second order hold exactly at that point --- which is what a fourth-order identity requires.
+From this potential, the script forms the tensor (\ref{e:rec:S0_dagger}) for $s=-2$, and the tensor (\ref{e:rec:S4_dagger}) from $\zeta^4$ times the potential for $s=2$, then the linearized Ricci tensor $\delta\w{R}$ by (\ref{e:lin:delta_Gamma}) and (\ref{e:lin:delta_Riemann}), symbolically, and evaluates it at the point with $60$ digits.
+The largest component of $\delta\w{R}$ is $3\times 10^{-61}$ (resp. $6\times 10^{-61}$) times the largest component of $\w{h}$, which is $20$ (resp. $101$); at a neighbouring point, where the Taylor polynomial is no longer a solution, the same ratio is $0.11$ (resp. $9.2$). The conditions (\ref{e:rec:IRG}) and (\ref{e:rec:ORG}) are checked as well.
+The same test is made for the potentials (\ref{e:rec:Hertz_em_l}) and (\ref{e:rec:Hertz_em_k}), with polynomials of degree three and the Maxwell operator computed in coordinates (residuals $10^{-61}$, against $3\times 10^{-2}$ and $0.15$ at the neighbouring point), and the identity (\ref{e:rec:self_adjoint_em}) is checked for two generic 1-forms.
+\item \emph{Flat spacetime.} For $m = a = 0$, the script verifies exactly (symbolically) the tetrad and the spin coefficients used in Example~\ref{x:rec:Hertz_flat}, the equation obeyed by the two potentials, the closed forms of the 1-forms $\w{A}$, the Maxwell equations and the values of the uniform electric and magnetic fields, as well as the statements made on the potential $r^2 ( \cos\th\cos\ph + \mathrm{i}\sin\ph )$.
+\item \emph{Amplitudes.} The script checks, on local solutions as above, that $\mathrm{e}^{\mathrm{i}\omega t - \mathrm{i}\mm\ph} \Delta^{-2} R S$ is a solution of the Teukolsky equation of spin weight $2$ when $R$ and $S$ obey the radial and angular equations of spin weight $-2$, and likewise for the spin weights $\mp 1$ (point~1 of Property~\ref{p:rec:reciprocity});
+then, for arbitrary functions $R$ and $S$, the equality of each of the three terms of the braces of (\ref{e:rec:Z_integral}), multiplied by $4\pi$, with the corresponding term of $- 16\pi\rho^2 \, T^{\alpha\beta} h^\sharp_{\alpha\beta}$, the tensor $\w{h}^\sharp$ being computed from (\ref{e:rec:S4_dagger}) with the tetrad derivatives; the contraction formula used in the proof, for a generic symmetric tensor; the electromagnetic analogue stated after the proof; and the relation (\ref{e:rec:reflection}), for the ten components and arbitrary functions $R$ and $S$.
+\end{itemize}
+The limitations are the following. The tests are made on the Kerr metric (and on Minkowski spacetime for the example), whereas Properties~\ref{p:rec:adjoint_em} to \ref{p:rec:Hertz_grav} hold on any vacuum background of type~D.
+The end-to-end test is made at one point, for one set of data and for the Kinnersley tetrad only; it relies on the same routine for $\delta\w{R}$ as the test of the identities (\ref{e:rec:SEOT}) by \texttt{rec\_check1.py}, so that an error common to the two would not be detected by their comparison --- but it would have to leave both $\mathscr{S}\mathscr{E} = \mathcal{O}\mathscr{P}$ and $\mathscr{E}\mathscr{S}^\dagger\psi = 0$ intact.
+The self-adjointness of the linearized Einstein operator (Property~\ref{p:lin:symplectic_current}) is not tested separately here; it was tested in Chap.~\ref{s:lin}, on the Schwarzschild background only. The intermediate formulas (\ref{e:rec:six_ops_IRG}) and (\ref{e:rec:six_ops_ORG}) are tested only through their consequences.
+In the first part, the way in which the first-order adjoints are assembled into the tensors (\ref{e:rec:S_dagger}) --- which product multiplies which tensor, and the factors $1/2$ --- is entered by hand on both sides of the comparison: the tensor structure is tested by the end-to-end test only.
+The Kerr spin coefficients of the module \texttt{kerr\_np.py} are those of (\ref{e:npf:Kerr_spin_coef}), entered as such; they were checked against their definitions by the scripts of Chap.~\ref{s:npf}, and here only through the divergences (\ref{e:rec:div_tetrad}) and the identities that involve them.
+The right factors of $\mathcal{O}_{\phi_2}$ are tested only through $\mathcal{O}_{\phi_2}^\dagger$, and the identification of the dipole fields in Example~\ref{x:rec:Hertz_flat} only through the closed form of $\w{A}$.
+Lemma~\ref{p:rec:adjoint_rules} (existence and uniqueness of the adjoint) and the interpretation of $\w{h}^{\rm in}$ as a time-reversed scattering state are not within the reach of such tests.
