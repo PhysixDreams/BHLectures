@@ -1,3 +1,4 @@
+\providecommand{\lbar}{{\mkern0.75mu\mathchar '26\mkern -9.75mu\lambda}}
 \chapter{Sourced perturbations, metric reconstruction and tidal response}
 \label{s:rec}
 
@@ -550,6 +551,787 @@ The letter $\delta$ has two meanings: alone or followed by a Newman-Penrose scal
 Finally, $\w{j}$ is here the electric current, not the second-order metric perturbation of Chap.~\ref{s:lin}, and the letters $\mathscr{S}$, $\mathscr{P}$ and $\mathfrak{S}$ have other meanings in Chaps.~\ref{s:stb}, \ref{s:sup} and \ref{s:rin}.
 \end{notation}
 
+\section{Solving the sourced equation} \label{s:rec:solving}
+
+The master equation (\ref{e:rec:master}) relates the Teukolsky scalars to their sources, on the Kerr spacetime with the Kinnersley tetrad. In this section, we solve it.
+We first bring the sources to a form that is adapted to the Boyer-Lindquist coordinates (Sec.~\ref{s:rec:sources_BL}).
+We then treat the sources that oscillate at a single real frequency: the decomposition on the spheroidal harmonics reduces the problem to the radial Teukolsky equation with a right-hand side (Sec.~\ref{s:rec:modes}), which is solved by means of the Green function built on the solutions $R^{\rm in}$ and $R^{\rm up}$ of Chap.~\ref{s:teu} (Sec.~\ref{s:rec:Green});
+the amplitudes of the field at infinity and on the horizon are integrals of the source against these solutions (Sec.~\ref{s:rec:amplitudes}).
+Section~\ref{s:rec:retarded} relates this construction to the retarded solution for a source that depends on time in an arbitrary way, Sec.~\ref{s:rec:noncompact} deals with the sources that extend to infinity or to the horizon, and Sec.~\ref{s:rec:SN_source} gives the form taken by the sourced equation after the Sasaki-Nakamura transformation of Sec.~\ref{s:teu:SN}.
+
+Throughout the section, the background is the Kerr spacetime with $0\leq a<m$, in Boyer-Lindquist coordinates, and the tetrad is the Kinnersley tetrad (\ref{e:npf:Kinnersley}). We use the notations of Chap.~\ref{s:teu}:
+$\zeta = r - \mathrm{i}a\cos\th$, so that $\spr = -1/\zeta$ and $\rho^2 = \zeta\bar\zeta$, the operators $\mathcal{K}$, $\mathcal{Q}$ of (\ref{e:teu:def_KQ}) and $\mathcal{D}_n^\pm$, $\mathcal{L}_n^\pm$ of (\ref{e:teu:def_DL}).
+
+\subsection{The sources in Boyer-Lindquist coordinates} \label{s:rec:sources_BL}
+
+The sources (\ref{e:rec:def_T_s}) are defined through the operators (\ref{e:rec:def_S}) and (\ref{e:rec:def_em_ops}), which involve the directional derivatives along the tetrad vectors and nine spin coefficients.
+As for the decoupled operators themselves (Lemma~\ref{p:teu:reduced}), these expressions collapse, on the Kerr spacetime, to compositions of the operators $\mathcal{D}_n^\pm$ and $\mathcal{L}_n^\pm$.
+The mechanism is the following: by the Leibniz rules (\ref{e:teu:Leibniz}), the shift property $\mathcal{D}_n^\pm \Delta^j = \Delta^j \mathcal{D}_{n+j}^\pm$ and the derivatives $\partial\zeta/\partial r = \partial\bar\zeta/\partial r = 1$, $\partial\zeta/\partial\th = - \partial\bar\zeta/\partial\th = \mathrm{i}a\sin\th$ [Eq.~(\ref{e:teu:spin_zeta}) and the lines that precede it], we have, for any integers $n$, $j$, $p$, $q$ and any function $\psi$,
+\be \label{e:rec:conjugation}
+    \begin{split}
+    \mathcal{D}_n^\pm \left( \zeta^p \bar\zeta^q \Delta^j \, \psi \right) & = \zeta^p \bar\zeta^q \Delta^j \left( \mathcal{D}_{n+j}^\pm + \frac{p}{\zeta} + \frac{q}{\bar\zeta} \right) \psi , \\
+    \mathcal{L}_n^\pm \left( \zeta^p \bar\zeta^q \, \psi \right) & = \zeta^p \bar\zeta^q \left[ \mathcal{L}_n^\pm + \mathrm{i}a\sin\th \left( \frac{p}{\zeta} - \frac{q}{\bar\zeta} \right) \right] \psi .
+    \end{split}
+\ee
+Now, by (\ref{e:teu:tetrad_ops}) and (\ref{e:teu:spin_zeta}), each tetrad derivative is one of the operators $\mathcal{D}_0^\pm$, $\mathcal{L}_0^\pm$ times a function, and each spin coefficient of the Kinnersley tetrad is a combination of $1/\zeta$, $1/\bar\zeta$, $\Delta'/\Delta$ and $\cot\th$ with the same prefactor:
+a first-order operator such as $D - 4\spr - \bar\spr$ is therefore of the form (\ref{e:rec:conjugation}), read from right to left.
+
+\begin{tprop}{sources of the master equation in terms of the operators $\mathcal{D}_n^\pm$ and $\mathcal{L}_n^\pm$}{rec:sources_BL}
+On the Kerr spacetime, with the Kinnersley tetrad, the sources (\ref{e:rec:def_T_s}) of the master equation (\ref{e:rec:master}) are given, for any symmetric tensor field $\w{T}$ and any vector field $\w{j}$, by
+\begin{subequations}
+\label{e:rec:sources_BL}
+\begin{align}
+    \rho^2 \, T^{[2]} = \; & \frac{1}{\zeta^3} \left\{ - \mathcal{L}_{-1}^+ \, \zeta^4 \, \mathcal{L}_0^+ \left( \frac{T_{\el\el}}{\bar\zeta} \right)
+        + \sqrt{2} \left[ \mathcal{D}_0^+ \, \frac{\zeta^4}{\bar\zeta^2} \, \mathcal{L}_{-1}^+ + \mathcal{L}_{-1}^+ \, \frac{\zeta^4}{\bar\zeta^2} \, \mathcal{D}_0^+ \right] \left( \bar\zeta^2 \, T_{\el m} \right) \right. \nonumber \\
+        & \left. \qquad - 2 \, \mathcal{D}_0^+ \, \zeta^4 \, \mathcal{D}_0^+ \left( \bar\zeta \, T_{mm} \right) \right\} , \label{e:rec:source_p2} \\
+    \rho^2 \, T^{[-2]} = \; & - \frac{1}{\zeta^3} \left\{ \mathcal{L}_{-1}^- \, \zeta^4 \, \mathcal{L}_0^- \left( \zeta^2 \bar\zeta \, T_{kk} \right)
+        + \frac{\Delta}{\sqrt{2}} \left[ \mathcal{D}_{-1}^- \, \frac{\zeta^4}{\bar\zeta^2} \, \mathcal{L}_{-1}^- + \mathcal{L}_{-1}^- \, \frac{\zeta^4}{\bar\zeta^2} \, \mathcal{D}_{-1}^- \right] \left( \zeta^2 \bar\zeta^2 \, T_{k\bar{m}} \right) \right. \nonumber \\
+        & \left. \qquad + \frac{\Delta^2}{2} \, \mathcal{D}_0^- \, \zeta^4 \, \mathcal{D}_0^- \left( \frac{\zeta^2}{\bar\zeta} \, T_{\bar{m}\bar{m}} \right) \right\} , \label{e:rec:source_m2} \\
+    \rho^2 \, T^{[1]} = \; & \frac{\mu_0}{4\pi \, \zeta} \left[ \mathcal{D}_0^+ \left( \zeta^2 \bar\zeta \, j_m \right) - \frac{1}{\sqrt{2}} \, \mathcal{L}_0^+ \left( \zeta^2 \, j_\el \right) \right] , \label{e:rec:source_p1} \\
+    \rho^2 \, T^{[-1]} = \; & \frac{\mu_0}{4\pi \, \zeta} \left[ \frac{\Delta}{2} \, \mathcal{D}_0^- \left( \zeta^3 \, j_{\bar{m}} \right) + \frac{1}{\sqrt{2}} \, \mathcal{L}_0^- \left( \zeta^3 \bar\zeta \, j_k \right) \right] . \label{e:rec:source_m1}
+\end{align}
+\end{subequations}
+In these expressions, each operator acts on everything that stands on its right, the powers of $\zeta$ and $\bar\zeta$ being multiplication operators.
+\end{tprop}
+\begin{proof}
+We recall the values (\ref{e:teu:tetrad_ops})-(\ref{e:teu:spin_zeta}): $D = \mathcal{D}_0^+$, $\Dk = - [ \Delta/(2\rho^2) ] \, \mathcal{D}_0^-$, $\delta = ( \sqrt{2} \, \bar\zeta )^{-1} \mathcal{L}_0^+$, $\bar\delta = ( \sqrt{2} \, \zeta )^{-1} \mathcal{L}_0^-$; $\varepsilon = 0$, $\spr = -1/\zeta$,
+$\mu = - \Delta/(2\rho^2\zeta)$, $\gamma = \mu + \Delta'/(4\rho^2)$, $\tau = - \mathrm{i}a\sin\th/(\sqrt{2}\rho^2)$, $\pi = \mathrm{i}a\sin\th/(\sqrt{2}\zeta^2)$, $\beta = \cot\th/(2\sqrt{2}\bar\zeta)$ and $\alpha = \pi - \bar\beta$.
+The complex conjugates are obtained by exchanging $\zeta$ and $\bar\zeta$ and changing $\mathrm{i}$ into $-\mathrm{i}$: $\bar\mu = - \Delta/(2\rho^2\bar\zeta)$, $\bar\tau = \mathrm{i}a\sin\th/(\sqrt{2}\rho^2)$, $\bar\pi = - \mathrm{i}a\sin\th/(\sqrt{2}\bar\zeta^2)$, $\bar\beta = \cot\th/(2\sqrt{2}\zeta)$, $\bar\alpha = \bar\pi - \beta$.
+
+\emph{Spin weight $2$.} Six first-order operators enter (\ref{e:rec:def_S0}). Using $\bar\alpha = \bar\pi - \beta$ to simplify the combinations of spin coefficients, namely $\bar\pi - \bar\alpha - 3\beta = - 2\beta$ and $\bar\pi - 2\bar\alpha - 2\beta = - \bar\pi$, and then (\ref{e:rec:conjugation}), we get
+\be \label{e:rec:six_ops_p2}
+    \begin{array}{l}
+    \displaystyle D - 4\spr - \bar\spr = \mathcal{D}_0^+ + \frac{4}{\zeta} + \frac{1}{\bar\zeta} = \frac{1}{\zeta^4 \bar\zeta} \, \mathcal{D}_0^+ \, \zeta^4 \bar\zeta , \\[2.5ex]
+    \displaystyle D - \bar\spr = \frac{1}{\bar\zeta} \, \mathcal{D}_0^+ \, \bar\zeta , \qquad
+    D - 2\bar\spr = \frac{1}{\bar\zeta^2} \, \mathcal{D}_0^+ \, \bar\zeta^2 , \\[2.5ex]
+    \displaystyle \delta + 2\bar\pi - 2\beta = \frac{1}{\sqrt{2} \, \bar\zeta} \left( \mathcal{L}_0^+ - \cot\th - \frac{2\mathrm{i}a\sin\th}{\bar\zeta} \right) = \frac{1}{\sqrt{2} \, \bar\zeta^3} \, \mathcal{L}_{-1}^+ \, \bar\zeta^2 , \\[2.5ex]
+    \displaystyle \delta - 2\beta - 4\tau = \frac{1}{\sqrt{2} \, \bar\zeta} \left( \mathcal{L}_0^+ - \cot\th + \frac{4\mathrm{i}a\sin\th}{\zeta} \right) = \frac{1}{\sqrt{2} \, \zeta^4 \bar\zeta} \, \mathcal{L}_{-1}^+ \, \zeta^4 , \\[2.5ex]
+    \displaystyle \delta - \bar\pi = \frac{1}{\sqrt{2} \, \bar\zeta} \left( \mathcal{L}_0^+ + \frac{\mathrm{i}a\sin\th}{\bar\zeta} \right) = \frac{1}{\sqrt{2}} \, \mathcal{L}_0^+ \, \frac{1}{\bar\zeta} .
+    \end{array}
+\ee
+[For instance, in the second line, $-2\beta = - ( \sqrt{2} \, \bar\zeta )^{-1} \cot\th$ and $2\bar\pi = ( \sqrt{2} \, \bar\zeta )^{-1} ( - 2\mathrm{i}a\sin\th/\bar\zeta )$; since $\mathcal{L}_0^+ - \cot\th = \mathcal{L}_{-1}^+$, the bracket is that of (\ref{e:rec:conjugation}) with $n=-1$, $p=0$ and $q=2$.]
+Inserting into (\ref{e:rec:def_S0}),
+\[
+    \begin{split}
+    \mathscr{S}_0\w{T} = \; & \frac{1}{2 \, \zeta^4 \bar\zeta} \, \mathcal{D}_0^+ \, \zeta^4 \bar\zeta \left[ \frac{1}{\sqrt{2} \, \bar\zeta^3} \, \mathcal{L}_{-1}^+ \left( \bar\zeta^2 \, T_{\el m} \right) - \frac{1}{\bar\zeta} \, \mathcal{D}_0^+ \left( \bar\zeta \, T_{mm} \right) \right] \\
+    & - \frac{1}{2\sqrt{2} \, \zeta^4 \bar\zeta} \, \mathcal{L}_{-1}^+ \, \zeta^4 \left[ \frac{1}{\sqrt{2}} \, \mathcal{L}_0^+ \left( \frac{T_{\el\el}}{\bar\zeta} \right) - \frac{1}{\bar\zeta^2} \, \mathcal{D}_0^+ \left( \bar\zeta^2 \, T_{\el m} \right) \right] .
+    \end{split}
+\]
+Since $\rho^2 \, T^{[2]} = 4 \, \zeta\bar\zeta \, \mathscr{S}_0\w{T}$, the prefactors become $4\zeta\bar\zeta/(2\zeta^4\bar\zeta) = 2/\zeta^3$ and $4\zeta\bar\zeta/(2\sqrt{2}\,\zeta^4\bar\zeta) = \sqrt{2}/\zeta^3$, and collecting the terms according to the component of $\w{T}$ gives (\ref{e:rec:source_p2}).
+
+\emph{Spin weight $-2$.} With $\gamma = \mu + \Delta'/(4\rho^2)$ and $\bar\gamma = \bar\mu + \Delta'/(4\rho^2)$, the three combinations of spin coefficients that accompany $\Dk$ in (\ref{e:rec:def_S4}) are
+$3\gamma - \bar\gamma + 4\mu + \bar\mu = 7\mu + \Delta'/(2\rho^2)$, $2\gamma - 2\bar\gamma + \bar\mu = 2\mu - \bar\mu$ and $2\gamma + 2\bar\mu = 2\mu + 2\bar\mu + \Delta'/(2\rho^2)$;
+with $\alpha = \pi - \bar\beta$, those that accompany $\bar\delta$ are $- 2\bar\tau + 2\alpha = - 2\bar\tau + 2\pi - 2\bar\beta$, $- \bar\tau + \bar\beta + 3\alpha + 4\pi = - \bar\tau + 7\pi - 2\bar\beta$ and $- \bar\tau + 2\bar\beta + 2\alpha = - \bar\tau + 2\pi$.
+Factoring out $- \Delta/(2\rho^2)$ in the first three and $( \sqrt{2} \, \zeta )^{-1}$ in the last three, and using $\mathcal{D}_0^- - \Delta'/\Delta = \mathcal{D}_{-1}^-$ and $\mathcal{L}_0^- - \cot\th = \mathcal{L}_{-1}^-$,
+\be \label{e:rec:six_ops_m2}
+    \begin{array}{l}
+    \displaystyle \Dk + 3\gamma - \bar\gamma + 4\mu + \bar\mu = - \frac{\Delta}{2\rho^2} \left( \mathcal{D}_{-1}^- + \frac{7}{\zeta} \right) = - \frac{\Delta}{2\rho^2 \, \zeta^7} \, \mathcal{D}_{-1}^- \, \zeta^7 , \\[2.5ex]
+    \displaystyle \Dk + 2\gamma - 2\bar\gamma + \bar\mu = - \frac{\Delta}{2\rho^2} \left( \mathcal{D}_0^- + \frac{2}{\zeta} - \frac{1}{\bar\zeta} \right) = - \frac{\Delta \, \bar\zeta}{2\rho^2 \, \zeta^2} \, \mathcal{D}_0^- \, \frac{\zeta^2}{\bar\zeta} , \\[2.5ex]
+    \displaystyle \Dk + 2\gamma + 2\bar\mu = - \frac{\Delta}{2\rho^2} \left( \mathcal{D}_{-1}^- + \frac{2}{\zeta} + \frac{2}{\bar\zeta} \right) = - \frac{\Delta}{2\rho^2 \, \zeta^2 \bar\zeta^2} \, \mathcal{D}_{-1}^- \, \zeta^2 \bar\zeta^2 , \\[2.5ex]
+    \displaystyle \bar\delta - 2\bar\tau + 2\alpha = \frac{1}{\sqrt{2} \, \zeta} \left[ \mathcal{L}_{-1}^- + \mathrm{i}a\sin\th \left( \frac{2}{\zeta} - \frac{2}{\bar\zeta} \right) \right] = \frac{1}{\sqrt{2} \, \zeta^3 \bar\zeta^2} \, \mathcal{L}_{-1}^- \, \zeta^2 \bar\zeta^2 , \\[2.5ex]
+    \displaystyle \bar\delta - \bar\tau + \bar\beta + 3\alpha + 4\pi = \frac{1}{\sqrt{2} \, \zeta} \left[ \mathcal{L}_{-1}^- + \mathrm{i}a\sin\th \left( \frac{7}{\zeta} - \frac{1}{\bar\zeta} \right) \right] = \frac{1}{\sqrt{2} \, \zeta^8 \bar\zeta} \, \mathcal{L}_{-1}^- \, \zeta^7 \bar\zeta , \\[2.5ex]
+    \displaystyle \bar\delta - \bar\tau + 2\bar\beta + 2\alpha = \frac{1}{\sqrt{2} \, \zeta} \left[ \mathcal{L}_0^- + \mathrm{i}a\sin\th \left( \frac{2}{\zeta} - \frac{1}{\bar\zeta} \right) \right] = \frac{1}{\sqrt{2} \, \zeta^3 \bar\zeta} \, \mathcal{L}_0^- \, \zeta^2 \bar\zeta .
+    \end{array}
+\ee
+Inserting into (\ref{e:rec:def_S4}), and paying attention to the place of the factors $1/\rho^2 = 1/(\zeta\bar\zeta)$, which do not commute with the operators (whereas $\Delta$ commutes with $\mathcal{L}_n^-$),
+\[
+    \begin{split}
+    \mathscr{S}_4\w{T} = \; & - \frac{\Delta}{4 \, \zeta^8 \bar\zeta} \, \mathcal{D}_{-1}^- \, \zeta^7 \left[ \frac{1}{\sqrt{2} \, \zeta^3 \bar\zeta^2} \, \mathcal{L}_{-1}^- \left( \zeta^2 \bar\zeta^2 \, T_{k\bar{m}} \right) + \frac{\Delta}{2 \, \zeta^3} \, \mathcal{D}_0^- \left( \frac{\zeta^2}{\bar\zeta} \, T_{\bar{m}\bar{m}} \right) \right] \\
+    & - \frac{1}{2\sqrt{2} \, \zeta^8 \bar\zeta} \, \mathcal{L}_{-1}^- \, \zeta^7 \bar\zeta \left[ \frac{1}{\sqrt{2} \, \zeta^3 \bar\zeta} \, \mathcal{L}_0^- \left( \zeta^2 \bar\zeta \, T_{kk} \right) + \frac{\Delta}{2 \, \zeta^3 \bar\zeta^3} \, \mathcal{D}_{-1}^- \left( \zeta^2 \bar\zeta^2 \, T_{k\bar{m}} \right) \right] .
+    \end{split}
+\]
+Let us multiply by $4 \, \zeta^5 \bar\zeta$, since $\rho^2 \, T^{[-2]} = 4 \, \zeta\bar\zeta \, \zeta^4 \, \mathscr{S}_4\w{T}$. The four terms become, in the order in which they appear,
+\[
+    \begin{array}{ll}
+    \displaystyle - \frac{\Delta}{\sqrt{2} \, \zeta^3} \, \mathcal{D}_{-1}^- \, \frac{\zeta^4}{\bar\zeta^2} \, \mathcal{L}_{-1}^- \left( \zeta^2\bar\zeta^2 \, T_{k\bar{m}} \right) , & \qquad
+    \displaystyle - \frac{\Delta}{2 \, \zeta^3} \, \mathcal{D}_{-1}^- \, \Delta \, \zeta^4 \, \mathcal{D}_0^- \left( \frac{\zeta^2}{\bar\zeta} \, T_{\bar{m}\bar{m}} \right) , \\[2.5ex]
+    \displaystyle - \frac{1}{\zeta^3} \, \mathcal{L}_{-1}^- \, \zeta^4 \, \mathcal{L}_0^- \left( \zeta^2\bar\zeta \, T_{kk} \right) , & \qquad
+    \displaystyle - \frac{\Delta}{\sqrt{2} \, \zeta^3} \, \mathcal{L}_{-1}^- \, \frac{\zeta^4}{\bar\zeta^2} \, \mathcal{D}_{-1}^- \left( \zeta^2\bar\zeta^2 \, T_{k\bar{m}} \right) .
+    \end{array}
+\]
+In the second one, $\mathcal{D}_{-1}^- \Delta = \Delta \, \mathcal{D}_0^-$. This is (\ref{e:rec:source_m2}).
+
+\emph{Spin weights $\pm 1$.} In (\ref{e:rec:def_em_ops}), $- \beta - \bar\alpha + \bar\pi = 0$, $\gamma - \bar\gamma + 2\mu + \bar\mu = 3\mu$ and $\alpha + \bar\beta + 2\pi = 3\pi$. Hence
+\[
+    \begin{array}{l}
+    \displaystyle D - 2\spr - \bar\spr = \frac{1}{\zeta^2 \bar\zeta} \, \mathcal{D}_0^+ \, \zeta^2 \bar\zeta , \qquad
+    \Dk + 3\mu = - \frac{\Delta}{2\rho^2 \, \zeta^3} \, \mathcal{D}_0^- \, \zeta^3 , \\[2.5ex]
+    \displaystyle \delta - 2\tau = \frac{1}{\sqrt{2} \, \bar\zeta} \left( \mathcal{L}_0^+ + \frac{2\mathrm{i}a\sin\th}{\zeta} \right) = \frac{1}{\sqrt{2} \, \zeta^2 \bar\zeta} \, \mathcal{L}_0^+ \, \zeta^2 , \\[2.5ex]
+    \displaystyle \bar\delta + 3\pi - \bar\tau = \frac{1}{\sqrt{2} \, \zeta} \left[ \mathcal{L}_0^- + \mathrm{i}a\sin\th \left( \frac{3}{\zeta} - \frac{1}{\bar\zeta} \right) \right] = \frac{1}{\sqrt{2} \, \zeta^4 \bar\zeta} \, \mathcal{L}_0^- \, \zeta^3 \bar\zeta ,
+    \end{array}
+\]
+so that
+\[
+    \begin{split}
+    \mathscr{S}_{\phi_0}\w{j} & = \frac{1}{2 \, \zeta^2 \bar\zeta} \left[ \mathcal{D}_0^+ \left( \zeta^2 \bar\zeta \, j_m \right) - \frac{1}{\sqrt{2}} \, \mathcal{L}_0^+ \left( \zeta^2 \, j_\el \right) \right] , \\
+    \mathscr{S}_{\phi_2}\w{j} & = \frac{1}{2 \, \zeta^4 \bar\zeta} \left[ \frac{\Delta}{2} \, \mathcal{D}_0^- \left( \zeta^3 \, j_{\bar{m}} \right) + \frac{1}{\sqrt{2}} \, \mathcal{L}_0^- \left( \zeta^3 \bar\zeta \, j_k \right) \right] ,
+    \end{split}
+\]
+and (\ref{e:rec:source_p1})-(\ref{e:rec:source_m1}) follow from $\rho^2 \, T^{[1]} = ( \mu_0/2\pi ) \, \zeta\bar\zeta \, \mathscr{S}_{\phi_0}\w{j}$ and $\rho^2 \, T^{[-1]} = ( \mu_0/2\pi ) \, \zeta^3\bar\zeta \, \mathscr{S}_{\phi_2}\w{j}$.
+\end{proof}
+
+The four expressions (\ref{e:rec:sources_BL}) have been checked by computer algebra against the definitions (\ref{e:rec:def_T_s}), for arbitrary components (Sec.~\ref{s:rec:computer}). Some comments are in order.
+\begin{itemize}
+\item \emph{Structure.} In $\rho^2 \, T^{[\pm 2]}$, each component of $\w{T}$ is acted upon by two operators, and each operator $\mathcal{L}$ comes with the index that makes it a spin-raising or spin-lowering operator on the function on which it acts (cf. Sec.~\ref{s:rec:amplitudes} below):
+the component $T_{kk}$, of spin weight $0$, receives two operators $\mathcal{L}^-$, which lower the spin weight to that of $\Psi_4$, the component $T_{k\bar{m}}$ one, and $T_{\bar{m}\bar{m}}$ none.
+For $a = 0$, $\zeta = \bar\zeta = r$ and $\mathcal{L}_{-1}^- \mathcal{L}_0^-$ is the operator $\ethS'^{\,2}$ of Appendix~\ref{s:swh} (Sec.~\ref{s:teu:TS}).
+\item \emph{The scalar field.} For $s=0$, there is nothing to reduce: $\rho^2 \, T^{[0]} = \rho^2 \, \mathsf{q}$.
+\item \emph{Factors $\Delta$.} On the future horizon, the vector $\w{k}$ of the Kinnersley tetrad vanishes as $\Delta$ and $\wl$ diverges as $1/\Delta$ (Remark~\ref{r:npf:Kinnersley_singular}): in the advanced Kerr coordinates, $\w{k} = - [ \Delta/(2\rho^2) ] \, \wpar_r$, so that $\mathcal{D}_0^- = \partial_r - \mathcal{K}/\Delta$ is the regular operator $\partial_r$ of these coordinates. For a tensor $\w{T}$ that is smooth there, $T_{kk} = O(\Delta^2)$ and $T_{k\bar{m}} = O(\Delta)$, and the three terms of (\ref{e:rec:source_m2}) are of the same order $\Delta^2$ when $r\to r_+$ [in the second one, $\mathcal{D}_{-1}^- \Delta = \Delta \, \mathcal{D}_0^-$],
+in agreement with the regularity condition (\ref{e:teu:regularity_H}): $\Delta^{-2} \psi^{[-2]}$ is regular on the future horizon. Conversely, the three terms of (\ref{e:rec:source_p2}) are of order $\Delta^{-2}$, the operator $\mathcal{D}_0^+$ being singular as $1/\Delta$. We shall come back to the sources that reach the horizon in Sec.~\ref{s:rec:noncompact}.
+\item \emph{Literature.} Expressions of this type, for $s=-2$, are the starting point of the computations of the gravitational radiation emitted by a body orbiting a Kerr black hole;
+(\ref{e:rec:source_m2}) is the expression given in Sec.~2.1 of the review of Sasaki and Tagoshi \cite{SasakT03}: with their notations $\rho = 1/\zeta$, $J_+ = \mathcal{D}_0^-$, $L_s = \mathcal{L}_s^-$ and $\w{n} = \w{k}$, the right-hand side of (\ref{e:rec:source_m2}) is $2\rho^{-5}\bar\rho^{-1} ( B_2' + B_2'^{\,*} )$, term by term (we have compared the operators, the powers of $\zeta$, $\bar\zeta$, $\Delta$ and the numerical factors; the overall sign of the radial source depends on the sign convention for $\Psi_4$).
+\end{itemize}
+
+\subsection{Decomposition into modes} \label{s:rec:modes}
+
+\paragraph{Monochromatic sources.}
+The Kerr metric and the Kinnersley tetrad are invariant under the flows of the Killing vectors $\w{\xi} = \wpar_t$ and $\w{\eta} = \wpar_\ph$. Accordingly, a source can be decomposed into components that are proportional to $\mathrm{e}^{-\mathrm{i}\omega t + \mathrm{i}\mm\ph}$: a Fourier series in $\ph$, with $\mm\in\mathbb{Z}$, and a Fourier integral --- or series, for a periodic source --- in $t$.
+We first study one such component, for a real frequency $\omega$, and postpone to Sec.~\ref{s:rec:retarded} the question of the superposition. We thus consider a source of the form
+\be \label{e:rec:mono}
+    T^{[s]} = \mathrm{e}^{-\mathrm{i}\omega t + \mathrm{i}\mm\ph} \; \hat{T}^{[s]}(r,\th) , \qquad \omega\in\mathbb{R} , \quad \mm\in\mathbb{Z} ,
+\ee
+and we call it \defin{monochromatic}. It arises from a tensor $\w{T}$ (or a current $\w{j}$, or a charge density $\mathsf{q}$) whose tetrad components have the same form, $T_{kk} = \mathrm{e}^{-\mathrm{i}\omega t + \mathrm{i}\mm\ph} \, \hat{T}_{kk}(r,\th)$, etc.;
+$\hat{T}^{[s]}$ is then given by (\ref{e:rec:sources_BL}) in terms of the hatted components, the operators $\mathcal{D}_n^\pm$ and $\mathcal{L}_n^\pm$ being the ordinary differential operators (\ref{e:teu:DL_modes}), in which $\mathcal{K}$ and $\mathcal{Q}$ are replaced by the multiplications by $-\mathrm{i}K$ and $Q$:
+\be \label{e:rec:DL_modes}
+    \begin{array}{ll}
+    \displaystyle \mathcal{D}_n^\pm = \derd{}{r} \mp \frac{\mathrm{i}K}{\Delta} + \frac{n\Delta'}{\Delta} , & \qquad K = (r^2+a^2) \, \omega - a\mm , \\[2ex]
+    \displaystyle \mathcal{L}_n^\pm = \derd{}{\th} \pm Q + n\cot\th , & \qquad \displaystyle Q = a\omega\sin\th - \frac{\mm}{\sin\th} .
+    \end{array}
+\ee
+Two remarks on the complex notation. First, a monochromatic tensor is complex, which is allowed since all the equations of Sec.~\ref{s:rec:sources} are linear over $\mathbb{C}$.
+Second, a real source contains the frequencies $(\omega,\mm)$ and $(-\omega,-\mm)$ with complex conjugate amplitudes, in the sense that the component of $\w{T}$ for $(-\omega,-\mm)$ is the complex conjugate of the component for $(\omega,\mm)$.
+But this is a relation between tensors: the tetrad component $T_{\bar{m}\bar{m}}$ for $(-\omega,-\mm)$ is the complex conjugate of the component $T_{mm}$ for $(\omega,\mm)$, not of $T_{\bar{m}\bar{m}}$.
+Consequently, \emph{the sources $\hat{T}^{[s]}$ for $(\omega,\mm)$ and for $(-\omega,-\mm)$ are not complex conjugate of each other, and the two frequencies have to be treated separately.}
+This is no surprise: $\Psi_4^{(1)}$ is a complex quantity, whose real and imaginary parts carry the two polarizations of the gravitational wave.
+
+We assume that $\hat{T}^{[s]}(r,\th) \, \mathrm{e}^{\mathrm{i}\mm\ph}$ is a smooth function of spin weight $s$ on $(r_+,+\infty)\times\SS^2$, in the sense defined in Sec.~\ref{s:teu:static}.
+This is the case if the components $T_{kk}$, $T_{k\bar{m}}$, $T_{\bar{m}\bar{m}}$ (for $s=-2$) are smooth functions of spin weights $0$, $-1$ and $-2$, as are the components of a smooth tensor field along a dyad of the spheres (Property~\ref{p:swh:components}), the powers of $\zeta$ and $\bar\zeta$ being smooth scalar fields; we shall check below (Lemma~\ref{p:rec:axis}) that the operators $\mathcal{L}_n^\pm$ of (\ref{e:rec:sources_BL}) preserve the smoothness.
+
+\paragraph{The radial equation with a source.}
+Let $c := a\omega$. We denote by
+\[
+    S_\ell(\th) := {}_{s}S_{\ell\mm}^{a\omega}(\th) , \qquad \lambda_\ell := {}_{s}\lambda_{\ell\mm} = {}_{s}A_{\ell\mm}(a\omega) - 2a\mm\omega + a^2\omega^2 \qquad ( \ell\geq\ell_{\rm min} := \max( |\mm|, |s| ) )
+\]
+the spheroidal harmonics of Definition~\ref{d:teu:spheroidal}, which are real, and the corresponding separation constants; we recall that the functions $S_\ell$ form a Hilbert basis of the space of the square-integrable functions on $(0,\pi)$ for the measure $\sin\th \, \D\th$\stated\ (Sec.~\ref{s:teu:spheroidal}).
+We define the \defin{radial source}\index{radial source} of the mode $(\ell,\mm,\omega)$ by
+\be \label{e:rec:def_radial_source}
+    \encadre{ \mathfrak{T}_{\ell}(r) := - 4\pi \int_0^\pi \rho^2 \, \hat{T}^{[s]}(r,\th) \; S_\ell(\th) \, \sin\th \, \D\th } .
+\ee
+We write $\mathfrak{T}_\ell$ for $\mathfrak{T}_{\ell\mm\omega}$ as long as $\mm$ and $\omega$ are fixed.
+
+\begin{tprop}{radial Teukolsky equation with a source}{rec:radial_source}
+Let $s\in\{0,\pm 1,\pm 2\}$, $\omega\in\mathbb{R}$ and $\mm\in\mathbb{Z}$, let $J$ be an open interval of $(r_+,+\infty)$ and let $\psi = \mathrm{e}^{-\mathrm{i}\omega t + \mathrm{i}\mm\ph} \, \hat\psi(r,\th)$ be a solution of the master equation $\mathcal{T}_s\psi = 4\pi\rho^2 \, T^{[s]}$ for $r\in J$, with the monochromatic source (\ref{e:rec:mono}), such that $\hat\psi \, \mathrm{e}^{\mathrm{i}\mm\ph}$ is a smooth function of spin weight $s$ on $J\times\SS^2$.
+Then
+\begin{enumerate}
+\item for each $\ell\geq\ell_{\rm min}$, the function
+\be \label{e:rec:def_R_ell}
+    R_\ell(r) := \int_0^\pi \hat\psi(r,\th) \, S_\ell(\th) \, \sin\th \, \D\th
+\ee
+obeys, on $J$, the radial Teukolsky equation with the separation constant $\lambda_\ell$ and the right-hand side (\ref{e:rec:def_radial_source}):
+\be \label{e:rec:radial_source}
+    \encadre{ \Delta^{-s} \derd{}{r} \left( \Delta^{s+1} \derd{R_\ell}{r} \right) + \left[ \frac{K^2 - 2\mathrm{i}s(r-m)K}{\Delta} + 4\mathrm{i}s\omega r - \lambda_\ell \right] R_\ell = \mathfrak{T}_\ell } ;
+\ee
+\item for each $r\in J$,
+\be \label{e:rec:psi_sum}
+    \hat\psi(r,\th) = \sum_{\ell\geq\ell_{\rm min}} R_\ell(r) \, S_\ell(\th) ,
+\ee
+the series being convergent in $L^2( (0,\pi), \sin\th \, \D\th )$.
+\end{enumerate}
+Conversely, if $R$ is a solution of (\ref{e:rec:radial_source}) on $J$ for some $\ell$ and some function $\mathfrak{T}_\ell$, then $\psi = \mathrm{e}^{-\mathrm{i}\omega t + \mathrm{i}\mm\ph} R(r) \, S_\ell(\th)$ obeys $\mathcal{T}_s\psi = - \mathrm{e}^{-\mathrm{i}\omega t + \mathrm{i}\mm\ph} \, \mathfrak{T}_\ell(r) \, S_\ell(\th)$.
+\end{tprop}
+\begin{proof}
+The proof of Property~\ref{p:teu:separation} shows more than its statement: for \emph{any} function $\hat\psi(r,\th)$, and any constant $\lambda$,
+\be \label{e:rec:T_R_S}
+    \mathcal{T}_s \left[ \mathrm{e}^{-\mathrm{i}\omega t + \mathrm{i}\mm\ph} \, \hat\psi \right] = - \mathrm{e}^{-\mathrm{i}\omega t + \mathrm{i}\mm\ph} \left( \mathcal{R}_s + \mathcal{S}_s \right) \hat\psi ,
+\ee
+where $\mathcal{R}_s$ and $\mathcal{S}_s$ are the operators (\ref{e:teu:radial_op}) and (\ref{e:teu:angular_op}), acting on the variables $r$ and $\th$ respectively. Indeed, when $\partial_t$ and $\partial_\ph$ are replaced by $-\mathrm{i}\omega$ and $\mathrm{i}\mm$, each term of (\ref{e:teu:def_T}) is either a differential operator in $r$ with coefficients depending on $r$ only, or the same with $\th$,
+and that proof identifies the sum of the former as $- \mathcal{R}_s - ( \lambda + 2a\mm\omega )$ and the sum of the latter as $- \mathcal{S}_s + ( A + a^2\omega^2 )$, the constants cancelling. The converse statement follows at once, since $\mathcal{S}_s S_\ell = 0$ for $\lambda = \lambda_\ell$.
+
+By (\ref{e:rec:T_R_S}), the master equation is equivalent to $( \mathcal{R}_s + \mathcal{S}_s ) \hat\psi = - 4\pi\rho^2 \, \hat{T}^{[s]}$. Let us take $\lambda = \lambda_\ell$, multiply by $S_\ell \sin\th$ and integrate over $\th$.
+As in the proof of Property~\ref{p:rin:Green}, the term in $\mathcal{S}_s$ disappears: with the bilinear product $\langle f, g \rangle_{\rm b} = \int_0^\pi f g \, \sin\th \, \D\th$ and the operator $\mathsf{L}_c$ of Sec.~\ref{s:rin:exc_angular}, such that $\mathcal{S}_s = A_\ell - \mathsf{L}_c$ with $A_\ell := {}_{s}A_{\ell\mm}(c)$,
+\[
+    \langle S_\ell , \mathcal{S}_s \hat\psi \rangle_{\rm b} = \langle ( A_\ell - \mathsf{L}_c ) S_\ell , \hat\psi \rangle_{\rm b} = 0
+\]
+by the symmetry of $\mathsf{L}_c$ on the smooth functions of spin weight $s$ (Lemma~\ref{p:rin:biorth}, point~1). On the other hand, $\langle S_\ell , \mathcal{R}_s \hat\psi \rangle_{\rm b} = \mathcal{R}_s \langle S_\ell , \hat\psi \rangle_{\rm b} = \mathcal{R}_s R_\ell$, by differentiation under the integral sign.
+Hence $\mathcal{R}_s R_\ell = - 4\pi \, \langle S_\ell , \rho^2 \hat{T}^{[s]} \rangle_{\rm b} = \mathfrak{T}_\ell$, which is (\ref{e:rec:radial_source}).
+Point~2 is the expansion of the function $\hat\psi(r,\cdot)$, which is bounded, on the Hilbert basis $( S_\ell )$, the functions $S_\ell$ being real and normalized by (\ref{e:teu:normalization_S}).
+\end{proof}
+
+The sign in the definition (\ref{e:rec:def_radial_source}) has been chosen so that the radial equation has the customary form ``$\mathcal{R}_s R = \mathfrak{T}$''.
+Note that the spheroidal harmonics depend on the frequency through $a\omega$: for $a\neq 0$, the decomposition (\ref{e:rec:psi_sum}) of a field that contains several frequencies involves a different basis of angular functions for each of them,
+and the index $\ell$ does not label an irreducible representation of the rotation group, as it does for the Schwarzschild black hole (cf. Sec.~\ref{s:rin:exc_mixing}).
+
+\subsection{The radial Green function} \label{s:rec:Green}
+
+We are thus led to solve the radial Teukolsky equation with a right-hand side. Until the end of Sec.~\ref{s:rec:amplitudes}, we make the following assumptions:
+\be \label{e:rec:hyp}
+    s\in\{0,\pm 1,\pm 2\} , \qquad \omega\in\mathbb{R}\setminus\{0\} , \qquad k := \omega - \mm\Omega_{\Hor} \neq 0 , \qquad \lambda = \lambda_\ell = {}_{s}\lambda_{\ell\mm} .
+\ee
+The solutions $R^{\rm in}$ and $R^{\rm up}$ of the homogeneous equation are then defined by (\ref{e:teu:R_in}) and (\ref{e:teu:R_up}): $R^{\rm in}$ is the solution that is regular on the future horizon, normalized by $R^{\rm in} = \Delta^{-s} \mathrm{e}^{-\mathrm{i}kr_*} ( 1 + O(r-r_+) )$ for $r\to r_+$,
+and $R^{\rm up}$ is the purely outgoing solution, normalized by $R^{\rm up} = r^{-2s-1} \mathrm{e}^{\mathrm{i}\omega r_*} ( 1 + O(1/r) )$ for $r\to+\infty$. Their Wronskian (\ref{e:rin:Wronskian}),
+\be \label{e:rec:Wronskian}
+    \mathscr{W} := \Delta^{s+1} \left( R^{\rm in} \derd{R^{\rm up}}{r} - R^{\rm up} \derd{R^{\rm in}}{r} \right) = 2\mathrm{i}\omega \, B^{\rm inc} = 4\mathrm{i} m r_+ \left( k - \mathrm{i}s\kappa \right) C^{\rm up} ,
+\ee
+is a constant, whose two expressions in terms of the amplitudes of (\ref{e:teu:R_in}) and (\ref{e:teu:R_up}) have been obtained in Chaps.~\ref{s:teu} and \ref{s:rin} [Eq.~(\ref{e:rin:W_Binc}) and proof of Property~\ref{p:teu:amplitudes}, with the Wronskians (\ref{e:teu:W_basis})]. We recall that
+\be \label{e:rec:W_nonzero}
+    \mathscr{W} \neq 0 ,
+\ee
+which is the mode stability on the real axis\stated\ (Property~\ref{p:rin:properties}, point~1; Refs.~\cite{Shlap15,AnderMPW17}): the two solutions are linearly independent, and $B^{\rm inc}\neq 0$, $C^{\rm up}\neq 0$.
+Apart from the existence and the asymptotic expansions of the solutions at infinity (Property~\ref{p:teu:radial_inf}), this is the only result used in Property~\ref{p:rec:Green} below that we have not proved; it can be checked numerically in each case, since $\mathscr{W}$ is computed along with $R^{\rm in}$ and $R^{\rm up}$.
+
+\begin{tprop}{solution of the radial equation with a source of compact support}{rec:Green}
+Under the assumptions (\ref{e:rec:hyp}), let $\mathfrak{T}$ be a continuous function on $(r_+,+\infty)$ that vanishes outside an interval $[r_{\rm a},r_{\rm b}]$, with $r_+<r_{\rm a}<r_{\rm b}$, and let
+\be \label{e:rec:Green}
+    \encadre{ R(r) := \int_{r_{\rm a}}^{r_{\rm b}} G(r,r') \, \Delta(r')^s \, \mathfrak{T}(r') \, \D r' , \qquad G(r,r') := \frac{R^{\rm in}(r_<) \, R^{\rm up}(r_>)}{\mathscr{W}} } ,
+\ee
+where $r_< := \min(r,r')$ and $r_> := \max(r,r')$. Then
+\begin{enumerate}
+\item $R$ is of class $C^2$ on $(r_+,+\infty)$ and obeys $\mathcal{R}_s R = \mathfrak{T}$, i.e. the radial equation (\ref{e:rec:radial_source}) with the right-hand side $\mathfrak{T}$;
+\item $R$ is a multiple of $R^{\rm in}$ between the horizon and the source, and a multiple of $R^{\rm up}$ beyond the source:
+\be \label{e:rec:R_outside}
+    \encadre{ R(r) = Z^{\Hor} \, R^{\rm in}(r) \quad ( r\leq r_{\rm a} ) , \qquad R(r) = Z^\infty \, R^{\rm up}(r) \quad ( r\geq r_{\rm b} ) } ,
+\ee
+with
+\be \label{e:rec:Z}
+    \encadre{ Z^\infty = \frac{1}{\mathscr{W}} \int_{r_{\rm a}}^{r_{\rm b}} R^{\rm in}(r) \, \Delta^s \, \mathfrak{T}(r) \, \D r , \qquad Z^{\Hor} = \frac{1}{\mathscr{W}} \int_{r_{\rm a}}^{r_{\rm b}} R^{\rm up}(r) \, \Delta^s \, \mathfrak{T}(r) \, \D r } ;
+\ee
+\item $R$ is the only solution of $\mathcal{R}_s R = \mathfrak{T}$ on $(r_+,+\infty)$ that is proportional to $R^{\rm in}$ on $(r_+,r_{\rm a})$ and to $R^{\rm up}$ on $(r_{\rm b},+\infty)$.
+\end{enumerate}
+\end{tprop}
+\begin{proof}
+Let us set $I_{\rm in}(r) := \int_{r_+}^r R^{\rm in} \Delta^s \mathfrak{T} \, \D r'$ and $I_{\rm up}(r) := \int_r^{+\infty} R^{\rm up} \Delta^s \mathfrak{T} \, \D r'$; these integrals bear in fact on subintervals of $[r_{\rm a},r_{\rm b}]$, and
+\be \label{e:rec:R_split}
+    R(r) = \frac{1}{\mathscr{W}} \left[ R^{\rm up}(r) \, I_{\rm in}(r) + R^{\rm in}(r) \, I_{\rm up}(r) \right] .
+\ee
+\emph{1.} The functions $I_{\rm in}$ and $I_{\rm up}$ are of class $C^1$, with $I_{\rm in}' = R^{\rm in} \Delta^s \mathfrak{T}$ and $I_{\rm up}' = - R^{\rm up} \Delta^s \mathfrak{T}$. In the derivative of (\ref{e:rec:R_split}), the two terms that contain these derivatives cancel, so that
+\[
+    \Delta^{s+1} \derd{R}{r} = \frac{1}{\mathscr{W}} \left[ \Delta^{s+1} \derd{R^{\rm up}}{r} \, I_{\rm in} + \Delta^{s+1} \derd{R^{\rm in}}{r} \, I_{\rm up} \right] ,
+\]
+which is again of class $C^1$. Let us write the homogeneous equation as $( \Delta^{s+1} R' )' + \Delta^s \, \Pi \, R = 0$, where $\Pi$ is the bracket of (\ref{e:rec:radial_source}) [Eq.~(\ref{e:rin:radial_Pi})]. Differentiating once more,
+\[
+    \derd{}{r} \left( \Delta^{s+1} \derd{R}{r} \right) = - \Delta^s \, \Pi \, R + \frac{\Delta^{s+1}}{\mathscr{W}} \left( R^{\rm in} \derd{R^{\rm up}}{r} - R^{\rm up} \derd{R^{\rm in}}{r} \right) \Delta^s \, \mathfrak{T} = - \Delta^s \, \Pi \, R + \Delta^s \, \mathfrak{T} ,
+\]
+by the definition (\ref{e:rec:Wronskian}) of $\mathscr{W}$. Dividing by $\Delta^s$, this is $\mathcal{R}_s R = \mathfrak{T}$.
+
+\emph{2.} For $r\leq r_{\rm a}$, $I_{\rm in}(r) = 0$ and $I_{\rm up}(r)$ is the integral over the whole support: $R = \mathscr{W}^{-1} I_{\rm up}(r_{\rm a}) \, R^{\rm in}$. For $r\geq r_{\rm b}$, $I_{\rm up}(r) = 0$ and $R = \mathscr{W}^{-1} I_{\rm in}(r_{\rm b}) \, R^{\rm up}$.
+
+\emph{3.} If $\tilde{R}$ is another solution with the same properties, $\tilde{R} - R$ is a solution of the homogeneous equation on $(r_+,+\infty)$. Being proportional to $R^{\rm in}$ on $(r_+,r_{\rm a})$, it is proportional to $R^{\rm in}$ everywhere (a solution of the homogeneous equation is determined by its restriction to an interval);
+likewise, it is proportional to $R^{\rm up}$. Since $R^{\rm in}$ and $R^{\rm up}$ are linearly independent, $\tilde{R} - R = 0$.
+\end{proof}
+
+The function $G$ is the Green function of Chap.~\ref{s:rin} [Eq.~(\ref{e:rin:Green})], taken here on the real axis of the frequencies. It does not depend on the normalizations of $R^{\rm in}$ and $R^{\rm up}$, and neither does $R$;
+the amplitudes $Z^\infty$ and $Z^{\Hor}$ do: they are the coefficients of the solutions normalized as recalled above. Let us discuss the result.
+
+\paragraph{Boundary conditions.} The general solution of $\mathcal{R}_s R = \mathfrak{T}$ is $R + c_1 R^{\rm in} + c_2 R^{\rm up}$, with two arbitrary constants. The solution (\ref{e:rec:Green}) is singled out by two physical requirements.
+\begin{itemize}
+\item \emph{Regularity on the future horizon.} In the region $r<r_{\rm a}$, there is no source, and the mode $\mathrm{e}^{-\mathrm{i}\omega t + \mathrm{i}\mm\ph} R(r) S_\ell(\th)$ is a solution of the Teukolsky equation in vacuum; it fulfils the regularity condition (\ref{e:teu:regularity_H}) --- $\Delta^s \psi^{[s]}$ is a smooth function of the advanced Kerr coordinates --- iff $R$ is proportional to $R^{\rm in}$ there (Property~\ref{p:teu:radial_H}, point~3).
+A term in $R^{\rm up}$ would add a component along the solution $R^{\Hor,{\rm out}}$, which describes waves emerging from the past horizon and is singular on the future one.
+\item \emph{No incoming radiation.} In the region $r>r_{\rm b}$, a term in $R^{\rm in}$ would add a component along $R^{\infty,{\rm in}}\sim\mathrm{e}^{-\mathrm{i}\omega r_*}/r$, i.e. a wave $\mathrm{e}^{-\mathrm{i}\omega(t+r_*)}$ coming from infinity.
+\end{itemize}
+These are the conditions that define the field \emph{produced} by the source. We shall see in Sec.~\ref{s:rec:retarded} that they select the solution towards which the retarded solution tends when the source, switched on at some instant, oscillates forever at the frequency $\omega$.
+The other choices have a meaning as well: exchanging the roles of the past and of the future, one obtains the advanced solution, built on the solutions that are regular on the past horizon and purely incoming at infinity.
+
+\paragraph{The field outside the source.} Let us now assume that the radial sources (\ref{e:rec:def_radial_source}) vanish outside $[r_{\rm a},r_{\rm b}]$ for all $\ell$, which is the case if the support of $\hat{T}^{[s]}$ is contained in $r_{\rm a}\leq r\leq r_{\rm b}$.
+Applying Property~\ref{p:rec:Green} for each $\ell$, we obtain the amplitudes $Z^\infty_\ell$ and $Z^{\Hor}_\ell$ --- in full, $Z^\infty_{\ell\mm\omega}$ and $Z^{\Hor}_{\ell\mm\omega}$ --- and, by (\ref{e:rec:psi_sum}), the solution of the master equation that is regular on the future horizon and purely outgoing at infinity:
+\be \label{e:rec:psi_outside}
+    \encadre{ \psi^{[s]} = \mathrm{e}^{-\mathrm{i}\omega t + \mathrm{i}\mm\ph} \sum_{\ell\geq\ell_{\rm min}} S_\ell(\th) \times \left\{ \begin{array}{ll}
+        Z^{\Hor}_\ell \, R^{\rm in}_\ell(r) & ( r\leq r_{\rm a} ) \\[1ex]
+        Z^\infty_\ell \, R^{\rm up}_\ell(r) & ( r\geq r_{\rm b} ) ,
+        \end{array} \right. }
+\ee
+$R^{\rm in}_\ell$ and $R^{\rm up}_\ell$ being the radial functions for the separation constant $\lambda_\ell$. (For the sum to be a solution of the master equation, the series must converge in a suitable sense, together with its derivatives up to the second order; we do not discuss this point, which depends on the smoothness of the source. Each term is a solution in the regions without source.)
+
+For $s=-2$, $\psi^{[-2]} = \spr^{-4} \Psi_4^{(1)}$ with $\spr^{-4} = \zeta^4 = r^4 ( 1 + O(1/r) )$, and $R^{\rm up} = r^3 \mathrm{e}^{\mathrm{i}\omega r_*} ( 1 + O(1/r) )$. The contribution of the mode $(\ell,\mm,\omega)$ to the perturbed Weyl scalar is therefore, for $r\to+\infty$,
+\be \label{e:rec:Psi4_inf}
+    \Psi_4^{(1)} \simeq Z^\infty_{\ell\mm\omega} \; \frac{\mathrm{e}^{-\mathrm{i}\omega ( t - r_* )}}{r} \, \mathrm{e}^{\mathrm{i}\mm\ph} \, S_\ell(\th) ,
+\ee
+which is the form (\ref{e:teu:Psi_inf}) with $\mathscr{A}^{\rm out} = Z^\infty_{\ell\mm\omega}$. By Property~\ref{p:teu:power_inf} (within the framework of Sec.~\ref{s:teu:flux_grav}, which involves an admitted statement), the time average of the power radiated to infinity at the frequency $\omega$ and azimuthal number $\mm$ is
+\be \label{e:rec:power_Z}
+    \encadre{ P_{\rm out} = \sum_{\ell\geq\ell_{\rm min}} \frac{| Z^\infty_{\ell\mm\omega} |^2}{2 \, \omega^2} } \qquad ( s = -2 ) ,
+\ee
+and the angular momentum is radiated at the rate $( \mm/\omega ) P_{\rm out}$ (Sec.~\ref{s:teu:flux_grav}). For a real source, the frequencies $(\omega,\mm)$ and $(-\omega,-\mm)$ both contribute, with amplitudes that are not related in general (Sec.~\ref{s:rec:modes}).
+The same result is written $| Z |^2/(4\pi\omega^2)$ in the references that normalize the harmonics on the sphere, $S_\ell \, \mathrm{e}^{\mathrm{i}\mm\ph}/\sqrt{2\pi}$ being of unit norm \cite{SasakT03}.
+
+On the horizon side, $\Psi_4^{(1)} = \spr^4 \psi^{[-2]}$ behaves as $Z^{\Hor}_\ell \, \spr^4 \Delta^2 \, \mathrm{e}^{-\mathrm{i}kr_*}$ times the angular and temporal factors. The energy and the angular momentum absorbed by the black hole are also quadratic in the amplitudes $Z^{\Hor}_\ell$,
+but their computation requires the passage to the spin weight $+2$ by the Teukolsky-Starobinsky identities and the analysis of the geometry of the perturbed horizon; it is the subject of Sec.~\fwdref{s:rec:horizon}{10.9}.
+
+\paragraph{Which spin weight?} For the gravitational perturbations, the equations for $s=2$ and $s=-2$ are available, and each of them determines the same perturbation, up to the trivial ones (Sec.~\ref{s:teu:invariance}).
+The asymptotic behaviours explain why $s=-2$ is preferred for the radiation at infinity: there, the outgoing part of $\Psi_4^{(1)}$ decays as $1/r$ and that of $\Psi_0^{(1)}$ as $1/r^5$ [Eq.~(\ref{e:teu:R_inf})].
+Conversely, the ingoing part at the horizon dominates in $\psi^{[2]}$, which diverges as $\Delta^{-2}$, whereas it vanishes as $\Delta^2$ in $\psi^{[-2]}$. In the formula (\ref{e:rec:Z}), this has no consequence as long as the source has a compact support: both amplitudes are obtained from the equation for $s=-2$.
+It matters for the numerical computation of the radial functions --- for $s=-2$, $R^{\rm in}$ is the solution that is subdominant at the horizon, and its incoming part, whose amplitude $B^{\rm inc}$ gives the Wronskian (\ref{e:rec:Wronskian}), is subdominant at infinity; this was one motivation of the Sasaki-Nakamura transformation (Sec.~\ref{s:teu:SN}) ---, and for the sources of non-compact support (Sec.~\ref{s:rec:noncompact}).
+
+\begin{texample}{scalar charge on a circular orbit}{rec:scalar_charge}
+Consider a point particle carrying a scalar charge $q$, on a circular orbit of radius $r_0$ in the equatorial plane, with the angular velocity $\Omega = \D\ph/\D t$ and the 4-velocity $\w{u} = u^t ( \wpar_t + \Omega \, \wpar_\ph )$ (\IChap{s:gek}).
+Its charge density is $\mathsf{q} = q \int \delta^4( x - z(\tau) ) \, (-g)^{-1/2} \, \D\tau$, where $z(\tau)$ is the worldline and $\sqrt{-g} = \rho^2\sin\th$; integrating over the proper time $\tau$ with $\D\tau = \D t/u^t$,
+\[
+    \rho^2 \, \mathsf{q} = \frac{q}{u^t} \; \delta( r - r_0 ) \; \frac{\delta( \th - \pi/2 )}{\sin\th} \; \delta_{2\pi}( \ph - \Omega t ) , \qquad \delta_{2\pi}(\varphi) = \frac{1}{2\pi} \sum_{\mm\in\mathbb{Z}} \mathrm{e}^{\mathrm{i}\mm\varphi} ,
+\]
+$\delta_{2\pi}$ being the $2\pi$-periodic Dirac distribution. The source is a sum of monochromatic components of frequencies $\omega = \mm\Omega$, with $\rho^2 \, \hat{T}^{[0]} = q \, ( 2\pi u^t )^{-1} \, \delta( r - r_0 ) \, \delta( \th - \pi/2 )/\sin\th$, and (\ref{e:rec:def_radial_source}) gives
+\[
+    \mathfrak{T}_{\ell\mm}(r) = - \frac{2q}{u^t} \; S_{\ell\mm}(\pi/2) \; \delta( r - r_0 ) , \qquad S_{\ell\mm} := {}_{0}S_{\ell\mm}^{a\mm\Omega} .
+\]
+The source is not a continuous function, but the formulas of Property~\ref{p:rec:Green} keep a meaning: for $\mm\neq 0$ (and $\Omega\neq\Omega_{\Hor}$),
+\[
+    \begin{array}{l}
+    \displaystyle R_{\ell\mm}(r) = - \frac{2q}{u^t} \, S_{\ell\mm}(\pi/2) \; G(r,r_0) , \\[2ex]
+    \displaystyle Z^\infty_{\ell\mm} = - \frac{2q \, S_{\ell\mm}(\pi/2)}{u^t \, \mathscr{W}} \, R^{\rm in}(r_0) , \qquad Z^{\Hor}_{\ell\mm} = - \frac{2q \, S_{\ell\mm}(\pi/2)}{u^t \, \mathscr{W}} \, R^{\rm up}(r_0) .
+    \end{array}
+\]
+The function $R_{\ell\mm}$ is continuous and $\Delta \, \D R_{\ell\mm}/\D r$ jumps by $- 2q \, S_{\ell\mm}(\pi/2)/u^t$ at $r = r_0$, which is the meaning of the equation $\mathcal{R}_0 R = \mathfrak{T}$ with a Dirac distribution in the right-hand side.
+Only the harmonics that are even with respect to the equatorial plane are excited, i.e. those with $\ell+\mm$ even: by (\ref{e:teu:sym_S}) with $s=0$, $S_{\ell\mm}(\pi-\th) = (-1)^{\ell+\mm} S_{\ell\mm}(\th)$, so that $S_{\ell\mm}(\pi/2) = 0$ for $\ell+\mm$ odd.
+The field $\Phi = \sum_{\ell,\mm} \mathrm{e}^{\mathrm{i}\mm( \ph - \Omega t )} R_{\ell\mm}(r) S_{\ell\mm}(\th)$ is stationary in the frame that rotates with the particle, and it is real: the terms $(\ell,\mm)$ and $(\ell,-\mm)$ are complex conjugate of each other,
+since the change $(\omega,\mm)\mapsto(-\omega,-\mm)$ turns $R^{\rm in}$, $R^{\rm up}$ and $\mathscr{W}$ into their complex conjugates [Eq.~(\ref{e:teu:radial_conj})] and $S_{\ell\mm}(\th)$ into $(-1)^\ell S_{\ell\mm}(\pi-\th) = (-1)^\mm S_{\ell\mm}(\th)$ [Eq.~(\ref{e:teu:sym_S})], the two factors $(-1)^\mm$ --- from $S_{\ell\mm}(\pi/2)$ in the radial function and from $S_{\ell\mm}(\th)$ --- compensating each other.
+The terms with $\mm = 0$, which are static, escape the present analysis ($\omega = 0$); static fields are the subject of Sec.~\fwdref{s:rec:Love}{10.10}. The gravitational analogue of this example is treated in Sec.~\fwdref{s:rec:particle}{10.8}.
+\end{texample}
+
+\subsection{The amplitudes as integrals over the source} \label{s:rec:amplitudes}
+
+The formulas (\ref{e:rec:Z}) involve the radial source, which is itself obtained from the tensor $\w{T}$ by two differentiations, in (\ref{e:rec:source_m2}), and an integration over the angle, in (\ref{e:rec:def_radial_source}).
+For a source concentrated on a worldline, these derivatives act on Dirac distributions. It is therefore preferable --- and it is what is done in practice --- to move them onto the smooth functions $R^{\rm in}$ and $S_\ell$ by integrating by parts. Two lemmas are needed.
+
+\begin{tlemma}{formal adjoints of $\mathcal{D}_n^\pm$ and $\mathcal{L}_n^\pm$}{rec:adjoint_DL}
+Let $\mathcal{D}_n^\pm$ and $\mathcal{L}_n^\pm$ be the ordinary differential operators (\ref{e:rec:DL_modes}), for given $\omega$ and $\mm$, and let $n\in\mathbb{Z}$.
+\begin{enumerate}
+\item If $f$ and $g$ are two functions of class $C^1$ on an interval $[r_1,r_2]\subset(r_+,+\infty)$, then
+\be \label{e:rec:adjoint_D}
+    \int_{r_1}^{r_2} f \; \mathcal{D}_n^\pm g \; \D r = \Big[ f g \Big]_{r_1}^{r_2} - \int_{r_1}^{r_2} g \; \mathcal{D}_{-n}^\mp f \; \D r .
+\ee
+\item If $f$ and $g$ are two functions of class $C^1$ on $(0,\pi)$ such that $f g \sin\th\to 0$ for $\th\to 0$ and for $\th\to\pi$, and if one of the two integrals below converges (as an improper integral at $0$ and $\pi$), then so does the other one, and
+\be \label{e:rec:adjoint_L}
+    \int_0^\pi f \; \mathcal{L}_n^\pm g \; \sin\th \, \D\th = - \int_0^\pi g \; \mathcal{L}_{1-n}^\mp f \; \sin\th \, \D\th .
+\ee
+\end{enumerate}
+\end{tlemma}
+\begin{proof}
+\emph{1.} $\int f g' \, \D r = [ f g ] - \int f' g \, \D r$, and the other two terms of $\mathcal{D}_n^\pm$ are multiplications: $f \, \mathcal{D}_n^\pm g = ( f g )' - g \, ( f' \pm \mathrm{i}K f/\Delta - n\Delta' f/\Delta ) = ( f g )' - g \, \mathcal{D}_{-n}^\mp f$.
+
+\emph{2.} Since $( f g \sin\th )' = f g' \sin\th + g \, ( f' + \cot\th \, f ) \sin\th$,
+\[
+    \begin{split}
+    f \; \mathcal{L}_n^\pm g \; \sin\th & = ( f g \sin\th )' - g \left( f' + \cot\th \, f \mp Q f - n\cot\th \, f \right) \sin\th \\
+    & = ( f g \sin\th )' - g \; \mathcal{L}_{1-n}^\mp f \; \sin\th ,
+    \end{split}
+\]
+and the integral of the first term between $\varepsilon$ and $\pi-\varepsilon'$ tends to zero when $\varepsilon,\varepsilon'\to 0$, by hypothesis.
+\end{proof}
+
+The shift $n\mapsto 1-n$ in the second formula comes from the measure $\sin\th \, \D\th$. The second lemma takes care of the rotation axis, where the operators $\mathcal{L}_n^\pm$ have singular coefficients.
+
+\begin{tlemma}{the operators $\mathcal{L}_n^\pm$ and the rotation axis}{rec:axis}
+Let $\omega\in\mathbb{R}$, $\mm\in\mathbb{Z}$, $n\in\mathbb{Z}$, and let $h$ be a function of $\th$.
+\begin{enumerate}
+\item If $h \, \mathrm{e}^{\mathrm{i}\mm\ph}$ is a smooth function of spin weight $n$ on the sphere, then $( \mathcal{L}_n^- h ) \, \mathrm{e}^{\mathrm{i}\mm\ph}$ is a smooth function of spin weight $n-1$; if it is a smooth function of spin weight $-n$, then $( \mathcal{L}_n^+ h ) \, \mathrm{e}^{\mathrm{i}\mm\ph}$ is a smooth function of spin weight $-n+1$.
+\item If $h \, \mathrm{e}^{\mathrm{i}\mm\ph}$ is a smooth function of some spin weight on the sphere, then $h$ is bounded on $(0,\pi)$.
+\item Let $s\in\mathbb{Z}$ and $h(\th) = (1-x)^{|\mm+s|/2} (1+x)^{|\mm-s|/2} H(x)$, with $x = \cos\th$ and $H$ of class $C^1$ on $[-1,1]$. Then $\sin\th \; \mathcal{L}_{-s}^+ h$ and $\sin\th \; \mathcal{L}_{s}^- h$ tend to zero for $\th\to 0$ and for $\th\to\pi$.
+\end{enumerate}
+\end{tlemma}
+\begin{proof}
+\emph{1.} On a function $\eta = h(\th) \, \mathrm{e}^{\mathrm{i}\mm\ph}$ of spin weight $n$, the operator (\ref{e:swh:def_ethp}) acts as $\ethS'\eta = - ( h' + \mm h/\sin\th + n\cot\th \, h ) \, \mathrm{e}^{\mathrm{i}\mm\ph}$,
+whereas $\mathcal{L}_n^- h = h' - a\omega\sin\th \, h + \mm h/\sin\th + n\cot\th \, h$: hence $( \mathcal{L}_n^- h ) \, \mathrm{e}^{\mathrm{i}\mm\ph} = - \ethS'\eta - a\omega\sin\th \; \eta$.
+The first term is a smooth function of spin weight $n-1$ (Property~\ref{p:swh:eth_cov}), and so is the second one, as the product of $\eta$ by $\sin\th$, which is a smooth function of spin weight $-1$ (Sec.~\ref{s:swh:functions}).
+Likewise, on a function of spin weight $-n$, (\ref{e:swh:def_eth}) gives $\ethS\eta = - ( h' - \mm h/\sin\th + n\cot\th \, h ) \, \mathrm{e}^{\mathrm{i}\mm\ph}$ and $( \mathcal{L}_n^+ h ) \, \mathrm{e}^{\mathrm{i}\mm\ph} = - \ethS\eta + a\omega\sin\th \; \eta$, of spin weight $-n+1$, $\sin\th$ being also a smooth function of spin weight $1$.
+
+\emph{2.} If $\eta = h \, \mathrm{e}^{\mathrm{i}\mm\ph}$ is a smooth function of spin weight $s$, then $\bar\eta$ is a smooth function of spin weight $-s$ and $| h |^2 = \eta\bar\eta$ a smooth function of spin weight $0$ (Sec.~\ref{s:swh:functions}), i.e. a smooth scalar field on the sphere, which is compact: $h$ is bounded.
+
+\emph{3.} Let $k_\pm := |\mm\pm s|/2$. Since $\sin\th \, \D/\D\th = - (1-x^2) \, \D/\D x$,
+\[
+    \sin\th \, \derd{h}{\th} = \left[ k_+ (1+x) - k_- (1-x) \right] h - (1-x)^{k_+ + 1} (1+x)^{k_- + 1} \, H'(x) ,
+\]
+and $\sin\th \, ( \pm Q + n\cot\th ) = \pm ( a\omega\sin^2\th - \mm ) + n\cos\th$. For $\th\to 0$, i.e. $x\to 1$, we get $\sin\th \; \mathcal{L}_n^\pm h \to ( 2k_+ \mp \mm + n ) \, h(0)$, where $h(0) := \lim_{\th\to 0} h$ vanishes unless $k_+ = 0$, i.e. $\mm = -s$;
+in that case, the factor is $\mp\mm + n = \pm s + n$, which vanishes for $\mathcal{L}_{-s}^+$ and for $\mathcal{L}_{s}^-$. For $\th\to\pi$, the limit is $( - 2k_- \mp \mm - n ) \, h(\pi)$, and $h(\pi)$ vanishes unless $\mm = s$; the factor is then $\mp s - n$, which vanishes again in the two cases.
+\end{proof}
+
+Point~3 applies to the spheroidal harmonics of spin weight $s$, which are of this form with an analytic function $H$ [Eq.~(\ref{e:teu:eigenfunction_form})], and to their products by a smooth function of $\cos\th$.
+
+\begin{tprop}{amplitudes in terms of the energy-momentum tensor}{rec:Z_integral}
+Under the assumptions (\ref{e:rec:hyp}) with $s=-2$, let $\w{T}$ be a monochromatic symmetric tensor field whose components $T_{kk} = \mathrm{e}^{-\mathrm{i}\omega t + \mathrm{i}\mm\ph} \, \hat{T}_{kk}(r,\th)$, $T_{k\bar{m}}$ and $T_{\bar{m}\bar{m}}$, of the same form, vanish outside $r_{\rm a}\leq r\leq r_{\rm b}$, with $r_+<r_{\rm a}$, and are such that
+$\hat{T}_{kk} \, \mathrm{e}^{\mathrm{i}\mm\ph}$, $\hat{T}_{k\bar{m}} \, \mathrm{e}^{\mathrm{i}\mm\ph}$ and $\hat{T}_{\bar{m}\bar{m}} \, \mathrm{e}^{\mathrm{i}\mm\ph}$ are smooth functions of spin weights $0$, $-1$ and $-2$ on $(r_+,+\infty)\times\SS^2$ (in the sense of Sec.~\ref{s:teu:static}). Let $R^\sharp$ stand for $R^{\rm in}$ or $R^{\rm up}$, and let
+\be \label{e:rec:def_f_sharp}
+    \mathsf{f}^\sharp(r,\th) := \frac{R^\sharp(r) \, S_\ell(\th)}{\zeta^3 \, \Delta^2} .
+\ee
+Then the amplitudes (\ref{e:rec:Z}) of the mode $(\ell,\mm,\omega)$ are $Z^\infty_\ell = \mathcal{I}[ R^{\rm in} ]/\mathscr{W}$ and $Z^{\Hor}_\ell = \mathcal{I}[ R^{\rm up} ]/\mathscr{W}$, where
+\be \label{e:rec:Z_integral}
+    \encadre{ \begin{array}{l}
+    \displaystyle \mathcal{I}[ R^\sharp ] = 4\pi \int_{r_{\rm a}}^{r_{\rm b}} \!\! \int_0^\pi \left\{ \zeta^2 \bar\zeta \, \hat{T}_{kk} \; \mathcal{L}_1^+ \left[ \zeta^4 \, \mathcal{L}_2^+ \mathsf{f}^\sharp \right] \right. \\[2ex]
+    \displaystyle \qquad\qquad + \frac{\zeta^2 \bar\zeta^2}{\sqrt{2}} \, \hat{T}_{k\bar{m}} \left( \mathcal{L}_2^+ \left[ \frac{\zeta^4}{\bar\zeta^2} \, \mathcal{D}_1^+ \left( \Delta \, \mathsf{f}^\sharp \right) \right] + \mathcal{D}_1^+ \left[ \frac{\zeta^4}{\bar\zeta^2} \, \mathcal{L}_2^+ \left( \Delta \, \mathsf{f}^\sharp \right) \right] \right) \\[2ex]
+    \displaystyle \qquad\qquad \left. + \frac{\zeta^2}{2 \, \bar\zeta} \, \hat{T}_{\bar{m}\bar{m}} \; \mathcal{D}_0^+ \left[ \zeta^4 \, \mathcal{D}_0^+ \left( \Delta^2 \, \mathsf{f}^\sharp \right) \right] \right\} \sin\th \, \D\th \, \D r
+    \end{array} } ,
+\ee
+the integral over $\th$, which is performed first, being understood as an improper integral at $\th=0$ and $\th=\pi$.
+Similarly, for $s=-1$ and a smooth monochromatic current with the same support, and for $s=0$ and a charge density, with $\mathsf{f}^\sharp_1 := R^\sharp S_\ell/(\zeta\Delta)$ and the radial functions and harmonics of the corresponding spin weight,
+\be \label{e:rec:Z_integral_em}
+    \begin{array}{ll}
+    \displaystyle \mathcal{I}[ R^\sharp ] = \mu_0 \int_{r_{\rm a}}^{r_{\rm b}} \!\! \int_0^\pi \left\{ \frac{\zeta^3}{2} \, \hat{\jmath}_{\bar{m}} \; \mathcal{D}_0^+ \left( \Delta \, \mathsf{f}^\sharp_1 \right) + \frac{\zeta^3 \bar\zeta}{\sqrt{2}} \, \hat{\jmath}_k \; \mathcal{L}_1^+ \mathsf{f}^\sharp_1 \right\} \sin\th \, \D\th \, \D r & \quad ( s = -1 ) , \\[2.5ex]
+    \displaystyle \mathcal{I}[ R^\sharp ] = - 4\pi \int_{r_{\rm a}}^{r_{\rm b}} \!\! \int_0^\pi \rho^2 \, \hat{\mathsf{q}} \; R^\sharp \, S_\ell \; \sin\th \, \D\th \, \D r & \quad ( s = 0 ) .
+    \end{array}
+\ee
+\end{tprop}
+\begin{proof}
+By (\ref{e:rec:Z}) and (\ref{e:rec:def_radial_source}), $\mathcal{I}[ R^\sharp ] := \int R^\sharp \Delta^s \mathfrak{T}_\ell \, \D r = - 4\pi \int\!\!\int R^\sharp \, \Delta^s \, S_\ell \; \rho^2 \hat{T}^{[s]} \sin\th \, \D\th \, \D r$, which is the last formula for $s=0$. For $s=-2$, (\ref{e:rec:source_m2}) gives
+\[
+    \begin{split}
+    \mathcal{I}[ R^\sharp ] = 4\pi \int\!\!\int \mathsf{f}^\sharp & \left\{ \mathcal{L}_{-1}^- \, \zeta^4 \, \mathcal{L}_0^- \, \mathsf{h}_1 + \frac{\Delta}{\sqrt{2}} \left[ \mathcal{D}_{-1}^- \, \frac{\zeta^4}{\bar\zeta^2} \, \mathcal{L}_{-1}^- + \mathcal{L}_{-1}^- \, \frac{\zeta^4}{\bar\zeta^2} \, \mathcal{D}_{-1}^- \right] \mathsf{h}_2 \right. \\
+    & \left. \quad + \frac{\Delta^2}{2} \, \mathcal{D}_0^- \, \zeta^4 \, \mathcal{D}_0^- \, \mathsf{h}_3 \right\} \sin\th \, \D\th \, \D r ,
+    \end{split}
+\]
+with $\mathsf{h}_1 := \zeta^2\bar\zeta \, \hat{T}_{kk}$, $\mathsf{h}_2 := \zeta^2\bar\zeta^2 \, \hat{T}_{k\bar{m}}$ and $\mathsf{h}_3 := \zeta^2\bar\zeta^{-1} \, \hat{T}_{\bar{m}\bar{m}}$. We apply Lemma~\ref{p:rec:adjoint_DL} twice to each term.
+In the radial integrations by parts, the boundary terms vanish because the functions $\mathsf{h}_i$ and their derivatives with respect to $r$ vanish at $r_{\rm a}$ and $r_{\rm b}$. In the angular ones, we have to check the hypotheses of the lemma.
+Since $\zeta$ and $\bar\zeta$ are smooth functions of $\cos\th$ that do not vanish, the functions $\mathsf{h}_1$, $\mathsf{h}_2$, $\mathsf{h}_3$ (times $\mathrm{e}^{\mathrm{i}\mm\ph}$) are smooth functions of spin weights $0$, $-1$, $-2$, like the components of $\w{T}$, and so are their derivatives with respect to $r$;
+by Lemma~\ref{p:rec:axis} (point~1), $\mathcal{L}_0^- \mathsf{h}_1$, $\mathcal{L}_{-1}^- \mathsf{h}_2$ and $\mathcal{L}_{-1}^- \mathcal{D}_{-1}^- \mathsf{h}_2$ are smooth functions of spin weights $-1$, $-2$ and $-2$, and all these functions are bounded (point~2), uniformly in $r\in[r_{\rm a},r_{\rm b}]$, the argument of point~2 applying on the compact set $[r_{\rm a},r_{\rm b}]\times\SS^2$. On the other side, $\mathsf{f}^\sharp$ and its derivatives with respect to $r$ are bounded, and $\sin\th \; \mathcal{L}_2^+ \mathsf{f}^\sharp\to 0$ on the axis (point~3 with $s=-2$).
+
+\emph{First term.} With $f = \mathsf{f}^\sharp$ and $g = \zeta^4 \mathcal{L}_0^- \mathsf{h}_1$, both bounded, (\ref{e:rec:adjoint_L}) with $n=-1$ gives
+\[
+    \begin{split}
+    \int_0^\pi \mathsf{f}^\sharp \; \mathcal{L}_{-1}^- \left[ \zeta^4 \, \mathcal{L}_0^- \mathsf{h}_1 \right] \sin\th \, \D\th & = - \int_0^\pi \zeta^4 \left( \mathcal{L}_2^+ \mathsf{f}^\sharp \right) \mathcal{L}_0^- \mathsf{h}_1 \; \sin\th \, \D\th \\
+    & = \int_0^\pi \mathsf{h}_1 \; \mathcal{L}_1^+ \left[ \zeta^4 \, \mathcal{L}_2^+ \mathsf{f}^\sharp \right] \sin\th \, \D\th ,
+    \end{split}
+\]
+the second equality being (\ref{e:rec:adjoint_L}) with $n=0$, $f = \zeta^4 \mathcal{L}_2^+ \mathsf{f}^\sharp$ and $g = \mathsf{h}_1$: the hypotheses hold, since $f g \sin\th = \zeta^4 \, \mathsf{h}_1 \, ( \sin\th \; \mathcal{L}_2^+ \mathsf{f}^\sharp )\to 0$ and the middle integral converges.
+
+\emph{Second term.} By (\ref{e:rec:adjoint_D}) with $n=-1$, then (\ref{e:rec:adjoint_L}) with $n=-1$ [$f = \zeta^4\bar\zeta^{-2} \mathcal{D}_1^+ ( \Delta\mathsf{f}^\sharp )$ and $g = \mathsf{h}_2$ being bounded],
+\[
+    \begin{split}
+    \int\!\!\int \Delta \, \mathsf{f}^\sharp \; \mathcal{D}_{-1}^- \left[ \frac{\zeta^4}{\bar\zeta^2} \, \mathcal{L}_{-1}^- \mathsf{h}_2 \right] \sin\th \, \D\th \, \D r
+    & = - \int\!\!\int \frac{\zeta^4}{\bar\zeta^2} \, \mathcal{D}_1^+ ( \Delta \, \mathsf{f}^\sharp ) \; \mathcal{L}_{-1}^- \mathsf{h}_2 \; \sin\th \, \D\th \, \D r \\
+    & = \int\!\!\int \mathsf{h}_2 \; \mathcal{L}_2^+ \left[ \frac{\zeta^4}{\bar\zeta^2} \, \mathcal{D}_1^+ ( \Delta \, \mathsf{f}^\sharp ) \right] \sin\th \, \D\th \, \D r ,
+    \end{split}
+\]
+and, in the other order [$f = \Delta\mathsf{f}^\sharp$ and $g = \zeta^4\bar\zeta^{-2} \mathcal{D}_{-1}^- \mathsf{h}_2$ being bounded],
+\[
+    \begin{split}
+    \int\!\!\int \Delta \, \mathsf{f}^\sharp \; \mathcal{L}_{-1}^- \left[ \frac{\zeta^4}{\bar\zeta^2} \, \mathcal{D}_{-1}^- \mathsf{h}_2 \right] \sin\th \, \D\th \, \D r
+    & = - \int\!\!\int \frac{\zeta^4}{\bar\zeta^2} \, \mathcal{L}_2^+ ( \Delta \, \mathsf{f}^\sharp ) \; \mathcal{D}_{-1}^- \mathsf{h}_2 \; \sin\th \, \D\th \, \D r \\
+    & = \int\!\!\int \mathsf{h}_2 \; \mathcal{D}_1^+ \left[ \frac{\zeta^4}{\bar\zeta^2} \, \mathcal{L}_2^+ ( \Delta \, \mathsf{f}^\sharp ) \right] \sin\th \, \D\th \, \D r .
+    \end{split}
+\]
+
+In these two computations, the integrands are bounded, so that the order of the integrations over $r$ and $\th$ is immaterial.
+
+\emph{Third term.} Two applications of (\ref{e:rec:adjoint_D}) with $n=0$, at fixed $\th$, give
+\[
+    \int \Delta^2 \, \mathsf{f}^\sharp \; \mathcal{D}_0^- \left[ \zeta^4 \, \mathcal{D}_0^- \mathsf{h}_3 \right] \D r = \int \mathsf{h}_3 \; \mathcal{D}_0^+ \left[ \zeta^4 \, \mathcal{D}_0^+ \left( \Delta^2 \, \mathsf{f}^\sharp \right) \right] \D r .
+\]
+
+Collecting the three terms yields (\ref{e:rec:Z_integral}). For $s=-1$, (\ref{e:rec:source_m1}) gives
+\[
+    \mathcal{I}[ R^\sharp ] = - \mu_0 \int\!\!\int \mathsf{f}^\sharp_1 \left[ \frac{\Delta}{2} \, \mathcal{D}_0^- \left( \zeta^3 \, \hat{\jmath}_{\bar{m}} \right) + \frac{1}{\sqrt{2}} \, \mathcal{L}_0^- \left( \zeta^3\bar\zeta \, \hat{\jmath}_k \right) \right] \sin\th \, \D\th \, \D r ,
+\]
+and one application of each formula of Lemma~\ref{p:rec:adjoint_DL} gives the first line of (\ref{e:rec:Z_integral_em}), the functions $\mathsf{f}^\sharp_1$ and $\zeta^3\bar\zeta \, \hat{\jmath}_k$ being bounded.
+\end{proof}
+
+Formula (\ref{e:rec:Z_integral}) calls for three comments.
+\begin{itemize}
+\item \emph{No derivative of the source.} The integrand contains the components of $\w{T}$ themselves. For a point particle, whose energy-momentum tensor is a Dirac distribution on the worldline, the amplitudes are thus expressed by the values of $R^{\rm in}$, $S_\ell$ and their first two derivatives along the worldline (Sec.~\fwdref{s:rec:particle}{10.8}).
+The second derivatives can be eliminated by means of the radial and angular equations.
+\item \emph{Check.} The formula has been checked numerically, term by term, for $\mm\in\{0,\pm 1,\pm 2\}$, so that each of the three components is non-zero on the rotation axis in at least one case (Sec.~\ref{s:rec:computer}).
+\item \emph{An adjoint operator.} The braces of (\ref{e:rec:Z_integral}) have the form $\hat{T}_{kk} \, \mathsf{Y}_{kk} + \hat{T}_{k\bar{m}} \, \mathsf{Y}_{k\bar{m}} + \hat{T}_{\bar{m}\bar{m}} \, \mathsf{Y}_{\bar{m}\bar{m}}$, where the three functions $\mathsf{Y}$ are obtained from the mode function $\mathsf{f}^\sharp$ by a second-order differential operator:
+they are the components of a symmetric tensor built from a solution of the homogeneous Teukolsky equation, and the amplitude is the integral of its contraction with the source.
+This is no accident. The operator in question is, up to factors, the \emph{adjoint} of the source operator $\mathscr{S}_4$, and we shall see in Sec.~\fwdref{s:rec:Hertz}{10.4} that the adjoint of $\mathscr{S}_4$ maps the solutions of a Teukolsky equation to solutions of the linearized Einstein equation:
+the tensor $\mathsf{Y}$ is a metric perturbation, and (\ref{e:rec:Z_integral}) expresses the amplitude of the radiation as the ``work'' of the source in this perturbation.
+\end{itemize}
+
+\subsection{Time-dependent sources: the retarded solution} \label{s:rec:retarded}
+
+A physical source is not monochromatic: it has a beginning. The field that it produces is the \defin{retarded solution}\index{retarded solution} of the master equation, i.e. the solution that vanishes before the source is switched on.
+Let us relate it to the construction of Sec.~\ref{s:rec:Green}. The tool is the Laplace transform of Sec.~\ref{s:rin:excitation}, and most of the work has been done there.
+
+\paragraph{Setting.} Let $s\in\{0,-1,-2\}$ and $\mm\in\mathbb{Z}$, and let the right-hand side of the master equation (\ref{e:rec:master}) be of the form
+\be \label{e:rec:source_time}
+    4\pi\rho^2 \, T^{[s]} = \mathfrak{s}(t,r,\th) \, \mathrm{e}^{\mathrm{i}\mm\ph} ,
+\ee
+where $\mathfrak{s}$ is a smooth function that vanishes unless $0\leq t\leq t_1$ and $r_{\rm a}\leq r\leq r_{\rm b}$, with $r_+<r_{\rm a}$, and such that $\mathfrak{s} \, \mathrm{e}^{\mathrm{i}\mm\ph}$ is, at each instant, a smooth function of spin weight $s$ on the spheres (a general source is a sum of such terms).
+As in Sec.~\ref{s:rin:exc_Laplace}, we use the classical properties of the linear wave equations\stated, which hold with a smooth right-hand side as well (Theorem~10.1.2 of Ref.~\cite{Wald84} for the existence, the uniqueness and the domain of dependence; the standard energy estimates for the exponential bound):
+the equation $\mathcal{T}_s ( \psi \, \mathrm{e}^{\mathrm{i}\mm\ph} ) = \mathfrak{s} \, \mathrm{e}^{\mathrm{i}\mm\ph}$ has a unique smooth solution $\psi(t,r,\th)$ that vanishes for $t<0$;
+it vanishes whenever $| r_* | > X + c_a t$, where $X := \max( | r_*(r_{\rm a}) |, | r_*(r_{\rm b}) | )$ and $c_a$ is the constant (\ref{e:rin:c_a}); and it is bounded, with its derivatives up to the second order, by $C \, \mathrm{e}^{\gamma_0 t}$ for some constants $C$ and $\gamma_0\geq 0$.
+We define the Laplace transforms of the solution and of the source by
+\be \label{e:rec:Laplace}
+    \begin{array}{ll}
+    \displaystyle \hat\psi(\omega,r,\th) := \int_0^{+\infty} \mathrm{e}^{\mathrm{i}\omega t} \, \psi(t,r,\th) \, \D t & \qquad ( \mathrm{Im}\,\omega>\gamma_0 ) , \\[2.5ex]
+    \displaystyle \hat{\mathfrak{s}}(\omega,r,\th) := \int_0^{t_1} \mathrm{e}^{\mathrm{i}\omega t} \, \mathfrak{s}(t,r,\th) \, \D t & \qquad ( \omega\in\mathbb{C} ) .
+    \end{array}
+\ee
+For a complex frequency, we use the notations of Sec.~\ref{s:rin:exc_Green}: $( A_j, S_j )$ are the eigenvalues and the eigenfunctions of the angular equation for $c = a\omega$, normalized by $\langle S_j , S_j \rangle_{\rm b} = 1$, $\lambda_j$ the separation constants,
+$R^{\rm in}_\omega$ and $R^{\rm up}_\omega$ the radial solutions normalized by (\ref{e:rin:R_in}) and (\ref{e:rin:R_up}), and $G_j$ the Green function (\ref{e:rin:Green}). For a real frequency, they reduce to the objects of Secs.~\ref{s:rec:modes} and \ref{s:rec:Green}.
+
+\begin{tprop}{retarded solution of the master equation}{rec:retarded}
+With the above hypotheses and notations, for $\mathrm{Im}\,\omega>\gamma_0$ and $a\omega\not\in\mathsf{X}_{s\mm}$, let
+\be \label{e:rec:def_T_j}
+    \mathfrak{T}_j(\omega,r) := - \left\langle S_j , \hat{\mathfrak{s}}(\omega,r,\cdot) \right\rangle_{\rm b} = - \int_0^\pi \hat{\mathfrak{s}}(\omega,r,\th) \, S_j(\th) \, \sin\th \, \D\th .
+\ee
+Then the retarded solution is given, for all $t$ and for any $c>\gamma_0$, by
+\be \label{e:rec:retarded}
+    \encadre{ \psi(t,r,\th) = \frac{1}{2\pi} \int_{-\infty+\mathrm{i}c}^{+\infty+\mathrm{i}c} \mathrm{e}^{-\mathrm{i}\omega t} \sum_j S_j(\th) \int_{r_{\rm a}}^{r_{\rm b}} G_j(\omega;r,r') \, \Delta(r')^s \, \mathfrak{T}_j(\omega,r') \, \D r' \; \D\omega } ,
+\ee
+the sum over $j$ being understood in the sense of $L^2(-1,1)$ with respect to $x = \cos\th$. (The points of the line $\mathrm{Im}\,\omega = c$ at which $a\omega\in\mathsf{X}_{s\mm}$ form a discrete set, which plays no role in the integral, as in Property~\ref{p:rin:Green}.)
+\end{tprop}
+\begin{proof}
+By (\ref{e:rin:T_ABC}), $\mathcal{T}_s = \mathsf{A} \, \partial_t^2 + \mathsf{B} \, \partial_t + \mathsf{C}$ on the functions proportional to $\mathrm{e}^{\mathrm{i}\mm\ph}$, where $\mathsf{A}$, $\mathsf{B}$ and the operator $\mathsf{C}$ do not involve the time.
+Let us multiply the equation by $\mathrm{e}^{\mathrm{i}\omega t}$ and integrate over $t\geq 0$, for $\mathrm{Im}\,\omega>\gamma_0$. Integrating by parts, with $\psi = \partial_t\psi = 0$ at $t=0$ and the exponential bound at $t\to+\infty$,
+$\int_0^\infty \mathrm{e}^{\mathrm{i}\omega t} \partial_t\psi \, \D t = - \mathrm{i}\omega \, \hat\psi$ and $\int_0^\infty \mathrm{e}^{\mathrm{i}\omega t} \partial_t^2\psi \, \D t = - \omega^2 \hat\psi$, whence
+\[
+    \left( - \omega^2 \mathsf{A} - \mathrm{i}\omega \, \mathsf{B} + \mathsf{C} \right) \hat\psi = \hat{\mathfrak{s}} .
+\]
+The operator on the left is the one by which $\mathcal{T}_s$ acts on the functions proportional to $\mathrm{e}^{-\mathrm{i}\omega t}$, i.e. $- ( \mathcal{R}_s + \mathcal{S}_s )$ by (\ref{e:rec:T_R_S}) --- an algebraic identity, which holds for complex $\omega$ as well. Therefore
+\[
+    \left( \mathcal{R}_s + \mathcal{S}_s \right) \hat\psi = - \hat{\mathfrak{s}} .
+\]
+This is Eq.~(\ref{e:rin:Laplace_eq}) of the Cauchy problem, in which the function $\mathcal{J}_\omega$ built on the initial data is replaced by $- \hat{\mathfrak{s}}(\omega,\cdot,\cdot)$ (cf. Remark~\ref{r:rin:Green}).
+Now the proof of Property~\ref{p:rin:Green} uses only the following properties of $\mathcal{J}_\omega$ and $\hat\psi$: $\mathcal{J}_\omega$ is a smooth function of spin weight $s$ (after multiplication by $\mathrm{e}^{\mathrm{i}\mm\ph}$) that vanishes outside $r_{\rm a}\leq r\leq r_{\rm b}$, and $\hat\psi$ obeys the bound (\ref{e:rin:Laplace_decay}),
+which results from the finite speed of propagation and from the exponential bound, exactly as in the proof of Property~\ref{p:rin:Laplace}. These properties hold here. Hence (\ref{e:rin:Green}) and (\ref{e:rin:psi_Green}) hold with $\mathcal{J}_j$ replaced by $\mathfrak{T}_j$, for $t>0$.
+For $t<0$, the right-hand side of (\ref{e:rec:retarded}) is the inverse Laplace transform of $\hat\psi$ at a negative time, which vanishes, as $\psi$ does.
+\end{proof}
+
+The restriction to $s\leq 0$ is that of Chap.~\ref{s:rin}: for $s>0$, the solution regular on the future horizon is not the one that is bounded there, and the argument has to be adapted (Remark~\ref{r:rin:Green}).
+
+\paragraph{From the Laplace contour to the real frequencies.}
+Formula (\ref{e:rec:retarded}) has the structure of Sec.~\ref{s:rec:Green} --- a decomposition on the angular eigenfunctions and, for each of them, the Green function built on $R^{\rm in}$ and $R^{\rm up}$ ---, but for frequencies of positive imaginary part.
+There, the two boundary conditions need no physical justification: $R^{\rm in}_\omega$ and $R^{\rm up}_\omega$ are the solutions that \emph{decay}, at the horizon and at infinity respectively, and the Green function is the only one that yields a bounded solution.
+This is the mathematical content of the causality: the retarded solution is the one whose Laplace transform is holomorphic in the upper half-plane.
+
+The integrand of (\ref{e:rec:retarded}), i.e. the Laplace transform $\hat\psi$, is holomorphic in the half-plane $\mathrm{Im}\,\omega>\gamma_0$. Its expression suggests more: the source is an entire function of $\omega$ and $\mathscr{W}$ does not vanish in the upper half-plane (Whiting's theorem; Property~\ref{p:rin:properties}),
+so that each term of the sum is holomorphic there, except at the exceptional points of the angular problem, $a\omega\in\mathsf{X}_{s\mm}$, where two terms have to be grouped (Sec.~\ref{s:rin:exc_Green}).
+The radial functions are holomorphic in the domain $\mathscr{D}$ of Chap.~\ref{s:rin}, which contains the real axis except the origin, and $\mathscr{W}\neq 0$ on the real axis [Eq.~(\ref{e:rec:W_nonzero})].
+One is therefore tempted to lower the contour down to the real axis, which gives
+\be \label{e:rec:retarded_real}
+    \psi(t,r,\th) = \frac{1}{2\pi} \int_{-\infty}^{+\infty} \mathrm{e}^{-\mathrm{i}\omega t} \sum_{\ell\geq\ell_{\rm min}} S_\ell(\th) \, R_\ell(\omega,r) \; \D\omega ,
+\ee
+where, for each real $\omega$, $R_\ell(\omega,\cdot)$ is the solution (\ref{e:rec:Green}) of the radial equation whose right-hand side is the radial source (\ref{e:rec:def_radial_source}) of the Fourier component of frequency $\omega$ of $T^{[s]}$
+[indeed, $\hat{\mathfrak{s}}(\omega,r,\th) \, \mathrm{e}^{\mathrm{i}\mm\ph}$ is $4\pi\rho^2$ times the coefficient of $\mathrm{e}^{-\mathrm{i}\omega t}$ in $T^{[s]}$, with the convention $f(t) = (2\pi)^{-1} \int \hat{f}(\omega) \, \mathrm{e}^{-\mathrm{i}\omega t} \, \D\omega$, so that (\ref{e:rec:def_T_j}) is (\ref{e:rec:def_radial_source})].
+In words: \emph{formally, the retarded solution is the superposition, over the real frequencies, of the monochromatic solutions that are regular on the future horizon and purely outgoing at infinity.}
+We have not proved (\ref{e:rec:retarded_real}): the deformation of the contour requires a control of the integrand near $\omega = 0$, where $R^{\rm up}_\omega$ has a branch point, uniformly in the angular index,
+and of its behaviour for large $| \mathrm{Re}\,\omega |$; this is part of the analysis that underlies the decay theorems of Sec.~\ref{s:sup:thm_linear}. We shall use (\ref{e:rec:retarded_real}) as the definition of the solution in the frequency domain, as is done throughout the literature.
+
+\paragraph{Periodic sources.} The sources of greatest interest are not of compact support in time either: a body on a bound orbit emits forever, at discrete frequencies, namely the combinations with integer coefficients of the fundamental frequencies of the orbit (one for a circular orbit, up to three in general; Chap.~\fwdref{s:gsf}{12}).
+The solution of Sec.~\ref{s:rec:Green} for each of these frequencies is then to be understood as the limit at late times of the retarded solution for the source switched on at some instant. Let us show how this comes out of (\ref{e:rec:retarded}), at the same formal level as above.
+For $\mathfrak{s}(t,r,\th) = \Theta(t) \, \mathrm{e}^{-\mathrm{i}\omega_0 t} \, \mathfrak{s}_0(r,\th)$, with $\omega_0$ real, $\omega_0\neq 0$, $\omega_0\neq\mm\Omega_{\Hor}$, and $\Theta$ the Heaviside function (the discontinuity at $t=0$ is harmless and could be smoothed out),
+\[
+    \hat{\mathfrak{s}}(\omega,r,\th) = \mathfrak{s}_0(r,\th) \int_0^{+\infty} \mathrm{e}^{\mathrm{i}(\omega-\omega_0)t} \, \D t = \frac{\mathrm{i} \, \mathfrak{s}_0(r,\th)}{\omega - \omega_0} \qquad ( \mathrm{Im}\,\omega>0 ) :
+\]
+the integrand of (\ref{e:rec:retarded}) has a simple pole at $\omega = \omega_0$, on the real axis. When the contour is pushed into the lower half-plane, as in Secs.~\ref{s:qnm:continuation} and \ref{s:rin:exc_Green}, it leaves behind the residues at the poles, counted with the factor $-2\pi\mathrm{i}$ since they are encircled clockwise.
+The pole at $\omega_0$ contributes
+\[
+    \frac{-2\pi\mathrm{i}}{2\pi} \times \mathrm{i} \; \mathrm{e}^{-\mathrm{i}\omega_0 t} \sum_\ell S_\ell(\th) \int G_\ell(\omega_0;r,r') \, \Delta(r')^s \left( - \langle S_\ell , \mathfrak{s}_0(r',\cdot) \rangle_{\rm b} \right) \D r'
+    = \mathrm{e}^{-\mathrm{i}\omega_0 t} \sum_\ell S_\ell(\th) \, R_\ell(r) ,
+\]
+where $R_\ell$ is the solution (\ref{e:rec:Green}) for the radial source $- \langle S_\ell , \mathfrak{s}_0 \rangle_{\rm b}$, i.e. (\ref{e:rec:def_radial_source}).
+The other singularities are those of the Green function: the quasinormal frequencies, whose residues are damped exponentially, and the branch point at $\omega = 0$, whose contribution decays as a power of $t$ (Chaps.~\ref{s:qnm} and \ref{s:rin}). Hence, formally,
+\be \label{e:rec:limiting_amplitude}
+    \psi(t,r,\th) - \mathrm{e}^{-\mathrm{i}\omega_0 t} \sum_{\ell} S_\ell(\th) \, R_\ell(r) \longrightarrow 0 \qquad ( t\to+\infty , \ r \ \mbox{fixed} ) :
+\ee
+after a transient made of a ringdown and of a tail, the field settles to the monochromatic solution selected by the boundary conditions of Sec.~\ref{s:rec:Green}. This statement is known as the \emph{limiting amplitude principle};
+it is the justification of these boundary conditions announced above, and it is derived here by a formal deformation of the contour, not proved.
+The threshold frequency $\omega_0 = \mm\Omega_{\Hor}$, which we have excluded, requires the horizon-regular solution of Sec.~\ref{s:teu:static} in place of $R^{\rm in}$; we leave this case aside.
+
+\subsection{Sources of non-compact support} \label{s:rec:noncompact}
+
+Some sources extend to infinity or to the horizon: a body on an unbound orbit, or one that plunges into the black hole; the effective source of the second-order perturbations, which is quadratic in the first-order field and therefore fills the whole exterior (Sec.~\ref{s:rin:nonlinear}).
+The Green function still provides a solution if the integrals converge, but two difficulties appear: the convergence itself, and the identification of the solution, since ``$R$ is a multiple of $R^{\rm up}$ beyond the source'' has no meaning any more.
+
+\begin{tprop}{radial equation with a source of non-compact support}{rec:noncompact}
+Under the assumptions (\ref{e:rec:hyp}), let $s_+ := \max(s,0)$ and $s_- := \min(s,0)$, and let $\mathfrak{T}$ be a continuous function on $(r_+,+\infty)$ such that, for some (hence any) $r_0>r_+$,
+\be \label{e:rec:hyp_noncompact}
+    \int_{r_+}^{r_0} \Delta^{s_-} \, | \mathfrak{T} | \, \D r < +\infty \qand \int_{r_0}^{+\infty} r^{2s_+ - 1} \, | \mathfrak{T} | \, \D r < +\infty .
+\ee
+Then
+\begin{enumerate}
+\item the integrals
+\be \label{e:rec:Z_noncompact}
+    Z^\infty := \frac{1}{\mathscr{W}} \int_{r_+}^{+\infty} R^{\rm in} \, \Delta^s \, \mathfrak{T} \, \D r , \qquad Z^{\Hor} := \frac{1}{\mathscr{W}} \int_{r_+}^{+\infty} R^{\rm up} \, \Delta^s \, \mathfrak{T} \, \D r
+\ee
+converge absolutely, and so does the integral $R(r) := \int_{r_+}^{+\infty} G(r,r') \, \Delta(r')^s \, \mathfrak{T}(r') \, \D r'$ for each $r$; the function $R$ is of class $C^2$ and obeys $\mathcal{R}_s R = \mathfrak{T}$;
+\item this solution behaves as
+\be \label{e:rec:R_asympt_noncompact}
+    \begin{array}{ll}
+    \displaystyle R = \Delta^{-s} \, \mathrm{e}^{-\mathrm{i}kr_*} \left[ Z^{\Hor} + o(1) \right] & \qquad ( r\to r_+ ) , \\[2ex]
+    \displaystyle R = \frac{\mathrm{e}^{\mathrm{i}\omega r_*}}{r^{2s+1}} \left[ Z^\infty + o(1) \right] & \qquad ( r\to+\infty ) ;
+    \end{array}
+\ee
+\item the solutions of $\mathcal{R}_s \tilde{R} = \mathfrak{T}$ such that $\Delta^s \mathrm{e}^{\mathrm{i}kr_*} \tilde{R}$ has a limit for $r\to r_+$ and $r^{2s+1} \mathrm{e}^{-\mathrm{i}\omega r_*} \tilde{R}$ has a limit for $r\to+\infty$ are: $R$ alone if $s=0$; the functions $R + c \, R^{\rm in}$, $c\in\mathbb{C}$, if $s<0$; the functions $R + c \, R^{\rm up}$, $c\in\mathbb{C}$, if $s>0$.
+\end{enumerate}
+\end{tprop}
+\begin{proof}
+We first collect the bounds that follow from the asymptotic forms (\ref{e:teu:R_in})-(\ref{e:teu:R_up}), in which the solutions of the bases adapted to each end are, for real $\omega$ and $k$, of moduli $| \hat{R}^{\Hor,{\rm in}} | = \Delta^{-s} ( 1 + o(1) )$, $| \hat{R}^{\Hor,{\rm out}} | = 1 + o(1)$ at the horizon and
+$| R^{\infty,{\rm out}} | = r^{-2s-1} ( 1 + o(1) )$, $| R^{\infty,{\rm in}} | = r^{-1} ( 1 + o(1) )$ at infinity [Eq.~(\ref{e:teu:in_up_hat})].
+These functions being continuous, there is a constant $C$, depending on $r_0$, such that
+\be \label{e:rec:bounds}
+    \begin{array}{lll}
+    | R^{\rm in} | \leq C \, \Delta^{-s} , & \quad | R^{\rm up} | \leq C \left( 1 + \Delta^{-s} \right) \leq C' \, \Delta^{-s_+} & \quad ( r_+<r\leq r_0 ) , \\[1ex]
+    | R^{\rm up} | \leq C \, r^{-2s-1} , & \quad | R^{\rm in} | \leq C \left( r^{-1} + r^{-2s-1} \right) \leq C' \, r^{2s_+ - 2s - 1} & \quad ( r\geq r_0 ) ,
+    \end{array}
+\ee
+with another constant $C'$: at the horizon, $1 + \Delta^{-s} \leq 1 + \Delta(r_0)^{-s}$ if $s\leq 0$ and $1 + \Delta^{-s} \leq [ \Delta(r_0)^s + 1 ] \, \Delta^{-s}$ if $s>0$, the function $\Delta$ being increasing on $(r_+,+\infty)$; at infinity, $r^{-1} \leq r_0^{2s} \, r^{-2s-1}$ if $s\leq 0$ and $r^{-2s-1} \leq r_0^{-2s} \, r^{-1}$ if $s>0$.
+Moreover, $\Delta^s \leq C \, r^{2s}$ for $r\geq r_0$. In what follows, $C$ denotes a constant that depends on $r_0$ and may change from one inequality to the next, and we use the identity $s = s_+ + s_-$.
+
+\emph{1.} For $r_+<r\leq r_0$, (\ref{e:rec:bounds}) gives $| R^{\rm in} \Delta^s \mathfrak{T} | \leq C \, | \mathfrak{T} | \leq C \, \Delta^{s_-} | \mathfrak{T} |$ [since $s_-\leq 0$, $\Delta^{s_-} \geq \Delta(r_0)^{s_-}$] and $| R^{\rm up} \Delta^s \mathfrak{T} | \leq C \, \Delta^{s - s_+} | \mathfrak{T} | = C \, \Delta^{s_-} | \mathfrak{T} |$.
+For $r\geq r_0$, $| R^{\rm up} \Delta^s \mathfrak{T} | \leq C \, r^{-1} | \mathfrak{T} | \leq C \, r^{2s_+ - 1} | \mathfrak{T} |$ (since $r^{-2s_+} \leq r_0^{-2s_+}$) and $| R^{\rm in} \Delta^s \mathfrak{T} | \leq C \, r^{2s_+ - 1} | \mathfrak{T} |$.
+By (\ref{e:rec:hyp_noncompact}), the four integrals converge absolutely, and the functions $I_{\rm in}(r) := \int_{r_+}^r R^{\rm in} \Delta^s \mathfrak{T} \, \D r'$ and $I_{\rm up}(r) := \int_r^{+\infty} R^{\rm up} \Delta^s \mathfrak{T} \, \D r'$ are well defined and of class $C^1$.
+The function $R$ is again given by (\ref{e:rec:R_split}), and the computation of point~1 of the proof of Property~\ref{p:rec:Green} applies without change.
+
+\emph{2. Behaviour at the horizon.} By (\ref{e:rec:R_split}), since $\mathscr{W} Z^{\Hor} = I_{\rm up}(r) + \int_{r_+}^r R^{\rm up} \Delta^s \mathfrak{T} \, \D r'$,
+\[
+    R - Z^{\Hor} R^{\rm in} = \frac{1}{\mathscr{W}} \left[ R^{\rm up}(r) \, I_{\rm in}(r) - R^{\rm in}(r) \int_{r_+}^r R^{\rm up} \Delta^s \mathfrak{T} \, \D r' \right] .
+\]
+Let $\epsilon_{\Hor}(r) := \int_{r_+}^r \Delta^{s_-} | \mathfrak{T} | \, \D r'$, which tends to zero for $r\to r_+$. The last integral is bounded by $C \, \epsilon_{\Hor}(r)$, and
+$| I_{\rm in}(r) | \leq C \int_{r_+}^r | \mathfrak{T} | \, \D r' = C \int_{r_+}^r \Delta^{-s_-} \, \Delta^{s_-} | \mathfrak{T} | \, \D r' \leq C \, \Delta(r)^{-s_-} \, \epsilon_{\Hor}(r)$, the function $\Delta^{-s_-}$ being non-decreasing. With (\ref{e:rec:bounds}),
+\[
+    | R - Z^{\Hor} R^{\rm in} | \leq C \left[ \Delta^{-s_+} \, \Delta^{-s_-} + \Delta^{-s} \right] \epsilon_{\Hor}(r) = 2C \, \Delta^{-s} \, \epsilon_{\Hor}(r) = o( \Delta^{-s} ) ,
+\]
+and the first relation (\ref{e:rec:R_asympt_noncompact}) follows from $R^{\rm in} = \Delta^{-s} \mathrm{e}^{-\mathrm{i}kr_*} ( 1 + o(1) )$.
+
+\emph{Behaviour at infinity.} Likewise, $\mathscr{W} Z^\infty = I_{\rm in}(r) + \int_r^{+\infty} R^{\rm in} \Delta^s \mathfrak{T} \, \D r'$ and
+\[
+    R - Z^\infty R^{\rm up} = \frac{1}{\mathscr{W}} \left[ R^{\rm in}(r) \, I_{\rm up}(r) - R^{\rm up}(r) \int_r^{+\infty} R^{\rm in} \Delta^s \mathfrak{T} \, \D r' \right] .
+\]
+Let $\epsilon_\infty(r) := \int_r^{+\infty} r'^{\, 2s_+ - 1} | \mathfrak{T} | \, \D r'$, which tends to zero for $r\to+\infty$. The last integral is bounded by $C \, \epsilon_\infty(r)$, and
+$| I_{\rm up}(r) | \leq C \int_r^{+\infty} r'^{-1} | \mathfrak{T} | \, \D r' = C \int_r^{+\infty} r'^{-2s_+} \, r'^{\, 2s_+ - 1} | \mathfrak{T} | \, \D r' \leq C \, r^{-2s_+} \, \epsilon_\infty(r)$. Hence
+\[
+    | R - Z^\infty R^{\rm up} | \leq C \left[ r^{2s_+ - 2s - 1} \, r^{-2s_+} + r^{-2s-1} \right] \epsilon_\infty(r) = 2C \, r^{-2s-1} \, \epsilon_\infty(r) = o( r^{-2s-1} ) ,
+\]
+and the second relation follows from $R^{\rm up} = r^{-2s-1} \mathrm{e}^{\mathrm{i}\omega r_*} ( 1 + o(1) )$.
+
+\emph{3.} The solutions of $\mathcal{R}_s \tilde{R} = \mathfrak{T}$ are the functions $\tilde{R} = R + c_1 R^{\rm in} + c_2 R^{\rm up}$. By point~2 and (\ref{e:teu:in_up_hat}), for $r\to r_+$,
+\[
+    \Delta^s \, \mathrm{e}^{\mathrm{i}kr_*} \tilde{R} = Z^{\Hor} + c_1 + c_2 \, C^{\rm ref} + c_2 \, C^{\rm up} \, \Delta^s \, \mathrm{e}^{2\mathrm{i}kr_*} + o(1) + o( \Delta^s ) .
+\]
+For $s>0$, the term in $\Delta^s$ tends to zero and the limit exists for all $c_2$. For $s=0$, $\mathrm{e}^{2\mathrm{i}kr_*}$ has no limit when $r_*\to-\infty$ ($k\neq 0$), and for $s<0$, $| \Delta^s \mathrm{e}^{2\mathrm{i}kr_*} |\to+\infty$: in both cases, since $C^{\rm up}\neq 0$, the limit exists iff $c_2 = 0$.
+For $r\to+\infty$,
+\[
+    r^{2s+1} \, \mathrm{e}^{-\mathrm{i}\omega r_*} \tilde{R} = Z^\infty + c_2 + c_1 \, B^{\rm ref} + c_1 \, B^{\rm inc} \, r^{2s} \, \mathrm{e}^{-2\mathrm{i}\omega r_*} + o(1) + o( r^{2s} ) ,
+\]
+and, since $B^{\rm inc}\neq 0$ and $\omega\neq 0$, the limit exists for all $c_1$ if $s<0$, and iff $c_1 = 0$ if $s\geq 0$. Combining the two conditions gives the three cases of the statement.
+\end{proof}
+
+Let us comment on this result.
+\begin{itemize}
+\item \emph{The conditions.} For $s=-2$, (\ref{e:rec:hyp_noncompact}) requires that $\Delta^{-2} \mathfrak{T}$ be integrable at the horizon and $\mathfrak{T}/r$ at infinity. The first condition holds if $\mathfrak{T} = O(\Delta^2)$, which is the order of the source of an energy-momentum tensor that is smooth on the future horizon (Sec.~\ref{s:rec:sources_BL}).
+The same order is obtained in the frequency domain for a body that falls into the black hole along a trajectory $r = r_{\rm p}(t)$: the energy-momentum tensor of a particle contains the factor $1/u^t$ (Sec.~\fwdref{s:rec:particle}{10.8}),
+and the Fourier transform with respect to $t$ of the Dirac distribution $\delta( r - r_{\rm p}(t) )$ brings the factor $| \D r_{\rm p}/\D t |^{-1}$; each of them is singular at the horizon, where $t\to+\infty$ along the trajectory, but their product $| \D r_{\rm p}/\D\tau |^{-1}$ is finite,
+and the phase $\omega \, t_{\rm p}(r) - \mm \, \ph_{\rm p}(r)$ differs from $- k r_*$ by a regular function, on which the operators $\mathcal{D}_n^-$ act regularly. The difficulty is at infinity, where the second condition is restrictive.
+For a particle falling from rest at infinity, $| \D r_{\rm p}/\D\tau |^{-1}\sim( r/2m )^{1/2}$; taking into account the powers of $r$ in (\ref{e:rec:source_m2}), one finds that $\mathfrak{T}$ grows as $r^{5/2}$ for a radial fall, in which only $T_{kk}$ contributes, and as $r^{7/2}$ in general, each operator $\mathcal{D}_0^-$ that acts on the phase $\mathrm{e}^{\mathrm{i}\omega t_{\rm p}(r)}$ bringing a factor of order $r^{1/2}$.
+The integrand of $Z^\infty$, of order $| \mathfrak{T} |/r$, then diverges, although the radiated energy is finite. These are order-of-magnitude statements, which we do not develop; the cure is described below.
+\item \emph{The ambiguity.} Point~3 shows that, for $s\neq 0$, the leading behaviours (\ref{e:rec:R_asympt_noncompact}) do not characterize the solution. For $s<0$, the incoming solution $R^{\infty,{\rm in}}$ is smaller than the outgoing one by a factor $r^{2s}$:
+adding a multiple of $R^{\rm in}$ to $R$ changes $Z^\infty$ into $Z^\infty + c \, B^{\rm ref}$ and adds an incoming wave of amplitude $c \, B^{\rm inc}$, which is invisible at the order considered. For $s>0$, the same happens at the horizon.
+For a source of compact support, the incoming wave is excluded by the exact condition of Property~\ref{p:rec:Green}; here, a finer criterion is needed.
+One such criterion is the limit $\mathrm{Im}\,\omega\to 0^+$ of the solution that decays at both ends, in the spirit of Sec.~\ref{s:rec:retarded}. Another one is provided by the Sasaki-Nakamura function, for which the incoming and the outgoing waves are of the same order, provided that the source of its equation is integrable (Sec.~\ref{s:rec:SN_source}).
+\item \emph{Cures.} When the integral for $Z^\infty$ diverges, two remedies have been used: integrating by parts until the integral converges, or subtracting from $R$ an explicit function that carries the non-integrable part of the source.
+Detweiler and Szedenits \cite{DetweS79}, who studied the trajectories that plunge from infinity into a Schwarzschild black hole, integrated by parts and discarded the divergent boundary terms; Tashiro and Ezawa \cite{TashiE81} subtracted from the radial function a quantity built from the source.
+The transformation of Sasaki and Nakamura, introduced for the Schwarzschild black hole \cite{SasakN81} and then for the Kerr black hole \cite{SasakN82}, was designed for this purpose: the source of their equation is built from a double radial integral of $\mathfrak{T}$ and is of short range \cite{BertiCC26}.
+Poisson \cite{Poiss97} showed that the divergence is not a defect of the Teukolsky equation but of the Green function used: the integrals of (\ref{e:rec:Z_noncompact}) do not define the solution that obeys the boundary conditions when they diverge, and the correct solution is obtained by integrating by parts in the general solution, the boundary terms being absorbed in the two arbitrary constants. For the second-order perturbations, the analogous problem is solved by a redefinition of the second-order variables (Sec.~\ref{s:rin:nl_quadratic}).
+\end{itemize}
+
+\subsection{The sourced equation in the Sasaki-Nakamura form} \label{s:rec:SN_source}
+
+In practice, the radial functions for $s=-2$ are computed through the Sasaki-Nakamura function $X$ of Sec.~\ref{s:teu:SN}, which obeys an equation with a short-range potential. Let us see what becomes of the source.
+We use the notations of that section: the radial equation for $s=-2$ and the separation constant $\lbar$ is written $\Delta^2 ( R'/\Delta )' = \mathcal{V} R$ [Eq.~(\ref{e:teu:radial_m2})], so that the sourced equation $\mathcal{R}_{-2} R = \mathfrak{T}$ reads
+\be \label{e:rec:radial_m2_source}
+    \Delta^2 \derd{}{r} \left( \frac{1}{\Delta} \derd{R}{r} \right) = \mathcal{V} \, R + \mathfrak{T} ;
+\ee
+$\alpha$ and $\beta$ are the functions (\ref{e:teu:SN_alpha_beta}), $\mathfrak{p} = \alpha + \beta'/\Delta$, $\mathfrak{a} = \alpha' + \beta\mathcal{V}/\Delta^2$ and $\eta = \alpha\mathfrak{p} - \beta\mathfrak{a}/\Delta$ the functions (\ref{e:teu:def_chi}), $\eta$ being given explicitly by (\ref{e:teu:SN_eta}), and $F$, $U$ the coefficients (\ref{e:teu:SN_F_U}) of the Sasaki-Nakamura equation.
+In the presence of a source, the two expressions of the Sasaki-Nakamura function that coincide for the solutions of the homogeneous equation --- the second derivative (\ref{e:teu:def_X}) and the combination $\alpha R + ( \beta/\Delta ) R'$ --- differ by a multiple of $\mathfrak{T}$. We choose the second one, which involves only $R$ and $R'$:
+\be \label{e:rec:def_X_source}
+    \encadre{ \chi := \alpha \, R + \frac{\beta}{\Delta} \derd{R}{r} , \qquad X := \frac{(r^2+a^2)^{1/2}}{\Delta} \, \chi } .
+\ee
+[The other one is $r^2 \Delta \, \mathcal{D}_0^+ \mathcal{D}_0^+ ( R/r^2 ) = \chi + \mathfrak{T}$, since the coefficient of $R''$ in it is $\Delta$ and $\Delta R'' = \Delta' R' + \mathcal{V} R + \mathfrak{T}$ by (\ref{e:rec:radial_m2_source}).]
+
+\begin{tprop}{Sasaki-Nakamura equation with a source}{rec:SN_source}
+Let $\omega\in\mathbb{C}$, $\mm\in\mathbb{Z}$, $\lbar\in\mathbb{C}$, and let $R$ be a solution of (\ref{e:rec:radial_m2_source}) on an interval of $(r_+,+\infty)$ where $\eta$ does not vanish, $\mathfrak{T}$ being a function of class $C^1$.
+\begin{enumerate}
+\item The function $\chi$ obeys $\chi' = \mathfrak{a} R + \mathfrak{p} R' + \beta \, \mathfrak{T}/\Delta^2$, $R$ is recovered by
+\be \label{e:rec:SN_inverse}
+    R = \frac{1}{\eta} \left[ \mathfrak{p} \, \chi - \frac{\beta}{\Delta} \left( \chi' - \frac{\beta \, \mathfrak{T}}{\Delta^2} \right) \right] ,
+\ee
+and, with $U_1$ as in (\ref{e:teu:eq_chi}),
+\be \label{e:rec:chi_source}
+    \begin{split}
+    & \Delta^2 \derd{}{r} \left( \frac{1}{\Delta} \derd{\chi}{r} \right) - \Delta \, \frac{\eta'}{\eta} \derd{\chi}{r} - U_1 \, \chi = \mathfrak{T}_\chi , \\
+    & \mathfrak{T}_\chi := \frac{\beta}{\Delta} \, \mathfrak{T}' + \left( \alpha + \frac{2\beta'}{\Delta} - \frac{3\beta\Delta'}{\Delta^2} - \frac{\beta\,\eta'}{\Delta\,\eta} \right) \mathfrak{T} .
+    \end{split}
+\ee
+\item The function $X$ obeys the Sasaki-Nakamura equation with a source:
+\be \label{e:rec:SN_source}
+    \encadre{ \dderd{X}{r_*} - F \, \derd{X}{r_*} - U \, X = \mathfrak{T}_X , \qquad \mathfrak{T}_X := \frac{\mathfrak{T}_\chi}{(r^2+a^2)^{3/2}} } .
+\ee
+\item Under the assumptions (\ref{e:rec:hyp}) with $s=-2$, let $X^{\rm in}$ and $X^{\rm up}$ be the functions (\ref{e:rec:def_X_source}) associated with $R^{\rm in}$ and $R^{\rm up}$. Then
+\be \label{e:rec:SN_Wronskian}
+    X^{\rm in} \, \derd{X^{\rm up}}{r_*} - X^{\rm up} \, \derd{X^{\rm in}}{r_*} = \eta \, \mathscr{W} .
+\ee
+If, moreover, $\mathfrak{T}$ (of class $C^1$) vanishes outside $[r_{\rm a},r_{\rm b}]$ and $\eta$ does not vanish on this interval, the function $X$ associated with the solution (\ref{e:rec:Green}) is
+\be \label{e:rec:SN_outside}
+    \begin{array}{ll}
+    \displaystyle X = Z^{\Hor} \, X^{\rm in} \sim Z^{\Hor} \, d \; \mathrm{e}^{-\mathrm{i}kr_*} & \qquad ( r\leq r_{\rm a} ; \ r\to r_+ ) , \\[2ex]
+    \displaystyle X = Z^\infty \, X^{\rm up} \sim - \frac{c_0}{4\omega^2} \, Z^\infty \; \mathrm{e}^{\mathrm{i}\omega r_*} & \qquad ( r\geq r_{\rm b} ; \ r\to+\infty ) ,
+    \end{array}
+\ee
+with the constants $d$ and $c_0$ of (\ref{e:teu:SN_d}) and (\ref{e:teu:SN_c}) (the second equivalence assuming $c_0\neq 0$), and the amplitudes are also given by
+\be \label{e:rec:Z_SN}
+    \encadre{ Z^\infty = \frac{1}{\mathscr{W}} \int_{-\infty}^{+\infty} \frac{X^{\rm in} \, \mathfrak{T}_X}{\eta} \, \D r_* , \qquad Z^{\Hor} = \frac{1}{\mathscr{W}} \int_{-\infty}^{+\infty} \frac{X^{\rm up} \, \mathfrak{T}_X}{\eta} \, \D r_* } .
+\ee
+\end{enumerate}
+\end{tprop}
+\begin{proof}
+\emph{1.} We follow the proof of Lemma~\ref{p:teu:transf}, keeping track of the source. By (\ref{e:rec:radial_m2_source}), $( R'/\Delta )' = ( \mathcal{V} R + \mathfrak{T} )/\Delta^2$, so that
+\[
+    \chi' = \alpha' R + \alpha R' + \beta' \, \frac{R'}{\Delta} + \beta \, \frac{\mathcal{V} R + \mathfrak{T}}{\Delta^2} = \mathfrak{a} \, R + \mathfrak{p} \, R' + \frac{\beta \, \mathfrak{T}}{\Delta^2} .
+\]
+Let $\tilde\chi := \chi' - \beta\mathfrak{T}/\Delta^2 = \mathfrak{a} R + \mathfrak{p} R'$. The pair $( \chi, \tilde\chi )$ is related to $( R, R' )$ by the same linear system as $( \chi, \chi' )$ in the homogeneous case, of determinant $\eta$; solving it gives (\ref{e:rec:SN_inverse}) and $R' = ( \alpha\tilde\chi - \mathfrak{a}\chi )/\eta$.
+Differentiating $\tilde\chi$ and using $R'' = ( \Delta'/\Delta ) R' + ( \mathcal{V} R + \mathfrak{T} )/\Delta$,
+\[
+    \tilde\chi' = \left( \mathfrak{a}' + \frac{\mathfrak{p}\mathcal{V}}{\Delta} \right) R + \left( \mathfrak{a} + \mathfrak{p}' + \frac{\mathfrak{p}\Delta'}{\Delta} \right) R' + \frac{\mathfrak{p} \, \mathfrak{T}}{\Delta} .
+\]
+Apart from the last term, this is the expression of $\chi''$ in the homogeneous case, in terms of $R$ and $R'$. There, the elimination of $R$ and $R'$ led to (\ref{e:teu:eq_chi}), i.e. to $\chi'' = ( \Delta'/\Delta + \eta'/\eta ) \, \chi' + ( U_1/\Delta ) \, \chi$. The same elimination now gives
+\[
+    \tilde\chi' = \left( \frac{\Delta'}{\Delta} + \frac{\eta'}{\eta} \right) \tilde\chi + \frac{U_1}{\Delta} \, \chi + \frac{\mathfrak{p} \, \mathfrak{T}}{\Delta} .
+\]
+Replacing $\tilde\chi$ by $\chi' - \beta\mathfrak{T}/\Delta^2$ and multiplying by $\Delta$,
+\[
+    \Delta \chi'' - \Delta' \chi' - \Delta \, \frac{\eta'}{\eta} \, \chi' - U_1 \, \chi = \Delta \left( \frac{\beta \, \mathfrak{T}}{\Delta^2} \right) ' - \left( \Delta' + \Delta \, \frac{\eta'}{\eta} \right) \frac{\beta \, \mathfrak{T}}{\Delta^2} + \mathfrak{p} \, \mathfrak{T} .
+\]
+The left-hand side is that of (\ref{e:rec:chi_source}), since $\Delta^2 ( \chi'/\Delta )' = \Delta\chi'' - \Delta'\chi'$. In the right-hand side, $\Delta ( \beta\mathfrak{T}/\Delta^2 )' = \beta\mathfrak{T}'/\Delta + \beta'\mathfrak{T}/\Delta - 2\beta\Delta'\mathfrak{T}/\Delta^2$ and $\mathfrak{p} = \alpha + \beta'/\Delta$; collecting the terms gives $\mathfrak{T}_\chi$.
+
+\emph{2.} The proof of Property~\ref{p:teu:SN} (point~3) shows that, for any function $\chi$ and with $X = (r^2+a^2)^{1/2} \chi/\Delta$,
+\[
+    \Delta^2 \derd{}{r} \left( \frac{1}{\Delta} \derd{\chi}{r} \right) - \Delta \, \frac{\eta'}{\eta} \derd{\chi}{r} - U_1 \, \chi = \frac{(r^2+a^2)^2}{\Delta} \times \frac{\Delta}{(r^2+a^2)^{1/2}} \left[ \dderd{X}{r_*} - F \, \derd{X}{r_*} - U \, X \right] ,
+\]
+the first factor arising from the passage to the derivatives with respect to $r_*$ and the second one from $\chi = \Delta \, X/(r^2+a^2)^{1/2}$. Dividing (\ref{e:rec:chi_source}) by $(r^2+a^2)^{3/2}$ gives (\ref{e:rec:SN_source}).
+
+\emph{3.} By Lemma~\ref{p:teu:transf} (point~4), the functions $\chi^{\rm in}$ and $\chi^{\rm up}$ associated with $R^{\rm in}$ and $R^{\rm up}$ obey $\chi^{\rm in} \chi^{{\rm up}\prime} - \chi^{\rm up} \chi^{{\rm in}\prime} = \eta \, ( R^{\rm in} R^{{\rm up}\prime} - R^{\rm up} R^{{\rm in}\prime} ) = \eta \, \Delta \, \mathscr{W}$, by (\ref{e:rec:Wronskian}) with $s=-2$.
+Since $X = \Upsilon\chi$ with $\Upsilon := (r^2+a^2)^{1/2}/\Delta$, and $\D/\D r_* = [ \Delta/(r^2+a^2) ] \, \D/\D r$, the terms in $\Upsilon'$ cancel in the Wronskian and
+$X^{\rm in} \, \D X^{\rm up}/\D r_* - X^{\rm up} \, \D X^{\rm in}/\D r_* = \Upsilon^2 \, [ \Delta/(r^2+a^2) ] \, \eta \, \Delta \, \mathscr{W} = \eta \, \mathscr{W}$.
+
+Outside the support of the source, $R$ is equal to $Z^{\Hor} R^{\rm in}$ or to $Z^\infty R^{\rm up}$, by (\ref{e:rec:R_outside}), and $X$ is the Sasaki-Nakamura function of a solution of the homogeneous equation. The asymptotic forms (\ref{e:rec:SN_outside}) are those of Property~\ref{p:teu:SN_amplitudes}: (\ref{e:teu:X_in}) with $A^{\rm trans} = d$, and (\ref{e:teu:SN_inf_out}).
+It remains to prove (\ref{e:rec:Z_SN}). Since $F = \eta^{-1} \, \D\eta/\D r_*$, the left-hand side of (\ref{e:rec:SN_source}) is $\eta \, \D ( \eta^{-1} \D X/\D r_* )/\D r_* - U X$. Let us consider the function
+\[
+    \mathsf{N}(r_*) := \frac{1}{\eta} \left( X^{\rm in} \, \derd{X}{r_*} - X \, \derd{X^{\rm in}}{r_*} \right) .
+\]
+It is of class $C^1$, $\mathfrak{T}$ being of class $C^1$, and its derivative is $X^{\rm in} \, ( \eta^{-1} X_{,r_*} )_{,r_*} - X \, ( \eta^{-1} X^{\rm in}_{,r_*} )_{,r_*} = \eta^{-1} [ X^{\rm in} ( U X + \mathfrak{T}_X ) - X \, U X^{\rm in} ] = X^{\rm in} \mathfrak{T}_X/\eta$, by the equations obeyed by $X$ and by $X^{\rm in}$.
+For $r\leq r_{\rm a}$, $X = Z^{\Hor} X^{\rm in}$ and $\mathsf{N} = 0$; for $r\geq r_{\rm b}$, $X = Z^\infty X^{\rm up}$ and $\mathsf{N} = Z^\infty \, \mathscr{W}$ by (\ref{e:rec:SN_Wronskian}). Hence $Z^\infty \mathscr{W} = \int X^{\rm in} \mathfrak{T}_X \, \eta^{-1} \, \D r_*$.
+The same argument with $X^{\rm up}$ in place of $X^{\rm in}$ gives $- Z^{\Hor} \mathscr{W}$ for $r\leq r_{\rm a}$ and $0$ for $r\geq r_{\rm b}$, whence the second formula. (The integrals bear on the interval $r_{\rm a}\leq r\leq r_{\rm b}$.)
+\end{proof}
+
+A few remarks conclude this section.
+\begin{itemize}
+\item \emph{Use.} In numerical work, one integrates the Sasaki-Nakamura equation, whose two solutions are of the same order at each end, to obtain $X^{\rm in}$ and $X^{\rm up}$, hence $B^{\rm inc}$ by (\ref{e:teu:SN_A_B}) and $\mathscr{W} = 2\mathrm{i}\omega B^{\rm inc}$;
+the amplitudes then follow either from (\ref{e:rec:Z_SN}), or from (\ref{e:rec:Z}) --- or (\ref{e:rec:Z_integral}) --- with $R^{\rm in}$ and $R^{\rm up}$ reconstructed by (\ref{e:teu:transf_inverse}). The equality of the two expressions of $Z^\infty$ has been checked numerically (Sec.~\ref{s:rec:computer}).
+\item \emph{Boundary conditions.} For the function $X$, ``purely outgoing at infinity'' and ``purely ingoing at the horizon'' are conditions on the leading behaviour, since $X^{\rm in}$ contains the two waves $\mathrm{e}^{\pm\mathrm{i}\omega r_*}$ with comparable amplitudes at infinity [Eq.~(\ref{e:teu:X_in})]:
+the ambiguity of Property~\ref{p:rec:noncompact} disappears in this formulation, for the sources such that $\mathfrak{T}_X/\eta$ is integrable with respect to $r_*$.
+\item \emph{The source.} With the choice (\ref{e:rec:def_X_source}), $\mathfrak{T}_X$ contains $\mathfrak{T}$ and its first derivative. Since $\beta/\Delta\sim - 2\mathrm{i}\omega r^2$ and $\alpha\sim - 2\omega^2 r^2$ for $r\to+\infty$ [Eq.~(\ref{e:teu:SN_alpha_beta})], $\mathfrak{T}_X\simeq - ( 2\mathrm{i}\omega/r ) \, ( \mathfrak{T}' - \mathrm{i}\omega \, \mathfrak{T} )$:
+if $\mathfrak{T}' = O( \mathfrak{T} )$, the source is reduced by one power of $r$, and by more if it has the phase of an outgoing wave. This is not sufficient for the unbound orbits of Sec.~\ref{s:rec:noncompact}: for a fall from rest at infinity, $\mathfrak{T}'$ is of order $r^{1/2} \, \mathfrak{T}$ and $\mathfrak{T}_X$ still grows, as $r^2$.
+The function $X$ defined by (\ref{e:rec:def_X_source}) does not cure these cases; the original construction of Sasaki and Nakamura does, by adding to $X$ a function determined by the source. We shall not need it, the sources considered in the rest of this chapter being of compact support.
+\item \emph{Zeros of $\eta$.} The hypothesis that $\eta$ does not vanish is the one of Sec.~\ref{s:teu:SN}; $\eta$ is a complex-valued polynomial in $1/r$, and it has to be checked in each case.
+\end{itemize}
+
+\begin{notation}
+In this section, a hat denotes the amplitude of a monochromatic quantity, a function of $(r,\th)$: $\hat{T}^{[s]}$, $\hat{T}_{kk}$, $\hat\psi$, \ldots\ [Eq.~(\ref{e:rec:mono})]; in Sec.~\ref{s:rec:retarded}, it denotes the Laplace transform (\ref{e:rec:Laplace}), which is the same object for a function of time.
+$\mathfrak{T}_\ell = \mathfrak{T}_{\ell\mm\omega}$ is the radial source (\ref{e:rec:def_radial_source}), not to be confused with the Teukolsky operator $\mathcal{T}_s$ nor with the sources $T^{[s]}$ of the master equation; $\mathfrak{T}_\chi$ and $\mathfrak{T}_X$ are the sources (\ref{e:rec:chi_source}) and (\ref{e:rec:SN_source}).
+$S_\ell$, $\lambda_\ell$, $R^{\rm in}_\ell$, $R^{\rm up}_\ell$ are the spheroidal harmonic ${}_{s}S_{\ell\mm}^{a\omega}$, the separation constant and the radial functions of the mode $(\ell,\mm,\omega)$; $\mathscr{W}$ is the Wronskian (\ref{e:rec:Wronskian}), $G$ the Green function (\ref{e:rec:Green}), $Z^\infty$ and $Z^{\Hor}$ the amplitudes (\ref{e:rec:Z}).
+$\mathcal{D}_n^\pm$ and $\mathcal{L}_n^\pm$ are the operators (\ref{e:teu:def_DL}) in Sec.~\ref{s:rec:sources_BL} and their restrictions (\ref{e:rec:DL_modes}) to the functions proportional to $\mathrm{e}^{-\mathrm{i}\omega t + \mathrm{i}\mm\ph}$ afterwards.
+$\mathsf{f}^\sharp$ is the function (\ref{e:rec:def_f_sharp}) and $\mathcal{I}[ R^\sharp ]$ the integral (\ref{e:rec:Z_integral}); $\mathfrak{s}$ is the right-hand side (\ref{e:rec:source_time}); $s_\pm$ are the positive and negative parts of $s$ in Sec.~\ref{s:rec:noncompact}.
+In Sec.~\ref{s:rec:SN_source}, $\alpha$, $\beta$, $\eta$, $\chi$ are the functions of Sasaki and Nakamura (not the spin coefficients $\alpha$, $\beta$, nor the Killing vectors), $\mathfrak{p}$, $\mathfrak{a}$, $U_1$, $F$, $U$, $c_0$, $d$ those of Sec.~\ref{s:teu:SN}.
+As elsewhere, $k = \omega - \mm\Omega_{\Hor}$ is a frequency, $\w{k}$ a tetrad vector and $K = (r^2+a^2) \, \omega - a\mm$.
+Several letters have more than one meaning: $X$ is the bound on $| r_* |$ over the support of the source in Sec.~\ref{s:rec:retarded} and the Sasaki-Nakamura function in Sec.~\ref{s:rec:SN_source}, whereas $\mathsf{X}_{s\mm}$ is the exceptional set of the angular problem (Chap.~\ref{s:rin});
+$c$ is $a\omega$ in Sec.~\ref{s:rec:modes}, the ordinate of the Laplace contour in Sec.~\ref{s:rec:retarded} and an arbitrary constant in Property~\ref{p:rec:noncompact}; $C$ and $C'$ are generic constants in the proof of the latter, not to be confused with the amplitudes $C^{\rm up}$, $C^{\rm ref}$; $G$ is the Green function (the function $G$ of Sec.~\ref{s:teu:SN} is not used here).
+\end{notation}
+
 \section{Computer algebra checks} \label{s:rec:computer}
 
 The computations of this chapter are checked by the following scripts, which are available in the directory \texttt{sage} of the repository of this book.
@@ -569,3 +1351,27 @@ At two points, the two sides of each of the identities (\ref{e:rec:SEOT}) agree 
 The script also checks that $\mathscr{P}_0 ( \Lie{\xi}\w{g} )$ and $\mathscr{P}_4 ( \Lie{\xi}\w{g} )$, computed without the term $h_{\rho\lambda} R^\lambda_{\ \, \sigma\mu\nu}$ as allowed by Lemma~\ref{p:rec:P_Psi}, and $\delta\w{R} [ \Lie{\xi}\w{g} ]$ vanish for a vector field $\w{\xi}$ with four unrelated components.
 \end{itemize}
 The limitations of these tests are the following: $\w{h}$ and $\w{A}$ depend on $t$ and $\ph$ through a single mode, which is not a restriction since the coefficients of the operators do not depend on these coordinates, and they are complex, which is legitimate by linearity; the identities are tested on the Kerr metric only, whereas the proofs hold on any vacuum background of type~D.
+
+\paragraph{Section~\ref{s:rec:solving}.} The script \texttt{rec\_check2.py} (SymPy, mpmath, SciPy; about fifteen seconds) has four parts.
+\begin{itemize}
+\item \emph{Sources.} For $m=1$, $a = 7/10$, $\omega = 3/5$, $\mm = 2$ and components of $\w{T}$ and $\w{j}$ that are unrelated functions of $(r,\th)$, it checks the conjugation rules (\ref{e:rec:conjugation}) and the four reduced forms (\ref{e:rec:sources_BL})
+against the definitions (\ref{e:rec:def_T_s}), i.e. against the operators (\ref{e:rec:def_S}) and (\ref{e:rec:def_em_ops}) written with the tetrad derivatives (\ref{e:teu:tetrad_ops}) and the spin coefficients (\ref{e:teu:spin_zeta}); a deliberately wrong index in one operator changes the result by $16\,\%$.
+It also checks the identity (\ref{e:rec:T_R_S}), on which the sign of the radial source rests, by applying the Teukolsky operator (\ref{e:teu:def_T}) to $\mathrm{e}^{-\mathrm{i}\omega t + \mathrm{i}\mm\ph}$ times an arbitrary function of $(r,\th)$, for the five spin weights.
+The expressions are symbolic and are evaluated with $40$ digits at three points.
+\item \emph{Integrations by parts.} With components that have the behaviour on the rotation axis of smooth functions of spin weights $0$, $-1$, $-2$, for each of the azimuthal numbers $\mm = 2, 1, 0, -1, -2$ --- so that each component is non-zero at one pole at least in some case --- and vanish outside $3\leq r\leq 6$,
+and with a function $\mathsf{f}^\sharp$ built on an arbitrary radial function and on an angular function with the behaviour of the harmonics of spin weight $-2$, the script compares, term by term, the two sides of the integrations by parts that lead to (\ref{e:rec:Z_integral}), and likewise for the first line of (\ref{e:rec:Z_integral_em}),
+by a Gauss-Legendre quadrature in the two variables (relative differences below $10^{-12}$); it also verifies that $\sin\th \, \mathcal{L}_2^+ \mathsf{f}^\sharp$ tends to zero on the axis, where $\mathsf{f}^\sharp$ does not vanish (Lemma~\ref{p:rec:axis}).
+These tests do not involve solutions of the Teukolsky equation: the identities hold for arbitrary functions.
+\item \emph{Green function.} With the routines of Chap.~\ref{s:teu} (module \texttt{teu\_radial.py}, $60$ digits), the script computes $R^{\rm in}$ and $R^{\rm up}$ in two cases, with $m=1$:
+\[
+    (s,a,\omega,\mm,\ell) = (-2,\, 0.7,\, 0.6,\, 2,\, 2) \qand (s,a,\omega,\mm,\ell) = (0,\, 0.9,\, 0.45,\, 1,\, 3) ;
+\]
+it checks that the Wronskian is constant and equal to the two expressions (\ref{e:rec:Wronskian}),
+then computes the amplitudes (\ref{e:rec:Z}) for the source $\mathfrak{T} = [ (r-3)(6-r) ]^4 \, \mathrm{e}^{\mathrm{i}r/2}$ on $[3,6]$. The independent test is the following: the sourced radial equation is integrated numerically from $r=3$, with the initial data of $Z^{\Hor} R^{\rm in}$, to $r=6$,
+where the solution and its derivative agree with those of $Z^\infty R^{\rm up}$ to better than $10^{-13}$ in relative value. This confirms the Green function (\ref{e:rec:Green}), including the factor $\Delta^s$ and the Wronskian.
+\item \emph{Sasaki-Nakamura form.} The equation (\ref{e:rec:chi_source}), the expression of $\chi'$ and the inverse formula (\ref{e:rec:SN_inverse}) are verified symbolically for generic functions $\Delta$, $\mathcal{V}$, $\alpha$, $\beta$, $\mathfrak{T}$, as well as the factor that relates $\mathfrak{T}_X$ to $\mathfrak{T}_\chi$.
+For the first of the two cases above, the script checks the expression (\ref{e:teu:SN_eta}) of $\eta$, the Wronskian (\ref{e:rec:SN_Wronskian}) and the equality of the amplitudes computed by (\ref{e:rec:Z_SN}) and by (\ref{e:rec:Z}), to the accuracy of the quadrature ($10^{-15}$).
+\end{itemize}
+The following points are not covered by these tests: Property~\ref{p:rec:noncompact}, which is a statement of analysis, and the order-of-magnitude estimates that follow it; the formal contour deformations of Sec.~\ref{s:rec:retarded};
+the intermediate formulas (\ref{e:rec:six_ops_p2}) and (\ref{e:rec:six_ops_m2}), which are tested only through their consequences (\ref{e:rec:sources_BL}); the asymptotic constants of (\ref{e:rec:SN_outside}), which are those of Chap.~\ref{s:teu}; the formula (\ref{e:rec:power_Z}) and Example~\ref{x:rec:scalar_charge}.
+The angular eigenvalues used in the third and fourth parts are computed in double precision and then treated as exact, which is legitimate: all the identities tested there hold for any value of the separation constant.
