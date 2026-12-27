@@ -2847,7 +2847,9 @@ The answer requires the expression of the perturbed Weyl scalars in terms of the
 We first establish this form on any vacuum spacetime of type~D (Sec.~\ref{s:rec:P_tetrad}); the proof uses the gauge $h_{\alpha\beta}\el^\beta = 0$ of Sec.~\ref{s:rec:gauges}, in which $\Psi_0^{(1)}$ is read off the first-order shear of $\wl$.
 We then compute the Weyl scalars of $\mathrm{Re} ( \mathscr{S}_0^\dagger\psi )$ on the Kerr spacetime (Sec.~\ref{s:rec:Weyl_IRG}): $\Psi_0^{(1)}$ is one eighth of the fourth derivative of $\bar\psi$ along $\wl$, and $\Psi_4^{(1)}$ is the sum of a fourth angular derivative of $\bar\psi$ and of a term linear in $\psi$.
 Finally, we invert the first relation mode by mode with the help of the radial Teukolsky-Starobinsky identities of Chap.~\ref{s:teu} (Sec.~\ref{s:rec:inversion_modes}).
-The term of $\Psi_4^{(1)}$ that is linear in $\psi$, the relative normalization of $\Psi_0^{(1)}$ and $\Psi_4^{(1)}$ for one and the same perturbation (announced in Sec.~\ref{s:teu:TS}), and the comparison with the reconstruction of Chap.~\ref{s:psc} for the Schwarzschild black hole are the subject of the second part of this section (in preparation).
+The term of $\Psi_4^{(1)}$ that is linear in $\psi$ is then computed (Sec.~\ref{s:rec:linear_term}): for a solution of the Teukolsky equation, it reduces to $- \frac{3}{8} \, m \, \partial_t\psi$.
+This gives the relation between $\Psi_0^{(1)}$ and $\Psi_4^{(1)}$ of one and the same perturbation, announced in Sec.~\ref{s:teu:TS}, the inversion from $\Psi_4^{(1)}$, and the interpretation of the term $144 \, m^2\omega^2$ of the radial Starobinsky constant (Sec.~\ref{s:rec:TS_relation}).
+The outgoing radiation gauge, a numerical verification on regular modes and the comparison with the reconstruction of Chap.~\ref{s:psc} for the Schwarzschild black hole are the subject of the third part of this section (in preparation).
 
 \subsection{The perturbed Weyl scalars in terms of the components of the perturbation} \label{s:rec:P_tetrad}
 
@@ -3177,12 +3179,15 @@ These formulas call for several comments.
 \item \emph{The radial and angular computations are parallel.} In both, the weights $\bar\zeta^{-3}$ and $\bar\zeta^4$ of the reduced forms (\ref{e:rec:IRG_Kerr}) are exactly those that make the four successive derivatives collapse into a pure fourth-order operator: $( \mathcal{D}_0^+ )^4$, the fourth derivative along $\wl$, and $\mathcal{L}_{-1}^- \mathcal{L}_0^- \mathcal{L}_1^- \mathcal{L}_2^-$, which is the angular operator of the Teukolsky-Starobinsky identities (\ref{e:teu:TS_angular}).
 \item \emph{Complex conjugation.} $\Psi_0^{(1)}$ depends on $\psi$ through $\bar\psi$: a potential proportional to $\mathrm{e}^{-\mathrm{i}\omega t + \mathrm{i}\mm\ph}$ generates a scalar $\Psi_0^{(1)}$ proportional to $\mathrm{e}^{\mathrm{i}\bar\omega t - \mathrm{i}\mm\ph}$, and a scalar $\Psi_4^{(1)}$ which is the sum of a term of this type and of a term proportional to $\mathrm{e}^{-\mathrm{i}\omega t + \mathrm{i}\mm\ph}$.
 This is unavoidable: the perturbation is real, and a real tensor field with a harmonic dependence on $t$ and $\ph$ contains the two conjugate dependences.
-\item \emph{The term linear in $\psi$.} It will be computed in the second part of this section: for a solution of $\mathcal{T}_{-2}\psi = 0$, it is proportional to $m \, \partial\psi/\partial t$. (The script of Sec.~\ref{s:rec:computer} finds $\spr^{-4} \mathscr{P}_4 ( \mathscr{S}_0^\dagger\psi ) = - \frac{3}{4} \, m \, \partial_t \psi$ on a local solution, i.e. $\spr^{-4} \Psi_4^{(1)} = \frac{1}{32} [ \mathcal{L}_{-1}^- \mathcal{L}_0^- \mathcal{L}_1^- \mathcal{L}_2^- \bar\psi - 12 \, m \, \partial_t \psi ]$; this is not proved yet and is not used in what follows.)
+\item \emph{The term linear in $\psi$.} It is computed in Sec.~\ref{s:rec:linear_term}: for a solution of $\mathcal{T}_{-2}\psi = 0$,
+\[
+    \spr^{-4} \, \mathscr{P}_4 \left( \mathscr{S}_0^\dagger\psi \right) = - \frac{3}{4} \, m \, \der{\psi}{t} .
+\]
 It is this term that makes the relation between $\Psi_0^{(1)}$ and $\Psi_4^{(1)}$ of a given perturbation differ from the relation between the two terms in $\bar\psi$.
 \item \emph{Examples.} For the potentials $\psi = \zeta^3 A + B$ of Lemma~\ref{p:rec:kernel_S0}, which generate the zero perturbation, (\ref{e:rec:Psi0_IRG}) gives indeed zero: in the retarded Kerr coordinates, $\mathcal{D}_0^+ = \partial_r$ and $\bar\psi$ is a polynomial of degree at most three in $r$.
 For the potential $\psi_J$ of Property~\ref{p:rec:h_J_Hertz}, which does not depend on $r$ and $t$, $( \mathcal{D}_0^+ )^4 \bar\psi_J = 0$ and, by the complex conjugate of the relation $( \mathring{\delta} + 2\cot\th ) \psi_J = 4\mathrm{i}m\sin\th$,
-$\mathcal{L}_2^- \bar\psi_J = - 4\mathrm{i}m\sin\th$, $\mathcal{L}_1^- \sin\th = 2\cos\th$, $\mathcal{L}_0^- \cos\th = - \sin\th$ and $\mathcal{L}_{-1}^- \sin\th = 0$: the term in $\bar\psi$ of (\ref{e:rec:Psi4_IRG}) vanishes, in agreement with $\Psi_0^{(1)} = \Psi_4^{(1)} = 0$ for the perturbation $\w{h}_J$ (the term linear in $\psi_J$ will be seen to vanish as well).
-\item \emph{Outgoing radiation gauge.} The reflection $\iota$ of Property~\ref{p:rec:reciprocity} exchanges the two gauges and the two scalars; the Weyl scalars of $\mathrm{Re} ( \mathscr{S}_4^\dagger\psi )$ will be given in the second part.
+$\mathcal{L}_2^- \bar\psi_J = - 4\mathrm{i}m\sin\th$, $\mathcal{L}_1^- \sin\th = 2\cos\th$, $\mathcal{L}_0^- \cos\th = - \sin\th$ and $\mathcal{L}_{-1}^- \sin\th = 0$: the term in $\bar\psi$ of (\ref{e:rec:Psi4_IRG}) vanishes, in agreement with $\Psi_0^{(1)} = \Psi_4^{(1)} = 0$ for the perturbation $\w{h}_J$ (the term linear in $\psi_J$ vanishes as well, by Property~\ref{p:rec:linear_term}, since $\partial_t\psi_J = 0$ and $\mathcal{T}_{-2}\psi_J = 0$).
+\item \emph{Outgoing radiation gauge.} The reflection $\iota$ of Property~\ref{p:rec:reciprocity} exchanges the two gauges and the two scalars; the Weyl scalars of $\mathrm{Re} ( \mathscr{S}_4^\dagger\psi )$ will be given in the third part.
 \end{itemize}
 
 \subsection{Inversion mode by mode} \label{s:rec:inversion_modes}
@@ -3266,14 +3271,366 @@ $\psi_J$ with a real $c_0$, which is of the form (\ref{e:rec:psi_mode}) with $\m
 and those of the potentials $\zeta^3 A + B$ of Lemma~\ref{p:rec:kernel_S0} that are separated, for instance $\mathrm{e}^{2\mathrm{i}\tilde{\tph}} \tan^2( \th/2 )/\sin^2\th$ ($\omega = 0$, $\mm = 2$, and the radial function $\mathrm{e}^{-2\mathrm{i}a r_\sharp}$ in Boyer-Lindquist coordinates).
 For complex frequencies, to which Property~\ref{p:teu:TS_radial} applies as well, a kernel requires $\mathfrak{C} = 0$, which is the condition met in Sec.~\ref{s:teu:TS} for the algebraically special modes.
 \item \emph{What remains to be done.} The inversion (\ref{e:rec:inversion_mode}) uses $\Psi_0^{(1)}$ only. In the applications, one often knows $\Psi_4^{(1)}$ rather than $\Psi_0^{(1)}$, for instance from the amplitudes of Sec.~\ref{s:rec:solving}; one then needs either the relation between the two scalars of a given perturbation or the inversion of (\ref{e:rec:Psi4_IRG}), which is an angular one.
-Both require the term of (\ref{e:rec:Psi4_IRG}) that is linear in $\psi$ (second part of this section).
+Both require the term of (\ref{e:rec:Psi4_IRG}) that is linear in $\psi$, which is the subject of the next two subsections.
 \end{itemize}
+
+\subsection{The term of $\Psi_4^{(1)}$ that is linear in the potential} \label{s:rec:linear_term}
+
+We now compute the last term of (\ref{e:rec:Psi4_IRG}). The result is remarkably simple; its derivation is the longest computation of this chapter.
+
+\begin{tprop}{the part of $\Psi_4^{(1)}$ that is linear in the potential}{rec:linear_term}
+On the Kerr spacetime, with the Kinnersley tetrad, one has, for any smooth function $\psi$ on an open subset of the domain $r > r_+$, $0 < \th < \pi$,
+\be \label{e:rec:linear_term}
+    \encadre{ \begin{array}{l}
+    \displaystyle \spr^{-4} \, \mathscr{P}_4 \left( \mathscr{S}_0^\dagger\psi \right) = - \frac{3}{4} \, m \, \der{\psi}{t} \\[2ex]
+    \displaystyle \qquad\qquad - \frac{1}{16 \, \bar\zeta} \left\{ \left[ \mathcal{L}_{-1}^- \, \zeta^2 \, \mathcal{L}_2^+ + \Delta \, \mathcal{D}_{-1}^- \, \zeta^2 \, \mathcal{D}_0^+ \right] \left( \frac{\mathcal{T}_{-2}\psi}{\bar\zeta} \right) + 2m \; \mathcal{T}_{-2}\psi \right\}
+    \end{array} } .
+\ee
+Consequently, if $\mathcal{T}_{-2}\psi = 0$, the Weyl scalars of the perturbation $\mathrm{Re} ( \mathscr{S}_0^\dagger\psi )$, which is a solution of the linearized Einstein equation in vacuum, are
+\be \label{e:rec:Weyl_full}
+    \encadre{ \Psi_0^{(1)} = \frac{1}{8} \left( \mathcal{D}_0^+ \right) ^4 \bar\psi , \qquad \spr^{-4} \, \Psi_4^{(1)} = \frac{1}{32} \left[ \mathcal{L}_{-1}^- \mathcal{L}_0^- \mathcal{L}_1^- \mathcal{L}_2^- \, \bar\psi - 12 \, m \, \der{\psi}{t} \right] } .
+\ee
+\end{tprop}
+\begin{proof}
+The second statement follows from the first one and Property~\ref{p:rec:Weyl_IRG}. To prove (\ref{e:rec:linear_term}), we use the following notations, in this proof only:
+\[
+    \mathcal{D} := \mathcal{D}_0^+ , \qquad \mathcal{A}_n := \Delta \, \mathcal{D}_n^- = \Delta \, \mathcal{D} - 2\mathcal{K} + n\Delta' , \qquad \tilde{\mathcal{L}}_n := \mathcal{L}_n^- = \mathcal{L}_n - 2\mathcal{Q} , \qquad \mathcal{L}_n := \mathcal{L}_n^+ ,
+\]
+\[
+    \mathsf{s} := \mathrm{i}a\sin\th , \qquad \mathsf{x} := \mathrm{i}a\cos\th = \frac{\bar\zeta - \zeta}{2} , \qquad \mathsf{F} := \frac{\zeta}{\bar\zeta} , \qquad \mathsf{q} := ( \zeta - \bar\zeta ) \, \mathsf{s} = 2a^2\sin\th\cos\th ,
+\]
+\[
+    \mathsf{E}_r := \mathcal{A}_{-1} \mathcal{D} = \Delta \, \mathcal{D}_{-1}^- \mathcal{D}_0^+ , \qquad \mathsf{E}_\th := \tilde{\mathcal{L}}_{-1} \mathcal{L}_2 , \qquad \mathsf{W} := \mathsf{E}_r + \mathsf{E}_\th + 6 \, \bar\zeta \, \der{}{t} = - \mathcal{T}_{-2} ,
+\]
+the last equality being (\ref{e:teu:O4_reduced}) and (\ref{e:teu:O_T}). Note that $\zeta = r - \mathsf{x}$, $\bar\zeta = r + \mathsf{x}$, $\mathsf{s}^2 = - a^2 - \mathsf{x}^2$, $\mathsf{s}\cot\th = \mathsf{x}$ and $\mathsf{F}\rho^2 = \zeta^2$.
+The operators $\mathcal{K}$ and $\mathcal{Q}$ contain no derivative with respect to $r$ or $\th$, the coefficients of $\mathcal{K}$ do not depend on $\th$ and those of $\mathcal{Q}$ do not depend on $r$. Consequently, $\mathcal{K}$ and $\mathcal{Q}$ commute with each other and with the multiplication by any function of $(r,\th)$;
+the operators that act on $r$ ($\mathcal{D}$, $\mathcal{A}_n$, $\mathsf{E}_r$) commute with those that act on $\th$ ($\mathcal{L}_n$, $\tilde{\mathcal{L}}_n$, $\mathsf{E}_\th$) and with $\mathcal{Q}$; the operators that act on $\th$ commute with $\mathcal{K}$; and all of them commute with $\partial_t$.
+The only nontrivial commutators are $[ \mathcal{D}, \mathcal{K} ] = 2r \, \partial_t$ and $[ \partial_\th, \mathcal{Q} ]$ [Eq.~(\ref{e:teu:comm_K})]; the second one is used only in the proof of (\ref{e:rec:lt_comm}) below. We shall use the Leibniz rules
+\be \label{e:rec:lt_Leibniz}
+    \begin{array}{lll}
+    \mathcal{D} ( \zeta f ) = \zeta \, \mathcal{D} f + f , & \quad \mathcal{D} ( \bar\zeta f ) = \bar\zeta \, \mathcal{D} f + f , & \quad \mathcal{A}_n ( g f ) = g \, \mathcal{A}_n f + \Delta \, ( \partial_r g ) \, f , \\[0.5ex]
+    \mathcal{L}_n^\pm ( \zeta f ) = \zeta \, \mathcal{L}_n^\pm f + \mathsf{s} f , & \quad \mathcal{L}_n^\pm ( \bar\zeta f ) = \bar\zeta \, \mathcal{L}_n^\pm f - \mathsf{s} f , & \quad \mathcal{L}_n^\pm ( \mathsf{s} f ) = \mathsf{s} \, \mathcal{L}_{n+1}^\pm f ,
+    \end{array}
+\ee
+for any function $g(r,\th)$ [Eqs.~(\ref{e:teu:Leibniz}) and (\ref{e:teu:shift}); the latter, stated in Chap.~\ref{s:teu} for the ordinary differential operators, holds identically for the partial differential operators (\ref{e:teu:def_DL}), since $\mathcal{K}$ and $\mathcal{Q}$ commute with the multiplication by a function of $(r,\th)$], the identity (\ref{e:teu:K_Q}) in the form
+\be \label{e:rec:lt_KQ}
+    \mathsf{s} \, \mathcal{Q} = \rho^2 \, \der{}{t} - \mathcal{K} ,
+\ee
+and the two commutation relations
+\be \label{e:rec:lt_comm}
+    \mathcal{A}_0 \, \mathcal{D} = \mathcal{D} \, \mathcal{A}_{-1} + 4r \, \der{}{t} + 2 , \qquad \tilde{\mathcal{L}}_0 \, \mathcal{L}_1 = \mathcal{L}_2 \, \tilde{\mathcal{L}}_{-1} + 4\mathsf{x} \, \der{}{t} - 2 .
+\ee
+The first one results from
+\[
+    \mathcal{A}_0 \mathcal{D} - \mathcal{D} \mathcal{A}_{-1} = ( \Delta\mathcal{D} - 2\mathcal{K} ) \mathcal{D} - \mathcal{D} ( \Delta\mathcal{D} - 2\mathcal{K} - \Delta' ) = 2 \, [ \mathcal{D}, \mathcal{K} ] + \Delta'' ,
+\]
+the terms $\pm\Delta'\mathcal{D}$ cancelling [$\mathcal{D} ( \Delta \mathcal{D} f ) = \Delta \mathcal{D}^2 f + \Delta' \mathcal{D} f$ and $\mathcal{D} ( \Delta' f ) = \Delta' \mathcal{D} f + \Delta'' f$], with $\Delta'' = 2$. For the second one, we expand the products $\tilde{\mathcal{L}}_0 \mathcal{L}_1 = ( \partial_\th - \mathcal{Q} ) ( \partial_\th + \mathcal{Q} + \cot\th )$ and
+$\mathcal{L}_2 \tilde{\mathcal{L}}_{-1} = ( \partial_\th + \mathcal{Q} + 2\cot\th ) ( \partial_\th - \mathcal{Q} - \cot\th )$; the terms $\partial_\th^2$, $\mathcal{Q}^2$, $\cot\th \, \partial_\th$ and $\cot\th \, \mathcal{Q}$ of the first product cancel with the same terms of the second one, except for $2\cot\th \, \mathcal{Q}$, and there remains
+\[
+    \tilde{\mathcal{L}}_0 \, \mathcal{L}_1 - \mathcal{L}_2 \, \tilde{\mathcal{L}}_{-1} = 2 \, [ \partial_\th, \mathcal{Q} ] + 2\cot\th \; \mathcal{Q} + 2 \, \derd{\cot\th}{\th} + 2\cot^2\th = 4\mathrm{i}a\cos\th \, \der{}{t} - 2 ,
+\]
+since, by (\ref{e:teu:comm_K}) and the definition (\ref{e:teu:def_KQ}) of $\mathcal{Q}$,
+\[
+    [ \partial_\th, \mathcal{Q} ] = \mathrm{i}a\cos\th \, \der{}{t} - \frac{\mathrm{i}\cos\th}{\sin^2\th} \, \der{}{\ph} , \qquad \cot\th \; \mathcal{Q} = \mathrm{i}a\cos\th \, \der{}{t} + \frac{\mathrm{i}\cos\th}{\sin^2\th} \, \der{}{\ph} ,
+\]
+and $\D\cot\th/\D\th + \cot^2\th = - 1$.
+
+\emph{Step 1: the components of $\w{t} = \mathscr{S}_0^\dagger\psi$.} With $\tilde\psi = \psi/\zeta^3$, (\ref{e:rec:lt_Leibniz}) gives $\zeta^4 \mathcal{D}\tilde\psi = \zeta \mathcal{D}\psi - 3\psi$ and $\zeta^4 \mathcal{L}_2\tilde\psi = \zeta \mathcal{L}_2\psi - 3\mathsf{s}\psi$, then
+\[
+    N_r := \mathcal{D} \left[ \zeta^4 \mathcal{D}\tilde\psi \right] = \zeta \, \mathcal{D}^2\psi - 2 \, \mathcal{D}\psi , \qquad N_\th := \mathcal{L}_1 \left[ \zeta^4 \mathcal{L}_2\tilde\psi \right] = \zeta \, \mathcal{L}_1\mathcal{L}_2\psi - 2\mathsf{s} \, \mathcal{L}_2\psi ,
+\]
+and, for the braces of the third formula (\ref{e:rec:IRG_Kerr}),
+\begin{align*}
+    \mathcal{D} \left[ \frac{\zeta \mathcal{L}_2\psi - 3\mathsf{s}\psi}{\bar\zeta^2} \right] & = \frac{1}{\bar\zeta^2} \left[ \zeta \, \mathcal{D}\mathcal{L}_2\psi + \mathcal{L}_2\psi - 3\mathsf{s} \, \mathcal{D}\psi \right] - \frac{2}{\bar\zeta^3} \left[ \zeta \mathcal{L}_2\psi - 3\mathsf{s}\psi \right] , \\
+    \mathcal{L}_2 \left[ \frac{\zeta \mathcal{D}\psi - 3\psi}{\bar\zeta^2} \right] & = \frac{1}{\bar\zeta^2} \left[ \zeta \, \mathcal{L}_2\mathcal{D}\psi + \mathsf{s} \, \mathcal{D}\psi - 3 \, \mathcal{L}_2\psi \right] + \frac{2\mathsf{s}}{\bar\zeta^3} \left[ \zeta \mathcal{D}\psi - 3\psi \right] ,
+\end{align*}
+whose sum is $2\bar\zeta^{-2} [ \zeta \mathcal{D}\mathcal{L}_2\psi - \mathcal{L}_2\psi - \mathsf{s} \mathcal{D}\psi ] + 2\bar\zeta^{-3} \zeta [ \mathsf{s} \mathcal{D}\psi - \mathcal{L}_2\psi ] = 2\bar\zeta^{-3} \mathcal{N}$, with
+\be \label{e:rec:lt_N}
+    \mathcal{N} := \rho^2 \, \mathcal{D}\mathcal{L}_2\psi - 2r \, \mathcal{L}_2\psi + \mathsf{q} \, \mathcal{D}\psi
+\ee
+(we have used $\zeta + \bar\zeta = 2r$). The weighted components that enter (\ref{e:rec:P4_Kerr}) are therefore
+\be \label{e:rec:lt_X}
+    \zeta^2\bar\zeta \, t_{kk} = - \frac{\mathsf{F}}{4} \, N_\th , \qquad \frac{\zeta^2}{\bar\zeta} \, t_{\bar{m}\bar{m}} = - \frac{\mathsf{F}}{2} \, N_r , \qquad \zeta^2\bar\zeta^2 \, t_{k\bar{m}} = - \frac{\zeta}{2\sqrt{2}} \, \mathcal{N} .
+\ee
+
+\emph{Step 2: structure of $\mathscr{P}_4\w{t}$.} Since $\Delta^2 \mathcal{D}_0^- \mathcal{D}_0^- = \mathcal{A}_{-1} \mathcal{A}_0$ by (\ref{e:teu:shift}), inserting (\ref{e:rec:lt_X}) into (\ref{e:rec:P4_Kerr}) gives
+\be \label{e:rec:lt_B}
+    \spr^{-4} \, \mathscr{P}_4\w{t} = \frac{1}{16 \, \bar\zeta} \left[ \tilde{\mathcal{L}}_{-1} G_1 + \mathcal{A}_{-1} G_2 \right] , \qquad
+    \begin{array}{l}
+    \displaystyle G_1 := \tilde{\mathcal{L}}_0 ( \mathsf{F} N_\th ) + \bar\zeta^{-2} \mathcal{A}_{-1} ( \zeta\mathcal{N} ) , \\[1ex]
+    \displaystyle G_2 := \mathcal{A}_0 ( \mathsf{F} N_r ) + \bar\zeta^{-2} \tilde{\mathcal{L}}_{-1} ( \zeta\mathcal{N} ) .
+    \end{array}
+\ee
+We are going to show that
+\begin{subequations}
+\label{e:rec:lt_G}
+\begin{align}
+    G_1 & = \zeta^2 \, \mathcal{L}_2 \left( \bar\zeta^{-1} \, \mathsf{W}\psi \right) - \mathsf{F} \mathsf{s} \, \mathsf{E}_r\psi + \frac{\Delta}{\bar\zeta^2} \, \mathcal{N} + \mathsf{c}_1 \, \mathcal{L}_2\psi , & \mathsf{c}_1 & := - 2\mathsf{F} \, \mathcal{K} + \gamma_1 , \label{e:rec:lt_G1} \\
+    G_2 & = \zeta^2 \, \mathcal{D} \left( \bar\zeta^{-1} \, \mathsf{W}\psi \right) - \mathsf{F} \, \mathsf{E}_\th\psi + \frac{\mathsf{s}}{\bar\zeta^2} \, \mathcal{N} + \mathsf{c}_2 \, \mathcal{D}\psi , & \mathsf{c}_2 & := 2\mathsf{F} \, \mathcal{K} - 2\zeta^2 \, \der{}{t} + \gamma_2 , \label{e:rec:lt_G2}
+\end{align}
+\end{subequations}
+with the functions
+\be \label{e:rec:lt_gamma}
+    \gamma_1 := 2m - \mathsf{F} \Delta' + \frac{2\Delta}{\bar\zeta} , \qquad \gamma_2 := 2m - 2\mathsf{F}\mathsf{x} + \frac{2\mathsf{s}^2}{\bar\zeta} .
+\ee
+Note that the two expressions (\ref{e:rec:lt_G}) have the same structure, the operators acting on $r$ and those acting on $\th$ exchanging their roles.
+
+\emph{Step 3: proof of (\ref{e:rec:lt_G2}).} (a) By (\ref{e:rec:lt_Leibniz}) and (\ref{e:rec:lt_comm}), $\mathcal{A}_0 ( \zeta\mathcal{D}^2\psi ) = \zeta \, \mathcal{A}_0\mathcal{D} ( \mathcal{D}\psi ) + \Delta \mathcal{D}^2\psi$ with $\mathcal{A}_0 \mathcal{D} ( \mathcal{D}\psi ) = \mathcal{D} \mathsf{E}_r\psi + ( 4r\partial_t + 2 ) \mathcal{D}\psi$;
+moreover $\Delta \mathcal{D}^2\psi = \mathsf{E}_r\psi + ( 2\mathcal{K} + \Delta' ) \mathcal{D}\psi$ and $\mathcal{A}_0 \mathcal{D}\psi = \mathsf{E}_r\psi + \Delta' \mathcal{D}\psi$, by the definition of $\mathcal{A}_n$. Hence
+\be \label{e:rec:lt_ANr}
+    \begin{array}{l}
+    \displaystyle \mathcal{A}_0 N_r = \left( \zeta \mathcal{D} - 1 \right) \mathsf{E}_r\psi + \left[ 4r\zeta \, \partial_t + 2\zeta + 2\mathcal{K} - \Delta' \right] \mathcal{D}\psi , \\[1ex]
+    \displaystyle \Delta N_r = \zeta \, \mathsf{E}_r\psi + \left[ \zeta ( 2\mathcal{K} + \Delta' ) - 2\Delta \right] \mathcal{D}\psi .
+    \end{array}
+\ee
+Since $\partial_r \mathsf{F} = ( \bar\zeta - \zeta )/\bar\zeta^2$, $\mathcal{A}_0 ( \mathsf{F} N_r ) = \mathsf{F} \, \mathcal{A}_0 N_r + ( \bar\zeta - \zeta ) \bar\zeta^{-2} \Delta N_r$. The terms in $\mathsf{E}_r\psi$ are
+$\mathsf{F} [ \zeta\mathcal{D} - 1 + ( \bar\zeta - \zeta )/\bar\zeta ] \mathsf{E}_r\psi = \mathsf{F} \zeta [ \mathcal{D} - 1/\bar\zeta ] \mathsf{E}_r\psi = \zeta^2 \mathcal{D} ( \bar\zeta^{-1} \mathsf{E}_r\psi )$, so that
+\be \label{e:rec:lt_step3a}
+    \begin{array}{l}
+    \displaystyle \mathcal{A}_0 ( \mathsf{F} N_r ) = \zeta^2 \, \mathcal{D} \left( \bar\zeta^{-1} \mathsf{E}_r\psi \right) + \mathsf{c}_r \, \mathcal{D}\psi , \\[1ex]
+    \displaystyle \mathsf{c}_r := \mathsf{F} \left[ 4r\zeta \, \partial_t + 2\zeta + 2\mathcal{K} - \Delta' \right] + \frac{\bar\zeta - \zeta}{\bar\zeta^2} \left[ \zeta ( 2\mathcal{K} + \Delta' ) - 2\Delta \right] .
+    \end{array}
+\ee
+(b) By (\ref{e:rec:lt_Leibniz}), $\partial_\th \rho^2 = - \mathsf{q}$ and $\mathsf{q} = ( \zeta - \bar\zeta ) \mathsf{s}$,
+\begin{align*}
+    \tilde{\mathcal{L}}_{-1} \left( \rho^2 \mathcal{D}\mathcal{L}_2\psi \right) & = \rho^2 \mathcal{D} \mathsf{E}_\th\psi - \mathsf{q} \, \mathcal{D}\mathcal{L}_2\psi , \\
+    \tilde{\mathcal{L}}_{-1} \left( - 2r \mathcal{L}_2\psi \right) & = - 2r \, \mathsf{E}_\th\psi , \\
+    \tilde{\mathcal{L}}_{-1} \left( \mathsf{q} \, \mathcal{D}\psi \right) & = \mathsf{s} \, \tilde{\mathcal{L}}_0 \left[ ( \zeta - \bar\zeta ) \mathcal{D}\psi \right] = \mathsf{q} \, \tilde{\mathcal{L}}_0 \mathcal{D}\psi + 2\mathsf{s}^2 \, \mathcal{D}\psi ,
+\end{align*}
+and $\mathsf{q} ( \tilde{\mathcal{L}}_0 - \mathcal{L}_2 ) = - 2\mathsf{q} ( \mathcal{Q} + \cot\th )$ with $\mathsf{q}\cot\th = 2a^2\cos^2\th$ and $\mathsf{s}^2 = - a^2\sin^2\th$. Hence
+\be \label{e:rec:lt_LN}
+    \tilde{\mathcal{L}}_{-1} \mathcal{N} = \left( \rho^2 \mathcal{D} - 2r \right) \mathsf{E}_\th\psi - \left[ 2\mathsf{q} \, \mathcal{Q} + 2a^2 ( 1 + \cos^2\th ) \right] \mathcal{D}\psi .
+\ee
+Then $\bar\zeta^{-2} \tilde{\mathcal{L}}_{-1} ( \zeta\mathcal{N} ) = \bar\zeta^{-2} [ \zeta \, \tilde{\mathcal{L}}_{-1}\mathcal{N} + \mathsf{s} \, \mathcal{N} ]$, in which the terms in $\mathsf{E}_\th\psi$ are
+$\bar\zeta^{-2} \zeta ( \rho^2 \mathcal{D} - \zeta - \bar\zeta ) \mathsf{E}_\th\psi = \mathsf{F} \zeta [ \mathcal{D} - 1/\bar\zeta ] \mathsf{E}_\th\psi - \mathsf{F} \, \mathsf{E}_\th\psi = \zeta^2 \mathcal{D} ( \bar\zeta^{-1} \mathsf{E}_\th\psi ) - \mathsf{F} \, \mathsf{E}_\th\psi$.
+(c) Adding (a) and (b), and writing $( \mathsf{E}_r + \mathsf{E}_\th ) \psi = \mathsf{W}\psi - 6\bar\zeta \, \partial_t\psi$, we get (\ref{e:rec:lt_G2}) with
+\[
+    \mathsf{c}_2 = \mathsf{c}_r - 6\zeta^2 \, \partial_t - \frac{\zeta}{\bar\zeta^2} \left[ 2\mathsf{q} \, \mathcal{Q} + 2a^2 ( 1 + \cos^2\th ) \right] .
+\]
+(d) It remains to reduce $\mathsf{c}_2$. By (\ref{e:rec:lt_KQ}), $\mathsf{q}\mathcal{Q} = ( \zeta - \bar\zeta ) ( \rho^2 \partial_t - \mathcal{K} )$. The coefficient of $\mathcal{K}$ in $\mathsf{c}_2$ is then $2\mathsf{F} + 2\zeta ( \bar\zeta - \zeta )/\bar\zeta^2 + 2\zeta ( \zeta - \bar\zeta )/\bar\zeta^2 = 2\mathsf{F}$,
+and that of $\partial_t$ is $( \zeta^2/\bar\zeta ) [ 4r - 6\bar\zeta + 2 ( \bar\zeta - \zeta ) ] = - 2\zeta^2$, since $4r = 2\zeta + 2\bar\zeta$. The remaining function is
+\begin{align*}
+    \gamma_2 & = \frac{1}{\bar\zeta^2} \left[ \zeta\bar\zeta ( 2\zeta - \Delta' ) + ( \bar\zeta - \zeta ) ( \zeta\Delta' - 2\Delta ) - 2a^2 ( 1 + \cos^2\th ) \, \zeta \right] \\
+    & = \frac{1}{\bar\zeta^2} \left[ 2\zeta^2\bar\zeta - \zeta^2\Delta' - 4\mathsf{x}\Delta - 2 ( a^2 - \mathsf{x}^2 ) \, \zeta \right]
+\end{align*}
+(we have used $\bar\zeta - \zeta = 2\mathsf{x}$ and $a^2\cos^2\th = - \mathsf{x}^2$),
+and we have to check that the last bracket equals $2m\bar\zeta^2 - 2\mathsf{x}\zeta\bar\zeta + 2\mathsf{s}^2\bar\zeta$, i.e. (\ref{e:rec:lt_gamma}). The terms in $m$ of the bracket are $2m\zeta^2 + 8mr\mathsf{x} = 2m [ ( r - \mathsf{x} )^2 + 4r\mathsf{x} ] = 2m\bar\zeta^2$.
+The terms without $m$, minus $- 2\mathsf{x}\zeta\bar\zeta - 2 ( a^2 + \mathsf{x}^2 ) \bar\zeta$, are
+\begin{align*}
+    & 2\zeta^2 ( \bar\zeta - r ) - 4\mathsf{x} ( r^2 + a^2 ) - 2 ( a^2 - \mathsf{x}^2 ) \zeta + 2\mathsf{x}\zeta\bar\zeta + 2 ( a^2 + \mathsf{x}^2 ) \bar\zeta \\
+    & \qquad = 2\mathsf{x} \left[ \zeta^2 - 2r^2 + 2r\mathsf{x} + \zeta\bar\zeta \right] + 2a^2 \left[ \bar\zeta - \zeta - 2\mathsf{x} \right] ,
+\end{align*}
+where we have used $\bar\zeta - r = \mathsf{x}$ and $\zeta + \bar\zeta = 2r$; both brackets vanish, the first one being $( r^2 - 2r\mathsf{x} + \mathsf{x}^2 ) - 2r^2 + 2r\mathsf{x} + ( r^2 - \mathsf{x}^2 )$.
+
+\emph{Step 4: proof of (\ref{e:rec:lt_G1}).} The computation is parallel. (a) By (\ref{e:rec:lt_Leibniz}) and (\ref{e:rec:lt_comm}),
+\[
+    \tilde{\mathcal{L}}_0 ( \zeta\mathcal{L}_1\mathcal{L}_2\psi ) = \zeta \, \tilde{\mathcal{L}}_0\mathcal{L}_1 ( \mathcal{L}_2\psi ) + \mathsf{s} \, \mathcal{L}_1\mathcal{L}_2\psi , \qquad
+    \tilde{\mathcal{L}}_0\mathcal{L}_1 ( \mathcal{L}_2\psi ) = \mathcal{L}_2 \mathsf{E}_\th\psi + ( 4\mathsf{x}\partial_t - 2 ) \mathcal{L}_2\psi ,
+\]
+and $\tilde{\mathcal{L}}_0 ( \mathsf{s} \mathcal{L}_2\psi ) = \mathsf{s} \, \tilde{\mathcal{L}}_1\mathcal{L}_2\psi$. Since $\mathcal{L}_1 = \tilde{\mathcal{L}}_{-1} + 2\mathcal{Q} + 2\cot\th$ and $\tilde{\mathcal{L}}_1 = \tilde{\mathcal{L}}_{-1} + 2\cot\th$,
+\begin{align*}
+    \mathcal{L}_1\mathcal{L}_2\psi & = \mathsf{E}_\th\psi + 2 ( \mathcal{Q} + \cot\th ) \mathcal{L}_2\psi , \\
+    \mathsf{s} \, \mathcal{L}_1\mathcal{L}_2\psi - 2\mathsf{s} \, \tilde{\mathcal{L}}_1\mathcal{L}_2\psi & = - \mathsf{s} \, \mathsf{E}_\th\psi + ( 2\mathsf{s}\mathcal{Q} - 2\mathsf{x} ) \mathcal{L}_2\psi .
+\end{align*}
+Hence
+\begin{align*}
+    \tilde{\mathcal{L}}_0 N_\th & = \left( \zeta \mathcal{L}_2 - \mathsf{s} \right) \mathsf{E}_\th\psi + \left[ 4\mathsf{x}\zeta \, \partial_t - 2\zeta + 2\mathsf{s}\mathcal{Q} - 2\mathsf{x} \right] \mathcal{L}_2\psi , \\
+    \mathsf{s} N_\th & = \mathsf{s}\zeta \, \mathsf{E}_\th\psi + \left[ 2\zeta ( \mathsf{s}\mathcal{Q} + \mathsf{x} ) - 2\mathsf{s}^2 \right] \mathcal{L}_2\psi .
+\end{align*}
+Since $\partial_\th \mathsf{F} = \mathsf{s}/\bar\zeta + \zeta\mathsf{s}/\bar\zeta^2 = 2r\mathsf{s}/\bar\zeta^2$, $\tilde{\mathcal{L}}_0 ( \mathsf{F} N_\th ) = \mathsf{F} \, \tilde{\mathcal{L}}_0 N_\th + 2r\bar\zeta^{-2} \, \mathsf{s} N_\th$. The terms in $\mathsf{E}_\th\psi$ are
+$\mathsf{F} [ \zeta\mathcal{L}_2 - \mathsf{s} + 2r\mathsf{s}/\bar\zeta ] \mathsf{E}_\th\psi = \mathsf{F} \zeta [ \mathcal{L}_2 + \mathsf{s}/\bar\zeta ] \mathsf{E}_\th\psi = \zeta^2 \mathcal{L}_2 ( \bar\zeta^{-1} \mathsf{E}_\th\psi )$ (we have used $2r - \bar\zeta = \zeta$), so that
+\begin{align*}
+    \tilde{\mathcal{L}}_0 ( \mathsf{F} N_\th ) & = \zeta^2 \, \mathcal{L}_2 \left( \bar\zeta^{-1} \mathsf{E}_\th\psi \right) + \mathsf{c}_\th \, \mathcal{L}_2\psi , \\
+    \mathsf{c}_\th & := \mathsf{F} \left[ 4\mathsf{x}\zeta \, \partial_t - 2\zeta + 2\mathsf{s}\mathcal{Q} - 2\mathsf{x} \right] + \frac{2r}{\bar\zeta^2} \left[ 2\zeta ( \mathsf{s}\mathcal{Q} + \mathsf{x} ) - 2\mathsf{s}^2 \right] .
+\end{align*}
+(b) By (\ref{e:rec:lt_Leibniz}), $\mathcal{A}_{-1} ( \rho^2 \mathcal{D}\mathcal{L}_2\psi ) = \rho^2 \mathcal{L}_2 \mathsf{E}_r\psi + 2r\Delta \, \mathcal{D}\mathcal{L}_2\psi$, $\mathcal{A}_{-1} ( - 2r \mathcal{L}_2\psi ) = - 2r ( \Delta\mathcal{D} - 2\mathcal{K} - \Delta' ) \mathcal{L}_2\psi - 2\Delta \, \mathcal{L}_2\psi$ and $\mathcal{A}_{-1} ( \mathsf{q} \mathcal{D}\psi ) = \mathsf{q} \, \mathsf{E}_r\psi$, whence
+\be \label{e:rec:lt_AN}
+    \mathcal{A}_{-1} \mathcal{N} = \left( \rho^2 \mathcal{L}_2 + \mathsf{q} \right) \mathsf{E}_r\psi + \left[ 4r\mathcal{K} + 2r\Delta' - 2\Delta \right] \mathcal{L}_2\psi .
+\ee
+Then $\bar\zeta^{-2} \mathcal{A}_{-1} ( \zeta\mathcal{N} ) = \bar\zeta^{-2} [ \zeta \, \mathcal{A}_{-1}\mathcal{N} + \Delta \, \mathcal{N} ]$, in which the terms in $\mathsf{E}_r\psi$ are
+$\bar\zeta^{-2} \zeta [ \rho^2 \mathcal{L}_2 + ( \zeta - \bar\zeta ) \mathsf{s} ] \mathsf{E}_r\psi = \mathsf{F} \zeta [ \mathcal{L}_2 + \mathsf{s}/\bar\zeta ] \mathsf{E}_r\psi - \mathsf{F}\mathsf{s} \, \mathsf{E}_r\psi = \zeta^2 \mathcal{L}_2 ( \bar\zeta^{-1} \mathsf{E}_r\psi ) - \mathsf{F}\mathsf{s} \, \mathsf{E}_r\psi$.
+(c) Adding (a) and (b), with $\zeta^2 \mathcal{L}_2 [ \bar\zeta^{-1} ( \mathsf{E}_r + \mathsf{E}_\th ) \psi ] = \zeta^2 \mathcal{L}_2 ( \bar\zeta^{-1} \mathsf{W}\psi ) - 6\zeta^2 \partial_t \mathcal{L}_2\psi$, we get (\ref{e:rec:lt_G1}) with
+\[
+    \mathsf{c}_1 = \mathsf{c}_\th - 6\zeta^2 \, \partial_t + \frac{\zeta}{\bar\zeta^2} \left[ 4r\mathcal{K} + 2r\Delta' - 2\Delta \right] .
+\]
+(d) Reduction of $\mathsf{c}_1$. The coefficient of $\mathsf{s}\mathcal{Q}$ in $\mathsf{c}_\th$ is $2\mathsf{F} + 4r\zeta/\bar\zeta^2 = 2\zeta ( \bar\zeta + 2r )/\bar\zeta^2$; by (\ref{e:rec:lt_KQ}), the coefficient of $\mathcal{K}$ in $\mathsf{c}_1$ is $- 2\zeta ( \bar\zeta + 2r )/\bar\zeta^2 + 4r\zeta/\bar\zeta^2 = - 2\mathsf{F}$
+and that of $\partial_t$ is $( 2\zeta^2/\bar\zeta ) [ 2\mathsf{x} + ( \bar\zeta + 2r ) - 3\bar\zeta ] = ( 2\zeta^2/\bar\zeta ) [ 2\mathsf{x} + 2r - 2\bar\zeta ] = 0$. The remaining function is
+\begin{align*}
+    \gamma_1 & = \frac{1}{\bar\zeta^2} \left[ - \zeta\bar\zeta ( 2\zeta + 2\mathsf{x} ) + 2r ( 2\zeta\mathsf{x} - 2\mathsf{s}^2 ) + \zeta ( 2r\Delta' - 2\Delta ) \right] \\
+    & = \frac{1}{\bar\zeta^2} \left[ - 2r\zeta^2 - 4r\mathsf{s}^2 + 2r\zeta\Delta' - 2\zeta\Delta \right]
+\end{align*}
+(we have used $2\zeta + 2\mathsf{x} = 2r$ and $2\mathsf{x} = \bar\zeta - \zeta$), and we have to check that the last bracket equals $2m\bar\zeta^2 - \zeta\bar\zeta\Delta' + 2\Delta\bar\zeta$.
+The difference is $- 2r\zeta^2 - 4r\mathsf{s}^2 + \zeta\Delta' ( 2r + \bar\zeta ) - 2\Delta ( \zeta + \bar\zeta ) - 2m\bar\zeta^2 = - 2r\zeta^2 + 4r ( a^2 + \mathsf{x}^2 ) + \zeta\Delta' ( 3r + \mathsf{x} ) - 4r\Delta - 2m\bar\zeta^2$.
+Its terms in $m$ are $2m [ - ( r - \mathsf{x} ) ( 3r + \mathsf{x} ) + 4r^2 - ( r + \mathsf{x} )^2 ] = 0$, and its terms without $m$ are $2r [ - \zeta^2 + 2\mathsf{x}^2 + \zeta ( 3r + \mathsf{x} ) - 2r^2 ] = 2r [ - ( r - \mathsf{x} )^2 + 2\mathsf{x}^2 + ( r - \mathsf{x} ) ( 3r + \mathsf{x} ) - 2r^2 ] = 0$.
+
+\emph{Step 5: the remainder.} By (\ref{e:rec:lt_B}) and (\ref{e:rec:lt_G}),
+\be \label{e:rec:lt_split}
+    \tilde{\mathcal{L}}_{-1} G_1 + \mathcal{A}_{-1} G_2 = \left[ \tilde{\mathcal{L}}_{-1} \, \zeta^2 \, \mathcal{L}_2 + \mathcal{A}_{-1} \, \zeta^2 \, \mathcal{D} \right] \left( \bar\zeta^{-1} \, \mathsf{W}\psi \right) + \mathfrak{R} ,
+\ee
+where $\mathfrak{R}$ is the sum of the six terms obtained by applying $\tilde{\mathcal{L}}_{-1}$ to the last three terms of (\ref{e:rec:lt_G1}) and $\mathcal{A}_{-1}$ to the last three terms of (\ref{e:rec:lt_G2}). By (\ref{e:rec:lt_Leibniz}), (\ref{e:rec:lt_LN}) and (\ref{e:rec:lt_AN}), with $\partial_\th \bar\zeta^{-2} = 2\mathsf{s}/\bar\zeta^3$ and $\partial_r \bar\zeta^{-2} = - 2/\bar\zeta^3$, these terms are
+\begin{align*}
+    \tilde{\mathcal{L}}_{-1} \left( - \mathsf{F}\mathsf{s} \, \mathsf{E}_r\psi \right) & = - \mathsf{s} \, \tilde{\mathcal{L}}_0 \left( \mathsf{F} \, \mathsf{E}_r\psi \right) = - \mathsf{F}\mathsf{s} \, \tilde{\mathcal{L}}_0 \mathsf{E}_r\psi - \frac{2r\mathsf{s}^2}{\bar\zeta^2} \, \mathsf{E}_r\psi , \\
+    \mathcal{A}_{-1} \left( - \mathsf{F} \, \mathsf{E}_\th\psi \right) & = - \mathsf{F} \, \mathcal{A}_{-1} \mathsf{E}_\th\psi - \frac{( \bar\zeta - \zeta ) \Delta}{\bar\zeta^2} \, \mathsf{E}_\th\psi , \\
+    \tilde{\mathcal{L}}_{-1} \left( \frac{\Delta}{\bar\zeta^2} \, \mathcal{N} \right) & = \mathsf{F} \Delta \, \mathcal{D} \mathsf{E}_\th\psi - \frac{2r\Delta}{\bar\zeta^2} \, \mathsf{E}_\th\psi - \frac{\Delta}{\bar\zeta^2} \left[ 2\mathsf{q} \, \mathcal{Q} + 2a^2 ( 1 + \cos^2\th ) \right] \mathcal{D}\psi + \frac{2\mathsf{s}\Delta}{\bar\zeta^3} \, \mathcal{N} , \\
+    \mathcal{A}_{-1} \left( \frac{\mathsf{s}}{\bar\zeta^2} \, \mathcal{N} \right) & = \mathsf{F}\mathsf{s} \, \mathcal{L}_2 \mathsf{E}_r\psi + \frac{\mathsf{s}\mathsf{q}}{\bar\zeta^2} \, \mathsf{E}_r\psi + \frac{\mathsf{s}}{\bar\zeta^2} \left[ 4r\mathcal{K} + 2r\Delta' - 2\Delta \right] \mathcal{L}_2\psi - \frac{2\mathsf{s}\Delta}{\bar\zeta^3} \, \mathcal{N} , \\
+    \tilde{\mathcal{L}}_{-1} \left( \mathsf{c}_1 \, \mathcal{L}_2\psi \right) & = \mathsf{c}_1 \, \mathsf{E}_\th\psi + \left[ - \frac{4r\mathsf{s}}{\bar\zeta^2} \, \mathcal{K} + \der{\gamma_1}{\th} \right] \mathcal{L}_2\psi , \\
+    \mathcal{A}_{-1} \left( \mathsf{c}_2 \, \mathcal{D}\psi \right) & = \mathsf{c}_2 \, \mathsf{E}_r\psi + \Delta \left[ \frac{2 ( \bar\zeta - \zeta )}{\bar\zeta^2} \, \mathcal{K} + 4r\mathsf{F} \, \partial_t - 4\zeta \, \partial_t + \der{\gamma_2}{r} \right] \mathcal{D}\psi
+\end{align*}
+(in the last line, the commutator of $\mathcal{D}$ with $\mathsf{c}_2$ contains $2\mathsf{F} [ \mathcal{D}, \mathcal{K} ] = 4r\mathsf{F} \, \partial_t$). Let us collect.
+\begin{itemize}
+\item The terms in $\mathcal{N}$ cancel.
+\item The operator that acts on $\mathsf{E}_r\psi$ is $\mathsf{F}\mathsf{s} ( \mathcal{L}_2 - \tilde{\mathcal{L}}_0 ) + ( \mathsf{s}\mathsf{q} - 2r\mathsf{s}^2 )/\bar\zeta^2 + \mathsf{c}_2$. Now $\mathsf{s} ( \mathcal{L}_2 - \tilde{\mathcal{L}}_0 ) = 2\mathsf{s}\mathcal{Q} + 2\mathsf{x}$ and $\mathsf{s}\mathsf{q} - 2r\mathsf{s}^2 = \mathsf{s}^2 ( \zeta - \bar\zeta - 2r ) = - 2\mathsf{s}^2\bar\zeta$; by (\ref{e:rec:lt_KQ}) and $\mathsf{F}\rho^2 = \zeta^2$, this operator is
+$2\mathsf{F} ( \rho^2\partial_t - \mathcal{K} ) + 2\mathsf{F}\mathsf{x} - 2\mathsf{s}^2/\bar\zeta + 2\mathsf{F}\mathcal{K} - 2\zeta^2\partial_t + \gamma_2 = 2\mathsf{F}\mathsf{x} - 2\mathsf{s}^2/\bar\zeta + \gamma_2 = 2m$.
+\item The operator that acts on $\mathsf{E}_\th\psi$ is $\mathsf{F} ( \Delta\mathcal{D} - \mathcal{A}_{-1} ) - \Delta ( \bar\zeta - \zeta + 2r )/\bar\zeta^2 + \mathsf{c}_1 = \mathsf{F} ( 2\mathcal{K} + \Delta' ) - 2\Delta/\bar\zeta - 2\mathsf{F}\mathcal{K} + \gamma_1 = 2m$.
+\item The operator that acts on $\mathcal{L}_2\psi$ is $\mathsf{s}\bar\zeta^{-2} ( 2r\Delta' - 2\Delta ) + \partial_\th\gamma_1$, the terms in $\mathcal{K}$ cancelling; it vanishes, since $\partial_\th\gamma_1 = - \Delta' \, \partial_\th\mathsf{F} + 2\Delta \, \partial_\th \bar\zeta^{-1} = ( - 2r\Delta' + 2\Delta ) \, \mathsf{s}/\bar\zeta^2$.
+\item In the operator that acts on $\mathcal{D}\psi$, $- 2\Delta\bar\zeta^{-2} \, \mathsf{q}\mathcal{Q} = 2\Delta\bar\zeta^{-2} ( \bar\zeta - \zeta ) ( \rho^2\partial_t - \mathcal{K} )$: the terms in $\mathcal{K}$ cancel, the coefficient of $\partial_t$ is $( 2\Delta\zeta/\bar\zeta ) [ ( \bar\zeta - \zeta ) + 2r - 2\bar\zeta ] = 0$,
+and there remains the function $\Delta [ \partial_r\gamma_2 - 2a^2 ( 1 + \cos^2\th )/\bar\zeta^2 ]$, which vanishes: $\partial_r\gamma_2 = - 2\mathsf{x} \, \partial_r\mathsf{F} - 2\mathsf{s}^2/\bar\zeta^2 = ( - 4\mathsf{x}^2 - 2\mathsf{s}^2 )/\bar\zeta^2 = ( 4a^2\cos^2\th + 2a^2\sin^2\th )/\bar\zeta^2$.
+\end{itemize}
+Therefore
+\be \label{e:rec:lt_R}
+    \mathfrak{R} = 2m \left( \mathsf{E}_r + \mathsf{E}_\th \right) \psi = 2m \, \mathsf{W}\psi - 12 \, m \, \bar\zeta \, \der{\psi}{t} .
+\ee
+\emph{Conclusion.} By (\ref{e:rec:lt_B}), (\ref{e:rec:lt_split}) and (\ref{e:rec:lt_R}),
+\[
+    \spr^{-4} \, \mathscr{P}_4\w{t} = - \frac{3}{4} \, m \, \der{\psi}{t} + \frac{1}{16 \, \bar\zeta} \left\{ \left[ \tilde{\mathcal{L}}_{-1} \, \zeta^2 \, \mathcal{L}_2 + \mathcal{A}_{-1} \, \zeta^2 \, \mathcal{D} \right] \left( \bar\zeta^{-1} \, \mathsf{W}\psi \right) + 2m \, \mathsf{W}\psi \right\} ,
+\]
+which is (\ref{e:rec:linear_term}), since $\mathsf{W} = - \mathcal{T}_{-2}$ and $\mathcal{A}_{-1} = \Delta \, \mathcal{D}_{-1}^-$.
+\end{proof}
+
+Let us comment on this result.
+\begin{itemize}
+\item \emph{The Killing vector $\wpar_t$.} For a solution of the Teukolsky equation, the complex tensor $\mathscr{S}_0^\dagger\psi$ obeys $\mathscr{P}_0 ( \mathscr{S}_0^\dagger\psi ) = 0$ (proof of Property~\ref{p:rec:Weyl_IRG}) and $\spr^{-4} \mathscr{P}_4 ( \mathscr{S}_0^\dagger\psi ) = - \frac{3}{4} \, m \, \partial_t\psi$: the fourth-order operator $\spr^{-4} \mathscr{P}_4 \mathscr{S}_0^\dagger$ reduces, on the solutions, to the derivative along the stationary Killing vector, multiplied by the mass.
+In the proof, the variables $r$ and $\th$ are treated in parallel (Steps~3 and 4). For $m = 0$, the two computations are exchanged, up to weights and signs, by the substitution of $\mathsf{x} = \mathrm{i}a\cos\th$ for $r$ and conversely, which exchanges $\Delta$ and $- \mathsf{s}^2 = a^2 + \mathsf{x}^2$,
+combined with the reversal of the signs of $\partial_t$ and $\partial_\ph$, which then exchanges $\mathcal{K}$ and $\mathsf{s}\mathcal{Q} = - ( a^2 + \mathsf{x}^2 ) \, \partial_t - a \, \partial_\ph$. This correspondence is not used in the proof.
+The term proportional to $m \, \partial_t\psi$ appears only at the very end, through the constants $2m$ left by the functions (\ref{e:rec:lt_gamma}) in Step~5.
+\item \emph{Stationary potentials.} For $\partial_t\psi = 0$ and $\mathcal{T}_{-2}\psi = 0$, the term vanishes; this is the case of the potential $\psi_J$ of Sec.~\ref{s:rec:Kerr_family}, as announced. For the Schwarzschild black hole ($a = 0$), the term does not vanish for the time-dependent potentials: it is not an effect of the rotation.
+\item \emph{Comparison with the literature.} Formulas of this type are standard in the works on the reconstruction in the ingoing radiation gauge. For instance, Keidl et al. \cite{KeidlSFKP10} write, for the Hertz potential $\Psi$ of that gauge on the Kerr spacetime,
+$\psi_0 = \frac{1}{2} \, \w{D}^4 \bar\Psi$ and $\varrho^{-4} \psi_4 = \frac{1}{8} \, [ \tilde{\mathcal{L}}^4 \bar\Psi - 12 M \, \partial_t\Psi ]$, where $\w{D}$ is the derivative along $\wl$ and $\tilde{\mathcal{L}}^4$ a product of four angular operators.
+In that article (which we have read in its arXiv version), the tetrad is the Kinnersley one and $\tilde{\mathcal{L}} := \bar\eth + \mathrm{i}a\sin\th \, \partial_t$ acts on a quantity of spin weight $s$ as $- \mathcal{L}_s^-$, so that $\tilde{\mathcal{L}}^4 = \mathcal{L}_{-1}^- \mathcal{L}_0^- \mathcal{L}_1^- \mathcal{L}_2^-$:
+these two formulas are exactly (\ref{e:rec:Weyl_full}) for $\Psi = \psi/4$ [the signature, which is $(+,-,-,-)$ there, with $\psi_0 = - C_{\alpha\beta\gamma\delta} \el^\alpha m^\beta \el^\gamma m^\delta$, plays no role in this statement]. The factor $4$ lies in the normalization of the potential with respect to the metric perturbation (which is written there as an operator applied to $\Psi$ plus the complex conjugate, and here as a real part); we have not compared the operators themselves.
+\end{itemize}
+
+\subsection{Relation between $\Psi_0^{(1)}$ and $\Psi_4^{(1)}$ of a given perturbation} \label{s:rec:TS_relation}
+
+The formulas (\ref{e:rec:Weyl_full}) express the two Weyl scalars of a perturbation in terms of a single function. Eliminating the latter gives the relation announced in Sec.~\ref{s:teu:TS}.
+
+\begin{tprop}{Teukolsky-Starobinsky relation between $\Psi_0^{(1)}$ and $\Psi_4^{(1)}$}{rec:TS_relation}
+On the Kerr spacetime, with the Kinnersley tetrad, let $\psi$ be a smooth solution of $\mathcal{T}_{-2}\psi = 0$ and $\Psi_0^{(1)}$, $\Psi_4^{(1)}$ the Weyl scalars (\ref{e:rec:Weyl_full}) of the perturbation $\mathrm{Re} ( \mathscr{S}_0^\dagger\psi )$. Then
+\be \label{e:rec:TS_relation}
+    \encadre{ \left( \mathcal{D}_0^+ \right) ^4 \left( \spr^{-4} \, \Psi_4^{(1)} \right) = \frac{1}{4} \, \mathcal{L}_{-1}^- \mathcal{L}_0^- \mathcal{L}_1^- \mathcal{L}_2^- \, \Psi_0^{(1)} - 3 \, m \, \der{}{t} \, \overline{\Psi_0^{(1)}} } .
+\ee
+\end{tprop}
+\begin{proof}
+The operators $\mathcal{D}_0^+$ commute with the operators $\mathcal{L}_n^-$ and with $\partial_t$, and they are real. By (\ref{e:rec:Weyl_full}),
+\[
+    \left( \mathcal{D}_0^+ \right) ^4 \left( \spr^{-4} \, \Psi_4^{(1)} \right) = \frac{1}{32} \, \mathcal{L}_{-1}^- \mathcal{L}_0^- \mathcal{L}_1^- \mathcal{L}_2^- \left( \mathcal{D}_0^+ \right) ^4 \bar\psi - \frac{3}{8} \, m \, \der{}{t} \left( \mathcal{D}_0^+ \right) ^4 \psi ,
+\]
+with $( \mathcal{D}_0^+ )^4 \bar\psi = 8 \, \Psi_0^{(1)}$ and $( \mathcal{D}_0^+ )^4 \psi = 8 \, \overline{\Psi_0^{(1)}}$.
+\end{proof}
+
+The identities of Sec.~\ref{s:teu:TS} related the \emph{solutions} of the Teukolsky equations for $s = 2$ and $s = -2$, without reference to any metric perturbation. The relation (\ref{e:rec:TS_relation}) is of another nature: it relates the two Weyl scalars \emph{of one and the same perturbation}, and it involves the complex conjugate of $\Psi_0^{(1)}$.
+Both sides being invariant under the gauge transformations and vanishing for the perturbations of the mass and of the angular momentum (Property~\ref{p:teu:invariance}), it holds for every vacuum perturbation that differs from some $\mathrm{Re} ( \mathscr{S}_0^\dagger\psi )$ by a pure gauge and a perturbation within the Kerr family, i.e., under the conditions discussed in Sec.~\ref{s:rec:completeness}, for the well-behaved perturbations.
+Let us see what it means for modes.
+
+\begin{tprop}{modes of the Weyl scalars of a real perturbation}{rec:modes_real}
+Let $\omega\in\mathbb{R}$, let $S_{+2} := {}_{2}S_{\ell\mm}^{a\omega}$ and $S_{-2} := {}_{-2}S_{\ell\mm}^{a\omega}$ be the spheroidal harmonics of Property~\ref{p:teu:TS_angular}, $\lbar$ the constant (\ref{e:teu:def_lbar}), $\mathfrak{D}$ and $\mathfrak{C} = \mathfrak{D}^2 + 144 \, m^2\omega^2$ the Starobinsky constants, and let $P$ and $\tilde{P}$ be two solutions of the radial equation (\ref{e:teu:eqs_reduced}) for $s = -2$. Then
+\be \label{e:rec:psi_two_modes}
+    \psi := \mathrm{e}^{-\mathrm{i}\omega t + \mathrm{i}\mm\ph} \, S_{-2}(\th) \, P(r) + \overline{ \mathrm{e}^{-\mathrm{i}\omega t + \mathrm{i}\mm\ph} \, S_{+2}(\th) \, \tilde{P}(r) }
+\ee
+is a solution of $\mathcal{T}_{-2}\psi = 0$, and the Weyl scalars of the perturbation $\mathrm{Re} ( \mathscr{S}_0^\dagger\psi )$ are
+\be \label{e:rec:Weyl_modes}
+    \begin{array}{l}
+    \displaystyle \Psi_0^{(1)} = \mathrm{e}^{-\mathrm{i}\omega t + \mathrm{i}\mm\ph} \, S_{+2}(\th) \, R_{+2}(r) + \overline{ \mathrm{e}^{-\mathrm{i}\omega t + \mathrm{i}\mm\ph} \, S_{-2}(\th) \, R'_{+2}(r) } , \\[1.5ex]
+    \displaystyle \spr^{-4} \, \Psi_4^{(1)} = \mathrm{e}^{-\mathrm{i}\omega t + \mathrm{i}\mm\ph} \, S_{-2}(\th) \, R_{-2}(r) + \overline{ \mathrm{e}^{-\mathrm{i}\omega t + \mathrm{i}\mm\ph} \, S_{+2}(\th) \, R'_{-2}(r) } ,
+    \end{array}
+\ee
+with the radial functions
+\be \label{e:rec:R_modes}
+    \encadre{ \begin{array}{ll}
+    \displaystyle R_{+2} = \frac{1}{8} \left( \mathcal{D}_0^+ \right) ^4 \tilde{P} , & \qquad \displaystyle R_{-2} = \frac{\mathfrak{D}}{32} \, \tilde{P} + \frac{3\mathrm{i} \, m\omega}{8} \, P , \\[2ex]
+    \displaystyle R'_{+2} = \frac{1}{8} \left( \mathcal{D}_0^+ \right) ^4 P , & \qquad \displaystyle R'_{-2} = \frac{\mathfrak{D}}{32} \, P + \frac{3\mathrm{i} \, m\omega}{8} \, \tilde{P} ,
+    \end{array} }
+\ee
+where $\mathcal{D}_0^+$ is the ordinary differential operator (\ref{e:teu:DL_modes}) for $(\omega,\mm)$. These functions obey
+\be \label{e:rec:TS_modes_1}
+    \left( \mathcal{D}_0^+ \right) ^4 R_{-2} = \frac{\mathfrak{D}}{4} \, R_{+2} + 3\mathrm{i} \, m\omega \, R'_{+2} , \qquad \left( \mathcal{D}_0^+ \right) ^4 R'_{-2} = \frac{\mathfrak{D}}{4} \, R'_{+2} + 3\mathrm{i} \, m\omega \, R_{+2} ,
+\ee
+\be \label{e:rec:TS_modes_2}
+    \begin{array}{l}
+    \displaystyle \Delta^2 \left( \mathcal{D}_0^- \right) ^4 \left[ \Delta^2 R_{+2} \right] = 4 \, \mathfrak{D} \, R_{-2} - 48\mathrm{i} \, m\omega \, R'_{-2} , \\[1.5ex]
+    \displaystyle \Delta^2 \left( \mathcal{D}_0^- \right) ^4 \left[ \Delta^2 R'_{+2} \right] = 4 \, \mathfrak{D} \, R'_{-2} - 48\mathrm{i} \, m\omega \, R_{-2} ,
+    \end{array}
+\ee
+and the potential is recovered from $\Psi_4^{(1)}$ by
+\be \label{e:rec:inversion_Psi4}
+    \encadre{ P = \frac{32}{\mathfrak{C}} \left( \mathfrak{D} \, R'_{-2} - 12\mathrm{i} \, m\omega \, R_{-2} \right) , \qquad \tilde{P} = \frac{32}{\mathfrak{C}} \left( \mathfrak{D} \, R_{-2} - 12\mathrm{i} \, m\omega \, R'_{-2} \right) } .
+\ee
+\end{tprop}
+\begin{proof}
+The first term of (\ref{e:rec:psi_two_modes}) is a mode (\ref{e:rec:psi_mode}). The second one is a solution of $\mathcal{T}_{-2}$ by Lemma~\ref{p:rec:conj_mode} with $s = -2$ and $\lambda = \lbar$: $\tilde{P}$ is a solution of the radial equation of spin weight $-2$ with the separation constant $\lbar$, and $S_{+2}$ is a real solution of the angular equation of spin weight $2$ with the separation constant $\lbar - 4$.
+
+\emph{The scalar $\Psi_0^{(1)}$.} $\bar\psi = \overline{ \mathrm{e}^{-\mathrm{i}\omega t + \mathrm{i}\mm\ph} S_{-2} P } + \mathrm{e}^{-\mathrm{i}\omega t + \mathrm{i}\mm\ph} S_{+2} \tilde{P}$ and, the partial differential operator $\mathcal{D}_0^+$ being real, the first formula (\ref{e:rec:Weyl_full}) gives the first line of (\ref{e:rec:Weyl_modes}) with $R_{+2}$ and $R'_{+2}$ as stated, as in the proof of Property~\ref{p:rec:Psi0_mode}.
+
+\emph{The scalar $\Psi_4^{(1)}$.} Since the complex conjugate of $\mathcal{L}_n^- f$ is $\mathcal{L}_n^+ \bar{f}$, the angular identities (\ref{e:teu:TS_angular}) give
+\begin{align*}
+    \mathcal{L}_{-1}^- \mathcal{L}_0^- \mathcal{L}_1^- \mathcal{L}_2^- \, \bar\psi
+    & = \overline{ \mathrm{e}^{-\mathrm{i}\omega t + \mathrm{i}\mm\ph} \, P \, \mathcal{L}_{-1}^+ \mathcal{L}_0^+ \mathcal{L}_1^+ \mathcal{L}_2^+ S_{-2} } + \mathrm{e}^{-\mathrm{i}\omega t + \mathrm{i}\mm\ph} \, \tilde{P} \, \mathcal{L}_{-1}^- \mathcal{L}_0^- \mathcal{L}_1^- \mathcal{L}_2^- S_{+2} \\
+    & = \mathfrak{D} \, \overline{ \mathrm{e}^{-\mathrm{i}\omega t + \mathrm{i}\mm\ph} \, S_{+2} \, P } + \mathfrak{D} \, \mathrm{e}^{-\mathrm{i}\omega t + \mathrm{i}\mm\ph} \, S_{-2} \, \tilde{P}
+\end{align*}
+(in the first line, the operators $\mathcal{L}_n^\pm$ are the ordinary differential operators (\ref{e:teu:DL_modes}) for $(\omega,\mm)$, which are real since $\omega$ is real, and $\mathfrak{D}$ is real), while
+\[
+    \der{\psi}{t} = - \mathrm{i}\omega \, \mathrm{e}^{-\mathrm{i}\omega t + \mathrm{i}\mm\ph} \, S_{-2} \, P + \overline{ ( - \mathrm{i}\omega ) \, \mathrm{e}^{-\mathrm{i}\omega t + \mathrm{i}\mm\ph} \, S_{+2} \, \tilde{P} } .
+\]
+The second formula (\ref{e:rec:Weyl_full}) is then
+\begin{align*}
+    \spr^{-4} \, \Psi_4^{(1)} = \; & \mathrm{e}^{-\mathrm{i}\omega t + \mathrm{i}\mm\ph} \, S_{-2} \left[ \frac{\mathfrak{D}}{32} \, \tilde{P} + \frac{12\mathrm{i} \, m\omega}{32} \, P \right] \\
+    & + \overline{ \mathrm{e}^{-\mathrm{i}\omega t + \mathrm{i}\mm\ph} \, S_{+2} \left[ \frac{\mathfrak{D}}{32} \, P + \frac{12\mathrm{i} \, m\omega}{32} \, \tilde{P} \right] } ,
+\end{align*}
+where we have used $- \frac{12}{32} \, m \, \overline{ ( - \mathrm{i}\omega ) f } = \overline{ \frac{12}{32} \, \mathrm{i} m\omega f }$ ($m$ and $\omega$ are real). This is the second line of (\ref{e:rec:Weyl_modes}).
+
+\emph{The relations.} (\ref{e:rec:TS_modes_1}) follows from (\ref{e:rec:R_modes}) by applying $( \mathcal{D}_0^+ )^4$. The two right-hand equations (\ref{e:rec:R_modes}) form a linear system for $( P, \tilde{P} )$, whose determinant is $( 3\mathrm{i}m\omega/8 )^2 - ( \mathfrak{D}/32 )^2 = - \mathfrak{C}/1024 \neq 0$, by (\ref{e:teu:C_D}) and $\mathfrak{D} > 0$; its solution is (\ref{e:rec:inversion_Psi4}): indeed
+\[
+    \mathfrak{D} R'_{-2} - 12\mathrm{i}m\omega R_{-2} = \frac{\mathfrak{D}^2 + 144 \, m^2\omega^2}{32} \, P + \frac{12\mathrm{i}m\omega \, \mathfrak{D} - 12\mathrm{i}m\omega \, \mathfrak{D}}{32} \, \tilde{P} = \frac{\mathfrak{C}}{32} \, P ,
+\]
+and likewise for $\tilde{P}$, by exchanging the roles of $( P, R'_{-2} )$ and $( \tilde{P}, R_{-2} )$.
+Finally, by the first identity (\ref{e:teu:TS_radial}), $\Delta^2 ( \mathcal{D}_0^- )^4 [ \Delta^2 R_{+2} ] = \frac{1}{8} \Delta^2 ( \mathcal{D}_0^- )^4 \Delta^2 ( \mathcal{D}_0^+ )^4 \tilde{P} = ( \mathfrak{C}/8 ) \, \tilde{P}$, which is the first relation (\ref{e:rec:TS_modes_2}) by (\ref{e:rec:inversion_Psi4}); likewise for the second one.
+\end{proof}
+
+These formulas deserve several comments.
+\begin{itemize}
+\item \emph{Four radial functions for two.} For $(\omega,\mm)\neq(0,0)$, a real perturbation with a harmonic dependence on $t$ and $\ph$ involves, for each scalar, two distinct dependences, that of the mode $(\omega,\mm)$ and that of the complex conjugate of a mode: $\Psi_0^{(1)}$ is described by the two radial functions $R_{+2}$ and $R'_{+2}$, and $\Psi_4^{(1)}$ by $R_{-2}$ and $R'_{-2}$.
+Each pair determines the other one [relations (\ref{e:rec:TS_modes_1}) and (\ref{e:rec:TS_modes_2})] as well as the potential [formulas (\ref{e:rec:inversion_mode}) and (\ref{e:rec:inversion_Psi4})], in agreement with Wald's theorem: one of the two scalars suffices to characterize the perturbation, up to gauge and to the changes of mass and angular momentum.
+But \emph{the mode $(\omega,\mm)$ of $\Psi_4^{(1)}$ is not determined by the mode $(\omega,\mm)$ of $\Psi_0^{(1)}$ alone}: by (\ref{e:rec:TS_modes_1}), it depends also on the conjugate component $R'_{+2}$, through the term in $m\omega$.
+\item \emph{The inversion from $\Psi_4^{(1)}$ is algebraic.} Whereas the recovery of the potential from $\Psi_0^{(1)}$ requires four radial derivatives [formula (\ref{e:rec:inversion_mode})], its recovery from $\Psi_4^{(1)}$ is the algebraic formula (\ref{e:rec:inversion_Psi4}): this is the ``angular inversion'', the four angular derivatives of (\ref{e:rec:Weyl_full}) being absorbed in the constant $\mathfrak{D}$.
+It is the natural one when $\Psi_4^{(1)}$ is known from the amplitudes of Sec.~\ref{s:rec:solving}; an angular relation of this kind, between $\Psi_0^{(1)}$ and the potential of the outgoing radiation gauge, appears in \cite{KeidlSFKP10}.
+\item \emph{The complex Starobinsky constants.} If $\tilde{P} = \pm P$, then $R'_{+2} = \pm R_{+2}$, $R'_{-2} = \pm R_{-2}$ and the relations (\ref{e:rec:R_modes})-(\ref{e:rec:TS_modes_2}) become
+\be \label{e:rec:Starobinsky_complex}
+    \encadre{ \left( \mathcal{D}_0^+ \right) ^4 R_{-2} = \frac{\mathcal{C}_\pm}{4} \, R_{+2} , \quad\ \Delta^2 \left( \mathcal{D}_0^- \right) ^4 \left[ \Delta^2 R_{+2} \right] = 4 \, \overline{\mathcal{C}_\pm} \, R_{-2} , \quad\ \mathcal{C}_\pm := \mathfrak{D} \pm 12\mathrm{i} \, m\omega } :
+\ee
+the modes $(\omega,\mm)$ of the two scalars are then related by a \emph{complex} constant, of squared modulus $| \mathcal{C}_\pm |^2 = \mathfrak{D}^2 + 144 \, m^2\omega^2 = \mathfrak{C}$, the radial Starobinsky constant; the product of the two relations (\ref{e:rec:Starobinsky_complex}) is the identity (\ref{e:teu:TS_radial}).
+We thus recover the origin of the term $144 \, m^2\omega^2$, which was, in Chap.~\ref{s:teu}, the only difference between the radial and angular constants.
+\item \emph{Parity.} The condition $\tilde{P} = \pm P$ is that of a definite parity under the reflection $\iota: \th\mapsto\pi-\th$ with respect to the equatorial plane, which is an isometry of the Kerr metric: \emph{if $\tilde{P} = \pm P$, then $\iota^* \w{h} = \pm (-1)^{\ell+\mm} \, \w{h}$ for $\w{h} = \mathrm{Re} ( \mathscr{S}_0^\dagger\psi )$; conversely, for $(\omega,\mm)\neq(0,0)$, if $\iota^* \w{h} = \w{h}$ (resp. $- \w{h}$), then $\tilde{P} = (-1)^{\ell+\mm} P$ [resp. $- (-1)^{\ell+\mm} P$].}
+Indeed, $\iota$ leaves $\wl$ and $\w{k}$ invariant and maps $\w{m}$ to $- \bar{\w{m}}$ [by (\ref{e:npf:Kinnersley}), since it changes $\wpar_\th$ into $- \wpar_\th$ and $\bar\zeta$ into $\zeta$]. For any function $f$, $\zeta\circ\iota = \bar\zeta$, $( \mathcal{D}_n^\pm f )\circ\iota = \mathcal{D}_n^\pm ( f\circ\iota )$ and $( \mathcal{L}_n^\pm f )\circ\iota = - \mathcal{L}_n^\mp ( f\circ\iota )$, while the complex conjugate of $\mathcal{L}_n^\pm f$ is $\mathcal{L}_n^\mp \bar{f}$.
+Applied to (\ref{e:rec:IRG_Kerr}), these rules give, with $\chi := \overline{\psi\circ\iota}$, $t_{kk}[\psi]\circ\iota = \overline{t_{kk}[\chi]}$, $t_{\bar{m}\bar{m}}[\psi]\circ\iota = \overline{t_{\bar{m}\bar{m}}[\chi]}$ and $t_{k\bar{m}}[\psi]\circ\iota = - \overline{t_{k\bar{m}}[\chi]}$ (one sign for each operator $\mathcal{L}_n^+$),
+i.e., since $\iota$ maps $\w{m}$ to $- \bar{\w{m}}$, $\iota^* ( \mathscr{S}_0^\dagger\psi ) = \overline{\mathscr{S}_0^\dagger\chi}$. Now, if $\tilde{P} = \pm P$, the symmetry $S_{-2}(\th) = (-1)^{\ell+\mm} S_{+2}(\pi-\th)$ [Eq.~(\ref{e:teu:sym_S})] gives, on (\ref{e:rec:psi_two_modes}), $\psi\circ\iota = \pm (-1)^{\ell+\mm} \, \bar\psi$, i.e. $\chi = \pm (-1)^{\ell+\mm} \psi$, whence the first statement.
+Conversely, for a real perturbation such that $\iota^* \w{h} = \varsigma \w{h}$ with $\varsigma = \pm 1$, one has $\Psi_0^{(1)}\circ\iota = \varsigma \, \overline{\Psi_0^{(1)}}$, again because $\iota$ maps $\w{m}$ to $- \bar{\w{m}}$. By (\ref{e:rec:Weyl_modes}) and (\ref{e:teu:sym_S}), and since the two dependences on $(t,\ph)$ are distinct for $(\omega,\mm)\neq(0,0)$, this is equivalent to $R'_{+2} = \varsigma (-1)^{\ell+\mm} R_{+2}$, i.e. to $( \mathcal{D}_0^+ )^4 [ P - \varsigma (-1)^{\ell+\mm} \tilde{P} ] = 0$,
+and then to $\tilde{P} = \varsigma (-1)^{\ell+\mm} P$, since $( \mathcal{D}_0^+ )^4$ is injective on the solutions of the radial equation for $s = -2$ when $\mathfrak{C}\neq 0$, by (\ref{e:teu:TS_radial}).
+For $\omega = \mm = 0$, the converse fails: the two terms of (\ref{e:rec:psi_two_modes}) then have the same dependence on $(t,\ph)$, and only a combination of $P$ and $\overline{\tilde{P}}$ matters.
+\item \emph{A single mode of the potential.} For $\tilde{P} = 0$, $\Psi_0^{(1)}$ reduces to the complex conjugate of a mode, with $R'_{+2} = \frac{1}{8} ( \mathcal{D}_0^+ )^4 P$, whereas $\spr^{-4} \Psi_4^{(1)}$ has two components, $R'_{-2} = ( \mathfrak{D}/32 ) \, P$ and $R_{-2} = ( 3\mathrm{i}m\omega/8 ) \, P$:
+the second one is the term linear in $\psi$ of Sec.~\ref{s:rec:linear_term}.
+\item \emph{Static perturbations.} For $\omega = 0$, the term in $m\omega$ disappears: the two pairs of modes decouple, $( R_{+2}, R_{-2} )$ depending on $\tilde{P}$ only and $( R'_{+2}, R'_{-2} )$ on $P$ only, and the constants reduce to $\mathfrak{D} = \lbar ( \lbar + 2 )$ [by (\ref{e:teu:Starobinsky_D})].
+If moreover $\mm = 0$, the two terms of (\ref{e:rec:psi_two_modes}) have the same dependence on $t$ and $\ph$ (none): the four radial functions are then no longer separately determined by the perturbation, only the combinations that multiply the same angular function being so.
+\end{itemize}
+
+It remains, for this section, to treat the outgoing radiation gauge, to verify these formulas numerically on the regular modes and to compare, for the Schwarzschild black hole, with the reconstruction of Chap.~\ref{s:psc}; this will be done in the third part (in preparation).
 
 \begin{notation}
 In this section, $\mathsf{a}$, $\mathsf{b}$ are scalar fields and $\mathsf{E}( \mathsf{a}, \mathsf{b} )$ the function (\ref{e:rec:commutator_E}); $c = \bar\spr + \varepsilon - \bar\varepsilon$ and $d = \bar\alpha + \beta - \bar\pi$ (in the proof of Lemma~\ref{p:rec:commutator_gen} only); $p$, $p'$, $q$, $\tilde{q}$ are the weights of (\ref{e:rec:commutator_gen});
 $\mathsf{A}_1$, $\mathsf{A}_2$, $\mathsf{C}_1$, $\mathsf{C}_2$, $\mathsf{M}$ are the first- and second-order operators of the proof of Property~\ref{p:rec:P_tetrad}; $f$, $g$, $g_1$, $g_2$ are auxiliary functions; $c_\el$, $c_m$, $c_{\bar{m}}$ are the coefficients of (\ref{e:rec:m_first});
 $\w{t} = \mathscr{S}_0^\dagger\psi$ is the complex tensor generated by a potential, $t_{kk}$, $t_{\bar{m}\bar{m}}$, $t_{k\bar{m}}$ its components (\ref{e:rec:IRG_Kerr}) and $\bar{\w{t}}$ its complex conjugate; $X$ is a radial function for $s = 2$ (not the Sasaki-Nakamura function of Sec.~\ref{s:rec:SN_source}) and $\Psi$ a given mode of $\Psi_0^{(1)}$; $\Gamma$ and $\mathfrak{C}$ are the constants (\ref{e:teu:def_Gamma}) and (\ref{e:teu:Starobinsky_C}); in (\ref{e:rec:conjugation_zeta}), $p$ and $q$ are integers unrelated to the weights;
-$(\omega',\mm') = (-\omega,-\mm)$ in the proof of Lemma~\ref{p:rec:conj_mode}. As in Chap.~\ref{s:teu}, $\mathcal{D}_n^\pm$ and $\mathcal{L}_n^\pm$ denote both the partial differential operators (\ref{e:teu:def_DL}) and, on modes, the ordinary differential operators (\ref{e:teu:DL_modes}).
+$(\omega',\mm') = (-\omega,-\mm)$ in the proof of Lemma~\ref{p:rec:conj_mode}. In the proof of Property~\ref{p:rec:linear_term} only: $\mathcal{D} = \mathcal{D}_0^+$, $\mathcal{A}_n = \Delta \mathcal{D}_n^-$, $\mathcal{L}_n = \mathcal{L}_n^+$, $\tilde{\mathcal{L}}_n = \mathcal{L}_n^-$, $\mathsf{s} = \mathrm{i}a\sin\th$, $\mathsf{x} = \mathrm{i}a\cos\th$, $\mathsf{F} = \zeta/\bar\zeta$, $\mathsf{q} = 2a^2\sin\th\cos\th$, $\mathsf{E}_r$, $\mathsf{E}_\th$, $\mathsf{W} = - \mathcal{T}_{-2}$, $N_r$, $N_\th$, $\mathcal{N}$, $G_1$, $G_2$, the operators $\mathsf{c}_r$, $\mathsf{c}_\th$, $\mathsf{c}_1$, $\mathsf{c}_2$, the functions $\gamma_1$, $\gamma_2$ and the remainder $\mathfrak{R}$.
+In Sec.~\ref{s:rec:TS_relation}, $S_{\pm 2}$ are the spheroidal harmonics ${}_{\pm 2}S_{\ell\mm}^{a\omega}$, $\lbar$ is the constant (\ref{e:teu:def_lbar}) and $\mathfrak{D}$ the angular Starobinsky constant (\ref{e:teu:Starobinsky_D}); $P$ and $\tilde{P}$ are radial functions for $s = -2$, $R_{\pm 2}$ and $R'_{\pm 2}$ the radial functions of the modes of the Weyl scalars (the prime is not a derivative);
+$\mathcal{C}_\pm$ are the complex Starobinsky constants (\ref{e:rec:Starobinsky_complex}); $\iota$ is the reflection $\th\mapsto\pi-\th$, $\chi = \overline{\psi\circ\iota}$, $t_{kk}[\psi]$, \ldots{} denote the components (\ref{e:rec:IRG_Kerr}) as functionals of the potential, and $\varsigma = \pm 1$ is a sign (unrelated to the form $\w{\varsigma}$ of Sec.~\ref{s:rec:Kerr_family}). As in Chap.~\ref{s:teu}, $\mathcal{D}_n^\pm$ and $\mathcal{L}_n^\pm$ denote both the partial differential operators (\ref{e:teu:def_DL}) and, on modes, the ordinary differential operators (\ref{e:teu:DL_modes}).
 \end{notation}
 
 \section{Computer algebra checks} \label{s:rec:computer}
@@ -3395,9 +3752,28 @@ then, for another potential, the real tensor $\mathrm{Re} ( \mathscr{S}_0^\dagge
 \item \emph{Modes.} With local solutions of the radial and angular equations for $\omega = 3/10$, $\mm = 2$ and an arbitrary real separation constant (Taylor polynomials with exact coefficients, as in the script of Sec.~\ref{s:rec:Hertz}):
 the expression of $\mathcal{T}_{-2}$ in terms of $\mathcal{D}_n^\pm$ and $\mathcal{L}_n^\pm$; $\frac{1}{8} ( \mathcal{D}_0^+ )^4 \bar\psi$ is a solution of $\mathcal{T}_2$; $( \mathcal{D}_0^+ )^4 P_{-2}$ is a solution of the radial equation for $s = 2$ with the separation constant $\lbar - 4$;
 the inversion formula (\ref{e:rec:inversion_mode}) gives back $P_{-2}$ (omitting the term $144 \, m^2\omega^2$ of the Starobinsky constant gives a discrepancy of $1\,\%$); Lemma~\ref{p:rec:conj_mode} for $s = 2$ (without the complex conjugation, the function is not a solution).
-Finally, as a preview of the second part, the script evaluates $\spr^{-4} \mathscr{P}_4 ( \mathscr{S}_0^\dagger\psi )$ on the local solution and finds $- \frac{3}{4} \, m \, \partial_t \psi$ to $59$ digits, whereas the two expressions differ for a generic $\psi$.
+Finally, the script evaluates $\spr^{-4} \mathscr{P}_4 ( \mathscr{S}_0^\dagger\psi )$ on the local solution and finds $- \frac{3}{4} \, m \, \partial_t \psi$ to $59$ digits, whereas the two expressions differ for a generic $\psi$, in agreement with Property~\ref{p:rec:linear_term}.
 \end{itemize}
 The limitations are the following. The lemmas and Property~\ref{p:rec:P_tetrad} are stated on any vacuum spacetime of type~D and tested on the Kerr metric only (one value of $a$, two tetrads related by a rotation of class~III).
 Lemma~\ref{p:rec:P0_l_gauge} and the formula (\ref{e:rec:sigma_first}) are not tested separately: they are tested through (\ref{e:rec:P0_tetrad}), of which (\ref{e:rec:P0_l_gauge}) is a particular case.
 The local solutions are not the regular ones: the relations (\ref{e:rec:Psi0_basis}) for the distinguished solutions, which come from Property~\ref{p:teu:TS_basis}, are not tested here, nor are the statements on the regularity and on the kernel in the comments, nor the convergence of superpositions of modes.
-The formula found for the term linear in $\psi$ rests, at this stage, on a single numerical example.
+The term linear in $\psi$ is evaluated there on a single example; it is the subject of the script described next.
+
+\paragraph{Section~\ref{s:rec:inversion} (second part).} The script \texttt{rec\_check7.py} (SymPy and mpmath; one to two minutes) works with the same parameters ($m=1$, $a=3/5$, Boyer-Lindquist coordinates), on the reduced forms (\ref{e:rec:IRG_Kerr}) and (\ref{e:rec:P4_Kerr}), which were tested against the tetrad forms and against the linearized Riemann tensor by the previous script.
+\begin{itemize}
+\item \emph{Proof of Property~\ref{p:rec:linear_term}, step by step.} For a generic complex function $\psi$, which is not a solution of the Teukolsky equation ($40$ digits, two points, relative differences below $10^{-39}$): the equality $\mathsf{W} = - \mathcal{T}_{-2}$, the operator $\mathcal{T}_{-2}$ being taken in its original form (\ref{e:teu:def_T});
+the two commutation relations (\ref{e:rec:lt_comm}); the weighted components (\ref{e:rec:lt_X}); the structure (\ref{e:rec:lt_B}); the formulas (\ref{e:rec:lt_ANr}), (\ref{e:rec:lt_LN}), (\ref{e:rec:lt_AN}), (\ref{e:rec:lt_step3a}) and the angular analogue of the latter;
+the reduction of the operators $\mathsf{c}_1$ and $\mathsf{c}_2$ from their unreduced expressions of Steps 3(c) and 4(c); the expressions (\ref{e:rec:lt_G}) of $G_1$ and $G_2$; the six displayed lines of Step~5; the remainder (\ref{e:rec:lt_R}); and the identity (\ref{e:rec:linear_term}) itself.
+The five items of the collection of Step~5 are not tested one by one, but through (\ref{e:rec:lt_R}).
+Deliberately wrong variants are detected: $+2$ instead of $-2$ in the angular commutation relation, $m$ instead of $2m$ in $\gamma_2$, the omission of the term $4r\mathsf{F} \, \partial_t$ in the last line of Step~5, a coefficient $- \frac{1}{2}$ instead of $- \frac{3}{4}$, the omission of the term $2m \, \mathcal{T}_{-2}\psi$ (discrepancies between $2\,\%$ and $90\,\%$).
+\item \emph{Radial and angular functions.} With local solutions for $\omega = 3/10$, $\mm = 2$ and $\lbar = 17/5$, computed as truncated power series at $r_0 = 31/10$ and $\cos\th_0 = 3/5$ with $60$ digits:
+$S_{+2} := \mathfrak{D}^{-1} \mathcal{L}_{-1}^+ \mathcal{L}_0^+ \mathcal{L}_1^+ \mathcal{L}_2^+ S_{-2}$ is a solution of the angular equation for $s = 2$ and $\mathcal{L}_{-1}^- \mathcal{L}_0^- \mathcal{L}_1^- \mathcal{L}_2^- S_{+2} = \mathfrak{D} \, S_{-2}$, with $\mathfrak{D}^2$ given by (\ref{e:teu:Starobinsky_D});
+the radial identity (\ref{e:teu:TS_radial}); then, for two unrelated radial solutions $P$ and $\tilde{P}$ and the functions (\ref{e:rec:R_modes}), the relations (\ref{e:rec:TS_modes_1}), (\ref{e:rec:TS_modes_2}) and (\ref{e:rec:inversion_Psi4}), and, for $\tilde{P} = \pm P$, the relations (\ref{e:rec:Starobinsky_complex})
+(the wrong sign of the term $48\mathrm{i} \, m\omega R'_{-2}$, or $\mathcal{C}_\pm$ instead of $\overline{\mathcal{C}_\pm}$, gives a discrepancy of about $15\,\%$, measured as above on the first Taylor coefficients).
+Some of these tests are nearly automatic: the functions $R_{\pm 2}$, $R'_{\pm 2}$ being defined by (\ref{e:rec:R_modes}), the relations (\ref{e:rec:TS_modes_1}) and (\ref{e:rec:inversion_Psi4}) test the coefficients only.
+\item \emph{The two-mode potential.} The function (\ref{e:rec:psi_two_modes}) built from these local solutions obeys $\mathcal{T}_{-2}\psi = 0$ at the base point, with its derivatives up to second order; its scalars (\ref{e:rec:Weyl_full}), evaluated symbolically, agree at the base point with the mode decomposition (\ref{e:rec:Weyl_modes}) to $59$ digits (exchanging $R_{-2}$ and $R'_{-2}$ is detected).
+\item \emph{A second evaluation of the linear term.} The operators $\mathcal{D}_n^\pm$ and $\mathcal{L}_n^\pm$ are implemented a second time, on power series in the two variables $( r - r_0, \th - \th_0 )$, the derivatives with respect to $t$ and $\ph$ acting on the exponential (the formulas (\ref{e:rec:IRG_Kerr}) and (\ref{e:rec:P4_Kerr}) themselves are shared with the symbolic part); with them, $\zeta^4 \mathscr{P}_4 ( \mathscr{S}_0^\dagger\psi )$ is evaluated on each of the two terms of (\ref{e:rec:psi_two_modes}),
+of respective dependences $\mathrm{e}^{-\mathrm{i}\omega t + \mathrm{i}\mm\ph}$ and $\mathrm{e}^{\mathrm{i}\omega t - \mathrm{i}\mm\ph}$, and agrees with $- \frac{3}{4} \, m \, \partial_t\psi$ to more than $55$ digits. The relation (\ref{e:rec:TS_relation}) is checked in the same way, as a consequence of (\ref{e:rec:Weyl_full}), on a generic function; this test amounts to the commutation of $( \mathcal{D}_0^+ )^4$ with the angular operators and to the reality of $\mathcal{D}_0^+$.
+\end{itemize}
+The limitations are the following. One value of $a$ and of $(\omega,\mm,\lbar)$ only. The radial and angular solutions are local ones, for a separation constant that is not an eigenvalue: the relations tested are those that hold for all the solutions of the differential equations, and nothing is tested about the regular spheroidal harmonics, their normalization and the sign of $\mathfrak{D}$ (Property~\ref{p:teu:TS_angular}), nor about the symmetry (\ref{e:teu:sym_S}),
+so that the statements on the parity of the perturbations, in the comments of Sec.~\ref{s:rec:TS_relation}, are not tested by the script. The comparison of (\ref{e:rec:Weyl_full}) with the literature is limited to the two formulas of \cite{KeidlSFKP10} quoted in Sec.~\ref{s:rec:linear_term}.
