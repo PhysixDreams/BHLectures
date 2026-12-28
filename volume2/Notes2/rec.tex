@@ -17,7 +17,6 @@ Read properly, the computation yields an identity between differential operators
 
 \emph{This introduction is provisional: it will be completed when the chapter is finished. In the present state of the chapter, a section number followed by an asterisk refers to a section that is not yet written, with the number that it will have in the complete chapter:
 Sec.~10.8$^\ast$ (a particle in circular orbit), Sec.~10.9$^\ast$ (geometry of a perturbed horizon), Sec.~10.10$^\ast$ (static tidal fields and Love numbers), Sec.~10.11$^\ast$ (tidal heating) and Sec.~10.12$^\ast$ (the interior under perturbation).
-Section~\ref{s:rec:cures} (sources: the obstruction to the radiation gauges and its cures) is only partly written.
 These numbers should not be confused with that of Sec.~\ref{s:rec:computer} (computer algebra checks), which is the last section of the chapter in its present state and will be renumbered.}
 
 \section{The Teukolsky equations with sources} \label{s:rec:sources}
@@ -4765,7 +4764,7 @@ For the perturbation produced by matter --- the case of interest for the two-bod
 \item \emph{the reconstructed perturbation is incomplete}: the part of the perturbation that $\Psi_0^{(1)}$ and $\Psi_4^{(1)}$ do not see --- the changes of the mass and of the angular momentum (Secs.~\ref{s:rec:Kerr_family} and \ref{s:rec:completeness}) --- must be determined independently on each side of the matter.
 \end{enumerate}
 This section is devoted to these difficulties and to the ways around them. We start with the two facts that underlie the first one: what a Hertz potential that does \emph{not} obey the Teukolsky equation generates (Sec.~\ref{s:rec:off_shell}), and how the trace of the perturbation, which must vanish in a radiation gauge, is forced by the matter along the principal null geodesics that have crossed it (Sec.~\ref{s:rec:shadow}).
-The point particle and its strings are the subject of Sec.~\ref{s:rec:strings}, and the determination of the mass and angular-momentum pieces by conservation laws that of Sec.~\ref{s:rec:charges}. The corrector tensor, which dispenses with the radiation gauge inside the matter, is presented in Sec.~\ref{s:rec:corrector}; the other reconstruction methods (Lorenz gauge, in particular) are the subject of a last subsection (in preparation).
+The point particle and its strings are the subject of Sec.~\ref{s:rec:strings}, and the determination of the mass and angular-momentum pieces by conservation laws that of Sec.~\ref{s:rec:charges}. The corrector tensor, which dispenses with the radiation gauge inside the matter, is presented in Sec.~\ref{s:rec:corrector}; the other reconstruction methods, in particular those that use the Lorenz gauge, are surveyed in Sec.~\ref{s:rec:other}, where the mass perturbation of the Schwarzschild black hole in the Lorenz gauge is worked out.
 
 \subsection{Hertz potentials off shell: the effective source} \label{s:rec:off_shell}
 
@@ -6009,6 +6008,328 @@ According to Ref.~\cite{ToomaZSHPG22}\stated, part of these distributions is can
 whereas the divergence of the half-string solution in the vicinity of the string [cf. (\ref{e:rec:string_plus})] comes from the potential, whose source $\vartheta$ is supported by the string, and which, for a Kerr black hole, is accessible only as a sum over modes. How to turn this into a perturbation that is regular enough near the particle is the subject of that reference.
 \end{remark}
 
+\subsection{Other reconstructions; the Lorenz gauge} \label{s:rec:other}
+
+The cures of the preceding subsections keep the Hertz potential and the radiation gauge, and repair what they miss: the completion (Sec.~\ref{s:rec:charges}) and the corrector (Sec.~\ref{s:rec:corrector}). Other routes have been explored, which we survey here. Most of the statements of this subsection are quoted from the literature\stated;
+what we prove is the content of Lemma~\ref{p:rec:Lorenz_basics} and of Property~\ref{p:rec:Lorenz_mass}, which treats completely the simplest instance of a ``completion piece in the Lorenz gauge'' and gives a proof of a known peculiarity of this gauge: the perturbation that changes the mass and is regular on the horizon does not vanish at infinity.
+
+\paragraph{Why the Lorenz gauge.} The radiation gauges are adapted to the principal null directions of the black hole, not to the matter: a point particle drags a string (Sec.~\ref{s:rec:strings}).
+In the Lorenz gauge (Sec.~\ref{s:lin:Lorenz}), the linearized Einstein equation is the wave equation (\ref{e:lin:Einstein_Lorenz}), and the perturbation of a point particle is singular on the world line only, with the isotropic behaviour illustrated by (\ref{e:rec:h_Lorenz});
+this is the gauge in which the gravitational self-force is formulated (Chap.~\fwdref{s:gsf}{12}). Its drawback is that the ten components of (\ref{e:lin:Einstein_Lorenz}) are coupled: on the Kerr spacetime, no method is known to decouple them or to separate the variables in them \cite{DolanDKW24}\stated. What has been found recently is a way to build their solutions from scalars that obey separable equations.
+Let us first record three elementary facts.
+
+\begin{tlemma}{three facts about the Lorenz gauge}{rec:Lorenz_basics}
+On a Ricci-flat spacetime $(\M,\w{g})$, let $V_\alpha := \nabla^\mu \bar{h}_{\mu\alpha}$ be the divergence (\ref{e:lin:def_V}) of the trace-reversed perturbation.
+\begin{enumerate}
+\item \emph{(trace)} If $\w{h}$ is a solution of $\mathscr{E}\w{h} = 8\pi \w{T}$ in the Lorenz gauge, its trace $h = g^{\mu\nu} h_{\mu\nu}$ obeys the scalar wave equation
+\be \label{e:rec:Lorenz_trace}
+    \Box h = 16\pi \, g^{\mu\nu} T_{\mu\nu} .
+\ee
+\item \emph{(gradients)} For every smooth scalar field $y$,
+\be \label{e:rec:Lorenz_grad}
+    \Box \nabla_\alpha y = \nabla_\alpha \Box y .
+\ee
+Consequently, if the divergence of a perturbation $\w{h}$ is a gradient, $V_\alpha = \nabla_\alpha \mathfrak{s}$, then, for every solution $y$ of $\Box y = \mathfrak{s}$, the perturbation $\w{h} - 2 \, \w{\nabla}\w{\nabla} y$, which is deduced from $\w{h}$ by the gauge transformation of vector $- \vw{\nabla} y$, is in the Lorenz gauge; its trace is $h - 2 \, \mathfrak{s}$.
+\item \emph{(scaling)} For every constant $c$, $\w{h} = c \, \w{g}$ is a solution of the linearized Einstein equation in vacuum, in the Lorenz gauge. On the Kerr spacetime, in Boyer-Lindquist coordinates,
+\be \label{e:rec:scaling_Kerr}
+    \encadre{ 2 \, \w{g} = m \, \der{\w{g}}{m} + a \, \der{\w{g}}{a} + \Lie{N}\w{g} , \qquad \w{N} := t \, \wpar_t + r \, \wpar_r } ,
+\ee
+so that the charges of $\w{h} = 2 \, \w{g}$ are $Q_{\wpar_t} = m$ and $- Q_{\wpar_\ph} = 2am = 2J$.
+\end{enumerate}
+\end{tlemma}
+\begin{proof}
+\emph{1.} The contraction of (\ref{e:lin:Einstein_Lorenz}) with $g^{\alpha\beta}$ is $\Box \bar{h} + 2 R_{\mu\nu} \bar{h}^{\mu\nu} = - 16\pi \, g^{\alpha\beta} T_{\alpha\beta}$, where $\bar{h} = g^{\alpha\beta} \bar{h}_{\alpha\beta} = h - 2h = - h$ by (\ref{e:lin:def_hbar}), and $R_{\mu\nu} = 0$.
+
+\emph{2.} Since $\nabla_\mu \nabla_\alpha y = \nabla_\alpha \nabla_\mu y$, $\Box \nabla_\alpha y = \nabla^\mu \nabla_\alpha \nabla_\mu y$. By the Ricci identity \IEq{e:bas:Ricci_ident}, for any vector field $\w{w}$, $\nabla_\mu \nabla_\alpha w^\mu - \nabla_\alpha \nabla_\mu w^\mu = R^\mu_{\ \, \sigma\mu\alpha} \, w^\sigma = R_{\sigma\alpha} \, w^\sigma$, which vanishes here.
+With $w^\mu = \nabla^\mu y$, this gives (\ref{e:rec:Lorenz_grad}). By (\ref{e:lin:gauge_V}) with $R_{\alpha\mu} = 0$, the gauge transformation of vector $\xi_\alpha = - \nabla_\alpha y$ changes $V_\alpha$ into $V_\alpha - \Box \nabla_\alpha y = \nabla_\alpha ( \mathfrak{s} - \Box y ) = 0$, and it changes $\w{h}$ into $\w{h} + \Lie{\xi}\w{g}$ with $( \Lie{\xi}\w{g} )_{\alpha\beta} = \nabla_\alpha \xi_\beta + \nabla_\beta \xi_\alpha = - 2 \nabla_\alpha \nabla_\beta y$, of trace $- 2 \Box y = - 2 \, \mathfrak{s}$.
+
+\emph{3.} The Christoffel symbols, hence the Ricci tensor and the product of the Ricci scalar by the metric, are the same for $\w{g}$ and for $( 1 + \eps c ) \, \w{g}$: the Einstein tensor of $( 1 + \eps c ) \, \w{g}$ vanishes for all $\eps$, and its derivative at $\eps = 0$, which is $\mathscr{E} ( c \, \w{g} )$, vanishes.
+For $\w{h} = c \, \w{g}$, $\bar{\w{h}} = c \, \w{g} - 2c \, \w{g} = - c \, \w{g}$, whose divergence vanishes. Next, the components of the Kerr metric in Boyer-Lindquist coordinates, $g_{\mu\nu}(m,a;t,r,\th,\ph)$, are such that
+$g_{\mu\nu}( \lambda m, \lambda a; \lambda t, \lambda r, \th, \ph ) \, \dd x'^\mu \, \dd x'^\nu = \lambda^2 \, g_{\mu\nu}( m, a; t, r, \th, \ph ) \, \dd x^\mu \, \dd x^\nu$ for $x' = ( \lambda t, \lambda r, \th, \ph )$ and every $\lambda > 0$:
+indeed, $\rho^2$ and $\Delta$ are multiplied by $\lambda^2$, $2mr/\rho^2$ is unchanged, the coefficients of $\dd t^2$, $\dd r^2$ and $\dd t \, \dd\ph$ in \IEq{e:ker:metric_BL} are multiplied respectively by $1$, $1$ and $\lambda$, those of $\dd\th^2$ and $\dd\ph^2$ by $\lambda^2$, while $\dd t' = \lambda \, \dd t$ and $\dd r' = \lambda \, \dd r$.
+In other words, $\Phi_\lambda^* \, \w{g}_{(\lambda m,\lambda a)} = \lambda^2 \, \w{g}_{(m,a)}$, where $\Phi_\lambda$ is the map $x\mapsto x'$. The derivative with respect to $\lambda$ at $\lambda = 1$ is (\ref{e:rec:scaling_Kerr}), $\w{N}$ being the generator of the family $( \Phi_\lambda )$.
+The charges follow from Property~\ref{p:rec:charges_Kerr} with $\delta m = m$ and $\delta a = a$: $Q_{\wpar_t} = m$ and $- Q_{\wpar_\ph} = a m + m a$.
+\end{proof}
+
+Point~1 shows that, in the Lorenz gauge, the trace is a degree of freedom of its own, which obeys the equation of a massless scalar field; in vacuum, it does not vanish in general, in contrast with the radiation gauges. Point~3 is the infinitesimal form of the fact that the Kerr metrics of parameters $(m,a)$ and $(\lambda m,\lambda a)$ are homothetic.
+
+\paragraph{The mass perturbation of the Schwarzschild black hole in the Lorenz gauge.} The completion pieces of Sec.~\ref{s:rec:charges} are defined up to gauge; in which form do they appear in the Lorenz gauge? For $a = 0$, the question can be answered completely.
+Let $\w{h}^0 := \partial\w{g}/\partial m = ( 2/r ) \, [ \dd t^2 + f^{-2} \, \dd r^2 ]$ be the derivative (\ref{e:psc:monopole}) of the Schwarzschild metric at fixed Schwarzschild-Droste coordinates, with $f = 1 - 2m/r$, and let $(v,r,\th,\ph)$ be the ingoing Eddington-Finkelstein coordinates, $v = t + r_*$, i.e. $\dd t = \dd v - f^{-1} \dd r$ [\IEq{e:sch:dt_dv_NIEF}], which are regular across the future event horizon $\Hor$ (\ISec{s:sch:EF_coord}).
+
+\begin{tprop}{the mass perturbation of the Schwarzschild black hole in the Lorenz gauge}{rec:Lorenz_mass}
+On the Schwarzschild spacetime, let $\mathscr{R} := I\times(r_a,r_b)\times\SS^2$ in Schwarzschild-Droste coordinates, where $I$ is an open interval and $2m\leq r_a < r_b\leq +\infty$.
+\begin{enumerate}
+\item The perturbation $\w{h}^0$ is traceless, and its divergence is a gradient:
+\be \label{e:rec:Lorenz_V_mass}
+    \encadre{ \w{V}\lld\w{h}^0\rld = \w{\nabla}\mathfrak{s} , \qquad \mathfrak{s} := \frac{1}{m} \, \ln\left( 1 - \frac{2m}{r} \right) } , \qquad\mbox{i.e.}\quad \w{V}\lld\w{h}^0\rld = \frac{2}{r^2 f} \; \dd r .
+\ee
+\item For all constants $\delta m$, $\alpha$, $c_1$, $c_2$ and $b_1$, the tensor field
+\be \label{e:rec:Lorenz_family}
+    \encadre{ \begin{array}{l}
+    \displaystyle \w{h} = \delta m \; \w{h}^0 + \alpha \, \Lie{t\partial_t}\w{g} + \Lie{\mathsf{P}\partial_r}\w{g} + \frac{b_1}{r^2 f} \left( \dd t\otimes\dd r + \dd r\otimes\dd t \right) , \\[2.5ex]
+    \displaystyle \mathsf{P}(r) := ( \delta m - \alpha m ) \, \mathsf{P}_0(r) + c_1 \, r + \frac{c_2}{r^2} ,
+    \end{array} }
+\ee
+where
+\be \label{e:rec:Lorenz_P0}
+    \mathsf{P}_0(r) := - \frac{1}{3m} \left[ \left( r - \frac{8m^3}{r^2} \right) \ln f - m - \frac{4m^2}{r} - \frac{8m^3}{r^2} \, \ln\frac{r}{2m} \right] ,
+\ee
+is a static, spherically symmetric solution of the linearized Einstein equation in vacuum, in the Lorenz gauge, of charge $Q_{\wpar_t} = \delta m$. Its non-vanishing components are
+\be \label{e:rec:Lorenz_comp}
+    \begin{array}{l}
+    \displaystyle h_{tt} = \frac{2 \, \delta m}{r} - 2\alpha f - \mathsf{P} f' , \qquad h_{tr} = \frac{b_1}{r^2 f} , \\[2.5ex]
+    \displaystyle h_{rr} = \frac{2 \, \delta m}{r f^2} - \frac{\mathsf{P} f'}{f^2} + \frac{2 \mathsf{P}'}{f} , \qquad h_{AB} = 2 r \, \mathsf{P} \, q_{AB} ,
+    \end{array}
+\ee
+where $f' = 2m/r^2$ and $\w{q}$ is the metric of the unit sphere. Conversely, every smooth solution of the linearized Einstein equation in vacuum on $\mathscr{R}$ that is static ($\Lie{\partial_t}\w{h} = 0$), spherically symmetric and in the Lorenz gauge is of this form.
+\item \emph{(infinity)} If $r_b = +\infty$, then, for $r\to+\infty$, $h_{tt}\to - 2\alpha$, $h_{rr}\to 2 c_1$ and $h_{AB}/r^2\to 2 c_1 \, q_{AB}$.
+\item \emph{(horizon)} Let $r_a = 2m$ and let $I$ be unbounded above, so that the future horizon $\Hor$ lies in the closure of $\mathscr{R}$. The following statements are equivalent:
+(i) the component $h_{vr}$ of $\w{h}$ in the coordinates $(v,r,\th,\ph)$ is bounded for $r\to 2m$;
+(ii) the constants obey
+\be \label{e:rec:Lorenz_alpha}
+    \encadre{ \alpha = \frac{\delta m}{m} } \qquad\mbox{and}\qquad c_2 = 8 m^2 \, \delta m - 8 m^3 c_1 - 2 m \, b_1 ;
+\ee
+(iii) $\w{h}$ extends to a smooth tensor field across $\Hor$. In particular, (ii) holds as soon as $\w{h}$ extends continuously to $\Hor$.
+\item Consequently, for $I$ unbounded above, $r_a = 2m$ and $r_b = +\infty$, \emph{a static, spherically symmetric perturbation in the Lorenz gauge that changes the mass of the black hole ($\delta m\neq 0$) and is continuous on the future horizon does not vanish at infinity}: $h_{tt}\to - 2 \, \delta m/m$.
+An example is $\delta m \; \w{h}^{\rm L}_M$, where $\w{h}^{\rm L}_M$ is the member $\delta m = 1$, $\alpha = 1/m$, $c_1 = b_1 = 0$, $c_2 = 8m^2$ of the family, i.e. $\mathsf{P} = 8m^2/r^2$:
+\be \label{e:rec:Lorenz_mass}
+    \encadre{ \begin{array}{l}
+    \displaystyle \w{h}^{\rm L}_M = \left( - \frac{2}{m} + \frac{6}{r} - \frac{16 m^3}{r^4} \right) \dd v^2 + 2 \left( \frac{2}{m} - \frac{2}{r} - \frac{4m}{r^2} - \frac{8m^2}{r^3} \right) \dd v \, \dd r \\[2.5ex]
+    \displaystyle \phantom{\w{h}^{\rm L}_M = } + \left( - \frac{2}{m} + \frac{8m}{r^2} \right) \dd r^2 + \frac{16 m^2}{r} \; \w{q}
+    \end{array} }
+\ee
+in the ingoing Eddington-Finkelstein coordinates.
+\end{enumerate}
+\end{tprop}
+\begin{proof}
+\emph{1.} With $g^{tt} = - 1/f$ and $g^{rr} = f$, the trace of $\w{h}^0$ is $- ( 2/r )/f + f \, ( 2/r )/f^2 = 0$, so that $\bar{\w{h}}^0 = \w{h}^0$. For a symmetric tensor, $\nabla^\mu h_{\mu\lambda} = ( -g )^{-1/2} \, \partial_\mu ( \sqrt{-g} \, h^\mu_{\ \, \lambda} ) - \frac{1}{2} h^{\mu\nu} \, \partial_\lambda g_{\mu\nu}$, with $\sqrt{-g} = r^2 \sin\th$.
+Here $( h^0 )^t_{\ \, t} = - 2/( rf )$, $( h^0 )^r_{\ \, r} = 2/( rf )$, $( h^0 )^{tt} = 2/( r f^2 )$ and $( h^0 )^{rr} = 2/r$; all the components are independent of $t$, so that only the component along $\dd r$ of the divergence does not vanish:
+\[
+    V_r = \frac{1}{r^2} \, \der{}{r} \left( \frac{2r}{f} \right) - \frac{1}{2} \left[ \frac{2}{r f^2} \, ( - f' ) + \frac{2}{r} \left( - \frac{f'}{f^2} \right) \right] = \frac{2}{r^2 f} - \frac{2 f'}{r f^2} + \frac{2 f'}{r f^2} = \frac{2}{r^2 f} ,
+\]
+and $\D\mathfrak{s}/\D r = f'/( m f ) = 2/( r^2 f )$.
+
+\emph{2, direct part.} The tensor $\w{h}^0$ is a solution in vacuum (derivative of a family of solutions of the Einstein equation), and the three other terms of (\ref{e:rec:Lorenz_family}) are pure gauge, the last one being $b_1 \, \Lie{\xi}\w{g}$ with $\w{\xi} = ( r - 2m )^{-1} \, \wpar_t$, as we shall see.
+For a vector field $\w{\xi}$, $( \Lie{\xi}\w{g} )_{\lambda\nu} = \xi^\mu \partial_\mu g_{\lambda\nu} + g_{\mu\nu} \, \partial_\lambda \xi^\mu + g_{\lambda\mu} \, \partial_\nu \xi^\mu$. Hence
+\be \label{e:rec:Lorenz_Lie}
+    \begin{array}{l}
+    \displaystyle \Lie{t\partial_t}\w{g} = 2 g_{tt} \, \dd t^2 = - 2 f \, \dd t^2 , \qquad
+    \Lie{\mathsf{P}\partial_r}\w{g} = - \mathsf{P} f' \, \dd t^2 + \left( \frac{2 \mathsf{P}'}{f} - \frac{\mathsf{P} f'}{f^2} \right) \dd r^2 + 2 r \, \mathsf{P} \; \w{q} , \\[2.5ex]
+    \displaystyle \Lie{\mathsf{b}\partial_t}\w{g} = - f \, \mathsf{b}' \left( \dd t\otimes\dd r + \dd r\otimes\dd t \right)
+    \end{array}
+\ee
+for functions $\mathsf{P}(r)$ and $\mathsf{b}(r)$; for $\mathsf{b} = 1/( r - 2m )$, $- f \, \mathsf{b}' = f/( r - 2m )^2 = 1/( r^2 f )$. This gives the components (\ref{e:rec:Lorenz_comp}); they do not depend on $t$, and the tensor is invariant under the rotations.
+The divergences are computed with (\ref{e:lin:gauge_V}), which reads $\w{V}\lld\Lie{\xi}\w{g}\rld = \Box\w{\xi}$ on a Ricci-flat background.
+\begin{itemize}
+\item \emph{The term in $t \, \wpar_t$.} By (\ref{e:rec:scaling_Kerr}) for $a = 0$, $2 \, \w{g} = m \, \w{h}^0 + \Lie{t\partial_t}\w{g} + \Lie{r\partial_r}\w{g}$. The divergence of $2 \, \w{g}$ vanishes (Lemma~\ref{p:rec:Lorenz_basics}), and so does that of $\Lie{r\partial_r}\w{g}$, by the next item. Hence $\w{V}\lld\Lie{t\partial_t}\w{g}\rld = - m \, \w{V}\lld\w{h}^0\rld$.
+\item \emph{The term in $\mathsf{P} \, \wpar_r$.} Let $\w{k} := \Lie{\mathsf{P}\partial_r}\w{g}$. Its trace is $\mathsf{P} f'/f + 2 \mathsf{P}' - \mathsf{P} f'/f + 4 \mathsf{P}/r = 2 \mathsf{P}' + 4 \mathsf{P}/r$, so that
+$\bar{k}_{tt} = - \mathsf{P} f' + f ( \mathsf{P}' + 2\mathsf{P}/r )$, $\bar{k}_{rr} = \mathsf{P}'/f - \mathsf{P} f'/f^2 - 2\mathsf{P}/( rf )$ and $\bar{k}_{AB} = - r^2 \mathsf{P}' \, q_{AB}$. Only the component $r$ of the divergence does not vanish, and, with $\bar{k}^r_{\ \, r} = f \, \bar{k}_{rr}$,
+\[
+    V_r = \frac{1}{r^2} \, \der{}{r} \left( r^2 \, \bar{k}^r_{\ \, r} \right) + \frac{f'}{2} \left( \frac{\bar{k}_{tt}}{f^2} + \bar{k}_{rr} \right) - \frac{1}{2} \, \bar{k}^{AB} \, \partial_r ( r^2 q_{AB} ) ,
+\]
+where $\bar{k}^r_{\ \, r} = \mathsf{P}' - \mathsf{P} f'/f - 2\mathsf{P}/r$, $\bar{k}_{tt}/f^2 + \bar{k}_{rr} = 2\mathsf{P}'/f - 2\mathsf{P} f'/f^2$ and $- \frac{1}{2} \bar{k}^{AB} \, \partial_r ( r^2 q_{AB} ) = 2\mathsf{P}'/r$. Expanding,
+\[
+    \begin{array}{ll}
+    V_r & \displaystyle = \mathsf{P}'' - \frac{\mathsf{P}' f'}{f} - \frac{\mathsf{P} f''}{f} + \frac{\mathsf{P} f'^2}{f^2} - \frac{2 \mathsf{P}}{r^2} - \frac{2 \mathsf{P} f'}{r f} + \frac{\mathsf{P}' f'}{f} - \frac{\mathsf{P} f'^2}{f^2} + \frac{2 \mathsf{P}'}{r} \\[2.5ex]
+        & \displaystyle = \mathsf{P}'' + \frac{2 \mathsf{P}'}{r} - \frac{2 \mathsf{P}}{r^2} - \frac{\mathsf{P}}{f} \left( f'' + \frac{2 f'}{r} \right) ,
+    \end{array}
+\]
+and $f'' + 2f'/r = - 4m/r^3 + 4m/r^3 = 0$. Thus
+\be \label{e:rec:Lorenz_V_P}
+    \w{V}\lld\Lie{\mathsf{P}\partial_r}\w{g}\rld = \left( \mathsf{P}'' + \frac{2 \mathsf{P}'}{r} - \frac{2 \mathsf{P}}{r^2} \right) \dd r = \der{}{r} \left[ \frac{1}{r^2} \, \der{}{r} \left( r^2 \, \mathsf{P} \right) \right] \dd r ,
+\ee
+which vanishes for $\mathsf{P} = r$ and for $\mathsf{P} = 1/r^2$.
+\item \emph{The term in $\mathsf{b} \, \wpar_t$.} The tensor $\w{k} := \Lie{\mathsf{b}\partial_t}\w{g}$ is traceless and has the only components $k_{tr} = k_{rt} = - f \mathsf{b}'$. Only the component $t$ of its divergence does not vanish: $V_t = r^{-2} \, \partial_r ( r^2 \, k^r_{\ \, t} ) = - r^{-2} \, ( r^2 f^2 \, \mathsf{b}' )'$. It vanishes iff $r^2 f^2 \, \mathsf{b}' = ( r - 2m )^2 \, \mathsf{b}'$ is a constant, say $- b_1$, i.e. iff $\mathsf{b} = b_0 + b_1/( r - 2m )$; then $- f \mathsf{b}' = b_1/( r^2 f )$, and the constant $b_0$ multiplies the Killing vector $\wpar_t$.
+\end{itemize}
+Altogether, for the tensor (\ref{e:rec:Lorenz_family}), $\w{V} = ( \delta m - \alpha m ) \, \w{V}\lld\w{h}^0\rld + \w{V}\lld\Lie{\mathsf{P}\partial_r}\w{g}\rld$, which vanishes iff $[ r^{-2} ( r^2 \mathsf{P} )' ]' = - ( \delta m - \alpha m ) \, \mathfrak{s}'$.
+For $\delta m - \alpha m = 1$, a solution is obtained with $r^{-2} ( r^2 \mathsf{P} )' = - \mathfrak{s}$, i.e. $( r^2 \mathsf{P} )' = - ( r^2/m ) \ln f$. Integrating by parts, with $f'/f = 2m/[ r ( r - 2m ) ]$ and $r^2/( r - 2m ) = r + 2m + 4m^2/( r - 2m )$,
+\[
+    \int r^2 \ln f \; \D r = \frac{r^3}{3} \, \ln f - \frac{2m}{3} \int \frac{r^2}{r - 2m} \, \D r = \frac{r^3}{3} \, \ln f - \frac{2m}{3} \left[ \frac{r^2}{2} + 2 m r + 4 m^2 \ln( r - 2m ) \right] ,
+\]
+and $\ln( r - 2m ) = \ln f + \ln( r/2m ) + \ln( 2m )$. Dividing by $- m r^2$ and dropping the term in $1/r^2$ with a constant coefficient, we get the function $\mathsf{P}_0$ of (\ref{e:rec:Lorenz_P0}). The general solution is $( \delta m - \alpha m ) \, \mathsf{P}_0 + c_1 r + c_2/r^2$.
+Finally, the charge is $\delta m$ by Property~\ref{p:rec:charges_Kerr} for $a = 0$, the vector fields $t \, \wpar_t$, $\mathsf{P} \, \wpar_r$ and $( r - 2m )^{-1} \, \wpar_t$ being smooth on $\mathscr{R}$.
+
+\emph{2, converse.} Let $\w{h}$ be a smooth static, spherically symmetric solution in vacuum on $\mathscr{R}$. It has only the multipole $\ell = 0$; by Property~\ref{p:psc:monopole}, $\w{h} = \delta m \; \w{h}^0 + \Lie{\xi}\w{g}$ for a constant $\delta m$ and a vector field $\w{\xi}$, which is smooth on $\mathscr{R}$ (in the proof of that property, its components are obtained from those of $\w{h}$ by algebraic operations and by integrations with respect to $r$ and to $t$ from a fixed radius and a fixed time). The tensor $\Lie{\xi}\w{g} = \w{h} - \delta m \; \w{h}^0$ is static and spherically symmetric.
+
+\emph{(a) Killing vectors on $\mathscr{R}$.} Let $\w{K}$ be a Killing vector of $\w{g}$ on $\mathscr{R}$. It preserves the Kretschmann scalar $48 m^2/r^6$ (Chap.~\ref{s:npf}), hence $K^r = 0$.
+The components $(r,t)$, $(r,A)$, $(t,t)$ and $(t,A)$ of $\Lie{K}\w{g} = 0$ are then $- f \, \partial_r K^t = 0$, $r^2 q_{AB} \, \partial_r K^B = 0$, $- 2f \, \partial_t K^t = 0$ and $- f \, \partial_A K^t + r^2 q_{AB} \, \partial_t K^B = 0$.
+By the first three, $K^t$ and $K^A$ do not depend on $r$ and $K^t$ does not depend on $t$; in the fourth one, the two terms have different dependences on $r$ ($f$ and $r^2$ are not proportional), so that $\partial_A K^t = 0$ and $\partial_t K^B = 0$.
+The components $(A,B)$ then state that $K^A \partial_A$ is a Killing vector of the unit sphere. Thus $\w{K}$ is a linear combination, with constant coefficients, of $\wpar_t$ and of the three generators $\w{J}_1$, $\w{J}_2$, $\w{J}_3$ of the rotations.
+Let $\mathfrak{k}$ be the Lie algebra that they span: $[ \wpar_t, \w{J}_i ] = 0$, and the $\w{J}_i$ obey the commutation relations of $\mathfrak{so}(3)$.
+
+\emph{(b) Form of the gauge vector.} For $\w{K}\in\mathfrak{k}$, $\Lie{[K,\xi]}\w{g} = \Lie{K} \Lie{\xi}\w{g} - \Lie{\xi} \Lie{K}\w{g} = \Lie{K} ( \w{h} - \delta m \; \w{h}^0 ) = 0$: the vector field $[ \w{K}, \w{\xi} ]$ is a Killing vector on $\mathscr{R}$, hence belongs to $\mathfrak{k}$.
+The map $\mathsf{d} : \w{K}\mapsto[ \w{\xi}, \w{K} ]$ is thus a derivation of the Lie algebra $\mathfrak{k}$ (Jacobi identity).
+Applying $\mathsf{d}$ to $[ \wpar_t, \w{J}_i ] = 0$ gives $[ \mathsf{d}\wpar_t, \w{J}_i ] + [ \wpar_t, \mathsf{d}\w{J}_i ] = [ \mathsf{d}\wpar_t, \w{J}_i ] = 0$, since $\wpar_t$ commutes with $\mathfrak{k}$: $\mathsf{d}\wpar_t$ commutes with the three $\w{J}_i$, hence is proportional to $\wpar_t$. Let $\mathsf{d}\wpar_t = - \alpha \, \wpar_t$.
+Each $\w{J}_k$ is a commutator of two others, and the commutator of two elements of $\mathfrak{k}$ has no component along $\wpar_t$; applying $\mathsf{d}$ to $[ \w{J}_i, \w{J}_j ] = \pm\w{J}_k$, we see that $\mathsf{d}\w{J}_k$ has no component along $\wpar_t$.
+Therefore $\mathsf{d}$ induces a derivation of $\mathfrak{so}(3)$, and every derivation of $\mathfrak{so}(3)$ is inner (the derivations of $\mathbb{R}^3$ equipped with the vector product are the antisymmetric endomorphisms, i.e. the maps $\w{u}\mapsto\w{\omega}\times\w{u}$): there is a combination $\w{J}_0$ of the $\w{J}_i$ such that $[ \w{\xi}, \w{J}_i ] = [ \w{J}_0, \w{J}_i ]$ for $i = 1, 2, 3$.
+The vector field $\w{\xi}' := \w{\xi} - \w{J}_0$ generates the same gauge transformation as $\w{\xi}$, commutes with the $\w{J}_i$ and obeys $[ \wpar_t, \w{\xi}' ] = \alpha \, \wpar_t$.
+A vector field that is invariant under the rotations has no angular component (at each point, this component is invariant under the rotations about that point) and its components $\xi'^t$, $\xi'^r$ depend on $(t,r)$ only; the last relation gives $\partial_t \xi'^t = \alpha$ and $\partial_t \xi'^r = 0$. Hence
+\[
+    \w{\xi}' = \left[ \alpha \, t + \mathsf{b}(r) \right] \wpar_t + \mathsf{P}(r) \, \wpar_r .
+\]
+\emph{(c) Lorenz gauge.} By the computations of the direct part,
+\[
+    \w{V}\lld\w{h}\rld = \left\{ ( \delta m - \alpha m ) \, \mathfrak{s}' + \left[ r^{-2} ( r^2 \mathsf{P} )' \right] ' \right\} \dd r - r^{-2} \left( r^2 f^2 \, \mathsf{b}' \right) ' \, \dd t .
+\]
+It vanishes iff $\mathsf{P}$ is the function of (\ref{e:rec:Lorenz_family}) for some constants $c_1$, $c_2$ and $\mathsf{b}' = - b_1/( r - 2m )^2$ for some constant $b_1$, which gives $- f \mathsf{b}' = b_1/( r^2 f )$: $\w{h}$ is of the form (\ref{e:rec:Lorenz_family}).
+
+\emph{3.} For $r\to+\infty$, $\ln f = - 2m/r - 2m^2/r^2 + O(r^{-3})$, so that the bracket of (\ref{e:rec:Lorenz_P0}) is $- 3m - 6m^2/r + O(r^{-2} \ln r)$ and $\mathsf{P}_0 = 1 + 2m/r + O(r^{-2} \ln r)$, $\mathsf{P}_0' = O(r^{-2})$ (the expansion can be differentiated).
+Hence $\mathsf{P} = c_1 r + O(1)$, $\mathsf{P}' = c_1 + O(r^{-2})$, and (\ref{e:rec:Lorenz_comp}) gives $h_{tt} = - 2\alpha + O(1/r)$, $h_{rr} = 2 c_1 + O(1/r)$ and $h_{AB} = [ 2 c_1 r^2 + O(r) ] \, q_{AB}$.
+
+\emph{4.} With $\dd t = \dd v - f^{-1} \dd r$, the components of $\w{h}$ in the coordinates $(v,r,\th,\ph)$ are $h_{AB}$, which is unchanged, and
+\be \label{e:rec:Lorenz_EF}
+    h_{vv} = h_{tt} , \qquad h_{vr} = - \frac{h_{tt}}{f} + h_{tr} , \qquad h_{rr}^{\rm EF} = h_{rr} + \frac{h_{tt}}{f^2} - \frac{2 h_{tr}}{f} .
+\ee
+Let $\mathsf{N} := 2 \, \delta m/r - \mathsf{P} f' - b_1/r^2$. By (\ref{e:rec:Lorenz_comp}), for all values of the constants,
+\be \label{e:rec:Lorenz_hvr}
+    h_{vv} = \mathsf{N} + \frac{b_1}{r^2} - 2\alpha f , \qquad h_{vr} = - \frac{\mathsf{N}}{f} + 2\alpha , \qquad h_{rr}^{\rm EF} = \frac{2 \mathsf{N}}{f^2} + \frac{2 ( \mathsf{P}' - \alpha )}{f} .
+\ee
+\emph{(i) $\Rightarrow$ (ii).} Let $\beta := \delta m - \alpha m$, and let us isolate the logarithm of $f$ in (\ref{e:rec:Lorenz_P0}): $\mathsf{P}_0 = - ( 3m )^{-1} ( r - 8m^3/r^2 ) \ln f + \mathsf{P}_0^{\rm reg}$, where $\mathsf{P}_0^{\rm reg} := ( 3m )^{-1} [ m + 4m^2/r + ( 8m^3/r^2 ) \ln( r/2m ) ]$ is smooth at $r = 2m$.
+Since $( r - 8m^3/r^2 ) \, f' = 2m \, ( r^3 - 8m^3 )/r^4 = 2m \, f \, ( r^2 + 2mr + 4m^2 )/r^3$,
+\[
+    \mathsf{N} = \mathsf{N}^{\rm reg} + \frac{2\beta}{3} \; f \; \frac{r^2 + 2mr + 4m^2}{r^3} \, \ln f , \qquad \mathsf{N}^{\rm reg} := \frac{2 \, \delta m}{r} - \left( \beta \, \mathsf{P}_0^{\rm reg} + c_1 r + \frac{c_2}{r^2} \right) f' - \frac{b_1}{r^2} ,
+\]
+where $\mathsf{N}^{\rm reg}$ is smooth at $r = 2m$, and
+\[
+    h_{vr} = - \frac{\mathsf{N}^{\rm reg}}{f} - \frac{2\beta}{3} \; \frac{r^2 + 2mr + 4m^2}{r^3} \, \ln f + 2\alpha .
+\]
+At $r = 2m$, the coefficient of $\ln f$ is $- \beta/m$. If $\mathsf{N}^{\rm reg}(2m)\neq 0$, the first term is equivalent to $- 2m \, \mathsf{N}^{\rm reg}(2m)/( r - 2m )$, which dominates the logarithm: $h_{vr}$ is unbounded.
+If $\mathsf{N}^{\rm reg}(2m) = 0$, the first term is bounded and $h_{vr} = - ( \beta/m ) \ln f + O(1)$, which is bounded only if $\beta = 0$. Hence, if $h_{vr}$ is bounded, $\alpha = \delta m/m$; then $\mathsf{P} = c_1 r + c_2/r^2$, $\mathsf{N}^{\rm reg} = \mathsf{N}$,
+and $\mathsf{N}(2m) = \delta m/m - \mathsf{P}(2m)/( 2m ) - b_1/( 4m^2 ) = 0$ reads $2m \, c_1 + c_2/( 4m^2 ) = 2 \, \delta m - b_1/( 2m )$: this is the value of $c_2$ in (\ref{e:rec:Lorenz_alpha}).
+
+\emph{(ii) $\Rightarrow$ (iii).} Now $\mathsf{P} = c_1 r + c_2/r^2$ and $\mathsf{N}$ are rational functions with poles at $r = 0$ only, and $\mathsf{N}(2m) = 0$: $\mathsf{N} = ( r - 2m ) \, \mathsf{n}$, where $\mathsf{n}$ is a rational function with poles at $r = 0$ only.
+In (\ref{e:rec:Lorenz_hvr}), $h_{vv}$ is smooth at $r = 2m$ and so is $h_{vr} = - r \, \mathsf{n} + 2\alpha$. Moreover, $r^2 \mathsf{N} = 2 \, \delta m \, r - 2m \, \mathsf{P} - b_1$ gives $( r^2 \mathsf{N} )' = 2 \, \delta m - 2m \, \mathsf{P}' = - 2m \, ( \mathsf{P}' - \alpha )$, so that, with $f = ( r - 2m )/r$,
+\[
+    h_{rr}^{\rm EF} = \frac{2 r^2 \, \mathsf{n}}{r - 2m} - \frac{r}{m} \; \frac{( r - 2m ) ( r^2 \mathsf{n} )' + r^2 \, \mathsf{n}}{r - 2m} = - \frac{r^2 \, \mathsf{n}}{m} - \frac{r}{m} \left( r^2 \mathsf{n} \right)' = - \frac{1}{m} \left( r^3 \, \mathsf{n} \right)' ,
+\]
+which is smooth at $r = 2m$ as well. Thus $\w{h} = h_{vv} \, \dd v^2 + 2 h_{vr} \, \dd v \, \dd r + h_{rr}^{\rm EF} \, \dd r^2 + 2r \, \mathsf{P} \; \w{q}$, with coefficients that are smooth functions of $r > 0$: it extends smoothly across $\Hor$.
+
+\emph{(iii) $\Rightarrow$ (i)} is clear, and (i) holds as soon as $\w{h}$ extends continuously to $\Hor$.
+
+\emph{5.} The first statement follows from points~3 and~4. For $\mathsf{P} = 8m^2/r^2$, $\delta m = 1$, $\alpha = 1/m$ and $b_1 = 0$: $\mathsf{N} = 2/r - 16 m^3/r^4 = 2 \, ( r - 2m ) ( r^2 + 2mr + 4m^2 )/r^4$, i.e. $\mathsf{n} = 2 \, ( r^2 + 2mr + 4m^2 )/r^4$;
+$h_{vv} = \mathsf{N} - 2f/m = - 2/m + 6/r - 16 m^3/r^4$, $h_{vr} = 2/m - 2 \, ( r^2 + 2mr + 4m^2 )/r^3$, $h_{rr}^{\rm EF} = - ( 2/m ) \, ( r + 2m + 4m^2/r )' = - 2/m + 8m/r^2$ and $h_{AB} = ( 16 m^2/r ) \, q_{AB}$: this is (\ref{e:rec:Lorenz_mass}).
+\end{proof}
+
+This property calls for several comments.
+\begin{itemize}
+\item \emph{The constant at infinity.} For the perturbation $\eps \, \delta m \; \w{h}^{\rm L}_M$, $g_{tt} + \eps \, h_{tt}\to - ( 1 + 2\eps \, \delta m/m )$: the Killing time $t$ of the background is not the proper time of the static observers at infinity of the perturbed spacetime, but $( 1 - \eps \, \delta m/m )$ times it.
+The simplest regular member of the family makes this plain: for $\alpha = 1/m$, $c_1 = 1/m$, $c_2 = b_1 = 0$, (\ref{e:rec:scaling_Kerr}) gives $\w{h} = ( 2/m ) \, \w{g}$, the infinitesimal homothety, which changes the mass by rescaling all the lengths and all the times.
+The constant cannot be removed by a gauge transformation that keeps the perturbation static, spherically symmetric, in the Lorenz gauge and continuous on the horizon: this is the content of point~4.
+This peculiarity of the Lorenz gauge is well known: it appears in the monopole solution of Detweiler and Poisson \cite{DetweP04}, written explicitly by Barack and Lousto \cite{BaracL05} (see Example~\ref{x:rec:Lorenz_particle}), and it is discussed in Refs.~\cite{SagoBD08,AkcayWB13,DolanDKW24};
+the closest antecedent of point~4 is the appendix of Ref.~\cite{DetweP04}, where the singularity on the horizon of the pure gauge monopole with $\alpha\neq 0$ is pointed out\stated.
+The transformation of vector $- \alpha \, t \, \wpar_t$, which removes it, does not preserve the Lorenz gauge [$\Box ( t \, \wpar_t )\neq 0$] and is singular on the horizon: $\Lie{t\partial_t}\w{g} = - 2f \, \dd t^2 = - 2f \, \dd v^2 + 4 \, \dd v \, \dd r - ( 2/f ) \, \dd r^2$.
+\item \emph{Counting.} The even part (under $t\mapsto - t$) of the family depends on the four constants $\delta m$, $\alpha$, $c_1$, $c_2$: the space of the static monopole solutions of the homogeneous Lorenz-gauge equations that are even under this reflection is of dimension four, in agreement with Ref.~\cite{AkcayWB13}\stated; the term in $b_1$ adds a fifth dimension. One of them carries the mass; the three others are pure gauge (among them $\Lie{t\partial_t}\w{g} - m \, \Lie{\mathsf{P}_0\partial_r}\w{g}$, which is singular on the horizon and does not vanish at infinity).
+\item \emph{The logarithm.} For $\alpha\neq\delta m/m$ --- in particular for $\alpha = 0$ and $\delta m\neq 0$, i.e. when $h_{tt}$ is required to vanish at infinity ---, the perturbation contains $\mathsf{P}_0$ and is singular on the horizon:
+by the proof of point~4, $h_{vr}$ is unbounded whatever $c_2$ (it diverges as $1/f$ in general, and as $- [ ( \delta m - \alpha m )/m ] \ln f$ for the value of $c_2$ that cancels the pole), and $h_{\th\th} = 2r \, \mathsf{P}$, although continuous, is not of class $C^1$, since $\mathsf{P}_0' = - ( 1/m ) \ln f + O(1)$.
+This is harmless in the exterior of a source, where the solution need not be regular on the horizon, as in the next example.
+\end{itemize}
+
+\begin{texample}{the monopole of a particle on a circular orbit}{rec:Lorenz_particle}
+Let a static, spherically symmetric source be located on the sphere $r = r_0 > 2m$ --- a thin shell, or the multipole $\ell = 0$ of a particle of mass $\mathsf{m}$ on a circular orbit of radius $r_0 > 3m$, whose energy is $E = \mathsf{m} \, \veps$ with $\veps = ( r_0 - 2m )/\sqrt{r_0 ( r_0 - 3m )}$ [\IEq{e:ges:eps_r_circ}].
+On each side, the perturbation in the Lorenz gauge is a member of the family (\ref{e:rec:Lorenz_family}), with constants $( \delta m^\pm, \alpha^\pm, c_1^\pm, c_2^\pm, b_1^\pm )$, and $\delta m^+ - \delta m^- = E$ (Property~\ref{p:rec:completion}).
+Let us assume that the perturbation is continuous across the sphere $r = r_0$, as is the case for the solutions of the ordinary differential equations to which (\ref{e:lin:Einstein_Lorenz}) reduces for a source that is a Dirac distribution in $r$\stated. The continuity of $h_{AB} = 2r \, \mathsf{P} \, q_{AB}$ gives $\mathsf{P}^+(r_0) = \mathsf{P}^-(r_0)$, and that of $h_{tt} = 2 \, \delta m/r - 2\alpha f - \mathsf{P} f'$ then gives
+\be \label{e:rec:Lorenz_alpha_jump}
+    \encadre{ \alpha^+ - \alpha^- = \frac{\delta m^+ - \delta m^-}{r_0 f(r_0)} = \frac{E}{r_0 - 2m} } .
+\ee
+If the black hole is unperturbed ($\delta m^- = 0$) and the perturbation is continuous on the future horizon, $\alpha^- = 0$ by (\ref{e:rec:Lorenz_alpha}), and, at infinity,
+\be \label{e:rec:Lorenz_SBD}
+    h_{tt}\to - 2\alpha^+ = - \frac{2E}{r_0 - 2m} = - \frac{2 \, \mathsf{m}}{\sqrt{r_0 ( r_0 - 3m )}} .
+\ee
+\emph{The monopole of the Lorenz-gauge perturbation of a particle on a circular orbit does not vanish at infinity.} This is the value given by Barack and Lousto \cite{BaracL05} and by Sago, Barack and Detweiler \cite{SagoBD08}, from the solution of Detweiler and Poisson \cite{DetweP04}\stated.
+More precisely, the explicit monopole solution written in Ref.~\cite{BaracL05} is, for $r < r_0$, the member $\delta m = 0$, $\alpha = 0$, $b_1 = 0$, $c_2 = - 8m^3 c_1$ of the family (\ref{e:rec:Lorenz_family}), and, for $r > r_0$, the member $\delta m = E$, $\alpha = E/( r_0 - 2m )$, $c_1 = 0$, $b_1 = 0$, with $c_1^-$ and $c_2^+$ fixed by the continuity of $\mathsf{P}$ and of $h_{rr}$ at $r_0$ (we have checked this on the formulas of that reference, Sec.~\ref{s:rec:computer}).
+In the comparison of the self-force computed in the Lorenz gauge with computations made in other gauges, the constant must be taken into account: it is removed by the transformation of vector $- \alpha^+ t \, \wpar_t$, applied everywhere, on the orbit in particular, which rescales the time, hence the orbital frequency \cite{SagoBD08}\stated; this transformation leaves the Lorenz gauge and is singular on the horizon, as we have seen.
+
+Conversely, if one insists that $h_{tt}$ vanish at infinity ($\alpha^+ = 0$) for a perturbation that is continuous on the horizon ($\alpha^- = \delta m^-/m$), (\ref{e:rec:Lorenz_alpha_jump}) requires
+\be \label{e:rec:Lorenz_Berndtson}
+    \delta m^- = - \frac{m E}{r_0 - 2m} , \qquad \delta m^+ = \delta m^- + E = E \; \frac{r_0 - 3m}{r_0 - 2m} = \mathsf{m} \, \sqrt{1 - \frac{3m}{r_0}} .
+\ee
+Such a solution exists: it is the sum of the solution of Ref.~\cite{BaracL05} and of $\delta m^- \, \w{h}^{\rm L}_M$, where $\w{h}^{\rm L}_M$ is the perturbation (\ref{e:rec:Lorenz_mass}), which is a smooth solution in vacuum on the whole exterior, in the Lorenz gauge, with $\alpha = 1/m$ and $c_1 = b_1 = 0$.
+The sum has the same source, is continuous at $r_0$ and regular on the horizon, and its constants in the exterior are $\alpha^+ = E/( r_0 - 2m ) + \delta m^-/m = 0$ and $c_1^+ = 0$: by point~3, it vanishes at infinity.
+\emph{The solution in the Lorenz gauge that is continuous at the orbit, regular on the horizon and asymptotically flat changes the mass of the black hole by an amount that the particle does not provide}, and its mass at infinity is $\mathsf{m} \, ( 1 - 3m/r_0 )^{1/2}$ instead of $E$.
+This is the solution of Berndtson \cite{Bernd07}, in which this value appears; it is called the solution with the ``incorrect mass'' in Ref.~\cite{DolanDKW24}\stated.
+(These solutions are unique among the perturbations with $h_{tr} = 0$; see the remark below for $b_1\neq 0$.)
+\end{texample}
+
+\begin{remark}
+The family (\ref{e:rec:Lorenz_family}) contains a pure gauge perturbation that is regular everywhere: for $\delta m = \alpha = c_1 = 0$ and $c_2 = - 2m \, b_1$, the conditions (\ref{e:rec:Lorenz_alpha}) hold, and, in the ingoing Eddington-Finkelstein coordinates,
+\be \label{e:rec:Lorenz_odd}
+    \w{h} = b_1 \left[ \frac{4m^2}{r^4} \; \dd v^2 + \frac{2 ( r + 2m )}{r^3} \; \dd v \, \dd r - \frac{2}{r^2} \; \dd r^2 - \frac{4m}{r} \; \w{q} \right] ,
+\ee
+which is smooth on the future horizon and tends to zero at infinity. It is the Lie derivative of $\w{g}$ along $b_1 [ ( r - 2m )^{-1} \, \wpar_t - ( 2m/r^2 ) \, \wpar_r ]$, a vector field such that $\Box\w{\xi} = 0$; it is not invariant under $t\mapsto - t$ (in the Schwarzschild-Droste coordinates, it has a component $h_{tr}$).
+The Lorenz gauge thus leaves a residual freedom even among the static, spherically symmetric perturbations that are regular on the future horizon and at infinity; the uniqueness statements of the literature on the monopole are to be understood for the perturbations with $h_{tr} = 0$.
+\end{remark}
+
+\paragraph{The Kerr black hole in the Lorenz gauge.} The following results are quoted\stated.
+\begin{itemize}
+\item \emph{Vacuum solutions.} Dolan, Kavanagh and Wardell \cite{DolanKW22} constructed, on the Kerr spacetime, perturbations in the Lorenz gauge that are solutions in vacuum, from solutions of the homogeneous Teukolsky equations of spin weights $\pm 2$, $\pm 1$ and $0$:
+(i) ``spin-2'' solutions, of the form $\w{h}^{\rm IRG} + \Lie{\xi}\w{g}$, where $\w{h}^{\rm IRG}$ is the perturbation generated by a Hertz potential $\psi$ in a radiation gauge (Sec.~\ref{s:rec:Hertz_grav}) and $\w{\xi}$ is a divergence-free vector field obtained from $\psi$ by differential operators and by divisions by the frequency $\omega$ and by $\omega^2$ (for a mode; in general, by inverse powers of $\Lie{\partial_t}$);
+(ii) ``spin-1'' solutions, which are pure gauge, of vector fields $\w{\xi}$ such that $\Box\w{\xi} = 0$ and $\nabla_\mu \xi^\mu = 0$, built in the same manner from the Maxwell scalars of a solution of the Maxwell equations (Sec.~\ref{s:rec:Hertz_em});
+(iii) ``spin-0'' solutions, pure gauge as well, which carry the trace: their vector fields obey $\Box\w{\xi} = 0$ and are built from a solution $h$ of $\Box h = 0$ [cf. (\ref{e:rec:Lorenz_trace})], from a scalar $\kappa$ such that $\Box\kappa = \frac{1}{2} h$ [cf. (\ref{e:rec:Lorenz_grad})] and from the conformal Killing-Yano tensor of the Kerr spacetime;
+(iv) completion pieces for the mass and the angular momentum (see below). Because of the divisions by $\omega$, the modes of zero frequency require a separate treatment (given in Ref.~\cite{DolanDKW24}), and the completeness of the set is not established in Ref.~\cite{DolanKW22}.
+\item \emph{Completion pieces.} With the derivatives at fixed Boyer-Lindquist coordinates, $\partial\w{g}/\partial m$ is traceless, and its divergence is a gradient \cite{DolanKW22}:
+\be \label{e:rec:Lorenz_V_Kerr}
+    \w{V}\lld \der{\w{g}}{m} \rld = \w{\nabla}\mathfrak{s} , \qquad \mathfrak{s} := \frac{2}{r_+ - r_-} \, \ln\left( \frac{r - r_+}{r - r_-} \right) ,
+\ee
+which reduces to (\ref{e:rec:Lorenz_V_mass}) for $a = 0$ (the tracelessness is checked exactly, and this formula numerically, in Sec.~\ref{s:rec:computer}). By point~2 of Lemma~\ref{p:rec:Lorenz_basics}, $\partial\w{g}/\partial m - 2 \, \w{\nabla}\w{\nabla} y$ is then in the Lorenz gauge for every solution of $\Box y = \mathfrak{s} + \mathrm{const}$;
+and, by (\ref{e:rec:scaling_Kerr}), a perturbation of the angular momentum in the Lorenz gauge is deduced from it for $a\neq 0$, $2 \, \w{g}$ being in the Lorenz gauge.
+A set of static completion modes of the Kerr black hole in the Lorenz gauge --- the homothety, the mass and angular-momentum perturbations, and pure gauge modes ---, with their traces and their charges, is given in Ref.~\cite{DolanDKW24}, together with a discussion of their behaviour on the horizon and at infinity, which is the counterpart, for $a\neq 0$, of Property~\ref{p:rec:Lorenz_mass}.
+\item \emph{A particle on a circular orbit.} Dolan, Durkan, Kavanagh and Wardell \cite{DolanDKW24} obtained by this method the perturbation, in the Lorenz gauge, of a particle on a circular equatorial orbit of the Kerr black hole.
+For the modes of non-zero frequency, it is determined by the Weyl scalars of spin weights $\pm 2$, by the trace, and by gauge scalars of spin weights $0$ and $1$, whose amplitudes are fixed by the continuity of the perturbation at the radius of the orbit; the static part, which contains the completion pieces, is handled separately, in closed form.
+As for $a = 0$ (Example~\ref{x:rec:Lorenz_particle}), the static solution cannot be at the same time continuous at the orbit, regular on the horizon, asymptotically flat and of the correct mass and angular momentum: the solution that is regular at both ends has incorrect values of them, which are restored by adding completion modes, at the expense of the regularity on the horizon or at infinity.
+The result agrees with a numerical evolution in the time domain, and shows no gauge discontinuity.
+\item \emph{Sources.} Wardell, Kavanagh and Dolan \cite{WardeKD25} extended the formalism to an arbitrary energy-momentum tensor: the perturbation is obtained, up to terms built directly from $\w{T}$, by differential operators acting on six scalars, two of each of the spin weights $\pm 2$, $\pm 1$ and $0$, which obey Teukolsky equations with sources built from $\w{T}$ (and, for one of the scalars of spin weight $0$, from the trace, which obeys (\ref{e:rec:Lorenz_trace})).
+The formalism rests on the identity (\ref{e:rec:AAB}) below: what it determines is $\Lie{\partial_t}\w{h}$, so that the perturbation is obtained up to an integration with respect to time, the static contributions being left out.
+\end{itemize}
+
+\paragraph{The Schwarzschild black hole in the Lorenz gauge.} For $a = 0$, the decomposition into tensor harmonics of Chap.~\ref{s:psc} applies to the equation (\ref{e:lin:Einstein_Lorenz}) itself, which reduces, for each $(\ell,\mm)$, to a system of coupled wave equations in $(t,r)$ \cite{BaracL05}\stated.
+In the frequency domain, Berndtson \cite{Bernd07} expressed its solutions in terms of six radial functions that obey decoupled equations --- the Zerilli function and five functions that obey Regge-Wheeler equations of spins $2$, $1$ and $0$\stated;
+this is the counterpart, for $a = 0$, of the structure described above. For a particle on a circular orbit, the multipoles $\ell\leq 1$ were obtained by Detweiler and Poisson \cite{DetweP04}, in closed form except for the even-parity dipole, and a frequency-domain method for eccentric orbits is developed in Ref.~\cite{AkcayWB13}\stated.
+
+\paragraph{Reconstructions without a potential.} The metric perturbation can also be reached from the Weyl scalars without the intermediate of a Hertz potential.
+\begin{itemize}
+\item \emph{Transport equations.} The linearized Newman-Penrose equations can be integrated one after the other along a principal null direction, starting from the Weyl scalar: the idea goes back to Chandrasekhar \cite{Chand83}, who did not use a radiation gauge \cite{RipleLGP21}\stated.
+Loutrel, Ripley, Giorgi and Pretorius \cite{LoutrRGP21} formulated it in the outgoing radiation gauge, starting from $\Psi_4^{(1)}$: a nested sequence of transport equations along $\w{k}$, deduced from the linearized Bianchi and Ricci identities, gives successively the perturbed spin coefficients, the other perturbed Weyl scalars and the components of the perturbation;
+it was implemented numerically in the time domain \cite{RipleLGP21} as a step towards the second-order perturbations. The perturbations of the mass and of the angular momentum are not determined by $\Psi_4^{(1)}$; according to the authors, they correspond to homogeneous solutions of the transport equations, which are not computed in these references\stated.
+(The integration along the principal null geodesics is also what the corrector of Sec.~\ref{s:rec:corrector} and the trace equation of Sec.~\ref{s:rec:shadow} rest upon.)
+\item \emph{A covariant identity.} Aksteiner, Andersson and B\"ackdahl \cite{AksteAB19} proved that, for a solution $\w{h}$ of the linearized Einstein equation in vacuum on the Kerr spacetime, a certain complex symmetric tensor $\w{\mathcal{M}}$, obtained from the linearized curvature by a differential operator of the second order (it involves the scalars $\Psi_0^{(1)}$ and $\Psi_4^{(1)}$), is itself a solution and obeys
+\be \label{e:rec:AAB}
+    \mathcal{M}_{\alpha\beta} = \nabla_{(\alpha} \mathcal{A}_{\beta)} + c \, m \left( \Lie{\partial_t}\w{h} \right) _{\alpha\beta} ,
+\ee
+where $\w{\mathcal{A}}$ is a complex 1-form built from $\w{h}$ and its derivatives up to the third order, and $c$ a numerical constant ($1/54$ with the normalizations of that reference)\stated.
+In words: \emph{up to gauge, the time derivative of a vacuum perturbation is a second-order differential expression of its curvature.} This identity contains the Teukolsky-Starobinsky identities of Sec.~\ref{s:rec:TS_relation} in covariant form, together with three further relations.
+It is consistent with the fact that the reconstructions above determine the perturbation up to an integration with respect to time, and that the static perturbations --- among them the perturbations within the Kerr family --- escape them: for $\Lie{\partial_t}\w{h} = 0$, the right-hand side of (\ref{e:rec:AAB}) is pure gauge.
+A version of this identity with sources is the starting point of the formalism of Ref.~\cite{WardeKD25} mentioned above\stated.
+The combination $m \, \partial_t$ is reminiscent of the term $- 12 m \, \partial_t \psi$ of the Weyl scalar of a reconstructed perturbation (Sec.~\ref{s:rec:linear_term}); we do not attempt to derive (\ref{e:rec:AAB}) from the results of this chapter.
+\end{itemize}
+
+\paragraph{Developments of the corrector method.} The decomposition (\ref{e:rec:GHZ}) has been developed in several directions\stated.
+Toomani et al. \cite{ToomaZSHPG22} proposed a \emph{puncture scheme}: a local approximation of the singular field of the particle, the puncture, is subtracted, and the method of Sec.~\ref{s:rec:corrector} is applied to the remainder, whose source is more regular than a Dirac distribution, so that the strings are softened;
+the scheme was implemented by Bourg et al. \cite{BourgLCPW24} for a circular orbit of the Schwarzschild black hole.
+Casals, Hollands, Pound and Toomani \cite{CasalHPT24} constructed the retarded and advanced Green functions of the linearized Einstein equation on the Kerr spacetime in the ingoing radiation gauge; the part obtained by Ori \cite{Ori03} from the Hertz potentials alone is not sufficient.
+Hollands and Toomani \cite{HollaT26} reformulated the method as an integration scheme for the initial value problem of the sourced equation, which can be iterated to higher orders of the perturbation theory: at each order, the perturbation is the sum of a corrector, of a part generated by a Hertz potential, and of an algebraically special perturbation determined by the ADM quantities (cf. the perturbations within the Kerr family of Sec.~\ref{s:rec:Kerr_family});
+they related the asymptotic behaviour of the Hertz potential to the energy flux, to the news and to the memory, and discussed the transformation to the Lorenz gauge.
+
+\paragraph{Summary.} Table~\ref{t:rec:reconstructions} compares the reconstructions discussed in this chapter. To our knowledge, none of them is yet a complete, proved and implemented solution of the problem of the perturbation of the Kerr black hole by a particle on a generic orbit, in a gauge that is regular away from the particle: at the time of writing, this is an active subject of research.
+
+\begin{table}
+\centerline{
+\footnotesize
+\begin{tabular}{p{3.4cm}p{2.5cm}p{4.3cm}p{4.3cm}}
+\hline
+method & gauge & with a source & what must be added \\
+\hline
+\raggedright Hertz potential (Secs.~\ref{s:rec:Hertz}--\ref{s:rec:inversion}) & \raggedright radiation gauges & \raggedright vacuum regions only; strings or gauge discontinuities for a particle (Sec.~\ref{s:rec:strings}) & \raggedright mass and angular momentum on each side (Sec.~\ref{s:rec:charges}); gauge pieces \tabularnewline
+\raggedright corrector (Sec.~\ref{s:rec:corrector}) & \raggedright $h_{\alpha\beta} \el^\beta = 0$, with trace & \raggedright any smooth source of compact support (in time as well); for a particle, string in the corrector and in the potential & \raggedright nothing for the retarded solution, under these hypotheses; puncture to soften the string \tabularnewline
+\raggedright Lorenz gauge, Kerr \cite{DolanKW22,DolanDKW24} & \raggedright Lorenz & \raggedright vacuum modes matched at the orbit (circular equatorial orbit); no gauge discontinuity observed & \raggedright static part and completion modes, treated separately \tabularnewline
+\raggedright Lorenz gauge, Kerr \cite{WardeKD25} & \raggedright Lorenz & \raggedright any source: sourced Teukolsky equations for six scalars, based on (\ref{e:rec:AAB}) & \raggedright integration in time; static part \tabularnewline
+\raggedright tensor harmonics, $a = 0$ (Chap.~\ref{s:psc}; \cite{BaracL05,Bernd07}) & \raggedright Regge-Wheeler, Lorenz, \ldots & \raggedright any source, multipole by multipole & \raggedright nothing (multipoles $\ell\leq 1$ treated separately) \tabularnewline
+\raggedright transport equations \cite{LoutrRGP21} & \raggedright outgoing radiation gauge (other gauges possible) & \raggedright vacuum & \raggedright mass and angular momentum (homogeneous solutions, not computed) \tabularnewline
+\hline
+\end{tabular}}
+\caption[]{\label{t:rec:reconstructions} \footnotesize
+Reconstructions of the metric perturbation of a black hole: gauge, behaviour in the presence of a source, and pieces that the method does not provide by itself. The entries summarize statements of the text, most of which are quoted from the literature.}
+\end{table}
+
 \begin{notation}
 In this section: $\mathscr{P}_0^\dagger$, $\mathscr{P}_4^\dagger$ are the adjoints (\ref{e:rec:P_dagger}) of the operators $\mathscr{P}_0$, $\mathscr{P}_4$; $\vartheta$ is an arbitrary scalar field, to which they are applied (not to be confused with the coordinate $\th$ and the expansion $\theta_{(\wl)}$); in Examples~\ref{x:rec:Vaidya_out} and \ref{x:rec:Vaidya_in}, $\mu$ is the profile of the null dust, not the spin coefficient of (\ref{e:rec:P4_dagger}); $B(u,\th,\ph)$ is the function of Example~\ref{x:rec:dust_off_shell} (elsewhere in this chapter, $B$ has other meanings), $\mathscr{Z}$ a hypersurface along which two potentials are glued, $A_0(u)$ and $A_1(u)$ the functions that parametrize the spherically symmetric residual gauge vectors; $\mathscr{N}$ is distinct from the normalization factors $N_2$;
 $\mathscr{K}$ is the operator $\w{\xi}\mapsto\Lie{\xi}\w{g}$; $\w{T}^{\rm eff}$ is the effective source of a Hertz potential off shell, $\mathscr{N} := \mathcal{T}_{-2}\psi/( 2\bar\zeta )$ and $\mathscr{N}' := \mathcal{T}_2\psi'/( 2\bar\zeta )$;
@@ -6025,6 +6346,10 @@ $\mathscr{R}$, $\mathscr{R}^\pm$ are domains of the form $I\times(r_a,r_b)\times
 $\delta m^\pm$, $\delta a^\pm$, $\delta J^\pm$, $\w{h}_{\rm dip}^\pm$, $\psi^\pm$, $\w{\xi}^\pm$ are the parameters, dipoles, potentials and gauge vectors on the two sides of a source, $\w{h}_{\ell\leq 1}$ the sum of the multipoles $\ell = 0$ and $\ell = 1$; $\mathcal{R}$ is a rotation and $\langle\w{h}\rangle$ the average over the rotation group, $\w{\eta} := \wpar_\ph$; $\lambda$ is a parameter of a family of metrics, $\Phi := 2r/\rho^2$, $f = 1 - 2m/r$ for $a = 0$, $M_{\Sp}$ and $J_{\Sp}$ the Komar integrals of Volume~1.
 In Sec.~\ref{s:rec:corrector}: $\w{x}$ is a tensor of corrector type (\ref{e:rec:corrector_type}), of components $x_{kk}$, $x_{km}$, $x_{k\bar{m}}$, $x_{m\bar{m}}$; $\w{S}$ the source of $\w{h} - \w{x}$ and $\vartheta$ the source of the Teukolsky equation of the potential;
 for $a = 0$ and spherical symmetry, $x_{uu}$ and $H = x_{m\bar{m}}$ are the two components (\ref{e:rec:corr_sph}), $\Sp_{u,r}$ the sphere of constant $u$ and $r$, $\mathfrak{M}(u,r)$ the mass function (\ref{e:rec:corr_sph_sol}), which is the charge of $\wpar_t$ over $\Sp_{u,r}$, $\mathsf{B}\lld\w{x}\rld$ the bracket of (\ref{e:rec:corr_sph_eqs}), $\w{q}$ the metric of the unit sphere, $\mathcal{D}$ its Levi-Civita connection (not to be confused with the operators $\mathcal{D}_n^\pm$), $Y(r)$ the function (\ref{e:rec:corr_particle}); $b^\circ(u)$, $a^\circ(u)$, $\mathsf{I}_n(u)$ are the functions (\ref{e:rec:trace_moments}) for $a = 0$, and $A_0(u)$ a primitive of $- b^\circ$ (a dot denotes $\D/\D u$); in the proof of Property~\ref{p:rec:corrector_sph}, $\w{\gamma}$, $F$, $R$ describe a spherically symmetric metric ($\w{\gamma}$ is a metric on the plane $(u,r)$, not the metric of $\Sigma$ of Sec.~\ref{s:rec:charges}; $R$ is the areal radius, not the distance of Sec.~\ref{s:rec:strings}), $R_1 := \frac{1}{2} r H$, $\w{E} := \mathscr{E}\w{x} - 8\pi \w{T}$ and $E_{\rm S}$ is its angular component (not the energy $E$).
+In Sec.~\ref{s:rec:other}: $\w{V}$ is the divergence (\ref{e:lin:def_V}) of the trace-reversed perturbation, $h$ the trace, $\mathfrak{s}$ a scalar such that $\w{V} = \w{\nabla}\mathfrak{s}$ [Eqs.~(\ref{e:rec:Lorenz_V_mass}) and (\ref{e:rec:Lorenz_V_Kerr})], $y$ a solution of $\Box y = \mathfrak{s}$; $\w{N} = t \, \wpar_t + r \, \wpar_r$ (not the function $\mathscr{N}$);
+$\w{h}^0 = \partial\w{g}/\partial m$ for $a = 0$, $\w{h}^{\rm L}_M$ the perturbation (\ref{e:rec:Lorenz_mass}); $\delta m$, $\alpha$, $c_1$, $c_2$, $b_1$ the constants of the family (\ref{e:rec:Lorenz_family}) ($\alpha$ is not a spin coefficient), $\beta := \delta m - \alpha m$, $\mathsf{P}(r)$, $\mathsf{P}_0(r)$, $\mathsf{b}(r)$ the functions that enter it, $\mathsf{N}$, $\mathsf{N}^{\rm reg}$, $\mathsf{P}_0^{\rm reg}$ and $\mathsf{n}$ the functions of the proof of point~4; a superscript $\pm$ on a constant refers to the two sides of a source located at $r = r_0$;
+$(v,r,\th,\ph)$ are the ingoing Eddington-Finkelstein coordinates and $h_{rr}^{\rm EF}$ the component $(r,r)$ in these coordinates; $\mathfrak{k}$ is the Lie algebra of the Killing vectors, $\w{J}_i$ the generators of the rotations, $\w{J}_0$ a combination of them, $\mathsf{d}$ the derivation $[ \w{\xi}, \cdot ]$ and $\w{\xi}' = \w{\xi} - \w{J}_0$; $\veps$ is the specific energy of a circular orbit;
+$\kappa$ is a scalar field (not the spin coefficient $\spk$) and $\w{h}^{\rm IRG}$ a perturbation in the ingoing radiation gauge; $\w{\mathcal{M}}$, $\w{\mathcal{A}}$ are the tensor and the 1-form of (\ref{e:rec:AAB}) ($\w{\mathcal{A}}$ is not one of the operators $\mathcal{A}_n$ of Sec.~\ref{s:rec:linear_term}) and $c$ the constant that appears there.
 \end{notation}
 
 \section{Computer algebra checks} \label{s:rec:computer}
@@ -6286,3 +6611,16 @@ for a tensor of component $x_{m\bar{m}}$, $( \mathscr{E}\w{x} )_{\el\el}$ is the
 In all, $37$ checks, of which $7$ are negative controls; the negative controls of the exact part are evaluated numerically on explicit functions, so that they cannot succeed merely because a symbolic simplification has failed.
 The limitations are the following: the decomposition (\ref{e:rec:GHZ}) itself, which is only stated, is not tested (no potential is computed for a source without symmetry, and the second and third transport equations of the Kerr spacetime are not written); the Kerr part is a test at a single point, for one value of $a$;
 the distributional use of (\ref{e:rec:corr_sph_sol}) in Example~\ref{x:rec:corrector_shell} (the components $T_{rr}$, $T_{ur}$ of the shell) is tested only through the solution behind the shell; the identification $\mathfrak{M} = E$, the values quoted for the outgoing null dust in the comments, the independence of the corrector type with respect to the tetrad and the statements on the point particle are not tested, except for the solution (\ref{e:rec:corr_particle}) of the ordinary differential equation.
+
+\paragraph{Section~\ref{s:rec:cures} (fifth part).} The script \texttt{rec\_check14.py} (SymPy, exact unless stated otherwise, and mpmath for the last item; one to two minutes) deals with Sec.~\ref{s:rec:other}. It checks:
+(i) on the Schwarzschild background, for unspecified functions of the four coordinates: (\ref{e:rec:Lorenz_grad}), the trace of $\Lie{\nabla\kappa}\w{g}$, and (\ref{e:lin:gauge_V}) for an arbitrary vector field;
+(ii) for Property~\ref{p:rec:Lorenz_mass}: the tracelessness of $\w{h}^0$ and (\ref{e:rec:Lorenz_V_mass}); the scaling identity for $a = 0$; the Lie derivatives (\ref{e:rec:Lorenz_Lie}) and the divergences of the three types of gauge terms, among which (\ref{e:rec:Lorenz_V_P});
+that $\mathsf{P}_0$ solves its equation; that the family (\ref{e:rec:Lorenz_family}), including the term in $b_1$, is in the Lorenz gauge with the components (\ref{e:rec:Lorenz_comp}), and that $\w{h}^0$ is a solution in vacuum (the other terms are Lie derivatives of the metric);
+the limits of point~3, $\mathsf{P}_0(2m) = 1$ and the logarithmic divergence of $\mathsf{P}_0'$ at the horizon; the splitting of $h_{vr}$ used in the proof of point~4, exactly, with the values of the coefficients of the pole and of the logarithm, and, numerically on one example, the two types of divergence;
+for the constants (\ref{e:rec:Lorenz_alpha}), the absence of pole at $r = 2m$ of the components (\ref{e:rec:Lorenz_EF}), for all $c_1$ and $b_1$, and the formula $h_{rr}^{\rm EF} = - ( r^3 \mathsf{n} )'/m$;
+the components (\ref{e:rec:Lorenz_mass}), and that $\w{h}^{\rm L}_M$ is in the Lorenz gauge and is a solution in vacuum; that $( 2/m ) \, \w{g}$ is the member $\alpha = c_1 = 1/m$, $c_2 = b_1 = 0$; the relation (\ref{e:rec:Lorenz_alpha_jump}) from the two continuity conditions, the second equality (\ref{e:rec:Lorenz_SBD}), the values (\ref{e:rec:Lorenz_Berndtson}) and the constants of the sum considered at the end of Example~\ref{x:rec:Lorenz_particle}; the components (\ref{e:rec:Lorenz_odd}) and its gauge vector;
+\emph{the comparison with the explicit monopole solution of Ref.~\cite{BaracL05}} (their Eqs.~(46) and (49), transcribed in the script): the interior solution is the stated member of the family exactly, and the three components of the exterior solution coincide with those of the stated member, with $c_2^+$ deduced from the continuity of $\mathsf{P}$, at two radii for one set of parameters --- an independent test of the family, of the jump (\ref{e:rec:Lorenz_alpha_jump}) and of the continuity assumed in Example~\ref{x:rec:Lorenz_particle};
+(iii) on the Kerr spacetime: (\ref{e:rec:scaling_Kerr}) and the tracelessness of $\partial\w{g}/\partial m$, exactly; (\ref{e:rec:Lorenz_V_Kerr}) numerically, for $a = 3/5$, $m = 1$, at two points (40 digits), and the fact that $\partial\w{g}/\partial a$ is not in the Lorenz gauge.
+In all, $48$ checks, of which $7$ are negative controls. The limitations are the following: the converse part of point~2 of Property~\ref{p:rec:Lorenz_mass} (Killing vectors, form of the gauge vector) is not tested, nor are the charges;
+the formulas of Ref.~\cite{BaracL05} were transcribed through an extraction tool (the second reviewer compared them with the source of the article), the solution of Ref.~\cite{Bernd07} is not transcribed, and the value of Ref.~\cite{SagoBD08} is compared with ours by hand only;
+none of the statements quoted from the literature on the Kerr spacetime is tested, except (\ref{e:rec:Lorenz_V_Kerr}) and the tracelessness of $\partial\w{g}/\partial m$.
