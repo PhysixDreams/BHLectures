@@ -4765,7 +4765,7 @@ For the perturbation produced by matter --- the case of interest for the two-bod
 \item \emph{the reconstructed perturbation is incomplete}: the part of the perturbation that $\Psi_0^{(1)}$ and $\Psi_4^{(1)}$ do not see --- the changes of the mass and of the angular momentum (Secs.~\ref{s:rec:Kerr_family} and \ref{s:rec:completeness}) --- must be determined independently on each side of the matter.
 \end{enumerate}
 This section is devoted to these difficulties and to the ways around them. We start with the two facts that underlie the first one: what a Hertz potential that does \emph{not} obey the Teukolsky equation generates (Sec.~\ref{s:rec:off_shell}), and how the trace of the perturbation, which must vanish in a radiation gauge, is forced by the matter along the principal null geodesics that have crossed it (Sec.~\ref{s:rec:shadow}).
-The point particle and its strings, the determination of the mass and angular-momentum pieces by conservation laws, and the methods that dispense with the radiation gauge inside the matter (corrector tensor, Lorenz gauge) are treated in the subsequent subsections (in preparation).
+The point particle and its strings are the subject of Sec.~\ref{s:rec:strings}. The determination of the mass and angular-momentum pieces by conservation laws, and the methods that dispense with the radiation gauge inside the matter (corrector tensor, Lorenz gauge) are treated in the subsequent subsections (in preparation).
 
 \subsection{Hertz potentials off shell: the effective source} \label{s:rec:off_shell}
 
@@ -5126,11 +5126,305 @@ since the average commutes with the Lie derivative of the (invariant) metric, th
 Finally, the gauge vector $\w{\xi}_\star$ is regular on the rotation axis, the shell being spherical; for a source that is not spherically symmetric, this is no longer guaranteed. (It is not regular everywhere: for $u\to+\infty$, i.e. towards the future horizon, $r_0\to 2m$ and $\w{\xi}_\star$, like $\w{h}'$ and $H$, diverges, in line with the remark that follows Property~\ref{p:rec:IRG_existence}.)
 \end{texample}
 
+\subsection{A point particle: strings and gauge discontinuities} \label{s:rec:strings}
+
+For a source concentrated on a worldline, the shadow of Sec.~\ref{s:rec:shadow} degenerates into a two-dimensional surface, formed by the principal null geodesics that issue from the worldline --- a line in space, at each instant: a \defin{string}\index{string singularity} attached to the particle.
+Formally, the trace (\ref{e:rec:trace_Green}) is then a Dirac distribution supported by the string, and one expects the perturbation in the gauge $h_{\alpha\beta} \el^\beta = 0$ to be singular there.
+We are going to see how this happens, and what the residual gauge freedom can do about it, on the simplest example, for which everything can be computed in closed form: a particle at rest in Minkowski spacetime, on which the phenomenon was exhibited by Barack and Ori \cite{BaracO01} (in the gauge $h_{\alpha\beta} \el^\beta = 0$, which they call the \emph{outgoing} radiation gauge, after $\wl$) and analysed in detail by Pound, Merlin and Barack \cite{PoundMB14}.
+Minkowski spacetime is the Kerr spacetime with $a = m = 0$, and its ``principal null congruences'' are the null cones of the origin; the formulas of the preceding sections apply with $\zeta = r$ and $\Delta = r^2$, the horizon being replaced by the origin, where the tetrad is singular.
+
+\paragraph{Setting.} We use the notations of Example~\ref{x:rec:gauge_flat}: retarded spherical coordinates $(u,r,\th,\ph)$ with $u = t - r$, $\w{g} = - \dd u^2 - 2 \, \dd u \, \dd r + r^2 ( \dd\th^2 + \sin^2\th \, \dd\ph^2 )$, and the tetrad
+\[
+    \wl = \wpar_r , \qquad \w{k} = \wpar_u - \frac{1}{2} \, \wpar_r , \qquad \w{m} = \frac{1}{\sqrt{2} \, r} \left( \wpar_\th + \frac{\mathrm{i}}{\sin\th} \, \wpar_\ph \right) ,
+\]
+which is (\ref{e:rec:Kinnersley_retarded}) for $a = m = 0$. A particle of mass $\mathsf{m}$ is at rest at the point $P$ of the axis $\th = 0$ at the distance $r_0 > 0$ from the origin $O$: its energy-momentum tensor is $\w{T} = \mathsf{m} \, \delta_P \; \dd t\otimes\dd t$, where $\delta_P$ is the Dirac distribution at $P$ in the Euclidean space $t = \mathrm{const}$. Let
+\be \label{e:rec:def_R_Dpm}
+    R := \sqrt{r^2 + r_0^2 - 2 r r_0 \cos\th} , \qquad \mathsf{D}_+ := R + r_0 - r\cos\th , \qquad \mathsf{D}_- := R + r - r_0\cos\th ,
+\ee
+$R$ being the distance to $P$. Since $R\geq |r_0 - r\cos\th|$ and $R\geq |r - r_0\cos\th|$, with equality only on the axis, the functions $\mathsf{D}_\pm$ are non-negative; $\mathsf{D}_+$ vanishes exactly on the half-line $\mathscr{S}_+ := \{ \th = 0 , \ r\geq r_0 \}$, which is the part of the axis situated \emph{beyond} the particle, i.e. downstream of it along the outgoing congruence,
+and $\mathsf{D}_-$ exactly on the segment $\mathscr{S}_- := \{ \th = 0 , \ r\leq r_0 \}$ that joins the origin to the particle [the origin, where $\th$ is not defined and $\mathsf{D}_-$ has no limit ($\mathsf{D}_-\to r_0 ( 1 - \cos\th )$ along the ray of colatitude $\th$), is included in $\mathscr{S}_-$ by convention]. They obey
+\be \label{e:rec:Dpm_identities}
+    \begin{array}{l}
+    \displaystyle \mathsf{D}_+ \left( R - r_0 + r\cos\th \right) = r^2 \sin^2\th , \qquad \mathsf{D}_- \left( R - r + r_0\cos\th \right) = r_0^2 \sin^2\th , \\[2ex]
+    \displaystyle \mathsf{D}_+ \mathsf{D}_- = \frac{1 - \cos\th}{2} \left( R + r + r_0 \right) ^2 ,
+    \end{array}
+\ee
+as one checks by expanding the products with $R^2 = r^2 + r_0^2 - 2rr_0\cos\th$ [for the last one, $\mathsf{D}_+ \mathsf{D}_- = R^2 + R \, ( r + r_0 ) ( 1 - \cos\th ) + ( r_0 - r\cos\th ) ( r - r_0\cos\th ) = ( 1 - \cos\th ) \, [ r^2 + r_0^2 + r r_0 ( 1 - \cos\th ) + R \, ( r + r_0 ) ]$, and the bracket is $\frac{1}{2} [ ( r + r_0 )^2 + R^2 ] + R \, ( r + r_0 )$].
+
+\emph{The perturbation in the Lorenz gauge.} The linearized Einstein equation with this source has the well-known static solution
+\be \label{e:rec:h_Lorenz}
+    \w{h}^{\rm L} := \frac{2\mathsf{m}}{R} \left( \w{g} + 2 \, \dd t\otimes\dd t \right) = \frac{2\mathsf{m}}{R} \left( \dd t^2 + \dd x^2 + \dd y^2 + \dd z^2 \right) ,
+\ee
+which is the linearization of the Schwarzschild metric of mass $\mathsf{m}$ centred at $P$, in isotropic coordinates. Indeed, its trace is $4\mathsf{m}/R$, its trace-reversed form is $\bar{\w{h}}^{\rm L} = ( 4\mathsf{m}/R ) \, \dd t\otimes\dd t$, which is divergence-free since it is static,
+and the linearized Einstein equation in the Lorenz gauge (\ref{e:lin:Einstein_Lorenz}) reduces on a flat background to $\Box \bar{h}_{\alpha\beta} = - 16\pi \, T_{\alpha\beta}$, i.e. to $\Delta_{\rm E} ( 4\mathsf{m}/R ) = - 16\pi \mathsf{m} \, \delta_P$, where $\Delta_{\rm E}$ is the Laplacian of the Euclidean space $t = \mathrm{const}$ (not to be confused with the function $\Delta = r^2$); this holds in the sense of distributions, since $\Delta_{\rm E} ( 1/R ) = - 4\pi \, \delta_P$.
+In the retarded coordinates, $\dd t = \dd u + \dd r$ and
+\be \label{e:rec:h_Lorenz_ret}
+    h^{\rm L}_{uu} = h^{\rm L}_{ur} = \frac{2\mathsf{m}}{R} , \qquad h^{\rm L}_{rr} = \frac{4\mathsf{m}}{R} , \qquad h^{\rm L}_{\th\th} = \frac{h^{\rm L}_{\ph\ph}}{\sin^2\th} = \frac{2\mathsf{m} \, r^2}{R} .
+\ee
+In particular $h^{\rm L}_{\el\el} = 4\mathsf{m}/R$ and $T_{\el\el} = \mathsf{m} \, \delta_P$: the perturbation is not in the gauge $h_{\alpha\beta} \el^\beta = 0$.
+
+\begin{tprop}{perturbations of a particle at rest in the ingoing radiation gauge}{rec:strings}
+With the above notations, let $\w{\xi}_+$ and $\w{\xi}_-$ be the vector fields of components
+\be \label{e:rec:xi_pm}
+    \encadre{ \begin{array}{lll}
+    \displaystyle \xi_+^u = 2\mathsf{m} \, \ln\frac{( R + r + r_0 )^2}{2 r_0 \, \mathsf{D}_+} + \frac{\mathsf{m} \, u}{r_0} , & \quad \displaystyle \xi_+^r = - \frac{\mathsf{m} \, r}{r_0} , & \quad \displaystyle \xi_+^\th = - \frac{2\mathsf{m} \, r\sin\th}{r_0 \, \mathsf{D}_+} , \\[2.5ex]
+    \displaystyle \xi_-^u = 2\mathsf{m} \, \ln\frac{\mathsf{D}_-}{2 r_0} , & \quad \displaystyle \xi_-^r = - \mathsf{m} , & \quad \displaystyle \xi_-^\th = - \frac{2\mathsf{m} \, r_0\sin\th}{r \, \mathsf{D}_-} ,
+    \end{array} }
+\ee
+and $\xi_\pm^\ph = 0$, and let $\w{h}^\pm := \w{h}^{\rm L} + \Lie{\xi_\pm}\w{g}$.
+\begin{enumerate}
+\item Away from the axis $\th = 0$, $\w{h}^+$ and $\w{h}^-$ are in the ingoing radiation gauge: $h^\pm_{\alpha\beta} \, \el^\beta = 0$ and $g^{\alpha\beta} h^\pm_{\alpha\beta} = 0$. Their non-vanishing tetrad components are
+\be \label{e:rec:h_plus}
+    \encadre{ \begin{array}{l}
+    \displaystyle h^+_{kk} = 2\mathsf{m} \left( \frac{1}{R} - \frac{1}{r_0} \right) , \qquad h^+_{k\bar{m}} = h^+_{km} = \frac{\sqrt{2} \, \mathsf{m} \, r\sin\th}{R \, \mathsf{D}_+} , \\[2.5ex]
+    \displaystyle h^+_{\bar{m}\bar{m}} = h^+_{mm} = \frac{2\mathsf{m} \, r^2 \sin^2\th \, ( R + r_0 )}{r_0 \, R \, \mathsf{D}_+^2} ,
+    \end{array} }
+\ee
+\be \label{e:rec:h_minus}
+    \encadre{ \begin{array}{l}
+    \displaystyle h^-_{kk} = \frac{2\mathsf{m}}{R} , \qquad h^-_{k\bar{m}} = h^-_{km} = - \frac{\sqrt{2} \, \mathsf{m} \, r_0 \sin\th \, ( R + r )}{r \, R \, \mathsf{D}_-} , \\[2.5ex]
+    \displaystyle h^-_{\bar{m}\bar{m}} = h^-_{mm} = \frac{2\mathsf{m} \, r_0^2 \sin^2\th \, ( R + r )}{r \, R \, \mathsf{D}_-^2} .
+    \end{array} }
+\ee
+\item The vector field $\w{\xi}_+$ and the tensor field $\w{h}^+$ are smooth on the complement of $\mathscr{S}_+\cup\{ O \}$; the components (\ref{e:rec:h_plus}) tend to zero at the origin, so that $\w{h}^+$ is continuous there (but not differentiable). Near the half-line $\mathscr{S}_+$, at fixed $r > r_0$ and for $\th\to 0$,
+\be \label{e:rec:string_plus}
+    h^+_{\bar{m}\bar{m}} \sim \frac{8\mathsf{m} \, ( r - r_0 )}{r_0 \, r \, \th^2} , \quad h^+_{k\bar{m}} \sim \frac{2\sqrt{2} \, \mathsf{m}}{r \, \th} , \quad \sin\th \; \xi_+^\th \to - \frac{4\mathsf{m} \, ( r - r_0 )}{r_0 \, r} .
+\ee
+Likewise, $\w{\xi}_-$ and $\w{h}^-$ are smooth on the complement of $\mathscr{S}_-$, and, at fixed $r < r_0$ and for $\th\to 0$,
+\be \label{e:rec:string_minus}
+    h^-_{\bar{m}\bar{m}} \sim \frac{8\mathsf{m} \, ( r_0 - r )}{r_0 \, r \, \th^2} , \quad h^-_{k\bar{m}} \sim - \frac{2\sqrt{2} \, \mathsf{m}}{r \, \th} , \quad \sin\th \; \xi_-^\th \to - \frac{4\mathsf{m} \, ( r_0 - r )}{r_0 \, r} .
+\ee
+\item The vector fields $\w{\xi}_\pm$ are locally integrable, and $\w{h}^\pm$, defined as distributions by $\w{h}^{\rm L} + \Lie{\xi_\pm}\w{g}$, are solutions of the linearized Einstein equation $\mathscr{E}\w{h} = 8\pi \w{T}$ on the whole spacetime. In the sense of distributions, $H^\pm := \frac{1}{2} g^{\alpha\beta} h^\pm_{\alpha\beta}$ is supported by the string:
+\be \label{e:rec:string_trace}
+    \encadre{ \begin{array}{l}
+    \displaystyle H^+ = - 8\pi \mathsf{m} \left( \frac{1}{r_0} - \frac{1}{r} \right) \Theta(r - r_0) \; \delta_{\rm N} , \\[2.5ex]
+    \displaystyle H^- = - 8\pi \mathsf{m} \left( \frac{1}{r} - \frac{1}{r_0} \right) \Theta(r_0 - r) \; \delta_{\rm N} ,
+    \end{array} }
+\ee
+where $\delta_{\rm N}$ is the Dirac distribution at the north pole $\th = 0$ of the unit sphere (for the measure $\sin\th \, \D\th \, \D\ph$).
+\item The two perturbations differ by a gauge transformation, $\w{h}^+ - \w{h}^- = \Lie{\xi_\Delta}\w{g}$, whose vector field $\w{\xi}_\Delta := \w{\xi}_+ - \w{\xi}_-$ is singular on the whole half-axis $\th = 0$:
+\be \label{e:rec:xi_Delta}
+    \xi_\Delta^u = - 4\mathsf{m} \, \ln\sin\frac{\th}{2} + \frac{\mathsf{m} \, u}{r_0} , \quad \xi_\Delta^r = \mathsf{m} \left( 1 - \frac{r}{r_0} \right) , \quad \xi_\Delta^\th = \frac{2\mathsf{m} \, ( r_0 - r )}{r_0 \, r} \, \cot\frac{\th}{2} .
+\ee
+\end{enumerate}
+\end{tprop}
+\begin{proof}
+\emph{Step 1: the gauge $h_{\alpha\beta} \el^\beta = 0$.} We look for static, axisymmetric gauge vectors, $\w{\xi} = \xi^u \wpar_u + \xi^r \wpar_r + \xi^\th \wpar_\th$ with components depending on $(r,\th)$, to which a term linear in $u$ will be added in Step~2. By the formulas of Example~\ref{x:rec:gauge_flat} and (\ref{e:rec:h_Lorenz_ret}), $\w{h}' := \w{h}^{\rm L} + \Lie{\xi}\w{g}$ has
+\[
+    h'_{rr} = \frac{4\mathsf{m}}{R} - 2 \, \der{\xi^u}{r} , \quad h'_{ru} = \frac{2\mathsf{m}}{R} - \der{\xi^u}{r} - \der{\xi^r}{r} - \der{\xi^u}{u} , \quad h'_{r\th} = r^2 \, \der{\xi^\th}{r} - \der{\xi^u}{\th} ,
+\]
+and $h'_{r\ph} = 0$ identically ($\xi^\ph = 0$ and nothing depends on $\ph$). These components vanish iff
+\be \label{e:rec:strings_ODE}
+    \der{\xi^u}{r} = \frac{2\mathsf{m}}{R} , \qquad \der{\xi^r}{r} = - \der{\xi^u}{u} , \qquad \der{\xi^\th}{r} = \frac{1}{r^2} \, \der{\xi^u}{\th} ,
+\ee
+which is the system (\ref{e:rec:l_gauge_ODE}) of the present case. Since $\partial R/\partial r = ( r - r_0\cos\th )/R$, $\partial\mathsf{D}_-/\partial r = \mathsf{D}_-/R$: a primitive of $1/R$ with respect to $r$ is $\ln\mathsf{D}_-$, and the general solution of the first equation is
+\[
+    \xi^u = 2\mathsf{m} \, \ln\mathsf{D}_- + A(\th) ,
+\]
+with an arbitrary function $A$. Next, $\partial R/\partial\th = r r_0 \sin\th/R$ gives $\partial\mathsf{D}_-/\partial\th = r_0 \sin\th \, ( R + r )/R$, hence, by the second identity (\ref{e:rec:Dpm_identities}),
+\[
+    \begin{split}
+    \der{}{\th} \ln\mathsf{D}_- & = \frac{( R + r ) ( R - r + r_0\cos\th )}{R \, r_0 \sin\th} = \frac{R^2 - r^2 + R \, r_0\cos\th + r r_0\cos\th}{R \, r_0\sin\th} \\
+        & = \frac{r_0 - r\cos\th + R\cos\th}{R\sin\th} .
+    \end{split}
+\]
+On the other hand, $\partial ( R/r )/\partial r = [ r ( r - r_0\cos\th ) - R^2 ]/( R r^2 ) = - r_0 ( r_0 - r\cos\th )/( R r^2 )$, so that a primitive of $( r_0 - r\cos\th )/( R r^2 )$ is $- R/( r_0 r )$. The third equation (\ref{e:rec:strings_ODE}) is therefore solved by
+\be \label{e:rec:strings_general}
+    \xi^\th = - \frac{2\mathsf{m} \, ( R + r_0\cos\th )}{r_0 \, r\sin\th} - \frac{A'(\th)}{r} + C(\th) ,
+\ee
+and the second one, for a static vector, by $\xi^r = B(\th)$, with two other arbitrary functions $B$ and $C$.
+
+\emph{Step 2: the trace.} By the formula of Example~\ref{x:rec:gauge_flat} for the components on the spheres,
+\[
+    h'_{\th\th} = h^{\rm L}_{\th\th} + 2r \, \xi^r + 2r^2 \, \der{\xi^\th}{\th} , \qquad h'_{\ph\ph} = h^{\rm L}_{\ph\ph} + \left( 2r \, \xi^r + 2r^2 \cot\th \; \xi^\th \right) \sin^2\th ,
+\]
+and $H := h'_{m\bar{m}} = ( h'_{\th\th} + h'_{\ph\ph}/\sin^2\th )/( 2r^2 )$ is
+\be \label{e:rec:strings_H}
+    H = \frac{2\mathsf{m}}{R} + \frac{2 \, \xi^r}{r} + \frac{1}{\sin\th} \, \der{}{\th} \left( \sin\th \; \xi^\th \right) .
+\ee
+For (\ref{e:rec:strings_general}), $\partial_\th [ - 2\mathsf{m} ( R + r_0\cos\th )/( r_0 r ) ] = - 2\mathsf{m}\sin\th/R + 2\mathsf{m}\sin\th/r$: the terms in $1/R$ cancel, and
+\be \label{e:rec:strings_H_general}
+    H = \frac{1}{r} \left[ 2\mathsf{m} + 2B - \frac{( \sin\th \; A' )'}{\sin\th} \right] + \frac{( \sin\th \; C )'}{\sin\th} ,
+\ee
+of the form $- 2a^\circ/r + 2b^\circ$, as it must be away from the source (Lemma~\ref{p:rec:trace_solutions} with $\spr = - 1/r$).
+
+\emph{The vector $\w{\xi}_-$.} With $A = - 2\mathsf{m}\ln( 2r_0 )$, $B = - \mathsf{m}$ and $C = 2\mathsf{m}/( r_0\sin\th )$, $H = 0$ and $\xi^\th = 2\mathsf{m} \, ( r - R - r_0\cos\th )/( r_0 r\sin\th ) = - 2\mathsf{m} \, r_0\sin\th/( r \, \mathsf{D}_- )$ by the second identity (\ref{e:rec:Dpm_identities}): this is $\w{\xi}_-$.
+
+\emph{The vector $\w{\xi}_+$.} Let us choose $A = - 2\mathsf{m}\ln [ r_0 ( 1 - \cos\th ) ]$, so that $\xi^u = 2\mathsf{m}\ln [ \mathsf{D}_-/( r_0 ( 1 - \cos\th ) ) ] = 2\mathsf{m}\ln [ ( R + r + r_0 )^2/( 2r_0 \mathsf{D}_+ ) ]$ by the third identity (\ref{e:rec:Dpm_identities}).
+Then $\sin\th \, A' = - 2\mathsf{m} \, ( 1 + \cos\th )$ and $( \sin\th \, A' )'/\sin\th = 2\mathsf{m}$: the bracket of (\ref{e:rec:strings_H_general}) vanishes for $B = 0$. With $C = - 2\mathsf{m}\cos\th/( r_0\sin\th )$,
+\[
+    \begin{split}
+    \xi^\th & = \frac{2\mathsf{m}}{r_0 \, r\sin\th} \left[ - R - r_0\cos\th + r_0 ( 1 + \cos\th ) - r\cos\th \right] \\
+        & = \frac{2\mathsf{m} \, ( r_0 - r\cos\th - R )}{r_0 \, r\sin\th} = - \frac{2\mathsf{m} \, r\sin\th}{r_0 \, \mathsf{D}_+} ,
+    \end{split}
+\]
+by the first identity (\ref{e:rec:Dpm_identities}), and $H = ( \sin\th \, C )'/\sin\th = 2\mathsf{m}/r_0$: a constant. This constant is removed by adding the vector field $- ( \mathsf{m}/r_0 ) ( r \, \wpar_r - u \, \wpar_u )$, which obeys the last two equations (\ref{e:rec:strings_ODE}) and the homogeneous form of the first one, and changes $H$ by $2\xi^r/r = - 2\mathsf{m}/r_0$. The sum is $\w{\xi}_+$.
+
+\emph{Step 3: the components.} For both vector fields, $h^\pm_{r\alpha} = 0$ and $H^\pm = 0$ away from the axis $\th = 0$, by construction. The remaining components follow from the general expression of $( \Lie{\xi}\w{g} )_{\alpha\beta}$ recalled in Example~\ref{x:rec:gauge_flat}:
+$( \Lie{\xi}\w{g} )_{uu} = - 2 \, \partial_u ( \xi^u + \xi^r )$ and $( \Lie{\xi}\w{g} )_{u\th} = - \partial_\th ( \xi^u + \xi^r ) + r^2 \, \partial_u \xi^\th$, whence
+\[
+    h^+_{uu} = \frac{2\mathsf{m}}{R} - \frac{2\mathsf{m}}{r_0} , \qquad h^-_{uu} = \frac{2\mathsf{m}}{R} , \qquad h^\pm_{u\th} = - \der{\xi_\pm^u}{\th} ,
+\]
+and, the trace being zero, $h^\pm_{\th\th} = - h^\pm_{\ph\ph}/\sin^2\th = \frac{1}{2} ( h^\pm_{\th\th} - h^\pm_{\ph\ph}/\sin^2\th ) = r^2 \, ( \partial_\th \xi_\pm^\th - \cot\th \; \xi_\pm^\th ) = r^2 \sin\th \; \partial_\th ( \xi_\pm^\th/\sin\th )$. Now,
+\[
+    \begin{array}{l}
+    \displaystyle \der{\xi_-^u}{\th} = \frac{2\mathsf{m} \, r_0\sin\th \, ( R + r )}{R \, \mathsf{D}_-} , \\[2.5ex]
+    \displaystyle \der{\xi_+^u}{\th} = - \frac{2\mathsf{m}}{\mathsf{D}_+} \, \der{\mathsf{D}_+}{\th} + \frac{4\mathsf{m}}{R + r + r_0} \, \der{R}{\th} = - \frac{2\mathsf{m} \, r^2\sin\th}{R \, \mathsf{D}_+} ,
+    \end{array}
+\]
+the second result following from $\partial\mathsf{D}_+/\partial\th = r\sin\th \, ( R + r_0 )/R$ and from the identity $( R + r_0 ) ( R + r + r_0 ) - 2r_0 \mathsf{D}_+ = r \, ( R + r + r_0 )$ [the left-hand side is $R^2 - r_0^2 + rR + rr_0 + 2rr_0\cos\th$, and $R^2 - r_0^2 = r^2 - 2rr_0\cos\th$], which gives $2 \, \partial_\th R/( R + r + r_0 ) - \partial_\th \mathsf{D}_+/\mathsf{D}_+ = - r^2\sin\th/( R \, \mathsf{D}_+ )$. Likewise,
+\[
+    \begin{array}{l}
+    \displaystyle \sin\th \, \der{}{\th} \left( \frac{\xi_+^\th}{\sin\th} \right) = \frac{2\mathsf{m} \, r\sin\th}{r_0 \, \mathsf{D}_+^2} \, \der{\mathsf{D}_+}{\th} = \frac{2\mathsf{m} \, r^2 \sin^2\th \, ( R + r_0 )}{r_0 \, R \, \mathsf{D}_+^2} , \\[2.5ex]
+    \displaystyle \sin\th \, \der{}{\th} \left( \frac{\xi_-^\th}{\sin\th} \right) = \frac{2\mathsf{m} \, r_0\sin\th}{r \, \mathsf{D}_-^2} \, \der{\mathsf{D}_-}{\th} = \frac{2\mathsf{m} \, r_0^2 \sin^2\th \, ( R + r )}{r \, R \, \mathsf{D}_-^2} .
+    \end{array}
+\]
+Finally, with the above tetrad and $h_{r\alpha} = 0$, $h_{kk} = h_{uu}$, $h_{k\bar{m}} = h_{u\th}/( \sqrt{2} \, r )$ (the components along $\wpar_\ph$ vanish) and $h_{\bar{m}\bar{m}} = ( h_{\th\th} - h_{\ph\ph}/\sin^2\th )/( 2r^2 ) = h_{\th\th}/r^2$: we obtain (\ref{e:rec:h_plus}) and (\ref{e:rec:h_minus}). These components being real, $h_{km} = h_{k\bar{m}}$ and $h_{mm} = h_{\bar{m}\bar{m}}$.
+
+\emph{Step 4: regularity.} The functions $r$, $\cos\th$ and $R$ are smooth on the complement of $\{ O, P \}$, and so are $\mathsf{D}_\pm$; the vector field $\sin\th \, \wpar_\th = r^{-1} [ z \, ( x \, \wpar_x + y \, \wpar_y ) - ( x^2 + y^2 ) \, \wpar_z ]$ is smooth away from $O$.
+Hence $\xi_+^u$, $\xi_+^r \, \wpar_r$ and $\xi_+^\th \, \wpar_\th = - [ 2\mathsf{m} \, r/( r_0 \mathsf{D}_+ ) ] \, \sin\th \, \wpar_\th$ are smooth where $\mathsf{D}_+\neq 0$ and $r\neq 0$ (note that $P\in\mathscr{S}_+$ and that $R + r + r_0 > 0$), and so is $\w{h}^+$, $\w{h}^{\rm L}$ being smooth away from $P$. The same holds for $\w{\xi}_-$ and $\w{h}^-$, where $\mathsf{D}_-\neq 0$ ($O$ and $P$ belong to $\mathscr{S}_-$).
+At the origin, $R\to r_0$ and $\mathsf{D}_+\to 2r_0$, so that the components (\ref{e:rec:h_plus}) tend to zero. For $\th\to 0$ at fixed $r > r_0$, $R\to r - r_0$ and, by the first identity (\ref{e:rec:Dpm_identities}), $\mathsf{D}_+ \sim r^2 \th^2/[ 2 ( r - r_0 ) ]$; inserting into (\ref{e:rec:h_plus}) and (\ref{e:rec:xi_pm}) gives (\ref{e:rec:string_plus}).
+For $\th\to 0$ at fixed $r < r_0$, $R\to r_0 - r$ and $\mathsf{D}_- \sim r_0^2 \th^2/[ 2 ( r_0 - r ) ]$, whence (\ref{e:rec:string_minus}).
+
+\emph{Step 5: distributions.} The norm of the vector $\xi^\th \, \wpar_\th$ is $r \, |\xi^\th|$. By the first two identities (\ref{e:rec:Dpm_identities}), $r \, \xi_+^\th = - 2\mathsf{m} \, ( R - r_0 + r\cos\th )/( r_0\sin\th )$ and $r \, \xi_-^\th = - 2\mathsf{m} \, ( R - r + r_0\cos\th )/( r_0\sin\th )$;
+since $| r\cos\th - r_0 |\leq R$ and $| r - r_0\cos\th |\leq R$, both are bounded by $4\mathsf{m} R/( r_0\sin\th )$, and the same identities give $\mathsf{D}_+\geq r^2\sin^2\th/( 2R )$ and $\mathsf{D}_-\geq r_0^2\sin^2\th/( 2R )$.
+On every bounded set, the Cartesian components of $\w{\xi}_\pm$ are therefore bounded by a multiple of $1 + | \ln ( r\sin\th ) | + | \ln R | + 1/( r\sin\th )$ (for $\w{\xi}_-$, also $| \ln r |$), where $r\sin\th$ is the distance to the axis: these functions are locally integrable in three dimensions, and $\w{\xi}_\pm$ define distributions.
+The operators $\mathscr{E}$ and $\mathscr{K}: \w{\xi}\mapsto\Lie{\xi}\w{g}$ have constant coefficients in the Cartesian coordinates, and $\mathscr{E} \, \mathscr{K} = 0$ (gauge invariance of the linearized Einstein tensor on a Ricci-flat background, Sec.~\ref{s:lin:gauge}): this identity extends to the distributions, and $\mathscr{E}\w{h}^\pm = \mathscr{E}\w{h}^{\rm L} = 8\pi \w{T}$.
+
+The trace of $\Lie{\xi}\w{g}$ is $2 \, \wnab\cdot\w{\xi}$ and that of $\w{h}^{\rm L}$ is $4\mathsf{m}/R$, which is locally integrable. Away from the axis, $2H^\pm = 4\mathsf{m}/R + 2 \, \wnab\cdot\w{\xi}_\pm = 0$ by Step~2. The distribution $H^\pm$ is therefore the part of $\wnab\cdot\w{\xi}_\pm$ that is supported by the axis $\th = 0$. Let $\phi$ be a test function (a smooth function with compact support on the spacetime; not the coordinate $\ph$). By definition of the derivative of a distribution,
+\[
+    \langle \wnab\cdot\w{\xi}_+ , \phi \rangle = - \int \xi_+^\mu \, \partial_\mu \phi \; r^2 \sin\th \, \D u \, \D r \, \D\th \, \D\ph .
+\]
+Away from the axis, the divergence is the sum of the three terms
+\[
+    \der{\xi^u}{u} , \qquad \frac{1}{r^2} \, \der{}{r} \left( r^2 \xi^r \right) , \qquad \frac{1}{\sin\th} \, \der{}{\th} \left( \sin\th \; \xi^\th \right) ,
+\]
+each of which is a locally integrable function: for $\w{\xi}_+$ they are $\mathsf{m}/r_0$, $- 3\mathsf{m}/r_0$ and $2\mathsf{m}/r_0 - 2\mathsf{m}/R$; for $\w{\xi}_-$ they are $0$, $- 2\mathsf{m}/r$ and $2\mathsf{m}/r - 2\mathsf{m}/R$ (the third one follows from the first two and from $\wnab\cdot\w{\xi}_\pm = - 2\mathsf{m}/R$). The integral of $\xi_+^\mu \, \partial_\mu \phi$ can be split into its three terms, each of them being integrable by the above bounds ($| \partial_\th \phi |$ is bounded by a multiple of $r$), and the terms produced by the integrations by parts can be recombined, each of them being integrable as well.
+The terms in $\xi_+^u$ and $\xi_+^r$ are integrated by parts with respect to $u$ and $r$ without boundary term: $\phi$ has a compact support, $\xi_+^u$ and $r^2 \xi_+^r$ are smooth functions of these variables for $\th\neq 0$, and $r^2 \xi_+^r\to 0$ for $r\to 0$ (as does $r^2 \xi_-^r$). In the term in $\xi_+^\th$, the integration by parts with respect to $\th$ produces the boundary term
+\[
+    - \int \left[ \sin\th \; \xi_+^\th \, \phi \right] _{\th = 0}^{\th = \pi} r^2 \, \D u \, \D r \, \D\ph = 2\pi \int \left( \lim_{\th\to 0} \sin\th \; \xi_+^\th \right) \phi|_{\th = 0} \; r^2 \, \D u \, \D r ,
+\]
+the limit at $\th = \pi$ being zero. By (\ref{e:rec:string_plus}), the limit at $\th = 0$ is $- 4\mathsf{m} ( r - r_0 )/( r_0 r )$ for $r > r_0$, and it vanishes for $r < r_0$, where $\mathsf{D}_+\neq 0$.
+Since $\int \delta_{\rm N} \, \phi \, \sin\th \, \D\th \, \D\ph = \phi|_{\th = 0}$, the boundary term is the action on $\phi$ of the distribution $- 8\pi \mathsf{m} \, ( 1/r_0 - 1/r ) \, \Theta(r - r_0) \, \delta_{\rm N}$: this is $H^+$. The computation for $H^-$ is the same, with the limit (\ref{e:rec:string_minus}).
+
+\emph{Step 6: the difference.} By (\ref{e:rec:xi_pm}) and the third identity (\ref{e:rec:Dpm_identities}), $\xi_+^u - \xi_-^u = 2\mathsf{m}\ln [ ( R + r + r_0 )^2/( \mathsf{D}_+ \mathsf{D}_- ) ] + \mathsf{m}u/r_0 = 2\mathsf{m}\ln [ 2/( 1 - \cos\th ) ] + \mathsf{m}u/r_0$, with $1 - \cos\th = 2\sin^2( \th/2 )$.
+With the expressions of $\xi_\pm^\th$ found in Step~2, $\xi_+^\th - \xi_-^\th = 2\mathsf{m} \, ( r_0 - r\cos\th - r + r_0\cos\th )/( r_0 r\sin\th ) = 2\mathsf{m} \, ( r_0 - r ) ( 1 + \cos\th )/( r_0 r\sin\th )$, and $( 1 + \cos\th )/\sin\th = \cot( \th/2 )$.
+\end{proof}
+
+The algebraic statements of Property~\ref{p:rec:strings} (gauge conditions, components, limits, coefficients of the Dirac distributions, difference of the two vector fields) have been checked by computer algebra, starting from (\ref{e:rec:h_Lorenz}) and (\ref{e:rec:xi_pm}) (Sec.~\ref{s:rec:computer}); the statements of regularity and those on distributions rest on the proof alone. Let us comment on the result.
+\begin{itemize}
+\item \emph{Half strings.} The perturbation $\w{h}^+$ is in the ingoing radiation gauge and regular on the side of the origin, $r < r_0$, on the axis as well (at the origin itself it is only continuous: the congruence is singular there); it is singular on the half-line $\mathscr{S}_+$ that extends from the particle to infinity along the outgoing congruence.
+There, $h^+_{\bar{m}\bar{m}}$ diverges like the inverse of the square of the distance $r\th$ to the string and $h^+_{k\bar{m}}$ like the inverse of this distance, $h^+_{kk}$ remaining finite; the trace, which vanishes at every point off the string, is a Dirac distribution on it.
+The perturbation $\w{h}^-$ is regular beyond the particle, for $r > r_0$, and its string $\mathscr{S}_-$ joins the particle to the origin (to the horizon, for a black hole).
+These are the \defin{half-string}\index{half-string solution}\index{string singularity!half-string} solutions of Pound, Merlin and Barack \cite{PoundMB14}. [Our labels refer to the side of the string; in Ref.~\cite{PoundMB14} the label $+$ is given to the solution that is regular for $r > r_0$.] \emph{The singularity is not confined to the vicinity of the particle: it extends over a whole half-line, at arbitrary distances from the source.}
+\item \emph{Behaviour at infinity.} The two solutions are not on the same footing far from the particle. At fixed $\th\neq 0$ and for $r\to +\infty$, the components of $\w{h}^-$ tend to zero: by (\ref{e:rec:h_minus}) with $R\sim r$ and $\mathsf{D}_-\sim 2r$, $h^-_{kk}\sim 2\mathsf{m}/r$, $h^-_{k\bar{m}}\sim - \sqrt{2} \, \mathsf{m} \, r_0\sin\th/r^2$ and $h^-_{\bar{m}\bar{m}}\sim \mathsf{m} \, r_0^2 \sin^2\th/r^3$.
+Those of $\w{h}^+$ do not: by (\ref{e:rec:h_plus}) with $\mathsf{D}_+\sim r \, ( 1 - \cos\th )$, $h^+_{kk}\to - 2\mathsf{m}/r_0$ and $h^+_{\bar{m}\bar{m}}\to ( 2\mathsf{m}/r_0 ) \cot^2( \th/2 )$, while $h^+_{k\bar{m}}\sim \sqrt{2} \, \mathsf{m} \cot( \th/2 )/r$. The perturbation $\w{h}^+$ is not asymptotically flat (its gauge vector grows linearly with $r$ and with $u$): an asymmetry between the two half-string solutions that is not visible near the particle.
+\item \emph{The trace formula.} Formula (\ref{e:rec:trace_Green}) was established for smooth sources. Applied formally with $a = 0$ and $T_{\el\el} = \mathsf{m} \, \delta(r - r_0) \, \delta_{\rm N}/r^2$ (which is $\mathsf{m} \, \delta_P$, the Euclidean volume element being $r^2 \, \D r \, \sin\th \, \D\th \, \D\ph$), it gives, for $r > r_0 > r_1$,
+$H = - ( 8\pi/r^2 ) \, ( r - r_0 ) \, r r_0 \, \mathsf{m} \, \delta_{\rm N}/r_0^2 = - 8\pi \mathsf{m} \, ( 1/r_0 - 1/r ) \, \delta_{\rm N}$, and, for $r < r_0 < r_1$, $H = - 8\pi \mathsf{m} \, ( 1/r - 1/r_0 ) \, \delta_{\rm N}$: exactly (\ref{e:rec:string_trace}).
+The half-string solutions thus realize the two situations of Sec.~\ref{s:rec:shadow}: $\w{h}^+$ is a perturbation whose trace vanishes on the side of the origin, $\w{h}^-$ one whose trace vanishes beyond the particle. The negative sign is that of point~3 of Property~\ref{p:rec:trace_source}.
+\item \emph{Why the string cannot be removed.} The perturbations $\w{h}^+$ and $\w{h}^-$ differ by the gauge transformation of vector $\w{\xi}_\Delta$, which preserves the gauge $h_{\alpha\beta} \el^\beta = 0$: a residual gauge transformation. Indeed, (\ref{e:rec:xi_Delta}) is of the form (\ref{e:rec:residual_flat}) with $F = \xi_\Delta^u$, $G = \mathsf{m}$, $V^\th = - ( 2\mathsf{m}/r_0 ) \cot( \th/2 )$ and $V^\ph = 0$.
+Its vector field is singular on the whole half-axis $\th = 0$, on both sides of the particle, although it is needed only to move the string from one side to the other: this is the phenomenon announced at the end of Sec.~\ref{s:rec:shadow}.
+The obstruction is the trace equation. Let $\w{h}'$ be a solution of $\mathscr{E}\w{h}' = 8\pi \w{T}$ that obeys $h'_{\alpha\beta} \el^\beta = 0$ \emph{in the sense of distributions} on an open set $\mathscr{U}$ that contains $P$ and not $O$.
+Identity (\ref{e:rec:trace_equation}) is an identity between linear differential operators with smooth coefficients, acting on the components of the fields that obey this gauge condition; it therefore holds for distributions, and (\ref{e:rec:trace_T}) reads, with $D = \partial_r$, $\varepsilon = 0$ and $\spr = - 1/r$,
+\be \label{e:rec:strings_trace_eq}
+    \dder{H'}{r} + \frac{2}{r} \, \der{H'}{r} = - 8\pi \mathsf{m} \, \delta_P \qquad\mbox{on } \mathscr{U} , \qquad H' := h'_{m\bar{m}} .
+\ee
+Consequently, $H'$ cannot vanish on $\mathscr{U}$ away from the world line of the particle: it would be supported by this world line, hence be locally a finite sum of derivatives of $\delta_P$ with coefficients depending on $t$, of some maximal order $n$, and the left-hand side of (\ref{e:rec:strings_trace_eq}) would contain derivatives of order $n + 2$ (at $P$, $\partial_r = \partial_z$), which the right-hand side does not.
+Since a perturbation in the ingoing radiation gauge is traceless wherever it is a smooth field, \emph{no solution that obeys $h_{\alpha\beta} \el^\beta = 0$ in the sense of distributions near the particle is in the ingoing radiation gauge and regular away from the particle.}
+More precisely, away from the particle, (\ref{e:rec:strings_trace_eq}) gives $H' = b + a/r$ along each ray, with $a$ and $b$ independent of $r$, and at $P$ it imposes a jump of $\partial_r H'$ on the ray through the particle, equal to $- 8\pi \mathsf{m} \, \delta_{\rm N}/r_0^2$: the trace cannot vanish on both sides of the particle.
+The solutions $\w{h}^+$ and $\w{h}^-$ are the two extreme cases. [They do obey the gauge condition in the sense of distributions: the derivatives of $\w{\xi}_\pm$ that enter $( \Lie{\xi_\pm}\w{g} )_{r\alpha}$, namely $\partial_r \xi^\mu$, $\partial_u \xi^u$ and $\partial_\th \xi^u$, are locally integrable functions on the complement of $O$ (by Step~3 and the bounds of Step~5, $| \partial_\th \xi_+^u |\leq 4\mathsf{m}/\sin\th$ and $| \partial_\th \xi_-^u |\leq 4\mathsf{m} \, ( R + r )/( r_0\sin\th )$, and $r^2 \, \partial_r \xi_\pm^\th = \partial_\th \xi_\pm^u$),
+and no term supported by the axis arises, the boundary term of the integration by parts with respect to $\th$ being that of $\sin\th \; \xi_\pm^u$, which tends to zero.]
+
+In terms of gauge transformations: by (\ref{e:rec:trace_flat}), a residual gauge transformation changes $H$ by a term of the form $b + a/r$, where $a$ and $b$ (functions on the spheres or, as here, distributions) do not depend on $r$. \emph{They are the same on both sides of the particle}, provided that the transformation preserves the gauge condition in the sense of distributions, at $P$ included.
+For instance, by (\ref{e:rec:string_trace}), $H^+ - H^- = - 8\pi \mathsf{m} \, ( 1/r_0 - 1/r ) \, \delta_{\rm N}$ for all $r$, which is of this form, with $a = 8\pi \mathsf{m} \, \delta_{\rm N}$ and $b = - 8\pi \mathsf{m} \, \delta_{\rm N}/r_0$.
+With such a transformation, the string can be moved to the other side of the particle, or shared between the two sides, but not removed. This is the argument of Ref.~\cite{PoundMB14}: the free functions of the residual gauge cannot depend on the coordinate along the ray, whereas the removal of the string would require different functions on the two sides.
+To get rid of the string, the gauge condition must be given up somewhere; we shall do so below, on the sphere through the particle.
+[The hypothesis at $P$ matters. The vector field (\ref{e:rec:residual_flat}) with $F = - ( 4\pi \mathsf{m}/r_0 ) \, u \, \delta_{\rm N}$, $G = - 4\pi \mathsf{m} \, \delta_{\rm N} + \frac{1}{2} \Delta_{\SS^2} F$ and $V^A = 0$, multiplied by $\Theta(r - r_0)$, preserves the gauge condition except at $P$ and, by (\ref{e:rec:trace_flat}), generates the trace $8\pi \mathsf{m} \, ( 1/r_0 - 1/r ) \, \delta_{\rm N}$ for $r > r_0$, which cancels $H^+$.
+But it is supported by the axis and changes nothing elsewhere: $h^+_{\bar{m}\bar{m}}$ still diverges near $\mathscr{S}_+$. The vanishing of the distribution $H$ away from the particle is necessary for the absence of a string, not sufficient.]
+\item \emph{Full strings.} For any real numbers $c_+$ and $c_-$ such that $c_+ + c_- = 1$, $c_+ \, \w{h}^+ + c_- \, \w{h}^-$ is a solution with the same source, in the ingoing radiation gauge away from the axis, which is singular on both $\mathscr{S}_+$ and $\mathscr{S}_-$ if $c_+ c_-\neq 0$: a \defin{full-string}\index{string singularity!full-string} solution.
+\end{itemize}
+
+\paragraph{The no-string solution and its price.} Since $\w{h}^+$ is regular for $r < r_0$ and $\w{h}^-$ for $r > r_0$, let us use the gauge vector $\w{\xi}_+$ inside the sphere $r = r_0$ that passes through the particle and $\w{\xi}_-$ outside:
+\be \label{e:rec:no_string}
+    \w{\xi}_{\rm NS} := \Theta(r_0 - r) \, \w{\xi}_+ + \Theta(r - r_0) \, \w{\xi}_- = \w{\xi}_- + \Theta(r_0 - r) \, \w{\xi}_\Delta , \qquad \w{h}^{\rm NS} := \w{h}^{\rm L} + \Lie{\xi_{\rm NS}}\w{g} ,
+\ee
+the Lie derivative being taken in the sense of distributions. The vector field $\w{\xi}_{\rm NS}$ is locally integrable; it is discontinuous across the sphere, and unbounded near $P$ only. Indeed, for $r\leq r_0$, $r_0 - r\cos\th\geq 0$, hence $\mathsf{D}_+\geq R$ and $r \, |\xi_+^\th| = 2\mathsf{m} \, r^2 \sin\th/( r_0 \, \mathsf{D}_+ )\leq 2\mathsf{m} \, r/r_0$, since the distance $r\sin\th$ to the axis is smaller than $R$;
+for $r\geq r_0$, $r - r_0\cos\th\geq 0$, hence $\mathsf{D}_-\geq R$ and $r \, |\xi_-^\th| = 2\mathsf{m} \, r_0\sin\th/\mathsf{D}_-\leq 2\mathsf{m}$, since $r_0\sin\th$, the distance of $P$ to the half-line of colatitude $\th$ issued from $O$ (or to the line that carries it), is smaller than $R$.
+The Cartesian components of $\w{\xi}_{\rm NS}$ are thus bounded on every bounded set by a multiple of $1 + | \ln R |$. By the argument of Step~5, $\w{h}^{\rm NS}$ is a solution of the linearized Einstein equation with the source $\w{T}$ on the whole spacetime: it is a \defin{no-string}\index{no-string solution} solution in the sense of Ref.~\cite{PoundMB14}, where the gauge vectors of two half-string solutions are glued in this way.
+
+Away from the sphere $r = r_0$, $\w{h}^{\rm NS}$ coincides with the field
+\be \label{e:rec:no_string_reg}
+    \w{h}^{\rm NS}_{\rm reg} := \left\{ \begin{array}{ll} \w{h}^+ & \quad\mbox{for } r < r_0 , \\ \w{h}^- & \quad\mbox{for } r > r_0 , \end{array} \right.
+\ee
+which is in the ingoing radiation gauge and smooth on each side of the sphere (except at the origin, where it is only continuous): there is no string. But $\w{h}^{\rm NS}_{\rm reg}$ is discontinuous across the sphere. By (\ref{e:rec:h_plus}) and (\ref{e:rec:h_minus}) at $r = r_0$, where $\mathsf{D}_+ = \mathsf{D}_- = R + r_0 ( 1 - \cos\th )$,
+\be \label{e:rec:no_string_jump}
+    \left[ h_{kk} \right] = \frac{2\mathsf{m}}{r_0} , \qquad \left[ h_{k\bar{m}} \right] = - \frac{\sqrt{2} \, \mathsf{m}}{r_0} \, \cot\frac{\th}{2} , \qquad \left[ h_{\bar{m}\bar{m}} \right] = 0 ,
+\ee
+where $[ \, \cdot \, ]$ denotes the value for $r\to r_0^+$ minus the value for $r\to r_0^-$ [for the second one, $h^-_{k\bar{m}} - h^+_{k\bar{m}} = - \sqrt{2} \, \mathsf{m}\sin\th \, ( R + 2r_0 )/( R \, \mathsf{D}_+ )$ at $r = r_0$, with $\mathsf{D}_+ = R \, ( R + 2r_0 )/( 2r_0 )$ since $R^2 = 2r_0^2 ( 1 - \cos\th )$]. The jump is singular at the position of the particle only.
+
+The two fields are not equal: the derivative of the discontinuous vector field $\w{\xi}_{\rm NS}$ contains a term supported by the sphere. As distributions on the whole spacetime,
+\be \label{e:rec:no_string_delta}
+    \encadre{ \w{h}^{\rm NS} = \w{h}^{\rm NS}_{\rm reg} + \delta(r - r_0) \; \xi_\Delta^u \left( \dd r\otimes\dd t + \dd t\otimes\dd r \right) , \qquad \xi_\Delta^u = - 2\mathsf{m} \, \ln\sin^2\frac{\th}{2} + \frac{\mathsf{m} \, u}{r_0} . }
+\ee
+To prove it, let $\phi^{\alpha\beta}$ be a symmetric tensor field with smooth components and compact support. By definition, $\langle \Lie{\xi_{\rm NS}}\w{g} , \w{\phi} \rangle = - 2 \int \xi_{{\rm NS}\,\alpha} \, \nabla_\beta \phi^{\alpha\beta} \, \D V$, where $\D V$ is the volume element of the metric.
+Let us remove from the domain of integration the points at a distance smaller than $\varepsilon$ from $O$ or from $P$ (in the Euclidean spaces $t = \mathrm{const}$), and integrate by parts separately in the regions $r < r_0$ and $r > r_0$, where $\w{\xi}_{\rm NS}$ is smooth up to the boundary. Three kinds of terms appear.
+(i) The integrals of $( \Lie{\xi_+}\w{g} )_{\alpha\beta} \, \phi^{\alpha\beta}$ over the first region and of $( \Lie{\xi_-}\w{g} )_{\alpha\beta} \, \phi^{\alpha\beta}$ over the second one, which converge for $\varepsilon\to 0$:
+near $P$, the Cartesian derivatives of the components of $\w{\xi}_+$ (for $r\leq r_0$) and of $\w{\xi}_-$ (for $r\geq r_0$) are bounded by a multiple of $1/R$:
+these components are built from $\ln\mathsf{D}_\pm$ and from the vector field $r\sin\th \, \wpar_\th = z \, ( x \, \wpar_x + y \, \wpar_y ) - ( x^2 + y^2 ) \, \wpar_z$ divided by $\mathsf{D}_+$ or by $r^2 \mathsf{D}_-$, the latter being smooth, of norm $r^2 \sin\th\leq r R$, the gradients of $\mathsf{D}_\pm$ being bounded and $\mathsf{D}_\pm\geq R$ in the region considered;
+near $O$, the derivatives of the components of $\w{\xi}_+$ are bounded by a multiple of $1/r$. Together with $\w{h}^{\rm L}$, these terms give $\w{h}^{\rm NS}_{\rm reg}$.
+(ii) The boundary terms on the surfaces at the distance $\varepsilon$ from $O$ and from $P$, which are bounded by a multiple of $\varepsilon^2 \, ( 1 + | \ln\varepsilon | )$ and tend to zero.
+(iii) The boundary terms on the two sides of the sphere $r = r_0$, whose unit normal is $\wnab r$: they add up to $- 2 \int_{r = r_0} ( \xi_{+\alpha} - \xi_{-\alpha} ) \, \phi^{\alpha\beta} \, \nabla_\beta r \; \D S$, i.e. to the action on $\w{\phi}$ of the distribution $- \delta(r - r_0) \, ( \uu{\xi}_\Delta\otimes\dd r + \dd r\otimes\uu{\xi}_\Delta )$, where $\uu{\xi}_\Delta$ is the 1-form associated with $\w{\xi}_\Delta$ by the metric; the coefficient, in $\ln\sin( \th/2 )$, is integrable on the sphere.
+[This is the term $\partial_\alpha \Theta \; \xi_\beta + \partial_\beta \Theta \; \xi_\alpha$ of the formal rule $( \Lie{\Theta\xi}\w{g} )_{\alpha\beta} = \Theta \, ( \Lie{\xi}\w{g} )_{\alpha\beta} + \partial_\alpha \Theta \; \xi_\beta + \partial_\beta \Theta \; \xi_\alpha$, with $\partial_\alpha [ \Theta(r_0 - r) ] = - \delta(r - r_0) \, \partial_\alpha r$.]
+Now, at $r = r_0$, $\xi_\Delta^r = \xi_\Delta^\th = 0$ by (\ref{e:rec:xi_Delta}), so that $\uu{\xi}_\Delta = g_{\alpha\mu} \, \xi_\Delta^\mu \, \dd x^\alpha = - \xi_\Delta^u \, ( \dd u + \dd r ) = - \xi_\Delta^u \, \dd t$, which gives (\ref{e:rec:no_string_delta}).
+
+The term supported by the sphere has three noteworthy features. (i) It is not in the gauge $h_{\alpha\beta} \el^\beta = 0$: its contraction with $\wl = \wpar_r$ is $\delta(r - r_0) \, \xi_\Delta^u \, ( \dd t + \dd r )$.
+(ii) It is not static, although the source and $\w{h}^{\rm NS}_{\rm reg}$ are: it contains the term $\mathsf{m} \, u/r_0$, which comes from the vector field $- ( \mathsf{m}/r_0 ) ( r \, \wpar_r - u \, \wpar_u )$ of Step~2.
+(iii) Its static part has all the multipoles: since $\ln\sin^2( \th/2 ) = - 1 - \frac{3}{2} \cos\th + \cdots$, where the dots stand for the multipoles $\ell\geq 2$, the part $\ell\geq 2$ of the coefficient of $\dd r\otimes\dd t + \dd t\otimes\dd r$ is $- 2\mathsf{m} \, [ 1 + \frac{3}{2} \cos\th + \ln\sin^2( \th/2 ) ] \, \delta(r - r_0)$,
+which coincides with the delta-function term of the multipoles $\ell\geq 2$ obtained in the flat-space example of Ref.~\cite{PoundMB14} [their Eq.~(201), derived there in the Regge--Wheeler gauge].
+The multipoles $\ell = 0$ and $\ell = 1$ are treated differently in that reference (they are taken in the Lorenz gauge), and the solution obtained there is static: it is not $\w{h}^{\rm NS}$.
+
+\emph{Can the term supported by the sphere be dropped?} No: $\w{h}^{\rm NS}_{\rm reg}$ alone is not a solution of the linearized Einstein equation with the source $\w{T}$, as stressed in Ref.~\cite{PoundMB14}: it is the gauge vectors that must be glued, not the perturbations. To see it, let us work on the complement of the axis $\th = 0$, where $\w{h}^\pm$ and $\w{\xi}_\Delta$ are smooth and $\w{T} = 0$. There, by point~4 of Property~\ref{p:rec:strings}, $\w{h}^{\rm NS}_{\rm reg} = \w{h}^- + \Theta(r_0 - r) \, \Lie{\xi_\Delta}\w{g}$, and $\w{h}^-$ has a vanishing linearized Ricci tensor, so that the question is whether the second term, a pure gauge field cut off at the sphere, has one too.
+Let us first replace the Heaviside function by a smooth function $\chi(r)$. The tensor $\chi \, \Lie{\xi_\Delta}\w{g}$ is invariant under the time translations, its components in the retarded coordinates being independent of $u$ [by (\ref{e:rec:xi_Delta}), $\xi_\Delta^u$ is affine in $u$ and the other components do not depend on it];
+for such a tensor $\w{h}$ on Minkowski spacetime, (\ref{e:lin:delta_Ricci}) gives, in the Cartesian coordinates, $\delta R_{tt} = - \frac{1}{2} \Delta_{\rm E} h_{tt}$ (all the terms that contain a derivative with respect to $t$ vanish). Here $h_{tt} = \chi \, ( \Lie{\xi_\Delta}\w{g} )_{uu} = - 2\chi \, \partial_u ( \xi_\Delta^u + \xi_\Delta^r ) = - 2\mathsf{m} \chi/r_0$, hence
+\be \label{e:rec:no_string_Ricci}
+    \delta\w{R} \lld \chi \, \Lie{\xi_\Delta}\w{g} \rld ( \wpar_t, \wpar_t ) = \frac{\mathsf{m}}{r_0} \, \Delta_{\rm E} \chi = \frac{\mathsf{m}}{r_0} \left( \chi'' + \frac{2}{r} \, \chi' \right) .
+\ee
+This component vanishes only for the harmonic functions $\chi = \alpha + \beta/r$ ($\alpha$ and $\beta$ constant), and not for a function that passes from the value $1$ to the value $0$ and is constant elsewhere. The same computation holds in the sense of distributions for $\chi = \Theta(r_0 - r)$ (the formula $\delta R_{tt} = - \frac{1}{2} \Delta_{\rm E} h_{tt}$ has constant coefficients):
+the result is then $( \mathsf{m}/r_0 ) \, \Delta_{\rm E} [ \Theta(r_0 - r) ] = - ( \mathsf{m}/r_0 ) \, [ \delta'(r - r_0) + ( 2/r ) \, \delta(r - r_0) ]$, a non-zero distribution supported by the sphere. Hence \emph{the juxtaposition of the two regular halves is not a solution of the linearized Einstein equation with the source $\w{T}$ alone;
+the no-string solution is complete only with the term supported by the sphere $r = r_0$, which is not in the gauge $h_{\alpha\beta} \el^\beta = 0$.}
+[In $\w{h}^{\rm NS}$, the above distribution is cancelled by the contribution of the term supported by the sphere, which is $\partial_t \partial^i h_{ti} = ( \mathsf{m}/r_0 ) \, \partial_i [ \delta(r - r_0) \, \partial^i r ] = ( \mathsf{m}/r_0 ) \, [ \delta'(r - r_0) + ( 2/r ) \, \delta(r - r_0) ]$: the time dependence noticed in (ii) is essential.]
+
+This situation should be compared with that of Sec.~\ref{s:rec:off_shell}. There, a potential glued across a hypersurface generates a perturbation that stays in the radiation gauge, terms supported by the hypersurface included, at the price of an effective source that is orthogonal to $\wl$.
+Here, there is no additional source, but the term supported by the sphere leaves the gauge; and the ``source'' of $\w{h}^{\rm NS}_{\rm reg}$ on the sphere is not orthogonal to $\wl$: for the smooth cut-off, the same computation gives $\delta R_{rr} = 0$ but
+\be \label{e:rec:no_string_Ricci_lm}
+    \delta\w{R} \lld \chi \, \Lie{\xi_\Delta}\w{g} \rld ( \wpar_r, \wpar_\th ) = - \frac{\mathsf{m}}{r \, r_0} \, \cot\frac{\th}{2} \left[ r r_0 \, \chi'' + 2 ( r - r_0 ) \, \chi' \right] ,
+\ee
+a component along $\wl$ and $\w{m}$, which becomes $\mathsf{m} \cot( \th/2 ) \, \delta'(r - r_0)$ for $\chi = \Theta(r_0 - r)$ [since $( r - r_0 ) \, \delta(r - r_0) = 0$].
+Note that (\ref{e:rec:no_string_Ricci}) involves the monopole only, whereas this component contains all the multipoles $\ell\geq 1$: the failure of $\w{h}^{\rm NS}_{\rm reg}$ to be a solution cannot be cured by a term of the multipoles $\ell\leq 1$.
+For the computation of quantities defined on each side separately, the term supported by the sphere plays no role; it matters whenever the perturbation is needed as a single field, for instance as the source of the second-order perturbation.
+
+\paragraph{Black holes.} For a particle in orbit around a Kerr black hole, no closed form is available. What is known is the following\stated. Barack and Ori \cite{BaracO01} exhibited the phenomenon on the present example (a static particle in flat spacetime, in the gauge $h_{\alpha\beta} \el^\beta = 0$, without the condition on the trace, and at leading order near the particle):
+even in this simplest case, the transformation from the Lorenz gauge to the radiation gauge is pathological, the singularity of the perturbation not being confined to the particle; they inferred from it that this transformation is irregular for all orbits.
+Pound, Merlin and Barack \cite{PoundMB14} analysed the local structure of the singularity, at leading order near the particle, for an arbitrary geodesic of an algebraically special vacuum spacetime, and obtained the above classification: half-string solutions, whose string follows the principal null geodesic through the particle, on one side or the other; full-string solutions;
+and no-string solutions, obtained by gluing the gauge vectors of two half-string solutions along a surface through the particle: they are regular on both sides of this surface, across which they have a jump and, possibly, a delta function.
+That the strings extend all the way to infinity or to the horizon, and that delta functions are present on the surface, as in the flat-space example, is expected but not proved in general.
+On the basis of the flat-space example, they argued that the reconstruction mode by mode from the Weyl scalars (Secs.~\ref{s:rec:inversion_modes} and \ref{s:rec:TS_relation}), performed separately inside and outside the sphere through the particle, yields the regular halves, i.e. a no-string solution deprived of its terms supported by the sphere and, in flat spacetime, of its multipoles $\ell = 0$ and $\ell = 1$;
+for the Kerr spacetime, where the perturbation is not decomposed into such multipoles, this is a conjecture. It is the basis of the computations of the gravitational self-force in the radiation gauges (Chap.~\fwdref{s:gsf}{12}).
+The reconstructed halves must thus be completed, first of all by the perturbations of the mass and of the angular momentum, which is the subject of the next subsection.
+
+Two remarks to conclude. First, the present strings must not be confused with the singularity of the potential $\psi_J$ of Sec.~\ref{s:rec:Kerr_family}: there, the metric perturbation $\w{h}_J$ is regular on the axis, and only its Hertz potential is singular; here, the metric perturbation itself is singular.
+The Hertz potentials of $\w{h}^\pm$, which could be obtained from (\ref{e:rec:h_plus})-(\ref{e:rec:h_minus}) by two integrations with respect to $r$ [Eq.~(\ref{e:rec:IRG_Kerr}) for $h_{\bar{m}\bar{m}}$], up to two functions of the angles to be fixed by the other components, are not computed here.
+Second, the example is static, and its strings are straight lines of the Euclidean space; for a moving particle, the string at a given time is made of the points reached by the principal null geodesics that left the particle at earlier times (or, for the other half, of the points of the geodesics that will reach the particle at later times), and it is curved in general (not for a radial motion).
+
 \begin{notation}
 In this section: $\mathscr{P}_0^\dagger$, $\mathscr{P}_4^\dagger$ are the adjoints (\ref{e:rec:P_dagger}) of the operators $\mathscr{P}_0$, $\mathscr{P}_4$; $\vartheta$ is an arbitrary scalar field, to which they are applied (not to be confused with the coordinate $\th$ and the expansion $\theta_{(\wl)}$); in Examples~\ref{x:rec:Vaidya_out} and \ref{x:rec:Vaidya_in}, $\mu$ is the profile of the null dust, not the spin coefficient of (\ref{e:rec:P4_dagger}); $B(u,\th,\ph)$ is the function of Example~\ref{x:rec:dust_off_shell} (elsewhere in this chapter, $B$ has other meanings), $\mathscr{Z}$ a hypersurface along which two potentials are glued, $A_0(u)$ and $A_1(u)$ the functions that parametrize the spherically symmetric residual gauge vectors; $\mathscr{N}$ is distinct from the normalization factors $N_2$;
 $\mathscr{K}$ is the operator $\w{\xi}\mapsto\Lie{\xi}\w{g}$; $\w{T}^{\rm eff}$ is the effective source of a Hertz potential off shell, $\mathscr{N} := \mathcal{T}_{-2}\psi/( 2\bar\zeta )$ and $\mathscr{N}' := \mathcal{T}_2\psi'/( 2\bar\zeta )$;
 $H := h_{m\bar{m}}$ is half the trace of a perturbation in the gauge $h_{\alpha\beta} \el^\beta = 0$, $\mathsf{G}(r,r')$ the Green function (\ref{e:rec:trace_G}), $c := a\cos\th$ (in the proof of Property~\ref{p:rec:trace_source} only), $\mathsf{I}_n$ the moments (\ref{e:rec:trace_moments}) of $T_{\el\el}$ along a principal null geodesic;
 $\mu(u)$, $\mu(v)$ are the profiles of the linearized Vaidya solutions, $\delta m$ the energy of the shell, $r_0(u)$ the radius at which the outgoing geodesic of retarded time $u$ crosses it, $f_0 := f(r_0)$, $\mathfrak{c}(r) := 2 \, \partial r_*/\partial m$ (not to be confused with the Starobinsky constant $\mathfrak{C}$), $\w{\xi}_M := \mathfrak{c}(r) \, \wpar_u$, $\w{\xi}$ and $\w{\xi}_\star$ the gauge vectors (\ref{e:rec:shell_xi}) and (\ref{e:rec:shell_gauge}); $\Theta$ is the Heaviside function.
+In Sec.~\ref{s:rec:strings}: $\mathsf{m}$ is the mass of the particle, $P$ its position (on the axis $\th = 0$, at the distance $r_0$ from the origin $O$), $\delta_P$ the Dirac distribution at $P$ in the Euclidean space, $R$ the distance to $P$, $\mathsf{D}_\pm$ the functions (\ref{e:rec:def_R_Dpm}),
+$\mathscr{S}_+$ and $\mathscr{S}_-$ the two parts of the axis $\th = 0$ on which they vanish (the strings); $\w{h}^{\rm L}$ is the perturbation in the Lorenz gauge, $\w{\xi}_\pm$ the gauge vectors (\ref{e:rec:xi_pm}), $\w{h}^\pm$ the half-string perturbations (the label is the side of the string; the convention of Ref.~\cite{PoundMB14} is the opposite), $H^\pm$ half their trace, $\w{\xi}_\Delta := \w{\xi}_+ - \w{\xi}_-$, $\uu{\xi}_\Delta$ the associated 1-form,
+$\w{\xi}_{\rm NS}$ the glued gauge vector (\ref{e:rec:no_string}), $\w{h}^{\rm NS}$ the no-string perturbation and $\w{h}^{\rm NS}_{\rm reg}$ its regular part (\ref{e:rec:no_string_reg}), $[ \, \cdot \, ]$ a jump across the sphere $r = r_0$, $\delta_{\rm N}$ the Dirac distribution at the north pole of the unit sphere, $\Delta_{\rm E}$ the Laplacian of the Euclidean space $t = \mathrm{const}$, $\delta\w{R}$ the linearized Ricci tensor ($R$ alone is the distance to $P$, not a curvature);
+$\phi$ and $\phi^{\alpha\beta}$ are test fields (not the coordinate $\ph$), $c_\pm$ the coefficients of a full-string solution, $\w{h}'$ a generic perturbation obeying the gauge condition near $P$ and $H' := h'_{m\bar{m}}$, $\mathscr{U}$ an open set; $A$, $B$, $C$ are the arbitrary functions of $\th$ of the proof of Property~\ref{p:rec:strings} and $\chi(r)$ a cut-off function (these letters have other meanings elsewhere).
 \end{notation}
 
 \section{Computer algebra checks} \label{s:rec:computer}
@@ -5345,3 +5639,18 @@ In all, $94$ checks, of which $35$ are negative controls ($27$ deliberately wron
 the non-vacuity tests are that the Einstein tensor of $\mathscr{S}_0^\dagger\psi$ does not vanish and that $\mathscr{S}_0^\dagger\psi$ itself is not divergence-free.
 The limitations are the following. The general formulas (\ref{e:rec:P_dagger}) are tested only through their reduced forms on the Kerr spacetime with the Kinnersley tetrad, at one point for each set of parameters; the components of $\Lie{\xi}\w{g}$ in Example~\ref{x:rec:Vaidya_in} are tested through the components of $\w{h}'$ only;
 Lemma~\ref{p:rec:WEC_class}, the relation (\ref{e:rec:T_mmbar_conservation}), the sign statements of Property~\ref{p:rec:trace_source} and the averaging argument at the end of Example~\ref{x:rec:Vaidya_in} are not tested; in Example~\ref{x:rec:dust_off_shell}, the script starts from the reduced forms (\ref{e:rec:Teff_IRG}), not from the Einstein operator, and the statement on the multipoles is not tested (only the vanishing of the average of $3\cos^2\th - 1$); formula (\ref{e:rec:trace_Green}) is tested on the Schwarzschild example only, the equation (\ref{e:rec:trace_equation}) from which it derives having been tested on the Kerr spacetime with \texttt{rec\_check4.py}.
+
+\paragraph{Section~\ref{s:rec:cures} (second part).} The script \texttt{rec\_check11.py} (SymPy, exact except for the behaviour at infinity, tested by a numerical evaluation of the six components at $r = 10^{12}$ for one value of $\th$; about ten seconds) deals with Sec.~\ref{s:rec:strings}. The functions of $R$ are handled exactly, by reduction of polynomials modulo $R^2 = r^2 + r_0^2 - 2rr_0\cos\th$. The script checks:
+(i) that $\w{h}^{\rm L}$ has a vanishing linearized Ricci tensor away from the particle (Cartesian coordinates), and the form of its trace-reversed tensor; (ii) the identities (\ref{e:rec:Dpm_identities});
+(iii) that the vector fields (\ref{e:rec:xi_pm}) obey the equations (\ref{e:rec:strings_ODE}) and give $H = 0$ in (\ref{e:rec:strings_H}), the two expressions of $\xi_+^u$ and of $\xi_+^\th$, and the constant trace $2\mathsf{m}/r_0$ found before the last term of $\w{\xi}_+$ is added;
+(iv) the components (\ref{e:rec:h_plus}) and (\ref{e:rec:h_minus}), against $\w{h}^{\rm L} + \Lie{\xi_\pm}\w{g}$ computed in the retarded coordinates with the general formula of the Lie derivative (ten components each);
+(v) the limits (\ref{e:rec:string_plus}) and (\ref{e:rec:string_minus}), the vanishing of the singular terms on the other side of the particle, the values on the axis $\th = \pi$ and at the origin;
+(vi) the coefficients of (\ref{e:rec:string_trace}) and their agreement with the Green function (\ref{e:rec:trace_G}) for $a = 0$; (vii) the vector field (\ref{e:rec:xi_Delta}), its residual form, and the jumps (\ref{e:rec:no_string_jump});
+(viii) formulas (\ref{e:rec:no_string_Ricci}) and (\ref{e:rec:no_string_Ricci_lm}) and the components $\delta R_{rr}$, $\delta R_{r\ph}$, $\delta R_{u\th}$, $\delta R_{ur}$ of the linearized Ricci tensor of $\chi \, \Lie{\xi_\Delta}\w{g}$, from the covariant expression in the retarded coordinates, for an unspecified function $\chi(r)$;
+the formal rule for $\Lie{\chi\xi_\Delta}\w{g}$ and the form of the term in $\chi'$ at $r = r_0$; the multipoles $\ell = 0$ and $\ell = 1$ of $\ln\sin^2( \th/2 )$;
+(ix) the three terms of the divergence of $\w{\xi}_\pm$ used in Step~5, the form $b + a/r$ of the coefficients of $\delta_{\rm N}$ in $H^\pm$ and the jump of their derivative at $r = r_0$, the behaviour of the components of $\w{h}^\pm$ at infinity, and the leading term $h^+_{tz} = - ( \mathsf{m}/r_0^2 ) \, r \, ( 1 + \cos^2\th ) + O(r^2)$ of a Cartesian component near the origin, which shows that $\w{h}^+$ is not differentiable there.
+In all, $55$ checks, of which $8$ are negative controls (wrong variants that must be detected, and two tests that a quantity does not vanish identically). The limitations are the following:
+the regularity statements of point~2 of Property~\ref{p:rec:strings} are tested only through limits of the tetrad components, not as statements of smoothness;
+the distributional statements --- the equation $\Delta_{\rm E} ( 4\mathsf{m}/R ) = - 16\pi \mathsf{m} \, \delta_P$ (only the vacuum equation away from $P$ is tested), local integrability, the identity $\mathscr{E} \, \mathscr{K} = 0$ for distributions, the integration by parts of Step~5, identity (\ref{e:rec:no_string_delta}) --- are not tested, only the limits and the coefficients that enter them;
+the inequalities used for the local integrability ($\mathsf{D}_\pm\geq R$ on the relevant side, etc.), the cancellation of (\ref{e:rec:no_string_Ricci}) by the term supported by the sphere, the argument based on (\ref{e:rec:strings_trace_eq}) and the comparison with Ref.~\cite{PoundMB14} (beyond the multipoles $\ell = 0, 1$ of $\ln\sin^2( \th/2 )$) are not tested either;
+in item (vi), the Green function is entered by hand for $a = 0$, so that (\ref{e:rec:trace_G}) itself is not tested again; the symbolic negative controls, of the form ``this expression is not zero'', would also pass if the simplification merely failed (only the numerical one is immune); nothing is tested for a moving particle or for a black hole.
