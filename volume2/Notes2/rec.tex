@@ -16,8 +16,9 @@ The first step, which is the subject of Sec.~\ref{s:rec:sources}, is to redo the
 Read properly, the computation yields an identity between differential operators, valid for \emph{all} symmetric tensor fields and not only for the solutions of the linearized Einstein equation, which is the key to the reconstruction of the metric perturbation in the subsequent sections.
 
 \emph{This introduction is provisional: it will be completed when the chapter is finished. In the present state of the chapter, a section number followed by an asterisk refers to a section that is not yet written, with the number that it will have in the complete chapter:
-Sec.~10.7$^\ast$ (sources: the obstruction to the radiation gauges and its cures), Sec.~10.8$^\ast$ (a particle in circular orbit), Sec.~10.9$^\ast$ (geometry of a perturbed horizon), Sec.~10.10$^\ast$ (static tidal fields and Love numbers), Sec.~10.11$^\ast$ (tidal heating) and Sec.~10.12$^\ast$ (the interior under perturbation).
-These numbers should not be confused with that of Sec.~\ref{s:rec:computer} (computer algebra checks), which is the last section written so far and will be renumbered.}
+Sec.~10.8$^\ast$ (a particle in circular orbit), Sec.~10.9$^\ast$ (geometry of a perturbed horizon), Sec.~10.10$^\ast$ (static tidal fields and Love numbers), Sec.~10.11$^\ast$ (tidal heating) and Sec.~10.12$^\ast$ (the interior under perturbation).
+Section~\ref{s:rec:cures} (sources: the obstruction to the radiation gauges and its cures) is only partly written.
+These numbers should not be confused with that of Sec.~\ref{s:rec:computer} (computer algebra checks), which is the last section of the chapter in its present state and will be renumbered.}
 
 \section{The Teukolsky equations with sources} \label{s:rec:sources}
 
@@ -269,7 +270,7 @@ each of them is acted upon by two of the operators $D$ and $\delta$, completed b
 For a point particle, whose energy-momentum tensor is a Dirac distribution supported by its worldline, the source contains the second derivatives of this distribution (Sec.~\fwdref{s:rec:particle}{10.8$^\ast$}).
 \item \emph{Conservation of the source.} The proof does not use the conservation law $\nabla^\mu T_{\mu\alpha} = 0$. This does not mean that (\ref{e:rec:sourced}) makes sense for a non-conserved source: if $\w{T}$ is not divergence-free, there is no metric perturbation $\w{h}$ at all (Property~\ref{p:lin:lin_Bianchi}), and nothing guarantees that the solutions of the two equations (\ref{e:rec:sourced}) are the Weyl scalars of anything.
 This remark will take its full meaning with the operator identity of the next section.
-\item \emph{What is not determined.} As in vacuum, $\Psi_0^{(1)}$ and $\Psi_4^{(1)}$ do not contain the whole perturbation (Sec.~\ref{s:teu:invariance}): the changes of the mass and of the angular momentum of the black hole caused by the matter, in particular, must be found by other means. This is the completion problem, treated in Secs.~\fwdref{s:rec:gauges}{10.5} and \fwdref{s:rec:cures}{10.7$^\ast$}.
+\item \emph{What is not determined.} As in vacuum, $\Psi_0^{(1)}$ and $\Psi_4^{(1)}$ do not contain the whole perturbation (Sec.~\ref{s:teu:invariance}): the changes of the mass and of the angular momentum of the black hole caused by the matter, in particular, must be found by other means. This is the completion problem, treated in Secs.~\fwdref{s:rec:gauges}{10.5} and \ref{s:rec:cures}.
 \end{itemize}
 
 \subsection{An identity between operators} \label{s:rec:SEOT}
@@ -1475,7 +1476,7 @@ $\mathscr{P}$ maps this field to a scalar quantity that obeys a decoupled equati
 Three comments:
 \begin{itemize}
 \item The scalar equation that the potential $\psi$ must obey is \emph{not} the decoupled equation $\mathcal{O}\psi = 0$ but its adjoint. We shall see that, for the Teukolsky equations, the adjoint of the equation of spin weight $s$ is the equation of spin weight $-s$.
-\item The identity (\ref{e:rec:Wald_adjoint}) holds for all $\psi$: if $\mathcal{O}^\dagger\psi\neq 0$, the field $\mathscr{S}^\dagger\psi$ obeys the equation $\mathscr{E} ( \mathscr{S}^\dagger\psi ) = \mathscr{P}^\dagger ( \mathcal{O}^\dagger\psi )$, with a source of a special form. This will be used in Sec.~\fwdref{s:rec:cures}{10.7$^\ast$}.
+\item The identity (\ref{e:rec:Wald_adjoint}) holds for all $\psi$: if $\mathcal{O}^\dagger\psi\neq 0$, the field $\mathscr{S}^\dagger\psi$ obeys the equation $\mathscr{E} ( \mathscr{S}^\dagger\psi ) = \mathscr{P}^\dagger ( \mathcal{O}^\dagger\psi )$, with a source of a special form. This will be used in Sec.~\ref{s:rec:cures}.
 \item The theorem is algebraic and local. It says nothing on the regularity of the field obtained, nor on whether every solution of $\mathscr{E}\w{\phi} = 0$ is of the form $\mathscr{S}^\dagger\psi$, possibly up to a gauge transformation.
 \end{itemize}
 
@@ -2294,7 +2295,7 @@ Equation (\ref{e:rec:trace_T}) is the linearization of the Raychaudhuri equation
 \item \emph{An obstruction.} If a perturbation is in the ingoing radiation gauge, $h_{m\bar{m}} = 0$ and (\ref{e:rec:trace_T}) gives $T_{\el\el} = 0$. Since $T_{\el\el}$ is gauge invariant, we conclude that \emph{a perturbation whose source has $T_{\el\el}\neq 0$ at some point cannot be put in the ingoing radiation gauge in any neighbourhood of this point.}
 For instance, the energy-momentum tensor of a dust of proper density $\mathsf{d}$ and 4-velocity $\w{u}$, $\w{T} = \mathsf{d} \; \uu{u}\otimes\uu{u}$, has $T_{\el\el} = \mathsf{d} \, ( \w{u}\cdot\wl )^2$, which is positive wherever there is matter, since a timelike vector cannot be orthogonal to a null one;
 more generally, $T_{\el\el}\geq 0$ follows from the null energy condition. The radiation gauges are thus essentially vacuum gauges, the exceptions being the sources with $T_{\el\el} = 0$, such as a null dust that moves along the congruence itself, $\w{T} = \mathsf{d} \; \uu{\el}\otimes\uu{\el}$.
-For a point particle, they fail on the worldline --- and, as we shall see in Sec.~\fwdref{s:rec:cures}{10.7$^\ast$}, on a ``string'' attached to it.
+For a point particle, they fail on the worldline --- and, as we shall see in Sec.~\ref{s:rec:cures}, on a ``string'' attached to it.
 \end{itemize}
 
 In vacuum, or more generally where $T_{\el\el} = 0$, the trace obeys a homogeneous linear differential equation of second order along each geodesic of the congruence. Its solutions can be written in closed form.
@@ -2504,7 +2505,7 @@ To do better, one must appeal to the other residual gauge vectors (a complex $C$
 \item \emph{Residual freedom.} The perturbation $\w{h}'$ is not unique: the ingoing radiation gauge is preserved by the residual gauge vectors of Lemma~\ref{p:rec:l_gauge} that generate no trace, for instance by the vectors (\ref{e:rec:residual_Kerr}) with $\mathrm{Re}\,B = 0$ and $f = 2a\cos\th \; \mathrm{Im}\,B + \sqrt{2} \, a\sin\th \; \mathrm{Im}\,C$.
 \item \emph{Radiation gauge and Hertz potentials.} Property~\ref{p:rec:IRG_existence} says that every vacuum perturbation has a representative in the ingoing radiation gauge. It does not say that this representative is of the form $\mathrm{Re} ( \mathscr{S}_0^\dagger\psi )$: the perturbations generated by the Hertz potentials are in the radiation gauge, but the converse is not true (Sec.~\ref{s:rec:Kerr_family}).
 \item \emph{Sources.} By the obstruction found in Sec.~\ref{s:rec:trace}, a perturbation generated by matter cannot be put in the ingoing radiation gauge where $T_{\el\el}\neq 0$, nor in the outgoing one where $T_{kk}\neq 0$. In the vacuum region around a compact source, the first two steps of the proof apply on any set of principal null geodesics that do not cross the source, with a hypersurface $\Sigma$ chosen accordingly, and the third one on such a set whose sections at fixed $(u,\tilde{\tph})$ are intervals of $\th$ (with a lower bound of the integral adapted to it);
-the gauge vectors obtained on the two sides of the source do not match in general (Sec.~\fwdref{s:rec:cures}{10.7$^\ast$}).
+the gauge vectors obtained on the two sides of the source do not match in general (Sec.~\ref{s:rec:cures}).
 \end{itemize}
 
 \subsection{Perturbations within the Kerr family} \label{s:rec:Kerr_family}
@@ -2781,7 +2782,7 @@ These results call for several comments.
 \item \emph{Two radiation-gauge perturbations that the regular Hertz potentials miss.} $\w{h}_M$ and $\w{h}_J$ are smooth on $\mathscr{D}$ and bounded near the rotation axis in the tetrad components (\ref{e:rec:h_M}) and (\ref{e:rec:h_J}).
 The first one is not of the form $\mathrm{Re} ( \mathscr{S}_0^\dagger\psi )$. The second one is, but only with potentials that are unbounded near a half-axis at least.
 This substantiates the statement made in Sec.~\ref{s:rec:existence}: \emph{being in a radiation gauge does not imply being generated by a Hertz potential, and still less by a regular one.}
-The singularity of $\psi_J$ on a half-axis, for a perturbation that is regular there, is the simplest example of the ``string'' singularities of the Hertz potentials, which we shall meet again with the point particle (Sec.~\fwdref{s:rec:cures}{10.7$^\ast$}).
+The singularity of $\psi_J$ on a half-axis, for a perturbation that is regular there, is the simplest example of the ``string'' singularities of the Hertz potentials, which we shall meet again with the point particle (Sec.~\ref{s:rec:cures}).
 \item \emph{Scope of Property~\ref{p:rec:h_M_not_Hertz}, and comparison with the literature.} This property concerns the tensor $\w{h}_M$, not the class of the perturbations deduced from it by the residual gauge transformations of Sec.~\ref{s:rec:existence}, some of which may derive from Hertz potentials.
 This is what happens for $a = 0$: in their study of a static particle near a Schwarzschild black hole, Keidl, Friedman and Wiseman \cite{KeidlFW07} exhibit two forms of the mass perturbation that derive from a Hertz potential, both singular on the rotation axis (they describe them as singular on a ray; the two forms displayed there are singular on both half-axes, which a pure gauge perturbation deriving from a Hertz potential can reduce to one),
 and they point out that the radiation gauges contain another form, smooth in the whole exterior, which does not derive from a Hertz potential and has a single tetrad component proportional to $1/r$\stated; this is $\w{h}_M$ for $a = 0$, up to the conventions.
@@ -2811,7 +2812,7 @@ The term in $a^{(1)}$ can thus always be absorbed in the potential, at the price
 The statement (\ref{e:rec:completeness}) is conditional on two things, which are the subject of the next sections: the existence of a potential with a prescribed $\Psi_0^{(1)}$, i.e. the inversion of the relation between $\psi$ and the Weyl scalars (Sec.~\fwdref{s:rec:inversion}{10.6}), and the regularity of the perturbation that it generates. For the Schwarzschild black hole and perturbations with finitely many multipoles, the decomposition is proved in Sec.~\fwdref{s:rec:Schw}{10.6.8}, without Wald's theorem and with a three-parameter dipole term in place of $a^{(1)} \partial\w{g}/\partial a$.
 The first point is also addressed, in a different way, by Prabhu and Wald \cite{PrabhuW18} and by Green, Hollands and Zimmerman \cite{GreenHZ20}: for the Schwarzschild black hole, and for the Kerr black hole with $a\ll m$,
 the vacuum perturbations without change of the mass, of the linear momentum and of the angular momentum, with suitable conditions at the bifurcation surface and at infinity, can be approximated, in the $L^2$ norm of the initial data, by sums of a perturbation deriving from a Hertz potential and of a pure gauge\stated.
-For perturbations with sources, the decomposition must be amended (Sec.~\fwdref{s:rec:cures}{10.7$^\ast$}): for a smooth source of compact support, Green, Hollands and Zimmerman \cite{GreenHZ20} have shown that the retarded solution of the linearized Einstein equation is, up to gauge, the sum of a part deriving from a Hertz potential,
+For perturbations with sources, the decomposition must be amended (Sec.~\ref{s:rec:cures}): for a smooth source of compact support, Green, Hollands and Zimmerman \cite{GreenHZ20} have shown that the retarded solution of the linearized Einstein equation is, up to gauge, the sum of a part deriving from a Hertz potential,
 which obeys a Teukolsky equation with a source, and of a ``corrector'' tensor, the source of the former and the components of the latter being obtained by integrating ordinary differential equations along the outgoing principal null geodesics;
 for other initial conditions, a perturbation towards another Kerr black hole may have to be added, the decomposition then holding in the approximate sense above\stated. For a point particle, the reconstruction is discussed in Ref.~\cite{Ori03} and the determination of the completion on each side of the orbit, for bound equatorial orbits, in Ref.~\cite{MerliOBPV16}.
 
@@ -3892,7 +3893,7 @@ The condition $\tilde{P}_\star = \pm P_\star$ corresponds to $\tilde{P} = \pm P$
 \item \emph{Comparison with the literature.} In the article of Keidl et al. \cite{KeidlSFKP10} quoted in Sec.~\ref{s:rec:linear_term}, the formulas of the outgoing radiation gauge are $\psi_0 = \frac{1}{8} \, [ \mathcal{L}^4 \bar\Psi + 12 M \, \partial_t\Psi ]$ and $\varrho^{-4} \psi_4 = \frac{1}{32} \, \Delta^2 \tilde{\w{D}}^4 \Delta^2 \bar\Psi$,
 where $\mathcal{L} := \eth - \mathrm{i}a\sin\th \, \partial_t$ acts on a quantity of spin weight $s$ as $- \mathcal{L}_{-s}^+$, so that $\mathcal{L}^4 = \mathcal{L}_{-1}^+ \mathcal{L}_0^+ \mathcal{L}_1^+ \mathcal{L}_2^+$ on a quantity of spin weight $-2$, and $\tilde{\w{D}} = - ( r^2 + a^2 ) \Delta^{-1} \partial_t + \partial_r - a \Delta^{-1} \partial_\ph = \mathcal{D}_0^-$ (arXiv version of the article; we refer to this explicit expression of $\tilde{\w{D}}$).
 They are exactly (\ref{e:rec:Weyl_ORG_full}) for $\Psi = \psi'/4$, the same factor as for the ingoing radiation gauge. The algebraic inversion formula given there for the modes, with the factor $8/( \mathfrak{D}^2 + 144 M^2\omega^2 )$ and a combination of the mode of $\psi_0$ and of the complex conjugate of its mode $(-\omega,-\mm)$ with the coefficients $12\mathrm{i}M\omega$ and $\mathfrak{D}$ (and a sign $(-1)^\mm$ that depends on the convention for the angular functions), has the structure of the first equalities (\ref{e:rec:inversion_ORG}), in which $32/\mathfrak{C}$ becomes $8/\mathfrak{C}$ for $\Psi = \psi'/4$.
-\item \emph{What is not addressed here.} The behaviour of the reconstructed perturbations at the horizon, at infinity and on the axis depends on the gauge and on the radial functions; it will be examined in the sections devoted to the sources and to the geometry of the perturbed horizon (Secs.~\fwdref{s:rec:cures}{10.7$^\ast$} and \fwdref{s:rec:horizon}{10.9$^\ast$}).
+\item \emph{What is not addressed here.} The behaviour of the reconstructed perturbations at the horizon, at infinity and on the axis depends on the gauge and on the radial functions; it will be examined in the sections devoted to the sources and to the geometry of the perturbed horizon (Secs.~\ref{s:rec:cures} and \fwdref{s:rec:horizon}{10.9$^\ast$}).
 \end{itemize}
 
 \subsection{Numerical verification on regular modes} \label{s:rec:numerical_modes}
@@ -4753,6 +4754,385 @@ $\hat{Z} = \mathsf{C}_+ X$ in Step~5 of the proof of Property~\ref{p:rec:Schw_ma
 $\psi^{\rm o}_{\rm AS}$, $\psi^{\rm e}_{\rm AS}$ are the algebraically special potentials (\ref{e:rec:Schw_AS}); $\w{h}^{\rm RW}$ is the perturbation reconstructed in the Regge-Wheeler gauge; $\chi^{\rm e}_{\ell\mm}$, $\chi^{\rm o}_{\ell\mm}$, $\chi^\pm_{\ell\mm}$ are solutions given by Lemma~\ref{p:rec:division}; $\delta m$ and $c_\mm$ are the constants of Sec.~\ref{s:psc:low}; $F$ is an arbitrary function of $(t,r)$, or $\psi^{\rm e}_{\ell\mm}/r^3$, $\Phi^{\rm e}_{\ell\mm}/r^3$.
 \end{notation}
 
+\section{Sources: the obstruction and its cures} \label{s:rec:cures}
+
+The results of the preceding sections fit together as follows. With sources, the Teukolsky equations determine the Weyl scalars $\Psi_0^{(1)}$ and $\Psi_4^{(1)}$ everywhere, inside the matter as well as outside (Secs.~\ref{s:rec:sources} and \ref{s:rec:solving}).
+The reconstruction of the metric perturbation (Secs.~\ref{s:rec:Hertz}--\ref{s:rec:inversion}), on the contrary, is a procedure for vacuum perturbations: the Hertz potential must obey the \emph{homogeneous} Teukolsky equation, and the perturbation that it generates is in a radiation gauge.
+For the perturbation produced by matter --- the case of interest for the two-body problem, where the matter is a small body orbiting the black hole (Chap.~\fwdref{s:gsf}{12}) ---, three difficulties arise:
+\begin{enumerate}
+\item \emph{in general, the radiation gauges do not exist inside the matter}: by the linearized Raychaudhuri equation (\ref{e:rec:trace_T}), the ingoing radiation gauge requires $T_{\el\el} = 0$ and the outgoing one $T_{kk} = 0$ (Sec.~\ref{s:rec:trace});
+\item \emph{in the vacuum regions}, the reconstruction can be performed, but separately in each region that the matter delimits; the perturbations so obtained are not in the same gauge, and, for a source concentrated on a worldline, either the gauge is discontinuous across a surface that contains the particle or the perturbation is singular on a ``string'' attached to it;
+\item \emph{the reconstructed perturbation is incomplete}: the part of the perturbation that $\Psi_0^{(1)}$ and $\Psi_4^{(1)}$ do not see --- the changes of the mass and of the angular momentum (Secs.~\ref{s:rec:Kerr_family} and \ref{s:rec:completeness}) --- must be determined independently on each side of the matter.
+\end{enumerate}
+This section is devoted to these difficulties and to the ways around them. We start with the two facts that underlie the first one: what a Hertz potential that does \emph{not} obey the Teukolsky equation generates (Sec.~\ref{s:rec:off_shell}), and how the trace of the perturbation, which must vanish in a radiation gauge, is forced by the matter along the principal null geodesics that have crossed it (Sec.~\ref{s:rec:shadow}).
+The point particle and its strings, the determination of the mass and angular-momentum pieces by conservation laws, and the methods that dispense with the radiation gauge inside the matter (corrector tensor, Lorenz gauge) are treated in the subsequent subsections (in preparation).
+
+\subsection{Hertz potentials off shell: the effective source} \label{s:rec:off_shell}
+
+Wald's identity (\ref{e:rec:Wald_adjoint}) holds for every function $\psi$, solution of the adjoint equation or not: applied to the operators of gravitational perturbations, it reads $\mathscr{E} ( \mathscr{S}_0^\dagger\psi ) = \mathscr{P}_0^\dagger ( \mathcal{O}_0^\dagger\psi )$.
+The tensor $\mathscr{S}_0^\dagger\psi$ built on an arbitrary function is thus a solution of the linearized Einstein equation \emph{with a source}, which is the image of $\mathcal{O}_0^\dagger\psi$ under the adjoint of the operator that maps a perturbation to its Weyl scalar $\Psi_0^{(1)}$. Let us compute this adjoint.
+
+\begin{tprop}{adjoints of the operators $\mathscr{P}_0$ and $\mathscr{P}_4$}{rec:P_dagger}
+On a vacuum spacetime of type~D, with a null tetrad adapted to the repeated principal null directions, the adjoints of the operators (\ref{e:rec:def_P}) map a scalar field $\vartheta$ to the symmetric tensor fields
+\begin{subequations}
+\label{e:rec:P_dagger}
+\begin{align}
+    \left( \mathscr{P}_0^\dagger \vartheta \right) _{\alpha\beta} = \; & - \frac{1}{2} \, \el_\alpha \el_\beta \left( \delta + 3\beta + \bar\alpha - \tau \right) \left( \delta + 4\beta - \tau \right) \vartheta \nonumber \\
+        & - \frac{1}{2} \, m_\alpha m_\beta \left( D + 3\varepsilon - \bar\varepsilon - \spr \right) \left( D + 4\varepsilon - \spr \right) \vartheta \nonumber \\
+        & + \frac{1}{2} \, \el_{(\alpha} m_{\beta)} \left[ \left( D + 3\varepsilon + \bar\varepsilon - \spr + \bar\spr \right) \left( \delta + 4\beta - \tau \right) \right. \nonumber \\
+        & \qquad\qquad\quad \left. + \left( \delta + 3\beta - \bar\alpha - \tau - \bar\pi \right) \left( D + 4\varepsilon - \spr \right) \right] \vartheta , \label{e:rec:P0_dagger} \\
+    \left( \mathscr{P}_4^\dagger \vartheta \right) _{\alpha\beta} = \; & - \frac{1}{2} \, k_\alpha k_\beta \left( \bar\delta - \bar\beta - 3\alpha + \pi \right) \left( \bar\delta - 4\alpha + \pi \right) \vartheta \nonumber \\
+        & - \frac{1}{2} \, \bar{m}_\alpha \bar{m}_\beta \left( \Dk - 3\gamma + \bar\gamma + \mu \right) \left( \Dk - 4\gamma + \mu \right) \vartheta \nonumber \\
+        & + \frac{1}{2} \, k_{(\alpha} \bar{m}_{\beta)} \left[ \left( \Dk - 3\gamma - \bar\gamma + \mu - \bar\mu \right) \left( \bar\delta - 4\alpha + \pi \right) \right. \nonumber \\
+        & \qquad\qquad\quad \left. + \left( \bar\delta + \bar\beta - 3\alpha + \bar\tau + \pi \right) \left( \Dk - 4\gamma + \mu \right) \right] \vartheta . \label{e:rec:P4_dagger}
+\end{align}
+\end{subequations}
+For every smooth scalar field $\vartheta$, whether or not it obeys any equation, the tensor $\w{t} := \mathscr{P}_0^\dagger\vartheta$ has the following properties:
+\be \label{e:rec:P_dagger_prop}
+    \encadre{ t_{\alpha\beta} \, \el^\beta = 0 , \qquad g^{\alpha\beta} \, t_{\alpha\beta} = 0 , \qquad \nabla^\alpha t_{\alpha\beta} = 0 } ,
+\ee
+its only non-vanishing tetrad components being $t_{kk}$, $t_{k\bar{m}}$ and $t_{\bar{m}\bar{m}}$. The same holds for $\mathscr{P}_4^\dagger\vartheta$ with $\w{k}$ in place of $\wl$, the non-vanishing components being those along $(\wl,\wl)$, $(\wl,\w{m})$ and $(\w{m},\w{m})$.
+\end{tprop}
+\begin{proof}
+\emph{Step 1: the adjoints.} With the notations of the proof of Property~\ref{p:rec:P_tetrad}, (\ref{e:rec:P0_tetrad}) reads $\mathscr{P}_0\w{h} = - \frac{1}{2} \{ \mathsf{C}_1 \mathsf{C}_2 \, h_{\el\el} + \mathsf{A}_1 \mathsf{A}_2 \, h_{mm} - \mathsf{M} \, h_{\el m} \}$,
+with $\mathsf{M} = \mathsf{A}_1 ( \delta + 2\bar\pi - 2\beta ) + \mathsf{C}_1 ( D - 2\bar\spr - 2\varepsilon )$. The operator $\mathscr{P}_0$ is thus a sum of operators of the form $\w{h}\mapsto\mathcal{A} \, [ \w{h}(\w{u},\w{w}) ]$, where $\mathcal{A}$ acts on the scalar fields and $\w{u}$, $\w{w}$ are tetrad vectors.
+By points~2 and 4 of Lemma~\ref{p:rec:adjoint_rules}, the adjoint of such an operator is $\vartheta\mapsto u^{(\alpha} w^{\beta)} \, \mathcal{A}^\dagger\vartheta$. Hence
+\be \label{e:rec:P0_dagger_abstract}
+    \left( \mathscr{P}_0^\dagger \vartheta \right) ^{\alpha\beta} = - \frac{1}{2} \left\{ \el^\alpha \el^\beta \, \mathsf{C}_2^\dagger \mathsf{C}_1^\dagger \vartheta + m^\alpha m^\beta \, \mathsf{A}_2^\dagger \mathsf{A}_1^\dagger \vartheta - \el^{(\alpha} m^{\beta)} \, \mathsf{M}^\dagger \vartheta \right\} ,
+\ee
+with $\mathsf{M}^\dagger = ( \delta + 2\bar\pi - 2\beta )^\dagger \mathsf{A}_1^\dagger + ( D - 2\bar\spr - 2\varepsilon )^\dagger \mathsf{C}_1^\dagger$.
+By (\ref{e:rec:adjoint_tetrad}), the adjoint of $D + c$, where $c$ is a function, is $- ( D + \varepsilon + \bar\varepsilon - \spr - \bar\spr - c )$, and that of $\delta + c$ is $- ( \delta + \beta - \bar\alpha - \tau + \bar\pi - c )$. Therefore
+\[
+    \begin{array}{l}
+    \mathsf{A}_1^\dagger = - \left( D + 4\varepsilon - \spr \right) , \qquad \mathsf{A}_2^\dagger = - \left( D + 3\varepsilon - \bar\varepsilon - \spr \right) , \\[0.5ex]
+    \mathsf{C}_1^\dagger = - \left( \delta + 4\beta - \tau \right) , \qquad \mathsf{C}_2^\dagger = - \left( \delta + 3\beta + \bar\alpha - \tau \right) , \\[0.5ex]
+    ( \delta + 2\bar\pi - 2\beta )^\dagger = - \left( \delta + 3\beta - \bar\alpha - \tau - \bar\pi \right) , \\[0.5ex]
+    ( D - 2\bar\spr - 2\varepsilon )^\dagger = - \left( D + 3\varepsilon + \bar\varepsilon - \spr + \bar\spr \right) .
+    \end{array}
+\]
+(For instance, $\mathsf{A}_1 = D + c$ with $c = - 3\varepsilon + \bar\varepsilon - \bar\spr$, and $\varepsilon + \bar\varepsilon - \spr - \bar\spr - c = 4\varepsilon - \spr$; $\mathsf{C}_1 = \delta + c$ with $c = - 3\beta - \bar\alpha + \bar\pi$, and $\beta - \bar\alpha - \tau + \bar\pi - c = 4\beta - \tau$.)
+In each of the products of (\ref{e:rec:P0_dagger_abstract}), the two minus signs compensate each other; lowering the indices, we get (\ref{e:rec:P0_dagger}).
+The computation for $\mathscr{P}_4$ is the same, with $\Dk^\dagger$ and $\bar\delta^\dagger$: the adjoint of $\Dk + c$ is $- ( \Dk - \gamma - \bar\gamma + \mu + \bar\mu - c )$ and that of $\bar\delta + c$ is $- ( \bar\delta + \bar\beta - \alpha - \bar\tau + \pi - c )$, so that the six first-order operators of (\ref{e:rec:P4_tetrad}) have the adjoints
+\[
+    \begin{array}{l}
+    ( \bar\delta + 3\alpha + \bar\beta - \bar\tau )^\dagger = - \left( \bar\delta - 4\alpha + \pi \right) , \qquad ( \Dk + 3\gamma - \bar\gamma + \bar\mu )^\dagger = - \left( \Dk - 4\gamma + \mu \right) , \\[0.5ex]
+    ( \bar\delta + 2\alpha + 2\bar\beta - \bar\tau )^\dagger = - \left( \bar\delta - \bar\beta - 3\alpha + \pi \right) , \\[0.5ex]
+    ( \Dk + 2\gamma - 2\bar\gamma + \bar\mu )^\dagger = - \left( \Dk - 3\gamma + \bar\gamma + \mu \right) , \\[0.5ex]
+    ( \bar\delta - 2\bar\tau + 2\alpha )^\dagger = - \left( \bar\delta + \bar\beta - 3\alpha + \bar\tau + \pi \right) , \\[0.5ex]
+    ( \Dk + 2\bar\mu + 2\gamma )^\dagger = - \left( \Dk - 3\gamma - \bar\gamma + \mu - \bar\mu \right) ,
+    \end{array}
+\]
+whence (\ref{e:rec:P4_dagger}).
+
+\emph{Step 2: algebraic properties.} The tensor (\ref{e:rec:P0_dagger}) is a combination of $\el_\alpha \el_\beta$, $\el_{(\alpha} m_{\beta)}$ and $m_\alpha m_\beta$, like $\mathscr{S}_0^\dagger\psi$:
+the first two relations (\ref{e:rec:P_dagger_prop}) and the statement on the components follow as in the proof of Property~\ref{p:rec:Hertz_grav}.
+
+\emph{Step 3: the divergence.} Let $\mathscr{K}$ be the operator that maps a vector field $\w{\xi}$ to the symmetric tensor field $\Lie{\xi}\w{g}$, of components $\nabla_\alpha \xi_\beta + \nabla_\beta \xi_\alpha$. For a symmetric tensor field $\w{T}$,
+$T^{\alpha\beta} ( \nabla_\alpha \xi_\beta + \nabla_\beta \xi_\alpha ) = \nabla_\alpha ( 2 \, T^{\alpha\beta} \xi_\beta ) - 2 \, ( \nabla_\alpha T^{\alpha\beta} ) \, \xi_\beta$, so that, by Definition~\ref{d:rec:adjoint},
+\be \label{e:rec:K_dagger}
+    ( \mathscr{K}^\dagger \w{T} )_\beta = - 2 \, \nabla^\alpha T_{\alpha\beta} .
+\ee
+Now, $\mathscr{P}_0 \, \mathscr{K} = 0$: the Weyl scalar $\Psi_0^{(1)}$ of a pure gauge perturbation vanishes. Indeed, let $\w{\xi}$ be a real vector field, $\varphi_\eps$ its flow and $U$ a relatively compact open set; for $\eps$ small enough, $\w{g}(\eps) := \varphi_\eps^* \, \w{g}$ is defined on $U$, with $\D\w{g}/\D\eps |_{\eps = 0} = \Lie{\xi}\w{g}$.
+The images of the tetrad vectors by the inverse of the flow form a null tetrad of $\w{g}(\eps)$, which depends smoothly on $\eps$, with respect to which the Weyl scalar $\Psi_0$ of $\w{g}(\eps)$ is the pullback of that of $\w{g}$, i.e. zero.
+By Lemma~\ref{p:rec:P_Psi}, $\mathscr{P}_0 ( \Lie{\xi}\w{g} ) = \Psi_0^{(1)} = 0$ on $U$ (this is point~1 of Property~\ref{p:teu:invariance}, here for an arbitrary vector field and without any field equation); the case of a complex vector field follows by linearity.
+Taking the adjoint of $\mathscr{P}_0 \, \mathscr{K} = 0$ with point~2 of Lemma~\ref{p:rec:adjoint_rules} (the adjoint of the zero operator being zero, by uniqueness), we get $\mathscr{K}^\dagger \mathscr{P}_0^\dagger = 0$, i.e., by (\ref{e:rec:K_dagger}), $\nabla^\alpha ( \mathscr{P}_0^\dagger\vartheta )_{\alpha\beta} = 0$ for every $\vartheta$. The same argument applies to $\mathscr{P}_4$.
+\end{proof}
+
+The third property (\ref{e:rec:P_dagger_prop}) is the dual form of the gauge invariance of the Weyl scalars: \emph{because $\Psi_0^{(1)}$ does not see the pure gauge perturbations, $\mathscr{P}_0^\dagger$ produces only divergence-free tensors.}
+One may regard $\vartheta$ as a potential for these tensors, in the same way as a vector potential generates divergence-free vector fields.
+Note also that $\mathscr{P}_0^\dagger$ and $\mathscr{S}_0^\dagger$ [Eq.~(\ref{e:rec:S0_dagger})] differ only by their inner operators, $\delta + 4\beta - \tau$ and $D + 4\varepsilon - \spr$ instead of $\delta + 4\beta + 3\tau$ and $D + 4\varepsilon + 3\spr$.
+
+\begin{tprop}{effective source of a Hertz potential off shell}{rec:effective_source}
+On a vacuum spacetime of type~D, with a null tetrad adapted to the repeated principal null directions, let $\psi$ be an arbitrary smooth scalar field. Then
+\be \label{e:rec:off_shell}
+    \encadre{ \mathscr{E} \left( \mathscr{S}_0^\dagger\psi \right) = \mathscr{P}_0^\dagger \left( \mathcal{O}_0^\dagger\psi \right) , \qquad \mathscr{E} \left( \mathscr{S}_4^\dagger\psi \right) = \mathscr{P}_4^\dagger \left( \mathcal{O}_4^\dagger\psi \right) } ,
+\ee
+where $\mathcal{O}_0^\dagger\psi = \Psi_2^{-4/3} \, \mathcal{O}_4 ( \Psi_2^{\, 4/3} \psi )$ and $\mathcal{O}_4^\dagger\psi = \Psi_2^{-4/3} \, \mathcal{O}_0 ( \Psi_2^{\, 4/3} \psi )$.
+In other words, $\mathscr{S}_0^\dagger\psi$ is a solution of the linearized Einstein equation $\mathscr{E}\w{h} = 8\pi \w{T}^{\rm eff}$ with the \defin{effective source}\index{effective source!of a Hertz potential} $\w{T}^{\rm eff} := ( 8\pi )^{-1} \mathscr{P}_0^\dagger ( \mathcal{O}_0^\dagger\psi )$, and $\mathrm{Re} ( \mathscr{S}_0^\dagger\psi )$ is a solution with the source $\mathrm{Re} \, \w{T}^{\rm eff}$.
+
+On the Kerr spacetime, with the Kinnersley tetrad and the notations of Property~\ref{p:rec:Hertz_Kerr}, the non-vanishing tetrad components of the effective source of $\mathscr{S}_0^\dagger\psi$ are
+\be \label{e:rec:Teff_IRG}
+    \encadre{ \begin{array}{l}
+    \displaystyle 8\pi \, T^{\rm eff}_{kk} = - \frac{1}{4 \, \zeta \bar\zeta^2} \; \mathcal{L}_1^+ \mathcal{L}_2^+ \mathscr{N} , \qquad
+    8\pi \, T^{\rm eff}_{\bar{m}\bar{m}} = - \frac{1}{2 \, \zeta} \; \mathcal{D}_0^+ \mathcal{D}_0^+ \mathscr{N} , \\[2.5ex]
+    \displaystyle 8\pi \, T^{\rm eff}_{k\bar{m}} = - \frac{\bar\zeta}{4\sqrt{2} \, \zeta} \left\{ \mathcal{D}_0^+ \left[ \frac{1}{\bar\zeta^2} \, \mathcal{L}_2^+ \mathscr{N} \right] + \mathcal{L}_2^+ \left[ \frac{1}{\bar\zeta^2} \, \mathcal{D}_0^+ \mathscr{N} \right] \right\} ,
+    \end{array} } \qquad \mathscr{N} := \frac{\mathcal{T}_{-2}\psi}{2 \, \bar\zeta} ,
+\ee
+and those of the effective source of $\mathscr{S}_4^\dagger\psi$, with $\psi = \spr^{-4} \psi'$, are
+\be \label{e:rec:Teff_ORG}
+    \encadre{ \begin{array}{l}
+    \displaystyle 8\pi \, T^{\rm eff}_{\el\el} = - \frac{\zeta}{4} \; \mathcal{L}_1^- \mathcal{L}_2^- \mathscr{N}' , \qquad
+    8\pi \, T^{\rm eff}_{mm} = - \frac{\Delta^2 \, \zeta}{8 \, \bar\zeta^2} \; \mathcal{D}_2^- \mathcal{D}_2^- \mathscr{N}' , \\[2.5ex]
+    \displaystyle 8\pi \, T^{\rm eff}_{\el m} = \frac{\Delta \, \zeta\bar\zeta}{8\sqrt{2}} \left\{ \mathcal{D}_2^- \left[ \frac{1}{\bar\zeta^2} \, \mathcal{L}_2^- \mathscr{N}' \right] + \mathcal{L}_2^- \left[ \frac{1}{\bar\zeta^2} \, \mathcal{D}_2^- \mathscr{N}' \right] \right\} ,
+    \end{array} } \qquad \mathscr{N}' := \frac{\mathcal{T}_{2}\psi'}{2 \, \bar\zeta} .
+\ee
+\end{tprop}
+\begin{proof}
+By (\ref{e:rec:SEOT}), Property~\ref{p:rec:Wald} applies to $( \mathscr{E}, \mathscr{S}_0, \mathcal{O}_0, \mathscr{P}_0 )$ and to $( \mathscr{E}, \mathscr{S}_4, \mathcal{O}_4, \mathscr{P}_4 )$; since $\mathscr{E}^\dagger = \mathscr{E}$ on a Ricci-flat background (Property~\ref{p:rec:self_adjoint}), (\ref{e:rec:Wald_adjoint}) is (\ref{e:rec:off_shell}).
+The expressions of $\mathcal{O}_0^\dagger$ and $\mathcal{O}_4^\dagger$ are (\ref{e:rec:O_dagger}). The operator $\mathscr{E}$ having real coefficients, $\mathscr{E} ( \mathrm{Re} \, \w{h} ) = \mathrm{Re} ( \mathscr{E}\w{h} )$.
+
+\emph{Kerr spacetime, ingoing gauge.} Since $\Psi_2 = m \spr^3$, the constant factors cancel in $\mathcal{O}_0^\dagger\psi = \spr^{-4} \mathcal{O}_4 ( \spr^4 \psi )$, and (\ref{e:teu:O_T}) gives
+\be \label{e:rec:eta_Kerr}
+    \vartheta := \mathcal{O}_0^\dagger\psi = \frac{\mathcal{T}_{-2}\psi}{2\rho^2} = \frac{\mathcal{T}_{-2}\psi}{2 \, \zeta\bar\zeta} , \qquad\mbox{i.e.}\qquad \zeta \, \vartheta = \mathscr{N} .
+\ee
+Four of the six operators of (\ref{e:rec:P0_dagger}) appear in (\ref{e:rec:S0_dagger}); their reduced forms are given by (\ref{e:rec:six_ops_IRG}), in which $\varepsilon = 0$. The two inner operators are $D + 4\varepsilon - \spr = D - \spr = \zeta^{-1} \mathcal{D}_0^+ \, \zeta$, also in (\ref{e:rec:six_ops_IRG}), and
+\[
+    \delta + 4\beta - \tau = \left( \delta + 4\beta + 3\tau \right) - 4\tau = \frac{1}{\sqrt{2} \, \bar\zeta} \left( \mathcal{L}_2^+ - \frac{3\mathrm{i}a\sin\th}{\zeta} + \frac{4\mathrm{i}a\sin\th}{\zeta} \right) = \frac{1}{\sqrt{2} \, \zeta\bar\zeta} \; \mathcal{L}_2^+ \, \zeta ,
+\]
+by $\tau = - \mathrm{i}a\sin\th/( \sqrt{2} \, \zeta\bar\zeta )$ and $\partial_\th \zeta = \mathrm{i}a\sin\th$ (recall that $\zeta = r - \mathrm{i}a\cos\th$). As in the proof of Property~\ref{p:rec:Hertz_Kerr}, the component along $(\w{k},\w{k})$ of the tensor (\ref{e:rec:P0_dagger}) is the coefficient of $\el_\alpha \el_\beta$,
+the component along $(\bar{\w{m}},\bar{\w{m}})$ is that of $m_\alpha m_\beta$ and the component along $(\w{k},\bar{\w{m}})$ is $- \frac{1}{2}$ times that of $\el_{(\alpha} m_{\beta)}$. Hence
+\[
+    \begin{array}{l}
+    \displaystyle ( \mathscr{P}_0^\dagger\vartheta )_{kk} = - \frac{1}{2} \, \frac{1}{\sqrt{2} \, \zeta\bar\zeta^2} \, \mathcal{L}_1^+ \, \zeta\bar\zeta \; \frac{1}{\sqrt{2} \, \zeta\bar\zeta} \, \mathcal{L}_2^+ ( \zeta\vartheta ) = - \frac{1}{4 \, \zeta\bar\zeta^2} \, \mathcal{L}_1^+ \mathcal{L}_2^+ ( \zeta\vartheta ) , \\[2.5ex]
+    \displaystyle ( \mathscr{P}_0^\dagger\vartheta )_{\bar{m}\bar{m}} = - \frac{1}{2} \, \frac{1}{\zeta} \, \mathcal{D}_0^+ \, \zeta \; \frac{1}{\zeta} \, \mathcal{D}_0^+ ( \zeta\vartheta ) = - \frac{1}{2 \, \zeta} \, \mathcal{D}_0^+ \mathcal{D}_0^+ ( \zeta\vartheta ) , \\[2.5ex]
+    \displaystyle ( \mathscr{P}_0^\dagger\vartheta )_{k\bar{m}} = - \frac{1}{4} \left[ \frac{\bar\zeta}{\zeta} \, \mathcal{D}_0^+ \, \frac{\zeta}{\bar\zeta} \; \frac{1}{\sqrt{2} \, \zeta\bar\zeta} \, \mathcal{L}_2^+ ( \zeta\vartheta ) + \frac{\bar\zeta}{\sqrt{2} \, \zeta} \, \mathcal{L}_2^+ \, \frac{\zeta}{\bar\zeta^2} \; \frac{1}{\zeta} \, \mathcal{D}_0^+ ( \zeta\vartheta ) \right] ,
+    \end{array}
+\]
+which is (\ref{e:rec:Teff_IRG}).
+
+\emph{Kerr spacetime, outgoing gauge.} Here $\mathcal{O}_4^\dagger\psi = \spr^{-4} \mathcal{O}_0 ( \spr^4 \psi ) = \spr^{-4} \, \mathcal{T}_2\psi'/( 2\rho^2 )$ by (\ref{e:teu:O_T}), i.e., since $\spr^{-4} = \zeta^4$,
+\[
+    \vartheta := \mathcal{O}_4^\dagger\psi = \frac{\zeta^3 \, \mathcal{T}_2\psi'}{2 \, \bar\zeta} = \zeta^3 \, \mathscr{N}' .
+\]
+The four outer operators of (\ref{e:rec:P4_dagger}) are in (\ref{e:rec:six_ops_ORG}). For the inner ones, we add $4\pi$ and $4\mu$, given by (\ref{e:teu:spin_zeta}), to the first two lines of (\ref{e:rec:six_ops_ORG}):
+\[
+    \begin{array}{l}
+    \displaystyle \bar\delta - 4\alpha + \pi = \left( \bar\delta - 4\alpha - 3\pi \right) + \frac{4\mathrm{i}a\sin\th}{\sqrt{2} \, \zeta^2} = \frac{1}{\sqrt{2} \, \zeta} \left( \mathcal{L}_2^- - \frac{3\mathrm{i}a\sin\th}{\zeta} \right) = \frac{\zeta^2}{\sqrt{2}} \, \mathcal{L}_2^- \, \frac{1}{\zeta^3} , \\[2.5ex]
+    \displaystyle \Dk - 4\gamma + \mu = \left( \Dk - 4\gamma - 3\mu \right) - \frac{4\Delta}{2\rho^2 \zeta} = - \frac{\Delta}{2\rho^2} \left( \mathcal{D}_2^- - \frac{3}{\zeta} \right) = - \frac{\Delta \, \zeta^2}{2 \, \bar\zeta} \, \mathcal{D}_2^- \, \frac{1}{\zeta^3} .
+    \end{array}
+\]
+The component along $(\wl,\wl)$ is the coefficient of $k_\alpha k_\beta$, that along $(\w{m},\w{m})$ the coefficient of $\bar{m}_\alpha \bar{m}_\beta$, and that along $(\wl,\w{m})$ is $- \frac{1}{2}$ times the coefficient of $k_{(\alpha} \bar{m}_{\beta)}$:
+\[
+    \begin{array}{l}
+    \displaystyle ( \mathscr{P}_4^\dagger\vartheta )_{\el\el} = - \frac{1}{2} \, \frac{\zeta}{\sqrt{2}} \, \mathcal{L}_1^- \, \frac{1}{\zeta^2} \; \frac{\zeta^2}{\sqrt{2}} \, \mathcal{L}_2^- \mathscr{N}' = - \frac{\zeta}{4} \, \mathcal{L}_1^- \mathcal{L}_2^- \mathscr{N}' , \\[2.5ex]
+    \displaystyle ( \mathscr{P}_4^\dagger\vartheta )_{mm} = - \frac{1}{2} \, \frac{\Delta \, \zeta}{2 \, \bar\zeta^2} \, \mathcal{D}_1^- \, \frac{\bar\zeta}{\zeta^2} \; \frac{\Delta \, \zeta^2}{2 \, \bar\zeta} \, \mathcal{D}_2^- \mathscr{N}' = - \frac{\Delta \, \zeta}{8 \, \bar\zeta^2} \, \mathcal{D}_1^- \left[ \Delta \, \mathcal{D}_2^- \mathscr{N}' \right] = - \frac{\Delta^2 \, \zeta}{8 \, \bar\zeta^2} \, \mathcal{D}_2^- \mathcal{D}_2^- \mathscr{N}' , \\[2.5ex]
+    \displaystyle ( \mathscr{P}_4^\dagger\vartheta )_{\el m} = \frac{1}{4} \left[ \frac{\Delta \, \zeta\bar\zeta}{2} \, \mathcal{D}_2^- \, \frac{1}{\zeta^2\bar\zeta^2} \; \frac{\zeta^2}{\sqrt{2}} \, \mathcal{L}_2^- \mathscr{N}' + \frac{\zeta\bar\zeta}{\sqrt{2}} \, \mathcal{L}_2^- \, \frac{1}{\zeta^2\bar\zeta} \; \frac{\Delta \, \zeta^2}{2 \, \bar\zeta} \, \mathcal{D}_2^- \mathscr{N}' \right] ,
+    \end{array}
+\]
+the two minus signs of the operators built on $\Dk$ compensating each other in the second line and combining with the factor $- \frac{1}{2}$ in the third one; we have used $\mathcal{D}_1^- \Delta = \Delta \, \mathcal{D}_2^-$ and the fact that $\Delta$ commutes with $\mathcal{L}_2^-$. This is (\ref{e:rec:Teff_ORG}).
+\end{proof}
+
+The identities (\ref{e:rec:off_shell}), in the forms (\ref{e:rec:Teff_IRG}) and (\ref{e:rec:Teff_ORG}), have been checked numerically on the Kerr spacetime for potentials with arbitrary Taylor coefficients, the linearized Einstein tensor of $\mathscr{S}_0^\dagger\psi$ and $\mathscr{S}_4^\dagger\psi$ being computed in coordinates, as well as the vanishing of the divergence of the effective sources (Sec.~\ref{s:rec:computer}). Some comments are in order.
+\begin{itemize}
+\item \emph{On shell.} If $\mathcal{T}_{-2}\psi = 0$, then $\mathscr{N} = 0$ and the effective source vanishes: we recover Property~\ref{p:rec:Hertz_Kerr}. Formulas (\ref{e:rec:Teff_IRG}) have the structure of (\ref{e:rec:IRG_Kerr}), with $\mathscr{N}$ in the place of $\tilde\psi = \psi/\zeta^3$ and without the factor $\zeta^4$ between the two operators.
+\item \emph{Sources that the potentials can reach.} Whatever $\psi$, the effective source of $\mathrm{Re} ( \mathscr{S}_0^\dagger\psi )$ is orthogonal to $\wl$ and traceless. In particular $T^{\rm eff}_{\el\el} = 0$, in agreement with the obstruction of Sec.~\ref{s:rec:trace}: $\mathrm{Re} ( \mathscr{S}_0^\dagger\psi )$ is in the ingoing radiation gauge whether or not $\psi$ is a solution of the Teukolsky equation.
+Its components are $\mathrm{Re} \, T^{\rm eff}_{kk}$, $\frac{1}{2} T^{\rm eff}_{k\bar{m}}$ along $(\w{k},\bar{\w{m}})$ and $\frac{1}{2} T^{\rm eff}_{\bar{m}\bar{m}}$ along $(\bar{\w{m}},\bar{\w{m}})$, and their complex conjugates, the complex conjugate tensor having no component along $(\w{k},\bar{\w{m}})$ and $(\bar{\w{m}},\bar{\w{m}})$.
+The energy-momentum tensor of a material source has no reason to be of this type; worse, the tensors of this type are essentially unphysical: they violate the weak energy condition, unless they describe a null dust that moves along $\wl$ (Lemma~\ref{p:rec:WEC_class} below).
+\emph{Relaxing the Teukolsky equation of the potential does not allow one to describe the perturbation inside a matter with $T_{\el\el}\neq 0$}; the case of a null dust that moves along $\wl$ is examined in Examples~\ref{x:rec:dust_off_shell} and \ref{x:rec:Vaidya_out} below.
+\item \emph{Conservation.} By the linearized Bianchi identity (Property~\ref{p:lin:lin_Bianchi}), $\mathscr{E}\w{h}$ is divergence-free for every $\w{h}$, and so is therefore the effective source.
+Property~\ref{p:rec:P_dagger} gives this result directly, for the tensor $\mathscr{P}_0^\dagger\vartheta$ built on any function $\vartheta$, without having to write $\vartheta$ in the form $\mathcal{O}_0^\dagger\psi$ (which is possible locally for the analytic functions, but requires to solve a Teukolsky equation with a source).
+\item \emph{Potentials that are solutions piecewise.} Let $\psi$ be a function that obeys the Teukolsky equation on each side of a hypersurface $\mathscr{Z}$, smooth up to $\mathscr{Z}$ on each side, but which, or some derivatives of which, are discontinuous across $\mathscr{Z}$. Then $\mathcal{T}_{-2}\psi$, taken in the sense of distributions, is supported on $\mathscr{Z}$, and so is the effective source:
+gluing two Hertz potentials along a hypersurface amounts to placing there a (singular) source of the type (\ref{e:rec:Teff_IRG}). The identity (\ref{e:rec:off_shell}), which has smooth coefficients, then holds in the sense of distributions; but it concerns the tensor $\mathscr{S}_0^\dagger\psi$ computed in that sense, which in general contains terms supported on $\mathscr{Z}$ when $\psi$ or its first derivatives jump, and not the mere juxtaposition of the two smooth perturbations defined on the two sides.
+(The operator $\mathscr{S}_0^\dagger$ differentiates along $\wl$ and $\w{m}$ only; the exception is therefore a hypersurface to which these two vectors are tangent, such as $u = \mathrm{const}$ for $a = 0$: the tensor is then the juxtaposition, the effective source being nevertheless supported on $\mathscr{Z}$.) We shall meet this situation with the point particle.
+\item \emph{What the identity is used for.} In the method of Green, Hollands and Zimmerman \cite{GreenHZ20}, the part of a given source that prevents the radiation gauge is first removed by a correction to the metric perturbation; the remainder is then written in the form $\mathrm{Re} ( \mathscr{P}_0^\dagger\vartheta )$ (in our notations), the function $\vartheta$ being obtained, like the correction, by integrations along the principal null geodesics, and the first identity (\ref{e:rec:off_shell}) reduces the problem to a \emph{sourced} Teukolsky equation for the potential, $\mathcal{O}_0^\dagger\psi = \vartheta$ --- up to the pure gauge part and to the perturbation within the Kerr family recalled in Sec.~\ref{s:rec:completeness}. We shall come back to it.
+\end{itemize}
+
+\begin{tlemma}{energy conditions for the sources of the type $\mathscr{P}_0^\dagger\vartheta$}{rec:WEC_class}
+At a point of a spacetime endowed with a null tetrad, let $\w{T}$ be a real symmetric tensor whose only non-vanishing tetrad components are $T_{kk}$, $T_{k\bar{m}} = \overline{T_{km}}$ and $T_{\bar{m}\bar{m}} = \overline{T_{mm}}$.
+If $\w{T}(\w{u},\w{u})\geq 0$ for every timelike vector $\w{u}$ (weak energy condition), then $T_{k\bar{m}} = T_{\bar{m}\bar{m}} = 0$ and $T_{kk}\geq 0$: $\w{T} = T_{kk} \; \uu{\el}\otimes\uu{\el}$ is the energy-momentum tensor of a null dust that moves along $\wl$.
+\end{tlemma}
+\begin{proof}
+A real tensor with these components is $\w{T} = T_{kk} \, \uu{\el}\otimes\uu{\el} - [ T_{k\bar{m}} \, ( \uu{\el}\otimes\uu{m} + \uu{m}\otimes\uu{\el} ) + \mbox{c.c.} ] + [ T_{\bar{m}\bar{m}} \, \uu{m}\otimes\uu{m} + \mbox{c.c.} ]$, as one checks by evaluating it on the tetrad vectors with $\wl\cdot\w{k} = -1$ and $\w{m}\cdot\bar{\w{m}} = 1$.
+Let $\w{u}$ be a real vector and $x := - \wl\cdot\w{u}$, $y := - \w{k}\cdot\w{u}$, $z := \w{m}\cdot\w{u}$, so that $\w{u} = x \, \w{k} + y \, \wl + \bar{z} \, \w{m} + z \, \bar{\w{m}}$ and $\w{u}\cdot\w{u} = - 2xy + 2 |z|^2$. Then
+\[
+    \w{T}(\w{u},\w{u}) = T_{kk} \, x^2 + 4x \, \mathrm{Re} \left( T_{k\bar{m}} \, z \right) + 2 \, \mathrm{Re} \left( T_{\bar{m}\bar{m}} \, z^2 \right) .
+\]
+For any $z\in\mathbb{C}$ and any $x > 0$, the vector with $y = ( 1 + 2|z|^2 )/( 2x )$ is timelike ($\w{u}\cdot\w{u} = -1$). Letting $x\to 0$ at fixed $z$, we get $\mathrm{Re} ( T_{\bar{m}\bar{m}} \, z^2 )\geq 0$ for all $z$, which requires $T_{\bar{m}\bar{m}} = 0$ (replace $z$ by $\mathrm{i}z$).
+Then $x \, [ T_{kk} \, x + 4 \, \mathrm{Re} ( T_{k\bar{m}} \, z ) ]\geq 0$ for all $x > 0$ and all $z$: letting $x\to 0$ gives $\mathrm{Re} ( T_{k\bar{m}} \, z )\geq 0$ for all $z$, hence $T_{k\bar{m}} = 0$, and finally $T_{kk}\geq 0$.
+\end{proof}
+
+The hypothesis $T_{m\bar{m}} = 0$ is automatically fulfilled by the effective sources, which are traceless. More generally, it follows from the conservation law for any source that is orthogonal to $\wl$, wherever the congruence has a non-vanishing expansion.
+Indeed, if $T_{\alpha\beta} \, \el^\beta = 0$ and $\nabla^\alpha T_{\alpha\beta} = 0$, then $0 = \nabla_\alpha ( T^{\alpha\beta} \el_\beta ) = T^{\alpha\beta} \, \nabla_\alpha \el_\beta$. A symmetric tensor orthogonal to $\wl$ is a combination of $\el^\alpha \el^\beta$, $\el^{(\alpha} m^{\beta)}$, $m^\alpha m^\beta$, their complex conjugates and $T_{m\bar{m}} \, ( m^\alpha \bar{m}^\beta + \bar{m}^\alpha m^\beta )$;
+by the definitions (\ref{e:npf:def_spin_coef}), $\el^\alpha \el^\beta \, \nabla_\alpha \el_\beta = \frac{1}{2} D ( \wl\cdot\wl ) = 0$, $m^\alpha \el^\beta \, \nabla_\alpha \el_\beta = \frac{1}{2} \delta ( \wl\cdot\wl ) = 0$, $\el^\alpha m^\beta \, \nabla_\alpha \el_\beta = - \spk$, $m^\alpha m^\beta \, \nabla_\alpha \el_\beta = - \sigma$, $\bar{m}^\alpha m^\beta \, \nabla_\alpha \el_\beta = - \spr$ and $m^\alpha \bar{m}^\beta \, \nabla_\alpha \el_\beta = - \bar\spr$. For a geodesic and shear-free congruence ($\spk = \sigma = 0$), there remains
+\be \label{e:rec:T_mmbar_conservation}
+    \left( \spr + \bar\spr \right) T_{m\bar{m}} = 0 ,
+\ee
+i.e. $T_{m\bar{m}} = 0$ where the expansion $\theta_{(\wl)} = - ( \spr + \bar\spr )$ does not vanish --- everywhere on $\mathscr{D}$ for the Kerr spacetime, where $\spr + \bar\spr = - 2r/\rho^2$.
+Thus, on the Kerr spacetime, \emph{the only divergence-free sources orthogonal to $\wl$ that obey the weak energy condition are the null dusts that move along the congruence}, already singled out in Sec.~\ref{s:rec:trace}. For them, a radiation gauge is indeed possible. Some of them are the effective sources of Hertz potentials off shell that are regular on the spheres; others, such as the spherically symmetric ones, are not, as the following two examples show.
+
+\begin{texample}{null dusts generated by Hertz potentials off shell}{rec:dust_off_shell}
+On the Schwarzschild spacetime ($a = 0$, $\zeta = \bar\zeta = r$), let $\psi$ be such that $\mathscr{N} = \mathcal{T}_{-2}\psi/( 2r )$ is of the form $r \, B$, where $B$ is a function of $(u,\th,\ph)$. Since $\mathcal{D}_0^+ = \partial_r + f^{-1} \partial_t$ annihilates the functions of $u = t - r_*$ and commutes with $\mathcal{L}_2^+$, $\mathcal{D}_0^+ \mathscr{N} = B$ and (\ref{e:rec:Teff_IRG}) gives
+\[
+    T^{\rm eff}_{\bar{m}\bar{m}} = 0 , \qquad 8\pi \, T^{\rm eff}_{k\bar{m}} = - \frac{1}{4\sqrt{2}} \left\{ \mathcal{D}_0^+ \left[ \frac{\mathcal{L}_2^+ B}{r} \right] + \frac{\mathcal{L}_2^+ B}{r^2} \right\} = 0 , \qquad 8\pi \, T^{\rm eff}_{kk} = - \frac{\mathcal{L}_1^+ \mathcal{L}_2^+ B}{4 r^2} :
+\]
+the effective source is a null dust along $\wl$, $\w{T}^{\rm eff} = T^{\rm eff}_{kk} \; \uu{\el}\otimes\uu{\el}$. For instance, for the static axisymmetric potential $\psi = r^2 \sin^2\th/3$, one finds $\mathcal{T}_{-2}\psi = 2 r^2 \sin^2\th$
+[the radial part of (\ref{e:teu:O4_reduced}) gives $- \Delta \, \mathcal{D}_{-1}^- \mathcal{D}_0^+ r^2 = - 2\Delta + 4r ( r - m ) = 2r^2$, and the angular part $- \mathcal{L}_{-1}^- \mathcal{L}_2^+ \sin^2\th = - ( \partial_\th - \cot\th ) ( 4\sin\th\cos\th ) = 4\sin^2\th$, so that $\mathcal{T}_{-2}\psi = ( 2 + 4 ) \, r^2 \sin^2\th/3$],
+hence $B = \sin^2\th$, $\mathcal{L}_1^+ \mathcal{L}_2^+ B = ( \partial_\th + \cot\th ) ( 4\sin\th\cos\th ) = 4 \, ( 3\cos^2\th - 1 )$ and
+\be \label{e:rec:dust_off_shell}
+    \mathscr{E} \left( \mathscr{S}_0^\dagger\psi \right) = 8\pi \, \w{T}^{\rm eff} , \qquad \w{T}^{\rm eff} = - \frac{3\cos^2\th - 1}{8\pi \, r^2} \; \uu{\el}\otimes\uu{\el} \qquad \left( \psi = \frac{r^2 \sin^2\th}{3} \right) .
+\ee
+This ``dust'' has a positive energy density near the equator and a negative one near the poles. This is unavoidable: on the spin weight $-2$, $\mathcal{L}_1^+ \mathcal{L}_2^+ = \ethS^2$ (Sec.~\ref{s:rec:Schw}), and, by (\ref{e:rec:eth_Y}), $\ethS^2$ maps the harmonic ${}_{-2}Y_{\ell\mm}$ to a multiple of $Y_{\ell\mm}$, with $\ell\geq 2$.
+If $B$ is a finite combination of the harmonics ${}_{-2}Y_{\ell\mm}$ on each sphere, $T^{\rm eff}_{kk}$ has therefore no monopole and no dipole part: its average over each sphere vanishes, and its real part, which is the energy density of the source of $\mathrm{Re} ( \mathscr{S}_0^\dagger\psi )$, cannot be non-negative without vanishing identically.
+The regularity on the whole spheres is essential here. A constant $B = b_0$ gives $\mathcal{L}_1^+ \mathcal{L}_2^+ b_0 = ( \partial_\th + \cot\th ) ( 2 b_0 \cot\th ) = - 2 b_0$, i.e. the spherically symmetric dust $8\pi \, T^{\rm eff}_{kk} = b_0/( 2r^2 )$, with potentials $\psi = r^2 g(\th)$ such that $- g'' - \cot\th \; g' + 4g/\sin^2\th = 2 b_0$;
+but a non-zero constant is not a regular quantity of spin weight $-2$ on the sphere (the axisymmetric harmonics ${}_{-2}Y_{\ell 0}$ vanish at the two poles, like $\sin^2\th$), and such potentials, whose image under $\mathcal{T}_{-2}$ would otherwise be regular, exist only away from the axis.
+\end{texample}
+
+\begin{texample}{outgoing null dust on the Schwarzschild spacetime}{rec:Vaidya_out}
+For $a = 0$, the Kerr-Schild form (\ref{e:rec:Kerr_Schild_retarded}) is $\w{g} = \w{g}_0 + ( 2m/r ) \, \dd u\otimes\dd u$. Let us replace the constant $m$ by a function of the retarded time: the metric
+$- [ 1 - 2M(u)/r ] \, \dd u^2 - 2 \, \dd u \, \dd r + r^2 ( \dd\th^2 + \sin^2\th \, \dd\ph^2 )$ is the \emph{outgoing Vaidya metric}\index{Vaidya metric!outgoing}, the image of the ingoing Vaidya metric of \IChap{s:vai} under the time reversal $v\mapsto - u$;
+its Ricci tensor is $- ( 2M'(u)/r^2 ) \, \dd u\otimes\dd u$, the opposite sign with respect to \IEq{e:vai:Ricci_tensor} coming from $\D M/\D v = - \D M/\D u$. For $M(u) = m + \eps \, \mu(u)$, the metric is affine in $\eps$ and so is its Ricci tensor, whose trace vanishes. Hence
+\be \label{e:rec:Vaidya_out}
+    \w{h} = \frac{2\mu(u)}{r} \; \uu{\el}\otimes\uu{\el} \qquad\mbox{is a solution of}\qquad \mathscr{E}\w{h} = 8\pi \w{T} , \qquad \w{T} = - \frac{\mu'(u)}{4\pi r^2} \; \uu{\el}\otimes\uu{\el} ,
+\ee
+with $\uu{\el} = - \dd u$: this is the perturbation of the Schwarzschild black hole by a null dust that flows outwards along the principal null geodesics, carrying away the mass at the rate $- \mu'(u)\geq 0$.
+It is in the ingoing radiation gauge everywhere, inside the matter as well, in agreement with $T_{\el\el} = 0$. Its source is spherically symmetric --- a pure monopole, which the potentials of Example~\ref{x:rec:dust_off_shell} do not reach when $B$ is regular on the whole spheres. Independently of this statement about the source, the perturbation (\ref{e:rec:Vaidya_out}) itself is not generated by a Hertz potential, on or off shell, regular on the axis or not: its only non-vanishing component being $h_{kk}$, the argument of Property~\ref{p:rec:h_M_not_Hertz}, which rests on Lemma~\ref{p:rec:kernel_S0}, applies verbatim and shows that $\w{h} = \mathrm{Re} ( \mathscr{S}_0^\dagger\psi )$ is impossible on any open set where $\mu\neq 0$.
+For a constant $\mu$, we recover the representative $\mu \, \w{h}_M$ of the mass perturbation (Property~\ref{p:rec:h_M}).
+\end{texample}
+
+\subsection{The trace behind a source} \label{s:rec:shadow}
+
+Let us now consider a source with $T_{\el\el}\neq 0$. The four conditions $h_{\alpha\beta} \el^\beta = 0$ can still be imposed: Lemma~\ref{p:rec:l_gauge} is a statement about gauge transformations, in which the field equation plays no role.
+It is the fifth condition of the ingoing radiation gauge, the vanishing of the trace, that fails: in the gauge $h_{\alpha\beta} \el^\beta = 0$, the trace is $g^{\alpha\beta} h_{\alpha\beta} = 2 h_{m\bar{m}}$, and $h_{m\bar{m}}$ obeys the linearized Raychaudhuri equation (\ref{e:rec:trace_T}), with the source $- 8\pi \, T_{\el\el}$.
+On the Kerr spacetime, this equation can be integrated in closed form along each principal null geodesic.
+
+\begin{tprop}{the trace behind a source, on the Kerr spacetime}{rec:trace_source}
+On the domain $\mathscr{D}$ of the Kerr spacetime, with the retarded Kerr coordinates $(u,r,\th,\tilde{\tph})$ and the Kinnersley tetrad (\ref{e:rec:Kinnersley_retarded}), let $\w{h}$ be a smooth real solution of the linearized Einstein equation $\mathscr{E}\w{h} = 8\pi \w{T}$ such that $h_{\alpha\beta} \el^\beta = 0$, on an open set $\mathscr{U}$ whose intersection with each outgoing principal null geodesic (curve of constant $(u,\th,\tilde{\tph})$) is connected. Let $H := h_{m\bar{m}}$.
+\begin{enumerate}
+\item On $\mathscr{U}$,
+\be \label{e:rec:trace_Kerr}
+    \encadre{ \dder{H}{r} + \frac{2r}{\rho^2} \, \der{H}{r} + \frac{4 a^2 \cos^2\th}{\rho^4} \, H = - 8\pi \, T_{\el\el} } .
+\ee
+\item If $H$ and $\partial H/\partial r$ vanish at a point $(u,r_1,\th,\tilde{\tph})$ of $\mathscr{U}$, then, at every point of $\mathscr{U}$ on the same geodesic,
+\be \label{e:rec:trace_Green}
+    \encadre{ H(u,r,\th,\tilde{\tph}) = - \frac{8\pi}{\rho^2} \int_{r_1}^{r} ( r - r' ) \left( r r' + a^2\cos^2\th \right) T_{\el\el}(u,r',\th,\tilde{\tph}) \, \D r' } ,
+\ee
+where $\rho^2 = r^2 + a^2\cos^2\th$ is evaluated at $r$.
+\item If moreover $T_{\el\el}\geq 0$ on the geodesic (null energy condition), then $H\leq 0$ and $\partial H/\partial r\leq 0$ for $r\geq r_1$, with strict inequalities at $r$ as soon as $T_{\el\el}$ does not vanish identically on $[r_1,r]$.
+On the other side, for $r\leq r_1$: $H\leq 0$ and $\partial H/\partial r\geq 0$, with strict inequalities as soon as $T_{\el\el}$ does not vanish identically on $[r,r_1]$.
+\item Under the hypothesis of point~2, if $T_{\el\el}$ vanishes on the geodesic for $r\geq r_2$, where $r_2\geq r_1$, then, for $r\geq r_2$, $H$ is the solution (\ref{e:rec:trace_solutions}) of the homogeneous equation with
+\be \label{e:rec:trace_moments}
+    \begin{array}{l}
+    \displaystyle b^\circ = - 4\pi \, \mathsf{I}_1 , \qquad a^\circ = 4\pi \left( a^2\cos^2\th \; \mathsf{I}_0 - \mathsf{I}_2 \right) , \\[2ex]
+    \displaystyle \mathsf{I}_n(u,\th,\tilde{\tph}) := \int_{r_1}^{r_2} r'^{\, n} \, T_{\el\el}(u,r',\th,\tilde{\tph}) \, \D r' \qquad ( n = 0, 1, 2 ) ,
+    \end{array}
+\ee
+i.e. $H = - ( 8\pi/\rho^2 ) \, [ ( r^2 - a^2\cos^2\th ) \, \mathsf{I}_1 + r \, ( a^2\cos^2\th \; \mathsf{I}_0 - \mathsf{I}_2 ) ]$.
+\end{enumerate}
+\end{tprop}
+\begin{proof}
+\emph{1.} For the Kinnersley tetrad, $\varepsilon = 0$, $D = \partial_r$ at fixed $(u,\th,\tilde{\tph})$ and $\spr = - 1/\zeta$ with $\zeta = r - \mathrm{i}a\cos\th$, so that
+\[
+    \spr + \bar\spr = - \frac{\zeta + \bar\zeta}{\zeta\bar\zeta} = - \frac{2r}{\rho^2} , \qquad \spr - \bar\spr = \frac{\zeta - \bar\zeta}{\zeta\bar\zeta} = - \frac{2\mathrm{i}a\cos\th}{\rho^2} ,
+\]
+hence $( \spr - \bar\spr )^2 = - 4a^2\cos^2\th/\rho^4$,
+and (\ref{e:rec:trace_T}) is (\ref{e:rec:trace_Kerr}). (Property~\ref{p:rec:trace_equation} is local and applies on $\mathscr{U}$.)
+
+\emph{2.} Let $c := a\cos\th$, constant on the geodesic. The functions
+\[
+    H_1 := \frac{r}{r^2 + c^2} = - \frac{\spr + \bar\spr}{2} \qand H_2 := \frac{r^2 - c^2}{r^2 + c^2} = \frac{1}{2} \left( \frac{\spr}{\bar\spr} + \frac{\bar\spr}{\spr} \right)
+\]
+are solutions of the homogeneous equation, by Lemma~\ref{p:rec:trace_solutions} with constant $a^\circ$ and $b^\circ$ [the second expression of $H_2$ follows from $\spr/\bar\spr = \bar\zeta/\zeta$ and $\zeta^2 + \bar\zeta^2 = 2 ( r^2 - c^2 )$]. Their derivatives are $H_1' = ( c^2 - r^2 )/\rho^4$ and $H_2' = 4rc^2/\rho^4$, so that their Wronskian is
+\[
+    H_1 H_2' - H_2 H_1' = \frac{4r^2 c^2 + ( r^2 - c^2 )^2}{\rho^6} = \frac{( r^2 + c^2 )^2}{\rho^6} = \frac{1}{\rho^2} .
+\]
+Let
+\be \label{e:rec:trace_G}
+    \begin{split}
+    \mathsf{G}(r,r') & := \rho^2(r') \left[ H_1(r') \, H_2(r) - H_2(r') \, H_1(r) \right] \\
+        & \; = \frac{r' ( r^2 - c^2 ) - r \, ( r'^2 - c^2 )}{r^2 + c^2} = \frac{( r - r' ) ( r r' + c^2 )}{r^2 + c^2} .
+    \end{split}
+\ee
+As a function of $r$, $\mathsf{G}$ is a solution of the homogeneous equation, with $\mathsf{G}(r',r') = 0$ and, the Wronskian being $1/\rho^2$, $\partial\mathsf{G}/\partial r = 1$ at $r = r'$. Consequently, the function
+\[
+    \tilde{H}(r) := - 8\pi \int_{r_1}^{r} \mathsf{G}(r,r') \, T_{\el\el}(r') \, \D r'
+\]
+obeys
+\[
+    \tilde{H}' = - 8\pi \int_{r_1}^{r} \der{\mathsf{G}}{r}(r,r') \, T_{\el\el}(r') \, \D r' , \qquad \tilde{H}'' = - 8\pi \, T_{\el\el}(r) - 8\pi \int_{r_1}^{r} \dder{\mathsf{G}}{r}(r,r') \, T_{\el\el}(r') \, \D r' ,
+\]
+hence (\ref{e:rec:trace_Kerr}), with $\tilde{H}(r_1) = \tilde{H}'(r_1) = 0$. The intersection of the geodesic with $\mathscr{U}$ being an interval, the solution of the linear equation (\ref{e:rec:trace_Kerr}) with given $H(r_1)$ and $H'(r_1)$ is unique there: $H = \tilde{H}$, which is (\ref{e:rec:trace_Green}).
+
+\emph{3.} On $\mathscr{D}$, $r > r_+\geq m\geq |a|\geq |c|$. For $r > r'$, $\mathsf{G}(r,r') > 0$ by (\ref{e:rec:trace_G}), and a direct computation gives
+\be \label{e:rec:trace_dG}
+    \der{\mathsf{G}}{r}(r,r') = \frac{4 r r' c^2 + ( r'^2 - c^2 ) ( r^2 - c^2 )}{( r^2 + c^2 )^2} > 0
+\ee
+[the numerator of the derivative of the quotient (\ref{e:rec:trace_G}) is $( 2rr' + c^2 - r'^2 ) ( r^2 + c^2 ) - 2r \, [ r^2 r' + r ( c^2 - r'^2 ) - r' c^2 ] = 4rr'c^2 + ( r'^2 - c^2 ) ( r^2 - c^2 )$]. For $r\geq r_1$, the integrands of $H$ and $H'$ are therefore the products of positive functions by $T_{\el\el}\geq 0$, whence the signs.
+For $r\leq r_1$, $H(r) = 8\pi \int_r^{r_1} \mathsf{G}(r,r') \, T_{\el\el}(r') \, \D r'$ and $H'(r) = 8\pi \int_r^{r_1} \partial_r \mathsf{G}(r,r') \, T_{\el\el}(r') \, \D r'$, where now $r < r'$: $\mathsf{G}(r,r') < 0$ by (\ref{e:rec:trace_G}), while (\ref{e:rec:trace_dG}) is still positive, $r$ and $r'$ being both larger than $|c|$.
+
+\emph{4.} For $r\geq r_2$, the integral (\ref{e:rec:trace_Green}) stops at $r_2$, and the second expression (\ref{e:rec:trace_G}) of $\mathsf{G}$ gives $\rho^2 H = - 8\pi \, [ ( r^2 - c^2 ) \, \mathsf{I}_1 - r \, ( \mathsf{I}_2 - c^2 \, \mathsf{I}_0 ) ]$. Comparing with $a^\circ ( \spr + \bar\spr ) + b^\circ ( \spr/\bar\spr + \bar\spr/\spr ) = [ - 2r \, a^\circ + 2 ( r^2 - c^2 ) \, b^\circ ]/\rho^2$ yields (\ref{e:rec:trace_moments}).
+\end{proof}
+
+Let us comment on this result.
+\begin{itemize}
+\item \emph{Focusing.} By (\ref{e:rec:delta_theta}), $\partial H/\partial r$ is the first-order change $\theta_{(\wl)}^{(1)}$ of the expansion of the congruence of outgoing principal null geodesics, in the gauge $h_{\alpha\beta} \el^\beta = 0$, in which these curves remain null geodesics (Lemma~\ref{p:rec:l_gauge_geom}).
+Point~3 is the linearized form of the focusing theorem: after it has crossed matter that obeys the null energy condition, a beam of geodesics is less divergent than before, and the area of its cross-section, whose relative change is $H$, is smaller. The effect persists indefinitely behind the matter: by point~4, $H\to 2 b^\circ = - 8\pi \, \mathsf{I}_1 < 0$ for $r\to+\infty$.
+\item \emph{The shadow of the source.} Let us call \defin{shadow}\index{shadow of a source} of the source, with respect to the outgoing congruence, the set of the points that lie on an outgoing principal null geodesic \emph{after} a point where $T_{\el\el}\neq 0$ (i.e. at a larger value of $r$).
+Suppose that the matter obeys the null energy condition and that the perturbation is in the ingoing radiation gauge on the parts of the geodesics that precede the matter. Continued through the matter in the gauge $h_{\alpha\beta} \el^\beta = 0$, it has $H < 0$ in the whole shadow, vacuum part included: \emph{a perturbation that is in the ingoing radiation gauge in front of the matter is not in this gauge behind it}, even where there is no matter.
+The side on which the trace is made to vanish is a choice, not a property of the source: by the second part of point~3, a perturbation that is in the ingoing radiation gauge at large $r$, beyond the matter, and that is continued inwards through the matter in the gauge $h_{\alpha\beta} \el^\beta = 0$, has $H < 0$ on the parts of the geodesics crossing the matter that lie between the latter and the horizon.
+\item \emph{Restoring the gauge behind the source.} In the vacuum part of the shadow, the trace is of the form (\ref{e:rec:trace_solutions}) and can be removed by a residual gauge transformation, on the sets of geodesic segments situated behind the matter whose sections at fixed $(u,\tilde{\tph})$ are intervals of $\th$ (the third step of the proof of Property~\ref{p:rec:IRG_existence} applies to them, as in the last comment that follows this property). But the gauge vector cannot vanish in a neighbourhood of the boundary of the matter, since it must cancel a trace that does not vanish there:
+\emph{the perturbations in the ingoing radiation gauge in front of the source and behind it are not the restrictions of a single smooth field that obeys $h_{\alpha\beta} \el^\beta = 0$ throughout}; they are related by a gauge transformation that acts on one side only, or that is switched on progressively across a layer, in which the gauge $h_{\alpha\beta} \el^\beta = 0$ is abandoned.
+For a source without thickness --- a thin shell, a point particle ---, such a layer cannot be hidden inside the matter. Moreover, when the source is not spherical, the spheres of constant $(u,r)$ are only partly in the shadow, and the gauge vector, needed inside the shadow, must be continued outside it, where there is no trace to cancel: how this can be done is the origin of the alternative between gauge discontinuities and strings, which we shall examine on the point particle.
+\item \emph{Outgoing radiation gauge.} The same analysis applies to the gauge $h_{\alpha\beta} k^\beta = 0$, with the ingoing principal null geodesics and $T_{kk}$. If the trace is made to vanish before the ingoing geodesics meet the matter, i.e. at large $r$, the shadow extends from the matter towards the horizon.
+The formulas are deduced from the present ones by the reflection $(t,\ph)\mapsto(-t,-\ph)$ used in Sec.~\ref{s:rec:ORG_Weyl}, which exchanges the two congruences; since it reverses the time, an ingoing geodesic followed towards the future is mapped to an outgoing geodesic followed towards the past, i.e. towards decreasing $r$, and it is the case $r\leq r_1$ of points~2 and 3 that applies.
+\end{itemize}
+
+\begin{texample}{an ingoing shell of null dust on the Schwarzschild black hole}{rec:Vaidya_in}
+The simplest source that crosses the outgoing congruence is a null dust that falls radially into a Schwarzschild black hole. The exact solution is the ingoing Vaidya metric \IEq{e:vai:Vaidya_metric_null}, whose Ricci tensor is $( 2M'(v)/r^2 ) \, \dd v\otimes\dd v$ [\IEq{e:vai:Ricci_tensor}].
+For $M(v) = m + \eps \, \mu(v)$, the metric and its Ricci tensor are affine in $\eps$, so that, with $\uu{\hat{k}} = - \dd v$ as in Sec.~\ref{s:rec:Schw},
+\be \label{e:rec:Vaidya_in}
+    \w{h} = \frac{2\mu(v)}{r} \; \uu{\hat{k}}\otimes\uu{\hat{k}} \qquad\mbox{is a solution of}\qquad \mathscr{E}\w{h} = 8\pi \w{T} , \qquad \w{T} = \frac{\mu'(v)}{4\pi r^2} \; \uu{\hat{k}}\otimes\uu{\hat{k}} .
+\ee
+This perturbation is in the \emph{outgoing} radiation gauge, even inside the matter ($T_{kk} = 0$: the dust moves along $\w{k}$), but $T_{\el\el}\neq 0$: since $\langle \dd v, \wl \rangle = \wl(t + r_*) = 2/f$,
+\be \label{e:rec:Vaidya_Tll}
+    h_{\el\el} = \frac{8\mu(v)}{r f^2} , \qquad T_{\el\el} = \frac{\mu'(v)}{\pi r^2 f^2} .
+\ee
+
+\emph{Gauge $h_{\alpha\beta} \el^\beta = 0$.} In the retarded coordinates $(u,r,\th,\ph)$, $\w{g} = - f \, \dd u^2 - 2 \, \dd u \, \dd r + r^2 ( \dd\th^2 + \sin^2\th \, \dd\ph^2 )$, $\wl = \wpar_r$ and $\dd v = \dd u + ( 2/f ) \, \dd r$, so that the components of $\w{h}$ are $h_{uu} = 2\mu/r$, $h_{ur} = 4\mu/( rf )$ and $h_{rr} = 8\mu/( rf^2 )$.
+For a vector field $\w{\xi} = \xi^u(u,r) \, \wpar_u + \xi^r(u,r) \, \wpar_r$, the formula $( \Lie{\xi}\w{g} )_{\alpha\beta} = \xi^\mu \partial_\mu g_{\alpha\beta} + g_{\mu\beta} \, \partial_\alpha \xi^\mu + g_{\alpha\mu} \, \partial_\beta \xi^\mu$ gives
+\[
+    \begin{array}{ll}
+    \displaystyle ( \Lie{\xi}\w{g} )_{rr} = - 2 \, \der{\xi^u}{r} , & \qquad \displaystyle ( \Lie{\xi}\w{g} )_{ur} = - f \, \der{\xi^u}{r} - \der{\xi^r}{r} - \der{\xi^u}{u} , \\[2.5ex]
+    \displaystyle ( \Lie{\xi}\w{g} )_{uu} = - f' \, \xi^r - 2f \, \der{\xi^u}{u} - 2 \, \der{\xi^r}{u} , & \qquad \displaystyle ( \Lie{\xi}\w{g} )_{\th\th} = \frac{( \Lie{\xi}\w{g} )_{\ph\ph}}{\sin^2\th} = 2r \, \xi^r ,
+    \end{array}
+\]
+the other components being zero. The perturbation $\w{h}' := \w{h} + \Lie{\xi}\w{g}$ obeys $h'_{r\alpha} = 0$ iff
+\be \label{e:rec:Vaidya_xi}
+    \der{\xi^u}{r} = \frac{4\mu(v)}{r f^2} \qand \der{\xi^r}{r} = - \der{\xi^u}{u}
+\ee
+(the second condition is $h'_{ur} = 4\mu/( rf ) - f \, \partial_r \xi^u - \partial_r \xi^r - \partial_u \xi^u = 0$, in which the first two terms cancel each other). Then $h'_{\th\th} = 2r \, \xi^r$, i.e., $\w{m}$ being $( \wpar_\th + \mathrm{i}\sin^{-1}\th \, \wpar_\ph )/( \sqrt{2} \, r )$,
+\be \label{e:rec:Vaidya_H}
+    H = h'_{m\bar{m}} = \frac{h'_{\th\th}}{r^2} = \frac{2 \, \xi^r}{r} , \qquad \dder{H}{r} + \frac{2}{r} \, \der{H}{r} = \frac{2}{r} \, \dder{\xi^r}{r} = - \frac{2}{r} \, \frac{\partial^2 \xi^u}{\partial u \, \partial r} = - \frac{8\mu'(v)}{r^2 f^2} = - 8\pi \, T_{\el\el} ,
+\ee
+where we have used $\partial_u [ \mu(v) ] = \mu'(v)$ at fixed $r$: this is (\ref{e:rec:trace_Kerr}) for $a = 0$, as it should.
+
+\emph{Thin shell.} Let $\mu(v) = \delta m \; \Theta(v - v_0)$, where $\Theta$ is the Heaviside function and $\delta m > 0$: a shell of total energy $\delta m$ falls along the ingoing null cone $v = v_0$ (this is the limit of smooth profiles $\mu$ that increase from $0$ to $\delta m$ in an interval of $v$ that shrinks to $v_0$; the formulas below can also be read in the sense of distributions, the functions that multiply $\delta(v - v_0)$ being smooth near the shell); the perturbation (\ref{e:rec:Vaidya_in}) vanishes before the shell ($v < v_0$) and is the mass perturbation $( 2\delta m/r ) \, \dd v\otimes\dd v$ after it.
+The outgoing geodesic of retarded time $u$ crosses the shell at $r = r_0(u)$, with $u + 2 r_*( r_0 ) = v_0$, hence $\D r_0/\D u = - f_0/2$, where $f_0 := f(r_0)$; the points with $r < r_0(u)$ are in front of the shell, those with $r > r_0(u)$ behind it, in its shadow.
+The solution of (\ref{e:rec:Vaidya_xi}) that vanishes in front of the shell is, behind it,
+\be \label{e:rec:shell_xi}
+    \begin{array}{l}
+    \displaystyle \xi^u = \delta m \left[ \mathfrak{c}(r) - \mathfrak{c}(r_0) \right] , \qquad \xi^r = - \frac{2 \, \delta m \, ( r - r_0 )}{r_0 f_0} , \\[2.5ex]
+    \displaystyle \mathfrak{c}(r) := 2 \, \der{r_*}{m} = 4\ln\left( \frac{r}{2m} - 1 \right) - \frac{4r}{r - 2m} ,
+    \end{array}
+\ee
+since $\mathfrak{c}'(r) = 4/( r f^2 )$ and $\partial_u \xi^u = - \delta m \, \mathfrak{c}'(r_0) \, \D r_0/\D u = 2 \, \delta m/( r_0 f_0 )$. The vector field is continuous across the shell and smooth on each side, so that $\Lie{\xi}\w{g}$, which involves only its first derivatives, has no term supported on the shell. Inserting into the above formulas, we find that the perturbation in the gauge $h'_{\alpha\beta} \el^\beta = 0$ vanishes in front of the shell and is, behind it,
+\be \label{e:rec:shell_h}
+    \encadre{ \w{h}' = \frac{2 \, \delta m \, f \, ( r - r_0 )^2}{r \, r_0^2 \, f_0} \; \dd u\otimes\dd u - \frac{4 \, \delta m \; r \, ( r - r_0 )}{r_0 f_0} \left( \dd\th\otimes\dd\th + \sin^2\th \, \dd\ph\otimes\dd\ph \right) } ,
+\ee
+with $r_0 = r_0(u)$. It is continuous across the shell, and its trace is not zero behind it:
+\be \label{e:rec:shell_H}
+    H = - \frac{4 \, \delta m}{f_0} \left( \frac{1}{r_0} - \frac{1}{r} \right) < 0 \qquad ( r > r_0 ) ,
+\ee
+in agreement with (\ref{e:rec:trace_Green}): for $a = 0$ and $T_{\el\el} = \delta m \; \delta(v - v_0)/( \pi r^2 f^2 )$, the integral over $r'$, with $\D v = ( 2/f ) \, \D r'$ along the geodesic, is $- ( 8\pi/r^2 ) \, ( r - r_0 ) \, r r_0 \times \delta m/( \pi r_0^2 f_0^2 )\times f_0/2$. The constants (\ref{e:rec:trace_moments}) are $b^\circ = - 2 \, \delta m/( r_0 f_0 )$ and $a^\circ = - 2 \, \delta m/f_0$; they depend on $u$.
+
+\emph{Relation with the ingoing radiation gauge.} Behind the shell, the perturbation is a vacuum perturbation of the Schwarzschild black hole that changes its mass by $\delta m$; its representative in the ingoing radiation gauge is $\delta m \; \w{h}_M = ( 2 \, \delta m/r ) \, \dd u\otimes\dd u$ (Property~\ref{p:rec:h_M}).
+By (\ref{e:rec:gauge_BL_retarded}) and its analogue for the advanced coordinates, $( 2/r ) \, \dd u\otimes\dd u = ( 2/r ) \, \dd v\otimes\dd v + \Lie{\xi_M}\w{g}$ with $\w{\xi}_M := \mathfrak{c}(r) \, \wpar_u$ [directly: $( \Lie{\xi_M}\w{g} )_{rr} = - 2\mathfrak{c}' = - 8/( rf^2 )$ and $( \Lie{\xi_M}\w{g} )_{ur} = - f\mathfrak{c}' = - 4/( rf )$]. Hence, behind the shell,
+\be \label{e:rec:shell_gauge}
+    \w{h}' = \delta m \; \w{h}_M + \Lie{\xi_\star}\w{g} , \qquad \w{\xi}_\star := \w{\xi} - \delta m \; \w{\xi}_M = - \delta m \; \mathfrak{c}(r_0(u)) \; \wpar_u - \frac{2 \, \delta m \, ( r - r_0(u) )}{r_0(u) \, f_0} \; \wpar_r .
+\ee
+The vector field $\w{\xi}_\star$ is a residual gauge vector of the gauge $h_{\alpha\beta} \el^\beta = 0$, with $( \xi_\star )_\el = \delta m \, \mathfrak{c}(r_0(u))$; on the shell, it reduces to $- \delta m \; \mathfrak{c}(r_0(u)) \, \wpar_u$, which depends on $u$ and is therefore not a Killing vector. \emph{The perturbation that is in the ingoing radiation gauge on both sides of the shell, $0$ in front of it and $\delta m \; \w{h}_M$ behind it, is discontinuous across the shell; it differs from the continuous perturbation $\w{h}'$ by a gauge transformation that is performed on one side only.}
+No other choice of the residual gauge removes the discontinuity, at least among the gauge vectors that are smooth on the whole spheres. Indeed, the spherically symmetric vector fields that preserve $h_{r\alpha} = 0$ are those with $\partial_r \xi^u = 0$ and $\partial_r \xi^r = - \partial_u \xi^u$, i.e. $\w{\xi} = A_0(u) \, \wpar_u + [ A_1(u) - A_0'(u) \, r ] \, \wpar_r$, which change $H$ by $2\xi^r/r = - 2A_0' + 2A_1/r$ (a vector field that is invariant under the rotations has no angular component);
+those that preserve $H = 0$ have $A_0' = 0$ and $A_1 = 0$ and reduce to constant multiples of the Killing vector $\wpar_u$. Now, let two perturbations in the ingoing radiation gauge, defined respectively in front of the shell and behind it, differ from $0$ and from $\delta m \; \w{h}_M$ by the Lie derivatives of $\w{g}$ along two vector fields that are smooth on the whole spheres. Their averages over the rotation group are again in the ingoing radiation gauge, the conditions $h_{\alpha\beta} \el^\beta = 0$ and $H = 0$ being linear and invariant under the rotations;
+since the average commutes with the Lie derivative of the (invariant) metric, they differ from $0$ and from $\delta m \; \w{h}_M$, which are spherically symmetric, by the Lie derivatives along the averaged vector fields, which are spherically symmetric, preserve the ingoing radiation gauge and are therefore multiples of $\wpar_u$: the averages are exactly $0$ and $\delta m \; \w{h}_M$, which do not coincide on the shell. The two perturbations cannot be the restrictions of a continuous field.
+Finally, the gauge vector $\w{\xi}_\star$ is regular on the rotation axis, the shell being spherical; for a source that is not spherically symmetric, this is no longer guaranteed. (It is not regular everywhere: for $u\to+\infty$, i.e. towards the future horizon, $r_0\to 2m$ and $\w{\xi}_\star$, like $\w{h}'$ and $H$, diverges, in line with the remark that follows Property~\ref{p:rec:IRG_existence}.)
+\end{texample}
+
+\begin{notation}
+In this section: $\mathscr{P}_0^\dagger$, $\mathscr{P}_4^\dagger$ are the adjoints (\ref{e:rec:P_dagger}) of the operators $\mathscr{P}_0$, $\mathscr{P}_4$; $\vartheta$ is an arbitrary scalar field, to which they are applied (not to be confused with the coordinate $\th$ and the expansion $\theta_{(\wl)}$); in Examples~\ref{x:rec:Vaidya_out} and \ref{x:rec:Vaidya_in}, $\mu$ is the profile of the null dust, not the spin coefficient of (\ref{e:rec:P4_dagger}); $B(u,\th,\ph)$ is the function of Example~\ref{x:rec:dust_off_shell} (elsewhere in this chapter, $B$ has other meanings), $\mathscr{Z}$ a hypersurface along which two potentials are glued, $A_0(u)$ and $A_1(u)$ the functions that parametrize the spherically symmetric residual gauge vectors; $\mathscr{N}$ is distinct from the normalization factors $N_2$;
+$\mathscr{K}$ is the operator $\w{\xi}\mapsto\Lie{\xi}\w{g}$; $\w{T}^{\rm eff}$ is the effective source of a Hertz potential off shell, $\mathscr{N} := \mathcal{T}_{-2}\psi/( 2\bar\zeta )$ and $\mathscr{N}' := \mathcal{T}_2\psi'/( 2\bar\zeta )$;
+$H := h_{m\bar{m}}$ is half the trace of a perturbation in the gauge $h_{\alpha\beta} \el^\beta = 0$, $\mathsf{G}(r,r')$ the Green function (\ref{e:rec:trace_G}), $c := a\cos\th$ (in the proof of Property~\ref{p:rec:trace_source} only), $\mathsf{I}_n$ the moments (\ref{e:rec:trace_moments}) of $T_{\el\el}$ along a principal null geodesic;
+$\mu(u)$, $\mu(v)$ are the profiles of the linearized Vaidya solutions, $\delta m$ the energy of the shell, $r_0(u)$ the radius at which the outgoing geodesic of retarded time $u$ crosses it, $f_0 := f(r_0)$, $\mathfrak{c}(r) := 2 \, \partial r_*/\partial m$ (not to be confused with the Starobinsky constant $\mathfrak{C}$), $\w{\xi}_M := \mathfrak{c}(r) \, \wpar_u$, $\w{\xi}$ and $\w{\xi}_\star$ the gauge vectors (\ref{e:rec:shell_xi}) and (\ref{e:rec:shell_gauge}); $\Theta$ is the Heaviside function.
+\end{notation}
+
 \section{Computer algebra checks} \label{s:rec:computer}
 
 The computations of this chapter are checked by the following scripts, which are available in the directory \texttt{sage} of the repository of this book.
@@ -4944,3 +5324,24 @@ the numerical tests deal with one multipole and one frequency at a time, at one 
 for the static sets, the test of $\mathscr{P}_4$ on the complex tensor reduces to $0 = 0$);
 the test of (\ref{e:rec:Schw_modes}) starts from the two coefficients of the potential and checks only the algebra that leads from (\ref{e:rec:psi_eo}) to (\ref{e:rec:Schw_modes}), not the expansion of (\ref{e:rec:psi_two_modes}) on the harmonics; the decomposition into even and odd parts is tested numerically on modes, not on general functions of time (for which only the operator identities of the first part are checked);
 the formulas of Chap.~\ref{s:psc} for the multipoles $\ell\leq 1$ are not tested again.
+
+\paragraph{Section~\ref{s:rec:cures} (first part).} The script \texttt{rec\_check10.py} has two parts.
+The first one is exact (SymPy). It checks: (i) for Property~\ref{p:rec:trace_source}, the values of $\spr + \bar\spr$ and $( \spr - \bar\spr )^2$, the two solutions $H_1$, $H_2$ of the homogeneous equation and their Wronskian, the properties of the Green function (\ref{e:rec:trace_G}), its derivative (\ref{e:rec:trace_dG}) and the constants (\ref{e:rec:trace_moments});
+(ii) the Ricci tensors of the ingoing and outgoing Vaidya metrics, recomputed from the metrics, and the fact that they are affine in the mass function, whence (\ref{e:rec:Vaidya_out}) and (\ref{e:rec:Vaidya_in});
+(iii) for Example~\ref{x:rec:Vaidya_in}, the components of $\Lie{\xi}\w{g}$, the conditions (\ref{e:rec:Vaidya_xi}), the relations (\ref{e:rec:Vaidya_Tll}) and (\ref{e:rec:Vaidya_H}) for an arbitrary profile $\mu(v)$, the agreement of the integrand with the Green function, and, for the thin shell, the vector field (\ref{e:rec:shell_xi}), the perturbation (\ref{e:rec:shell_h}), the trace (\ref{e:rec:shell_H}), the relation (\ref{e:rec:shell_gauge}) and the action of the vector fields $A_0(u) \, \wpar_u + [ A_1(u) - A_0'(u) \, r ] \, \wpar_r$ (that there are no other spherically symmetric residual gauge vectors is proved in the text, not tested);
+(iv) the formulas of Example~\ref{x:rec:dust_off_shell}, for the potential $r^2 \sin^2\th/3$, for $\mathscr{N} = r B(\th)$ with an unspecified function $B$ and for a constant $B$, with the equation of $g$.
+The second part is numerical (mpmath, 40 digits, module \texttt{kerr\_series.py}). The potentials $\psi$ and $\psi'$ are \emph{arbitrary} functions: their Taylor coefficients in $( r - r_0, \th - \th_0 )$, eight per variable, are drawn at random, and they are multiplied by $\mathrm{e}^{-\mathrm{i}\omega t + \mathrm{i}\mm\ph}$.
+Four sets of parameters are used:
+\[
+    \begin{array}{l}
+    ( a, m, r_0, \th_0, \omega, \mm ) = ( 0.6, 1, 3.1, 1.1, 0.4, 2 ) , \quad ( 0.9, 0.8, 2.5, 2, 0.7, -1 ) , \\[0.5ex]
+    \phantom{( a, m, r_0, \th_0, \omega, \mm ) = \ } ( 0, 1, 4, 0.8, -0.3, 1 ) , \quad ( 0.5, 1, 5, 1.3, 0, 0 ) .
+    \end{array}
+\]
+For each of them, the script computes the tensors $\mathscr{S}_0^\dagger\psi$ and $\mathscr{S}_4^\dagger ( \spr^{-4} \psi' )$ from (\ref{e:rec:IRG_Kerr}) and (\ref{e:rec:ORG_Kerr}),
+their linearized Ricci and Einstein tensors in the Boyer-Lindquist coordinates, and compares the ten components of the latter with the tensors built from (\ref{e:rec:Teff_IRG}) and (\ref{e:rec:Teff_ORG}), the Teukolsky operators being taken from (\ref{e:teu:O0_reduced})-(\ref{e:teu:O4_reduced}); it also computes the covariant divergence of the two effective sources, and that of the tensors (\ref{e:rec:Teff_IRG}) and (\ref{e:rec:Teff_ORG}) in which $\mathscr{N}$ and $\mathscr{N}'$ are replaced by functions with random Taylor coefficients, chosen without reference to any potential:
+this tests the third property (\ref{e:rec:P_dagger_prop}) independently of the Teukolsky operators and of the identities (\ref{e:rec:off_shell}).
+In all, $94$ checks, of which $35$ are negative controls ($27$ deliberately wrong variants that must be detected and $8$ tests that the quantities compared are not zero); the relative differences in the numerical tests that must agree are less than $10^{-39}$. Among the negative controls: the opposite sign of $T^{\rm eff}_{k\bar{m}}$ or of $T^{\rm eff}_{\el m}$, $\zeta$ in place of $\bar\zeta$ in $\mathscr{N}$ or $\mathscr{N}'$, the omission of the factor $\frac{1}{2}$ in $\mathscr{N}$, the opposite sign of $\mathscr{N}'$, the opposite sign of (\ref{e:rec:dust_off_shell}), the sign of $b^\circ$, the sign of the source in (\ref{e:rec:Vaidya_H}), the sign of the Ricci tensor of the outgoing Vaidya metric, (\ref{e:rec:shell_gauge}) without its gauge term;
+the non-vacuity tests are that the Einstein tensor of $\mathscr{S}_0^\dagger\psi$ does not vanish and that $\mathscr{S}_0^\dagger\psi$ itself is not divergence-free.
+The limitations are the following. The general formulas (\ref{e:rec:P_dagger}) are tested only through their reduced forms on the Kerr spacetime with the Kinnersley tetrad, at one point for each set of parameters; the components of $\Lie{\xi}\w{g}$ in Example~\ref{x:rec:Vaidya_in} are tested through the components of $\w{h}'$ only;
+Lemma~\ref{p:rec:WEC_class}, the relation (\ref{e:rec:T_mmbar_conservation}), the sign statements of Property~\ref{p:rec:trace_source} and the averaging argument at the end of Example~\ref{x:rec:Vaidya_in} are not tested; in Example~\ref{x:rec:dust_off_shell}, the script starts from the reduced forms (\ref{e:rec:Teff_IRG}), not from the Einstein operator, and the statement on the multipoles is not tested (only the vanishing of the average of $3\cos^2\th - 1$); formula (\ref{e:rec:trace_Green}) is tested on the Schwarzschild example only, the equation (\ref{e:rec:trace_equation}) from which it derives having been tested on the Kerr spacetime with \texttt{rec\_check4.py}.
