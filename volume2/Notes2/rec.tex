@@ -4765,7 +4765,7 @@ For the perturbation produced by matter --- the case of interest for the two-bod
 \item \emph{the reconstructed perturbation is incomplete}: the part of the perturbation that $\Psi_0^{(1)}$ and $\Psi_4^{(1)}$ do not see --- the changes of the mass and of the angular momentum (Secs.~\ref{s:rec:Kerr_family} and \ref{s:rec:completeness}) --- must be determined independently on each side of the matter.
 \end{enumerate}
 This section is devoted to these difficulties and to the ways around them. We start with the two facts that underlie the first one: what a Hertz potential that does \emph{not} obey the Teukolsky equation generates (Sec.~\ref{s:rec:off_shell}), and how the trace of the perturbation, which must vanish in a radiation gauge, is forced by the matter along the principal null geodesics that have crossed it (Sec.~\ref{s:rec:shadow}).
-The point particle and its strings are the subject of Sec.~\ref{s:rec:strings}, and the determination of the mass and angular-momentum pieces by conservation laws that of Sec.~\ref{s:rec:charges}. The methods that dispense with the radiation gauge inside the matter (corrector tensor, Lorenz gauge) are treated in the subsequent subsections (in preparation).
+The point particle and its strings are the subject of Sec.~\ref{s:rec:strings}, and the determination of the mass and angular-momentum pieces by conservation laws that of Sec.~\ref{s:rec:charges}. The corrector tensor, which dispenses with the radiation gauge inside the matter, is presented in Sec.~\ref{s:rec:corrector}; the other reconstruction methods (Lorenz gauge, in particular) are the subject of a last subsection (in preparation).
 
 \subsection{Hertz potentials off shell: the effective source} \label{s:rec:off_shell}
 
@@ -4924,7 +4924,7 @@ Property~\ref{p:rec:P_dagger} gives this result directly, for the tensor $\maths
 \item \emph{Potentials that are solutions piecewise.} Let $\psi$ be a function that obeys the Teukolsky equation on each side of a hypersurface $\mathscr{Z}$, smooth up to $\mathscr{Z}$ on each side, but which, or some derivatives of which, are discontinuous across $\mathscr{Z}$. Then $\mathcal{T}_{-2}\psi$, taken in the sense of distributions, is supported on $\mathscr{Z}$, and so is the effective source:
 gluing two Hertz potentials along a hypersurface amounts to placing there a (singular) source of the type (\ref{e:rec:Teff_IRG}). The identity (\ref{e:rec:off_shell}), which has smooth coefficients, then holds in the sense of distributions; but it concerns the tensor $\mathscr{S}_0^\dagger\psi$ computed in that sense, which in general contains terms supported on $\mathscr{Z}$ when $\psi$ or its first derivatives jump, and not the mere juxtaposition of the two smooth perturbations defined on the two sides.
 (The operator $\mathscr{S}_0^\dagger$ differentiates along $\wl$ and $\w{m}$ only; the exception is therefore a hypersurface to which these two vectors are tangent, such as $u = \mathrm{const}$ for $a = 0$: the tensor is then the juxtaposition, the effective source being nevertheless supported on $\mathscr{Z}$.) We shall meet this situation with the point particle.
-\item \emph{What the identity is used for.} In the method of Green, Hollands and Zimmerman \cite{GreenHZ20}, the part of a given source that prevents the radiation gauge is first removed by a correction to the metric perturbation; the remainder is then written in the form $\mathrm{Re} ( \mathscr{P}_0^\dagger\vartheta )$ (in our notations), the function $\vartheta$ being obtained, like the correction, by integrations along the principal null geodesics, and the first identity (\ref{e:rec:off_shell}) reduces the problem to a \emph{sourced} Teukolsky equation for the potential, $\mathcal{O}_0^\dagger\psi = \vartheta$ --- up to the pure gauge part and to the perturbation within the Kerr family recalled in Sec.~\ref{s:rec:completeness}. We shall come back to it.
+\item \emph{What the identity is used for.} In the method of Green, Hollands and Zimmerman \cite{GreenHZ20}, the part of a given source that prevents the radiation gauge is first removed by a correction to the metric perturbation; the remainder is then written in the form $\mathrm{Re} ( \mathscr{P}_0^\dagger\vartheta )$ (in our notations), the function $\vartheta$ being obtained, like the correction, by integrations along the principal null geodesics, and the first identity (\ref{e:rec:off_shell}) reduces the problem to a \emph{sourced} Teukolsky equation for the potential, $\mathcal{O}_0^\dagger\psi = \vartheta$ --- up to the pure gauge part (and, for the solutions other than the retarded one, to the perturbation within the Kerr family recalled in Sec.~\ref{s:rec:completeness}). We shall come back to it in Sec.~\ref{s:rec:corrector}.
 \end{itemize}
 
 \begin{tlemma}{energy conditions for the sources of the type $\mathscr{P}_0^\dagger\vartheta$}{rec:WEC_class}
@@ -5782,6 +5782,233 @@ Property~\ref{p:rec:charges_zero} gives this vanishing for all potentials that a
 In these references, the two sides are separated by a timelike hypersurface that contains the world line (in Ref.~\cite{MerliOBPV16}, the sphere whose radius is, at each time, the radial coordinate of the particle), so that the result also covers the region $r_{\rm min} < r < r_{\rm max}$ swept by an eccentric orbit;
 the above statements, which concern the spheres $\Sp_{t,r}$ situated in the vacuum regions, do not apply there as such.
 
+\subsection{The corrector tensor} \label{s:rec:corrector}
+
+In the last two subsections, the obstruction $T_{\el\el}\neq 0$ was circumvented by working separately in the vacuum regions on the two sides of the source, each with its own potential, and by completing the result. Green, Hollands and Zimmerman \cite{GreenHZ20} proposed another cure, which keeps a single field on the whole spacetime, inside the matter as well:
+\emph{subtract from the perturbation a tensor of a simple algebraic type --- the corrector --- which absorbs the part of the source that is incompatible with the radiation gauge, and is obtained from the source by integrations along the principal null geodesics.}
+We state their result, relate the first of their equations to the trace equation of Sec.~\ref{s:rec:shadow}, and work out completely the case of the spherically symmetric sources of the Schwarzschild black hole, in which the corrector is the whole solution and its last equation is the Gauss law of Sec.~\ref{s:rec:charges}.
+
+\paragraph{The decomposition.} A symmetric tensor $\w{x}$ is \defin{of corrector type}\index{corrector tensor} (relative to $\wl$) iff it is of the form (\ref{e:rec:h_l_gauge}) without the components $(\w{m},\w{m})$ and $(\bar{\w{m}},\bar{\w{m}})$:
+\be \label{e:rec:corrector_type}
+    x_{\alpha\beta} = x_{kk} \, \el_\alpha \el_\beta - 2 x_{k\bar{m}} \, \el_{(\alpha} m_{\beta)} - 2 x_{km} \, \el_{(\alpha} \bar{m}_{\beta)} + 2 x_{m\bar{m}} \, m_{(\alpha} \bar{m}_{\beta)} ,
+\ee
+with $x_{kk}$ and $x_{m\bar{m}}$ real and $x_{km} = \overline{x_{k\bar{m}}}$: four real functions. It obeys $x_{\alpha\beta} \el^\beta = 0$, and its trace is $2 x_{m\bar{m}}$. The result of Ref.~\cite{GreenHZ20} is the following\stated.
+On the exterior of a Kerr black hole ($0\leq a\leq m$), let $\w{T}$ be a smooth conserved energy-momentum tensor with compact support (in space and in time) and $\w{h}$ the retarded solution of $\mathscr{E}\w{h} = 8\pi \w{T}$ (the one that vanishes outside the causal future of the support of $\w{T}$, in a suitable gauge). Then
+\be \label{e:rec:GHZ}
+    \encadre{ \w{h} = \w{x} + \mathrm{Re} \left( \mathscr{S}_0^\dagger\psi \right) + \Lie{\xi}\w{g} } ,
+\ee
+where $\w{\xi}$ is a vector field and:
+\begin{enumerate}
+\item $\w{x}$ is a tensor of corrector type, the \defin{corrector tensor}, determined by the components $(\wl,\wl)$, $(\wl,\w{m})$ and $(\wl,\w{k})$ of the equation $\mathscr{E}\w{x} = 8\pi \w{T}$. These three equations form a triangular system of ordinary differential equations along the outgoing principal null geodesics:
+the first one involves $x_{m\bar{m}}$ only, the second one is a second-order equation for $x_{km}$ in which $x_{m\bar{m}}$ appears as a source, and the third one a first-order equation for $x_{kk}$ in which $x_{m\bar{m}}$, $x_{km}$ and $x_{k\bar{m}}$ appear as sources. They are integrated successively along each of these geodesics, outwards from the past horizon, in the vicinity of which $\w{x}$ vanishes.
+\item The tensor $\w{S} := \w{T} - ( 8\pi )^{-1} \mathscr{E}\w{x}$, which is the source of $\w{h} - \w{x}$, is conserved and orthogonal to $\wl$, by construction: the obstruction has been removed. It is of the form $8\pi \, \w{S} = \mathrm{Re} ( \mathscr{P}_0^\dagger\vartheta )$, where the scalar $\vartheta$ is obtained from the component $S_{\bar{m}\bar{m}}$ by two integrations along the same geodesics, again from the past horizon [cf. the component $(\bar{\w{m}},\bar{\w{m}})$ of (\ref{e:rec:Teff_IRG}), which involves two derivatives along $\wl$ only].
+\item The potential $\psi$ is the retarded solution of the \emph{sourced} Teukolsky equation $\mathcal{O}_0^\dagger\psi = \vartheta$, so that $\mathrm{Re} ( \mathscr{S}_0^\dagger\psi )$ has the source $\w{S}$ by Property~\ref{p:rec:effective_source}.
+\end{enumerate}
+This is the statement announced in Secs.~\ref{s:rec:completeness} and \ref{s:rec:off_shell}. No perturbation within the Kerr family appears in (\ref{e:rec:GHZ}) under these hypotheses; the other solutions of $\mathscr{E}\w{h} = 8\pi \w{T}$ differ from the retarded one by a solution of the homogeneous equation, which may contain a term $\delta m \, \partial\w{g}/\partial m + \delta a \, \partial\w{g}/\partial a$ and to which the statement of Sec.~\ref{s:rec:completeness} applies \cite{GreenHZ20}.
+Ref.~\cite{GreenHZ20} uses the signature $(+,-,-,-)$, denotes our $\w{k}$ by $\w{n}$ and absorbs the factor $8\pi$ in the source; its proof is written with a null tetrad whose second vector is not a principal null direction for $a\neq 0$, the statement for the Kinnersley tetrad being given there as a remark.
+For $\w{x}$, this makes no difference: \emph{the corrector type depends only on the direction of $\wl$}, since a tensor that obeys $x_{\alpha\beta} \el^\beta = 0$ has the same component $(\w{m},\w{m})$ in all the null tetrads of first vector $\wl$ (under $\w{m}\mapsto\w{m} + c \, \wl$, $x_{mm}$ changes by $2c \, x_{\el m} + c^2 x_{\el\el} = 0$), up to a factor of modulus $1$.
+A source that is not compactly supported in time, such as a particle on a bound orbit or the static particle of Sec.~\ref{s:rec:strings}, is not covered by the theorem as stated; an extension, by a limit of sources that are cut off in time, whose convergence is argued but not fully proved, is discussed in an appendix of Ref.~\cite{ToomaZSHPG22}\stated.
+The method was applied to the point particle by Toomani et al. \cite{ToomaZSHPG22}, with the static particle in flat spacetime of Sec.~\ref{s:rec:strings} as an illustration.
+We do not prove the theorem. Let us see what the results of this chapter say about its first point.
+
+\paragraph{The transport equations.} By Property~\ref{p:rec:trace_equation}, the component $(\wl,\wl)$ of the linearized Einstein tensor of a perturbation that obeys $h_{\alpha\beta} \el^\beta = 0$ involves only $h_{m\bar{m}}$. The first equation of the system is therefore the trace equation (\ref{e:rec:trace_T}) --- which was stated for a solution of the whole linearized Einstein equation, but whose derivation uses the component $(\wl,\wl)$ only, as that of Property~\ref{p:rec:trace_source} --- and it reads on the Kerr spacetime [Eq.~(\ref{e:rec:trace_Kerr})]
+\be \label{e:rec:corrector_first}
+    \encadre{ \dder{x_{m\bar{m}}}{r} + \frac{2r}{\rho^2} \, \der{x_{m\bar{m}}}{r} + \frac{4a^2\cos^2\th}{\rho^4} \, x_{m\bar{m}} = - 8\pi \, T_{\el\el} } ,
+\ee
+the derivatives being taken along the outgoing principal null geodesics (at fixed $u$, $\th$ and $\tilde{\tph}$). Its solution with vanishing data in front of the source is given by Property~\ref{p:rec:trace_source}:
+\emph{the component $x_{m\bar{m}}$ of the corrector is the function $H$ of (\ref{e:rec:trace_Green}), i.e. half the trace that the source generates in its shadow.}
+The corrector takes charge of the trace, which no gauge transformation that preserves $h_{\alpha\beta} \el^\beta = 0$ can remove inside the matter, nor behind it without being singular or acting in front of it as well (Sec.~\ref{s:rec:shadow}).
+Behind the source, $x_{m\bar{m}}$ is the solution of the homogeneous equation given by point~4 of that property, with the coefficients (\ref{e:rec:trace_moments}); it does not vanish there as soon as $T_{\el\el}\geq 0$ does not vanish identically on the geodesic (point~3), and it extends all along the outgoing geodesics that have crossed the matter.
+In general, the other components of $\w{x}$ do not vanish there either. Now, behind the source, the three transport equations only ensure that $( \mathscr{E}\w{x} )_{\alpha\beta} \el^\beta = 0$; the other components of $\mathscr{E}\w{x}$ need not vanish, and in general they do not:
+$\w{x}$ is then not a solution in vacuum in the shadow (it is one for the spherically symmetric sources treated below), and $\w{S}$ and $\vartheta$ do not vanish there:
+\emph{the source $\vartheta$ of the Teukolsky equation of the potential is, in general, not confined to the support of $\w{T}$; it extends over its shadow} --- for a point particle, over the half-line issued from the particle along the outgoing principal null geodesic \cite{GreenHZ20,ToomaZSHPG22}\stated. This is the price of a single field.
+
+That the other two equations have the triangular structure described above means that the component $x_{kk}$ contributes neither to $( \mathscr{E}\w{x} )_{\el\el}$ nor to $( \mathscr{E}\w{x} )_{\el m}$, and that the components $x_{km}$, $x_{k\bar{m}}$ do not contribute to $( \mathscr{E}\w{x} )_{\el\el}$.
+That neither $x_{kk}$ nor $x_{km}$ contributes to the component $(\wl,\wl)$ is the content of Property~\ref{p:rec:trace_equation}; that $x_{kk}$ does not contribute to the component $(\wl,\w{m})$ is not proved here: it is checked numerically on the Kerr spacetime in Sec.~\ref{s:rec:computer}, at one point and for one function $x_{kk}$ of the four coordinates, whose derivatives up to the second order are generic at that point.
+According to Ref.~\cite{GreenHZ20}, the second equation contains $x_{km}$ and $x_{m\bar{m}}$, but neither $x_{kk}$ nor $x_{k\bar{m}}$, while the third one contains all the components\stated; this is confirmed by the same numerical check and, for $a = 0$ and arbitrary functions, by the explicit equations (\ref{e:rec:corr_Schw_eqs}) given below. We now derive the system in a case where everything can be done by hand.
+
+\paragraph{Spherically symmetric sources of the Schwarzschild black hole.} For $a = 0$, in the retarded coordinates $(u,r,\th,\ph)$, $\w{g} = - f \, \dd u^2 - 2 \, \dd u \, \dd r + r^2 \, \w{q}$ with $f = 1 - 2m/r$ and $\w{q} = \dd\th^2 + \sin^2\th \, \dd\ph^2$; $\wl = \wpar_r$ and $\w{k} = \wpar_u - \frac{1}{2} f \, \wpar_r$.
+A spherically symmetric tensor that obeys $x_{r\alpha} = 0$ is necessarily of corrector type, with $x_{km} = 0$:
+\be \label{e:rec:corr_sph}
+    \w{x} = x_{uu} \; \dd u\otimes\dd u + r^2 H \, \w{q} , \qquad x_{kk} = x_{uu} , \qquad x_{m\bar{m}} = H ,
+\ee
+where $x_{uu}$ and $H$ are functions of $(u,r)$. We denote by $\Sp_{u,r}$ the sphere of constant $u$ and $r$, which is the sphere $\Sp_{t,r}$ of Sec.~\ref{s:rec:charges} with $t = u + r_*$; recall that $\wpar_u = \wpar_t$.
+The components $(\wl,\wl)$ and $(\wl,\w{k})$ of the linearized Einstein tensor are $\delta G_{rr}$ and $\delta G_{ur} - \frac{1}{2} f \, \delta G_{rr}$; we shall work with $\delta G_{rr}$ and $\delta G_{ur}$, which is equivalent.
+
+\begin{tprop}{corrector tensor of a spherically symmetric source}{rec:corrector_sph}
+On the Schwarzschild spacetime, let $\mathscr{R} = I\times(r_a,r_b)\times\SS^2$ in the retarded coordinates ($I$ an open interval of $u$, $2m < r_a < r_b$), and let $\w{T}$ be a smooth symmetric tensor field on $\mathscr{R}$ that is spherically symmetric, divergence-free, and vanishes for $r\leq r_1$, where $r_a < r_1 < r_b$.
+\begin{enumerate}
+\item For a tensor (\ref{e:rec:corr_sph}), the components $(r,r)$ and $(u,r)$ of the linearized Einstein tensor are
+\be \label{e:rec:corr_sph_eqs}
+    \encadre{ \begin{array}{l}
+    \displaystyle \delta G_{rr} = - \left( \dder{H}{r} + \frac{2}{r} \, \der{H}{r} \right) , \\[2.5ex]
+    \displaystyle r^2 \, \delta G_{ur} = \der{}{r} \left[ r \, x_{uu} + r^2 \, \der{H}{u} - f r \, \der{}{r} ( rH ) + m H \right] ,
+    \end{array} }
+\ee
+and the bracket is twice the charge of $\wpar_t$ over $\Sp_{u,r}$:
+\be \label{e:rec:corr_charge}
+    \encadre{ Q_{\wpar_t}\lld\w{x};\Sp_{u,r}\rld = \frac{1}{2} \left[ r \, x_{uu} + r^2 \, \der{H}{u} - f r \, \der{}{r} ( rH ) + m H \right] } ,
+\ee
+with
+\be \label{e:rec:corr_charge_der}
+    \begin{array}{l}
+    \displaystyle \der{}{r} \, Q_{\wpar_t}\lld\w{x};\Sp_{u,r}\rld = \frac{r^2}{2} \, \delta G_{ur} , \\[2.5ex]
+    \displaystyle \der{}{u} \, Q_{\wpar_t}\lld\w{x};\Sp_{u,r}\rld = \frac{r^2}{2} \, \delta G^r_{\ \, u} = - \frac{r^2}{2} \left( \delta G_{uu} - f \, \delta G_{ur} \right) .
+    \end{array}
+\ee
+(No equation is assumed in this point: $x_{uu}$ and $H$ are arbitrary smooth functions on $I\times(r_a,r_b)$.)
+\item The equations $\delta G_{rr} = 8\pi \, T_{rr}$ and $\delta G_{ur} = 8\pi \, T_{ur}$, with $x_{uu} = 0$ and $H = 0$ for $r\leq r_1$, have the unique solution (the second line being the definition of the function $\mathfrak{M}$)
+\be \label{e:rec:corr_sph_sol}
+    \encadre{ \begin{array}{l}
+    \displaystyle H(u,r) = - \frac{8\pi}{r} \int_{r_1}^r ( r - r' ) \, r' \, T_{rr}(u,r') \, \D r' , \\[2.5ex]
+    \displaystyle \mathfrak{M}(u,r) := 4\pi \int_{r_1}^r r'^2 \, T_{ur}(u,r') \, \D r' , \\[2.5ex]
+    \displaystyle x_{uu} = \frac{1}{r} \left[ 2 \, \mathfrak{M} - r^2 \, \der{H}{u} + f r \, \der{}{r} ( rH ) - m H \right] ,
+    \end{array} }
+\ee
+where $T_{rr} = T_{\el\el}$ and $T_{ur} = T_{\el k} + \frac{1}{2} f \, T_{\el\el}$.
+\item The tensor $\w{x}$ so defined is a solution of the \emph{whole} linearized Einstein equation $\mathscr{E}\w{x} = 8\pi \w{T}$ on $\mathscr{R}$, and it is the only spherically symmetric one that obeys $x_{\alpha\beta} \el^\beta = 0$ and vanishes for $r\leq r_1$.
+\item The function $\mathfrak{M}$ defined by (\ref{e:rec:corr_sph_sol}) is the charge of $\wpar_t$ carried by this solution,
+\be \label{e:rec:corr_mass}
+    \encadre{ Q_{\wpar_t}\lld\w{x};\Sp_{u,r}\rld = \mathfrak{M}(u,r) } ,
+\ee
+and it obeys
+\be \label{e:rec:corr_Gauss}
+    \der{\mathfrak{M}}{r} = 4\pi r^2 \, T_{ur} , \qquad \der{\mathfrak{M}}{u} = 4\pi r^2 \, T^r_{\ \, u} = - 4\pi r^2 \left( T_{uu} - f \, T_{ur} \right) .
+\ee
+The third transport equation, in the form $\delta G_{ur} = 8\pi \, T_{ur}$, is thus the Gauss law on the outgoing null cones.
+\item If moreover $\w{T}$ vanishes for $r\geq r_2$, where $r_1 < r_2 < r_b$, then, in the region $r > r_2$ of $\mathscr{R}$, $\mathfrak{M}$ is a constant, $H = 2 b^\circ - 2 a^\circ/r$ with the functions $b^\circ(u)$ and $a^\circ(u)$ given by (\ref{e:rec:trace_moments}) for $a = 0$, and
+\be \label{e:rec:corr_behind}
+    \encadre{ \w{x} = \mathfrak{M} \; \w{h}_M + \Lie{\xi}\w{g} , \qquad \w{\xi} = A_0(u) \; \wpar_u + \left( b^\circ r - a^\circ \right) \wpar_r , \qquad \frac{\D A_0}{\D u} = - b^\circ } ,
+\ee
+where $\w{h}_M = ( 2/r ) \, \dd u\otimes\dd u$ is the mass perturbation (\ref{e:rec:h_M}).
+\end{enumerate}
+\end{tprop}
+\begin{proof}
+\emph{1.} For $\eps$ small, $\w{g} + \eps \, \w{x}$ is the spherically symmetric metric $- F \, \dd u^2 - 2 \, \dd u \, \dd r + R^2 \, \w{q}$ with $F = f - \eps \, x_{uu}$ and $R = r \, ( 1 + \eps H )^{1/2}$.
+The Einstein tensor of a metric $\gamma_{ab} \, \dd y^a \, \dd y^b + R^2 \, \w{q}$, where $\w{\gamma}$ is a Lorentzian metric on the plane of the coordinates $(y^a) = (u,r)$ and $R$ a positive function on this plane, has the components
+\be \label{e:rec:G_spherical}
+    G_{ab} = - \frac{2}{R} \left( \nabla_a \nabla_b R - \gamma_{ab} \, \Box R \right) - \gamma_{ab} \, \frac{1 - \nabla_c R \, \nabla^c R}{R^2} ,
+\ee
+where the covariant derivative and the d'Alembertian are those of $\w{\gamma}$; this classical formula is checked, for the present metric, in Sec.~\ref{s:rec:computer}.
+For $\w{\gamma} = - F \, \dd u^2 - 2 \, \dd u \, \dd r$, the inverse metric is $\gamma^{uu} = 0$, $\gamma^{ur} = -1$, $\gamma^{rr} = F$, and the Christoffel symbols that we need are $\Gamma^u_{\ \, rr} = \Gamma^r_{\ \, rr} = 0$, $\Gamma^u_{\ \, ur} = 0$ and $\Gamma^r_{\ \, ur} = \frac{1}{2} \partial_r F$. Hence, with primes for the derivatives with respect to $r$,
+\[
+    \nabla_r \nabla_r R = R'' , \qquad \nabla_u \nabla_r R = \partial_u R' - \frac{1}{2} F' R' , \qquad \nabla_c R \, \nabla^c R = - 2 \, \partial_u R \; R' + F R'^2 ,
+\]
+and $\Box R = 2 \gamma^{ur} \nabla_u \nabla_r R + \gamma^{rr} \nabla_r \nabla_r R = - 2 \, \partial_u R' + F' R' + F R''$. Since $\gamma_{rr} = 0$ and $\gamma_{ur} = -1$, (\ref{e:rec:G_spherical}) gives
+\[
+    G_{rr} = - \frac{2 R''}{R} , \qquad G_{ur} = - \frac{2}{R} \left( - \partial_u R' + \frac{1}{2} F' R' + F R'' \right) + \frac{1 + 2 \, \partial_u R \; R' - F R'^2}{R^2} .
+\]
+Let us differentiate with respect to $\eps$ at $\eps = 0$, with $R = r + \eps \, R_1 + O(\eps^2)$, $R_1 := \frac{1}{2} r H$, and $F = f - \eps \, x_{uu}$. First, $\delta G_{rr} = - 2 R_1''/r = - ( rH )''/r$, which is the first formula (\ref{e:rec:corr_sph_eqs}).
+Next, the derivative of $1/R$ is $- R_1/r^2$ and that of $1/R^2$ is $- 2R_1/r^3$, so that
+\[
+    \delta G_{ur} = \frac{f' R_1}{r^2} - \frac{2}{r} \left( - \partial_u R_1' - \frac{1}{2} x_{uu}' + \frac{1}{2} f' R_1' + f R_1'' \right) + \frac{2 \, \partial_u R_1 + x_{uu} - 2 f R_1'}{r^2} - \frac{2 ( 1 - f ) R_1}{r^3} .
+\]
+The terms in $x_{uu}$ are $( r x_{uu} )'/r^2$; those in $\partial_u R_1$ are $2 ( r \, \partial_u R_1 )'/r^2$; with $f' = 2m/r^2$ and $1 - f = 2m/r$, the first and the last terms add up to $- 2m R_1/r^4$;
+and $- f' R_1'/r - 2 f R_1''/r - 2 f R_1'/r^2 = - 2 ( f r R_1' )'/r^2 + f' R_1'/r$. Therefore
+\[
+    r^2 \, \delta G_{ur} = ( r x_{uu} )' + 2 ( r \, \partial_u R_1 )' - 2 ( f r R_1' )' + \frac{2m}{r} \, R_1' - \frac{2m}{r^2} \, R_1 ,
+\]
+and the last two terms are $2m \, ( R_1/r )' = m H'$. With $2R_1 = rH$, this is the second formula (\ref{e:rec:corr_sph_eqs}).
+
+\emph{The charge.} Let $\w{U}$ be the superpotential (\ref{e:rec:def_U}) of $\w{x}$ for $\w{K} = \wpar_t = \wpar_u$. It is invariant under the rotations, as $\w{x}$, $\w{g}$ and $\w{K}$, so that its components $U^{uA}$ and $U^{rA}$ vanish (a vector field on the sphere that is invariant under the rotations vanishes), and $\sqrt{-g} = r^2\sin\th$.
+For an antisymmetric tensor, $\nabla_\alpha U^{\mu\alpha} = ( -g )^{-1/2} \, \partial_\alpha ( \sqrt{-g} \, U^{\mu\alpha} )$, and the identity (\ref{e:rec:superpotential}), which holds for any symmetric tensor $\w{x}$, reads, for $\mu = u$ and for $\mu = r$,
+\[
+    \begin{array}{l}
+    \displaystyle \frac{1}{r^2} \, \der{}{r} \left( r^2 \, U^{ur} \right) = \delta G^{u\nu} K_\nu = \delta G^u_{\ \, u} = g^{ur} \, \delta G_{ru} = - \delta G_{ur} , \\[2.5ex]
+    \displaystyle \der{U^{ru}}{u} = \delta G^{r\nu} K_\nu = \delta G^r_{\ \, u} = g^{ru} \, \delta G_{uu} + g^{rr} \, \delta G_{ru} = - \delta G_{uu} + f \, \delta G_{ur} .
+    \end{array}
+\]
+Since $\dd u = \dd t - f^{-1} \dd r$, $U^{ur} = U^{tr} - f^{-1} U^{rr} = U^{tr}$, and (\ref{e:rec:def_charge}) gives $Q_{\wpar_t}\lld\w{x};\Sp_{u,r}\rld = - \frac{1}{2} r^2 \, U^{ur}$. The two relations above are therefore (\ref{e:rec:corr_charge_der}).
+Let $\mathsf{B}\lld\w{x}\rld$ denote the bracket of (\ref{e:rec:corr_sph_eqs}). By the first relation (\ref{e:rec:corr_charge_der}) and the second formula (\ref{e:rec:corr_sph_eqs}), $2 Q_{\wpar_t}\lld\w{x};\Sp_{u,r}\rld - \mathsf{B}\lld\w{x}\rld$ does not depend on $r$, for every tensor of the form (\ref{e:rec:corr_sph}).
+To show that it vanishes at a given point $(u,r_0)$, let $\chi$ be a smooth function of $r$ that is equal to $1$ in the vicinity of $r_0$ and vanishes for $r\leq r'$, where $r_a < r' < r_0$. The tensor $\chi \, \w{x}$ is of the form (\ref{e:rec:corr_sph}) and vanishes for $r\leq r'$, where its charge and its bracket vanish; hence $2 Q_{\wpar_t}\lld\chi\w{x};\Sp_{u,r}\rld = \mathsf{B}\lld\chi\w{x}\rld$ for all $r$.
+At $r = r_0$, the two sides are those of $\w{x}$, for they involve the tensor and its first derivatives only [Eqs.~(\ref{e:rec:def_U}) and (\ref{e:rec:corr_sph_eqs})], and $\chi \, \w{x} = \w{x}$ in the vicinity of $\Sp_{u,r_0}$. This proves (\ref{e:rec:corr_charge}).
+
+\emph{2.} The first equation is $( rH )'' = - 8\pi \, r \, T_{rr}$, whose solution with $H = H' = 0$ at $r = r_1$ is $rH = - 8\pi \int_{r_1}^r ( r - r' ) \, r' \, T_{rr} \, \D r'$ [this is (\ref{e:rec:trace_Green}) for $a = 0$].
+The second equation then states that the derivative with respect to $r$ of the bracket of (\ref{e:rec:corr_sph_eqs}) is $8\pi r^2 \, T_{ur}$; this bracket vanishes for $r\leq r_1$, hence it is equal to $2 \, \mathfrak{M}$, with $\mathfrak{M}$ defined by the second formula (\ref{e:rec:corr_sph_sol}); solving for $x_{uu}$ gives the third one.
+The components of $\w{T}$ are related to the tetrad components by $\wpar_r = \wl$ and $\wpar_u = \w{k} + \frac{1}{2} f \, \wl$.
+
+\emph{3.} Let $\w{E} := \mathscr{E}\w{x} - 8\pi \w{T}$. It is spherically symmetric, hence of the form $\w{E} = E_{uu} \, \dd u^2 + 2 E_{ur} \, \dd u \, \dd r + E_{rr} \, \dd r^2 + r^2 E_{\rm S} \, \w{q}$, with $E_{ur} = E_{rr} = 0$ by point~2,
+and it is divergence-free, by the linearized Bianchi identity (\ref{e:lin:lin_Bianchi}) and the hypothesis on $\w{T}$. For a symmetric tensor, $\nabla^\mu E_{\mu\nu} = ( -g )^{-1/2} \, \partial_\mu ( \sqrt{-g} \, E^\mu_{\ \, \nu} ) - \frac{1}{2} E^{\alpha\beta} \, \partial_\nu g_{\alpha\beta}$.
+Here $g^{uu} = 0$, $g^{ur} = -1$ and $g^{rr} = f$, so that $E^u_{\ \, \nu} = - E_{r\nu} = 0$, $E^r_{\ \, r} = 0$, $E^r_{\ \, u} = - E_{uu}$, $E^{rr} = E_{uu}$, $E^{uu} = E^{ur} = 0$ and $E^{AB} = E_{\rm S} \, q^{AB}/r^2$.
+For $\nu = r$, the first term vanishes and the second one is $- \frac{1}{2} E^{AB} \, \partial_r ( r^2 q_{AB} ) = - 2 E_{\rm S}/r$: hence $E_{\rm S} = 0$.
+For $\nu = u$, the second term vanishes (the metric does not depend on $u$) and the first one is $- r^{-2} \, \partial_r ( r^2 E_{uu} )$: hence $r^2 E_{uu}$ does not depend on $r$; since $\w{x}$ and $\w{T}$ vanish for $r\leq r_1$, $E_{uu} = 0$. Thus $\w{E} = 0$.
+Conversely, a spherically symmetric tensor that obeys $x_{r\alpha} = 0$ is of the form (\ref{e:rec:corr_sph}) (its components $x_{uA}$ vanish and its components $x_{AB}$ are proportional to $q_{AB}$), and point~2 gives the uniqueness.
+
+\emph{4.} By (\ref{e:rec:corr_charge}), the charge is half the bracket of (\ref{e:rec:corr_sph_eqs}), which is $2 \, \mathfrak{M}$ for the solution (\ref{e:rec:corr_sph_sol}) (proof of point~2): this is (\ref{e:rec:corr_mass}).
+The first formula (\ref{e:rec:corr_Gauss}) is the definition of $\mathfrak{M}$, and the second one follows from (\ref{e:rec:corr_charge_der}) and from $\delta\w{G} = 8\pi \w{T}$ (point~3), with $T^r_{\ \, u} = g^{ru} T_{uu} + g^{rr} T_{ru} = - T_{uu} + f \, T_{ur}$.
+
+\emph{5.} For $r > r_2$, the right-hand sides of (\ref{e:rec:corr_Gauss}) vanish: $\mathfrak{M}$ is a constant on this region, which is connected.
+The first formula (\ref{e:rec:corr_sph_sol}) gives there $rH = - 8\pi \, ( r \, \mathsf{I}_1 - \mathsf{I}_2 )$, where $\mathsf{I}_n(u) := \int_{r_1}^{r_2} r'^{\, n} \, T_{rr}(u,r') \, \D r'$, i.e. $H = 2 b^\circ - 2 a^\circ/r$ with $b^\circ = - 4\pi \, \mathsf{I}_1$ and $a^\circ = - 4\pi \, \mathsf{I}_2$, as in (\ref{e:rec:trace_moments}).
+Hence $\partial ( rH )/\partial r = 2 b^\circ$, $\partial H/\partial u = 2 \dot{b}^\circ - 2 \dot{a}^\circ/r$ (a dot denoting the derivative with respect to $u$), and the last formula (\ref{e:rec:corr_sph_sol}) gives
+\[
+    x_{uu} = \frac{2 \, \mathfrak{M}}{r} - 2 \dot{b}^\circ r + 2 \dot{a}^\circ + 2 f \, b^\circ - \frac{2 m \, b^\circ}{r} + \frac{2 m \, a^\circ}{r^2} .
+\]
+On the other hand, for the vector field $\w{\xi}$ of (\ref{e:rec:corr_behind}), $( \Lie{\xi}\w{g} )_{\alpha\beta} = \xi^\mu \partial_\mu g_{\alpha\beta} + g_{\mu\beta} \, \partial_\alpha \xi^\mu + g_{\alpha\mu} \, \partial_\beta \xi^\mu$ has the components
+\[
+    \begin{array}{l}
+    \displaystyle ( \Lie{\xi}\w{g} )_{rr} = 2 g_{ur} \, \partial_r \xi^u = 0 , \qquad ( \Lie{\xi}\w{g} )_{ur} = g_{ur} \left( \partial_u \xi^u + \partial_r \xi^r \right) = - \left( - b^\circ + b^\circ \right) = 0 , \\[1.5ex]
+    \displaystyle ( \Lie{\xi}\w{g} )_{AB} = 2 r \, \xi^r \, q_{AB} = r^2 \left( 2 b^\circ - \frac{2 a^\circ}{r} \right) q_{AB} , \qquad ( \Lie{\xi}\w{g} )_{uA} = ( \Lie{\xi}\w{g} )_{rA} = 0 , \\[2ex]
+    \displaystyle ( \Lie{\xi}\w{g} )_{uu} = - f' \, \xi^r + 2 g_{uu} \, \partial_u \xi^u + 2 g_{ur} \, \partial_u \xi^r = - \frac{2m}{r^2} \left( b^\circ r - a^\circ \right) + 2 f \, b^\circ - 2 \left( \dot{b}^\circ r - \dot{a}^\circ \right) .
+    \end{array}
+\]
+The angular components are those of $r^2 H \, \w{q}$, and the component $(u,u)$ is $x_{uu} - 2 \, \mathfrak{M}/r$. This proves (\ref{e:rec:corr_behind}).
+\end{proof}
+
+This property calls for several comments.
+\begin{itemize}
+\item \emph{For a spherically symmetric source, the corrector is the whole solution}: in (\ref{e:rec:GHZ}), $\psi = 0$ and no completion is needed. This is as it should be: a spherically symmetric perturbation has no multipole $\ell\geq 2$, which is all that a regular potential generates (Sec.~\ref{s:rec:Schw}).
+\item \emph{The corrector carries the mass.} Property~\ref{p:rec:corrector_sph} is local in $u$: it does not require that the source be compactly supported in time. (When it is, as in the theorem stated above, $\mathfrak{M} = 0$ behind the source: $\mathfrak{M}$ is constant for $r > r_2$ and vanishes at the retarded times that precede the source. This is consistent with the absence of a term $\delta m \, \partial\w{g}/\partial m$ in (\ref{e:rec:GHZ}).)
+By point~5, behind the source, the corrector is the mass perturbation $\mathfrak{M} \, \w{h}_M$ of Property~\ref{p:rec:h_M}, which differs from $\mathfrak{M} \, \partial\w{g}/\partial m$ by a gauge term [Eq.~(\ref{e:rec:gauge_BL_retarded})], plus another pure gauge term.
+The constant $\mathfrak{M}$ is the energy $E$ of the source, defined by (\ref{e:rec:def_E_L}), by the Gauss law (\ref{e:rec:Gauss}) (when $\mathscr{R}$ contains a hypersurface $\{ t = t_0, \ r_1\leq r\leq r_2 \}$).
+The vector field $\w{\xi}$ belongs to the family of the spherically symmetric residual gauge vectors of the gauge $h_{\alpha\beta} \el^\beta = 0$ determined in Example~\ref{x:rec:Vaidya_in}; it is a Killing vector only if $b^\circ = a^\circ = 0$, and it generates the trace $2H$.
+Thus, \emph{here, the mass, which the Hertz potentials cannot carry, is carried by the corrector}, together with the gauge term that produces the trace. (In general, the potential of (\ref{e:rec:GHZ}) is off shell in the shadow of the source, and Property~\ref{p:rec:charges_zero} does not apply to it as such; in Ref.~\cite{ToomaZSHPG22}, the completion of Sec.~\ref{s:rec:charges} is likewise read off the multipoles $\ell\leq 1$ of the corrector, for the static particle in flat spacetime\stated.)
+\item \emph{The mass function.} By (\ref{e:rec:corr_Gauss}), $\mathfrak{M}(u,r)$ varies with $r$ on a cone $u = \mathrm{const}$ according to the energy that crosses this cone, and with $u$ on a sphere $r = \mathrm{const}$ according to the inward flux of energy through this sphere, the current of energy being $- T^\mu_{\ \, \nu} ( \partial_u )^\nu = - T^\mu_{\ \, u}$ (Sec.~\ref{s:rec:charges}).
+The relations (\ref{e:rec:corr_charge})-(\ref{e:rec:corr_charge_der}) hold for every tensor of the form (\ref{e:rec:corr_sph}). For instance, for $\w{x} = ( 2\mu(u)/r ) \, \dd u\otimes\dd u$ ($H = 0$), they give the charge $\mu(u)$, $\delta G_{ur} = 0$ and $\delta G_{uu} = - 2\mu'(u)/r^2$, in agreement with (\ref{e:rec:Vaidya_out}): the outgoing null dust of Example~\ref{x:rec:Vaidya_out} carries the mass away.
+\item \emph{The three equations in general.} For a tensor of corrector type without symmetry on the Schwarzschild spacetime, $\w{x} = x_{uu} \, \dd u\otimes\dd u + x_{uA} \, ( \dd u\otimes\dd x^A + \dd x^A\otimes\dd u ) + r^2 H \, \w{q}$, where $x_{uu}$, $x_{uA}$ and $H$ are functions of the four coordinates [$x_{kk} = x_{uu}$, $x_{km} = x_{uA} m^A$, $x_{m\bar{m}} = H$], the computer algebra system gives (Sec.~\ref{s:rec:computer}; we have not derived these formulas by hand)
+\be \label{e:rec:corr_Schw_eqs}
+    \begin{array}{l}
+    \displaystyle \delta G_{rr} = - \left( \dder{H}{r} + \frac{2}{r} \, \der{H}{r} \right) , \qquad
+    \delta G_{rA} = - \frac{1}{2} \, \dder{x_{uA}}{r} + \frac{x_{uA}}{r^2} - \frac{1}{2} \, \frac{\partial^2 H}{\partial r \, \partial x^A} , \\[2.5ex]
+    \displaystyle r^2 \, \delta G_{ur} = \der{}{r} \, \mathsf{B}\lld\w{x}\rld - \frac{1}{2} \, \Delta_{\SS^2} H - \frac{1}{2r^2} \, \der{}{r} \left( r^2 \, \mathcal{D}^A x_{uA} \right) ,
+    \end{array}
+\ee
+where $\mathsf{B}\lld\w{x}\rld = r \, x_{uu} + r^2 \, \partial_u H - f r \, \partial_r ( rH ) + m H$ is the bracket of (\ref{e:rec:corr_sph_eqs}), $\mathcal{D}$ is the Levi-Civita connection of the unit sphere, $\Delta_{\SS^2} = \mathcal{D}^A \mathcal{D}_A$ and the index is raised with $\w{q}$.
+The triangular structure is manifest: the first equation is unchanged and involves $H$ only; the second one, $\delta G_{rA} = 8\pi \, T_{rA}$, is a second-order equation for $x_{uA}$ along the outgoing rays, with the sources $T_{rA}$ and $\partial_r \partial_A H$, in which $x_{uu}$ does not appear;
+the third one, $\delta G_{ur} = 8\pi \, T_{ur}$, is a first-order equation for $x_{uu}$, in which $H$ and $x_{uA}$ appear as sources. For the Kerr spacetime, the three equations are given in Ref.~\cite{GreenHZ20}.
+\end{itemize}
+
+\begin{texample}{the shell of null dust, again}{rec:corrector_shell}
+Let us come back to Example~\ref{x:rec:Vaidya_in}: a thin shell of null dust of energy $\delta m$ falling into a Schwarzschild black hole along $v = v_0$, with $\w{T} = \delta m \; \delta(v - v_0) \, ( 4\pi r^2 )^{-1} \, \dd v\otimes\dd v$ and $\dd v = \dd u + ( 2/f ) \, \dd r$.
+The outgoing cone of retarded time $u$ crosses the shell at $r = r_0(u)$, and $\delta(v - v_0) = \frac{1}{2} f_0 \, \delta(r - r_0)$ on this cone, with $f_0 := f(r_0)$. Hence $T_{rr} = \delta m \; \delta(r - r_0)/( 2\pi r_0^2 f_0 )$ and $T_{ur} = \delta m \; \delta(r - r_0)/( 4\pi r_0^2 )$, and (\ref{e:rec:corr_sph_sol}), applied formally to this distribution, gives for $r > r_0$
+\[
+    H = - \frac{8\pi}{r} \, ( r - r_0 ) \, r_0 \; \frac{\delta m}{2\pi r_0^2 f_0} = - \frac{4 \, \delta m}{f_0} \left( \frac{1}{r_0} - \frac{1}{r} \right) , \qquad \mathfrak{M} = \delta m ,
+\]
+which is (\ref{e:rec:shell_H}). For the last formula (\ref{e:rec:corr_sph_sol}), we need $\partial ( rH )/\partial r = - 4 \, \delta m/( r_0 f_0 )$ and, since $( r - r_0 )/( r_0 f_0 ) = ( r - r_0 )/( r_0 - 2m )$ has the derivative $- ( r - 2m )/( r_0 - 2m )^2 = - r f/( r_0^2 f_0^2 )$ with respect to $r_0$, and $\D r_0/\D u = - \frac{1}{2} f_0$,
+\[
+    \der{H}{u} = - \frac{4 \, \delta m}{r} \times \left( - \frac{r f}{r_0^2 f_0^2} \right) \times \left( - \frac{f_0}{2} \right) = - \frac{2 \, \delta m \, f}{r_0^2 f_0} .
+\]
+Hence
+\[
+    r \, x_{uu} = 2 \, \delta m + \frac{2 \, \delta m \, f \, r^2}{r_0^2 f_0} - \frac{4 \, \delta m \, f \, r}{r_0 f_0} + \frac{4 \, \delta m \; m \, ( r - r_0 )}{r \, r_0 f_0} = \frac{2 \, \delta m \, f \, ( r - r_0 )^2}{r_0^2 f_0} ,
+\]
+the last equality resulting from $f/f_0 - 1 = 2m \, ( r - r_0 )/( r \, r_0 f_0 )$: this is the component $h'_{uu}$ of (\ref{e:rec:shell_h}).
+\emph{The perturbation $\w{h}'$ of Example~\ref{x:rec:Vaidya_in} is the corrector tensor of the shell.} Its decomposition (\ref{e:rec:shell_gauge}) is (\ref{e:rec:corr_behind}), with $b^\circ = - 2 \, \delta m/( r_0 f_0 )$, $a^\circ = - 2 \, \delta m/f_0$ and $A_0 = - \delta m \; \mathfrak{c}(r_0(u))$, and its charge is $\mathfrak{M} = \delta m$ behind the shell and $0$ in front of it.
+(The shell is not a smooth source, so that Property~\ref{p:rec:corrector_sph} does not apply as such; that $\w{h}'$ is a solution in the sense of distributions was shown in Example~\ref{x:rec:Vaidya_in}. For a smooth profile $\mu(v)$ in place of the step, the property applies on every region $\mathscr{R}$ with $r_1$ below the matter.)
+\end{texample}
+
+\begin{remark}
+For a point particle, the first transport equation is (\ref{e:rec:strings_trace_eq}) in the flat example of Sec.~\ref{s:rec:strings}: its solution that vanishes on the side of the origin (which plays there the role of the past horizon) is the distribution $H^+$ of (\ref{e:rec:string_trace}), supported by the half-line $\mathscr{S}_+$.
+\emph{The decomposition (\ref{e:rec:GHZ}) does not remove the string: it distributes it between the corrector and the potential.}
+The corrector is supported by the string and is obtained in closed form from the source; it consists of Dirac distributions in the angles and of derivatives of them.
+For instance, in the flat example, $T_{rA} = 0$ (the energy-momentum tensor of the static particle is proportional to $\dd t\otimes\dd t$ and $\dd t = \dd u + \dd r$), and the second equation (\ref{e:rec:corr_Schw_eqs}) with $m = 0$ and $H = H^+$, for which $\partial_r H^+ = - 8\pi \mathsf{m} \, r^{-2} \, \Theta(r - r_0) \, \delta_{\rm N}$, is solved by $x_{uA} = Y(r) \, \partial_A \delta_{\rm N}$ with
+\be \label{e:rec:corr_particle}
+    \dder{Y}{r} - \frac{2Y}{r^2} = \frac{8\pi \mathsf{m}}{r^2} \; \Theta(r - r_0) , \qquad Y = \frac{4\pi \mathsf{m} \, ( r - r_0 )^2 ( r + 2 r_0 )}{3 \, r \, r_0^2} \; \Theta(r - r_0) ,
+\ee
+$Y$ being the solution that vanishes for $r < r_0$ [the solutions of the homogeneous equation are $r^2$ and $1/r$, and $- 4\pi \mathsf{m}$ is a particular solution for $r > r_0$; $Y$ and $\D Y/\D r$ are continuous at $r_0$].
+According to Ref.~\cite{ToomaZSHPG22}\stated, part of these distributions is cancelled by similar terms of $\mathrm{Re} ( \mathscr{S}_0^\dagger\psi )$; what remains of the corrector in the half-string solution is the Dirac distribution of the trace, which no potential can produce, and the multipoles $\ell\leq 1$,
+whereas the divergence of the half-string solution in the vicinity of the string [cf. (\ref{e:rec:string_plus})] comes from the potential, whose source $\vartheta$ is supported by the string, and which, for a Kerr black hole, is accessible only as a sum over modes. How to turn this into a perturbation that is regular enough near the particle is the subject of that reference.
+\end{remark}
+
 \begin{notation}
 In this section: $\mathscr{P}_0^\dagger$, $\mathscr{P}_4^\dagger$ are the adjoints (\ref{e:rec:P_dagger}) of the operators $\mathscr{P}_0$, $\mathscr{P}_4$; $\vartheta$ is an arbitrary scalar field, to which they are applied (not to be confused with the coordinate $\th$ and the expansion $\theta_{(\wl)}$); in Examples~\ref{x:rec:Vaidya_out} and \ref{x:rec:Vaidya_in}, $\mu$ is the profile of the null dust, not the spin coefficient of (\ref{e:rec:P4_dagger}); $B(u,\th,\ph)$ is the function of Example~\ref{x:rec:dust_off_shell} (elsewhere in this chapter, $B$ has other meanings), $\mathscr{Z}$ a hypersurface along which two potentials are glued, $A_0(u)$ and $A_1(u)$ the functions that parametrize the spherically symmetric residual gauge vectors; $\mathscr{N}$ is distinct from the normalization factors $N_2$;
 $\mathscr{K}$ is the operator $\w{\xi}\mapsto\Lie{\xi}\w{g}$; $\w{T}^{\rm eff}$ is the effective source of a Hertz potential off shell, $\mathscr{N} := \mathcal{T}_{-2}\psi/( 2\bar\zeta )$ and $\mathscr{N}' := \mathcal{T}_2\psi'/( 2\bar\zeta )$;
@@ -5796,6 +6023,8 @@ $\Sp_{t,r}$ is the sphere of constant $t$ and $r$ (not to be confused with the s
 $Q_{\w{K}}\lld\w{h};\Sp_{t,r}\rld$ is the charge (\ref{e:rec:def_charge}), $Q^\pm$ its values on the two sides of a source; $E\lld\w{T}\rld$ and $L\lld\w{T}\rld$ are the energy and the angular momentum (\ref{e:rec:def_E_L}) of a source, $E$ and $L$ those of a particle;
 $\mathscr{R}$, $\mathscr{R}^\pm$ are domains of the form $I\times(r_a,r_b)\times\SS^2$; $\chi(r)$, $\chi_0(r)$ and $\varsigma(t)$ are cut-off functions, $w$ a test function (of $t$, or of $u$), $s$ the proper time of a particle and $z(s)$ its world line, $r_{\rm min}$ and $r_{\rm max}$ the extreme radii of a bound orbit; $\hat{\w{h}}$ is the perturbation generated by the cut-off potential, $F(t)$ the integral (\ref{e:rec:charge_F}), $\w{T}_{\!\varsigma}$ and $\w{j}$ the tensor and the current of the proof of Property~\ref{p:rec:charges_zero};
 $\delta m^\pm$, $\delta a^\pm$, $\delta J^\pm$, $\w{h}_{\rm dip}^\pm$, $\psi^\pm$, $\w{\xi}^\pm$ are the parameters, dipoles, potentials and gauge vectors on the two sides of a source, $\w{h}_{\ell\leq 1}$ the sum of the multipoles $\ell = 0$ and $\ell = 1$; $\mathcal{R}$ is a rotation and $\langle\w{h}\rangle$ the average over the rotation group, $\w{\eta} := \wpar_\ph$; $\lambda$ is a parameter of a family of metrics, $\Phi := 2r/\rho^2$, $f = 1 - 2m/r$ for $a = 0$, $M_{\Sp}$ and $J_{\Sp}$ the Komar integrals of Volume~1.
+In Sec.~\ref{s:rec:corrector}: $\w{x}$ is a tensor of corrector type (\ref{e:rec:corrector_type}), of components $x_{kk}$, $x_{km}$, $x_{k\bar{m}}$, $x_{m\bar{m}}$; $\w{S}$ the source of $\w{h} - \w{x}$ and $\vartheta$ the source of the Teukolsky equation of the potential;
+for $a = 0$ and spherical symmetry, $x_{uu}$ and $H = x_{m\bar{m}}$ are the two components (\ref{e:rec:corr_sph}), $\Sp_{u,r}$ the sphere of constant $u$ and $r$, $\mathfrak{M}(u,r)$ the mass function (\ref{e:rec:corr_sph_sol}), which is the charge of $\wpar_t$ over $\Sp_{u,r}$, $\mathsf{B}\lld\w{x}\rld$ the bracket of (\ref{e:rec:corr_sph_eqs}), $\w{q}$ the metric of the unit sphere, $\mathcal{D}$ its Levi-Civita connection (not to be confused with the operators $\mathcal{D}_n^\pm$), $Y(r)$ the function (\ref{e:rec:corr_particle}); $b^\circ(u)$, $a^\circ(u)$, $\mathsf{I}_n(u)$ are the functions (\ref{e:rec:trace_moments}) for $a = 0$, and $A_0(u)$ a primitive of $- b^\circ$ (a dot denotes $\D/\D u$); in the proof of Property~\ref{p:rec:corrector_sph}, $\w{\gamma}$, $F$, $R$ describe a spherically symmetric metric ($\w{\gamma}$ is a metric on the plane $(u,r)$, not the metric of $\Sigma$ of Sec.~\ref{s:rec:charges}; $R$ is the areal radius, not the distance of Sec.~\ref{s:rec:strings}), $R_1 := \frac{1}{2} r H$, $\w{E} := \mathscr{E}\w{x} - 8\pi \w{T}$ and $E_{\rm S}$ is its angular component (not the energy $E$).
 \end{notation}
 
 \section{Computer algebra checks} \label{s:rec:computer}
@@ -6041,3 +6270,19 @@ the vanishing of $Q_{\wpar_t}$ and $Q_{\wpar_\ph}$ over one sphere for $\ell = 1
 In all, $37$ checks, of which $5$ are negative controls (opposite sign in (\ref{e:rec:superpotential}); a vector field that is not a Killing vector; $Q_{\wpar_\ph}\lld\partial\w{g}/\partial m\rld = 0$; vanishing of the integrand in (v); vanishing of the charge of the odd dipole).
 The limitations are the following: the identities are tested numerically, not symbolically, for one tensor $\w{h}$ and one value of $(m,a)$: (\ref{e:rec:superpotential}) at two points, (\ref{e:rec:U_Komar}), (\ref{e:rec:Z_h_M}) and the field equations of $\w{h}_J$ and of the perturbation of (v) at one point, (\ref{e:rec:Lambda_Komar}) at one point and for its component $(t,r)$ only, (vii) for one value of $\th$; the regularity on the axis of the potentials and the cut-off constructions of the proofs of Properties~\ref{p:rec:charges} and \ref{p:rec:charges_zero} are not tested (only their conclusion, on one example);
 the weak form (\ref{e:rec:Gauss_weak}) of the Gauss law and Property~\ref{p:rec:completion} are not tested beyond (viii) (axisymmetric multipoles only, one choice of coefficients, one sphere) and Example~\ref{x:rec:charges_flat}; the statement on the energy of the dusts of Example~\ref{x:rec:dust_off_shell} and the definition of $E$ and $L$ for distributions are not tested; the statements on the Kerr black hole that are admitted are not tested.
+
+\paragraph{Section~\ref{s:rec:cures} (fourth part).} The script \texttt{rec\_check13.py} (SymPy, exact, and mpmath for the Kerr part; about two minutes) deals with Sec.~\ref{s:rec:corrector}. It checks:
+(i) the components $(r,r)$, $(u,r)$, $(u,u)$ of the Einstein tensor of the metric $- F(u,r) \, \dd u^2 - 2 \, \dd u \, \dd r + R(u,r)^2 \, \w{q}$, computed from the Christoffel symbols, against (\ref{e:rec:G_spherical}) and the expressions of the proof of Property~\ref{p:rec:corrector_sph}, for unspecified functions $F$ and $R$ (the Christoffel symbols and the second derivatives of $R$ quoted in that proof are tested only through these combinations);
+(ii) the formulas (\ref{e:rec:corr_sph_eqs}), computed independently from the linearized Ricci tensor on the Schwarzschild metric in retarded coordinates, for unspecified functions $x_{uu}$ and $H$, and by linearization of (i); the vanishing of the other components that should vanish;
+the expression (\ref{e:rec:corr_charge}) of the charge, computed from the superpotential (\ref{e:rec:def_U}), and the two relations (\ref{e:rec:corr_charge_der});
+the decomposition (\ref{e:rec:corr_behind}), for unspecified functions $A_0(u)$ and $a^\circ(u)$, the fact that its left-hand side is then a solution in vacuum of charge $\mathfrak{M}$, and that it is not if $\mathfrak{M}$ depends on $u$;
+the three formulas (\ref{e:rec:corr_Schw_eqs}), for unspecified functions $x_{uu}$, $x_{u\th}$, $x_{u\ph}$ and $H$ of the four coordinates --- for the second and the third one, this computation is the only justification given;
+(iii) the two reduced Bianchi identities of point~3 of the proof, and the vanishing of the divergence of $\delta\w{G}\lld\w{x}\rld$;
+(iv) the integral formulas (\ref{e:rec:corr_sph_sol}) on an explicit example: a tensor $\w{x}$ that vanishes to third order at $r_1$ (extended by zero, it is of class $C^2$ only, and its source is merely continuous), with $\w{T} := ( 8\pi )^{-1} \mathscr{E}\w{x}$; this is an inversion test;
+(v) for Example~\ref{x:rec:corrector_shell}: that (\ref{e:rec:shell_h}) is a solution in vacuum behind the shell (and is not for a shell moving outwards), that $H$ and $x_{uu}$ vanish on the shell, that the bracket of (\ref{e:rec:corr_sph_eqs}) is equal to $2 \, \delta m$ there, i.e. $\mathfrak{M} = \delta m$, and the identification of $b^\circ$, $a^\circ$ and $A_0$;
+(vi) on the Kerr spacetime ($a = 3/5$, $m = 1$, numerically, at one point, for explicit functions of the four coordinates whose derivatives up to the second order are all non-zero at that point): a tensor $x_{kk} \, \uu{\el}\otimes\uu{\el}$ contributes neither to $( \mathscr{E}\w{x} )_{\el\el}$ nor to $( \mathscr{E}\w{x} )_{\el m}$ but contributes to $( \mathscr{E}\w{x} )_{\el k}$;
+a tensor of components $x_{km}$, $x_{k\bar{m}}$ does not contribute to $( \mathscr{E}\w{x} )_{\el\el}$; the component $x_{km}$ contributes to $( \mathscr{E}\w{x} )_{\el m}$ and $x_{k\bar{m}}$ does not, while both contribute to $( \mathscr{E}\w{x} )_{\el k}$ (complex tensors, the operator $\mathscr{E}$ being linear over $\mathbb{C}$);
+for a tensor of component $x_{m\bar{m}}$, $( \mathscr{E}\w{x} )_{\el\el}$ is the left-hand side of (\ref{e:rec:corrector_first}) with the opposite sign, and $( \mathscr{E}\w{x} )_{\el m}$, $( \mathscr{E}\w{x} )_{\el k}$ do not vanish; a tensor of components $x_{mm}$, $x_{\bar{m}\bar{m}}$, which is not of corrector type, contributes to $( \mathscr{E}\w{x} )_{\el m}$.
+In all, $37$ checks, of which $7$ are negative controls; the negative controls of the exact part are evaluated numerically on explicit functions, so that they cannot succeed merely because a symbolic simplification has failed.
+The limitations are the following: the decomposition (\ref{e:rec:GHZ}) itself, which is only stated, is not tested (no potential is computed for a source without symmetry, and the second and third transport equations of the Kerr spacetime are not written); the Kerr part is a test at a single point, for one value of $a$;
+the distributional use of (\ref{e:rec:corr_sph_sol}) in Example~\ref{x:rec:corrector_shell} (the components $T_{rr}$, $T_{ur}$ of the shell) is tested only through the solution behind the shell; the identification $\mathfrak{M} = E$, the values quoted for the outgoing null dust in the comments, the independence of the corrector type with respect to the tetrad and the statements on the point particle are not tested, except for the solution (\ref{e:rec:corr_particle}) of the ordinary differential equation.
