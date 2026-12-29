@@ -129,9 +129,10 @@ def swsh(s, l, mz, c, N=None):
     return Aval, S
 
 
-def radial(a, w, mz, lam, r0, rmax=None, binc_inf=False, guard=25):
-    """Homogeneous solutions of the radial Teukolsky equation (s = -2) at r0: returns ((R^in, R^in'), (R^up, R^up'), W), where
-    W = (R^in R^up' - R^up R^in')/Delta is the Wronskian (e:rec:Wronskian), evaluated at r0 (W = 2 i omega B^inc).
+def radial(a, w, mz, lam, r0, rmax=None, binc_inf=False, guard=25, s=-2):
+    """Homogeneous solutions of the radial Teukolsky equation of spin weight s (default -2; lam is the separation constant
+    for that spin weight) at r0: returns ((R^in, R^in'), (R^up, R^up'), W), where
+    W = Delta^(s+1) (R^in R^up' - R^up R^in') is the Wronskian (e:rec:Wronskian), evaluated at r0 (W = 2 i omega B^inc).
     R^in is continued from the horizon (Frobenius series), R^up from rmax (asymptotic series), by Taylor expansions.
     Far from the hole the solutions oscillate as e^{+- i omega r}: the Taylor steps are limited to 3/|omega| (the terms of the
     series of e^{i omega h} reach e^{|omega| h} before decreasing) and `guard` additional digits are used, since the error on
@@ -141,12 +142,12 @@ def radial(a, w, mz, lam, r0, rmax=None, binc_inf=False, guard=25):
     dps0 = mp.mp.dps
     mp.mp.dps = dps0 + guard
     try:
-        eq = tr.Radial(-2, 1, a, w, mz, lam)
+        eq = tr.Radial(s, 1, a, w, mz, lam)
         r0 = mp.mpf(r0)
         hmax = 3 / abs(mp.mpf(w))
         if rmax is None:
             rmax = max((60 + 2.4 * dps0) / abs(w), 2 * r0)
-        x0 = eq.eps / 4
+        x0 = min(eq.eps / 4, (r0 - eq.rp) / 2)          # starting point of the continuation, between the horizon and r0
         (R, dR), _ = eq.horizon_basis(x0)
         rc = eq.rp + x0
         Rin0 = None
@@ -167,7 +168,7 @@ def radial(a, w, mz, lam, r0, rmax=None, binc_inf=False, guard=25):
             r1 = max(r0, rc - min((rc - eq.rp) / 2, hmax))
             R, dR = eq.taylor_step(rc, R, dR, r1)
             rc = r1
-        W = (Rin0[0] * dR - R * Rin0[1]) / (r0**2 - 2 * r0 + mp.mpf(a)**2)
+        W = (Rin0[0] * dR - R * Rin0[1]) * (r0**2 - 2 * r0 + mp.mpf(a)**2)**(s + 1)
     finally:
         mp.mp.dps = dps0
     if binc_inf:
