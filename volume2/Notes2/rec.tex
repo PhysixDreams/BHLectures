@@ -5137,7 +5137,7 @@ Minkowski spacetime is the Kerr spacetime with $a = m = 0$, and its ``principal 
 \[
     \wl = \wpar_r , \qquad \w{k} = \wpar_u - \frac{1}{2} \, \wpar_r , \qquad \w{m} = \frac{1}{\sqrt{2} \, r} \left( \wpar_\th + \frac{\mathrm{i}}{\sin\th} \, \wpar_\ph \right) ,
 \]
-which is (\ref{e:rec:Kinnersley_retarded}) for $a = m = 0$. A particle of mass $\mpa$ is at rest at the point $P$ of the axis $\th = 0$ at the distance $r_0 > 0$ from the origin $O$: its energy-momentum tensor is $\w{T} = \mpa \, \delta_P \; \dd t\otimes\dd t$, where $\delta_P$ is the Dirac distribution at $P$ in the Euclidean space $t = \mathrm{const}$. Let
+which is (\ref{e:rec:Kinnersley_retarded}) for $a = m = 0$. A particle of mass $\mpa$ --- the mass of a point particle is denoted by $\mpa$ in this chapter, and not by $\mu$ as in \VolI, cf. the warning at the beginning of Sec.~\ref{s:rec:particle} --- is at rest at the point $P$ of the axis $\th = 0$ at the distance $r_0 > 0$ from the origin $O$: its energy-momentum tensor is $\w{T} = \mpa \, \delta_P \; \dd t\otimes\dd t$, where $\delta_P$ is the Dirac distribution at $P$ in the Euclidean space $t = \mathrm{const}$. Let
 \be \label{e:rec:def_R_Dpm}
     R := \sqrt{r^2 + r_0^2 - 2 r r_0 \cos\th} , \qquad \mathsf{D}_+ := R + r_0 - r\cos\th , \qquad \mathsf{D}_- := R + r - r_0\cos\th ,
 \ee
@@ -6362,7 +6362,18 @@ This is the model of the \emph{extreme-mass-ratio inspirals}\index{extreme-mass-
 The section starts with the source (Sec.~\ref{s:rec:particle_T}): the energy-momentum tensor of a point particle, the reason why its worldline must be a geodesic, the circular orbits and their frequencies.
 The amplitudes $Z^\infty$ and $Z^{\Hor}$ of each mode are then computed in closed form from the values of the radial functions and of the spheroidal harmonics on the orbit (Sec.~\ref{s:rec:particle_Z}).
 We then describe the radiation at infinity --- waveform, radiated energy and angular momentum (Sec.~\ref{s:rec:particle_inf}) --- and the absorption by the black hole, which turns into an extraction of energy for most prograde orbits (Sec.~\ref{s:rec:particle_hor}).
-\emph{In the present state of the chapter, this section stops there; the numerical results, the post-Newtonian limit and the adiabatic inspiral will follow.}
+Numerical results --- tables, curves and waveforms --- are presented in Sec.~\ref{s:rec:particle_num}.
+\emph{In the present state of the chapter, this section stops there; the post-Newtonian limit and the adiabatic inspiral will follow.}
+
+\begin{remark}
+\emph{Warning on the notations.} Four different objects are denoted by a letter ``m'' in this section, and should not be confused:
+the mass $m$ of the black hole (italic, as in \VolI); the mass $\mpa$ of the particle, which is denoted by $\mu$ in \VolI\ and in most of the literature (we do not use $\mu$ here, this letter being already taken, in this volume, by a spin coefficient, by the vacuum permeability $\mu_0$ and by various auxiliary quantities);
+the azimuthal number $\mm$ of the modes (sans serif), which is denoted by $m$ in most of the literature; and the vector $\w{m}$ of the null tetrad (boldface), together with the corresponding indices, as in $T_{k\bar{m}}$.
+Thus $\mpa/m$ is the mass ratio, $\mm\Omega$ a frequency and $m\Omega$ the dimensionless angular velocity of the orbit.
+Likewise, $k = \omega - \mm\Omega_{\Hor}$ is a frequency, whereas $\w{k}$ is a vector of the tetrad, and $E$, $L$ are the energy and the angular momentum of the particle, proportional to $\mpa$, whereas the dotted quantities $\dot{E}_\infty$, $\dot{E}_{\Hor}$ introduced below are fluxes, of the second order in $\mpa$: they are \emph{not} the derivatives of $E$, and are counted positively for an energy radiated to infinity or absorbed by the black hole, respectively (the relation between them and the evolution of $E$ is the subject of Sec.~\fwdref{s:rec:particle_balance}{10.8.7$^\ast$}).
+The contributions $\dot{E}^{(\ell\mm)}$ of the modes count the modes $\mm$ and $-\mm$ together, whereas many references list them separately; $u$ is the retarded time, not a component of $\w{u}$; and the index of $\mpa$ has nothing to do with the mode $\mm = 0$.
+When comparing with the literature, one should also keep in mind that the letters $M$ and $\mu$ (or $m_0$, $m$) are used there for the two masses in various ways.
+\end{remark}
 
 \subsection{The energy-momentum tensor of a point particle} \label{s:rec:particle_T}
 
@@ -7112,7 +7123,7 @@ $\ell = 5$ & $2.368\,(-16)$ & $3.819\,(-13)$ & $1.829\,(-10)$ & $1.492\,(-9)$ & 
 \end{tabular}
 \end{center}
 The mode $\ell = \mm = 2$, whose value is the number $| Z^\infty_{22} |^2/( 4\Omega^2 )$ of Example~\ref{x:rec:Z_Schw}, provides $87\%$ of the total; then come $\ell = \mm = 3$ ($10\%$) and $\ell = \mm = 4$ ($1.6\%$).
-For a given $\ell$, the contributions increase with $\mm$ and the mode $\mm = \ell$ dominates. In the language of the multipole expansions \cite{Thorn80}, the modes with $\ell + \mm$ even are generated by the mass multipoles of the source and those with $\ell + \mm$ odd by its current multipoles, which are of higher order in $v$ for the same $\ell$;
+For a given $\ell$, the contributions increase with $\mm$ and the mode $\mm = \ell$ dominates. In the language of the multipole expansions \cite{Thorn80,FinnT00}, the modes with $\ell + \mm$ even are generated by the mass multipoles of the source and those with $\ell + \mm$ odd by its current multipoles, which are of higher order in $v$ for the same $\ell$;
 but the numerical coefficients grow rapidly with $\mm$, and this effect dominates at $v\simeq 0.32$: for $\mm = \ell - 1$ it adds to the factor $v^2$ [the ratio of the contributions of the modes $(2,1)$ and $(2,2)$ is $3.6\times 10^{-3}$, i.e. $0.036 \, v^2$], whereas for the lower values of $\mm$ it masks it [the mode $(3,2)$ is stronger than the mode $(3,1)$].
 The partial sums over $\ell\leq\ell_{\rm max}$ converge geometrically,
 \begin{center}
@@ -7128,7 +7139,7 @@ the contribution of each multipole order being between $0.12$ and $0.17$ times t
 \]
 agrees with the value $6.15037255\times 10^{-5}$ obtained by Berndtson \cite{Bernd07} from the Regge-Wheeler and Zerilli equations, i.e. by an entirely different route (Chap.~\ref{s:psc}). It is $3.9\%$ smaller than the value $(32/5) \, \mpa^2 \, r_0^4 \, \Omega^6 = 6.4\times 10^{-5} \, ( \mpa/m )^2$ given by the quadrupole formula:
 the relativistic corrections reduce the amplitude of the quadrupole mode (Table~\ref{t:rec:Z22_Newton}), and the higher multipoles only partly compensate this reduction.
-The convergence deteriorates when the orbit approaches the black hole, $v$ being no longer small (Sec.~\fwdref{s:rec:particle_num}{10.8.5$^\ast$}).
+The convergence deteriorates when the orbit approaches the black hole, $v$ being no longer small (Sec.~\ref{s:rec:particle_num}).
 \end{texample}
 
 \subsection{Absorption by the black hole} \label{s:rec:particle_hor}
@@ -7343,11 +7354,154 @@ For orbits of large radius, the ratio $\dot{E}_{\Hor}/\dot{E}_\infty$ is of the 
 the modes $(2,\pm 2)$ providing $95\%$ of $\dot{E}_{\Hor}$. The contributions of the harmonics $|\mm| = 2$ and $|\mm| = 3$ (summed over $\ell$) are $-3.984624\times 10^{-6}$ and $-1.171066\times 10^{-7}$,
 to be compared with the values $-3.98467\times 10^{-6}$ and $-1.17094\times 10^{-7}$ obtained by Harms \emph{et al.} \cite{HarmsBNZ14} from a numerical integration of the Teukolsky equation in the time domain;
 the differences, $1\times 10^{-5}$ and $1\times 10^{-4}$ in relative value, are those quoted by these authors with respect to the frequency-domain results.
-The energy extracted from the black hole is thus less than one percent of the energy radiated to infinity in this example; more complete results are given in Sec.~\fwdref{s:rec:particle_num}{10.8.5$^\ast$}.
+The energy extracted from the black hole is thus less than one percent of the energy radiated to infinity in this example; more complete results are given in Sec.~\ref{s:rec:particle_num}.
 \end{texample}
 
+\subsection{Numerical results} \label{s:rec:particle_num}
+
+The formulas (\ref{e:rec:Edot_inf}) and (\ref{e:rec:Edot_H_bis}) reduce the computation of the fluxes to that of the amplitudes $Z^\infty_{\ell\mm}$ and $Z^{\Hor}_{\ell\mm}$, i.e., by Property~\ref{p:rec:Z_particle}, to the numerical integration of the homogeneous radial equation and to the computation of the spheroidal harmonics.
+This subsection presents the results for the stable circular orbits, from the innermost stable circular orbit (ISCO) to $r_0 = 20\,m$: prograde orbits for $a/m = 0$, $0.5$, $0.9$ and $0.99$, and retrograde orbits for $a/m = 0.5$ and $0.9$.
+All the numbers have been obtained with the module \texttt{particle\_circ.py}; the scripts that produce the data, the table and the figures are described in Sec.~\ref{s:rec:computer}. Nothing is proved here: this is a numerical exploration, which the next subsections will help to understand.
+
+\paragraph{Normalization.}
+For orbits of large radius, the radiated power is given by the quadrupole formula, $(32/5) \, \mpa^2 \, r_0^4 \, \Omega^6$ (Sec.~\ref{s:rec:particle_inf}). With Kepler's third law, $\Omega^2 r_0^3 = m$, this is
+\be \label{e:rec:Edot_N}
+    \encadre{ \dot{E}_{\rm N} := \frac{32}{5} \left( \frac{\mpa}{m} \right)^2 \left( m \, |\Omega| \right)^{10/3} } .
+\ee
+We take the expression (\ref{e:rec:Edot_N}) as a \emph{definition}, for all the orbits, and use it as a unit: the ratio $\dot{E}_\infty/\dot{E}_{\rm N}$ measures the relativistic effects (it is the ``relativistic correction'' of Finn and Thorne \cite{FinnT00}, up to the contribution of the horizon).
+The angular velocity $\Omega$ is preferable to the radius for this purpose: it is measurable from infinity --- the wave has the angular frequencies $\mm|\Omega|$ ---, whereas $r_0$ is a coordinate.
+For $a = 0$, $\Omega^2 r_0^3 = m$ holds exactly [Eq.~(\ref{e:rec:Omega_circ})], so that $\dot{E}_{\rm N} = (32/5) \, \mpa^2 \, r_0^4 \, \Omega^6$ at all radii.
+
+\paragraph{Truncation of the sums.}
+The sums over $\ell$ are computed order by order, until the contribution of an order $\ell$ to $\dot{E}_\infty$ and to $\dot{E}_{\Hor}$ falls below $10^{-5}$ times the sum, with the limit $\ell\leq 18$; for each $\ell$, the modes are computed for $\mm = \ell, \ell - 1, \ldots$ as long as their contribution exceeds $10^{-6}$ times the sums.
+The remainder is estimated by extrapolating the last two orders as a geometric sequence, and added. This estimate is below $10^{-5}$ of the total, except for the prograde orbits closest to the rapidly rotating black holes --- $r_0\leq 2.4\,m$ for $a = 0.9\,m$ and $r_0\leq 2\,m$ for $a = 0.99\,m$ ---, where the sum is stopped by the limit $\ell = 18$: it grows to $10^{-3}$ at the ISCO for $a = 0.99\,m$.
+The reason is shown in Fig.~\ref{f:rec:flux_modes}: the contributions of the successive multipole orders decrease geometrically, with a ratio that depends strongly on the orbit: $0.17$ for $a = 0$ and $r_0 = 10\,m$ (Example~\ref{x:rec:Edot_Schw}), $0.29$ at the ISCO of the Schwarzschild black hole, $0.55$ at the ISCO for $a = 0.9\,m$ and $0.68$ for $a = 0.99\,m$,
+where the quadrupole order $\ell = 2$ provides only $36\%$ of the power ($79\%$ at the ISCO for $a = 0$). The closer the orbit is to the horizon, the more multipoles are needed. On the retrograde orbits, which are farther away, the convergence is faster ($0.22$ at the ISCO for $a = 0.9\,m$).
+In all, $2332$ pairs of modes $(\ell,\pm\mm)$ have been computed for $79$ orbits.
+
+\begin{figure}
+\centerline{\includegraphics[width=0.72\textwidth]{rec_flux_modes.pdf}}
+\caption[]{\label{f:rec:flux_modes} \footnotesize
+Fraction of the power radiated to infinity that is carried by the modes of each multipole order $\ell$ (all values of $\mm$), for a particle on a circular equatorial orbit: for the Schwarzschild black hole at $r_0 = 10\,m$ and at the ISCO ($r_0 = 6\,m$), and at the ISCO of Kerr black holes ($r_0 = 2.3209\,m$ for $a = 0.9\,m$ and $1.4545\,m$ for $a = 0.99\,m$, prograde orbits; $8.7174\,m$ for $a = 0.9\,m$, retrograde orbit).
+The sums are stopped when the contribution of an order falls below $10^{-5}$, or at $\ell = 18$.}
+\end{figure}
+
+\paragraph{Results.}
+Table~\ref{t:rec:fluxes} gives the fluxes at the ISCO and at $r_0/m = 6$, $10$ and $20$, and Figs.~\ref{f:rec:flux_inf} and \ref{f:rec:flux_hor} show their variation with the radius.
+
+\begin{table}
+\centering
+{\small\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{llccccc}
+\hline
+$a/m$ & $r_0/m$ & $m|\Omega|$ & $\dot{E}_\infty$ & $\dot{E}_\infty/\dot{E}_{\rm N}$ & $\dot{E}_{\Hor}$ & $\dot{E}_{\Hor}/\dot{E}_\infty$ \\
+\hline
+$0.99$ & $1.4545$ & $0.36441$ & $1.0046\times 10^{-1}$ & $0.4541$ & $-8.7172\times 10^{-3}$ & $-8.677\times 10^{-2}$ \\
+ & $6$ & $0.06375$ & $5.4480\times 10^{-4}$ & $0.8226$ & $-5.2417\times 10^{-6}$ & $-9.621\times 10^{-3}$ \\
+ & $10$ & $0.03066$ & $4.9654\times 10^{-5}$ & $0.8598$ & $-1.5385\times 10^{-7}$ & $-3.098\times 10^{-3}$ \\
+ & $20$ & $0.01106$ & $1.7462\times 10^{-6}$ & $0.9057$ & $-1.0211\times 10^{-9}$ & $-5.848\times 10^{-4}$ \\
+\hline
+$0.9$ & $2.3209$ & $0.22544$ & $3.6442\times 10^{-2}$ & $0.8165$ & $-1.2186\times 10^{-3}$ & $-3.344\times 10^{-2}$ \\
+ & $6$ & $0.06412$ & $5.6587\times 10^{-4}$ & $0.8382$ & $-4.1774\times 10^{-6}$ & $-7.382\times 10^{-3}$ \\
+ & $10$ & $0.03075$ & $5.0491\times 10^{-5}$ & $0.8663$ & $-1.2234\times 10^{-7}$ & $-2.423\times 10^{-3}$ \\
+ & $20$ & $0.01107$ & $1.7563\times 10^{-6}$ & $0.9080$ & $-8.1013\times 10^{-10}$ & $-4.613\times 10^{-4}$ \\
+\hline
+$0.5$ & $4.2330$ & $0.10859$ & $4.1263\times 10^{-3}$ & $1.0554$ & $-9.1240\times 10^{-6}$ & $-2.211\times 10^{-3}$ \\
+ & $6$ & $0.06580$ & $6.8773\times 10^{-4}$ & $0.9342$ & $-1.2154\times 10^{-6}$ & $-1.767\times 10^{-3}$ \\
+ & $10$ & $0.03113$ & $5.4742\times 10^{-5}$ & $0.9013$ & $-3.5635\times 10^{-8}$ & $-6.510\times 10^{-4}$ \\
+ & $20$ & $0.01112$ & $1.8042\times 10^{-6}$ & $0.9190$ & $-2.3306\times 10^{-10}$ & $-1.292\times 10^{-4}$ \\
+\hline
+$0$ & $6.0000$ & $0.06804$ & $9.3727\times 10^{-4}$ & $1.1388$ & $3.0689\times 10^{-6}$ & $3.274\times 10^{-3}$ \\
+ & $10$ & $0.03162$ & $6.1504\times 10^{-5}$ & $0.9610$ & $1.2591\times 10^{-8}$ & $2.047\times 10^{-4}$ \\
+ & $20$ & $0.01118$ & $1.8715\times 10^{-6}$ & $0.9357$ & $1.6167\times 10^{-11}$ & $8.639\times 10^{-6}$ \\
+\hline
+$0.5$ (retr.) & $7.5546$ & $0.04935$ & $3.3512\times 10^{-4}$ & $1.1879$ & $2.5645\times 10^{-6}$ & $7.652\times 10^{-3}$ \\
+ & $10$ & $0.03213$ & $7.0322\times 10^{-5}$ & $1.0419$ & $1.6078\times 10^{-7}$ & $2.286\times 10^{-3}$ \\
+ & $20$ & $0.01124$ & $1.9476\times 10^{-6}$ & $0.9558$ & $3.9698\times 10^{-10}$ & $2.038\times 10^{-4}$ \\
+\hline
+$0.9$ (retr.) & $8.7174$ & $0.04026$ & $1.7430\times 10^{-4}$ & $1.2176$ & $2.1030\times 10^{-6}$ & $1.207\times 10^{-2}$ \\
+ & $10$ & $0.03255$ & $7.9282\times 10^{-5}$ & $1.1251$ & $5.5783\times 10^{-7}$ & $7.036\times 10^{-3}$ \\
+ & $20$ & $0.01129$ & $2.0155\times 10^{-6}$ & $0.9743$ & $1.3753\times 10^{-9}$ & $6.824\times 10^{-4}$ \\
+\hline
+\end{tabular}
+}
+\caption[Energy fluxes of a particle on a circular equatorial orbit]{\label{t:rec:fluxes} \footnotesize
+Power radiated to infinity, $\dot{E}_\infty$, and absorbed by the black hole, $\dot{E}_{\Hor}$, in units of $( \mpa/m )^2$, for a particle of mass $\mpa$ on a circular equatorial geodesic of radius $r_0$ of the Kerr black hole of mass $m$ and spin parameter $a$; $\dot{E}_{\rm N}$ is the quadrupole formula (\ref{e:rec:Edot_N}).
+For each black hole, the first line is the ISCO. The orbits are prograde, except in the last two blocks (retrograde orbits, marked ``retr.'').
+The values include the estimate of the multipole orders that are not computed (those beyond $\ell = 7$ to $18$, according to the orbit); they are correct to about $10^{-5}$ in relative value (Sec.~\ref{s:rec:computer}). At the ISCO for $a = 0.99\,m$, where the orders $\ell > 18$ amount to $10^{-3}$ of $\dot{E}_\infty$, this accuracy relies on the geometric estimate of the remainder.}
+\end{table}
+
+\begin{figure}
+\centerline{\includegraphics[width=0.78\textwidth]{rec_flux_inf.pdf}}
+\caption[]{\label{f:rec:flux_inf} \footnotesize
+Power radiated to infinity by a particle on a circular equatorial orbit of radius $r_0$, divided by the quadrupole formula (\ref{e:rec:Edot_N}) evaluated at the same angular velocity. Each curve starts at the ISCO (large dot); the small dots are the computed values, joined by straight segments. Solid lines: prograde orbits; dashed lines: retrograde orbits.}
+\end{figure}
+
+\begin{figure}
+\centerline{\includegraphics[width=0.95\textwidth]{rec_flux_hor.pdf}}
+\caption[]{\label{f:rec:flux_hor} \footnotesize
+Ratio of the power absorbed by the black hole to the power radiated to infinity, for the orbits of Fig.~\ref{f:rec:flux_inf}. Left: linear scale; the ratio is negative for all the stable prograde orbits of the three rotating black holes. Right: absolute value, in logarithmic scales; the dotted lines indicate the slopes of the power laws $r_0^{-5/2}$ and $r_0^{-4}$.}
+\end{figure}
+
+\emph{Radiation at infinity} (Fig.~\ref{f:rec:flux_inf}). For $a = 0$, the quadrupole formula is a good approximation --- within $7\%$ --- for $r_0\geq 7\,m$, but the ratio $\dot{E}_\infty/\dot{E}_{\rm N}$ does not approach $1$ monotonically, and does so very slowly:
+it is larger than $1$ close to the black hole, where the higher multipoles more than compensate the reduction of the quadrupole mode noticed in Example~\ref{x:rec:Edot_Schw} ($1.139$ at the ISCO), smaller than $1$ beyond $r_0\simeq 8.1\,m$, and it is still $0.936$ at $r_0 = 15\,m$ as at $20\,m$, near its minimum;
+it tends to $1$ only at much larger radii, as does the amplitude of the quadrupole mode (Table~\ref{t:rec:Z22_Newton}).
+The rotation of the black hole has a strong effect, of opposite signs for the two senses of revolution: at a given radius, the ratio is larger for a retrograde orbit than for the Schwarzschild black hole, and smaller for a prograde one.
+On the retrograde orbits, it reaches $1.218$ at the ISCO for $a = 0.9\,m$, and falls below $1$ beyond $r_0\simeq 12\,m$ for $a = 0.5\,m$ and $15\,m$ for $a = 0.9\,m$. On the prograde orbits, it exceeds $1$ only near the ISCO for $a = 0.5\,m$ ($1.055$);
+for $a = 0.9\,m$, it lies between $0.81$ and $0.91$ from the ISCO to $20\,m$; for $a = 0.99\,m$, it falls to $0.454$ at the ISCO, which is then very close to the horizon ($r_0 = 1.4545\,m$, for $r_+ = 1.1411\,m$).
+This does not mean that the particle radiates little there: in absolute value, $\dot{E}_\infty = 0.100 \, ( \mpa/m )^2$ at that orbit, a hundred times more than at the ISCO of the Schwarzschild black hole.
+
+\emph{Absorption} (Fig.~\ref{f:rec:flux_hor}). The sign rule of Sec.~\ref{s:rec:particle_hor} is illustrated by the left panel: $\dot{E}_{\Hor}$ is positive for $a = 0$ and for the retrograde orbits, and negative for all the stable prograde orbits of the three rotating black holes considered here, whose corotation radii ($3.647\,m$, $1.738\,m$ and $1.200\,m$ for $a/m = 0.5$, $0.9$ and $0.99$) are smaller than the radii of their ISCO.
+In absolute value, the flux through the horizon is a small fraction of the flux at infinity for the Schwarzschild black hole ($0.33\%$ at the ISCO), and it decreases rapidly with the radius.
+It is much larger for the rapidly rotating black holes: at the ISCO, the energy extracted from the black hole amounts to $3.3\%$ of the energy radiated to infinity for $a = 0.9\,m$ and to $8.7\%$ for $a = 0.99\,m$; for the retrograde orbit of the black hole with $a = 0.9\,m$, $1.2\%$ of the energy radiated to infinity is absorbed in addition.
+The right panel shows the two regimes announced in Sec.~\ref{s:rec:particle_hor}: at large radius, the ratio $\dot{E}_{\Hor}/\dot{E}_\infty$ decreases much more slowly when the black hole rotates. Between $r_0 = 15\,m$ and $20\,m$, the mean slope of $\ln | \dot{E}_{\Hor}/\dot{E}_\infty |$ as a function of $\ln r_0$ is between $-2.40$ and $-2.45$ for the prograde orbits of the three rotating black holes, close to the value $-5/2$ that corresponds to the factor $v^5$ of the post-Newtonian expansion;
+it is $-4.4$ for $a = 0$ (the factor $v^8$ corresponds to $-4$) and $-3.2$ for the retrograde orbits: in these two cases, the asymptotic regime is not yet reached at these radii.
+The difference between the two senses of revolution can be traced to the prefactor $\Omega \, ( \Omega - \Omega_{\Hor} )$ of (\ref{e:rec:Edot_H_bis}): $| \Omega - \Omega_{\Hor} |$ is $\Omega_{\Hor} - \Omega$ on the prograde orbits and $\Omega_{\Hor} + | \Omega |$ on the retrograde ones, so that it increases with $r_0$ in the first case and decreases in the second one.
+These laws will be derived in Sec.~\fwdref{s:rec:particle_PN}{10.8.6$^\ast$}.
+
+\paragraph{Waveforms.}
+Figure~\ref{f:rec:waveform} shows the polarizations (\ref{e:rec:h_plus_cross}) as functions of the retarded time, for two orbits and two directions of observation.
+For the orbit $r_0 = 10\,m$ of the Schwarzschild black hole, the wave is dominated by the sinusoid of angular frequency $2\Omega$ of the quadrupole mode, of amplitude $2\mpa r_0^2\Omega^2 ( 1 + \cos^2\th )/r = 0.2 \, ( 1 + \cos^2\th ) \, \mpa/r$ in the Newtonian limit; the odd harmonics are already visible, the two maxima of each orbital period being unequal ($0.170$ and $0.219$ in the equatorial plane, in units of $\mpa/r$).
+For the ISCO of the black hole with $a = 0.99\,m$, the wave received in the equatorial plane is very far from a sinusoid: once per orbital period, a rapid oscillation --- a minimum $-0.74$ followed by a maximum $0.99$ --- stands out from a long interval of weaker signal. At $\th = \pi/3$, the contrast is smaller.
+Many harmonics contribute: the harmonics $\mm = 2$, $3$, $4$, $5$, $6$ carry $36\%$, $24\%$, $14\%$, $9\%$ and $6\%$ of the power, their amplitudes in $h_+$ in the equatorial plane are $0.30$, $0.24$, $0.17$, $0.13$ and $0.09$, and their phases are such that they add up almost coherently once per period.
+This is usually interpreted as a beaming of the radiation in the direction of the motion: the velocity of the particle with respect to the local observers of zero angular momentum is $0.60$ (in units of $c$) on this orbit, and $0.50$ at the ISCO of the Schwarzschild black hole; the propagation of the waves in the strong field close to the horizon also plays a role, and we do not try to separate the two effects.
+(The large value $u^t = 6.08$ of the time component of the 4-velocity on this orbit is mostly due to the gravitational redshift and to the dragging of the frames, not to the velocity: the corresponding Lorentz factor is only $1.25$.)
+Note that the pulses concern the instantaneous signal: averaged over a period, the power radiated per unit of solid angle [Eq.~(\ref{e:rec:dE_dOmega_avg})] is, on this orbit, smaller in the equatorial plane than at $\th = \pi/4$.
+As shown in Sec.~\ref{s:rec:particle_inf}, the wave received on the rotation axis remains a pure sinusoid of angular frequency $2|\Omega|$ for all the orbits.
+
+\begin{figure}
+\centerline{\includegraphics[width=0.8\textwidth]{rec_waveform.pdf}}
+\caption[]{\label{f:rec:waveform} \footnotesize
+Gravitational waveforms of a particle on a circular equatorial orbit, over two orbital periods, for an observer in the equatorial plane ($\th = \pi/2$, where $h_\times = 0$) and at $\th = \pi/3$, in the meridian plane $\ph = 0$: polarizations $h_+$ and $h_\times$ of (\ref{e:rec:h_plus_cross}), multiplied by $r/\mpa$, as functions of the retarded time $u$.
+Top: Schwarzschild black hole, $r_0 = 10\,m$. Bottom: ISCO of the Kerr black hole with $a = 0.99\,m$ ($r_0 = 1.4545\,m$, prograde orbit). The modes that contribute less than $10^{-7}$ of the power are omitted, as well as the orders $\ell > 18$, which would modify the lower panel at the level of a percent of the peak.}
+\end{figure}
+
+\paragraph{Orders of magnitude.}
+To convert the fluxes of Table~\ref{t:rec:fluxes} to SI units, one multiplies them by $( \mpa/m )^2$ and by $c^5/G$. The frequency of the harmonic $\mm$ of the wave is $\mm$ times $m|\Omega|$ times $c^3/( 2\pi G m )$. Numerically,
+\[
+    \frac{c^5}{G} = 3.63\times 10^{52}\,{\rm W} , \qquad \frac{G M_\odot}{c^3} = 4.925\times 10^{-6}\,{\rm s} .
+\]
+Consider a stellar black hole of mass $\mpa = 10\,M_\odot$ orbiting a massive black hole of mass $m = 10^6\,M_\odot$ (the black hole at the centre of our Galaxy is about four times heavier): the mass ratio is $10^{-5}$.
+If the massive black hole does not rotate, the particle radiates at the ISCO the power
+\[
+    9.4\times 10^{-4}\times 10^{-10}\times \frac{c^5}{G}\simeq 3.4\times 10^{39}\,{\rm W} ,
+\]
+i.e. about $10^{13}$ solar luminosities, in gravitational waves whose main frequency is
+\[
+    \frac{2\times 0.06804}{2\pi\times 4.925\,{\rm s}}\simeq 4.4\,{\rm mHz} .
+\]
+This frequency lies in the band of the space-based interferometers, such as LISA: the extreme-mass-ratio inspirals are among the sources that these detectors are designed to observe \cite{FinnT00}.
+For $a = 0.99\,m$, the main frequency at the ISCO is $5.4$ times higher, and the power a hundred times larger.
+
+\paragraph{Comparison with the literature.}
+For $a = 0$, the values of $\dot{E}_\infty$ and $\dot{E}_{\Hor}$ agree with those of Berndtson \cite{Bernd07} at $r_0/m = 6$, $7$, $8$, $10$, $12$ and $20$, with relative differences below $3\times 10^{-7}$ (and to the eight or nine digits of that reference when the sums are pushed further, Sec.~\ref{s:rec:computer}).
+For the rotating black holes, Finn and Thorne \cite{FinnT00} have tabulated the ratio $( \dot{E}_\infty + \dot{E}_{\Hor} )/\dot{E}_{\rm N}$ and the fraction $\dot{E}_{\Hor}/( \dot{E}_\infty + \dot{E}_{\Hor} )$ as functions of $r_0/r_{\rm ISCO}$. At the ISCO, their values of the first quantity are
+$1.233$, $1.197$, $1.143$, $1.053$, $0.7895$ and $0.4148$ for the six cases of Table~\ref{t:rec:fluxes} taken from the retrograde orbit with $a = 0.9\,m$ to the prograde orbit with $a = 0.99\,m$; we find $1.2323$, $1.1970$, $1.1425$, $1.0531$, $0.7892$ and $0.4147$.
+For the fraction absorbed by the black hole, they give $0.0118$, $0.00757$, $0.00319$, $-0.00222$, $-0.0341$ and $-0.0942$; we find $0.01192$, $0.00759$, $0.00326$, $-0.00222$, $-0.0346$ and $-0.0950$.
+The agreement is within $0.06\%$ for the total power and within about $2\%$ for the absorbed fraction. Some of these differences exceed the accuracy announced in Ref.~\cite{FinnT00} (four and three significant digits, respectively); for $a = 0$, where the values of Ref.~\cite{Bernd07} are available, it is our value $0.00326$ of the absorbed fraction that they confirm.
+
 \begin{notation}
-In this section, $\mpa$ is the mass of the particle (denoted by $\mu$ in \VolI\ and in most of the literature), $\Li$ its worldline, $z(\tau)$ the point of proper time $\tau$ (not to be confused with the spin coefficient $\tau$), $I$ the interval of the values of $\tau$, $\w{u}$ the 4-velocity, $\w{a}$ the 4-acceleration (and $a$ the Kerr parameter),
+In this section, $\mpa$ is the mass of the particle (denoted by $\mu$ in \VolI\ and in most of the literature; see the warning at the beginning of the section), $\Li$ its worldline, $z(\tau)$ the point of proper time $\tau$ (not to be confused with the spin coefficient $\tau$), $I$ the interval of the values of $\tau$, $\w{u}$ the 4-velocity, $\w{a}$ the 4-acceleration (and $a$ the Kerr parameter),
 $\delta_p$ the Dirac distribution at the point $p$ of $\M$ for the measure $\sqrt{-g} \, \D^4 x$, $\delta^3$, $\delta$, $\delta_{r_0}$ the Dirac distributions on $\mathbb{R}^3$ and on $\mathbb{R}$, $\delta_{2\pi}$ the $2\pi$-periodic one, $\Theta$ the Heaviside function;
 $\w{w}$ is a test field, $\varrho_0$ a proper density, $\w{V}$, $\tau_1$, $\mathscr{U}$, $I_1$, $I_2$, $c_\beta$, $\phi_1$, $\phi_2$ the objects of the proof of Property~\ref{p:rec:geodesic}; $E$ and $L$ are the energy and the angular momentum (\ref{e:rec:E_L_particle}) of the particle.
 $r_0$ is the radius of the orbit, $\Omega$ its angular velocity, $\w{\chi}$ the helical Killing vector (\ref{e:rec:helical}), $\sigma_0$ and $\varpi_0$ the quantities (\ref{e:rec:def_sigma_varpi}), $\Delta_0 = \Delta(r_0)$, $\Delta_0' = \Delta'(r_0)$, $u_\el$, $u_k$, $u_m$, $u_{\bar{m}}$ the tetrad components of $\w{u}$,
@@ -7359,7 +7513,7 @@ $\mathsf{Y}_{kk}$, $\mathsf{Y}_{k\bar{m}}$, $\mathsf{Y}_{\bar{m}\bar{m}}$ are th
 $S = {}_{-2}S_{\ell\mm}^{a\mm\Omega}$, $\lambda = {}_{-2}\lambda_{\ell\mm}$ the corresponding separation constant, $S_0$, $S_1$, $S_2$ the numbers (\ref{e:rec:S_012}); $\mathcal{I}[ R ]$ is the functional (\ref{e:rec:Z_particle}), $\mathfrak{A}_0$, $\mathfrak{A}_1$, $\mathfrak{A}_2$ its coefficients (\ref{e:rec:A_012}), $Z^\infty_{\ell\mm}$ and $Z^{\Hor}_{\ell\mm}$ the amplitudes of the mode $(\ell,\mm)$ at the frequency $\mm\Omega$;
 $[ F ]$ is the jump of $F$ at $r_0$, $\{ F' \}$ the ordinary derivative of a piecewise smooth function, $\Pi$ the bracket of the radial equation, $\Pi_0 = \Pi(r_0)$, $R_<$, $R_>$ and $c$ the unknowns of the proof of Property~\ref{p:rec:R_particle}; $d$ is the distance to the point $( r_0, \pi/2 )$ in the domain $\mathcal{U}$, $(X_1,X_2)$ are Cartesian coordinates of a plane and $\varepsilon$ the size of the excised region ($\epsilon$ being the parameter of the flow of $\w{\chi}$).
 $u = t - r_*$ is the retarded time (not to be confused with the components of $\w{u}$), $h_+$, $h_\times$ the polarizations of the wave with respect to $( \w{e}_\th, \w{e}_\ph )$, $\vartheta_{\ell\mm}$ the phase of $Z^\infty_{\ell\mm}$, $S_{\ell\mm} = {}_{-2}S_{\ell\mm}^{a\mm\Omega}$, ${}_{2}S_{\ell\mm} = {}_{2}S_{\ell\mm}^{a\mm\Omega}$, $R^{\rm in}_{\ell\mm}$, $R^{\rm up}_{\ell\mm}$ (resp. $R^{\rm in}_{2,\ell\mm}$, $R^{\rm up}_{2,\ell\mm}$) the radial functions of spin weight $-2$ (resp. $2$) of the mode $(\ell,\mm)$;
-$\dot{E}_\infty$, $\dot{L}_\infty$ (resp. $\dot{E}_{\Hor}$, $\dot{L}_{\Hor}$) are the energy and the angular momentum radiated to infinity (resp. absorbed by the black hole) per unit time, $\dot{E}_\infty^{(\ell\mm)}$ and $\dot{E}_{\Hor}^{(\ell\mm)}$ the contributions of the modes $(\ell,\pm\mm)$, $\mathcal{P}$ the function (\ref{e:rec:dE_dOmega}), $\hat\Psi_0$ the amplitude of a Fourier component of $\Psi_0^{(1)}$, $\w{h}$ the perturbation of the assumption (H); $\mathscr{A}$ is the amplitude of a mode of $\Psi_0^{(1)}$, ${}_{2}Z^{\Hor}_{\ell\mm}$ and ${}_{2}Z^\infty_{\ell\mm}$ the amplitudes (\ref{e:rec:Z_plus2}), $\mathcal{C}_{\ell\mm}$ the complex Starobinsky constant of the mode, $\mathsf{X}_{\ell\mm}$, $\tilde{\mathsf{X}}_{\ell\mm}$ the unknowns of the proof of Property~\ref{p:rec:Psi0_particle}, $\varsigma = (-1)^{\ell+\mm}$; $\alpha_{\ell\mm}$ is a notation of the literature, $P_{\Hor}$ the power absorbed by the black hole for a single mode of $\Psi_0^{(1)}$, $c = a\mm\Omega$ the spheroidicity in the proof of Property~\ref{p:rec:Psi0_particle}; $A$ is the area of the horizon and $\dot{m}$, $\dot{J}$ the rates of change of the mass and angular momentum of the black hole.
+$\dot{E}_\infty$, $\dot{L}_\infty$ (resp. $\dot{E}_{\Hor}$, $\dot{L}_{\Hor}$) are the energy and the angular momentum radiated to infinity (resp. absorbed by the black hole) per unit time, $\dot{E}_\infty^{(\ell\mm)}$ and $\dot{E}_{\Hor}^{(\ell\mm)}$ the contributions of the modes $(\ell,\pm\mm)$, $\mathcal{P}$ the function (\ref{e:rec:dE_dOmega}), $\hat\Psi_0$ the amplitude of a Fourier component of $\Psi_0^{(1)}$, $\w{h}$ the perturbation of the assumption (H); $\mathscr{A}$ is the amplitude of a mode of $\Psi_0^{(1)}$, ${}_{2}Z^{\Hor}_{\ell\mm}$ and ${}_{2}Z^\infty_{\ell\mm}$ the amplitudes (\ref{e:rec:Z_plus2}), $\mathcal{C}_{\ell\mm}$ the complex Starobinsky constant of the mode, $\mathsf{X}_{\ell\mm}$, $\tilde{\mathsf{X}}_{\ell\mm}$ the unknowns of the proof of Property~\ref{p:rec:Psi0_particle}, $\varsigma = (-1)^{\ell+\mm}$; $\alpha_{\ell\mm}$ is a notation of the literature, $P_{\Hor}$ the power absorbed by the black hole for a single mode of $\Psi_0^{(1)}$, $c = a\mm\Omega$ the spheroidicity in the proof of Property~\ref{p:rec:Psi0_particle}; $A$ is the area of the horizon and $\dot{m}$, $\dot{J}$ the rates of change of the mass and angular momentum of the black hole. $\dot{E}_{\rm N}$ is the quadrupole formula (\ref{e:rec:Edot_N}), ISCO stands for the innermost stable circular orbit, of radius $r_{\rm ISCO}$, and $M_\odot$ is the mass of the Sun.
 $\w{h}^{\rm in}$, $\w{h}^{\rm up}$ are the vacuum perturbations of Property~\ref{p:rec:reciprocity}; $Z^{\rm [ST]}$, $A_{nn0}$, \ldots, $A_{\bar{m}\bar{m}2}$, $B^{\rm trans}$, $C^{\rm trans}$ and $\mu$ are notations of Ref.~\cite{SasakT03}.
 \end{notation}
 
@@ -7671,3 +7825,16 @@ the numbers of Example~\ref{x:rec:Edot_H}; \emph{the comparison with the literat
 for $a = 0$ and $a = 0.9m$, six values of the contribution of a harmonic $\mm$ to $\dot{E}_{\Hor}$ against Table~1 of Ref.~\cite{HarmsBNZ14} (relative differences between $1\times 10^{-5}$ and $1.3\times 10^{-4}$, equal within a factor $1.6$ to the differences that these authors quote between their time-domain values and the frequency-domain ones).
 In all, $91$ checks and $15$ negative controls. The limitations: the formula (\ref{e:rec:P_hole_A}) itself is not tested independently of the literature --- the agreement with Refs.~\cite{Bernd07,HarmsBNZ14} tests our transcription of it, and that with Ref.~\cite{Bernd07}, whose fluxes are computed from the metric perturbation in another formalism, is the evidence for the whole chain;
 the assumption (H) is tested only through its consequence (\ref{e:rec:Z_plus2}), by the direct computation, for the modes listed above; the behaviour at the corotation radius is observed on the modes $\ell\leq 4$ for one value of $a$, and the continuity of the radial functions with respect to the frequency, used in the argument of Sec.~\ref{s:rec:particle_hor}, is admitted; the statements on the angular momentum are not tested; the reference values were read in the \TeX\ sources of the arXiv versions of Refs.~\cite{Bernd07,HarmsBNZ14}.
+
+\paragraph{Section~\ref{s:rec:particle} (numerical results).} The script \texttt{particle\_fluxes.py} produces the data of Sec.~\ref{s:rec:particle_num} (mpmath, 15 digits and 25 guard digits in the radial integrations; about one hour and a half on two processors) and stores, for each of the $79$ orbits, the contributions and the amplitudes of all the modes computed, in a file distributed with the sources (\texttt{rec\_fluxes.jsonl}, in the directory \texttt{sage/data});
+the rows of Table~\ref{t:rec:fluxes} and the four figures are generated from this file by \texttt{rec\_figures.py}, without any transcription by hand. The script \texttt{rec\_check17.py} (five to ten minutes) checks:
+the formulas used for the radii of the ISCO (minimum of the energy of the circular orbits, by finite differences) and of the photon orbit, and the identity of the two forms of the quadrupole formula for $a = 0$;
+the integrity of the file (totals, angular velocities, monotony of $\dot{E}_\infty$ along each family, size of the estimated remainders);
+\emph{the truncation}: for four orbits ($a/m = 0$, $0.5$ prograde and retrograde, $0.9$; $r_0/m = 5$ to $10$), the stored totals, which include the geometric estimate of the neglected orders, against a recomputation with the tolerance $10^{-8}$ and $\ell\leq 24$ (relative differences below $4\times 10^{-7}$; without the estimate of the remainder, up to $7\times 10^{-7}$ for the case printed);
+\emph{the literature}: the values of Ref.~\cite{Bernd07} for $a = 0$ at six radii (relative differences below $3\times 10^{-7}$) and those of the tables of Ref.~\cite{FinnT00} quoted at the end of Sec.~\ref{s:rec:particle_num}, read in the \TeX\ source of the arXiv version (and, for $a = 0$ at $r_0 = 2 r_{\rm ISCO}$, the values $0.9448$ and $8.52\times 10^{-5}$ of these tables, against $0.9445$ and $8.55\times 10^{-5}$ here and from the fluxes of Ref.~\cite{Bernd07});
+that the rows of Table~\ref{t:rec:fluxes} generated from the data appear verbatim in the source of this chapter; the slopes quoted for Fig.~\ref{f:rec:flux_hor}; the existence of the figures. In all, $59$ checks and one negative control.
+It also checks the other numbers quoted in the text (velocities with respect to the zero-angular-momentum observers, extrema of the waveforms, amplitudes of the harmonics and averaged angular distribution for $a = 0.99\,m$, corotation radii, radii at which the ratio $\dot{E}_\infty/\dot{E}_{\rm N}$ crosses $1$).
+The limitations: the recomputation with a stricter truncation uses the same modules, and tests the truncation only; the values for $a = 0.99\,m$ close to the ISCO, where the sum over $\ell$ is truncated at $\ell = 18$ with an estimated remainder of up to $10^{-3}$, are not checked by a longer computation in the script --- but the independent reviewer of this section, with another method (collocation) and a sum up to $\ell = 48$, found $\dot{E}_\infty = 0.10046382$ and $\dot{E}_{\Hor} = -8.717196\times 10^{-3}$ at the ISCO for $a = 0.99\,m$, i.e. the values of Table~\ref{t:rec:fluxes} within $10^{-5}$, and confirmed all the rows of the table to the digits printed;
+the figures themselves are not tested (only the numbers extracted from the same data), and the SI conversions are not checked by the script;
+the tables of Ref.~\cite{FinnT00} are less accurate than the present values for $a = 0$, where the comparison with Ref.~\cite{Bernd07} is possible (their horizon fraction at the ISCO, $0.00319$, against $0.00326$), so that the comparison for $a\neq 0$ is a test at the level of $10^{-3}$ for the total power and of a few percent for the horizon flux, the latter being tested more precisely by the comparison with Ref.~\cite{HarmsBNZ14} of Sec.~\ref{s:rec:particle_hor};
+the waveforms of Fig.~\ref{f:rec:waveform} are not compared with the literature, and the interpretation of the pulses by relativistic beaming is not established here; the slopes of Fig.~\ref{f:rec:flux_hor} are compared with the post-Newtonian orders quoted from Refs.~\cite{PoissS95,TagosMT97}, which will be derived in Sec.~\fwdref{s:rec:particle_PN}{10.8.6$^\ast$}.
