@@ -48,6 +48,27 @@
 \usepackage[theorems,breakable,skins]{tcolorbox}  % framed theorems
                                                   % skins --> option "enhanced" in \newtcbtheorem
 
+% Volume 2: protection against a colour-stack leak of breakable boxes.
+% With XeTeX, tcolorbox has no private colour stack: the content of a breakable
+% box starts with a "color push" and ends with a "color pop" (whatsits). When
+% the box is split and the remainder contains nothing but that final whatsit
+% (which happens when the content ends with a glue surviving \unskip, e.g. the
+% \smallskip closing the notation environment, and the remaining space on the
+% page falls in a window a few points wide), tcolorbox takes the remainder for
+% a void box and drops it: the "color pop" is lost and, pgf sharing the same
+% stack, all the text that follows is drawn in white. Since each part of a
+% breakable box is drawn inside its own colour group (\tcb@upperdraw@begin@hook),
+% the inner push/pop pair is redundant: we set the colour there without special.
+\makeatletter
+\def\bhl@silentcolor#1{\begingroup\let\set@color\relax\color{#1}\expandafter\endgroup
+  \expandafter\def\expandafter\current@color\expandafter{\current@color}}
+\patchcmd\tcb@vbox{\color{#3}}{\bhl@silentcolor{#3}}%
+  {\typeout{bholes2: colour-stack protection of breakable boxes installed}}%
+  {\@latex@warning@no@line{bholes2: the colour-stack protection of breakable
+   boxes could not be installed (tcolorbox version?); check the PDF with
+   sage/check_pdf.py}}
+\makeatother
+
 \usepackage{xr-hyper} % cross-references to Volume 1
 \usepackage{hyperref}
 
